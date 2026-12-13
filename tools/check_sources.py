@@ -149,7 +149,8 @@ def check_aurore_tag():
     release = re.compile(r"^refs/tags/v\d+\.\d+\.\d+(\^\{\})?$")
     if not any(line.split()[0] == sha for line in tags.stdout.splitlines() if release.match(line.split()[1])):
         message = (f"library/aurore points at {sha[:12]}, which is no vX.Y.Z tag of Aurore: "
-                   "a release of the app follows a release of Aurore")
+                   "a release of the app follows a release of Aurore (the aurore-repin workflow "
+                   "points it at the tag once Aurore has one: merge Aurore's release pull request first)")
         if ALLOW_UNRELEASED_AURORE:
             print("WARNING:", message, "(allowed here, a release pull request needs a tag)")
         else:
