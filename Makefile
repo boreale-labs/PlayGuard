@@ -506,6 +506,7 @@ fuzz:
 check: test
 	python3 tools/check_resources.py .
 	python3 tools/check_sources.py --allow-unreleased-aurore .
+	python3 tools/test_aurore_repin.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync
 	python3 tools/gen_compat.py . $(BUILD)/compat.json
 

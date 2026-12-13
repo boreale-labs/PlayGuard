@@ -1,0 +1,45 @@
+name: aurore-repin
+
+# A release pull request (release-please's branch) must have library/aurore on a
+# vX.Y.Z tag of Aurore (the `aurore-pin` job in build.yml), while main may follow
+# a commit. This points the pull request's submodule at the lowest tag of Aurore
+# that contains the pinned commit, as soon as Aurore has one, and until then
+# says on the pull request which release of Aurore is awaited. It merges nothing:
+# releasing Aurore, then the app, stays the maintainer's decision.
+# tools/aurore_repin.py has the logic (tests: tools/test_aurore_repin.py).
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aurore-repin
+  cancel-in-progress: false
+
+jobs:
+  repin:
+    # Not on a fork, which has neither the app nor a release pull request.
+    if: github.repository == 'boreale-labs/PlayGuard'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      # The release app's token, as release-please.yml: a push made with
+      # GITHUB_TOKEN would not trigger the checks the pull request needs, and
+      # the app's API commits are signed.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID || vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Point library/aurore at a release of Aurore
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/aurore_repin.py
