@@ -192,6 +192,7 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           owner: boreale-labs
           repositories: boreale
+          permission-contents: write
       - name: A release published once its assets, page and site are out
         if: steps.gather.outputs.main != ''
         env:
