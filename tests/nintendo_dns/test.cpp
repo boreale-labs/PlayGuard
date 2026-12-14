@@ -75,6 +75,16 @@ static void scenario_emummc_id()
     CHECK(nintendo_dns::time_blocked());
 }
 
+static void scenario_emummc_raw_id()
+{
+    // A raw partition emuMMC: id 0x31574152 ("RAW1"), read in full.
+    paths::set_nand("emummc");
+    put("emuMMC/emummc.ini", "[emummc]\nenabled = 1\nid = 0x31574152\n");
+    put("atmosphere/hosts/emummc_31574152.txt", "127.0.0.1 *nintendo*\n");
+    put("atmosphere/hosts/emummc.txt", "# nothing\n");
+    CHECK(nintendo_dns::pctl_blocked());
+}
+
 static void scenario_report_with_log()
 {
     paths::set_nand("sysmmc");
@@ -116,6 +126,7 @@ int main()
     run("time", scenario_time_only);
     run("mitm_off", scenario_mitm_off);
     run("emummc", scenario_emummc_id);
+    run("emummc raw id", scenario_emummc_raw_id);
     run("report", scenario_report_with_log);
     run("other", scenario_unknown_nand);
     CHECK_DONE("nintendo_dns");

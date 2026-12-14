@@ -60,6 +60,11 @@ static void test_settings()
     CHECK(emummc_id("[emummc]\nid = 0x001F\n") == 0x1F);
     CHECK(emummc_id("[emummc]\nenabled=1\n") == -1);
     CHECK(emummc_id("[emummc]\nid=zz\n") == -1);
+    // A raw partition emuMMC: 0x31574152 is "RAW1", a valid 32-bit id.
+    CHECK(emummc_id("[emummc]\nenabled=1\nsector=0x0\nid=0x31574152\n") == 0x31574152);
+    CHECK(emummc_id("[emummc]\nid=0xFFFFFFFF\n") == 0xFFFFFFFFll);
+    CHECK(emummc_id("[emummc]\nid=0x100000000\n") == -1);   // past 32 bits
+    CHECK(emummc_id("[emummc]\nid=0x\n") == -1);
 }
 
 static void test_candidates()
@@ -76,6 +81,7 @@ static void test_candidates()
     CHECK(sys[0] == "atmosphere/hosts/sysmmc.txt");
     CHECK(sys[1] == "atmosphere/hosts/default.txt");
     CHECK(candidates("unknown", 0).empty());
+    CHECK(candidates("emummc", 0x31574152).front() == "atmosphere/hosts/emummc_31574152.txt");
 }
 
 static void test_redirecting_line()

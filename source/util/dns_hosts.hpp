@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -37,13 +38,14 @@ std::string redirecting_line(const std::string& text, const std::string& host);
 // enable_dns_mitm = u8!0x0). On by default.
 bool mitm_disabled(const std::string& ini);
 
-// The emuMMC's id from emummc.ini ("id = 0x0002"), -1 when not given.
-int emummc_id(const std::string& ini);
+// The emuMMC's id from emummc.ini ("id = 0x0002", 32 bits: raw partition
+// emuMMCs use "0x31574152"), -1 when not given or not a 32-bit number.
+int64_t emummc_id(const std::string& ini);
 
 // The hosts files Atmosphère tries, in order, relative to the SD card's root,
 // for `nand` ("sysmmc", "emummc", anything else: none, no Atmosphère seen):
 // it reads the first one there.
-std::vector<std::string> candidates(const std::string& nand, int emummc_id);
+std::vector<std::string> candidates(const std::string& nand, int64_t emummc_id);
 
 // What was read on the SD card: DNS.mitm turned off, and the hosts file
 // Atmosphère reads ("" for none, its defaults only) with its text.
