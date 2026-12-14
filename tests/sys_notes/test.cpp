@@ -137,6 +137,9 @@ static void test_supported_firmware()
     CHECK(supported_firmware("support was added for the new resolver").empty());
     CHECK(supported_firmware("Support was added for 23.0").empty());
     CHECK(supported_firmware("Support was added for 1.2.3.4").empty());
+    // A run of zeros is not a version: found by the fuzzer, too long for any screen or cache.
+    CHECK(supported_firmware("Latest HOS supported: 00000000000000000000000000000000000000000000000011.0.1").empty());
+    CHECK(supported_firmware("Support was added for 0000000000000011.0.1").empty());
     CHECK(supported_firmware("").empty());
 }
 
