@@ -182,16 +182,27 @@ jobs:
       # built from its commit or a later one; then it is published as the
       # latest. Whichever of the two ends last does it: the release job
       # starts this workflow, the site's web run does too.
+      # A token of the release GitHub App limited to boreale-labs/boreale
+      # (Contents: read and write, the only permission the dispatch needs).
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: boreale-token
+        if: steps.gather.outputs.main != '' && vars.RELEASE_APP_CLIENT_ID != ''
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: boreale-labs
+          repositories: boreale
+          permission-contents: write
       - name: A release published once its assets, page and site are out
         if: steps.gather.outputs.main != ''
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           MAIN_RUN: ${{ steps.gather.outputs.main }}
-          # A token allowed to send repository_dispatch to boreale-labs/boreale
-          # (Contents: read and write on it alone): boreale.dev rebuilds and
-          # shows the release. Without it, boreale.dev catches up within a day.
-          BOREALE_DISPATCH_TOKEN: ${{ secrets.BOREALE_DISPATCH_TOKEN }}
+          # The release app's token for boreale-labs/boreale: boreale.dev
+          # rebuilds and shows the release. Without the app, boreale.dev
+          # catches up within a day.
+          BOREALE_TOKEN: ${{ steps.boreale-token.outputs.token }}
         run: |
           set -euo pipefail
           site=$(gh api "repos/$REPO/actions/runs/$MAIN_RUN" --jq .head_sha)
@@ -209,8 +220,8 @@ jobs:
             fi
             gh release edit "$tag" -R "$REPO" --prerelease=false --latest
             echo "$tag: published (assets, page and site out)" >> "$GITHUB_STEP_SUMMARY"
-            if [ -n "$BOREALE_DISPATCH_TOKEN" ]; then
-              GH_TOKEN="$BOREALE_DISPATCH_TOKEN" gh api repos/boreale-labs/boreale/dispatches -f event_type=release > /dev/null \
+            if [ -n "$BOREALE_TOKEN" ]; then
+              GH_TOKEN="$BOREALE_TOKEN" gh api repos/boreale-labs/boreale/dispatches -f event_type=release > /dev/null \
                 && echo "$tag: boreale.dev told" >> "$GITHUB_STEP_SUMMARY" \
                 || echo "::warning::$tag: boreale.dev not told (its daily build will show the release)"
             fi
