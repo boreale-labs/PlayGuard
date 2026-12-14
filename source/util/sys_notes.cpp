@@ -45,11 +45,12 @@ int compare(const std::string& a, const std::string& b)
     return update::compare_versions(three(a), three(b));
 }
 
-// A version of exactly three numbers ("23.0.1"), else "".
+// A version of exactly three numbers ("23.0.1"), at most 16 bytes (zero-padded
+// digits would pass the parser, then overflow what a screen or the cache keeps).
 bool firmware_version(const std::string& v)
 {
     int parts[3];
-    return update::parse_version(v, parts) && v.find_first_not_of("0123456789.") == std::string::npos &&
+    return v.size() <= 16 && update::parse_version(v, parts) && v.find_first_not_of("0123456789.") == std::string::npos &&
            std::count(v.begin(), v.end(), '.') == 2;
 }
 
