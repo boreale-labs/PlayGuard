@@ -28,7 +28,7 @@ const dns_hosts::Seen& seen()
             aurore::Logger::debug("dns: DNS.mitm is turned off in system_settings.ini, no hosts file read");
             return out;
         }
-        int id = -1;
+        int64_t id = -1;
         if (paths::nand_key() == "emummc" && paths::read_file(sd("emuMMC/emummc.ini"), read)) id = dns_hosts::emummc_id(read);
         // The first hosts file there is the one Atmosphère reads.
         aurore::Logger::debug("dns: system '{}', emuMMC id {}", paths::nand_key(), id);

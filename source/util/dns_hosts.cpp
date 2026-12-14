@@ -2,6 +2,8 @@
 #include "util/dns_hosts.hpp"
 
 #include <cctype>
+#include <cerrno>
+#include <cstdint>
 #include <cstdlib>
 #include <format>
 #include <sstream>
@@ -111,7 +113,7 @@ bool mitm_disabled(const std::string& ini)
     return off;
 }
 
-int emummc_id(const std::string& ini)
+int64_t emummc_id(const std::string& ini)
 {
     std::istringstream lines(ini);
     std::string line;
@@ -124,17 +126,20 @@ int emummc_id(const std::string& ini)
             return -1;
         }
         char* end = nullptr;
-        const unsigned long id = std::strtoul(value.c_str(), &end, 0);
-        const bool good = end && *end == '\0' && id <= 0xFFFF;
+        // Atmosphère's id is 32 bits ("0x31574152" is "RAW1", the id of a raw
+        // partition emuMMC); the hosts file name prints it as is.
+        errno = 0;
+        const unsigned long long id = std::strtoull(value.c_str(), &end, 0);
+        const bool good = end && end != value.c_str() && *end == '\0' && errno == 0 && id <= 0xFFFFFFFFull;
         if (good) klog::debug("dns", "emummc.ini: id {:04x}", (unsigned)id);
-        else klog::warn("dns", "emummc.ini: the id '{}' is not a number up to 0xFFFF, ignored", value);
-        return good ? (int)id : -1;
+        else klog::warn("dns", "emummc.ini: the id '{}' is not a number up to 0xFFFFFFFF, ignored", value);
+        return good ? (int64_t)id : -1;
     }
     klog::debug("dns", "emummc.ini: no id line ({} bytes)", ini.size());
     return -1;
 }
 
-std::vector<std::string> candidates(const std::string& nand, int emummc_id)
+std::vector<std::string> candidates(const std::string& nand, int64_t emummc_id)
 {
     std::vector<std::string> files;
     if (nand == "emummc") {

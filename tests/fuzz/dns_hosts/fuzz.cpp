@@ -23,7 +23,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     dns_hosts::matches(text, host);
     dns_hosts::mitm_disabled(text);
 
-    const int id = dns_hosts::emummc_id(text);
+    const int64_t id = dns_hosts::emummc_id(text);
     FUZZ_ASSERT(id >= -1 && id <= 0xFFFF);
     for (const char* nand : { "sysmmc", "emummc", "other", "" })
         for (const std::string& file : dns_hosts::candidates(nand, id)) {

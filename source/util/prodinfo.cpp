@@ -2,8 +2,11 @@
 #include "util/prodinfo.hpp"
 
 #include <cctype>
+#include <cerrno>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <format>
 #include <set>
 
 #include "core/sysinfo.h"
@@ -38,6 +41,33 @@ bool device_id_at(const std::string& data, size_t cert, uint64_t* out)
         if (!std::isxdigit((unsigned char)hex[i])) return false;
     *out = *number::parse<uint64_t>(std::string_view(hex, 16), 16) & kDeviceIdMask;   // hex digits, checked above
     return true;
+}
+
+// The file as the SD card holds it, read with stdio in one go: a backup is a
+// 32 KiB image, so anything past 1 MiB is not one. `why` tells what failed.
+bool read_backup(const std::string& path, std::string& out, std::string& why)
+{
+    FILE* f = std::fopen(path.c_str(), "rb");
+    if (!f) {
+        why = std::format("open failed, errno {}", errno);
+        return false;
+    }
+    out.clear();
+    char chunk[4096];
+    size_t n;
+    while ((n = std::fread(chunk, 1, sizeof(chunk), f)) > 0) {
+        out.append(chunk, n);
+        if (out.size() > (1u << 20)) {
+            std::fclose(f);
+            why = "more than 1 MiB";
+            return false;
+        }
+    }
+    const bool failed = std::ferror(f) != 0;
+    const int e = errno;
+    std::fclose(f);
+    if (failed) why = std::format("read failed after {} bytes, errno {}", out.size(), e);
+    return !failed;
 }
 }   // namespace
 
@@ -79,8 +109,11 @@ Found find(const std::string& root, bool device_id_valid, uint64_t device_id)
     for (const std::string& name : paths::list_files(root + "/" + rel, ".bin")) {
         if (!name.contains("PRODINFO")) continue;
         std::string data;
-        if (!paths::read_file(root + "/" + rel + "/" + name, data)) {
-            klog::warn("prodinfo", "{}/{} could not be read", rel, name);
+        std::string why;
+        // paths::read_file (also tries a ".tmp"), then stdio: both must fail
+        // before a backup counts as unreadable.
+        if (!paths::read_file(root + "/" + rel + "/" + name, data) && !read_backup(root + "/" + rel + "/" + name, data, why)) {
+            klog::warn("prodinfo", "{}/{} could not be read ({})", rel, name, why);
             continue;
         }
         klog::verbose("prodinfo", "{}/{} read ({} bytes)", rel, name, data.size());

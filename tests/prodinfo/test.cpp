@@ -86,5 +86,19 @@ int main()
     f = find(root, false, 0);
     CHECK(f.source == Source::Single && f.serial == "XAW10000000001");
 
+    // A backup named just PRODINFO.bin (32 768 bytes) is read and used.
+    root = fresh_root();
+    put(root, "PRODINFO.bin", cal0("XAW10000000001", 1));
+    f = find(root, true, 1);
+    CHECK(f.source == Source::Matched && f.file == "atmosphere/automatic_backups/PRODINFO.bin");
+
+    // Something that cannot be read (a folder with the name of a backup) is
+    // skipped, the real backup next to it is still found.
+    root = fresh_root();
+    CHECK(paths::ensure_dir(root + "/atmosphere/automatic_backups/BAD_PRODINFO.bin"));
+    put(root, "XAW10000000001_PRODINFO.bin", cal0("XAW10000000001", 1));
+    f = find(root, true, 1);
+    CHECK(f.source == Source::Matched && f.serial == "XAW10000000001");
+
     return CHECK_DONE("prodinfo tests passed");
 }
