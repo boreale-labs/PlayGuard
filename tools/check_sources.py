@@ -11,15 +11,16 @@ Errors:
   (CMakeLists.txt, which leaves source/core/*.c out and adds those back by
   hand: the simulator shares them) unless NOT_ON_DESKTOP says why, or from
   the host tests' sources (Makefile); a name below that is no file any more;
-- library/aurore pointing at a commit that is no `vX.Y.Z` tag of Aurore (a
-  release of the app follows a release of Aurore; main may follow a commit).
-  Skipped, with a note, when the tags cannot be listed (no network). With
-  --allow-unreleased-aurore (the host tests on a pull request) it is a
-  warning, and the `aurore-pin` job (release-pins.yml), which runs without the
-  flag on release pull requests labelled `release-ready` only, keeps one from
-  merging until the pin is a release.
+- a submodule of library/ (every one .gitmodules lists: Aurore, boreale-kit,
+  boreale-link, boreale-site) pointing at a commit that is no `vX.Y.Z` tag of
+  its repository (a release of the app follows the releases of its libraries;
+  main may follow a commit). Skipped, with a note, when the tags cannot be
+  listed (no network). With --allow-unreleased-pins (the host tests on a pull
+  request) it is a warning, and the `release-pins` job (release-pins.yml),
+  which runs without the flag on release pull requests labelled
+  `release-ready` only, keeps one from merging until every pin is a release.
 
-Usage: tools/check_sources.py [--allow-unreleased-aurore] [repo-root]
+Usage: tools/check_sources.py [--allow-unreleased-pins] [repo-root]
 """
 import glob
 import os
@@ -28,7 +29,7 @@ import subprocess
 import sys
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
-ALLOW_UNRELEASED_AURORE = "--allow-unreleased-aurore" in sys.argv[1:]
+ALLOW_UNRELEASED_PINS = "--allow-unreleased-pins" in sys.argv[1:]
 ROOT = ARGS[0] if ARGS else "."
 errors = []
 
@@ -125,40 +126,51 @@ for name in sorted(cmake & set(CONSOLE_ONLY)):
     errors.append(f"CMakeLists.txt adds source/core/{name} to the desktop build, which "
                   f"tools/check_sources.py says is the console's ({CONSOLE_ONLY[name]})")
 
-# ------------------------------------------------------------ aurore's tag
+# ------------------------------------------------------- the libraries' tags
 def git(*args):
     return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, timeout=60)
 
 
-def check_aurore_tag():
-    pin = git("ls-tree", "HEAD", "library/aurore")
+def submodules():
+    """[(path, url)] of the submodules .gitmodules lists, in file order."""
+    listed = git("config", "-f", ".gitmodules", "--get-regexp", r"^submodule\..*\.path$")
+    found = []
+    for line in listed.stdout.splitlines():
+        name, path = line.split(None, 1)
+        url = git("config", "-f", ".gitmodules", "--get", name[:-len("path")] + "url").stdout.strip()
+        found.append((path, url))
+    return found
+
+
+def check_library_tag(path, url):
+    pin = git("ls-tree", "HEAD", path)
     fields = pin.stdout.split()
     if pin.returncode != 0 or len(fields) < 3 or fields[0] != "160000":
         return  # not a git checkout, or no such submodule
     sha = fields[2]
-    url = git("config", "-f", ".gitmodules", "--get", "submodule.library/aurore.url").stdout.strip()
     if not url:
-        errors.append(".gitmodules has no submodule.library/aurore.url")
+        errors.append(f".gitmodules has no url for {path}")
         return
     try:
         tags = subprocess.run(["git", "ls-remote", "--tags", url], capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
         tags = None
     if tags is None or tags.returncode != 0:
-        print("sources check: Aurore's tags could not be listed, library/aurore's pin not checked")
+        print(f"sources check: the tags of {url} could not be listed, {path}'s pin not checked")
         return
     release = re.compile(r"^refs/tags/v\d+\.\d+\.\d+(\^\{\})?$")
     if not any(line.split()[0] == sha for line in tags.stdout.splitlines() if release.match(line.split()[1])):
-        message = (f"library/aurore points at {sha[:12]}, which is no vX.Y.Z tag of Aurore: "
-                   "a release of the app follows a release of Aurore (the aurore-repin workflow "
-                   "points it at the tag once Aurore has one: merge Aurore's release pull request first)")
-        if ALLOW_UNRELEASED_AURORE:
+        message = (f"{path} points at {sha[:12]}, which is no vX.Y.Z tag of {url.rsplit('/', 1)[-1].removesuffix('.git')}: "
+                   "a release of the app follows the releases of its libraries (the pins-repin workflow "
+                   "points it at the tag once the library has one: merge the library's release pull request first)")
+        if ALLOW_UNRELEASED_PINS:
             print("WARNING:", message, "(allowed here, a release pull request needs a tag)")
         else:
             errors.append(message)
 
 
-check_aurore_tag()
+for lib_path, lib_url in submodules():
+    check_library_tag(lib_path, lib_url)
 
 for e in errors:
     print("ERROR:", e)

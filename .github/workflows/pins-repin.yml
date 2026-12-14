@@ -1,12 +1,12 @@
-name: aurore-repin
+name: pins-repin
 
-# A release pull request (release-please's branch) must have library/aurore on a
-# vX.Y.Z tag of Aurore (the `aurore-pin` job in release-pins.yml), while main may follow
-# a commit. This points the pull request's submodule at the lowest tag of Aurore
-# that contains the pinned commit, as soon as Aurore has one, and until then
-# says on the pull request which release of Aurore is awaited. It merges nothing:
-# releasing Aurore, then the app, stays the maintainer's decision.
-# tools/aurore_repin.py has the logic (tests: tools/test_aurore_repin.py).
+# A release pull request (release-please's branch) must have every library/* on a
+# vX.Y.Z tag of its repository (the `release-pins` job in release-pins.yml), while
+# main may follow a commit. This points each submodule of the pull request at the
+# lowest tag of its library that contains the pinned commit, as soon as the library
+# has one, and until then lists on the pull request which releases are awaited.
+# It merges nothing: releasing a library, then the app, stays the maintainer's decision.
+# tools/pins_repin.py has the logic (tests: tools/test_pins_repin.py).
 on:
   schedule:
     - cron: '*/30 * * * *'
@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: aurore-repin
+  group: pins-repin
   cancel-in-progress: false
 
 jobs:
@@ -37,9 +37,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: tools
-      - name: Point library/aurore at a release of Aurore
+          sparse-checkout: |
+            tools
+            .gitmodules
+      - name: Point the libraries at their releases
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python3 tools/aurore_repin.py
+        run: python3 tools/pins_repin.py

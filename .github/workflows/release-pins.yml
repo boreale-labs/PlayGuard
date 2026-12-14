@@ -1,7 +1,7 @@
 name: release-pins
 
 # A release pull request (release-please's branch) must follow releases of its
-# libraries, not commits (main may follow a commit). Until the pull request
+# libraries (Aurore, boreale-kit, boreale-link, boreale-site), not commits (main may follow a commit). Until the pull request
 # carries the `release-ready` label, the commit status `release-ready` stays
 # pending (yellow, not red) and blocks the merge where it is a required check;
 # with the label, the pins must be vX.Y.Z tags, or the status fails. Any other
@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  aurore-pin:
+  release-pins:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -52,7 +52,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: true   # the check also reads the core files that live in boreale-link
-      - name: library/aurore is a release of Aurore
+      - name: Every library is a release
         if: steps.gate.outputs.check == '1'
         run: |
           if python3 tools/check_sources.py .; then state=success desc="Pins are release tags"; else state=failure desc="A pin is not a vX.Y.Z tag"; fi
