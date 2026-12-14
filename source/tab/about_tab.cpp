@@ -38,6 +38,7 @@ about_rows::Hooks hooks()
         sys_notes_flow::open(sys_notes::Which::PlayGuard);
     };
     h.newer_status = newer_status;
+    h.display_version = app::display_version;   // the release a development build leads to, as the Developer section says
     h.release_pr = app::release_pr;   // "RC #n" on the version line of a release pull request build
     h.turn_dev_mode_on = []() {
         klog::info("tab", "about: developer mode turned on (was {})", app::dev_mode());
