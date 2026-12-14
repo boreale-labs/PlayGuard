@@ -13,7 +13,7 @@ rules:
       # at a release, with the first run watched.
       - release-please.yml
       # The same app, for the same pull request's branch: it pushes one commit there.
-      - aurore-repin.yml
+      - pins-repin.yml
   adhoc-packages:
     ignore:
       # The simulator's browser test installs Playwright at the version pinned in
