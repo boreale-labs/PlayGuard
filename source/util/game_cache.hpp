@@ -32,6 +32,15 @@ struct Cache
 // A header (magic, version, sizeof(GameFacts): another build's layout is
 // refused), then the games. Strings are cut at their size when read.
 std::string encode(const Cache& cache);
+
+// What a file turned out to be. `Other` is a cache this build cannot read but
+// that is not damaged: another version's layout (a rollback, an update or a
+// development build wrote it), told by the magic and a version or structure
+// size that is not this build's. It is expected, not a fault: the caller
+// checks the games again and the file is replaced (the cache can be made
+// again). `Damaged`: not a cache at all, or cut short or out of range.
+enum class Status { Ok, Other, Damaged };
+Status decode_status(const std::string& bytes, Cache* out);
 bool decode(const std::string& bytes, Cache* out);
 
 // Whether every game must be checked: no full check yet, one from another

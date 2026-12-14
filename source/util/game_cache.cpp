@@ -65,18 +65,29 @@ std::string encode(const Cache& cache)
     return out;
 }
 
-bool decode(const std::string& bytes, Cache* out)
+Status decode_status(const std::string& bytes, Cache* out)
 {
     Header h;
     if (bytes.size() < sizeof h) {
         klog::debug("games", "games cache: {} bytes, too short for a header, not used", bytes.size());
-        return false;
+        return Status::Damaged;
     }
     bytes.copy(reinterpret_cast<char*>(&h), sizeof h, 0);
-    if (std::memcmp(h.magic, MAGIC, sizeof MAGIC) != 0 || h.version != VERSION || h.game_size != sizeof(GameFacts) ||
-        h.count > MAX_GAMES || bytes.size() != sizeof h + (size_t)h.count * sizeof(GameFacts)) {
-        klog::debug("games", "games cache: not this version's layout (version {}, {} games, {} bytes), not used", h.version, h.count, bytes.size());
-        return false;
+    if (std::memcmp(h.magic, MAGIC, sizeof MAGIC) != 0) {
+        klog::debug("games", "games cache: no cache magic, not used");
+        return Status::Damaged;
+    }
+    // Ours by its magic, written by another build: its header and layout are
+    // not this version's (VERSION and sizeof(GameFacts) change together), so
+    // nothing past the header can be trusted, and nothing is wrong either.
+    if (h.version != VERSION || h.game_size != sizeof(GameFacts)) {
+        klog::debug("games", "games cache: another version's layout (version {} of {}, structure {} of {} bytes), not used", h.version,
+                    VERSION, h.game_size, (unsigned)sizeof(GameFacts));
+        return Status::Other;
+    }
+    if (h.count > MAX_GAMES || bytes.size() != sizeof h + (size_t)h.count * sizeof(GameFacts)) {
+        klog::debug("games", "games cache: {} games, {} bytes, not the size it says, not used", h.count, bytes.size());
+        return Status::Damaged;
     }
     Cache c;
     c.checked_at = h.checked_at;
@@ -98,7 +109,12 @@ bool decode(const std::string& bytes, Cache* out)
     }
     klog::verbose("games", "games cache: {} games decoded", c.games.size());
     *out = std::move(c);
-    return true;
+    return Status::Ok;
+}
+
+bool decode(const std::string& bytes, Cache* out)
+{
+    return decode_status(bytes, out) == Status::Ok;
 }
 
 bool expired(const Cache& cache, int64_t now, uint32_t hos)

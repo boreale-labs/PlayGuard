@@ -27,6 +27,9 @@ bool s_starting = false;
 std::vector<std::function<void(bool)>> s_waiting;
 // Read by the start-up thread after each game: a screen is waiting.
 std::atomic<bool> s_stop{ false };
+// The unreadable cache is told once per run, not at each read.
+std::atomic<bool> s_told_other{ false };
+std::atomic<bool> s_told_damaged{ false };
 
 // `cache` queued for the SD card (ui::write_later runs one write at a time,
 // in the order asked). `keep_verified`: what the integrity check found of a
@@ -66,8 +69,25 @@ bool read(game_cache::Cache* out)
         aurore::Logger::debug("games cache: no file yet");
         return false;
     }
-    if (!game_cache::decode(bytes, &cache)) {
-        aurore::Logger::warning("games cache: {} unreadable ({} bytes), checked again", cache_file(), bytes.size());
+    switch (game_cache::decode_status(bytes, &cache)) {
+    case game_cache::Status::Ok:
+        break;
+    case game_cache::Status::Other:
+        // Another version's file (a rollback, an update): expected, the games
+        // are checked again and this version's file replaces it. Said once.
+        if (!s_told_other.exchange(true))
+            aurore::Logger::info("games cache: {} is from another version of PlayGuard ({} bytes), checked again and replaced", cache_file(),
+                                 bytes.size());
+        else
+            aurore::Logger::debug("games cache: still another version's file ({} bytes)", bytes.size());
+        return false;
+    case game_cache::Status::Damaged:
+        // A real fault, but said once per run: the file is read at several
+        // places and each would repeat it until the next save replaces it.
+        if (!s_told_damaged.exchange(true))
+            aurore::Logger::warning("games cache: {} unreadable ({} bytes), checked again", cache_file(), bytes.size());
+        else
+            aurore::Logger::debug("games cache: still unreadable ({} bytes)", bytes.size());
         return false;
     }
     aurore::Logger::verbose("games cache: read {} game(s), {} bytes", cache.games.size(), bytes.size());
