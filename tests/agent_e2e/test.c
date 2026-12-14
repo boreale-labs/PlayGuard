@@ -14,6 +14,7 @@
 // set (CI sets it).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include <errno.h>
+#include <fcntl.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -84,8 +85,13 @@ static bool start_broker(void)
     g_broker = fork();
     if (g_broker == 0) {
         freopen("/dev/null", "r", stdin);
-        freopen(log, "w", stdout);
-        freopen(log, "w", stderr);
+        // Log created 0600, not freopen's 0666 (CodeQL: world-writable file creation).
+        const int log_fd = open(log, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+        if (log_fd >= 0) {
+            dup2(log_fd, STDOUT_FILENO);
+            dup2(log_fd, STDERR_FILENO);
+            close(log_fd);
+        }
         execlp("mosquitto", "mosquitto", "-p", port, (char *)NULL);
         _exit(127);
     }
