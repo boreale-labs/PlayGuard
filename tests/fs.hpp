@@ -36,7 +36,9 @@ inline bool exists(const std::string& path)
 inline bool write_unreadable(const std::string& path, const std::string& content = "x")
 {
     chmod(path.c_str(), 0644);
-    FILE* f = std::fopen(path.c_str(), "wb");
+    // Created 0600, not fopen's 0666 (CodeQL: world-writable file creation).
+    const int fd = ::open(path.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    FILE* f = fd >= 0 ? ::fdopen(fd, "wb") : nullptr;
     REQUIRE(f != nullptr);
     std::fwrite(content.data(), 1, content.size(), f);
     std::fclose(f);
