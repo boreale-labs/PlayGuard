@@ -96,6 +96,26 @@ void test_file()
     CHECK(!game_cache::decode(other, &back));
     CHECK(back.checked_at == 42);
 
+    // Told apart: another version's layout (a rollback or an update, expected)
+    // is not damage (a fault); `out` untouched either way.
+    using game_cache::Status;
+    CHECK(game_cache::decode_status(bytes, &back) == Status::Ok);
+    back.checked_at = 42;
+    other = bytes;
+    other[4] = 3;   // an older version
+    CHECK(game_cache::decode_status(other, &back) == Status::Other);
+    other[4] = 9;   // a newer one
+    CHECK(game_cache::decode_status(other + "more games than this build knows", &back) == Status::Other);
+    other = bytes;
+    other[8] ^= 1;   // another structure size
+    CHECK(game_cache::decode_status(other.substr(0, other.size() / 2), &back) == Status::Other);
+    CHECK(game_cache::decode_status(bytes.substr(0, bytes.size() - 1), &back) == Status::Damaged);
+    CHECK(game_cache::decode_status("", &back) == Status::Damaged);
+    other = bytes;
+    other[0] = 'X';
+    CHECK(game_cache::decode_status(other, &back) == Status::Damaged);
+    CHECK(back.checked_at == 42);
+
     // Strings without their end: cut at their size; a content count too big: bounded.
     game_cache::Cache bad = fresh_cache();
     std::memset(bad.games[0].name, 'A', sizeof bad.games[0].name);
