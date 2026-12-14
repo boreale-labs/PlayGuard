@@ -2,7 +2,7 @@
 """Points a release pull request's library/aurore at a release of Aurore.
 
 A release pull request (release-please's branch) must follow a release of
-Aurore: the `aurore-pin` job stays red until library/aurore is a vX.Y.Z tag.
+Aurore: the `aurore-pin` job fails (once the pull request is labelled `release-ready`) until library/aurore is a vX.Y.Z tag.
 main may follow a commit of Aurore, so the release pull request starts on one.
 This script, run by .github/workflows/aurore-repin.yml, looks at each open
 release pull request and:
@@ -127,8 +127,8 @@ def main():
                 else "Aurore has no open release pull request: it needs a `feat`/`fix` commit since its last release.")
         comment(repo, pr["number"],
                 f"`{SUBMODULE}` points at `{pin[:12]}`, which no `vX.Y.Z` tag of Aurore contains yet, so the "
-                f"`aurore-pin` check stays red. {hint} Once Aurore is released, the next run of "
-                "`aurore-repin` points the submodule at its tag and the check turns green by itself.", dry)
+                f"`aurore-pin` check would fail once the pull request is labelled `release-ready`. {hint} Once Aurore is released, the next run of "
+                "`aurore-repin` points the submodule at its tag and the check can pass.", dry)
     return 0
 
 
