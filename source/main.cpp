@@ -459,6 +459,7 @@ void shut_down()
     // Network tasks still running (an update check, a sign-in waiting for its
     // code): stopped, and waited for a moment, before what they use goes away.
     // The SD-card writes still queued (ui::write_later) are done first.
+    perf::stop_watch();   // a no-op when the exit event already did it
     http::abort_all();
     ui::finish_background(std::chrono::seconds(3));
     // Threads that outlived their owner's wait (a connection, an address
@@ -715,7 +716,15 @@ int main(int argc, char* argv[])
     playstats_set_cache_root(paths::sd_root().c_str());
     // Aurore joins its task thread before mainLoop() returns: a play-data
     // or icon read running there stops now, not after every game is read.
-    aurore::Application::getExitEvent()->subscribe([]() { playstats_cancel(); });
+    aurore::Application::getExitEvent()->subscribe([]() {
+        playstats_cancel();
+        // The freeze watch (developer mode) reads the UI thread's beat, which
+        // stops with the loop: left running it kept reporting a freeze while
+        // Aurore tore down, and its std::thread was still joinable at the end
+        // of main() (std::terminate), so the exit after an update ended in an
+        // abort instead of handing over to the new .nro.
+        perf::stop_watch();
+    });
 
 #ifndef __SWITCH__
     // Desktop measurement (PLAYGUARD_SIM_STATS=<file>, tools/perf_frames.sh):
