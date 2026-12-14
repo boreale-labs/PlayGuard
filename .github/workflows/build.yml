@@ -215,22 +215,6 @@ jobs:
             echo "Not needed by what this pull request changes: ${skipped#, }." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  # On main, library/aurore may point at a commit of Aurore (the host tests only
-  # warn). A release pull request (release-please's branch) must follow a
-  # release of Aurore: this job runs only for it, so the version can be tried
-  # before it merges, and it stays red until the pin is a vX.Y.Z tag.
-  aurore-pin:
-    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--')
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          submodules: true   # the check also reads the core files that live in boreale-link
-      - name: library/aurore is a release of Aurore
-        run: python3 tools/check_sources.py .
-
   # Fast checks with no toolchain: C service layer unit tests (under
   # AddressSanitizer and UndefinedBehaviorSanitizer) + resources.
   host-tests:

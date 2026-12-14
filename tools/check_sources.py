@@ -15,8 +15,9 @@ Errors:
   release of the app follows a release of Aurore; main may follow a commit).
   Skipped, with a note, when the tags cannot be listed (no network). With
   --allow-unreleased-aurore (the host tests on a pull request) it is a
-  warning, and the `aurore-pin` job, which runs without the flag on release
-  pull requests only, keeps one from merging until the pin is a release.
+  warning, and the `aurore-pin` job (release-pins.yml), which runs without the
+  flag on release pull requests labelled `release-ready` only, keeps one from
+  merging until the pin is a release.
 
 Usage: tools/check_sources.py [--allow-unreleased-aurore] [repo-root]
 """
