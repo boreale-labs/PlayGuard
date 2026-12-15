@@ -334,11 +334,15 @@ endif ()
 # assets. On the Switch Aurore's desktop fonts (Inter, PromptFont's buttons)
 # are dropped too (the system shared font is used); ours stay (resources/font:
 # Cadran's figures).
-# en-GB reuses the English strings, already in British spelling (Aurore looks
-# the locale up verbatim), except the quoted system menu labels, spelt as on a
-# US console ("Synchronize Clock via Internet").
+# en-GB: British English consoles get the English strings, already in British
+# spelling (Aurore looks the locale up verbatim and falls back, string by
+# string, on en-US), except the quoted system menu labels, spelt as on a US
+# console ("Synchronize Clock via Internet"). So en-GB holds no copy of the
+# catalog: only an empty one, because Aurore logs an error for a locale with no
+# folder (and a folder needs a file to exist in the RomFS).
 set(AURORE_RESOURCES ${AURORE_LIBRARY}/../resources)
 set(MERGED_RESOURCES ${CMAKE_BINARY_DIR}/resources)
+file(WRITE ${CMAKE_BINARY_DIR}/en-GB-playguard.json "{}\n")
 set(ASSEMBLE_RESOURCES
     COMMAND ${CMAKE_COMMAND} -E remove_directory ${MERGED_RESOURCES}
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${AURORE_RESOURCES} ${MERGED_RESOURCES}
@@ -350,7 +354,8 @@ set(ASSEMBLE_RESOURCES
     # The kit's own strings (kit.json of every language), then ours on top.
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../resources ${MERGED_RESOURCES}
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_RESOURCES} ${MERGED_RESOURCES}
-    COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_RESOURCES}/i18n/en-US ${MERGED_RESOURCES}/i18n/en-GB
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/i18n/en-GB
+    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/en-GB-playguard.json ${MERGED_RESOURCES}/i18n/en-GB/playguard.json
     # About shows the latest releases from it (util/changelog.cpp).
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/CHANGELOG.md ${MERGED_RESOURCES}/CHANGELOG.md
     # ... and the highlights of the running version from its summary
@@ -419,10 +424,21 @@ if (PLATFORM_SWITCH)
         COMMAND ${PLAYGUARD_MAKE} --no-print-directory -C ${CMAKE_CURRENT_SOURCE_DIR}/gate
         BYPRODUCTS ${GATE_NRO}
         COMMENT "Building the forwarders' PIN gate")
+    # The .nro is not compressed: the catalogs (indented in the sources) go
+    # into its RomFS minified (tools/minify_catalogs.py, on the assembled
+    # copy). Without Python the build goes on with the readable ones.
+    find_program(PLAYGUARD_PYTHON NAMES python3 python)
+    if (PLAYGUARD_PYTHON)
+        set(MINIFY_CATALOGS COMMAND ${PLAYGUARD_PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/tools/minify_catalogs.py ${MERGED_RESOURCES})
+    else ()
+        message(WARNING "No Python: the catalogs go into the .nro's RomFS as they are (about 0.5 MB larger)")
+        set(MINIFY_CATALOGS)
+    endif ()
     add_custom_target(${PROJECT_NAME}.nro ALL DEPENDS ${PROJECT_NAME} playguard_forwarder playguard_gate
         COMMAND ${NX_NACPTOOL_EXE} --create "PlayGuard" "${PROJECT_AUTHOR}"
                 "${APP_VERSION}" ${PROJECT_NAME}.nacp --titleid=${PROJECT_TITLEID}
         ${ASSEMBLE_RESOURCES}
+        ${MINIFY_CATALOGS}
         COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/forwarder
         COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.nso ${MERGED_RESOURCES}/forwarder/main
         COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.npdm ${MERGED_RESOURCES}/forwarder/main.npdm
