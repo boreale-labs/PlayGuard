@@ -49,6 +49,10 @@ void write_catalogs()
     write("i18n/en-US/main.json", R"({"hello": "Hello", "games": "{} games", "only_en": "English"})");
     write("i18n/fr/main.json", R"({"hello": "Bonjour", "games": "{} jeux"})");
     write("i18n/de/main.json", R"({"hello": "Hallo"})");
+    // en-GB as the .nro carries it: an empty catalog (CMakeLists.txt), the strings come from en-US.
+    write("i18n/en-GB/main.json", "{}\n");
+    // A catalog minified for the .nro (tools/minify_catalogs.py) reads as the indented one.
+    write("i18n/es/main.json", R"({"hello":"Hola","games":"{} juegos"})");
 }
 
 void test_lookups()
@@ -65,6 +69,16 @@ void test_lookups()
 
     aurore::loadTranslations(aurore::LOCALE_DEFAULT);
     CHECK("main/hello"_i18n == "Hello");
+
+    aurore::loadTranslations("en-GB");  // British English: the English strings, no copy of them
+    CHECK("main/hello"_i18n == "Hello");
+    CHECK(aurore::getStr("main/games", 4) == "4 games");
+    CHECK("main/only_en"_i18n == "English");
+
+    aurore::loadTranslations("es");
+    CHECK("main/hello"_i18n == "Hola");
+    CHECK(aurore::getStr("main/games", 2) == "2 juegos");
+    CHECK("main/only_en"_i18n == "English");
 
     aurore::loadTranslations("xx");  // no such folder: English
     CHECK("main/hello"_i18n == "Hello");
