@@ -206,6 +206,12 @@ if (PLAYGUARD_WERROR)
     list(APPEND PLAYGUARD_WARNINGS -Werror)
 endif ()
 target_compile_options(${PROJECT_NAME} PRIVATE ${PLAYGUARD_WARNINGS})
+if (PLATFORM_SWITCH)
+    # PlayGuard's own C++ (screens, flows, utilities: about 7 MB of the .nro's
+    # 12 MB of code) is not CPU-bound: -Os instead of devkitPro's -O2 makes it
+    # smaller. Aurore (drawing, layout) and the libraries keep -O2.
+    target_compile_options(${PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Os>)
+endif ()
 set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/extern/qrcodegen/qrcodegen.cpp PROPERTIES COMPILE_OPTIONS "-w")
 set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/stb_image_write.c PROPERTIES COMPILE_OPTIONS "-w")
 set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/pg_stb.c PROPERTIES COMPILE_OPTIONS "-w")
