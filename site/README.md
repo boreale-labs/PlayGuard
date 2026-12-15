@@ -142,6 +142,16 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   screenshots stay in `/simulator/shots/`, which pull requests compare with.
   The rule for both: `<section>/` what the latest release does,
   `<section>/dev/` main, `<section>/<version>/` that version.
+- **A release reaches the site by itself, or the run says it did not**:
+  `web.yml` waits (10 minutes at most) for the tag of the version in
+  `.release-please-manifest.json` before it builds main, and fails without
+  it: release-please creates the tag a moment after the merge, and a build
+  that did not see it kept the previous release's documentation (1.4.0,
+  2026-12-15). `pages.yml` publishes a release only when the site has
+  `docs/<tag>/`, attaches its simulator (also by hand, and from the release
+  job's run), and ends by checking that the latest published release is the
+  one the site shows (`docs/<tag>/`, `simulator/releases.json`): if not, it
+  starts one web run (`auto`) and fails, so the lateness shows in red.
 - **Each open pull request's preview** in `/pr-<number>/`: its website and
   its simulator, linked in a comment on the pull request.
 

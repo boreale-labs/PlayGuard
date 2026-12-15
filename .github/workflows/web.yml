@@ -125,6 +125,24 @@ jobs:
             echo "BUILD_SIMULATOR=$build"
             echo "TAKE_SCREENS=$screens"
           } | tee -a "$GITHUB_ENV"
+      # A release's site needs its tag: the docs of the latest release are made
+      # out of it. release-please creates the tag a moment after the merge, and
+      # a build starting at once did not see it (v1.4.0, 2026-12-15: a site
+      # still on 1.3.0 for hours). On main, the manifest's version must be a tag
+      # of the history built from, or the build stops here, loudly.
+      - name: The tag of the version main is at
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')
+          for i in $(seq 1 20); do
+            git fetch -q --no-recurse-submodules --filter=blob:none origin '+refs/tags/*:refs/tags/*' || true
+            if git rev-parse -q --verify "refs/tags/v$version^{commit}" > /dev/null; then
+              echo "v$version is there."; exit 0
+            fi
+            echo "v$version is not there yet ($i/20)"; sleep 30
+          done
+          echo "::error::the manifest says $version but the tag v$version does not exist: the site would keep the previous release's documentation"
+          exit 1
       # Emscripten's cache: its system libraries and ports (SDL3, zlib), built
       # for threads and exceptions on first use, which takes minutes. A hit is
       # not saved again: the key names the ports it holds.
@@ -271,7 +289,9 @@ jobs:
       - name: The screenshots, preview images and tours in each language
         if: env.TAKE_SCREENS == '1'
         run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          npm install --no-save --no-package-lock --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION" \
+            || { echo "::warning::playwright@$PLAYWRIGHT_VERSION is not on npm (PyPI has it): its minor's newest npm patch instead"; \
+                 npm install --no-save --no-package-lock --no-audit --no-fund "playwright@~${PLAYWRIGHT_VERSION%.*}.0"; }
           npx playwright install chromium
           sudo apt-get install -y -q --no-install-recommends ffmpeg
           version=$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')
@@ -290,7 +310,9 @@ jobs:
             find shots -maxdepth 1 -type f -delete
           else
             # No artifact of main's: the published site's screenshots and tours.
-            npm install --no-save --no-package-lock --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+            npm install --no-save --no-package-lock --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION" \
+            || { echo "::warning::playwright@$PLAYWRIGHT_VERSION is not on npm (PyPI has it): its minor's newest npm patch instead"; \
+                 npm install --no-save --no-package-lock --no-audit --no-fund "playwright@~${PLAYWRIGHT_VERSION%.*}.0"; }
             SITE_SCREENSHOTS_FROM="$MAIN_SITE" node tools/site_screenshots.mjs build-web/simulator shots
             for lang in fr fr-CA de es es-419 it nl pt pt-BR ru ja ko zh-Hans zh-Hant; do
               [ -d "shots/$lang" ] || continue
