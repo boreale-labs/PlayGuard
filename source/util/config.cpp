@@ -373,6 +373,9 @@ static void load_shared()
     read_int(j, "export_format", c.export_format);
     read_int(j, "backup_keep", c.backup_keep);
     read_int(j, "logs_keep", c.logs_keep);
+    read_string(j, "log_level", c.log_level);   // Preferences › Logs: the journal's level and rotation
+    read_int(j, "log_max_kb", c.log_max_kb);
+    read_int(j, "log_keep_files", c.log_keep_files);
     read_int(j, "logs_keep_days", c.logs_keep_days);
     read_int(j, "logs_keep_mb", c.logs_keep_mb);
     read_bool(j, "clock_check", c.clock_check);
@@ -534,6 +537,9 @@ bool snapshot(Snapshot& snap)
     j["export_format"]   = s_config.export_format;
     j["backup_keep"]     = s_config.backup_keep;
     j["logs_keep"]       = s_config.logs_keep;
+    j["log_level"]       = s_config.log_level;
+    j["log_max_kb"]      = s_config.log_max_kb;
+    j["log_keep_files"]  = s_config.log_keep_files;
     j["logs_keep_days"]  = s_config.logs_keep_days;
     j["logs_keep_mb"]    = s_config.logs_keep_mb;
     j["clock_check"] = s_config.clock_check;
