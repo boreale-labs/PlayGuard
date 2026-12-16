@@ -1348,6 +1348,30 @@ def steps(a, b):
     return tabs.index(b) - tabs.index(a)
 
 
+FREEZE_LIMIT_MS = 250   # the kit's watch (perf::start_watch default), told in the line itself
+
+
+def check_freezes():
+    """Fails when the app's exit line, "perf: freezes: N longest_ms: X limit_ms: Y"
+    (kit perf::freeze_summary), counts a freeze of Y ms or more outside the
+    loading scene. The watch runs in developer mode only: a scenario without it
+    says limit_ms 0 (or no line) and is not checked."""
+    text = open(os.path.join(OUT, "app.log"), errors="replace").read()
+    found = re.findall(r"perf: freezes: (\d+) longest_ms: (\d+) limit_ms: (\d+)", text)
+    if not found:
+        print("freeze check: no summary line (the app did not exit by itself, or developer mode is off)")
+        return
+    count, longest, limit = map(int, found[-1])
+    if limit == 0:
+        print("freeze check: skipped (developer mode off, no freeze watch)")
+        return
+    print(f"freeze check: {count} freeze(s) of {limit} ms or more, longest {longest} ms")
+    if count > 0:
+        freezes = [l.strip() for l in text.splitlines() if "[counted]" in l]
+        fail(f"{count} UI freeze(s) of {limit} ms or more outside the loading scene (longest {longest} ms): "
+             + " | ".join(freezes[:5]))
+
+
 def finish(check=None):
     """Stops the app, then runs `check` (on its complete log)."""
     import signal
@@ -1360,6 +1384,7 @@ def finish(check=None):
         pass
     if check:
         check()
+    check_freezes()
     contact_sheet()
     print("desktop smoke test passed:", OUT)
     sys.exit(0)
