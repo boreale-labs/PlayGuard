@@ -193,8 +193,8 @@ rescue_FLAGS := -std=c11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 gate_screen_SRC   := source/core/gate_screen.c source/core/gate_text.c extern/stb/pg_stb.c tests/gate_screen/test.c
 gate_screen_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem library/aurore/library/include
 gate_screen_LIBS  := -lm
-rescue_page_SRC   := source/util/rescue_page.cpp extern/qrcodegen/qrcodegen.cpp tests/rescue_page/test.cpp
-rescue_page_FLAGS := $(TEST_CXXFLAGS) -Isource -isystem extern/qrcodegen
+rescue_page_SRC   := source/util/rescue_page.cpp library/aurore/library/lib/extern/qrcodegen/qrcodegen.cpp tests/rescue_page/test.cpp
+rescue_page_FLAGS := $(TEST_CXXFLAGS) -Isource -isystem library/aurore/library/include/aurore/extern/qrcodegen
 gate_SRC   := source/core/gate.c tests/gate/test.c
 gate_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 core_log_SRC   := tests/core_log/test.c
