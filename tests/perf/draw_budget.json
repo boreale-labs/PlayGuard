@@ -2,16 +2,16 @@
   "schema": 1,
   "screens": {
     "today": {
-      "draw_calls": 1632,
-      "triangles": 27843
+      "draw_calls": 497,
+      "triangles": 14795
     },
     "games": {
-      "draw_calls": 1761,
-      "triangles": 32101
+      "draw_calls": 626,
+      "triangles": 19059
     },
     "console": {
-      "draw_calls": 1616,
-      "triangles": 26844
+      "draw_calls": 481,
+      "triangles": 13804
     }
   }
 }
