@@ -932,6 +932,8 @@ if ROLLBACK:
 # Check for updates every day is on by default now; the scenarios keep the checks
 # to the ones they ask for (a config file that says update_daily still wins).
 env.setdefault("PLAYGUARD_SIM_NO_DAILY", "1")
+# The kit's freeze watch runs in every scenario, developer mode or not (check_freezes).
+env.setdefault("PLAYGUARD_SIM_FREEZE_WATCH", "1")
 log = open(os.path.join(OUT, "app.log"), "w")
 def have(tool):
     return subprocess.run(["which", tool], capture_output=True).returncode == 0
@@ -1355,8 +1357,14 @@ def check_freezes():
     """Fails when the app's exit line, "perf: freezes: N longest_ms: X limit_ms: Y"
     (kit perf::freeze_summary), counts a freeze of Y ms or more outside the
     loading scene. The watch runs in developer mode only: a scenario without it
-    says limit_ms 0 (or no line) and is not checked."""
-    text = open(os.path.join(OUT, "app.log"), errors="replace").read()
+    says limit_ms 0 (or no line) and is not checked (the scenarios set
+    PLAYGUARD_SIM_FREEZE_WATCH=1, so the watch runs in all of them)."""
+    # The app is still leaving when its launcher has gone: wait for its line.
+    for _ in range(40):
+        text = open(os.path.join(OUT, "app.log"), errors="replace").read()
+        if "perf: freezes:" in text:
+            break
+        time.sleep(0.25)
     found = re.findall(r"perf: freezes: (\d+) longest_ms: (\d+) limit_ms: (\d+)", text)
     if not found:
         print("freeze check: no summary line (the app did not exit by itself, or developer mode is off)")
