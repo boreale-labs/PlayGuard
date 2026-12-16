@@ -723,6 +723,9 @@ int main(int argc, char* argv[])
         // Aurore tore down, and its std::thread was still joinable at the end
         // of main() (std::terminate), so the exit after an update ended in an
         // abort instead of handing over to the new .nro.
+        // The line tools/desktop_smoke.py reads: it fails a run with a freeze
+        // (developer mode only: without the watch the limit is 0).
+        aurore::Logger::info("perf: {}", perf::freeze_summary());
         perf::stop_watch();
     });
 

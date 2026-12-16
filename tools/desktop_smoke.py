@@ -241,7 +241,7 @@ if GATE:
 if DEVBUILD:
     # The pull requests by number (Y on the builds' screen; the keyboard has no Y).
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
-    json.dump({"schema": 1, "dev_builds_order": "number"}, open(config_file, "w"))
+    json.dump({"schema": 1, "dev_builds_order": "number", "dev_mode": True, "log_level": "verbose"}, open(config_file, "w"))
 if not SCENARIO or GAMES:
     # Console › Check the installed games opens on covers by default; this run drives its list.
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
@@ -932,6 +932,8 @@ if ROLLBACK:
 # Check for updates every day is on by default now; the scenarios keep the checks
 # to the ones they ask for (a config file that says update_daily still wins).
 env.setdefault("PLAYGUARD_SIM_NO_DAILY", "1")
+# The kit's freeze watch runs in every scenario, developer mode or not (check_freezes).
+env.setdefault("PLAYGUARD_SIM_FREEZE_WATCH", "1")
 log = open(os.path.join(OUT, "app.log"), "w")
 def have(tool):
     return subprocess.run(["which", tool], capture_output=True).returncode == 0
@@ -1348,6 +1350,66 @@ def steps(a, b):
     return tabs.index(b) - tabs.index(a)
 
 
+FREEZE_LIMIT_MS = 250   # the kit's watch (perf::start_watch default), told in the line itself
+
+
+def check_freezes():
+    """Fails when the app's exit line, "perf: freezes: N longest_ms: X limit_ms: Y"
+    (kit perf::freeze_summary), counts a freeze of Y ms or more outside the
+    loading scene. The watch runs in developer mode only: a scenario without it
+    says limit_ms 0 (or no line) and is not checked (the scenarios set
+    PLAYGUARD_SIM_FREEZE_WATCH=1, so the watch runs in all of them)."""
+    # The app is still leaving when its launcher has gone: wait for its line.
+    for _ in range(40):
+        text = open(os.path.join(OUT, "app.log"), errors="replace").read()
+        if "perf: freezes:" in text:
+            break
+        time.sleep(0.25)
+    found = re.findall(r"perf: freezes: (\d+) longest_ms: (\d+) limit_ms: (\d+)", text)
+    if not found:
+        print("freeze check: no summary line (the app did not exit by itself, or developer mode is off)")
+        return
+    count, longest, limit = map(int, found[-1])
+    if limit == 0:
+        print("freeze check: skipped (developer mode off, no freeze watch)")
+        return
+    print(f"freeze check: {count} freeze(s) of {limit} ms or more, longest {longest} ms")
+    if count > 0:
+        freezes = [l.strip() for l in text.splitlines() if "[counted]" in l]
+        fail(f"{count} UI freeze(s) of {limit} ms or more outside the loading scene (longest {longest} ms): "
+             + " | ".join(freezes[:5]))
+
+
+# What a scenario's journal may cost (kit session_log: the "journal cost" Debug
+# line, written at exit when the journal takes Debug). Measured at Verbose in
+# developer mode, then about 4 times the figure for lines and 6 times for
+# writes: a change that logs far more, or writes the SD card far more often,
+# fails here instead of on a console. A scenario without Debug is not checked.
+JOURNAL_BUDGET = {"devbuild": (4000, 400)}   # scenario: (lines, writes)
+JOURNAL_OVER_16_MS = 5                       # writes longer than a frame; a runner's disk may stall now and then
+
+
+def check_journal_cost():
+    """Fails when the journal's last "journal cost" line is over the scenario's budget."""
+    budget = JOURNAL_BUDGET.get(SCENARIO or "smoke")
+    if not budget:
+        return
+    sessions = glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt"))
+    text = open(max(sessions), errors="replace").read() if sessions else ""
+    m = re.findall(r"journal cost: (\d+) lines .*? (\d+) bytes in (\d+) writes \(total [\d.]+ ms, longest ([\d.]+) ms, (\d+) over 16 ms\)", text)
+    if not m:
+        fail("the journal has no 'journal cost' line (is the level Debug or Verbose, and did the app exit by itself?)")
+    lines, size, writes, longest, over = int(m[-1][0]), int(m[-1][1]), int(m[-1][2]), float(m[-1][3]), int(m[-1][4])
+    print(f"journal cost: {lines} lines, {size} bytes, {writes} writes, longest {longest} ms, {over} over 16 ms "
+          f"(budget {budget[0]} lines, {budget[1]} writes, {JOURNAL_OVER_16_MS} over 16 ms)")
+    if lines > budget[0]:
+        fail(f"the journal took {lines} lines, over the budget of {budget[0]}")
+    if writes > budget[1]:
+        fail(f"the journal wrote the SD card {writes} times, over the budget of {budget[1]}")
+    if over > JOURNAL_OVER_16_MS:
+        fail(f"{over} journal writes took more than 16 ms (budget {JOURNAL_OVER_16_MS})")
+
+
 def finish(check=None):
     """Stops the app, then runs `check` (on its complete log)."""
     import signal
@@ -1360,6 +1422,8 @@ def finish(check=None):
         pass
     if check:
         check()
+    check_freezes()
+    check_journal_cost()
     contact_sheet()
     print("desktop smoke test passed:", OUT)
     sys.exit(0)
