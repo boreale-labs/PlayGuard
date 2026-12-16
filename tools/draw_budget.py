@@ -20,6 +20,11 @@ more line must not need an update of the reference). A counter that went
 down by as much is reported, not failed: run with --update and commit the file
 so the new, lower figure is the one the next pull request is held to.
 
+Screens that all measure the same are not screens: it means the keys did not
+reach them (a banner or dialog took the focus, the first reference was drawn
+that way: three times 1 632 calls, the update screen). The tool stops, in the
+comparison and in --update, instead of holding the app to the wrong screen.
+
 The reference carries `schema` (docs/contributing/formats.md): a reference
 written by a newer version of this tool is not compared (an error that says
 so), and one that lacks a screen asks for --update.
@@ -96,6 +101,10 @@ def main():
     got = {n: measure(n, SCREENS[n]) for n in names}
     for n in names:
         print(f"{n:8} {got[n]['draw_calls']:5} draw calls {got[n]['triangles']:7} triangles")
+
+    if len(names) > 1 and len({tuple(got[n].items()) for n in names}) == 1:
+        sys.exit("every screen measures the same: the keys did not reach them (a banner or dialog "
+                 "has the focus?). Look at build-desktop/perf/budget-*/shot.png")
 
     if args.update:
         doc = {"schema": SCHEMA, "screens": {}}
