@@ -12,7 +12,8 @@ tools/perf_frames.sh (PLAYGUARD_SIM_STATS): they depend on what the screen
 draws, not on how fast the machine is, so a pull request that makes a screen
 draw more fails here whatever the runner. Every frame is drawn
 (PERF_REDRAW=false) and the figure of a screen is the median of its steady
-state, the last 4 s.
+state, the last 4 s. The festive decor of boreale-kit (it follows the date) is left out: its
+cost is measured apart, with tools/perf_frames.sh, and held down in boreale-kit.
 
 A screen fails when a counter goes over its reference by more than the
 tolerance (TOLERANCE of it, at least SLACK counts: a label that wraps one
@@ -55,7 +56,10 @@ SCREENS = {
 def measure(name, keys):
     """The median draw calls and triangles per frame of one screen."""
     out = os.path.join(ROOT, "build-desktop", "perf", f"budget-{name}")
-    env = dict(os.environ, PERF_REDRAW="false", PERF_KEYS=keys)
+    # The festive decor (boreale-kit) follows the date of the day: left out (the
+    # simulator's PLAYGUARD_SIM_NO_FESTIVE), so that the figures are the screen's own in any
+    # month: a reference taken in December would let 270 more calls through the rest of the year.
+    env = dict(os.environ, PERF_REDRAW="false", PERF_KEYS=keys, PLAYGUARD_SIM_NO_FESTIVE="1")
     p = subprocess.run([os.path.join(ROOT, "tools", "perf_frames.sh"), f"budget-{name}"],
                        env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     rows = []
