@@ -173,8 +173,6 @@ endif ()
 file(GLOB BOREALE_LINK_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-link/source/*.c)
 list(APPEND PLAYGUARD_SRC ${BOREALE_LINK_SRC})
 
-# QR codes of the funding links in About (MIT, vendored: extern/qrcodegen).
-list(APPEND PLAYGUARD_SRC ${CMAKE_CURRENT_SOURCE_DIR}/extern/qrcodegen/qrcodegen.cpp)
 # JPEG writing for the NRO forwarders' icons (public domain, vendored: extern/stb).
 list(APPEND PLAYGUARD_SRC ${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/stb_image_write.c)
 # Fonts and JPEGs for the PIN gate's screen (core/gate_screen.c), on the console.
@@ -189,14 +187,14 @@ if (PLATFORM_SWITCH)
     # The console's CPU has the ARMv8 crypto extensions (util/crypto_hw): that one file asks for them, whatever the toolchain's default.
     set_source_files_properties(${BOREALE_KIT}/util/crypto_hw.cpp PROPERTIES COMPILE_OPTIONS "-march=armv8-a+crc+crypto")
 endif ()
-target_include_directories(${PROJECT_NAME} PRIVATE source library/boreale-kit/source library/boreale-link/source library/boreale-link/modules/playguard library/boreale-link/modules/playguard/core extern/qrcodegen extern/stb)
+target_include_directories(${PROJECT_NAME} PRIVATE source library/boreale-kit/source library/boreale-link/source library/boreale-link/modules/playguard library/boreale-link/modules/playguard/core extern/stb)
 if (NOT PLATFORM_SWITCH)
     target_include_directories(${PROJECT_NAME} PRIVATE library/boreale-link/modules/playguard/sync library/boreale-link/agent/source)
 endif ()
 # -ffunction-sections / -fdata-sections come from Aurore (PUBLIC) and
 # --gc-sections from libnx's switch.specs.
 # Warnings on PlayGuard's own sources (not Aurore, not the vendored
-# qrcodegen and stb); CI turns them into errors with -DPLAYGUARD_WERROR=ON.
+# stb); CI turns them into errors with -DPLAYGUARD_WERROR=ON.
 option(PLAYGUARD_WERROR "Treat PlayGuard's compiler warnings as errors" OFF)
 # Also a switch case falling into the next unmarked, a class with virtual
 # functions whose destructor is not virtual (C++ only), and a name that hides
@@ -212,7 +210,6 @@ if (PLATFORM_SWITCH)
     # smaller. Aurore (drawing, layout) and the libraries keep -O2.
     target_compile_options(${PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Os>)
 endif ()
-set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/extern/qrcodegen/qrcodegen.cpp PROPERTIES COMPILE_OPTIONS "-w")
 set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/stb_image_write.c PROPERTIES COMPILE_OPTIONS "-w")
 set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/pg_stb.c PROPERTIES COMPILE_OPTIONS "-w")
 # The commit built (at configure time): development builds are told apart by
@@ -277,7 +274,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE Aurore::aurore ${APP_PLATFORM_LIB}
 # about half the time. The Switch and the web keep compiling as before (their
 # toolchains, and the release's reproducibility check, are left alone); a
 # file that forgets an #include the header gives the desktop fails there.
-# qrcodegen is not ours (-w).
 if (PLATFORM_DESKTOP AND NOT PLAYGUARD_WEB AND NOT CMAKE_VERSION VERSION_LESS 3.16)
     target_precompile_headers(${PROJECT_NAME} PRIVATE
         "$<$<COMPILE_LANGUAGE:CXX>:<aurore.hpp$<ANGLE-R>>"
@@ -288,8 +284,6 @@ if (PLATFORM_DESKTOP AND NOT PLAYGUARD_WEB AND NOT CMAKE_VERSION VERSION_LESS 3.
         "$<$<COMPILE_LANGUAGE:CXX>:<memory$<ANGLE-R>>"
         "$<$<COMPILE_LANGUAGE:CXX>:<string$<ANGLE-R>>"
         "$<$<COMPILE_LANGUAGE:CXX>:<vector$<ANGLE-R>>")
-    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/extern/qrcodegen/qrcodegen.cpp
-                                PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 endif ()
 # Aurore's headers as system headers: their warnings are not PlayGuard's.
 get_target_property(AURORE_INCLUDES Aurore::aurore INTERFACE_INCLUDE_DIRECTORIES)
