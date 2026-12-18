@@ -7,6 +7,7 @@
 
 **已在主機上測試**——PlayGuard 曾在以下環境執行：
 
+- **韌體 23.6.0**——Atmosphère 1.12.x
 - **韌體 23.0.1**——Atmosphère 1.12.1
 - **韌體 22.0.0、22.1.0、22.5.0**——Atmosphère 1.11.x
 - hbmenu、sphaira 和 Homebrew App Store

@@ -7,6 +7,7 @@
 
 **Проверено на консоли** — PlayGuard запускали на:
 
+- **Прошивка 23.6.0** — Atmosphère 1.12.x
 - **Прошивка 23.0.1** — Atmosphère 1.12.1
 - **Прошивка 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira и Homebrew App Store

@@ -7,6 +7,7 @@ Firmware, Atmosphère e launchers suportados, emuMMC e sysMMC, e como o PlayGuar
 
 **Testado numa consola** — o PlayGuard foi executado nestes:
 
+- **Firmware 23.6.0** — Atmosphère 1.12.x
 - **Firmware 23.0.1** — Atmosphère 1.12.1
 - **Firmware 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira e a Homebrew App Store

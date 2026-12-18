@@ -6,7 +6,7 @@ Van de SD-kaart tot een console die voor je kind is ingesteld, in ongeveer tien 
 ## Voordat je begint
 
 - **Een console met Atmosphère.** PlayGuard stuurt het eigen ouderlijk toezicht van de console aan via een afgeschermde dienst: het heeft custom firmware nodig. Niet gemod? Dan kan het niet helpen ([problemen oplossen](troubleshooting.md#console-niet-gemod)).
-- **Een ondersteunde firmware.** 21.0.0 tot 23.0.1 voor alle functies; oudere: alles behalve de speeltijdtimer; een nieuwere opent alleen-lezen tot een release hem ondersteunt ([compatibiliteit](compatibility.md)).
+- **Een ondersteunde firmware.** 21.0.0 tot 23.6.0 voor alle functies; oudere: alles behalve de speeltijdtimer; een nieuwere opent alleen-lezen tot een release hem ondersteunt ([compatibiliteit](compatibility.md)).
 - **Eén limiet voor de hele console.** De speeltijdtimer is die van de console: hij is dezelfde voor elke gebruiker. Voor verschillende limieten per kind heb je een ander hulpmiddel nodig ([waarom](compatibility.md#playguard-of-een-vervangende-sysmodule)).
 
 Wil je eerst rondkijken? [Probeer PlayGuard in je browser](https://guard.boreale.dev/simulator/?not_set_up=1&utm_source=github&utm_medium=docs), met een gesimuleerde console bij zijn eerste start.

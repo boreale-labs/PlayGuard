@@ -81,7 +81,7 @@ The real app, against a simulated console, in your browser:
 > [!TIP]
 > Still linked to the companion app? Use *Security › Unlink the companion app*, or its next sync overwrites what you set.
 
-**Compatibility:** tested on firmware 22.0.0, 22.1.0, 22.5.0 and 23.0.1 (Atmosphère 1.11–1.12); 23.0.0 and 21.x should work, untested; older firmware, everything but the play timer. Details: [compatibility](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme). **No Switch 2.**
+**Compatibility:** tested on firmware 22.0.0, 22.1.0, 22.5.0, 23.0.1 and 23.6.0 (Atmosphère 1.11–1.12); 23.0.0 and 21.x should work, untested; older firmware, everything but the play timer. Details: [compatibility](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme). **No Switch 2.**
 
 **Replacement HOME menu:** [SwitchU](https://github.com/PoloNX/SwitchU) honours PlayGuard's limits from its version 1.4.2 ([details](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme#replacement-home-menus)).
 

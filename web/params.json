@@ -17,7 +17,7 @@
   {"name": "not_counting", "live": true, "group": "parental", "type": "bool"},
   {"name": "unpaired", "group": "parental", "type": "bool"},
   {"name": "left_min", "group": "parental", "type": "number", "min": 0},
-  {"name": "fw", "group": "console", "type": "text", "placeholder": "23.0.1", "suggestions": ["20.5.0", "21.0.0", "22.5.0", "23.0.1", "24.0.0"]},
+  {"name": "fw", "group": "console", "type": "text", "placeholder": "23.0.1", "suggestions": ["20.5.0", "21.0.0", "22.5.0", "23.0.1", "23.6.0", "24.0.0"]},
   {"name": "no_cfw", "group": "console", "type": "bool"},
   {"name": "emummc", "group": "console", "type": "bool"},
   {"name": "blank", "group": "console", "type": "bool"},

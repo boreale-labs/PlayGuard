@@ -7,6 +7,7 @@
 
 **已在主机上测试**——PlayGuard 在以下环境中运行过：
 
+- **系统版本 23.6.0**——Atmosphère 1.12.x
 - **系统版本 23.0.1**——Atmosphère 1.12.1
 - **系统版本 22.0.0、22.1.0、22.5.0**——Atmosphère 1.11.x
 - hbmenu、sphaira 和 Homebrew App Store

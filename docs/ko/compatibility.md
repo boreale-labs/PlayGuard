@@ -7,6 +7,7 @@
 
 **실제 본체에서 테스트함** — 다음 환경에서 PlayGuard를 실행해 보았습니다.
 
+- **펌웨어 23.6.0** — Atmosphère 1.12.x
 - **펌웨어 23.0.1** — Atmosphère 1.12.1
 - **펌웨어 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira, Homebrew App Store

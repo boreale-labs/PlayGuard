@@ -6,7 +6,7 @@ De la tarjeta SD a una consola configurada para su hijo, en unos diez minutos, y
 ## Antes de empezar
 
 - **Una consola con Atmosphère.** PlayGuard maneja el control parental de la propia consola a través de un servicio restringido: necesita un firmware personalizado. ¿La consola no está modificada? No puede ayudar ([solución de problemas](troubleshooting.md#consola-sin-modificar)).
-- **Un firmware compatible.** De 21.0.0 a 23.0.1 para todas las funciones; los anteriores, todo menos el temporizador de juego; uno más reciente se abre en solo lectura hasta que una versión sea compatible con él ([compatibilidad](compatibility.md)).
+- **Un firmware compatible.** De 21.0.0 a 23.6.0 para todas las funciones; los anteriores, todo menos el temporizador de juego; uno más reciente se abre en solo lectura hasta que una versión sea compatible con él ([compatibilidad](compatibility.md)).
 - **Un solo límite para toda la consola.** El temporizador de juego es el de la consola: es el mismo para todos los usuarios. Para tener límites distintos para cada niño se necesita otra herramienta ([por qué](compatibility.md#playguard-o-un-sysmodule-de-reemplazo)).
 
 ¿Quiere echar un vistazo primero? [Pruebe PlayGuard en su navegador](https://guard.boreale.dev/simulator/?not_set_up=1&utm_source=github&utm_medium=docs), con una consola simulada en su primer inicio.
