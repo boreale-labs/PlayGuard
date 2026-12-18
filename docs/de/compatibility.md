@@ -7,6 +7,7 @@ Unterstützte Firmware, Atmosphère und Launcher, emuMMC und sysMMC, und wie Pla
 
 **Auf einer Konsole getestet** — PlayGuard lief auf diesen:
 
+- **Firmware 23.6.0** — Atmosphère 1.12.x
 - **Firmware 23.0.1** — Atmosphère 1.12.1
 - **Firmware 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira und der Homebrew App Store

@@ -7,6 +7,7 @@ Firmwares, Atmosphère et lanceurs pris en charge, emuMMC et sysMMC, et la compa
 
 **Testé sur console** — PlayGuard a tourné sur :
 
+- **Firmware 23.6.0** — Atmosphère 1.12.x
 - **Firmware 23.0.1** — Atmosphère 1.12.1
 - **Firmware 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira et le Homebrew App Store

@@ -6,7 +6,7 @@
 ## 開始之前
 
 - **一台執行 Atmosphère 的主機。** PlayGuard 透過一個受限的服務操作主機本身的家長監護：它需要自訂韌體。主機沒有改機？那它幫不上忙（[疑難排解](troubleshooting.md#未改機的主機)）。
-- **支援的韌體。** 21.0.0 到 23.0.1 可以使用所有功能；更早的版本，除了遊玩時間限制以外都可用；更新的版本會以唯讀方式開啟，直到有版本支援它為止（[相容性](compatibility.md)）。
+- **支援的韌體。** 21.0.0 到 23.6.0 可以使用所有功能；更早的版本，除了遊玩時間限制以外都可用；更新的版本會以唯讀方式開啟，直到有版本支援它為止（[相容性](compatibility.md)）。
 - **整台主機一個上限。** 遊玩時間限制是主機的：所有使用者都一樣。每個孩子需要不同的上限，就要用其他工具（[原因](compatibility.md#playguard-還是替代型-sysmodule)）。
 
 想先看看？[在瀏覽器中試用 PlayGuard](https://guard.boreale.dev/simulator/?not_set_up=1&utm_source=github&utm_medium=docs)，對著一台第一次啟動的模擬主機。

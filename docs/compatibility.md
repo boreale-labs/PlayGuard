@@ -6,6 +6,7 @@ Supported firmware, Atmosphère and launchers, emuMMC and sysMMC, and how PlayGu
 
 **Tested on a console** — PlayGuard was run on these:
 
+- **Firmware 23.6.0** — Atmosphère 1.12.x
 - **Firmware 23.0.1** — Atmosphère 1.12.1
 - **Firmware 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira and the Homebrew App Store

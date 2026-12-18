@@ -7,6 +7,7 @@
 
 **本体で確認済み** — PlayGuard は次の環境で動かしました。
 
+- **ファームウェア 23.6.0** — Atmosphère 1.12.x
 - **ファームウェア 23.0.1** — Atmosphère 1.12.1
 - **ファームウェア 22.0.0、22.1.0、22.5.0** — Atmosphère 1.11.x
 - hbmenu、sphaira、Homebrew App Store

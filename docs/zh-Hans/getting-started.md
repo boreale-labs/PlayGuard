@@ -6,7 +6,7 @@
 ## 开始之前
 
 - **一台运行 Atmosphère 的主机。** PlayGuard 通过一个受限的服务操作主机自身的家长控制：它需要自制固件。主机没有破解？那它帮不上忙（[故障排除](troubleshooting.md#主机未破解)）。
-- **受支持的系统版本。** 21.0.0 到 23.0.1 可以使用所有功能；更早的版本，除游戏时间计时器外都可用；更新的版本会以只读方式打开，直到有发布版本支持它（[兼容性](compatibility.md)）。
+- **受支持的系统版本。** 21.0.0 到 23.6.0 可以使用所有功能；更早的版本，除游戏时间计时器外都可用；更新的版本会以只读方式打开，直到有发布版本支持它（[兼容性](compatibility.md)）。
 - **整台主机一个限制。** 游戏时间计时器是主机的：对所有用户都一样。想给每个孩子设置不同的限制，需要另一种工具（[原因](compatibility.md#playguard-还是替代型-sysmodule)）。
 
 想先看看？[在浏览器中试用 PlayGuard](https://guard.boreale.dev/simulator/?not_set_up=1&utm_source=github&utm_medium=docs)，对着一台首次启动的模拟主机。
