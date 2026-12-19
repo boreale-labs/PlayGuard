@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.5.0](https://github.com/boreale-labs/PlayGuard/compare/v1.4.0...v1.5.0) (2026-12-19)
+
+
+### 🚀 Features
+
+* **compat:** support firmware 23.6.0 ([#766](https://github.com/boreale-labs/PlayGuard/issues/766)) ([25f08b8](https://github.com/boreale-labs/PlayGuard/commit/25f08b8169e10e4fbe1981ea8e20db45b708be20))
+
+
+### 🐞 Bug Fixes
+
+* **ci:** measure the real screens in the draw budget and tighten its reference ([#759](https://github.com/boreale-labs/PlayGuard/issues/759)) ([00d305e](https://github.com/boreale-labs/PlayGuard/commit/00d305e4ba77083c34c79564660678e5f8a9135d))
+* **site:** wait for the release tag and check the site shows the latest release ([#755](https://github.com/boreale-labs/PlayGuard/issues/755)) ([fb29ffc](https://github.com/boreale-labs/PlayGuard/commit/fb29ffc8726b3d8632c844045cc152bf006eeaa4))
+
+
+### ✨ Polish
+
+* **build:** shrink the .nro by building PlayGuard's own C++ with -Os ([#757](https://github.com/boreale-labs/PlayGuard/issues/757)) ([c172994](https://github.com/boreale-labs/PlayGuard/commit/c1729943b992e3bb2e4d337d328c2f3fe87ccdb6))
+* **build:** shrink the .nro's RomFS with minified catalogs, no en-GB copy and lossless PNGs ([#758](https://github.com/boreale-labs/PlayGuard/issues/758)) ([138c577](https://github.com/boreale-labs/PlayGuard/commit/138c5777ce239ad75acc2633cc61ee55055a3411))
+* **build:** use Aurore's qrcodegen instead of a vendored copy ([#764](https://github.com/boreale-labs/PlayGuard/issues/764)) ([55c3a7a](https://github.com/boreale-labs/PlayGuard/commit/55c3a7a7f5ac13c36d9d8746ec01badb702acbfd))
+* **today:** draw the December garland from bitmaps and hold the draw budget without the decor ([#761](https://github.com/boreale-labs/PlayGuard/issues/761)) ([14daa80](https://github.com/boreale-labs/PlayGuard/commit/14daa80316f208ed4b679448aad387bdb267fbc5))
+
+
+### 🧰 Other
+
+* **deps:** bump Aurore to the Playwright 1.65.2 pin ([#762](https://github.com/boreale-labs/PlayGuard/issues/762)) ([f7ee32d](https://github.com/boreale-labs/PlayGuard/commit/f7ee32da23a2f85d4bd39bbf3b4e65a32f4bd98b))
+* **kit:** take the festive decor's lights from bitmaps ([#763](https://github.com/boreale-labs/PlayGuard/issues/763)) ([7f1560d](https://github.com/boreale-labs/PlayGuard/commit/7f1560d0d819be70a5d172b59d51d1e135bde46b))
+
+
+### 🧪 Tests
+
+* **smoke:** fail the desktop smoke on UI freezes and an over-budget journal ([#760](https://github.com/boreale-labs/PlayGuard/issues/760)) ([7547a8b](https://github.com/boreale-labs/PlayGuard/commit/7547a8bffdb65268b4ce0c7a27cd2bd2bc57056f))
+* **time:** cover a non-UTC console time zone and daylight-saving days ([#767](https://github.com/boreale-labs/PlayGuard/issues/767)) ([008d51d](https://github.com/boreale-labs/PlayGuard/commit/008d51d48cbdb7399801ff5c6fac847c5478cb80))
+
 ## [1.4.0](https://github.com/boreale-labs/PlayGuard/compare/v1.3.0...v1.4.0) (2026-12-15)
 
 
