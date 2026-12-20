@@ -1323,6 +1323,8 @@
     "prefs": {
         "week_start": "A semana começa em",
         "start_child": "Iniciar no ecrã da criança",
+        "section_tabs": "Separadores da barra lateral",
+        "tabs_note": "Hoje e Preferências ficam sempre. Um separador oculto mantém as suas definições, e uma notificação que o abra mostra-o até ao próximo arranque.",
         "section_notices": "Notificações",
         "notices_system": "Versões do Atmosphère, hekate e firmware",
         "notices_summary": "O tempo de jogo da semana",
@@ -1573,7 +1575,8 @@
         "web": "Navegador web",
         "user_page": "Página de utilizador",
         "amiibo": "Definições amiibo",
-        "maintenance": "Modo de manutenção"
+        "maintenance": "Modo de manutenção",
+        "unknown": "Applet do sistema ({})"
     },
     "sync": {
         "title": "Acesso remoto",

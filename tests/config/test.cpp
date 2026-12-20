@@ -292,6 +292,7 @@ static void test_preferences()
     // Defaults.
     config::Config d;
     CHECK(d.start_tab == "dashboard" && d.extra_amounts == std::vector<int>({ 15, 30, 60 }));
+    CHECK(d.hidden_tabs.empty());   // every tab is shown until one is hidden
     CHECK(d.week_start == -1);   // follows the language until chosen
     CHECK(d.activity_period == 1 && d.games_grid && d.check_grid && d.export_format == 0 && d.backup_keep == 0);
     CHECK(d.activity_account == "last" && d.activity_account_last.empty());
@@ -383,6 +384,13 @@ static void test_preferences()
 
     // Anything else goes back to the default: no 7-minute keep, no 999-minute
     // extra time, no tab that does not exist.
+    // Hidden tabs: only the ones that can be, once each, in the sidebar's order; Today and Preferences stay.
+    write_config(R"({"hidden_tabs": ["about", "dashboard", "console", "console", "preferences", "nowhere", 7]})");
+    config::load();
+    CHECK(config::get().hidden_tabs == std::vector<std::string>({ "console", "about" }));
+    write_config(R"({"hidden_tabs": "console"})");
+    config::load();
+    CHECK(config::get().hidden_tabs.empty());   // not a list: none hidden
     write_config(R"({"start_tab": "hidden", "extra_amounts": [15, 30, 999], "activity_period": 9, "effects": "some", "rail": "hidden",
                     "activity_account": "first", "activity_account_last": "0123456789abcdef0123456789abcdef",
                     "export_format": -1, "backup_keep": 7, "update_checked": "yesterday", "dev_builds_order": "size",

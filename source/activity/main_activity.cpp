@@ -12,6 +12,7 @@
 #include <aurore/cadran/view/tab_badge.hpp>
 
 #include "action/agent_update.hpp"
+#include "action/sidebar_logic.hpp"
 #include "action/bundled_modules.hpp"
 #include "action/clock_check.hpp"
 #include "action/data_notice.hpp"
@@ -61,6 +62,82 @@ static void compact_sidebar(aurore::View* tab_frame)
         if (dynamic_cast<aurore::SidebarItem*>(v)) v->setHeight(46);
         else v->setHeight(16);   // a separator: its line is drawn at mid-height
     }
+}
+
+namespace
+{
+MainActivity*            s_live = nullptr;   // the main screen on show, for apply_hidden_tabs()
+std::vector<std::string> s_revealed;         // hidden tabs a link opened: shown until the next change of the setting
+
+// The sidebar's tab at `position` (ui::tab), as its id in config::START_TABS; "" for a separator.
+std::string tab_id_at(int position)
+{
+    int n = 0;
+    for (const char* t : config::START_TABS) {
+        if (ui::tab::of(n++) == position) return t;
+    }
+    return "";
+}
+
+// Shows or hides the sidebar's lines as Preferences › Tabs in the sidebar says
+// (config hidden_tabs, minus the ones a link opened), a separator only while a
+// tab follows it. Items keep their positions (ui::tab): nothing is removed.
+void apply_hidden(aurore::View* tab_frame)
+{
+    auto* sidebar = tab_frame ? dynamic_cast<aurore::Sidebar*>(tab_frame->getView("aurore/tab_frame/sidebar")) : nullptr;
+    aurore::SidebarItem* first = sidebar ? sidebar->getItem(0) : nullptr;
+    aurore::Box* list = first ? first->getParent() : nullptr;
+    if (!list) {
+        klog::warn("main", "sidebar: no list to hide tabs in");
+        return;
+    }
+    const auto& children = list->getChildren();
+    std::vector<sidebar_logic::Entry> entries;
+    std::vector<std::string>          ids;
+    int position = 0;
+    for (aurore::View* v : children) {
+        const bool item = dynamic_cast<aurore::SidebarItem*>(v) != nullptr;
+        const std::string id = item ? tab_id_at(position) : "";
+        const bool hidden = !id.empty() && sidebar_logic::is_hidden(config::get().hidden_tabs, id) && !sidebar_logic::is_hidden(s_revealed, id);
+        entries.push_back({ !item, !hidden });
+        ids.push_back(id);
+        position++;
+    }
+    const std::vector<bool> shown = sidebar_logic::layout(entries);
+    int hidden_count = 0;
+    for (size_t i = 0; i < children.size(); i++) {
+        const bool was = children[i]->getVisibility() == aurore::Visibility::VISIBLE;
+        children[i]->setVisibility(shown[i] ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
+        if (!shown[i]) hidden_count++;
+        if (was != shown[i])
+            klog::verbose("main", "sidebar: line {} ({}) {}", i, ids[i].empty() ? "separator" : ids[i], shown[i] ? "shown" : "hidden");
+    }
+    list->invalidate();
+    klog::debug("main", "sidebar: {} of {} lines hidden (config: {}, opened by a link: {})", hidden_count, children.size(),
+                config::get().hidden_tabs.size(), s_revealed.size());
+}
+
+// A tab a link or the bell opens while it is hidden: shown until the setting
+// changes, rather than a link that goes nowhere.
+void reveal_if_hidden(aurore::View* tab_frame, int position)
+{
+    const std::string id = tab_id_at(position);
+    if (id.empty() || !sidebar_logic::is_hidden(config::get().hidden_tabs, id) || sidebar_logic::is_hidden(s_revealed, id)) return;
+    klog::info("main", "sidebar: '{}' is hidden, shown for this start since something opens it", id);
+    s_revealed.push_back(id);
+    apply_hidden(tab_frame);
+}
+}   // namespace
+
+void MainActivity::apply_hidden_tabs()
+{
+    if (!s_live) {
+        klog::debug("main", "sidebar: no main screen to apply the hidden tabs to");
+        return;
+    }
+    s_revealed.clear();
+    klog::info("main", "sidebar: {} hidden tab(s)", config::get().hidden_tabs.size());
+    apply_hidden(s_live->getView("main_tabs"));
 }
 
 // Quits, but first asks to lock again when parental controls are still
@@ -154,6 +231,9 @@ void MainActivity::onContentAvailable()
     aurore::Logger::info("main screen opened");
     this->update_title();
     compact_sidebar(this->getView("main_tabs"));
+    s_live = this;
+    s_revealed.clear();
+    apply_hidden(this->getView("main_tabs"));
     // The frame after the design boards.
     cadran::style_frame(dynamic_cast<aurore::AppletFrame*>(this->getContentView()), this->getView("main_tabs"));
 
@@ -207,7 +287,9 @@ void MainActivity::onContentAvailable()
     // Preferences › Start on: that tab rather than Today (first, so the
     // questions below keep the focus they take); the one another Boréale
     // homebrew's bell opened PlayGuard at, if any.
-    const std::string start_tab = app::open_route().empty() ? config::get().start_tab : app::open_route();
+    // A hidden tab never starts the app, unless another homebrew's bell asked for it.
+    const std::string start_tab = app::open_route().empty() ? sidebar_logic::start_tab(config::get().start_tab, config::get().hidden_tabs)
+                                                            : app::open_route();
     int start = 0;
     for (const char* t : config::START_TABS) {
         if (start_tab == t) break;
@@ -216,7 +298,10 @@ void MainActivity::onContentAvailable()
     if (start > 0 && start < (int)(sizeof(config::START_TABS) / sizeof(config::START_TABS[0]))) {   // ui::tab::of knows them all
         aurore::sync([this, start]() {
             auto* frame = dynamic_cast<aurore::TabFrame*>(this->getView("main_tabs"));
-            if (frame && ui::on_top(this)) frame->focusTab(ui::tab::of(start));
+            if (frame && ui::on_top(this)) {
+                reveal_if_hidden(frame, ui::tab::of(start));
+                frame->focusTab(ui::tab::of(start));
+            }
         });
     }
 
@@ -382,6 +467,7 @@ void MainActivity::start_steps()
 MainActivity::~MainActivity()
 {
     notices::unlisten(this->notice_listener);
+    if (s_live == this) s_live = nullptr;
     if (aurore::getHintsOptionalOwner() == this->getContentView()) aurore::setHintsOptionalOwner(nullptr);
 }
 
@@ -410,6 +496,7 @@ void MainActivity::open_tab(int position, const std::string& row)
     auto* frame = dynamic_cast<aurore::TabFrame*>(this->getView("main_tabs"));
     if (!frame) return;
     aurore::sync([frame, position, row]() {
+        reveal_if_hidden(frame, position);
         frame->focusTab(position);   // replaces the tab content
         const auto& children = frame->getChildren();
         if (children.size() < 2) return;
