@@ -1327,6 +1327,8 @@
     "prefs": {
         "week_start": "La settimana inizia il",
         "start_child": "Avvia dalla schermata del bambino",
+        "section_tabs": "Schede della barra laterale",
+        "tabs_note": "Oggi e Preferenze restano sempre. Una scheda nascosta mantiene le sue impostazioni, e una notifica che la apre la mostra fino al prossimo avvio.",
         "section_notices": "Notifiche",
         "notices_system": "Versioni di Atmosphère, hekate e firmware",
         "notices_summary": "Il tempo di gioco della settimana",
@@ -1577,7 +1579,8 @@
         "web": "Browser web",
         "user_page": "Pagina utente",
         "amiibo": "Impostazioni amiibo",
-        "maintenance": "Modalità manutenzione"
+        "maintenance": "Modalità manutenzione",
+        "unknown": "Applet di sistema ({})"
     },
     "sync": {
         "title": "Accesso remoto",

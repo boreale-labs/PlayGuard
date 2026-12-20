@@ -1327,6 +1327,8 @@
     "prefs": {
         "week_start": "De week begint op",
         "start_child": "Starten op het kindscherm",
+        "section_tabs": "Tabbladen in de zijbalk",
+        "tabs_note": "Vandaag en Voorkeuren blijven altijd staan. Een verborgen tabblad behoudt zijn instellingen en een melding die het opent, toont het tot de volgende start.",
         "section_notices": "Meldingen",
         "notices_system": "Nieuwe versies van Atmosphère, hekate en firmware",
         "notices_summary": "De speeltijd van de week",
@@ -1577,7 +1579,8 @@
         "web": "Webbrowser",
         "user_page": "Gebruikerspagina",
         "amiibo": "amiibo-instellingen",
-        "maintenance": "Onderhoudsmodus"
+        "maintenance": "Onderhoudsmodus",
+        "unknown": "Systeemapplet ({})"
     },
     "sync": {
         "title": "Toegang op afstand",

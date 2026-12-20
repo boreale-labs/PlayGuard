@@ -1327,6 +1327,8 @@
     "prefs": {
         "week_start": "每週的第一天",
         "start_child": "從孩子畫面啟動",
+        "section_tabs": "側邊欄分頁",
+        "tabs_note": "「今天」和「偏好設定」一律顯示。隱藏的分頁會保留其設定；通知開啟它時，會顯示到下次啟動為止。",
         "section_notices": "通知",
         "notices_system": "Atmosphère、hekate 和韌體的新版本",
         "notices_summary": "本週遊戲時間",
@@ -1577,7 +1579,8 @@
         "web": "網頁瀏覽器",
         "user_page": "使用者頁面",
         "amiibo": "amiibo設定",
-        "maintenance": "維護模式"
+        "maintenance": "維護模式",
+        "unknown": "系統小程式 ({})"
     },
     "sync": {
         "title": "遠端存取",

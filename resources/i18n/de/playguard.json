@@ -1327,6 +1327,8 @@
     "prefs": {
         "week_start": "Die Woche beginnt am",
         "start_child": "Mit dem Kinderbildschirm starten",
+        "section_tabs": "Tabs in der Seitenleiste",
+        "tabs_note": "Heute und Einstellungen bleiben immer sichtbar. Ein ausgeblendeter Tab behält seine Einstellungen, und eine Benachrichtigung, die ihn öffnet, zeigt ihn bis zum nächsten Start.",
         "section_notices": "Benachrichtigungen",
         "notices_system": "Neue Versionen von Atmosphère, hekate und Firmware",
         "notices_summary": "Die Spielzeit der Woche",
@@ -1577,7 +1579,8 @@
         "web": "Webbrowser",
         "user_page": "Nutzerseite",
         "amiibo": "amiibo-Einstellungen",
-        "maintenance": "Wartungsmodus"
+        "maintenance": "Wartungsmodus",
+        "unknown": "Systemanwendung ({})"
     },
     "sync": {
         "title": "Fernzugriff",

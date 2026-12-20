@@ -11,6 +11,8 @@
 #include "activity/log_activity.hpp"
 #include "action/log_prune_flow.hpp"
 #include "action/notices.hpp"
+#include "action/sidebar_logic.hpp"
+#include "activity/main_activity.hpp"
 #include "action/sys_update_flow.hpp"
 #include "ui/play_ui.hpp"
 #include "kit_text.hpp"
@@ -144,6 +146,20 @@ aurore::BooleanCell* notice_toggle(aurore::Box* column, const char* id, const st
         if (then) then();
     });
 }
+
+// A sidebar tab's switch (config hidden_tabs): on, the tab is shown; the change shows at
+// once. The tabs keep their data, and the bell still counts what they hold.
+aurore::BooleanCell* tab_toggle(aurore::Box* column, const char* id, const char* tab)
+{
+    const std::string name = tab;
+    return toggle(column, id, tab_name(name), !sidebar_logic::is_hidden(config::get().hidden_tabs, name), [name](bool shown) {
+        klog::info("tab", "prefs: sidebar tab '{}' {}", name, shown ? "shown" : "hidden");
+        config::get().hidden_tabs = sidebar_logic::set_hidden(config::get().hidden_tabs, name, !shown);
+        klog::debug("tab", "prefs: {} tab(s) hidden", config::get().hidden_tabs.size());
+        ui::save_config();
+        MainActivity::apply_hidden_tabs();
+    });
+}
 }   // namespace
 
 PreferencesTab::PreferencesTab()
@@ -190,6 +206,25 @@ PreferencesTab::PreferencesTab()
     rows.add_reminders(column);
     rows.set_on_change(this->refresher());
 
+    // The sidebar's tabs: each one shown or hidden (Today and Preferences stay). The change
+    // shows at once; the tabs keep their data and the bell still counts what they hold.
+    header(column, "playguard/prefs/section_tabs"_i18n);
+    static_assert(sizeof(config::HIDEABLE_TABS) / sizeof(config::HIDEABLE_TABS[0]) == 8, "a switch for each tab that can be hidden");
+    tab_cells = {
+        tab_toggle(column, "pf_tab_play_timer", "play_timer"),   tab_toggle(column, "pf_tab_activity", "activity"),
+        tab_toggle(column, "pf_tab_restrictions", "restrictions"), tab_toggle(column, "pf_tab_security", "security"),
+        tab_toggle(column, "pf_tab_history", "history"),         tab_toggle(column, "pf_tab_console", "console"),
+        tab_toggle(column, "pf_tab_boreale", "boreale"),         tab_toggle(column, "pf_tab_about", "about"),
+    };
+    auto* tabs_note = new aurore::Label();
+    tabs_note->setSingleLine(false);
+    tabs_note->setText("playguard/prefs/tabs_note"_i18n);
+    tabs_note->setFontSize(20);
+    tabs_note->setMarginTop(10);
+    tabs_note->setMarginBottom(6);
+    tabs_note->setThemeColor("textColor", "cadran/text3");
+    column->addView(tabs_note);
+
     // The notification bell's kinds of entries (action/notices).
     header(column, "playguard/prefs/section_notices"_i18n);
     notices_system = notice_toggle(column, "pf_notices_system", "playguard/prefs/notices_system"_i18n, &config::Config::notices_system,
@@ -231,6 +266,9 @@ PreferencesTab::PreferencesTab()
     this->list.tiles(tiles, false);
     std::vector<std::pair<const char*, const char*>> icons = { { "pf_week_start", "calendar" }, { "pf_rail", "rail-auto" },
         { "pf_start_tab", "home" }, { "pf_start_child", "timer" }, { "pf_notices_system", "chip" }, { "pf_notices_summary", "calendar" },
+        { "pf_tab_play_timer", "timer" }, { "pf_tab_activity", "activity" }, { "pf_tab_restrictions", "shield" },
+        { "pf_tab_security", "lock" }, { "pf_tab_history", "history" }, { "pf_tab_console", "chip" },
+        { "pf_tab_boreale", "sparkle" }, { "pf_tab_about", "info" },
         { "pf_notices_reminders", "bell" }, { "pf_notices_ack_remind", "alert" }, { "pf_notices_others", "list" },
         { "pf_log_open", "list" }, { "pf_log_level", "list" }, { "pf_log_max_kb", "save" }, { "pf_log_keep_files", "folder" },
         { "pf_logs_keep", "folder" }, { "pf_logs_days", "calendar" }, { "pf_logs_mb", "save" } };
@@ -248,6 +286,8 @@ void PreferencesTab::refresh()
     week_start->setDetailText(ui::day_name(ui::week_first()));
     start_tab->setDetailText(tab_name(config::START_TABS[index_of(config::START_TABS, cfg.start_tab)]));
     start_child->setOn(cfg.start_child, false);
+    for (size_t i = 0; i < tab_cells.size(); i++)
+        tab_cells[i]->setOn(!sidebar_logic::is_hidden(cfg.hidden_tabs, config::HIDEABLE_TABS[i]), false);
     notices_system->setOn(cfg.notices_system, false);
     notices_summary->setOn(cfg.notices_summary, false);
     notices_reminders->setOn(cfg.notices_reminders, false);

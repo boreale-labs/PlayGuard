@@ -9,6 +9,8 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <vector>
+
 #include <aurore/cadran/ui/cadran_list.hpp>
 
 #include "tab/tab_base.hpp"
@@ -30,6 +32,7 @@ class PreferencesTab : public TabBase
     aurore::DetailCell*  rail = nullptr;
     aurore::DetailCell*  start_tab = nullptr;
     aurore::BooleanCell* start_child = nullptr;
+    std::vector<aurore::BooleanCell*> tab_cells;   // one per config::HIDEABLE_TABS: shown or hidden in the sidebar
     aurore::BooleanCell* notices_system = nullptr;
     aurore::BooleanCell* notices_summary = nullptr;
     aurore::BooleanCell* notices_reminders = nullptr;

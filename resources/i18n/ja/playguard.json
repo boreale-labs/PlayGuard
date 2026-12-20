@@ -1327,6 +1327,8 @@
     "prefs": {
         "week_start": "週の開始曜日",
         "start_child": "お子さま画面で起動する",
+        "section_tabs": "サイドバーのタブ",
+        "tabs_note": "「今日」と「設定」は常に表示されます。非表示のタブも設定は保持され、通知から開いた場合は次回の起動まで表示されます。",
         "section_notices": "お知らせ",
         "notices_system": "Atmosphère・hekate・ファームウェアの新しいバージョン",
         "notices_summary": "この週のプレイ時間",
@@ -1577,7 +1579,8 @@
         "web": "ブラウザー",
         "user_page": "ユーザーページ",
         "amiibo": "amiibo設定",
-        "maintenance": "メンテナンスモード"
+        "maintenance": "メンテナンスモード",
+        "unknown": "システムアプレット ({})"
     },
     "sync": {
         "title": "リモートアクセス",
