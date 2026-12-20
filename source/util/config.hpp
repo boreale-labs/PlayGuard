@@ -20,11 +20,14 @@ struct Config : kit_settings::Settings
     // The effects are full by default in the kit (kit_settings::default_look). An update installs in
     // PlayGuard itself (the kit's own default asks on the first update), and Check for updates every
     // day is on (the kit's default is off): the Console tab shows what is available without a press
-    // of Update.
+    // of Update. The HOME light and the haptic feedback are on too (the kit's default is off).
     Config()
     {
         update_via   = "inplace";
         update_daily = true;
+        // The controller light and the vibration are on by default (the kit's default is off).
+        controller_led = true;
+        haptics        = true;
 #ifndef __SWITCH__
         // The desktop smoke scenarios keep the checks to the ones they ask for.
         if (const char* off = std::getenv("PLAYGUARD_SIM_NO_DAILY"); off && *off == '1') update_daily = false;
