@@ -1573,7 +1573,8 @@
         "web": "웹 브라우저",
         "user_page": "사용자 페이지",
         "amiibo": "amiibo 설정",
-        "maintenance": "유지보수 모드"
+        "maintenance": "유지보수 모드",
+        "unknown": "시스템 애플릿 ({})"
     },
     "sync": {
         "title": "원격 접속",

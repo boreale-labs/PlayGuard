@@ -1573,7 +1573,8 @@
         "web": "ブラウザー",
         "user_page": "ユーザーページ",
         "amiibo": "amiibo設定",
-        "maintenance": "メンテナンスモード"
+        "maintenance": "メンテナンスモード",
+        "unknown": "システムアプレット ({})"
     },
     "sync": {
         "title": "リモートアクセス",

@@ -36,4 +36,9 @@ const char* key(uint64_t app_id)
     return nullptr;
 }
 
+bool is_applet(uint64_t app_id)
+{
+    return app_id >= 0x0100000000001000ULL && app_id < 0x0100000000010000ULL;
+}
+
 }   // namespace system_titles

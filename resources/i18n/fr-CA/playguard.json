@@ -1573,7 +1573,8 @@
         "web": "Navigateur Web",
         "user_page": "Page utilisateur",
         "amiibo": "Paramètres amiibo",
-        "maintenance": "Mode maintenance"
+        "maintenance": "Mode maintenance",
+        "unknown": "Applet système ({})"
     },
     "sync": {
         "title": "Accès à distance",

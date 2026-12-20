@@ -1573,7 +1573,8 @@
         "web": "网页浏览器",
         "user_page": "用户页面",
         "amiibo": "amiibo设置",
-        "maintenance": "维护模式"
+        "maintenance": "维护模式",
+        "unknown": "系统小程序 ({})"
     },
     "sync": {
         "title": "远程访问",
