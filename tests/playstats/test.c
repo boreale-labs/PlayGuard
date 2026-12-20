@@ -367,10 +367,10 @@ static void test_nacp(void)
     set_title(big, 7, "Sixteen", "Pub");
     pack_titles(nacp, big, 16 * ENTRY);
     CHECK(nacp_name(nacp, NACP_SIZE, 0, name, sizeof(name)) && strcmp(name, "Sixteen") == 0);
-    // Invalid UTF-8 inside: no name rather than garbage.
+    // Invalid UTF-8 inside: never garbage; the next usable entry (the 13th) gives the name, the kit reads tolerantly.
     set_title(big, 7, "Bad \xC0\xAF", "Pub");
     pack_titles(nacp, big, 16 * ENTRY);
-    CHECK(!nacp_name(nacp, NACP_SIZE, 7, name, sizeof(name)));
+    CHECK(nacp_name(nacp, NACP_SIZE, 7, name, sizeof(name)) && strcmp(name, "\xEB\x93\x9C\xEB\x9E\x98\xEA\xB3\xA4") == 0);
 
     // A broken block: a cut stream, a size of 0 or past the block, garbage.
     set_title(big, 7, "Sixteen", "Pub");
@@ -388,9 +388,11 @@ static void test_nacp(void)
     nacp[0] = 0x00;
     nacp[1] = 0x01;
     CHECK(!nacp_name(nacp, NACP_SIZE, 7, name, sizeof(name)));
-    // A format this code does not know.
+    // A format this code does not know: read as plain entries, kept only when it looks like text.
     set_title(nacp, 0, "Island Builders", "");
     nacp[NACP_TITLES_FORMAT] = 2;
+    CHECK(nacp_name(nacp, NACP_SIZE, 0, name, sizeof(name)) && strcmp(name, "Island Builders") == 0);
+    set_title(nacp, 0, "Bad \x01 name", "");
     CHECK(!nacp_name(nacp, NACP_SIZE, 0, name, sizeof(name)));
     free(big);
     free(nacp);

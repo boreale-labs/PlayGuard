@@ -66,6 +66,9 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `clock_check` | boolean | measures the network clock at start-up and says in the bell when it is off (a to-do from a minute, an info from 5 s) | `true` | Play timer › Network clock |
 | `redraw_on_demand` | boolean | the screen is drawn when something changed (and at least once a second) instead of every frame: the same picture for a fraction of the work, so less heat and battery while PlayGuard is open. Off, every frame is drawn as before. Left as drawn every frame while *Frame statistics* is on, which measures frames | `true` | — (`config.json` only) |
 | `festive` | boolean | the Christmas decor of 1 to 28 December (a garland of lights, firs, snow, a sleigh and a greeting); `false` draws and says none of it | `true` | Preferences (*Seasonal decor*) |
+| `controller_led` | boolean | the HOME light of a right Joy-Con or a Pro Controller shows the state of long tasks (a pulse while it runs, two flashes when done, three blinks when it failed, steady when the console must restart) | `false` | Preferences (*Controller light (HOME button)*) |
+| `haptics` | boolean | the controller vibrates briefly when an important choice is confirmed and when a task is done or fails | `false` | Preferences (*Haptic feedback (controller vibration)*) |
+| `keep_awake_always` | boolean | the console does not go to sleep by itself while PlayGuard is open (long tasks hold it awake whatever this says) | `false` | Preferences (*Keep the console awake*) |
 | `start_child` | boolean | PlayGuard opens on the child screen, in place of the lock screen of *To open PlayGuard*; the parent comes in with Ⓐ and the PIN | `false` | Preferences (*Start on the child screen*) |
 | `intro` | boolean | the loading screen stays 0.8 seconds at start-up (Ⓐ skips it, Ⓑ quits); off, the first screen comes as soon as it is ready | `true` | Preferences (*Show the intro*) |
 | `activity_period` | integer | Activity's period: `0` today, `1` last 7 days, `3` last 30 days, `2` all time | `1` | Activity, Activity › All games |
@@ -277,6 +280,9 @@ line; the order does not matter when it reads them:
   "start_child": false,
   "intro": true,
   "festive": true,
+  "controller_led": false,
+  "haptics": false,
+  "keep_awake_always": false,
   "redraw_on_demand": true,
   "activity_period": 1,
   "games_grid": true,

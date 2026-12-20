@@ -359,6 +359,9 @@ static void load_shared()
     read_bool(j, "update_daily", c.update_daily);
     read_bool(j, "sphaira_entry", c.sphaira_entry);
     read_bool(j, "festive", c.festive);
+    read_bool(j, "controller_led", c.controller_led);
+    read_bool(j, "haptics", c.haptics);
+    read_bool(j, "keep_awake_always", c.keep_awake);
     read_string(j, "update_checked", c.update_checked);
     read_string(j, "update_latest", c.update_latest);
     read_string(j, "update_snooze_version", c.update_snooze_version);
@@ -521,6 +524,9 @@ bool snapshot(Snapshot& snap)
     j["update_daily"]    = s_config.update_daily;
     j["sphaira_entry"]   = s_config.sphaira_entry;
     j["festive"]         = s_config.festive;
+    j["controller_led"]  = s_config.controller_led;
+    j["haptics"]         = s_config.haptics;
+    j["keep_awake_always"] = s_config.keep_awake;
     j["update_checked"]  = s_config.update_checked;
     j["update_latest"]   = s_config.update_latest;
     j["update_snooze_version"] = s_config.update_snooze_version;
