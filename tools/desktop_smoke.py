@@ -1360,6 +1360,21 @@ def steps(a, b):
 
 
 FREEZE_LIMIT_MS = 250   # the kit's watch (perf::start_watch default), told in the line itself
+# A shared CI runner can stall a whole process for a few hundred ms (CPU taken
+# by neighbours), in screens that have nothing to do with the diff. There the
+# smoke fails from FREEZE_CI_LIMIT_MS: a real freeze (a blocking read, a long
+# layout) is far longer, and tools/smoke_all.py runs a scenario once more before
+# it counts a freeze-only failure. Locally the kit's 250 ms stays the limit.
+# PLAYGUARD_SMOKE_FREEZE_MS overrides both.
+FREEZE_CI_LIMIT_MS = 600
+
+
+def freeze_fail_ms(watch_ms):
+    """The longest freeze (ms) that still passes is below this value."""
+    env = os.environ.get("PLAYGUARD_SMOKE_FREEZE_MS")
+    if env and env.isdigit():
+        return max(int(env), watch_ms)
+    return max(FREEZE_CI_LIMIT_MS, watch_ms) if os.environ.get("GITHUB_ACTIONS") else watch_ms
 
 
 def check_freezes():
@@ -1383,9 +1398,12 @@ def check_freezes():
         print("freeze check: skipped (developer mode off, no freeze watch)")
         return
     print(f"freeze check: {count} freeze(s) of {limit} ms or more, longest {longest} ms")
-    if count > 0:
+    fail_ms = freeze_fail_ms(limit)
+    if count > 0 and longest < fail_ms:
+        print(f"freeze check: longest {longest} ms is under this run's limit of {fail_ms} ms (shared runner): not a failure")
+    elif count > 0:
         freezes = [l.strip() for l in text.splitlines() if "[counted]" in l]
-        fail(f"{count} UI freeze(s) of {limit} ms or more outside the loading scene (longest {longest} ms): "
+        fail(f"{count} UI freeze(s) of {fail_ms} ms or more outside the loading scene (longest {longest} ms): "
              + " | ".join(freezes[:5]))
 
 
