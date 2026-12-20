@@ -78,6 +78,10 @@ Play timer in the states "alarm" and "outside" set up, together: the time
 over the limit (a warning only) and the changes made outside PlayGuard. The
 "cadranunlocked" one shows them while parental controls are temporarily
 unlocked: "Turn back on" first on Today, the header's pill saying so. The
+"hiddentabs" one starts with Activity, History and Boréale hidden (Start on:
+History, so Today opens): the sidebar without them and without the separator
+of Console's group left empty, the arrows skipping them, then Preferences ›
+Tabs in the sidebar. The
 "cadranlarge" one shows Today, the Play timer, Activity, Console,
 Preferences, About, Help and the child screen with Preferences › Text size ›
 Larger (as on a TV): Today on one screen, the lists' tiles and cards laid out
@@ -161,7 +165,7 @@ the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt), its
 start at boot turned off, then removed, each change in the history; then
 the screen's Overview tab, from which Ⓐ opens a module's tab.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|bedtime|forwarders|hbmenu|homebrew|
+Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -211,6 +215,7 @@ CADRAN = SCENARIO == "cadran"
 CADRANSTATES = SCENARIO == "cadranstates"
 CADRANUNLOCKED = SCENARIO == "cadranunlocked"
 CADRANLARGE = SCENARIO == "cadranlarge"
+HIDDENTABS = SCENARIO == "hiddentabs"
 BEDTIME = SCENARIO == "bedtime"
 BREAKS = SCENARIO == "breaks"
 FORWARDERS = SCENARIO == "forwarders"
@@ -690,6 +695,10 @@ if CADRANLARGE:
     # The text 25 % bigger, as the console docked draws it by default.
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "text_size": "large"}, open(config_file, "w"))
+if HIDDENTABS:
+    # Three tabs hidden (Activity, History, Boréale) and one of them chosen to start on: Today opens.
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "hidden_tabs": ["activity", "history", "boreale"], "start_tab": "history"}, open(config_file, "w"))
 if BREAKS:
     # The timer only warns at the limit (the pauses need it), no rules.json yet
     # and no agent on the card: the screen says so until the agent is there.
@@ -2969,6 +2978,31 @@ if CADRANUNLOCKED:
     key("Right")
     shot("02_play_timer")
     finish()
+if HIDDENTABS:
+    shot("01_today")
+    visible = ["dashboard", "play_timer", "restrictions", "security", "console", "preferences", "about"]
+    key("Down")                # Play timer
+    key("Down")                # Restrictions: Activity is skipped
+    key("Right")
+    shot("02_restrictions")
+    key("Left")
+    key("Down", 3)             # Security, Console, Preferences
+    key("Right")
+    shot("03_preferences")
+    key("Down", 14)            # past the app's lines to Tabs in the sidebar
+    shot("04_tabs_section")
+    key("Return")              # History shown again: it joins the sidebar at once
+    shot("05_history_shown")
+    key("Down")                # Console: hidden, and its group's separator with it (Boréale is hidden too)
+    key("Return")
+    shot("06_console_hidden")
+    def check_sidebar_log():
+        sessions = glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt"))
+        log = open(max(sessions), errors="replace").read() if sessions else ""
+        for needle in ("sidebar tab 'history' shown", "sidebar tab 'console' hidden"):
+            if needle not in log:
+                fail(f"the journal has no line for: {needle}")
+    finish(check_sidebar_log)
 if CADRANLARGE:
     # Larger text: Today still on one screen, the other tabs' tops laid out
     # again, the child screen at its own sizes.

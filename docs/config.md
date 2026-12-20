@@ -57,6 +57,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `text_size` | string | `"auto"` (larger while the console is docked, on a TV), `"normal"` or `"large"`; larger text draws every label 25 % bigger, the sidebar's too, and the header's and the footer's 15 to 20 %, at once (no restart) | `"auto"` | Preferences › Text size, the header's AA |
 | `rail` | string | the main screen's sidebar: `"auto"` (on its icons while a tab has the focus, open over the tab, which keeps its width, while the focus is on the sidebar), `"open"` (always open, the names beside the icons) or `"icons"` (always on its icons, the tab wider) | `"auto"` | Preferences › Sidebar |
 | `start_tab` | string | the tab shown at start-up: `"dashboard"` (Today), `"play_timer"`, `"activity"`, `"restrictions"`, `"security"` (Security), `"console"`, `"history"`, `"preferences"`, `"about"`; `"clock"` and `"tools"`, from before they became Console, read as `"console"` | `"dashboard"` | Preferences |
+| `hidden_tabs` | array of strings | the sidebar tabs hidden (*Preferences › Tabs in the sidebar*): any of `"play_timer"`, `"activity"`, `"restrictions"`, `"security"`, `"history"`, `"console"`, `"boreale"`, `"about"`; *Today* and *Preferences* cannot be hidden, and what is not in this list is ignored; a `start_tab` that is hidden starts on `"dashboard"` | `[]` | Preferences |
 | `week_start` | integer | the first day of the week, `0` Sunday to `6` Saturday: the days of the play timer, the hours of the week and the bedtime runs follow it. Absent until chosen, it is the language's (CLDR): Sunday for English, Canadian French, Japanese, Korean, Portuguese, Chinese; Monday for German, Spanish, French, Italian, Dutch, Russian. A value that is not a day reads as absent. | absent | Preferences (*The week starts on*) |
 | `advanced` | boolean | shows the play timer's debug-class actions | `false` | Play timer › Advanced |
 | `auto_relock` | boolean | turns parental controls back on right after a change that needed the temporary unlock | `true` | Security |
@@ -268,6 +269,7 @@ line; the order does not matter when it reads them:
   "effects": "full",
   "rail": "auto",
   "start_tab": "dashboard",
+  "hidden_tabs": [],
   "advanced": false,
   "auto_relock": true,
   "pin_ask_again": true,

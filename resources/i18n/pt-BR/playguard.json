@@ -1323,6 +1323,8 @@
     "prefs": {
         "week_start": "A semana começa em",
         "start_child": "Iniciar na tela da criança",
+        "section_tabs": "Abas da barra lateral",
+        "tabs_note": "Hoje e Preferências sempre ficam. Uma aba oculta mantém suas configurações, e uma notificação que a abre a mostra até a próxima inicialização.",
         "section_notices": "Notificações",
         "notices_system": "Versões do Atmosphère, hekate e firmware",
         "notices_summary": "O tempo de jogo da semana",

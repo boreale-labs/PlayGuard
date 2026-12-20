@@ -1323,6 +1323,8 @@
     "prefs": {
         "week_start": "每周的第一天",
         "start_child": "从孩子界面启动",
+        "section_tabs": "侧边栏标签页",
+        "tabs_note": "“今天”和“偏好设置”始终显示。隐藏的标签页会保留其设置；通知打开它时，会显示到下次启动为止。",
         "section_notices": "通知",
         "notices_system": "Atmosphère、hekate 和固件的新版本",
         "notices_summary": "本周游戏时间",

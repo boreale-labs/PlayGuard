@@ -36,6 +36,7 @@ struct Config : kit_settings::Settings
     bool dev_mode = false;             // developer tools (7 presses on About > Version)
     bool pt_log = false;               // Developer › record the play timer (action/pt_log_flow)
     std::string start_tab = "dashboard";   // tab shown at start-up (main.xml order: START_TABS)
+    std::vector<std::string> hidden_tabs;   // sidebar tabs the parent hid (Preferences › Tabs in the sidebar): ids of HIDEABLE_TABS
     std::vector<int> extra_amounts = { 15, 30, 60 };   // "Extra time today" choices, minutes
     // Preferences › The week starts on: 0 Sunday to 6 Saturday, or -1 until
     // chosen (the day CLDR gives the language: util/week_start). Not in the
@@ -170,6 +171,10 @@ inline constexpr const auto& EFFECTS = ui::EFFECTS;
 // What start_tab may be, in the sidebar's order.
 constexpr const char* START_TABS[] = { "dashboard", "play_timer", "activity", "restrictions",
                                        "security", "history", "console", "boreale", "preferences", "about" };
+// The tabs the sidebar may hide: all but Today (where the app opens) and
+// Preferences (where they come back).
+constexpr const char* HIDEABLE_TABS[] = { "play_timer", "activity", "restrictions", "security",
+                                          "history",    "console",  "boreale",      "about" };
 // What extra_amounts may be (the Play timer tab's picker offers these sets).
 constexpr int EXTRA_SETS[][3] = { { 15, 30, 60 }, { 10, 20, 30 }, { 30, 60, 90 }, { 5, 10, 15 } };
 constexpr int BACKUP_KEEP[]   = { 0, 5, 10, 20 };
