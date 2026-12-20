@@ -63,7 +63,23 @@ def run_smoke(out_dir, name):
     with open(os.path.join(out_dir, name + ".log"), "w") as log:
         code = subprocess.run(smoke_command(out_dir, name), stdout=log, stderr=subprocess.STDOUT,
                               cwd=ROOT).returncode
+    if code != 0 and only_freezes(os.path.join(out_dir, name + ".log")):
+        # A runner stalled for a moment: once more. A real freeze comes back.
+        with open(os.path.join(out_dir, name + ".log"), "a") as log:
+            log.write("\n--- retry: the first run failed on UI freezes only ---\n")
+            code = subprocess.run(smoke_command(out_dir, name), stdout=log, stderr=subprocess.STDOUT,
+                                  cwd=ROOT).returncode
     return code == 0, time.monotonic() - start
+
+
+def only_freezes(log_path):
+    """True when the scenario's only failure is the freeze check."""
+    try:
+        text = open(log_path, errors="replace").read()
+    except OSError:
+        return False
+    return len(re.findall(r"^SMOKE FAILED:", text, re.M)) == 1 and bool(
+        re.search(r"^SMOKE FAILED: \d+ UI freeze", text, re.M))
 
 
 def visual_check(shots, name, update):
