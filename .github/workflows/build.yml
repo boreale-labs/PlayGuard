@@ -263,10 +263,34 @@ jobs:
         run: dpkg -s zlib1g-dev > /dev/null 2>&1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends zlib1g-dev; }
       - name: Mosquitto, for the agent_e2e suite (the agent's link against a real broker)
         run: dpkg -s mosquitto mosquitto-clients > /dev/null 2>&1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends mosquitto mosquitto-clients; }
+      - name: ccache
+        run: dpkg -s ccache > /dev/null 2>&1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends ccache; }
+      # main's objects, read by every run (a pull request never saves its own,
+      # see the top of this file). The suites are compiled one source at a
+      # time through ccache (CCACHE= in the Makefile): a warm run only links.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-host-gcc-${{ github.sha }}
+          restore-keys: ccache-host-gcc-
       - name: Unit tests (service layer — writable and read-only — and UI-free helpers)
         env:
           REQUIRE_MOSQUITTO: "1"   # agent_e2e fails, not skips, without the broker
-        run: make test
+          CCACHE_DIR: ${{ github.workspace }}/.ccache
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_COMPRESS: "1"
+          CCACHE_MAXSIZE: 300M
+        run: |
+          start=$(date +%s)
+          make test CCACHE=ccache
+          ccache --show-stats
+          # Only what this run used goes back to the cache (a hit refreshes an object's date).
+          ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && inputs.tag == ''
+        with:
+          path: .ccache
+          key: ccache-host-gcc-${{ github.sha }}
       - name: Test summary
         if: always()
         run: python3 tools/ci_summary.py host-tests build/host-tests --compiler "gcc $(gcc -dumpfullversion)" --flags "ASan + UBSan + _GLIBCXX_ASSERTIONS" >> "$GITHUB_STEP_SUMMARY"
@@ -320,6 +344,11 @@ jobs:
     if: needs.changes.outputs.host == 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPRESS: "1"
+      CCACHE_MAXSIZE: 400M
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -330,15 +359,25 @@ jobs:
       - name: Dependencies (clang's sanitizer runtime, gcovr, zlib headers)
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang libclang-rt-dev gcovr zlib1g-dev
+          sudo apt-get install -y clang libclang-rt-dev gcovr zlib1g-dev ccache
+      # main's objects (clang's and the coverage build's, one cache: ccache
+      # tells the compilers and flags apart), read by every run, written by main's.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-host-clang-${{ github.sha }}
+          restore-keys: ccache-host-clang-
       - name: Unit tests (clang)
-        run: make test CC=clang CXX=clang++
+        run: |
+          start=$(date +%s)
+          make test CC=clang CXX=clang++ CCACHE=ccache
+          echo "CCACHE_START=$start" >> "$GITHUB_ENV"
       - name: Test summary (clang)
         if: always()
         run: python3 tools/ci_summary.py host-tests build/host-tests --compiler "clang $(clang -dumpversion)" --flags "ASan + UBSan + _GLIBCXX_ASSERTIONS" >> "$GITHUB_STEP_SUMMARY"
       - name: Unit tests (gcc, coverage)
         # Without the sanitizers: their instrumentation skews the counts.
-        run: make test SAN= COV=--coverage CC=gcc CXX=g++
+        run: make test SAN= COV=--coverage CC=gcc CXX=g++ CCACHE=ccache
       # The coverage of main's last build (a small JSON in the Actions cache,
       # written by the pushes to main below) for the "vs main" column.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -346,6 +385,15 @@ jobs:
           path: baseline-coverage
           key: baseline-coverage-main-${{ github.sha }}
           restore-keys: baseline-coverage-main-
+      - name: ccache (what this run used goes back to the cache)
+        run: |
+          ccache --show-stats
+          ccache --evict-older-than "$(( $(date +%s) - CCACHE_START + 60 ))s"
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && inputs.tag == ''
+        with:
+          path: .ccache
+          key: ccache-host-clang-${{ github.sha }}
       - name: Coverage summary
         env:
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -790,7 +838,7 @@ jobs:
   desktop-smoke:
     if: ${{ !cancelled() }}
     needs: [ changes, desktop-smoke-shard ]
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - name: Every shard passed
@@ -806,7 +854,7 @@ jobs:
   ci-ok:
     if: ${{ always() && !inputs.tag }}
     needs: [ meta, changes, host-tests, host-tests-clang-coverage, desktop-build, desktop-smoke, draw-budget, switch ]
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - name: Every job passed or was skipped
