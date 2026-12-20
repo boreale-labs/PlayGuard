@@ -12,7 +12,6 @@
 #include "core/led.h"
 #include "core/local_time.h"
 #include "ui/haptics.hpp"
-#include "util/critical_section.hpp"
 #include "util/keep_awake.hpp"
 #include "action/play_data.hpp"
 #include "ui/play_ui.hpp"
@@ -104,7 +103,6 @@ void confirm_import(std::shared_ptr<Read> read)
         ui::in_background("activity import", [read]() {
             // Not asleep halfway through a long file.
             keep_awake::Guard awake("activity import");
-            critical_section::Guard critical("activity import");   // closing now would cut the archive half written
             const activity_archive::Outcome out = activity_archive::record(archive_dir(), read->doc.rows, read->source);
             aurore::sync([out, added = read->preview.merge.added]() {
                 play_data::reload_history();
