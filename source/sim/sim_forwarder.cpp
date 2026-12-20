@@ -14,6 +14,7 @@
 #include "core/forwarder.h"
 
 #include <chrono>
+#include <string>
 #include <cstdlib>
 #include <cstring>
 #include <map>
@@ -55,6 +56,7 @@ struct Homebrew
     const char *path, *name, *author, *version;
     const unsigned char* icon;
     size_t icon_size;
+    bool arch32 = false;   // a 32-bit program (an A32 branch first): no forwarder can start it
 };
 const Homebrew HOMEBREW[] = {
     { "/switch/PixelPaint/PixelPaint.nro", "Pixel Paint", "Studio Lune", "2.1.0", SIM_HB_ICON_PAINT, sizeof(SIM_HB_ICON_PAINT) },
@@ -63,6 +65,8 @@ const Homebrew HOMEBREW[] = {
     { "/switch/SaveKeeper/SaveKeeper.nro", "Save Keeper", "Hollow Tools", "3.10.1", SIM_HB_ICON_KEEPER, sizeof(SIM_HB_ICON_KEEPER) },
     { "/switch/playguard/playguard.nro", "PlayGuard", "JigSawFr", "", SIM_HB_ICON_PLAYGUARD, sizeof(SIM_HB_ICON_PLAYGUARD) },
     { "/switch/sphaira/sphaira.nro", "sphaira", "ITotalJustice", "1.0.0", SIM_HB_ICON_NOTES, sizeof(SIM_HB_ICON_NOTES) },
+    // Last in the list by name; the forwarder refused, as 32-bit.
+    { "/switch/ZenArcade/ZenArcade.nro", "Zen Arcade", "Paper Fox", "0.4.0", SIM_HB_ICON_PAINT, sizeof(SIM_HB_ICON_PAINT), true },
 };
 const Homebrew& KEPT = HOMEBREW[3];
 // PLAYGUARD_SIM_FORWARDERS's: PlayGuard's own, sphaira, Star Atlas.
@@ -90,6 +94,7 @@ void put32(std::vector<unsigned char>& b, size_t at, uint64_t v, int bytes = 4)
 std::vector<unsigned char> make_nro(const Homebrew& h)
 {
     std::vector<unsigned char> b(0x100 + 0x38, 0);
+    if (h.arch32) put32(b, 0, 0xEA000006);   // b: the A32 start of a 32-bit program
     std::memcpy(b.data() + 0x10, "NRO0", 4);
     put32(b, 0x18, 0x100);
     std::memcpy(b.data() + 0x100, "ASET", 4);
@@ -232,6 +237,25 @@ Result forwarder_list(ForwarderRecord* out, u32 max, u32* count)
         copy(f.version, sizeof(f.version), s.version);
     }
     return 0;
+}
+
+Result forwarder_export_nsp(const ForwarderSpec* spec, const char* path, u64* id)
+{
+    *id = 0;
+    if (!spec->nro_path || !spec->argv || !spec->icon || !spec->icon_size || !path || !*path) return NXM_RC_INVALID_ARGUMENT;
+    *id = forwarder_id(spec->nro_path, spec->argv);
+    if (sim_fails("forwarder")) return SIM_FAIL_RC;
+    // The simulation has no loader nor console key: an NSP (a PFS0) holding the
+    // forwarder's description as text, which opens as one in any archive tool.
+    std::string text = std::string("simulated forwarder of ") + spec->nro_path + "\nname: " + (spec->name ? spec->name : "") + "\n";
+    FwdFile file = { "simulated.txt", text.data(), text.size() };
+    FwdBuf nsp = { nullptr, 0, 0 };
+    bool ok = fwd_pfs0(&file, 1, &nsp);
+    if (ok) {
+        ok = paths::atomic_write(path, std::string(reinterpret_cast<const char*>(nsp.data), nsp.size));
+    }
+    fwd_buf_free(&nsp);
+    return ok ? 0 : SIM_FAIL_RC;
 }
 
 Result forwarder_install(const ForwarderSpec* spec, u64* id)

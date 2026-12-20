@@ -117,6 +117,12 @@ typedef enum {
 // forwarder_package_free, also after an error).
 FwdError forwarder_pack(const FwdInput *in, FwdPackage *out);
 
+// The package as an NSP (a PFS0 of its three NCAs, `<content ID>.nca`, the
+// meta one `<content ID>.cnmt.nca`, with no ticket: its contents are plain),
+// into `out` (freed with fwd_buf_free), to keep or to open in another tool.
+// `p` is what forwarder_pack built.
+bool forwarder_nsp(const FwdPackage *p, FwdBuf *out);
+
 // Pieces, for the tests.
 
 // The NPDM with `id` as its program ID (ACI0, and ACID's range) and, with

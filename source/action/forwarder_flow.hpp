@@ -88,6 +88,13 @@ void create_self(std::function<void(bool)> done);
 void rebuild(const forwarders_logic::Row& row, const std::string& name, const std::string& author,
              std::function<void(bool)> done);
 
+// The forwarder `row` written as an NSP in nsp_folder() (its .nro, icon and
+// texts as they are now, protected as it is), to keep or open in another
+// tool; nothing is installed. `done(true)` once the file is written.
+void export_nsp(const forwarders_logic::Row& row, std::function<void(bool)> done);
+// Where those files go, as "config/playguard/nsp" (shown to the user).
+std::string nsp_folder();
+
 // The forwarder `row` made again showing this version on the HOME menu (an
 // empty one: its .nro's own), the same program ID.
 void set_version(const forwarders_logic::Row& row, const std::string& version, std::function<void(bool)> done);

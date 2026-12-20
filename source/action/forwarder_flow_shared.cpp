@@ -86,6 +86,13 @@ bool assets_of(const std::string& sdmc, bool self, nro::Info& info, std::string&
         error = aurore::getStr("playguard/forwarders/nro_unreadable", path.empty() ? sdmc : path);
         return false;
     }
+    // A 32-bit program: the loader starts 64-bit ones only, so its forwarder
+    // would sit on the HOME menu and never open. Said now, before anything is made.
+    if (info.arch32) {
+        aurore::Logger::warning("forwarders: {} is a 32-bit program: no forwarder made for it", path);
+        error = aurore::getStr("playguard/forwarders/nro_32bit", path);
+        return false;
+    }
     // As sphaira does: another size or a PNG made a 256 x 256 JPEG, and so
     // is one with EXIF data or progressive coding; none at all, a stand-in
     // (the controller of img/emoji).
@@ -192,7 +199,8 @@ void tidy_gates(const std::string& current)
 // Builds and installs `m` from its .nro; says how it went (`done_text`, the
 // change history's `kind`), only when it fails with `quiet`. Protected with
 // the PIN, it goes through the gate as it is now (gate_nro).
-bool install(const forwarders::Made& m, bool self, const char* kind, const std::string& done_text, bool quiet)
+bool install(const forwarders::Made& m, bool self, const char* kind, const std::string& done_text, bool quiet,
+             const std::string& nsp_to)
 {
     // In the diagnostic report's timings: the whole of it (the .nro read,
     // its icon, the gate), and the package built and written (below).
@@ -201,7 +209,7 @@ bool install(const forwarders::Made& m, bool self, const char* kind, const std::
     // same .nro and argv: the same ID): the PIN first, whatever "Protect
     // PlayGuard with the PIN" says, as set_pin's turning it off asks.
     forwarders::Made before;
-    if (!m.pin && forwarders::find(forwarder_id(m.nro.c_str(), m.argv.c_str()), &before) && before.pin &&
+    if (nsp_to.empty() && !m.pin && forwarders::find(forwarder_id(m.nro.c_str(), m.argv.c_str()), &before) && before.pin &&
         !pin_lock::confirm()) {
         ui::refuse(pin_lock::refusal_text());
         return false;
@@ -270,6 +278,18 @@ bool install(const forwarders::Made& m, bool self, const char* kind, const std::
     };
     u64 id = 0;
     Result rc;
+    if (!nsp_to.empty()) {
+        // Kept as a file: no change to the console, nothing remembered.
+        aurore::Logger::info("forwarders: {} written as an NSP to {}", made.nro, nsp_to);
+        {
+            perf::Timed built("forwarder build and NSP write");
+            rc = forwarder_export_nsp(&spec, on_sd(nsp_to).c_str(), &id);
+        }
+        if (R_FAILED(rc)) aurore::Logger::warning("forwarders: {} not exported ({})", made.nro, ui::rc_text(rc, false));
+        else aurore::Logger::debug("forwarders: NSP of {} ({}) written", made.name, history_label(made.name, id));
+        ui::notify_result(rc, done_text, "playguard/forwarders/nsp_err"_i18n);
+        return R_SUCCEEDED(rc);
+    }
     {
         perf::Timed built("forwarder build and write");
         rc = forwarder_install(&spec, &id);

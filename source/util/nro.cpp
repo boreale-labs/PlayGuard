@@ -102,6 +102,12 @@ bool assets(const uint8_t* section, size_t size, Info& out)
 
 }   // namespace
 
+bool is_32bit(const uint8_t* header, size_t size)
+{
+    // The first instruction, little-endian: its top byte is the last one.
+    return size >= 4 && header[3] == 0xEA;
+}
+
 bool parse(const std::vector<uint8_t>& data, Info& out)
 {
     out = Info();
@@ -109,6 +115,8 @@ bool parse(const std::vector<uint8_t>& data, Info& out)
         klog::debug("nro", "{} bytes are not an NRO", data.size());
         return false;
     }
+    out.arch32 = is_32bit(data.data(), data.size());
+    if (out.arch32) klog::debug("nro", "the first word {:#010x} is an A32 branch: a 32-bit NRO", u32_at(data.data()));
     const uint32_t size = u32_at(data.data() + 0x18);
     if (size < HEADER_END || size > data.size()) {
         klog::warn("nro", "NRO header size {} does not fit the {} bytes read", size, data.size());
@@ -128,6 +136,11 @@ bool read(const std::string& path, Info& out)
     uint8_t header[HEADER_END];
     bool ok = std::fread(header, 1, sizeof(header), f) == sizeof(header) && std::memcmp(header + 0x10, "NRO0", 4) == 0;
     const uint32_t size = ok ? u32_at(header + 0x18) : 0;
+    if (ok) {
+        out.arch32 = is_32bit(header, sizeof(header));
+        if (out.arch32) klog::debug("nro", "{}: the first word {:#010x} is an A32 branch: a 32-bit NRO", path, u32_at(header));
+        else klog::verbose("nro", "{}: the first word {:#010x}: a 64-bit NRO", path, u32_at(header));
+    }
     ok = ok && size >= HEADER_END && std::fseek(f, size, SEEK_SET) == 0;
     if (ok) {
         // The asset header, then as far as its icon and NACP go (an .nro's

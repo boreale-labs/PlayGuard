@@ -56,6 +56,11 @@ typedef struct {
 // loader not in romfs:/forwarder/.
 Result forwarder_install(const ForwarderSpec *spec, u64 *id);
 
+// Builds the same forwarder and writes it as an NSP to `path` (an SD card
+// file, "sdmc:/…"), to keep it or open it in another tool: nothing is
+// installed. *id: its program ID. NXM_RC_INVALID_ARGUMENT as forwarder_install.
+Result forwarder_export_nsp(const ForwarderSpec *spec, const char *path, u64 *id);
+
 // Deletes the forwarder `id` (its contents and its HOME menu entry), as
 // System Settings' Data Management does. Nothing else of the .nro is touched.
 Result forwarder_remove(u64 id);

@@ -176,6 +176,21 @@ static void test_files()
     CHECK(!nro::read(root + "/switch/notes.txt", info));
     CHECK(!nro::read(root + "/missing.nro", info));
 
+    // A 64-bit program starts with an A64 branch, a 32-bit one with an A32 branch (0xEA top byte).
+    CHECK(!info.arch32);
+    std::vector<uint8_t> a64 = make_nro(icon, "a64");
+    put32(a64, 0, 0x14000008);
+    write_bytes(root + "/switch/a64.nro", a64);
+    CHECK(nro::read(root + "/switch/a64.nro", info) && !info.arch32 && info.name == "a64");
+    std::vector<uint8_t> a32 = make_nro(icon, "a32");
+    put32(a32, 0, 0xEA000006);
+    write_bytes(root + "/switch/a32.nro", a32);
+    CHECK(nro::read(root + "/switch/a32.nro", info) && info.arch32 && info.name == "a32");   // still read: its name is shown in the refusal
+    CHECK(nro::parse(a32, info) && info.arch32);
+    CHECK(nro::parse(a64, info) && !info.arch32);
+    CHECK(!nro::is_32bit(a32.data(), 3));   // too short to tell
+    CHECK(nro::is_32bit(a32.data(), a32.size()) && !nro::is_32bit(a64.data(), a64.size()));
+
     CHECK(nro::sdmc_path("/switch/x.nro") == "sdmc:/switch/x.nro");
     CHECK(nro::sdmc_path("switch/x.nro").empty());
     CHECK(nro::sd_path("sdmc:/switch/x.nro") == "/switch/x.nro");
