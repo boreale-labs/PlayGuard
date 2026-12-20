@@ -34,7 +34,9 @@
 #include "action/crypto_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
 #include "action/frame_stats_flow.hpp"
+#include "action/led_flow.hpp"
 #include "action/screen_name_logic.hpp"
+#include "util/keep_awake.hpp"
 #include "util/lingering.hpp"
 #include "util/perf.hpp"
 #include "action/fw_gate.hpp"
@@ -467,6 +469,8 @@ void shut_down()
     lingering::drain(std::chrono::milliseconds(500));
     pt_log_flow::stop();
     frame_stats_flow::stop();
+    led_flow::shutdown();   // every light out, the restart one stays
+    keep_awake::set_always(false);
     app::shutdown();
     http::cleanup();
     aurore::Logger::info("quit: after {} s", session_log::uptime_s());
@@ -569,6 +573,7 @@ void trace_screens()
 bool run_frame()
 {
     if (!aurore::Application::mainLoop()) return false;
+    led_flow::tick();   // the HOME light, looked at twice a second at most
     trace_screens();
     trace_session();
     // The lines the session file waits for, written off the UI thread
@@ -652,6 +657,12 @@ int main(int argc, char* argv[])
     log_prefs_flow::apply();
     s_start_sink.reset();   // the kit's sink (Logger::addSink "journal") takes over
     aurore_hooks_flow::install();
+    // The kit's controller light (Preferences › Controller light) reads its setting here;
+    // "Keep the console awake" holds the sleep off for as long as the app runs when on.
+    led_flow::install();
+    keep_awake::set_always(config::get().keep_awake);
+    aurore::Logger::debug("config: controller light {}, haptics {}, console kept awake while running {}",
+                          config::get().controller_led, config::get().haptics, config::get().keep_awake);
     {
         const config::Loaded how = config::loaded();
         const char* what = how == config::Loaded::Read ? "read" : how == config::Loaded::Missing ? "missing (first run)"

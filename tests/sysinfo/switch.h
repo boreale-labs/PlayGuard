@@ -19,3 +19,5 @@ typedef struct { char number[0x18]; } SetSysSerialNumber;
 Result setsysInitialize(void);
 void setsysExit(void);
 Result setsysGetSerialNumber(SetSysSerialNumber *out);
+typedef enum { SetSysProductModel_Invalid = 0, SetSysProductModel_Nx = 1, SetSysProductModel_Copper = 2 } SetSysProductModel;
+Result setsysGetProductModel(SetSysProductModel *out);

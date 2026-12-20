@@ -12,7 +12,9 @@
 #include "action/notices.hpp"
 #include "action/bundled_modules.hpp"
 #include "app.hpp"
+#include "core/led.h"
 #include "core/platform.h"
+#include "ui/haptics.hpp"
 #include "ui/play_ui.hpp"
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -91,6 +93,9 @@ std::string restart_path()
 // or not the marker could be written). The marker is read by scan_version().
 void note_restart(bool pending)
 {
+    // The controller's HOME light stays on (steady) while the console must restart.
+    led_set_restart(pending);
+    aurore::Logger::debug("rescue: restart pending {}", pending);
     if (!pending) {
         notices::clear("rescue_restart");
         return;
@@ -185,11 +190,19 @@ std::string installed_version()
 void update_now(std::function<void(bool)> done)
 {
     std::string error;
+    aurore::Logger::info("rescue: updating the module on request");
+    led_work_begin();
     if (!update(&error)) {
+        // The dialog below is the user seeing it: no blinking left behind.
+        led_work_end(false);
+        led_ack();
+        ui::haptic(haptics::Event::ERROR);
         ui::error(aurore::getStr("playguard/notices/rescue_update_failed", error));
         if (done) done(false);
         return;
     }
+    led_work_end(true);
+    ui::haptic(haptics::Event::DONE);
     notices::clear("rescue_old");
     note_restart(true);
     ui::info("playguard/notices/rescue_updated"_i18n);

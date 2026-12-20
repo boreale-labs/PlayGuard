@@ -5,6 +5,8 @@
 #include <ctime>
 
 #include "action/pin_lock.hpp"
+#include "core/led.h"
+#include "ui/haptics.hpp"
 #include "ui/play_ui.hpp"
 #include "util/date.hpp"
 #include "util/patches.hpp"
@@ -54,6 +56,9 @@ void set_aside(std::function<void(bool)> done, const std::string& intro)
                         aurore::Logger::warning("sigpatches: {}", err);
                         ui::error(aurore::getStr("playguard/sigpatch/failed", err));
                     } else {
+                        // sys-patch patches alone only after a restart: the controller's light says so.
+                        if (!moved.empty()) led_set_restart(true);
+                        ui::haptic(haptics::Event::DONE);
                         ui::info("playguard/sigpatch/done"_i18n);
                     }
                     finish(!moved.empty());

@@ -9,7 +9,10 @@
 #include <memory>
 #include <vector>
 
+#include "core/led.h"
 #include "core/local_time.h"
+#include "ui/haptics.hpp"
+#include "util/keep_awake.hpp"
 #include "action/play_data.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_archive.hpp"
@@ -94,12 +97,26 @@ void confirm_import(std::shared_ptr<Read> read)
         return;
     }
     ui::confirm(body, "playguard/activity/import_do"_i18n, [read]() {
+        ui::haptic(haptics::Event::CONFIRM);
+        led_work_begin();
+        aurore::Logger::info("activity import: {} row(s) from {}", read->doc.rows.size(), read->source);
         ui::in_background("activity import", [read]() {
+            // Not asleep halfway through a long file.
+            keep_awake::Guard awake("activity import");
             const activity_archive::Outcome out = activity_archive::record(archive_dir(), read->doc.rows, read->source);
             aurore::sync([out, added = read->preview.merge.added]() {
                 play_data::reload_history();
-                if (out.refused) ui::error("playguard/activity/import_err"_i18n, out.error);
-                else ui::notify(aurore::getStr("playguard/activity/imported", (int)out.added ? (int)out.added : (int)added));
+                aurore::Logger::debug("activity import: {} (added {}, refused {})", out.refused ? "refused" : "done", (int)out.added,
+                                      out.refused);
+                led_work_end(!out.refused);
+                if (out.refused) {
+                    led_ack();   // the dialog below is the user seeing it
+                    ui::haptic(haptics::Event::ERROR);
+                    ui::error("playguard/activity/import_err"_i18n, out.error);
+                } else {
+                    ui::haptic(haptics::Event::DONE);
+                    ui::notify(aurore::getStr("playguard/activity/imported", (int)out.added ? (int)out.added : (int)added));
+                }
             });
         });
     });

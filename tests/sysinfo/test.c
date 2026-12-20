@@ -15,6 +15,7 @@ static struct {
     int set_refs; bool set_fail; bool serial_fail;
     bool emummc_fail; u64 emummc;
     bool blank_fail; u64 blank;
+    bool model_fail; SetSysProductModel model;
     const char *serial;
 } m;
 
@@ -50,6 +51,14 @@ Result setsysGetSerialNumber(SetSysSerialNumber *out)
     return 0;
 }
 
+Result setsysGetProductModel(SetSysProductModel *out)
+{
+    CHECK(m.set_refs == 1);
+    if (m.model_fail) return 1;
+    *out = m.model;
+    return 0;
+}
+
 static void reset(void)
 {
     memset(&m, 0, sizeof(m));
@@ -58,6 +67,7 @@ static void reset(void)
     m.applet = AppletType_Application;
     m.program_id = 0x0100152000022000ULL;   // a game's
     m.serial = "XAW10000000001";
+    m.model = SetSysProductModel_Nx;
     sysinfo_reset_cache();
 }
 
@@ -84,6 +94,7 @@ int main(void)
     CHECK(si.blank_valid && !si.blank);
     CHECK(si.serial_valid && strcmp(si.serial, "XAW10000000001") == 0);
     CHECK(si.device_id_valid && si.device_id == 0x0123456789ABCDEFULL);
+    CHECK(si.product_model == SetSysProductModel_Nx);   // the Switch 1 model, read with the serial
     sysinfo_get(&si);
     CHECK(m.spl_inits == 1); /* cached */
     CHECK(si.hos_version >= MAKEHOSVERSION(21, 0, 0));

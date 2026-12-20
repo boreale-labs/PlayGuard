@@ -80,7 +80,11 @@
   {"name": "stall_s", "group": "capture", "type": "number", "min": 1, "panel": false},
   {"name": "tab_race", "group": "capture", "type": "bool", "panel": false},
   {"name": "no_daily", "group": "capture", "type": "bool"},
-  {"name": "freeze_watch", "group": "capture", "type": "bool", "panel": false}
+  {"name": "freeze_watch", "group": "capture", "type": "bool", "panel": false},
+  {"name": "ams_git", "group": "capture", "type": "text", "panel": false},
+  {"name": "battery_low", "group": "capture", "type": "bool", "panel": false},
+  {"name": "kaihen", "group": "capture", "type": "bool", "panel": false},
+  {"name": "keep_awake_fail", "group": "capture", "type": "bool", "panel": false}
  ],
  "presets": [
   {"id": "default", "params": {}},
