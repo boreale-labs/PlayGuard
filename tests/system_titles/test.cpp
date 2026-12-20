@@ -17,5 +17,13 @@ int main()
     CHECK(system_titles::key(0x010000000000001EULL) == nullptr);
     CHECK(system_titles::key(0x0100000000001008ULL) == nullptr);
     CHECK(system_titles::key(0) == nullptr);
+    // An applet a newer firmware adds (an invented ID): in range, no key.
+    CHECK(system_titles::is_applet(0x0100000000001FF0ULL));
+    CHECK(system_titles::key(0x0100000000001FF0ULL) == nullptr);
+    CHECK(system_titles::is_applet(0x0100000000001000ULL));
+    CHECK(!system_titles::is_applet(0x010000000000001EULL));
+    CHECK(!system_titles::is_applet(0x0100000000010000ULL));   // the first game
+    CHECK(!system_titles::is_applet(0x0100ABC001234000ULL));
+    CHECK(!system_titles::is_applet(0));
     return CHECK_DONE("system_titles: all tests passed");
 }

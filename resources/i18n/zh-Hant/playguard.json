@@ -1573,7 +1573,8 @@
         "web": "網頁瀏覽器",
         "user_page": "使用者頁面",
         "amiibo": "amiibo設定",
-        "maintenance": "維護模式"
+        "maintenance": "維護模式",
+        "unknown": "系統小程式 ({})"
     },
     "sync": {
         "title": "遠端存取",

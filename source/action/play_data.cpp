@@ -277,7 +277,16 @@ void unlisten(int id)
 std::string system_name(u64 app_id)
 {
     const char* key = system_titles::key(app_id);
-    return key ? aurore::getStr("playguard/system_titles/" + std::string(key)) : "";
+    if (key) return aurore::getStr("playguard/system_titles/" + std::string(key));
+    // An applet this build does not know (a newer firmware's): named
+    // generically with its ID, never left to read as a deleted game.
+    if (system_titles::is_applet(app_id))
+    {
+        const std::string id = title_id::text(app_id);
+        klog::verbose("play", "title {} is an unlisted system applet, named generically", id);
+        return aurore::getStr("playguard/system_titles/unknown", id);
+    }
+    return "";
 }
 
 namespace

@@ -1573,7 +1573,8 @@
         "web": "Webbrowser",
         "user_page": "Nutzerseite",
         "amiibo": "amiibo-Einstellungen",
-        "maintenance": "Wartungsmodus"
+        "maintenance": "Wartungsmodus",
+        "unknown": "Systemanwendung ({})"
     },
     "sync": {
         "title": "Fernzugriff",

@@ -21,4 +21,10 @@ namespace system_titles
 // other title ID.
 const char* key(uint64_t app_id);
 
+// True for a title ID in the range the system's own applets live in
+// (0100000000001000 up to the first game, 0100000000010000), named or not:
+// a firmware that adds an applet (23.6.0's splay) must not make it read as
+// a deleted game, so the caller names it generically.
+bool is_applet(uint64_t app_id);
+
 }   // namespace system_titles

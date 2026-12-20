@@ -1573,7 +1573,8 @@
         "web": "Webbrowser",
         "user_page": "Gebruikerspagina",
         "amiibo": "amiibo-instellingen",
-        "maintenance": "Onderhoudsmodus"
+        "maintenance": "Onderhoudsmodus",
+        "unknown": "Systeemapplet ({})"
     },
     "sync": {
         "title": "Toegang op afstand",
