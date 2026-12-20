@@ -4,9 +4,11 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "forwarder.h"
 
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "core_log.h"
 #include "forwarder_pack.h"
@@ -377,7 +379,9 @@ Result forwarder_export_nsp(const ForwarderSpec *spec, const char *path, u64 *id
         // Written whole beside its final name, then renamed: a file cut halfway is never taken for an NSP.
         char tmp[FS_MAX_PATH + 8];
         snprintf(tmp, sizeof(tmp), "%s.part", path);
-        FILE *f = fopen(tmp, "wb");
+        const int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0644);   // not world-writable
+        FILE *f = fd >= 0 ? fdopen(fd, "wb") : NULL;
+        if (fd >= 0 && !f) close(fd);
         bool ok = f && fwrite(nsp.data, 1, nsp.size, f) == nsp.size;
         if (f && fclose(f) != 0) ok = false;
         if (ok) {

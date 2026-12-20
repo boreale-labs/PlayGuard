@@ -14,7 +14,6 @@
 #include "core/forwarder.h"
 
 #include <chrono>
-#include <cstdio>
 #include <string>
 #include <cstdlib>
 #include <cstring>
@@ -253,9 +252,7 @@ Result forwarder_export_nsp(const ForwarderSpec* spec, const char* path, u64* id
     FwdBuf nsp = { nullptr, 0, 0 };
     bool ok = fwd_pfs0(&file, 1, &nsp);
     if (ok) {
-        FILE* f = std::fopen(path, "wb");
-        ok = f && std::fwrite(nsp.data, 1, nsp.size, f) == nsp.size;
-        if (f) std::fclose(f);
+        ok = paths::atomic_write(path, std::string(reinterpret_cast<const char*>(nsp.data), nsp.size));
     }
     fwd_buf_free(&nsp);
     return ok ? 0 : SIM_FAIL_RC;
