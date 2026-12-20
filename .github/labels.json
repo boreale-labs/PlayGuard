@@ -10,5 +10,6 @@
   { "name": "good first issue",   "color": "7057ff", "description": "Small and self-contained: a good way into the code" },
   { "name": "help wanted",        "color": "008672", "description": "Open to anyone who wants to take it: say so in the issue first" },
   { "name": "duplicate",          "color": "cfd3d7", "description": "Already reported: the other issue is linked" },
-  { "name": "wontfix",            "color": "ffffff", "description": "Out of PlayGuard's scope, or not worth what it costs" }
+  { "name": "wontfix",            "color": "ffffff", "description": "Out of PlayGuard's scope, or not worth what it costs" },
+  { "name": "ci-full",            "color": "0e8a16", "description": "Run the whole CI matrix on this pull request, not the reduced one" }
 ]

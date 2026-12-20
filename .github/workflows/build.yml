@@ -21,10 +21,12 @@ on:
         type: string
         required: false
         default: ''
-  # Weekly, on main: a runner image or Docker Hub change shows up here before
-  # it fails a pull request (the visual check depends on the image's mesa).
+  # Every night, on main, with the whole matrix (a pull request and a merge to
+  # main run a reduced one, see `changes`): a runner image or Docker Hub change,
+  # or a regression only a skipped shard sees, shows up here before it fails a
+  # pull request (the visual check depends on the image's mesa).
   schedule:
-    - cron: '17 5 * * 1'
+    - cron: '17 3 * * *'
   # Called by release-please.yml once a release (and its vX.Y.Z tag) exists.
   workflow_call:
     inputs:
@@ -164,6 +166,8 @@ jobs:
       desktop: ${{ steps.files.outputs.desktop }}
       switch: ${{ steps.files.outputs.switch }}
       screens: ${{ steps.files.outputs.screens }}
+      full: ${{ steps.files.outputs.full }}
+      exclude: ${{ steps.files.outputs.exclude }}
     steps:
       - name: Files changed
         id: files
@@ -171,8 +175,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ inputs.tag }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
-          host=true desktop=true switch=true
+          host=true desktop=true switch=true full=true
           docs='^(docs|site|branding|images|web)/|^(README(\.fr)?|ROADMAP|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY)\.md$|^LICENSE$'
           docs="$docs"'|^\.github/(ISSUE_TEMPLATE|DISCUSSION_TEMPLATE)/|^\.github/(CODEOWNERS|FUNDING\.yml|SUPPORT\.md|labels\.json|dependabot\.yml|pull_request_template\.md)$'
           docs="$docs"'|^\.github/workflows/(web|pages|codeql|clang-tidy|labels|pr-title|release-page|release-please|toolchain-watch|workflows-lint)\.yml$|^\.clang-tidy$'
@@ -195,6 +202,28 @@ jobs:
             switch=$(needed "^tests/|^source/sim/|$smoke")
             echo "$(wc -l <<< "$files") files changed:"
             sed 's/^/  /' <<< "$files"
+            # The whole matrix only for what a reduced one could miss: the
+            # build files and the workflows, what every language and every
+            # screen shows (catalogues, layouts, cut-text references), a
+            # submodule bump, or the `ci-full` label.
+            full=false
+            grep -qE '^(\.github/|CMakeLists\.txt$|cmake/|library/|resources/(i18n|xml)/|tests/cut_text/|tools/cut_text_check\.py$)' <<< "$files" && full=true
+            grep -q '"ci-full"' <<< "$LABELS" && full=true
+          fi
+          # Every other way in is a complete run: the nightly one, one by
+          # hand, a release. A pull request, a merge to main and the merge
+          # queue run the reduced one.
+          case "$EVENT" in
+            pull_request) [ -z "$TAG" ] || full=true ;;
+            push|merge_group) if [ -n "$TAG" ]; then full=true; else full=false; fi ;;
+            *) full=true ;;
+          esac
+          # Reduced: the cut-text check in en-US, fr and fr-CA (a shard) of the
+          # 15 languages (5 shards); the other shards are left out of the matrix.
+          exclude='[]'
+          if [ "$full" != true ]; then
+            exclude='[{"shard":"languages-2"},{"shard":"languages-3"},{"shard":"languages-4"},{"shard":"languages-5"}]'
+            echo "Reduced run (add the ci-full label for the whole matrix): the cut-text check runs 3 languages of 15, and the clang and coverage host tests are left to the nightly run." >> "$GITHUB_STEP_SUMMARY"
           fi
           # The screens the pull request announces it changes (its body's
           # `Screens:` line, tests/visual/README.md): the visual check counts
@@ -206,7 +235,7 @@ jobs:
             [ "$screens" != none ] || screens=""
             [ -z "$screens" ] || echo "screens announced: $screens"
           fi
-          { echo "host=$host"; echo "desktop=$desktop"; echo "switch=$switch"; echo "screens=$screens"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "host=$host"; echo "desktop=$desktop"; echo "switch=$switch"; echo "screens=$screens"; echo "full=$full"; echo "exclude=$exclude"; } | tee -a "$GITHUB_OUTPUT"
           skipped=""
           [ "$host" = true ] || skipped="$skipped, the clang and coverage host tests"
           [ "$desktop" = true ] || skipped="$skipped, the desktop build and smoke test"
@@ -288,7 +317,7 @@ jobs:
   # libFuzzer, tests/fuzz/).
   host-tests-clang-coverage:
     needs: [ changes ]
-    if: needs.changes.outputs.host == 'true'
+    if: needs.changes.outputs.host == 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
@@ -473,6 +502,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # The shards by name, so that `exclude` (from `changes`, the reduced run
+        # of a pull request) can leave some out; `include` gives each its scenarios.
+        shard: [ default, games, cadran, states, hbmenu, homebrew, developer, system, link, languages-1, languages-2, languages-3, languages-4, languages-5 ]
+        exclude: ${{ fromJSON(needs.changes.outputs.exclude) }}
         include:
           # About 160 s of scenarios a shard (its job about 4 minutes, setup
           # and visual check included), by their times on a runner (s, this
@@ -527,7 +560,7 @@ jobs:
       ARTIFACT: playguard-${{ needs.meta.outputs.label }}-screenshots-${{ matrix.shard }}
       REFS_ARTIFACT: playguard-${{ needs.meta.outputs.label }}-refs-${{ matrix.shard }}
       # The screens the pull request announces (the changes job); a push to
-      # main, a release or the weekly run keep their screens instead.
+      # main, a release or the nightly run keep their screens instead.
       EXPECTED: ${{ needs.changes.outputs.screens }}
       KEEP: ${{ github.event_name != 'pull_request' && github.event_name != 'merge_group' && '1' || '0' }}
     steps:
@@ -625,7 +658,7 @@ jobs:
       # run: on a pull request one that changed fails the job unless the
       # pull request announced it (EXPECTED), with the side-by-side images in
       # the shard's screenshots artifact and the details in the job summary;
-      # on main, a release or the weekly run (KEEP) this run's screens become
+      # on main, a release or the nightly run (KEEP) this run's screens become
       # the references, the changed ones said. visual-results.tsv: scenario,
       # result (ok, announced, changed, kept, none), screens compared, the
       # changed or announced or new ones, the check's output.
@@ -765,6 +798,25 @@ jobs:
           NEEDED: ${{ needs.changes.outputs.desktop }}
           RESULT: ${{ needs.desktop-smoke-shard.result }}
         run: test "$RESULT" = success || { test "$NEEDED" = false && test "$RESULT" = skipped; }
+
+  # The one check the branch rules wait for (with conventional-title and
+  # release-ready): every job above passed or was left out on purpose (skipped
+  # by `changes`, or by the reduced run). A failed or cancelled job fails it;
+  # run always, a skipped required check would let a failure through.
+  ci-ok:
+    if: ${{ always() && !inputs.tag }}
+    needs: [ meta, changes, host-tests, host-tests-clang-coverage, desktop-build, desktop-smoke, draw-budget, switch ]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed or was skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) echo "::error::a job ended $r"; exit 1 ;; esac
+          done
 
   # The real .nro, built in the official devkitPro image, and compat.json
   # (what the app's update check reads from the latest release).
