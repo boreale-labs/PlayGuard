@@ -53,6 +53,8 @@ static void test_conf()
     CHECK(back.enabled && !std::strcmp(back.host, "mqtt.lan") && !std::strcmp(back.username, "playguard"));
     CHECK(!std::strcmp(back.password, "p=ss word#1") && back.policy == SyncPolicy_Auto && back.remote_timer_writes);
     CHECK(!std::strcmp(back.console_id, "a102c30d") && !sync_conf_problem(&back));
+    // Off the console the author id cannot be read: link.conf's id stands, with no former one.
+    CHECK(sync_files::console_id_source() && !std::strcmp(sync_files::console_id_source(), "stored") && !back.former_console_id[0]);
     CHECK(sync_files::save(back));
     CHECK(paths::read_file(sync_files::conf_file(), text));
     CHECK(text.find("future_key=42") != std::string::npos);

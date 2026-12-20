@@ -39,6 +39,9 @@ bool exists();              // sync.conf is there: the link was set up once
 // link.conf (made from sync.conf the first time); `emummc` set from the system
 // PlayGuard runs on (paths::nand_key()), for its own device id.
 SyncConf load();
+// Where the console id of the last load() comes from: "nand" (made from set:sys,
+// the same one the agent publishes) or "stored" (link.conf's own); nullptr: none yet.
+const char* console_id_source();
 // sync.conf or link.conf was written by a newer version: it is read as far as
 // it is understood and never written over (save() refuses), so the screen says it.
 bool written_by_newer();

@@ -280,8 +280,12 @@ std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, Syn
     console_live_read(&live);
     sync_device_of(&si, &live, device);
     const std::string version = app::version();
+    // The id the console had before it was made from the NAND: Home Assistant attaches the device it knew.
+    char former[SYNC_ID_LEN + 1] = "";
+    if (conf.former_console_id[0]) sync_conf_id_to_device(conf.former_console_id, conf.emummc, former);
     SyncSystem s{ ts, &si, &live, &sd, &nand, hekate.c_str(), version.c_str(), nullptr,
-                  serial.empty() ? nullptr : serial.c_str(), &conf, nullptr, nullptr, nullptr };
+                  serial.empty() ? nullptr : serial.c_str(), &conf, nullptr, nullptr, nullptr,
+                  sync_files::console_id_source(), former };
     return doc_buffer::build_sized("system doc", 4096, DOC_LIMIT, [&](char* out, size_t cap) { return sync_system_build(&s, out, cap); });
 }
 

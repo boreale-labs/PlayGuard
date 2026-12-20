@@ -1713,6 +1713,8 @@
             "breaks_off": "de oogpauzes staan uit",
             "no_rules": "de pauzes zijn niet ingesteld op de console",
             "expired": "de opdracht heeft te lang gewacht en is genegeerd",
+            "clock_unknown": "the console's clock is not set yet, so the order was ignored",
+            "clock_behind": "the console's clock is behind, so the order was ignored",
             "pctl_error": "de console weigerde",
             "waiting_for_confirmation": "wacht op een bevestiging",
             "busy": "PlayGuard kon het nu niet doen"
