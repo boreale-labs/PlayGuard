@@ -26,6 +26,10 @@ class MainActivity : public aurore::Activity
     // with id `row` when given and shown, else its first one.
     void open_tab(int position, const std::string& row = "");
 
+    // Preferences › Tabs in the sidebar: shows or hides the sidebar's tabs as
+    // config hidden_tabs says, at once; nothing when no main screen is open.
+    static void apply_hidden_tabs();
+
     // Preferences › Start on the child screen: the first screen is this one
     // with the child screen over it (the parent comes in with the PIN, Ⓐ
     // there). Called before the screen is pushed; `open_child_if_asked` after.

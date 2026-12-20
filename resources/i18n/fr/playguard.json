@@ -1323,6 +1323,8 @@
     "prefs": {
         "week_start": "La semaine commence le",
         "start_child": "Démarrer sur l'écran enfant",
+        "section_tabs": "Onglets de la barre latérale",
+        "tabs_note": "Aujourd'hui et Préférences restent toujours. Un onglet masqué garde ses réglages, et une notification qui en ouvre un l'affiche jusqu'au prochain démarrage.",
         "section_notices": "Notifications",
         "notices_system": "Versions d'Atmosphère, de hekate et du firmware",
         "notices_summary": "Le temps de jeu de la semaine",

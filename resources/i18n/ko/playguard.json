@@ -1323,6 +1323,8 @@
     "prefs": {
         "week_start": "한 주의 시작 요일",
         "start_child": "자녀 화면에서 시작",
+        "section_tabs": "사이드바 탭",
+        "tabs_note": "오늘과 환경설정은 항상 표시됩니다. 숨긴 탭도 설정은 유지되며, 알림으로 열면 다음 시작 때까지 표시됩니다.",
         "section_notices": "알림",
         "notices_system": "Atmosphère, hekate, 펌웨어 새 버전",
         "notices_summary": "이번 주 플레이 시간",

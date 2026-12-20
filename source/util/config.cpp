@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include <algorithm>
 #include <functional>
 
 #include "util/config.hpp"
@@ -161,6 +162,13 @@ void sanitize(Config& c)
     bool tab_ok = false;
     for (const char* t : START_TABS) tab_ok |= c.start_tab == t;
     if (!tab_ok) c.start_tab = "dashboard";
+    // Only tabs that can be hidden, once each, in the sidebar's order.
+    {
+        std::vector<std::string> hidden;
+        for (const char* t : HIDEABLE_TABS)
+            if (std::find(c.hidden_tabs.begin(), c.hidden_tabs.end(), t) != c.hidden_tabs.end()) hidden.push_back(t);
+        c.hidden_tabs = hidden;
+    }
     bool set_ok = false;
     for (const auto& set : EXTRA_SETS)
         set_ok |= c.extra_amounts == std::vector<int>(std::begin(set), std::end(set));
@@ -411,6 +419,10 @@ static void load_shared()
     auto amounts = j.find("extra_amounts");
     if (amounts != j.end() && amounts->is_array())
         c.extra_amounts = read_int_list(*amounts);   // sanitize() keeps it only when it is one of EXTRA_SETS
+    auto hidden = j.find("hidden_tabs");
+    if (hidden != j.end() && hidden->is_array())
+        for (const auto& v : *hidden)
+            if (v.is_string()) c.hidden_tabs.push_back(v.get<std::string>());   // sanitize() keeps the ones that can be hidden
     auto servers = j.find("custom_servers");
     if (servers != j.end() && servers->is_array())
         for (const auto& v : *servers)
@@ -526,6 +538,7 @@ bool snapshot(Snapshot& snap)
     j["update_snooze_version"] = s_config.update_snooze_version;
     j["update_snooze_until"]   = s_config.update_snooze_until;
     j["start_tab"]       = s_config.start_tab;
+    j["hidden_tabs"]     = s_config.hidden_tabs;
     j["extra_amounts"]   = s_config.extra_amounts;
     j["activity_period"] = s_config.activity_period;
     if (s_config.week_start >= 0) j["week_start"] = s_config.week_start;

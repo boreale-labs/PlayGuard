@@ -283,6 +283,7 @@ sys_notes_sim_CSRC  := $(sys_notes_net_CSRC)
 sys_notes_sim_CFLAGS := $(sys_notes_net_CFLAGS)
 offline_clock_logic_SRC   := source/action/offline_clock_logic.cpp tests/offline_clock_logic/test.cpp
 clock_logic_SRC   := source/action/clock_logic.cpp tests/clock_logic/test.cpp
+sidebar_logic_SRC := source/action/sidebar_logic.cpp tests/sidebar_logic/test.cpp
 icon_logic_SRC   := source/action/icon_logic.cpp tests/icon_logic/test.cpp
 games_logic_SRC   := source/action/games_logic.cpp tests/games_logic/test.cpp
 system_titles_SRC   := source/util/system_titles.cpp tests/system_titles/test.cpp

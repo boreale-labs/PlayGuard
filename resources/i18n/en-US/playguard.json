@@ -1323,6 +1323,8 @@
     "prefs": {
         "week_start": "The week starts on",
         "start_child": "Start on the child screen",
+        "section_tabs": "Tabs in the sidebar",
+        "tabs_note": "Today and Preferences always stay. A hidden tab keeps its settings, and a notification that opens one shows it until the next start.",
         "section_notices": "Notifications",
         "notices_system": "Atmosphère, hekate and firmware releases",
         "notices_summary": "The week's play time",
