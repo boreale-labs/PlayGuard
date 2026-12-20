@@ -16,6 +16,7 @@
 #include "core/platform.h"
 #include "ui/haptics.hpp"
 #include "ui/play_ui.hpp"
+#include "util/critical_section.hpp"
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/paths.hpp"
@@ -191,6 +192,7 @@ void update_now(std::function<void(bool)> done)
 {
     std::string error;
     aurore::Logger::info("rescue: updating the module on request");
+    critical_section::Guard critical("rescue module update");   // the module and its revision file go together
     led_work_begin();
     if (!update(&error)) {
         // The dialog below is the user seeing it: no blinking left behind.
