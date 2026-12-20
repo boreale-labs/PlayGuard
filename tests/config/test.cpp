@@ -45,6 +45,7 @@ static void test_defaults()
     CHECK(c.extra_auto_restore);
     CHECK(c.extra_weekday == -1 && !c.relock_pending && c.fw_gate_choice.empty());
     CHECK(c.update_via == "inplace" && c.update_latest.empty());   // the update method: in PlayGuard until chosen
+    CHECK(c.controller_led && c.haptics && !c.keep_awake);   // the HOME light and the vibration are on until turned off
 
     CHECK(config::loaded() == config::Loaded::Missing);   // a first run: nothing to tell
     CHECK(c.screens_seen == config::SCREENS_LAYOUT);       // nothing moved for it: no "settings have moved" card
