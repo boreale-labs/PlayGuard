@@ -627,3 +627,25 @@ FwdError forwarder_pack(const FwdInput *in, FwdPackage *out)
     out->meta_value_size = 0x60;
     return FWD_OK;
 }
+
+// ----------------------------------------------------------------- the NSP
+
+bool forwarder_nsp(const FwdPackage *p, FwdBuf *out)
+{
+    // A content's file name: its ID (the first 16 bytes of its hash) in
+    // lower-case hex; the meta NCA ends in ".cnmt.nca".
+    char names[3][48];
+    FwdFile files[3];
+    static const char hex[] = "0123456789abcdef";
+    for (int i = 0; i < 3; i++) {
+        const FwdContent *c = &p->contents[i];
+        char *n = names[i];
+        for (int b = 0; b < 16; b++) {
+            *n++ = hex[c->hash[b] >> 4];
+            *n++ = hex[c->hash[b] & 15];
+        }
+        strcpy(n, c->type == FWD_CONTENT_META ? ".cnmt.nca" : ".nca");
+        files[i] = (FwdFile){ names[i], c->nca.data, c->nca.size };
+    }
+    return fwd_pfs0(files, 3, out);
+}

@@ -252,6 +252,40 @@ static void discard_contents(const FwdPackage *p)
     }
 }
 
+// The forwarder's three NCAs and database entry, from the loader in the app's
+// RomFS and the console's header key; `what` ("install", "export") names the
+// step in the journal. `p` is freed by the caller, also after an error.
+static Result build_package(const ForwarderSpec *spec, FwdPackage *p, const char *what)
+{
+    size_t main_size = 0, npdm_size = 0;
+    void *main = read_file(LOADER_MAIN, &main_size);
+    void *npdm = read_file(LOADER_NPDM, &npdm_size);
+    u8 key[0x20];
+    if (!main || !npdm)
+        CORE_LOG_E(LOGM, "%s: the loader is missing from the app (main %s, npdm %s)", what, main ? "ok" : "absent", npdm ? "ok" : "absent");
+    Result rc = main && npdm ? header_key(key) : NXM_RC_INVALID_ARGUMENT;
+    memset(p, 0, sizeof(*p));
+    if (R_SUCCEEDED(rc)) {
+        const FwdInput in = {
+            .nro_path = spec->nro_path, .argv = spec->argv, .gate_path = spec->gate_path, .gate_argv = spec->gate_argv,
+            .gate_sha256 = spec->gate_sha256,
+            .name = spec->name, .author = spec->author, .version = spec->version,
+            .nacp = spec->nacp, .icon = spec->icon, .icon_size = spec->icon_size,
+            .exefs_main = main, .main_size = main_size, .exefs_npdm = npdm, .npdm_size = npdm_size,
+            .force_debug = ams_180(), .options = spec->options, .seal = seal_header, .seal_ctx = key,
+        };
+        const FwdError e = forwarder_pack(&in, p);
+        if (e == FWD_NO_MEMORY) rc = MAKERESULT(Module_Libnx, LibnxError_OutOfMemory);
+        else if (e != FWD_OK) rc = NXM_RC_INVALID_ARGUMENT;
+        if (e != FWD_OK) CORE_LOG_E(LOGM, "%s: package not built (error %d)", what, (int)e);
+        else CORE_LOG_D(LOGM, "%s: package built (force debug %d)", what, (int)in.force_debug);
+    }
+    memset(key, 0, sizeof(key));
+    free(main);
+    free(npdm);
+    return rc;
+}
+
 Result forwarder_install(const ForwarderSpec *spec, u64 *id)
 {
     *id = 0;
@@ -265,32 +299,8 @@ Result forwarder_install(const ForwarderSpec *spec, u64 *id)
     CORE_LOG_I(LOGM, "install %016llx started (icon %u bytes, options 0x%x)", LLU(*id), (unsigned)spec->icon_size,
                (unsigned)spec->options);
 
-    size_t main_size = 0, npdm_size = 0;
-    void *main = read_file(LOADER_MAIN, &main_size);
-    void *npdm = read_file(LOADER_NPDM, &npdm_size);
-    u8 key[0x20];
-    if (!main || !npdm) CORE_LOG_E(LOGM, "install: the loader is missing from the app (main %s, npdm %s)", main ? "ok" : "absent", npdm ? "ok" : "absent");
-    Result rc = main && npdm ? header_key(key) : NXM_RC_INVALID_ARGUMENT;
     FwdPackage p;
-    memset(&p, 0, sizeof(p));
-    if (R_SUCCEEDED(rc)) {
-        const FwdInput in = {
-            .nro_path = spec->nro_path, .argv = spec->argv, .gate_path = spec->gate_path, .gate_argv = spec->gate_argv,
-            .gate_sha256 = spec->gate_sha256,
-            .name = spec->name, .author = spec->author, .version = spec->version,
-            .nacp = spec->nacp, .icon = spec->icon, .icon_size = spec->icon_size,
-            .exefs_main = main, .main_size = main_size, .exefs_npdm = npdm, .npdm_size = npdm_size,
-            .force_debug = ams_180(), .options = spec->options, .seal = seal_header, .seal_ctx = key,
-        };
-        const FwdError e = forwarder_pack(&in, &p);
-        if (e == FWD_NO_MEMORY) rc = MAKERESULT(Module_Libnx, LibnxError_OutOfMemory);
-        else if (e != FWD_OK) rc = NXM_RC_INVALID_ARGUMENT;
-        if (e != FWD_OK) CORE_LOG_E(LOGM, "install: package not built (error %d)", (int)e);
-        else CORE_LOG_D(LOGM, "install: package built (force debug %d)", (int)in.force_debug);
-    }
-    memset(key, 0, sizeof(key));
-    free(main);
-    free(npdm);
+    Result rc = build_package(spec, &p, "install");
 
     if (R_SUCCEEDED(rc)) rc = nsInitialize();
     if (R_SUCCEEDED(rc)) {
@@ -344,5 +354,45 @@ Result forwarder_remove(u64 id)
     nsExit();
     if (R_FAILED(rc)) CORE_LOG_E(LOGM, "remove %016llx failed (rc 0x%x)", LLU(id), (unsigned)rc);
     else CORE_LOG_I(LOGM, "remove %016llx done", LLU(id));
+    return rc;
+}
+
+Result forwarder_export_nsp(const ForwarderSpec *spec, const char *path, u64 *id)
+{
+    *id = 0;
+    if (!spec->nro_path || !spec->argv || !spec->icon || !spec->icon_size || !path || !*path) return NXM_RC_INVALID_ARGUMENT;
+    *id = forwarder_id(spec->nro_path, spec->argv);
+    CORE_LOG_I(LOGM, "export %016llx to an NSP started (icon %u bytes, options 0x%x)", LLU(*id), (unsigned)spec->icon_size,
+               (unsigned)spec->options);
+    FwdPackage p;
+    Result rc = build_package(spec, &p, "export");
+    FwdBuf nsp = { 0 };
+    if (R_SUCCEEDED(rc) && !forwarder_nsp(&p, &nsp)) {
+        CORE_LOG_E(LOGM, "export: the NSP was not built (memory)");
+        rc = MAKERESULT(Module_Libnx, LibnxError_OutOfMemory);
+    }
+    if (R_SUCCEEDED(rc)) {
+        CORE_LOG_D(LOGM, "export: NSP of %llu bytes (contents %llu, %llu, %llu)", LLU(nsp.size), LLU(p.contents[0].nca.size),
+                   LLU(p.contents[1].nca.size), LLU(p.contents[2].nca.size));
+        // Written whole beside its final name, then renamed: a file cut halfway is never taken for an NSP.
+        char tmp[FS_MAX_PATH + 8];
+        snprintf(tmp, sizeof(tmp), "%s.part", path);
+        FILE *f = fopen(tmp, "wb");
+        bool ok = f && fwrite(nsp.data, 1, nsp.size, f) == nsp.size;
+        if (f && fclose(f) != 0) ok = false;
+        if (ok) {
+            remove(path);
+            ok = rename(tmp, path) == 0;
+        }
+        if (!ok) {
+            CORE_LOG_E(LOGM, "export: %s could not be written", path);
+            remove(tmp);
+            rc = MAKERESULT(Module_Libnx, LibnxError_IoError);
+        }
+    }
+    fwd_buf_free(&nsp);
+    forwarder_package_free(&p);
+    if (R_SUCCEEDED(rc)) CORE_LOG_I(LOGM, "export %016llx done: %s", LLU(*id), path);
+    else CORE_LOG_E(LOGM, "export %016llx failed (rc 0x%x)", LLU(*id), (unsigned)rc);
     return rc;
 }

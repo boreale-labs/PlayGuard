@@ -23,7 +23,14 @@ struct Info
     std::vector<uint8_t> icon;   // JPEG, as the .nro holds it; empty when it has none
     std::vector<uint8_t> nacp;   // NACP_SIZE bytes; empty when it has none
     std::string name, author, version;   // from the NACP's first entry with a name
+    bool arch32 = false;         // a 32-bit program (see is_32bit): no forwarder can start it
 };
+
+// Whether the .nro's first word is an A32 branch (condition "always", the
+// 0xEA top byte), as a 32-bit program starts, instead of the A64 branch
+// (0x14 to 0x17) of a 64-bit one. The forwarders' loader starts 64-bit
+// programs only: one made for a 32-bit .nro would never open.
+bool is_32bit(const uint8_t* header, size_t size);
 
 // The .nro's assets from its bytes. False when it is not an .nro (no "NRO0",
 // a size beyond the data); a .nro without an asset section is one, with

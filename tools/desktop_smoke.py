@@ -2311,6 +2311,18 @@ if FORWARDERS:
         fail("Star Atlas's own version was not given back: " + repr(version_of_made("Star Atlas")))
     shot("10c_own_texts")      # back to what its .nro says
     key("Return")
+    go_to("Save as an NSP file")
+    added_before = len(recorded("add_forwarder"))
+    key("Return")
+    time.sleep(3)
+    nsp_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "nsp")
+    nsps = [f for f in (os.listdir(nsp_dir) if os.path.isdir(nsp_dir) else []) if f.startswith("Star_Atlas") and f.endswith(".nsp")]
+    if len(nsps) != 1 or os.path.getsize(os.path.join(nsp_dir, nsps[0])) < 16:
+        fail("Star Atlas's NSP was not written: " + repr(nsps))
+    if [n for _, n in made()] != ["PlayGuard", "Star Atlas"] or len(recorded("add_forwarder")) != added_before:
+        fail("the NSP changed what is installed or remembered: " + repr(made()))
+    shot("10d_nsp_saved")      # the toast naming the file, nothing installed
+    key("Return")              # its sheet again
     go_to("Ask for the PIN")   # its switch, off
     key("Return")
     shot("11_pin_confirm")     # what it asks, and the homebrew menu still starting it
@@ -2340,6 +2352,15 @@ if FORWARDERS:
     if len(recorded("remove_forwarder")) != 2 or made() != [(self_id, "PlayGuard")]:
         fail("the other app's forwarder was not deleted: " + repr(recorded("remove_forwarder")))
     shot("13_left")            # PlayGuard alone
+    # A 32-bit homebrew (the last of the list): refused with its reason, before anything is made.
+    go_to("Another homebrew")
+    key("Return")
+    go_to("Zen Arcade")
+    key("Return")              # refused at once: no patches warning, no name asked
+    time.sleep(1)
+    shot("14_32bit_refused")   # no forwarder: it would never open
+    if [n for _, n in made()] != ["PlayGuard"]:
+        fail("a forwarder was made for a 32-bit .nro: " + repr(made()))
     finish()
 if HBMENU:
     # Console › Forwarders › Lock the homebrew menu: refused with no way back,

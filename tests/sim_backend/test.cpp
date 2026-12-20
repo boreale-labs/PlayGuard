@@ -503,10 +503,12 @@ static void test_forwarders()
     TempDir sd("sim_sd");
     sim_homebrew::seed(sd.path());
     const auto found = nro::find(sd.path());
-    CHECK(found.size() == 6);   // and PlayGuard's own, and a homebrew menu (sphaira)
+    CHECK(found.size() == 7);   // and PlayGuard's own, a homebrew menu (sphaira) and a 32-bit one (Zen Arcade)
     nro::Info info;
     CHECK(nro::read(sd.path() + "/switch/StarAtlas.nro", info) && info.name == "Star Atlas" && info.version == "0.9.4");
     CHECK(nro::icon_usable(info.icon));
+    CHECK(!info.arch32);
+    CHECK(nro::read(sd.path() + "/switch/ZenArcade/ZenArcade.nro", info) && info.arch32 && info.name == "Zen Arcade");
 }
 
 // ---------------------------------------------------------------- threads

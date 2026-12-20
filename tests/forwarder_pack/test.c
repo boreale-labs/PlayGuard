@@ -347,6 +347,35 @@ static void test_romfs(void)
     fwd_buf_free(&empty);
 }
 
+// A root folder of many files: each found by the sibling chain and by the
+// hash table, whatever its bucket (sphaira's bug with three files or more
+// was in how they were linked).
+static void test_romfs_many(void)
+{
+    enum { N = 41 };
+    static char names[N][24];
+    static char data[N][40];
+    FwdFile files[N];
+    for (int i = 0; i < N; i++) {
+        snprintf(names[i], sizeof(names[i]), "file%d%s", i, i % 3 ? "" : ".bin");
+        memset(data[i], 'a' + i % 26, sizeof(data[i]));
+        files[i] = (FwdFile){ names[i], data[i], (size_t)(1 + i * 7 % 40) };
+    }
+    for (uint32_t count = 3; count <= N; count += (count < 8 ? 1 : 19)) {
+        FwdBuf b = { 0 };
+        uint64_t size = 0;
+        if (!CHECK(fwd_romfs(files, count, &b, &size))) return;
+        for (uint32_t i = 0; i < count; i++) {
+            uint64_t n = 0;
+            const uint8_t *f = romfs_file(b.data, size, names[i], &n);
+            CHECK(f && n == files[i].size && memcmp(f, data[i], n) == 0);
+            CHECK(romfs_hashed(b.data, names[i]));
+        }
+        CHECK(!romfs_hashed(b.data, "absent") && !romfs_file(b.data, size, "absent", &(uint64_t){ 0 }));
+        fwd_buf_free(&b);
+    }
+}
+
 static void test_npdm(void)
 {
     uint8_t n[NPDM_SIZE];
@@ -580,6 +609,37 @@ static void test_pack(void)
 
 // Protected with the PIN: PlayGuard first, the .nro where the loader
 // returns; the same program ID as without.
+static void test_nsp(void)
+{
+    uint8_t npdm[NPDM_SIZE];
+    make_npdm(npdm);
+    FwdInput in = input(npdm, NULL);
+    FwdPackage p;
+    if (!CHECK(forwarder_pack(&in, &p) == FWD_OK)) {
+        forwarder_package_free(&p);
+        return;
+    }
+    FwdBuf nsp = { 0 };
+    if (CHECK(forwarder_nsp(&p, &nsp))) {
+        CHECK(u32_at(nsp.data) == 0x30534650u && u32_at(nsp.data + 4) == 3);
+        // Each NCA under its content ID, the meta one as .cnmt.nca, byte for byte.
+        static const char hex[] = "0123456789abcdef";
+        for (int i = 0; i < 3; i++) {
+            char name[48], *n = name;
+            for (int b = 0; b < 16; b++) {
+                *n++ = hex[p.contents[i].hash[b] >> 4];
+                *n++ = hex[p.contents[i].hash[b] & 15];
+            }
+            strcpy(n, p.contents[i].type == FWD_CONTENT_META ? ".cnmt.nca" : ".nca");
+            uint64_t size = 0;
+            const uint8_t *f = pfs0_file(nsp.data, nsp.size, name, &size);
+            CHECK(f && size == p.contents[i].nca.size && memcmp(f, p.contents[i].nca.data, size) == 0);
+        }
+    }
+    fwd_buf_free(&nsp);
+    forwarder_package_free(&p);
+}
+
 static void test_gate(void)
 {
 #define NRO "sdmc:/switch/cyber foil/cyberfoil.nro"
@@ -690,9 +750,11 @@ int main(void)
     test_id();
     test_pfs0();
     test_romfs();
+    test_romfs_many();
     test_npdm();
     test_nacp();
     test_pack();
+    test_nsp();
     test_gate();
     test_refused();
     return CHECK_DONE("forwarder_pack tests passed");

@@ -2,6 +2,7 @@
 #include "action/forwarder_flow.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <cerrno>
 #include <ctime>
 #include <sys/stat.h>
@@ -277,6 +278,19 @@ void patches_first(std::function<void()> go, std::function<void(bool)> done)
 
 void create(const std::string& sd_path, std::function<void(bool)> done, bool pin)
 {
+    // A 32-bit .nro is refused first: the patches' warning, the name and the
+    // confirmation would only lead to it.
+    {
+        const std::string sdmc = nro::sd_path(sd_path).empty() ? nro::sdmc_path(sd_path) : sd_path;
+        const std::string shown = nro::sd_path(sdmc);
+        nro::Info probe;
+        if (!shown.empty() && nro::read(on_sd(shown), probe) && probe.arch32) {
+            aurore::Logger::warning("forwarders: {} is a 32-bit program: refused before anything is asked", shown);
+            ui::error("playguard/forwarders/add_err"_i18n, aurore::getStr("playguard/forwarders/nro_32bit", shown));
+            if (done) done(false);
+            return;
+        }
+    }
     patches_first([sd_path, done, pin]() { create_checked(sd_path, done, pin); }, done);
 }
 
@@ -460,6 +474,47 @@ void use_own_texts(const forwarders_logic::Row& row, std::function<void(bool)> d
     m.version.clear();
     aurore::Logger::info("forwarders: {} back to its .nro's own name, publisher and version", m.nro);
     const bool ok = install(m, row.self || m.nro == self_nro());
+    if (done) done(ok);
+}
+
+namespace
+{
+constexpr const char* NSP_DIR = "/config/playguard/nsp";
+
+// A file name from a forwarder's name: letters and digits kept, the rest "_".
+std::string file_stem(const std::string& name)
+{
+    std::string out;
+    for (const unsigned char c : name) out += (std::isalnum(c) || c == '-' || c == '.') ? (char)c : (c < 0x80 ? '_' : (char)c);
+    while (!out.empty() && (out.back() == '.' || out.back() == ' ')) out.pop_back();
+    return out.empty() ? "forwarder" : out;
+}
+}   // namespace
+
+std::string nsp_folder()
+{
+    return std::string(NSP_DIR).substr(1);
+}
+
+void export_nsp(const forwarders_logic::Row& row, std::function<void(bool)> done)
+{
+    forwarders::Made m = made_of(row);
+    if (m.nro.empty()) {
+        aurore::Logger::warning("forwarders: {} has no .nro known: no NSP to write", row.name);
+        if (done) done(false);
+        return;
+    }
+    if (m.name.empty()) m.name = row.name;
+    if (!paths::ensure_dir(on_sd(NSP_DIR))) {
+        aurore::Logger::error("forwarders: {} could not be created", on_sd(NSP_DIR));
+        ui::error("playguard/forwarders/nsp_err"_i18n, nsp_folder());
+        if (done) done(false);
+        return;
+    }
+    const std::string file = std::string(NSP_DIR) + "/" + file_stem(m.name) + " [" + forwarders::hex_id(row.id) + "].nsp";
+    aurore::Logger::verbose("forwarders: NSP of {} goes to {}", m.nro, file);
+    const bool ok = install(m, row.self || m.nro == self_nro(), nullptr,
+                            aurore::getStr("playguard/forwarders/nsp_done", m.name, file.substr(1)), false, file);
     if (done) done(ok);
 }
 

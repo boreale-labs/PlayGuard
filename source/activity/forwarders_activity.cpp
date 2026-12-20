@@ -608,6 +608,9 @@ void ForwardersActivity::actions(const Row& row)
                                   .switched(r.limit));
         }
         choices.push_back({ "playguard/forwarders/action_rebuild"_i18n, rebuild, "refresh", "", files });
+        // Kept as a file, or opened in another tool; nothing changes on the console.
+        choices.push_back({ "playguard/forwarders/action_export_nsp"_i18n,
+                            [r]() { forwarder_flow::export_nsp(r, nullptr); }, "download", forwarder_flow::nsp_folder(), files });
     }
     if (r.state == State::NotInstalled) {
         choices.push_back({ "playguard/forwarders/action_rebuild"_i18n, rebuild, "refresh", "", files });

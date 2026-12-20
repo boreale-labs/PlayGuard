@@ -54,8 +54,10 @@ void tidy_gates(const std::string& current);
 // Builds and installs `m` from its .nro; says how it went (`done_text`, the
 // change history's `kind`, nullptr for none), only when it fails with `quiet`. Protected with
 // the PIN, it goes through the gate as it is now (gate_nro).
+// `nsp_to` (a file of the SD card, "/…"): it is written there as an NSP in
+// place of being installed, and nothing is remembered or recorded.
 bool install(const forwarders::Made& m, bool self, const char* kind = "add_forwarder", const std::string& done_text = "",
-             bool quiet = false);
+             bool quiet = false, const std::string& nsp_to = "");
 // One forwarder of a batch: what install() is given for it.
 struct Job
 {
