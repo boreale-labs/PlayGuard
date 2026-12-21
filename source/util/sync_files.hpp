@@ -47,6 +47,15 @@ bool save(const SyncConf& c, std::string* error = nullptr);
 // none. True when it changed.
 bool ensure_id(SyncConf& c, const uint8_t random[4]);
 
+// The id the console goes by (bl_console_id.h): made from the NAND's author
+// id, as the agent does, so a fresh SD card or a wiped config/ does not make
+// it a second device in Home Assistant. `c` is what load() gave: its
+// console_id becomes the NAND's and the stored one its former_console_id
+// (when they differ). `author` is the 16 bytes of set:sys, NULL when it could
+// not be read: the stored id stays. Never saved: link.conf keeps what it had
+// (the agent's rule). Returns the source ("nand", "stored" or "none").
+const char* apply_console_id(SyncConf& c, const uint8_t* author);
+
 // The agent's own settings (agent.conf): the two network checks, on unless the
 // file says 0, and the time server. The agent reads the file again when its
 // date changes. A save keeps the keys it does not know and is refused (false,

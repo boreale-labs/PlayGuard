@@ -343,6 +343,14 @@ Entity ids depend on the console's name; check them on the device's page.
 The console retries on its own: after 5 seconds, then twice as long each time,
 up to 5 minutes. *Sync now* publishes everything again at once.
 
+The console's id (the 8 hex digits in its topics) is made from the console
+itself, not from a random draw kept on the SD card: a new SD card, a wiped
+`config/` or a new Atmosphère keeps the same device in Home Assistant. A
+console set up with a random id keeps its topics' form; the id it had is
+published as `identity.former_id` in the system document, so that the
+integration can attach the console it already knew. `link.conf` is not
+rewritten. If the console's id cannot be read, the stored one is used.
+
 ## Under the hood
 
 The topics, documents, orders and their bounds, and every key of `sync.conf`
