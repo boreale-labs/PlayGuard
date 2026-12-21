@@ -108,6 +108,35 @@ bool is_32bit(const uint8_t* header, size_t size)
     return size >= 4 && header[3] == 0xEA;
 }
 
+namespace
+{
+constexpr size_t MOD0_HEADER = 0x1C, MOD0_RECORD = 8, MOD0_RECORDS = 8;
+constexpr size_t MOD0_READ = MOD0_HEADER + MOD0_RECORDS * MOD0_RECORD;
+
+// The layout from the MOD0's bytes (`size` of them, from its magic).
+int layout_of_mod0(const uint8_t* mod0, size_t size)
+{
+    if (size < MOD0_HEADER || std::memcmp(mod0, "MOD0", 4) != 0) return XEN_NONE;
+    const size_t records = std::min<size_t>(MOD0_RECORDS, (size - MOD0_HEADER) / MOD0_RECORD);
+    for (size_t i = 0; i < records; i++) {
+        const uint8_t* r = mod0 + MOD0_HEADER + i * MOD0_RECORD;
+        if (std::memcmp(r, "XEN0", 4) != 0) continue;
+        const uint32_t layout = u32_at(r + 4);
+        klog::debug("nro", "MOD0 record XEN0: layout {}", layout);
+        return layout >= XEN_VITA32 && layout <= XEN_LOW39 ? (int)layout : XEN_NONE;
+    }
+    return XEN_NONE;
+}
+}   // namespace
+
+int xenosphere(const uint8_t* data, size_t size)
+{
+    if (size < 8) return XEN_NONE;
+    const uint32_t mod = u32_at(data + 4);
+    if (mod > size) return XEN_NONE;
+    return layout_of_mod0(data + mod, size - mod);
+}
+
 bool parse(const std::vector<uint8_t>& data, Info& out)
 {
     out = Info();
@@ -116,6 +145,7 @@ bool parse(const std::vector<uint8_t>& data, Info& out)
         return false;
     }
     out.arch32 = is_32bit(data.data(), data.size());
+    out.xenosphere = xenosphere(data.data(), data.size());
     if (out.arch32) klog::debug("nro", "the first word {:#010x} is an A32 branch: a 32-bit NRO", u32_at(data.data()));
     const uint32_t size = u32_at(data.data() + 0x18);
     if (size < HEADER_END || size > data.size()) {
@@ -140,6 +170,10 @@ bool read(const std::string& path, Info& out)
         out.arch32 = is_32bit(header, sizeof(header));
         if (out.arch32) klog::debug("nro", "{}: the first word {:#010x} is an A32 branch: a 32-bit NRO", path, u32_at(header));
         else klog::verbose("nro", "{}: the first word {:#010x}: a 64-bit NRO", path, u32_at(header));
+        // The MOD0 the header points to, for a Xenosphere record.
+        uint8_t mod0[MOD0_READ] = {};
+        if (std::fseek(f, u32_at(header + 4), SEEK_SET) == 0)
+            out.xenosphere = layout_of_mod0(mod0, std::fread(mod0, 1, sizeof(mod0), f));
     }
     ok = ok && size >= HEADER_END && std::fseek(f, size, SEEK_SET) == 0;
     if (ok) {

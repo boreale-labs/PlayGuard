@@ -274,8 +274,11 @@ bool install(const forwarders::Made& m, bool self, const char* kind, const std::
         made.name.c_str(), made.author.c_str(),
         info.nacp.size() >= nro::NACP_SIZE ? info.nacp.data() : nullptr, info.icon.data(), info.icon.size(),
         (made.ask_user ? FWD_ASK_USER : 0u) | (made.screenshots ? 0u : FWD_NO_SCREENSHOT) | (made.video ? 0u : FWD_NO_VIDEO),
-        made.version.c_str(),
+        made.version.c_str(), info.xenosphere == nro::XEN_LOW39,
     };
+    if (info.xenosphere != nro::XEN_NONE)
+        aurore::Logger::debug("forwarders: {} asks for the Xenosphere layout {}{}", made.nro, info.xenosphere,
+                              spec.wide_space ? ": 39-bit space, four cores" : "");
     u64 id = 0;
     Result rc;
     if (!nsp_to.empty()) {

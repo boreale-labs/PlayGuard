@@ -406,6 +406,18 @@ static void test_npdm(void)
     memset(bad + 0x34C, 0, 4);  // none in the ACID: ForceDebug would be refused
     CHECK(!fwd_patch_npdm(bad, sizeof(bad), 1, true));
     CHECK(!fwd_patch_npdm(bad, 0x40, 1, false));
+
+    // A Xenosphere "Low39" program: the 39-bit address space and the fourth core, 64-bit kept.
+    make_npdm(n);
+    n[0x0C] = 0x03;   // 64-bit, the 36-bit space of the loader
+    CHECK(fwd_patch_npdm_wide(n, sizeof(n)));
+    CHECK(n[0x0C] == 0x07);
+    CHECK(u32_at(n + 0xC0) == 0x030073B7u && u32_at(n + 0x348) == 0x030073B7u);   // four cores, in both lists
+    CHECK(u32_at(n + 0xC4) == 0x0004FFFFu && u32_at(n + 0x34C) == 0x0004FFFFu);   // the rest untouched
+    make_npdm(bad);
+    memset(bad + 0xC0, 0, 4);   // no kernel flags to widen
+    CHECK(!fwd_patch_npdm_wide(bad, sizeof(bad)));
+    CHECK(!fwd_patch_npdm_wide(bad, 0x40));
 }
 
 static void test_nacp(void)

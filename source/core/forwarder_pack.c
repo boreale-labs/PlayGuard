@@ -177,6 +177,31 @@ bool fwd_patch_npdm(uint8_t *npdm, size_t size, uint64_t id, bool force_debug)
     return true;
 }
 
+// The highest core of the kernel flags (kind 3, bits 24 to 31) set to 3, in
+// the list at [off, off + size).
+static bool patch_highest_core(uint8_t *npdm, size_t npdm_size, uint32_t off, uint32_t size)
+{
+    if (off > npdm_size || size > npdm_size - off) return false;
+    for (uint32_t i = 0; i + 4 <= size; i += 4) {
+        const uint32_t v = get_u32(npdm + off + i);
+        if ((v & 0xF) != 0x7) continue;
+        put_u32(npdm + off + i, (v & 0x00FFFFFFu) | 3u << 24);
+        return true;
+    }
+    return false;
+}
+
+bool fwd_patch_npdm_wide(uint8_t *npdm, size_t size)
+{
+    if (size < 0x80 || get_u32(npdm) != 0x4154454Du) return false;   // "META"
+    const uint32_t aci0 = get_u32(npdm + 0x70), acid = get_u32(npdm + 0x78);
+    if (aci0 > size || size - aci0 < 0x40 || acid > size || size - acid < 0x240) return false;
+    // META's flags (0x0C): bit 0 is 64-bit, bits 1 to 3 the address space (3: 39 bits).
+    npdm[0x0C] = (uint8_t)((npdm[0x0C] & ~0x0Eu) | 1u | 3u << 1);
+    return patch_highest_core(npdm, size, aci0 + get_u32(npdm + aci0 + 0x30), get_u32(npdm + aci0 + 0x34)) &&
+           patch_highest_core(npdm, size, acid + get_u32(npdm + acid + 0x230), get_u32(npdm + acid + 0x234));
+}
+
 // ----------------------------------------------------------------- NACP
 
 // Offsets in a control.nacp (libnx NacpStruct).
@@ -558,7 +583,8 @@ FwdError forwarder_pack(const FwdInput *in, FwdPackage *out)
     uint8_t *npdm = (uint8_t *)malloc(in->npdm_size);
     if (!npdm) return FWD_NO_MEMORY;
     memcpy(npdm, in->exefs_npdm, in->npdm_size);
-    if (!fwd_patch_npdm(npdm, in->npdm_size, id, in->force_debug)) {
+    if (!fwd_patch_npdm(npdm, in->npdm_size, id, in->force_debug) ||
+        (in->wide_space && !fwd_patch_npdm_wide(npdm, in->npdm_size))) {
         free(npdm);
         return FWD_BAD_NPDM;
     }

@@ -47,6 +47,7 @@ typedef struct {
     size_t      icon_size;
     uint32_t    options;    // how the HOME menu starts it: FWD_ASK_USER, … (forwarder_pack.h); 0 the defaults
     const char *version;    // NULL or empty: the .nro's own displayed version
+    bool        wide_space; // a Xenosphere "Low39" .nro: a 39-bit address space, four cores (FwdInput)
 } ForwarderSpec;
 
 // Builds the forwarder and installs it on the SD card, replacing the one
