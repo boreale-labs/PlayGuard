@@ -13,6 +13,7 @@
 #include <sys/stat.h>
 
 #include "bl_agent_conf.h"
+#include "bl_console_id.h"
 #include "bl_log.h"
 #include "sync/sync_discovery.h"
 #include "util/json_util.hpp"
@@ -420,6 +421,15 @@ bool ensure_id(SyncConf& c, const uint8_t random[4])
     if (sync_conf_id_valid(c.console_id)) return false;
     std::snprintf(c.console_id, sizeof(c.console_id), "%02x%02x%02x%02x", random[0], random[1], random[2], random[3]);
     return true;
+}
+
+const char* apply_console_id(SyncConf& c, const uint8_t* author)
+{
+    BlConsoleId id;
+    bl_console_id_resolve(c.console_id, author, &id);
+    if (id.source != BlConsoleIdSource_None) std::snprintf(c.console_id, sizeof(c.console_id), "%s", id.id);
+    std::snprintf(c.former_console_id, sizeof(c.former_console_id), "%s", id.former);
+    return bl_console_id_source_name(id.source);
 }
 
 SyncRecords records_from(const config::Config& c)

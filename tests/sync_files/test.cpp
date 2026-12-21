@@ -15,6 +15,7 @@
 #include <sys/time.h>
 #include <unistd.h>
 
+#include "bl_console_id.h"
 #include "util/config.hpp"
 #include "util/paths.hpp"
 #include "util/sync_files.hpp"
@@ -535,6 +536,41 @@ static void test_app()
     std::remove(file.c_str());
 }
 
+// The id made from the NAND's author id, as the agent makes it: replaces the
+// stored one (kept as the former), stays the stored one with no author id,
+// and is never what save() writes.
+static void test_console_id()
+{
+    uint8_t author[16];
+    for (int i = 0; i < 16; i++) author[i] = (uint8_t)(0x40 + i);
+    char derived[BL_CONSOLE_ID_LEN + 1];
+    CHECK(bl_console_id_derive(author, derived));
+
+    SyncConf c = sync_files::load();
+    std::snprintf(c.console_id, sizeof(c.console_id), "%s", "0badc0de");
+    CHECK(!std::strcmp(sync_files::apply_console_id(c, author), "nand"));
+    CHECK(!std::strcmp(c.console_id, derived) && !std::strcmp(c.former_console_id, "0badc0de"));
+
+    c = sync_files::load();
+    std::snprintf(c.console_id, sizeof(c.console_id), "%s", derived);   // already the NAND's: no former
+    CHECK(!std::strcmp(sync_files::apply_console_id(c, author), "nand") && !c.former_console_id[0]);
+
+    c = sync_files::load();
+    std::snprintf(c.console_id, sizeof(c.console_id), "%s", "0badc0de");
+    CHECK(!std::strcmp(sync_files::apply_console_id(c, nullptr), "stored"));   // set:sys not read
+    CHECK(!std::strcmp(c.console_id, "0badc0de") && !c.former_console_id[0]);
+
+    const uint8_t blank[16] = { 0 };
+    c = sync_files::load();
+    std::snprintf(c.console_id, sizeof(c.console_id), "%s", "0badc0de");
+    CHECK(!std::strcmp(sync_files::apply_console_id(c, blank), "stored") && !std::strcmp(c.console_id, "0badc0de"));
+
+    c = sync_files::load();   // no stored id and no author id: none yet
+    c.console_id[0] = '\0';
+    CHECK(!std::strcmp(sync_files::apply_console_id(c, nullptr), "none") && !c.console_id[0]);
+    CHECK(!std::strcmp(sync_files::apply_console_id(c, author), "nand") && !std::strcmp(c.console_id, derived) && !c.former_console_id[0]);
+}
+
 int main()
 {
     char dir[] = "/tmp/playguard_sync_files_XXXXXX";
@@ -543,6 +579,7 @@ int main()
     REQUIRE(paths::ensure_dir(paths::data_dir()));
 
     test_conf();
+    test_console_id();
     test_link();
     test_unreadable();
     test_agent();
