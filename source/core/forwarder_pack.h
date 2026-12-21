@@ -99,6 +99,7 @@ typedef struct {
     const void *exefs_npdm; // romfs:/forwarder/main.npdm
     size_t      npdm_size;
     bool        force_debug;// Atmosphère 1.8.0+: its new ForceDebug bit, as sphaira sets it
+    bool        wide_space; // a Xenosphere "Low39" program: a 39-bit address space and four cores (fwd_patch_npdm_wide)
     uint32_t    options;    // FWD_ASK_USER, FWD_NO_SCREENSHOT, FWD_NO_VIDEO
     // Encrypts a 0xC00-byte NCA header in place (AES-XTS, the console's
     // header key), before the NCA is hashed. NULL leaves it plain (tests).
@@ -128,6 +129,11 @@ bool forwarder_nsp(const FwdPackage *p, FwdBuf *out);
 // The NPDM with `id` as its program ID (ACI0, and ACID's range) and, with
 // `force_debug`, the debug flags as sphaira sets them on Atmosphère 1.8.0+.
 bool fwd_patch_npdm(uint8_t *npdm, size_t size, uint64_t id, bool force_debug);
+// The NPDM made for a 64-bit program in a 39-bit address space (the META
+// flags' address space type) and the four cores a Xenosphere "Low39" program
+// asks for (the highest core of both kernel flags lists). False when the NPDM
+// is not one this code can patch. Applied after fwd_patch_npdm.
+bool fwd_patch_npdm_wide(uint8_t *npdm, size_t size);
 // The NACP for the HOME menu: `name` and `author` in every language, and
 // `version` as its displayed version (each when not empty), the IDs it names set to `id`, no save data; no account needed,
 // screenshots and videos allowed, unless `options` (FWD_*) says otherwise.

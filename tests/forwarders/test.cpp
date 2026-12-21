@@ -191,6 +191,33 @@ static void test_files()
     CHECK(!nro::is_32bit(a32.data(), 3));   // too short to tell
     CHECK(nro::is_32bit(a32.data(), a32.size()) && !nro::is_32bit(a64.data(), a64.size()));
 
+    // A Xenosphere program names its memory layout in a MOD0 record "XEN0" (the second word points
+    // at the MOD0, its records follow its 0x1C header). 1 to 3 are 32-bit programs, 4 a 64-bit one.
+    auto with_xen = [&](uint32_t first, uint32_t layout, size_t slot) {
+        std::vector<uint8_t> n = make_nro(icon, "xen");
+        put32(n, 0, first);
+        put32(n, 4, 0x80);
+        std::memcpy(n.data() + 0x80, "MOD0", 4);
+        std::memcpy(n.data() + 0x80 + 0x1C + slot * 8, "XEN0", 4);
+        put32(n, 0x80 + 0x1C + slot * 8 + 4, layout);
+        return n;
+    };
+    CHECK(nro::parse(a64, info) && info.xenosphere == nro::XEN_NONE);   // no MOD0 at all
+    for (uint32_t layout = 1; layout <= 4; layout++) {
+        const std::vector<uint8_t> x = with_xen(layout == 4 ? 0x14000008 : 0xEA000006, layout, layout % 3);
+        CHECK(nro::parse(x, info) && info.xenosphere == (int)layout && info.arch32 == (layout != 4));
+        write_bytes(root + "/tmp/xen.nro", x);
+        CHECK(nro::read(root + "/tmp/xen.nro", info) && info.xenosphere == (int)layout && info.arch32 == (layout != 4));
+    }
+    CHECK(nro::parse(with_xen(0xEA000006, 9, 0), info) && info.xenosphere == nro::XEN_NONE);   // a layout we do not know
+    CHECK(nro::parse(with_xen(0xEA000006, 2, 8), info) && info.xenosphere == nro::XEN_NONE);   // past the eight records
+    std::vector<uint8_t> not_mod0 = with_xen(0xEA000006, 2, 0);
+    std::memcpy(not_mod0.data() + 0x80, "MODX", 4);
+    CHECK(nro::parse(not_mod0, info) && info.xenosphere == nro::XEN_NONE);
+    std::vector<uint8_t> far = with_xen(0xEA000006, 2, 0);
+    put32(far, 4, 0x7FFFFFF0);   // a MOD0 offset outside the file
+    CHECK(nro::parse(far, info) && info.xenosphere == nro::XEN_NONE);
+
     CHECK(nro::sdmc_path("/switch/x.nro") == "sdmc:/switch/x.nro");
     CHECK(nro::sdmc_path("switch/x.nro").empty());
     CHECK(nro::sd_path("sdmc:/switch/x.nro") == "/switch/x.nro");

@@ -24,7 +24,19 @@ struct Info
     std::vector<uint8_t> nacp;   // NACP_SIZE bytes; empty when it has none
     std::string name, author, version;   // from the NACP's first entry with a name
     bool arch32 = false;         // a 32-bit program (see is_32bit): no forwarder can start it
+    // The memory layout a Xenosphere program asks for in its MOD0 ("XEN0"
+    // record, see xenosphere): 0 none, 1 Vita32, 2 Ctr32, 3 Big32 (all
+    // 32-bit programs), 4 Low39 (a 64-bit program in a 39-bit address space).
+    int xenosphere = 0;
 };
+
+constexpr int XEN_NONE = 0, XEN_VITA32 = 1, XEN_CTR32 = 2, XEN_BIG32 = 3, XEN_LOW39 = 4;
+
+// The layout the .nro's MOD0 asks for (XEN_*), from its first `size` bytes
+// (the MOD0 is where the second word points; its records follow its 0x1C
+// header, eight at most). XEN_NONE when there is none, or the bytes do not
+// reach it.
+int xenosphere(const uint8_t* data, size_t size);
 
 // Whether the .nro's first word is an A32 branch (condition "always", the
 // 0xEA top byte), as a 32-bit program starts, instead of the A64 branch
