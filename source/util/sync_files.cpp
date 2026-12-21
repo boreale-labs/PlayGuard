@@ -11,9 +11,6 @@
 #include <cstdlib>
 #include <cstring>
 #include <sys/stat.h>
-#ifdef __SWITCH__
-#include <switch.h>
-#endif
 
 #include "bl_agent_conf.h"
 #include "bl_console_id.h"
@@ -168,42 +165,6 @@ BlLinkConf read_link(bool& found)
 
 // The broker's part of `c` into link.conf, its unknown keys kept; left as it
 // is when a newer version wrote it.
-// The console's id is made from the NAND (set:sys GetMiiAuthorId, boreale-link's
-// bl_console_id), as the agent does, so that the app and the agent publish the
-// same one. link.conf is not rewritten with it: it keeps the id it had, which
-// becomes the former id Home Assistant attaches the console by. Off the console
-// (host tests, simulator) the author id cannot be read: the stored id stands.
-std::string g_stored_id;   // link.conf's own id, as load() read it
-BlConsoleId g_resolved{};  // what load() made of it
-
-bool read_author(uint8_t out[BL_CONSOLE_AUTHOR_SIZE])
-{
-#ifdef __SWITCH__
-    if (R_FAILED(setsysInitialize())) return false;
-    Uuid id;
-    const Result rc = setsysGetMiiAuthorId(&id);
-    setsysExit();
-    if (R_SUCCEEDED(rc)) std::memcpy(out, id.uuid, BL_CONSOLE_AUTHOR_SIZE);
-    std::memset(&id, 0, sizeof(id));
-    return R_SUCCEEDED(rc);
-#else
-    (void)out;
-    return false;
-#endif
-}
-
-void apply_console_id(SyncConf& c)
-{
-    g_stored_id = c.console_id;
-    uint8_t author[BL_CONSOLE_AUTHOR_SIZE] = {};
-    const bool have = read_author(author);
-    bl_console_id_resolve(c.console_id, have && bl_console_author_usable(author) ? author : nullptr, &g_resolved);
-    std::memset(author, 0, sizeof(author));
-    std::snprintf(c.console_id, sizeof(c.console_id), "%s", g_resolved.id);
-    std::snprintf(c.former_console_id, sizeof(c.former_console_id), "%s", g_resolved.former);
-    klog::debug("link", "console id {} ({}), former '{}'", g_resolved.id, bl_console_id_source_name(g_resolved.source), g_resolved.former);
-}
-
 bool save_link(const SyncConf& c, std::string* error)
 {
     if (refuse_unreadable(link_file(), "link.conf", error)) return false;
@@ -214,11 +175,7 @@ bool save_link(const SyncConf& c, std::string* error)
         if (error) *error = "link.conf left as it is: written by a newer version";
         return false;
     }
-    const std::string on_disk = l.console_id;
     sync_conf_to_link(&c, &l);
-    // The id made from the NAND is not written over the one link.conf holds.
-    if (g_resolved.source == BlConsoleIdSource_Nand && sync_conf_id_valid(on_disk.c_str()) && on_disk != c.console_id)
-        std::snprintf(l.console_id, sizeof(l.console_id), "%s", on_disk.c_str());
     std::string text(4096, '\0');
     const size_t n = bl_link_conf_write(&l, &text[0], text.size());
     if (n == 0) {
@@ -448,13 +405,7 @@ SyncConf load()
     const BlLinkConf l = read_link(found);
     if (found) sync_conf_from_link(&c, &l);
     c.emummc = paths::nand_key() == "emummc";
-    apply_console_id(c);
     return c;
-}
-
-const char* console_id_source()
-{
-    return g_resolved.source == BlConsoleIdSource_None ? nullptr : bl_console_id_source_name(g_resolved.source);
 }
 
 bool save(const SyncConf& c, std::string* error)
@@ -470,6 +421,15 @@ bool ensure_id(SyncConf& c, const uint8_t random[4])
     if (sync_conf_id_valid(c.console_id)) return false;
     std::snprintf(c.console_id, sizeof(c.console_id), "%02x%02x%02x%02x", random[0], random[1], random[2], random[3]);
     return true;
+}
+
+const char* apply_console_id(SyncConf& c, const uint8_t* author)
+{
+    BlConsoleId id;
+    bl_console_id_resolve(c.console_id, author, &id);
+    if (id.source != BlConsoleIdSource_None) std::snprintf(c.console_id, sizeof(c.console_id), "%s", id.id);
+    std::snprintf(c.former_console_id, sizeof(c.former_console_id), "%s", id.former);
+    return bl_console_id_source_name(id.source);
 }
 
 SyncRecords records_from(const config::Config& c)

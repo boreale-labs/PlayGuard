@@ -39,6 +39,8 @@ TESTOUT := $(BUILD)/host-tests
 JOBS    ?= $(shell nproc 2>/dev/null || echo 4)
 SAN     ?= -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined
 COV     ?=
+# `ccache` in front of each compilation of the host tests (CI), empty otherwise.
+CCACHE  ?=
 # -Wshadow as the app is built (CMakeLists.txt); -Itests: tests/check.h, the
 # CHECK() every suite uses. _GLIBCXX_ASSERTIONS: libstdc++ checks what the
 # sanitizers cannot see, an index within a vector's capacity but past its
@@ -177,11 +179,11 @@ web-serve: web
 
 # C: the service layer (source/core) against the fake <switch.h> of each
 # suite (-DNX_HOST_TEST), and the C helpers of source/util.
-pctl_SRC   := $(PG)/core/pctl_ops.c $(PG)/core/pctl_dump.c $(PG)/core/pure.c $(PG)/core/fw_compat.c $(KIT)/core/sys_platform.c $(PG)/core/rescue.c $(KIT)/core/write_guard.c library/boreale-link/source/bl_trace.c tests/stubs/sysinfo_get_stub.c tests/pctl_session/test.c
+pctl_SRC   := $(PG)/core/pctl_ops.c $(PG)/core/pctl_dump.c $(PG)/core/pure.c $(KIT)/core/sys_platform.c  tests/stubs/sysinfo_stub.c $(PG)/core/fw_compat.c $(PG)/core/rescue.c $(KIT)/core/write_guard.c library/boreale-link/source/bl_trace.c tests/pctl_session/test.c
 pctl_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/pctl_session -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
 time_SRC   := $(PG)/core/time_ops.c $(KIT)/core/local_time.c $(KIT)/core/calendar.c $(KIT)/core/write_guard.c library/boreale-link/source/bl_trace.c tests/time_ops/test.c
 time_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/time_ops -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
-sysinfo_SRC   := $(KIT)/core/sysinfo.c $(PG)/core/pure.c $(PG)/core/fw_compat.c $(KIT)/core/sys_platform.c tests/sysinfo/test.c
+sysinfo_SRC   := $(KIT)/core/sysinfo.c $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/sysinfo/test.c
 sysinfo_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/sysinfo -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 gamecheck_SRC   := source/core/gamecheck.c source/core/gamecheck_rules.c $(KIT)/core/nacp.c $(KIT)/core/nacp_read.c $(KIT)/core/write_guard.c tests/gamecheck/test.c
 gamecheck_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/gamecheck -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
@@ -359,7 +361,7 @@ pt_log_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/pt_l
 # parts of the service layer they share with the console.
 sim_backend_SRC    := source/sim/sim_hmac.cpp $(KIT)/sim/sim_env.cpp $(KIT)/sim/sim_platform.cpp source/sim/sim_forwarder.cpp source/sim/sim_album.cpp source/util/forwarder_icon.cpp source/util/forwarders.cpp $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp source/util/nro.cpp tests/sim_backend/test.cpp
 sim_backend_CSRC   := $(KIT)/sim/sim_sysinfo.c $(KIT)/sim/sim_local_time.c $(addprefix source/sim/,sim_state.c sim_games.c sim_pctl.c sim_time.c sim_playstats.c sim_gamecheck.c) \
-                      $(PG)/core/pure.c $(PG)/core/fw_compat.c $(KIT)/core/sys_platform.c source/core/forwarder_pack.c $(PG)/core/rescue.c $(KIT)/core/calendar.c $(KIT)/core/write_guard.c $(PG)/util/playlog.c \
+                      $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c source/core/forwarder_pack.c $(PG)/core/rescue.c $(KIT)/core/calendar.c $(KIT)/core/write_guard.c $(PG)/util/playlog.c \
                       tests/forwarders/stb.c extern/stb/stb_image_write.c
 # Atomic coverage counters: the suite runs the same code from several threads
 # at once, and gcov's plain counters then come out wrong (negative ones, that
@@ -373,7 +375,7 @@ modules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/sysmod
 # The remote link's files on the SD card, with its C parts (built by $(CC):
 # g++ would build a .c as C++).
 sync_files_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/config.cpp source/util/profiles.cpp source/util/sync_files.cpp tests/sync_files/test.cpp
-sync_files_CSRC  := $(CALENDAR_C) library/boreale-link/source/bl_console_id.c library/boreale-link/source/bl_log.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c library/boreale-link/source/bl_agent_conf.c library/boreale-link/source/bl_app.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c
+sync_files_CSRC  := $(CALENDAR_C) library/boreale-link/source/bl_log.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c library/boreale-link/source/bl_agent_conf.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_console_id.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c
 sync_files_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 
 # C: the remote link ($(PG)/sync/) and the agent sysmodule's core. sync_core
@@ -381,7 +383,7 @@ sync_files_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/sour
 sync_core_SRC   := $(SYNC_PURE) tests/sync_core/test.c
 sync_core_FLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 sync_core_ARGS  := $(TESTOUT)/sync
-sync_exec_SRC   := $(PG)/core/pctl_ops.c $(PG)/core/pure.c $(PG)/core/fw_compat.c $(KIT)/core/sys_platform.c $(PG)/core/rescue.c $(KIT)/core/write_guard.c $(PG)/sync/sync_exec.c $(PG)/sync/sync_records.c $(PG)/sync/sync_apply.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_state.c $(PG)/sync/sync_titles.c library/boreale-link/source/bl_json.c tests/stubs/sysinfo_get_stub.c tests/sync_exec/test.c library/boreale-link/source/bl_trace.c
+sync_exec_SRC   := $(PG)/core/pctl_ops.c $(PG)/core/pure.c $(KIT)/core/sys_platform.c  tests/stubs/sysinfo_stub.c $(PG)/core/fw_compat.c $(PG)/core/rescue.c $(KIT)/core/write_guard.c $(PG)/sync/sync_exec.c $(PG)/sync/sync_records.c $(PG)/sync/sync_apply.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_state.c $(PG)/sync/sync_titles.c library/boreale-link/source/bl_json.c tests/sync_exec/test.c library/boreale-link/source/bl_trace.c
 sync_exec_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/pctl_session -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source
 sync_engine_SRC   := $(SYNC_PURE) library/boreale-link/source/mqtt_client.c library/boreale-link/source/bl_session.c library/boreale-link/source/bl_trace.c $(PG)/sync/sync_engine.c tests/sync_engine/test.c
 sync_engine_FLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
@@ -421,9 +423,17 @@ test_csrc   = $(or $($1_CSRC),$(if $(filter $(KIT)/util/date.cpp,$($1_SRC)),$(CA
 test_cflags = $(if $($1_CSRC),$($1_CFLAGS),$(CALENDAR_CFLAGS))
 test_cobj   = $(TESTOUT)/$1.$(basename $(notdir $2)).o
 test_cobjs  = $(foreach c,$(call test_csrc,$1),$(call test_cobj,$1,$c))
+# Each source of a suite is compiled to its own object, then the objects are
+# linked: ccache (CCACHE=ccache, as CI sets it) can only take a compilation of
+# one file, not a compile-and-link. The driver is the suite's, as when the
+# sources were compiled in one command (g++ reads a .c as C++).
+test_cc     = $(if $(filter %.cpp,$($1_SRC)),$(CXX),$(CC))
+test_sobj   = $(TESTOUT)/$1.d/$(subst /,_,$2).o
 $(TEST_PROGRAMS): $(TESTOUT)/%: $$($$*_SRC) $$(call test_csrc,$$*) $(TEST_HEADERS) $(TEST_FLAGS_FILE) | $(TESTOUT)
-	$(foreach c,$(call test_csrc,$*),$(CC) $(call test_cflags,$*) $(CWARN) -c $c -o $(call test_cobj,$*,$c) &&) true
-	$(if $(filter %.cpp,$($*_SRC)),$(CXX),$(CC)) $(call test_flags,$*) $(CWARN) $($*_SRC) $(call test_cobjs,$*) $($*_LIBS) -o $@
+	$(foreach c,$(call test_csrc,$*),$(CCACHE) $(CC) $(call test_cflags,$*) $(CWARN) -c $c -o $(call test_cobj,$*,$c) &&) true
+	@mkdir -p $(TESTOUT)/$*.d
+	$(foreach s,$($*_SRC),$(CCACHE) $(call test_cc,$*) $(call test_flags,$*) $(CWARN) -c $s -o $(call test_sobj,$*,$s) &&) true
+	$(call test_cc,$*) $(call test_flags,$*) $(CWARN) $(foreach s,$($*_SRC),$(call test_sobj,$*,$s)) $(call test_cobjs,$*) $($*_LIBS) -o $@
 
 $(TESTOUT)/sync:
 	@mkdir -p $@

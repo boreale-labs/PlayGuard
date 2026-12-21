@@ -369,6 +369,15 @@ La console réessaie d'elle-même : après 5 secondes, puis deux fois plus
 longtemps à chaque fois, jusqu'à 5 minutes. *Synchroniser maintenant* republie
 tout aussitôt.
 
+L'identifiant de la console (les 8 chiffres hexadécimaux de ses topics) est
+fait à partir de la console elle-même, plus d'un tirage au hasard gardé sur la
+carte SD : une nouvelle carte SD, un `config/` effacé ou un nouvel Atmosphère
+gardent le même appareil dans Home Assistant. Une console configurée avec un
+identifiant aléatoire garde la forme de ses topics ; l'identifiant qu'elle avait
+est publié dans `identity.former_id` du document système, pour que l'intégration
+rattache la console qu'elle connaissait. `link.conf` n'est pas réécrit. Si
+l'identifiant de la console est illisible, celui qui est stocké sert.
+
 ## Sous le capot
 
 Les topics, les documents, les ordres et leurs bornes, et chaque clé de

@@ -1713,8 +1713,8 @@
             "breaks_off": "as pausas para os olhos estão desativadas",
             "no_rules": "as pausas não estão configuradas no console",
             "expired": "a ordem esperou demais e foi ignorada",
-            "clock_unknown": "the console's clock is not set yet, so the order was ignored",
-            "clock_behind": "the console's clock is behind, so the order was ignored",
+            "clock_unknown": "o relógio do console não está acertado, a ordem foi recusada",
+            "clock_behind": "o relógio do console está atrasado, a ordem foi recusada",
             "pctl_error": "o console recusou",
             "waiting_for_confirmation": "aguardando uma confirmação",
             "busy": "o PlayGuard não conseguiu fazer isso agora"

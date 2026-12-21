@@ -39,9 +39,6 @@ bool exists();              // sync.conf is there: the link was set up once
 // link.conf (made from sync.conf the first time); `emummc` set from the system
 // PlayGuard runs on (paths::nand_key()), for its own device id.
 SyncConf load();
-// Where the console id of the last load() comes from: "nand" (made from set:sys,
-// the same one the agent publishes) or "stored" (link.conf's own); nullptr: none yet.
-const char* console_id_source();
 // sync.conf or link.conf was written by a newer version: it is read as far as
 // it is understood and never written over (save() refuses), so the screen says it.
 bool written_by_newer();
@@ -49,6 +46,15 @@ bool save(const SyncConf& c, std::string* error = nullptr);
 // Gives the console its id ("a1b2c3d4", from 4 random bytes) when it has
 // none. True when it changed.
 bool ensure_id(SyncConf& c, const uint8_t random[4]);
+
+// The id the console goes by (bl_console_id.h): made from the NAND's author
+// id, as the agent does, so a fresh SD card or a wiped config/ does not make
+// it a second device in Home Assistant. `c` is what load() gave: its
+// console_id becomes the NAND's and the stored one its former_console_id
+// (when they differ). `author` is the 16 bytes of set:sys, NULL when it could
+// not be read: the stored id stays. Never saved: link.conf keeps what it had
+// (the agent's rule). Returns the source ("nand", "stored" or "none").
+const char* apply_console_id(SyncConf& c, const uint8_t* author);
 
 // The agent's own settings (agent.conf): the two network checks, on unless the
 // file says 0, and the time server. The agent reads the file again when its

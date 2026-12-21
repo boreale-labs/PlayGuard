@@ -1713,8 +1713,8 @@
             "breaks_off": "눈 휴식이 꺼져 있음",
             "no_rules": "본체에 휴식이 설정되어 있지 않음",
             "expired": "명령이 너무 오래 대기해 무시됨",
-            "clock_unknown": "the console's clock is not set yet, so the order was ignored",
-            "clock_behind": "the console's clock is behind, so the order was ignored",
+            "clock_unknown": "본체 시계가 설정되지 않아 명령을 거부했습니다",
+            "clock_behind": "본체 시계가 늦어서 명령을 거부했습니다",
             "pctl_error": "본체가 거부함",
             "waiting_for_confirmation": "확인 대기 중",
             "busy": "PlayGuard가 지금은 처리할 수 없었음"

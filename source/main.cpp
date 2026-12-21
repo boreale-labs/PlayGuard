@@ -62,6 +62,7 @@
 #include "activity/screen_hooks.hpp"
 #include "app.hpp"
 #include "bl_app.h"
+#include "bl_hosver.h"
 #include "kit_text.hpp"
 #include "core/gate_nx.h"
 #include "core/platform.h"
@@ -598,6 +599,10 @@ bool run_frame()
 
 int main(int argc, char* argv[])
 {
+    // First of all, before the first service command: an NRO on a Switch 2
+    // is told 20.0.0 by its loader (set:sys says 23.0.1), and libnx gates
+    // every command on that number, play timer included (boreale-link bl_hosver.h).
+    bl_hosver_sync();
     mark_step(StartupStep_Main, "main");
 #ifdef __SWITCH__
     // Started by a forwarder protected with the PIN as its gate (one made
