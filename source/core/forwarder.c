@@ -10,6 +10,7 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "bl_cache.h"
 #include "core_log.h"
 #include "forwarder_pack.h"
 #include "core/nacp.h"
@@ -288,6 +289,24 @@ static Result build_package(const ForwarderSpec *spec, FwdPackage *p, const char
     return rc;
 }
 
+// The shared icon and name cache (boreale-link's bl_cache, config/boreale/cache/)
+// keeps what a homebrew read for this ID from the console: a forwarder made
+// again under the same ID (another name or icon) or deleted would be shown,
+// and published to Home Assistant, as it was. Forgotten, the next reader asks
+// the console again. Best effort: the cache is only a copy.
+static void forget_shared(u64 id)
+{
+    u32 title_index;
+    const u8 lang = nacp_console_language(&title_index);
+    BlCache cache;
+    if (!lang || !bl_cache_open(&cache, "sdmc:/", lang)) {
+        CORE_LOG_D(LOGM, "shared cache not opened: %016llx not forgotten", LLU(id));
+        return;
+    }
+    const bool ok = bl_cache_forget(&cache, &id, 1);
+    CORE_LOG_D(LOGM, "shared cache: %016llx forgotten (%s)", LLU(id), ok ? "ok" : "names.txt not rewritten");
+}
+
 Result forwarder_install(const ForwarderSpec *spec, u64 *id)
 {
     *id = 0;
@@ -304,13 +323,15 @@ Result forwarder_install(const ForwarderSpec *spec, u64 *id)
     FwdPackage p;
     Result rc = build_package(spec, &p, "install");
 
+    bool old_gone = false;
     if (R_SUCCEEDED(rc)) rc = nsInitialize();
     if (R_SUCCEEDED(rc)) {
         // A forwarder of the same .nro (made here or by another tool) goes
         // first, as sphaira replaces one: nothing of it stays behind. None
         // there is the usual case, not an error.
         const Result old_rc = nsDeleteApplicationCompletely(*id);
-        CORE_LOG_D(LOGM, "install: earlier forwarder of the same program %s (rc 0x%x)", R_SUCCEEDED(old_rc) ? "removed" : "none", (unsigned)old_rc);
+        old_gone = R_SUCCEEDED(old_rc);
+        CORE_LOG_D(LOGM, "install: earlier forwarder of the same program %s (rc 0x%x)", old_gone ? "removed" : "none", (unsigned)old_rc);
         rc = ncmInitialize();
         if (R_SUCCEEDED(rc)) {
             rc = write_contents(&p);
@@ -334,6 +355,7 @@ Result forwarder_install(const ForwarderSpec *spec, u64 *id)
         nsExit();
     }
     forwarder_package_free(&p);
+    if (R_SUCCEEDED(rc) || old_gone) forget_shared(*id);   // made again, or the old one gone
     if (R_SUCCEEDED(rc)) CORE_LOG_I(LOGM, "install %016llx done", LLU(*id));
     else CORE_LOG_E(LOGM, "install %016llx failed (rc 0x%x)", LLU(*id), (unsigned)rc);
     return rc;
@@ -355,7 +377,10 @@ Result forwarder_remove(u64 id)
     rc = nsDeleteApplicationCompletely(id);
     nsExit();
     if (R_FAILED(rc)) CORE_LOG_E(LOGM, "remove %016llx failed (rc 0x%x)", LLU(id), (unsigned)rc);
-    else CORE_LOG_I(LOGM, "remove %016llx done", LLU(id));
+    else {
+        CORE_LOG_I(LOGM, "remove %016llx done", LLU(id));
+        forget_shared(id);
+    }
     return rc;
 }
 
