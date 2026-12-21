@@ -67,6 +67,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `clock_check` | boolean | measures the network clock at start-up and says in the bell when it is off (a to-do from a minute, an info from 5 s) | `true` | Play timer › Network clock |
 | `redraw_on_demand` | boolean | the screen is drawn when something changed (and at least once a second) instead of every frame: the same picture for a fraction of the work, so less heat and battery while PlayGuard is open. Off, every frame is drawn as before. Left as drawn every frame while *Frame statistics* is on, which measures frames | `true` | — (`config.json` only) |
 | `festive` | boolean | the Christmas decor of 1 to 28 December (a garland of lights, firs, snow, a sleigh and a greeting); `false` draws and says none of it | `true` | Preferences (*Seasonal decor*) |
+| `appearance` | string | the look PlayGuard wears: `"aurore"` (PlayGuard's own look) or `"native"` (the system's profile of Aurore, where there is one: Windows, macOS, GNOME); the id of one of Aurore's profiles is kept as it is; an unreadable value reads as `"aurore"`. Not offered on the console | `"aurore"` | Preferences (*Appearance*, computer only) |
 | `controller_led` | boolean | the HOME light of a right Joy-Con or a Pro Controller shows the state of long tasks (a pulse while it runs, two flashes when done, three blinks when it failed, steady when the console must restart) | `true` | Preferences (*Controller light (HOME button)*) |
 | `haptics` | boolean | the controller vibrates briefly when an important choice is confirmed and when a task is done or fails | `true` | Preferences (*Haptic feedback (controller vibration)*) |
 | `keep_awake_always` | boolean | the console does not go to sleep by itself while PlayGuard is open (long tasks hold it awake whatever this says) | `false` | Preferences (*Keep the console awake*) |
@@ -282,6 +283,7 @@ line; the order does not matter when it reads them:
   "start_child": false,
   "intro": true,
   "festive": true,
+  "appearance": "aurore",
   "controller_led": true,
   "haptics": true,
   "keep_awake_always": false,

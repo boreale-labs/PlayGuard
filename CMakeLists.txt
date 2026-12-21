@@ -167,6 +167,7 @@ else ()
                               ${PLAYGUARD_MODULE}/core/rescue.c
                               ${BOREALE_KIT}/core/write_guard.c
                               ${BOREALE_KIT}/core/led.c
+                              ${BOREALE_KIT}/core/capabilities.c
                               # The simulated agent runs the agent's own command dispatch.
                               ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-link/agent/source/agent_core.c)
 endif ()
