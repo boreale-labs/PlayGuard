@@ -1713,6 +1713,8 @@
             "breaks_off": "die Augenpausen sind aus",
             "no_rules": "die Pausen sind auf der Konsole nicht eingerichtet",
             "expired": "der Befehl hat zu lange gewartet und wurde ignoriert",
+            "clock_unknown": "Die Uhr der Konsole ist nicht gestellt, der Befehl wurde abgelehnt",
+            "clock_behind": "Die Uhr der Konsole geht nach, der Befehl wurde abgelehnt",
             "pctl_error": "die Konsole hat abgelehnt",
             "waiting_for_confirmation": "wartet auf eine Bestätigung",
             "busy": "PlayGuard konnte es gerade nicht tun"

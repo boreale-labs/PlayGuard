@@ -156,6 +156,8 @@ else ()
     # The console-free parts are shared with the simulator: one implementation
     # (tools/check_sources.py fails on one left out).
     list(APPEND PLAYGUARD_SRC ${PLAYGUARD_MODULE}/core/pure.c
+                              ${PLAYGUARD_MODULE}/core/fw_compat.c
+                              ${BOREALE_KIT}/core/sys_platform.c
                               ${BOREALE_KIT}/core/calendar.c
                               ${PLAYGUARD_MODULE}/core/console_info_pure.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/gamecheck_rules.c
