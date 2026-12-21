@@ -806,15 +806,6 @@ void wait_offline_control(int left, std::function<void()> then)
     if (then) then();
 }
 
-// pg:agent registered (or 3 s went by): the link moves to the agent.
-void wait_agent(int left)
-{
-    if (left > 0 && !agent_client::available()) {
-        aurore::delay(AGENT_POLL_MS, [left]() { wait_agent(left - 1); });
-        return;
-    }
-    reload();
-}
 }   // namespace
 
 void agent_stopping(std::function<void()> then)
@@ -836,12 +827,6 @@ void agent_stopping(std::function<void()> then)
 void hold(bool on)
 {
     A().hold = on;
-}
-
-void agent_started()
-{
-    // pg:agent is there once the agent is up, a moment after its start.
-    wait_agent(30);
 }
 
 Status status()

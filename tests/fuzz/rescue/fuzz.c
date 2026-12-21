@@ -1,4 +1,4 @@
-/* libFuzzer target: the request and report files of source/core/rescue.c,
+/* libFuzzer target: the request and report files of boreale-link's core/rescue.c,
  * which anyone with the SD card can write. Beyond the sanitizers: a report
  * that parses formats back to text that parses to the same report, and a
  * refused one leaves *out untouched. */

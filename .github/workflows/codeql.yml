@@ -37,7 +37,7 @@ jobs:
       # build-mode none: C/C++ is extracted from the sources, without devkitPro. A traced
       # build would need the devkitPro container for the Switch code paths; source
       # extraction sees both the Switch and the simulated (source/sim/) paths instead.
-      # extern/ and library/ (borealis) are not ours to fix, and would bury PlayGuard's own results.
+      # extern/ and library/ (the submodules) are not ours to fix, and would bury PlayGuard's own results.
       - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: c-cpp, python, actions

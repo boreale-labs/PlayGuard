@@ -1,5 +1,5 @@
 // Host tests for source/sync/sync_exec.c: remote orders carried out on the
-// console through the real service layer (source/core/pctl_ops.c) and a
+// console through the real service layer (boreale-link's core/pctl_ops.c) and a
 // stateful fake pctl service (tests/pctl_session/switch.h): the unlock ->
 // write -> lock sequence when the timer counts down, every way it can fail,
 // the record of an unlock not yet locked again, extra time and its restore,
