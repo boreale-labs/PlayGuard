@@ -323,7 +323,7 @@ if (PLAYGUARD_WEB)
         "SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/web/samples@/app/samples")
 endif ()
 # On the Switch: Aurore's userAppInit, which libnx calls before main, timed
-# for the diagnostic report's start-up section (source/core/startup_hook.c).
+# for the diagnostic report's start-up section (boreale-kit's core/startup_hook.c).
 if (PLATFORM_SWITCH)
     target_link_options(${PROJECT_NAME} PRIVATE -Wl,--wrap=userAppInit)
 endif ()

@@ -46,13 +46,11 @@ void sync_now();
 // at the next second rather than at the next poll.
 void changed();
 
-// Console › Optional modules, around the agent: before it is stopped (PlayGuard
-// ends its session, the agent says "offline"; `then` once it did, or after
-// 2 s; reload() afterwards hands the link to PlayGuard's own), and once
-// started (its service looked for every 100 ms for 3 s, then the agent's
-// session takes the link over). Neither waits on the UI thread.
+// Console › Optional modules, before the agent is stopped: PlayGuard ends its
+// session, the agent says "offline"; `then` once it did, or after 2 s, without
+// waiting on the UI thread. reload() afterwards takes the link up again: the
+// agent's session, or PlayGuard's own link when the agent is gone.
 void agent_stopping(std::function<void()> then);
-void agent_started();
 // While an update of the agent runs (action/agent_update): the link does not
 // look for the agent, which comes and goes.
 void hold(bool on);

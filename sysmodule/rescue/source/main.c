@@ -36,7 +36,7 @@
 // which does not give it back). The pctl command IDs and
 // the buffer details (HIPC pointer buffers, the NUL-terminated PIN) are the
 // app's, proven on hardware: the PIN read and the unlock come from
-// source/core/pctl_ops_internal.h.
+// core/pctl_ops_internal.h of boreale-link's PlayGuard module.
 //
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include <fcntl.h>

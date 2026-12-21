@@ -1,4 +1,4 @@
-// Host tests for source/core/playstats_logic.c: raw log entries as playlog
+// Host tests for boreale-link's core/playstats_logic.c: raw log entries as playlog
 // events, the bounded walk of the log, the games the whole log names, the
 // all-time list and its cut, game names out of a control.nacp (compressed
 // titles included) and the names kept between reads. The icons kept on the

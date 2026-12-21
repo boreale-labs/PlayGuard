@@ -1,4 +1,4 @@
-// Host tests for source/core/console_info_pure.c: the model, region, charger
+// Host tests for boreale-link's core/console_info_pure.c: the model, region, charger
 // and network names, the IP address and hekate's version. The serial number
 // is main's reader's (util/prodinfo, tests/prodinfo).
 #define _POSIX_C_SOURCE 200809L

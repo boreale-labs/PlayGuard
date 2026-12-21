@@ -1,4 +1,4 @@
-// Host tests for source/core/pctl_ops.c: session ownership, firmware gating,
+// Host tests for boreale-link's core/pctl_ops.c: session ownership, firmware gating,
 // the play-timer write gate, the unlock verification and read-only mode.
 // Based on the lifecycle tests from anbingxi/NX-Pctl-Manager (diag/fw22-5-readonly).
 #include "check.h"

@@ -1,4 +1,4 @@
-// Host tests for source/core/rescue.c: the request's mode, the report's
+// Host tests for boreale-link's core/rescue.c: the request's mode, the report's
 // format and parsing (round trip, any line order, Windows line ends,
 // malformed values refused), and its proof (the challenge, the message the
 // MAC covers, how its key is made, the proof's lines; the HMAC itself is
