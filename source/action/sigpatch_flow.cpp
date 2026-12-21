@@ -8,6 +8,7 @@
 #include "core/led.h"
 #include "ui/haptics.hpp"
 #include "ui/play_ui.hpp"
+#include "util/critical_section.hpp"
 #include "util/date.hpp"
 #include "util/patches.hpp"
 #include "util/paths.hpp"
@@ -47,6 +48,7 @@ void set_aside(std::function<void(bool)> done, const std::string& intro)
                         ui::refuse(pin_lock::refusal_text());
                         return finish(false);
                     }
+                    critical_section::Guard critical("sigpatch set aside");   // the files move together
                     std::vector<std::string> moved;
                     std::string err;
                     const bool ok = patches::set_aside(paths::sd_root(), dest, &moved, &err);

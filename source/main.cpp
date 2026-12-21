@@ -33,6 +33,7 @@
 
 #include "action/crypto_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
+#include "action/critical_section_flow.hpp"
 #include "action/frame_stats_flow.hpp"
 #include "action/led_flow.hpp"
 #include "action/screen_name_logic.hpp"
@@ -686,6 +687,8 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
     mark_step(StartupStep_Borealis, "borealis");
+    // A close request (HOME menu, quit) that arrives during a critical write is held back until it ends.
+    critical_section_flow::install();
     // In the Boréale homebrews' registry, for the others to know it is there
     // (written only when its version or place changed).
     ui::write_later("Boréale registry", []() {

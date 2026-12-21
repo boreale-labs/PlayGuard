@@ -10,8 +10,9 @@ integration. The design and its reasons are in
 `tools/check_sync_json.py` validates); a change that breaks a consumer bumps
 `schema`.
 
-Conventions: `<id>` is the console id (8 lowercase hex characters, random,
-generated once, never the serial number). `sync.conf` is shared by every
+Conventions: `<id>` is the console id (8 lowercase hex characters, made from the
+console's NAND (a secret the console made at setup, never the serial number), so a reinstall keeps it;
+the random one `link.conf` held before is published as `former_id` in the system document). `sync.conf` is shared by every
 system on the SD card, and a sysMMC and an emuMMC each have their own parental
 controls: on an emuMMC, `<id>` is the console id with its first digit's top
 bit flipped (`5a0c3e11` becomes `da0c3e11`), so the two are two devices, each
