@@ -32,6 +32,7 @@
 #include <aurore/cadran/view/scroll_view.hpp>
 
 #include "action/crypto_flow.hpp"
+#include "action/appearance_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
 #include "action/critical_section_flow.hpp"
 #include "action/frame_stats_flow.hpp"
@@ -681,6 +682,9 @@ int main(int argc, char* argv[])
                                     config::shared_newer() ? "config.json" : "", config::state_newer() ? " state.json" : "");
     }
 
+    // Preferences › Appearance: the profile of Aurore the app wears, chosen before Aurore starts.
+    appearance_flow::apply(false);
+    aurore::Logger::debug("config: appearance {}", config::get().appearance);
     if (!aurore::Application::init()) {
         aurore::Logger::error("Unable to init Aurore Application");
         session_log::end("exit: Aurore could not start");
