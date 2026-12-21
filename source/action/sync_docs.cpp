@@ -281,7 +281,7 @@ std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, Syn
     sync_device_of(&si, &live, device);
     const std::string version = app::version();
     SyncSystem s{ ts, &si, &live, &sd, &nand, hekate.c_str(), version.c_str(), nullptr,
-                  serial.empty() ? nullptr : serial.c_str(), &conf, nullptr, nullptr, nullptr };
+                  serial.empty() ? nullptr : serial.c_str(), &conf, nullptr, nullptr, nullptr, nullptr, nullptr };
     return doc_buffer::build_sized("system doc", 4096, DOC_LIMIT, [&](char* out, size_t cap) { return sync_system_build(&s, out, cap); });
 }
 
