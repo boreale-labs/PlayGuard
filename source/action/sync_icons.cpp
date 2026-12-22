@@ -271,7 +271,7 @@ void set_played(const std::vector<Played>& played)
     // What the agent published while PlayGuard was closed (its record taken).
     const Sent taken = parse(sync_files::take_agent_icons());
     if (!taken.icons.empty()) {
-        if (s.agent.target != taken.target) s.agent = Sent{ taken.target, {} };
+        if (s.agent.target != taken.target) s.agent = Sent{ taken.target, {}, {} };
         for (const auto& t : taken.icons) s.agent.icons[t.first] = t.second;
     }
     s.played_known = true;
