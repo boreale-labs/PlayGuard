@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 6b46b5d26c07 -->
+<!-- translated from docs/getting-started.md, sha256 e0d245e79c5e -->
 # Einstieg
 
 Von der SD-Karte zu einer Konsole, die für Ihr Kind eingerichtet ist, in etwa zehn Minuten, dann die alltäglichen Aufgaben. Zurück zum [README](../../README.md).
@@ -28,7 +28,7 @@ Suchen Sie im Homebrew App Store oder im App Store von sphaira nach *PlayGuard* 
 
 ## 3. *Erste Schritte* folgen
 
-Beim ersten Start erscheint die Anleitung *Erste Schritte* (später: *Info › Erste Schritte*). *Heute* zeigt dieselben Schritte als Karte, bis sie erledigt sind (*1 von 3*):
+Beim ersten Start erscheint die Anleitung *Erste Schritte* (später: *Info › Hilfe & Diagnose › Erste Schritte*). *Heute* zeigt dieselben Schritte als Karte, bis sie erledigt sind (*1 von 3*):
 
 1. **Die Geheimzahl.** Die eigene Geheimzahl der Konsole, die das HOME-Menü abfragt, um ein Spiel über das Limit hinaus zu starten oder die Einstellungen zu ändern. Vermeiden Sie 0000, 1234 oder 2580: PlayGuard meldet eine Geheimzahl, die jeder zuerst ausprobieren würde.
 2. **Ein Tageslimit.** Jeden Tag gleich, oder eines für die Wochentage und eines für das Wochenende. Ändern Sie jeden einzelnen Tag später in *Spielzeit*.
@@ -74,6 +74,11 @@ Eine Konsole ohne Internet: Wenn kein Server antwortet, bietet PlayGuard an, die
 | Zwischen Schulzeit und Ferien zu wechseln | *Spielzeit › Profile*. |
 | Zu sehen, wer was gespielt hat | *Aktivität*: pro Spiel, pro Benutzerkonto, heute, 7 Tage, insgesamt; Export. |
 | Vorerst alle Spiele zu sperren | *Spielzeit › Alle Spiele sperren*. Ausgeschaltet kommen die vorherigen Limits zurück. |
+| Nach einer längeren Spielzeit eine Pause zu verlangen | *Spielzeit › Pausen* ([Pausen für die Augen](features.md#pausen-für-die-augen)). |
+| Die ganze Woche zu begrenzen | *Spielzeit › Wochenlimit ›* ([Details](features.md#wochenlimit)). |
+| Eine Schlafenszeit festzulegen, auch pro Tag | *Spielzeit › Gute-Nacht-Alarm* (Ⓨ *Pro Tag* für die Wochentage, das Wochenende oder einen einzelnen Tag). |
+| Ein Homebrew im HOME-Menü zu schützen | *Sicherheit › Forwarder ›* ([Details](features.md#forwarder)). |
+| Das Protokoll anzusehen | *Optionen › Protokoll der App öffnen* (die aufgezeichnete Stufe wird darunter festgelegt). |
 | Eine Änderung rückgängig zu machen | **ZR** *Rückgängig* direkt danach, oder jederzeit *Verlauf › Änderungen durch PlayGuard*. |
 | Eine Kopie der Einstellungen zu behalten | *Verlauf › Einstellungen sichern* (nie die Geheimzahl). |
 | Zu wissen, was Sie braucht | Die Glocke (Ⓨ): was zu tun ist in Bernstein, was zu wissen ist mit einem „i“. |

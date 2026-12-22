@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 6b46b5d26c07 -->
+<!-- translated from docs/getting-started.md, sha256 e0d245e79c5e -->
 # Aan de slag
 
 Van de SD-kaart tot een console die voor je kind is ingesteld, in ongeveer tien minuten, en daarna de dagelijkse taken. Terug naar de [README](../../README.md).
@@ -28,7 +28,7 @@ Open PlayGuard **boven een game** (houd R ingedrukt terwijl je een game start, m
 
 ## 3. Volg *Eerste stappen*
 
-Bij de eerste start verschijnt de gids *Eerste stappen* (later: *Info › Eerste stappen*). *Vandaag* toont dezelfde stappen als kaart tot ze gedaan zijn (*1 van 3*):
+Bij de eerste start verschijnt de gids *Eerste stappen* (later: *Info › Hulp en diagnose › Eerste stappen*). *Vandaag* toont dezelfde stappen als kaart tot ze gedaan zijn (*1 van 3*):
 
 1. **De pincode.** De eigen pincode van de console, die het HOME-menu vraagt om na de limiet een game te starten of om de instellingen te wijzigen. Vermijd 0000, 1234 of 2580: PlayGuard markeert een pincode die iedereen als eerste zou proberen.
 2. **Een daglimiet.** Elke dag dezelfde, of één voor doordeweeks en één voor het weekend. Wijzig later elke afzonderlijke dag in *Speeltijdtimer*.
@@ -74,6 +74,11 @@ Een console zonder internet: als geen enkele server antwoordt, biedt PlayGuard a
 | Te wisselen tussen schooltijd en vakantie | *Speeltijdtimer › Profielen*. |
 | Te zien wie wat speelde | *Activiteit*: per game, per account, vandaag, 7 dagen, altijd; exporteren. |
 | Voorlopig alle games te blokkeren | *Speeltijdtimer › Alle games blokkeren*. Zet je het uit, dan komen de vorige limieten terug. |
+| Een pauze te vragen na een tijd spelen | *Speeltijdtimer › Pauzes* ([pauzes voor de ogen](features.md#pauzes-voor-de-ogen)). |
+| De hele week te begrenzen | *Speeltijdtimer › Weeklimiet ›* ([details](features.md#weeklimiet)). |
+| Een bedtijd in te stellen, of één per dag | *Speeltijdtimer › Bedtijdalarm* (Ⓨ *Per dag* voor doordeweeks, het weekend of één dag). |
+| Een homebrew in het HOME-menu te beveiligen | *Beveiliging › Forwarders ›* ([details](features.md#forwarders)). |
+| Het logboek te bekijken | *Voorkeuren › Logboek van de app openen* (het opgenomen niveau stel je eronder in). |
 | Een wijziging ongedaan te maken | **ZR** *Ongedaan maken* er direct na, of *Geschiedenis › Wijzigingen via PlayGuard* op elk moment. |
 | Een kopie van de instellingen te bewaren | *Geschiedenis › Back-up van de instellingen maken* (nooit de pincode). |
 | Te weten wat je aandacht vraagt | De bel (Ⓨ): wat te doen is in oranje, wat je moet weten met een "i". |
