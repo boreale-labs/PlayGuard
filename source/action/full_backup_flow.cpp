@@ -353,9 +353,9 @@ void ask_accounts(const RestorePtr& r, int focus = -1)
     icons.push_back("check");
     ui::pick("playguard/full_backup/accounts_title"_i18n, labels, focus < 0 ? (int)theirs.size() : focus,
              [r](int i) {
-                 const auto& theirs = r->from.console.accounts;
-                 if ((size_t)i >= theirs.size()) return preview(r);
-                 const std::string who = theirs[(size_t)i].nickname;
+                 const auto& listed = r->from.console.accounts;
+                 if ((size_t)i >= listed.size()) return preview(r);
+                 const std::string who = listed[(size_t)i].nickname;
                  std::vector<std::string> here = { "playguard/full_backup/account_keep"_i18n };
                  int selected = 0;
                  for (const auto& a : r->now.console.accounts) {
