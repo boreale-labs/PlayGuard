@@ -153,6 +153,18 @@ jours, les jours terminés) sont aussi sur le broker
 (`boreale/<id>/playguard/activity`, `…/week`, `…/activity/<date>`), pour vos propres
 modèles ou l'intégration ci-dessous.
 
+**Homebrews et comptes.** La console n'ouvre aucun compte dans un forwarder :
+ses propres chiffres ne donnent le temps d'un homebrew à personne. Celui que
+vous avez attribué à un compte (*Activité › Qui joue aux homebrews*) compte
+dans le temps de jeu de ce compte, aujourd'hui et cette semaine, que ce soit
+PlayGuard ou l'agent qui publie. Un homebrew lancé avec *Choisir un utilisateur
+au lancement* est compté par la console pour le compte choisi, et jamais une
+seconde fois. Le temps de jeu de la console et les limites ne changent pas. Les
+jours terminés comptent les homebrews à partir du jour où PlayGuard les publie
+ainsi pour la première fois ; les jours d'avant restent tels que Home Assistant
+les a. L'agent doit être aussi récent que ce PlayGuard : *Boréale › Composants*
+le met à jour.
+
 ## L'intégration PlayGuard (facultative)
 
 L'[intégration PlayGuard](https://github.com/boreale-labs/boreale-ha), un dépôt

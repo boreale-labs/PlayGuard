@@ -174,6 +174,7 @@ void on_play_data()
     if (!running() || !play_data::fresh("", std::chrono::seconds(60))) return;
     auto stats = play_data::latest("");
     if (!stats || R_FAILED(stats->rc) || !stats->windows_ok) return;
+    if (!play_data::account_days()) return;   // a homebrew was just given: read again, then published
     u64 posix = 0;
     LocalTime today{};
     if (!time_local_now(&posix, &today)) return;

@@ -45,6 +45,10 @@ struct Entry
     // were: read with its data, null when it has none or they could not be.
     std::shared_ptr<const OwnedLog> owned_log;
     std::set<uint64_t> owned;
+    // Every account's entry alone: each account's time per day as published,
+    // and who had which homebrew then.
+    std::shared_ptr<const account_time::Days> days;
+    std::map<uint64_t, Key> days_given;
     // What shown() made last, and from what.
     struct
     {
@@ -202,6 +206,11 @@ std::shared_ptr<const PlayStats> latest(const Key& key)
                 if (play_cache::advance(*moved, days, now)) {
                     klog::debug("play", "midnight passed: the read moved {} day(s) to today", days);
                     e.stats = moved;
+                    if (e.days) {
+                        auto later = std::make_shared<account_time::Days>(*e.days);
+                        account_time::shift(*later, days);
+                        e.days = later;
+                    }
                 }
             }
         }
@@ -228,6 +237,14 @@ std::shared_ptr<const PlayStats> shown(const Key& key)
     return made;
 }
 
+std::shared_ptr<const account_time::Days> account_days()
+{
+    const Key every;
+    latest(every);   // moved to today, when midnight passed
+    const Entry& e = entry(every);
+    return e.days_given == homebrews::given() ? e.days : nullptr;
+}
+
 void owners_changed(const std::vector<Key>& keys)
 {
     for (const Key& key : keys) {
@@ -237,6 +254,7 @@ void owners_changed(const std::vector<Key>& keys)
     }
     reload_history();
     notify();
+    fetch(nullptr);   // the time per account Remote access publishes
 }
 
 std::shared_ptr<const activity_history::History> history(const Key& key)
@@ -282,12 +300,23 @@ void fetch(const PlayAccount* account)
     // account's read, asked for too when it is old; their hours are read here.
     const std::set<uint64_t> owned = homebrews::owned(key);
     if (!owned.empty() && !fresh("", std::chrono::minutes(1)) && !busy("")) fetch(nullptr);
-    aurore::async([key, one, who, known, owned]() {
+    std::string owners;
+    std::map<uint64_t, Key> given;
+    if (!one) {
+        u64 now = 0;
+        date::Ymd today;
+        const bool dated = time_local_now(&now, nullptr) && now && local_today(now, &today);
+        owners = homebrews::owners_text(dated ? date::format(today) : "");
+        given  = homebrews::given();
+    }
+    aurore::async([key, one, who, known, owned, owners, given]() {
         auto data = std::make_shared<PlayStats>();
         playstats_remember(known.get());
         const auto started = std::chrono::steady_clock::now();
         playstats_fetch_for(data.get(), one ? &who : nullptr);
         klog::debug("play", "play log read in {} ms: rc {:#010x}, {} games", (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - started).count(), (unsigned)data->rc, (size_t)data->count);
+        std::shared_ptr<const account_time::Days> days;
+        if (!one && R_SUCCEEDED(data->rc)) days = std::make_shared<const account_time::Days>(account_time::read(owners));
         std::shared_ptr<OwnedLog> log;
         if (!owned.empty()) {
             log = std::make_shared<OwnedLog>();
@@ -306,7 +335,7 @@ void fetch(const PlayAccount* account)
         // Kept for the next run from here, off the UI thread: a slow SD card
         // must not hold a frame (one file per account, one read at a time).
         save(key, *data);
-        aurore::sync([key, data, one, who, log, owned]() {
+        aurore::sync([key, data, one, who, log, owned, days, given]() {
             title_names::learn(*data);   // the forwarders' names, kept for when they are gone
             Entry& done = s_entries[key];
             done.has_account = true;
@@ -315,6 +344,8 @@ void fetch(const PlayAccount* account)
             done.stats     = data;
             done.owned_log = log;
             done.owned     = owned;
+            done.days      = days;
+            done.days_given = given;
             // Given to another meanwhile: read again when next shown.
             done.read_at = owned == homebrews::owned(key) ? std::chrono::steady_clock::now()
                                                           : std::chrono::steady_clock::time_point::min();
@@ -325,6 +356,7 @@ void fetch(const PlayAccount* account)
                 for (auto& [other, theirs] : s_entries)
                     if (!homebrews::owned(other).empty()) reload_history(other, theirs);
             notify();
+            if (key.empty() && given != homebrews::given()) fetch(nullptr);   // given to another meanwhile
         });
     });
 }

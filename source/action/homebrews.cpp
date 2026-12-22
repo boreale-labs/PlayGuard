@@ -42,6 +42,14 @@ play_owners::Owners& owners()
     return s_owners;
 }
 
+void save_owners(const play_owners::Owners& o)
+{
+    ui::write_later("homebrew owners", [file = owners_file(), text = play_owners::text(o)]() {
+        std::string error;
+        if (!paths::atomic_write(file, text, &error)) klog::error("homebrew", "owners not saved: {}", error);
+    }, "homebrew_owners.json");
+}
+
 bool is_homebrew(const GameStat& g)
 {
     const SyncTitleKind kind = title_names::kind(g.app_id);
@@ -116,6 +124,27 @@ play_data::Key owner(uint64_t id, const std::string& name)
         klog::verbose("homebrew", "{}: its account is gone from the console", title_id::text(title));
     }
     return "";
+}
+
+std::string owners_text(const std::string& today)
+{
+    play_owners::Owners& o = owners();
+    if (o.by_title.empty()) return "";
+    if (play_owners::note_since(o, today)) {
+        klog::info("homebrew", "homebrews count in their account's published days from {}", today);
+        save_owners(o);
+    }
+    return play_owners::text(o);
+}
+
+std::string published_since()
+{
+    return play_owners::since(owners());
+}
+
+const std::map<uint64_t, play_data::Key>& given()
+{
+    return owners().by_title;
 }
 
 std::set<uint64_t> owned(const play_data::Key& account)
@@ -202,10 +231,7 @@ bool give(uint64_t id, const play_data::Key& account, const std::string& name)
     s_version++;
     klog::info("homebrew", "{} given to {} (was {})", title_id::text(id), account.empty() ? "nobody" : "an account",
                before.empty() ? "nobody" : "an account");
-    ui::write_later("homebrew owners", [file = owners_file(), text = play_owners::text(o)]() {
-        std::string error;
-        if (!paths::atomic_write(file, text, &error)) klog::error("homebrew", "owners not saved: {}", error);
-    }, "homebrew_owners.json");
+    save_owners(o);
     play_data::owners_changed({ before, account });
     return true;
 }

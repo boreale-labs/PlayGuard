@@ -608,6 +608,12 @@ if SYNC:
     integration_json = os.path.join(nand_dir, "sync", "integration.json")
     if os.path.exists(integration_json):
         os.remove(integration_json)
+    # sphaira given to Alice before this version: counted in her time today and
+    # this week, not in the finished days Home Assistant already has.
+    owners_json = os.path.join(nand_dir, "homebrew_owners.json")
+    os.makedirs(nand_dir, exist_ok=True)
+    with open(owners_json, "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "titles": {"050537E2542E2000": {"account": "%016X%016X" % (1, 1)}}}, f)
     icons_txt = os.path.join(nand_dir, "sync", "icons.txt")
     if os.path.exists(icons_txt):
         os.remove(icons_txt)   # a new broker: every icon sent to it
@@ -2160,6 +2166,15 @@ if SYNC:
     if two_days_ago.get("homebrew_min") != 20 or \
             two_days_ago.get("total_s") != sum(a["s"] for a in two_days_ago["per_app"]) + two_days_ago.get("homebrew_s", -1):
         fail(f"a finished day's homebrew time: {json.dumps(two_days_ago)[:300]}")
+    # Each account's time: Alice's week has sphaira's 20 minutes of two days
+    # ago, that day as published before does not; Leo's is his own.
+    alice, leo = ("%016X%016X" % (n, n) for n in (1, 2))
+    in_week = {a["uid"]: a["min"] for a in week.get("accounts", [])}
+    in_day = {a["uid"]: a["s"] for a in two_days_ago.get("per_account") or []}
+    if set(in_week) != {alice, leo} or set(in_day) != {alice, leo} \
+            or in_week[alice][4] != (in_day[alice] + 20 * 60) // 60 or in_week[leo][4] != in_day[leo] // 60:
+        fail(f"the time per account: week {in_week}, two days ago {in_day}")
+    wait_for("the day the owners count from", lambda: json.load(open(owners_json, encoding="utf-8")).get("since") == "2026-10-08", 10)
     games_doc = doc(f"{MOD}/games")
     if games_doc.get("homebrew_min") != 340 or "forwarders" not in games_doc or not isinstance(games_doc.get("homebrews"), int):
         fail(f"the games document's homebrews: {json.dumps(games_doc)[:300]}")
