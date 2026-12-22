@@ -4,6 +4,7 @@
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_kit.hpp>
+#include <aurore/cadran/view/row_icon.hpp>
 #include <aurore/cadran/view/tab_badge.hpp>
 
 #include "action/fw_gate.hpp"
@@ -19,7 +20,6 @@
 #include "util/patches.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
-#include "view/row_icon.hpp"
 
 using namespace aurore::literals;
 

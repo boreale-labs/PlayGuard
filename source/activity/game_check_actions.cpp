@@ -17,6 +17,7 @@
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/ui/cadran_list.hpp>
 #include <aurore/cadran/ui/cadran_modal.hpp>
+#include <aurore/cadran/view/segment_bar.hpp>
 
 #include "action/game_check_text.hpp"
 #include "action/game_icons.hpp"
@@ -35,7 +36,6 @@
 #include "ui/play_ui.hpp"
 #include "util/title_id.hpp"
 #include "view/game_tile.hpp"
-#include "view/segment_bar.hpp"
 #include "activity/game_check_parts.hpp"
 
 using namespace aurore::literals;
