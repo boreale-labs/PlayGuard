@@ -33,7 +33,8 @@ static void test_add_remove()
                                                   { GAME, "Star Racer", "Zoe", 0, "import:a:1" } };
     CHECK(carried_play::add(c, rows) == 2);
     CHECK(carried_play::add(c, rows) == 0 && c.rows.size() == 2);
-    CHECK(carried_play::add(c, { { GAME, "", "", 900, "import:b:2" } }) == 0 && c.rows[0].seconds == 100);
+    const std::vector<carried_play::Row> again = { { GAME, "", "", 900, "import:b:2" } };
+    CHECK(carried_play::add(c, again) == 0 && c.rows[0].seconds == 100);
     CHECK(carried_play::remove(c, "import:b:2") == 0);
     CHECK(carried_play::remove(c, "import:a:1") == 2 && c.rows.empty());
 }
@@ -42,7 +43,8 @@ static void test_files()
 {
     TempDir dir("carried");
     Carried c;
-    carried_play::add(c, { { GAME, "Star Racer", "", 100, "import:a:1" } });
+    const std::vector<carried_play::Row> rows = { { GAME, "Star Racer", "", 100, "import:a:1" } };
+    carried_play::add(c, rows);
     CHECK(carried_play::save(dir.path() + "/emummc", c));
     CHECK(carried_play::load(dir.path() + "/emummc").rows.size() == 1);
     CHECK(carried_play::load(dir.path() + "/none").rows.empty());
