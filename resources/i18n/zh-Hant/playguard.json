@@ -453,6 +453,14 @@
             "restore": "恢復原名稱",
             "note": "只有PlayGuard顯示此名稱。HOME選單、主機資料和遠端存取仍使用原名稱。"
         },
+        "picture": {
+            "change": "更換圖片",
+            "restore": "恢復原始圖示",
+            "title": "在PlayGuard中顯示的圖片",
+            "own_note": "主機上的圖示",
+            "note": "只有PlayGuard顯示此圖片。HOME選單、轉發器和遠端存取仍使用原始圖示。",
+            "save_err": "無法將圖片儲存到 SD 卡。"
+        },
         "sessions": {
             "title": "遊玩時段",
             "by_weekday": "依星期",
@@ -1096,7 +1104,7 @@
         "icon_file_note": "來自 SD 卡的圖片",
         "icon_file_unreadable": "無法讀取",
         "icon_file_when": "{} × {} 像素",
-        "icon_file_bad": "無法讀取這張圖片：請使用邊長不超過 4096 像素的 JPEG 或 PNG。",
+        "icon_file_bad": "無法讀取這張圖片：請使用邊長不超過 4096 像素、總像素不超過 800 萬的 JPEG 或 PNG。",
         "icon_title": "在HOME選單上的圖示",
         "icon_library": "PlayGuard圖示",
         "icon_album": "相簿",

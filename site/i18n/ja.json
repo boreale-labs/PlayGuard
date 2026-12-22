@@ -59,7 +59,7 @@
  "tour_activity_k": "プレイ記録",
  "tour_activity_h": "だれが**何を**、どれだけ遊んだか",
  "tour_activity_p": "ソフト別・ユーザー別に、今週と先週を比べて。1回ごとのセッションまで。",
- "tour_activity_b1": "ソフトごとに専用のページ",
+ "tour_activity_b1": "ソフトごとに専用のページ、名前と画像も自由に",
  "tour_activity_b2": "ユーザー別でも、全員まとめても",
  "tour_activity_b3": "SDカードに書き出し：CSV・JSON・XLSX・PDF",
  "tour_restrictions_k": "制限",

@@ -123,6 +123,13 @@ forwarders shown as one line) from their screens in Activity: game_names.json
 must hold the names and the originals, no other file has them, the lists show
 them, and the game goes back to its own name in one press.
 
+The "game_covers" scenario gives the game played most a picture of the SD
+card's icons folder (one too large refused first), then sphaira another:
+game_covers.json and the copies must follow, and the game goes back to its own
+icon in one press. Two games had a picture before the start, their files
+deleted since: one is shown by its copy, the other's copy is damaged and its
+icon stands in.
+
 The "game_sessions" scenario opens the sessions of the game played most from
 its screen in Activity (PLAYGUARD_SIM_JOURNAL=2: a long play log): every
 account's down to the last lines, then those of a homebrew played with no
@@ -186,7 +193,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|
+Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -245,6 +252,7 @@ HBMENU = SCENARIO == "hbmenu"
 HOMEBREW = SCENARIO == "homebrew"
 HOMEBREW_OWNER = SCENARIO == "homebrew_owner"
 GAME_NAMES = SCENARIO == "game_names"
+GAME_COVERS = SCENARIO == "game_covers"
 GAME_SESSIONS = SCENARIO == "game_sessions"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
@@ -852,6 +860,38 @@ if GAME_NAMES:
     names_file = os.path.join(nand_dir, "game_names.json")
     if os.path.exists(names_file):
         os.remove(names_file)
+if GAME_COVERS:
+    # sphaira's two forwarders among the games; no picture chosen yet, four files to choose from: a
+    # poster named after the game (so the first), one of another name, one that is no picture and one
+    # too large to be decoded.
+    env["PLAYGUARD_SIM_HOMEBREW"] = "2"
+    covers_file = os.path.join(nand_dir, "game_covers.json")
+    copies_dir = os.path.join(nand_dir, "covers")
+    if os.path.exists(covers_file):
+        os.remove(covers_file)
+    shutil.rmtree(copies_dir, ignore_errors=True)
+    pictures_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "icons")
+    shutil.rmtree(pictures_dir, ignore_errors=True)
+    os.makedirs(pictures_dir)
+    def poster(name, size, sky, sun, hill):
+        w, h = size
+        subprocess.run(IM + ["convert", "-size", f"{w}x{h}", f"gradient:{sky}", "-fill", sun, "-draw",
+                       f"circle {w * 2 // 3},{h // 3} {w * 2 // 3},{h // 3 + min(w, h) // 7}", "-fill", hill, "-draw",
+                       f"ellipse {w // 3},{h} {w * 2 // 3},{h // 3} 180,360", os.path.join(pictures_dir, name)], check=True)
+    poster("Star Kart Racers.png", (800, 1200), "#1b1f5e-#f2795c", "#ffe8a0", "#2a1747")
+    poster("a harbour.jpg", (1200, 800), "#0e5a73-#7fd6c2", "#f4f7fa", "#0b3a4a")
+    poster("b too large.png", (4000, 3000), "#333333-#444444", "#555555", "#222222")
+    with open(os.path.join(pictures_dir, "c damaged.jpg"), "w") as f:
+        f.write("no picture\n")
+    # Two games given a picture in an earlier run, the pictures deleted since: a good copy, a damaged one.
+    before = {"0100A1B2C3D41000": "tent.png", "0100A1B2C3D42000": "gone.jpg"}
+    os.makedirs(copies_dir)
+    json.dump({"schema": 1, "titles": {t: {"picture": "sdmc:/config/playguard/icons/" + p, "x": 50} for t, p in before.items()}},
+              open(covers_file, "w"))
+    subprocess.run(IM + ["convert", "-size", "256x256", "gradient:#143d2b-#9fd38a", "-fill", "#f2c14e", "-draw",
+                   "polygon 40,220 128,70 216,220", os.path.join(copies_dir, "0100A1B2C3D41000.jpg")], check=True)
+    with open(os.path.join(copies_dir, "0100A1B2C3D42000.jpg"), "w") as f:
+        f.write("damaged\n")
 if GAME_SESSIONS:
     # Months of play in the console's log, sphaira's forwarders among the games, given to nobody.
     env["PLAYGUARD_SIM_JOURNAL"] = "2"
@@ -3672,6 +3712,80 @@ if GAME_NAMES:
     key("Escape")
     time.sleep(1)
     shot("08_homebrew_list")
+    finish()
+if GAME_COVERS:
+    # Activity › All games, a game's screen › Change the picture: the files that cannot be used refused,
+    # the poster chosen, seen there and on the covers; then sphaira, whose two forwarders share theirs;
+    # then the game's own icon again.
+    time.sleep(3)
+    def chosen():
+        return {t: (os.path.basename(e.get("picture", "")), e.get("x")) for t, e in
+                json.load(open(covers_file, encoding="utf-8")).get("titles", {}).items() if t not in before}
+    def copies():
+        return sorted(f[:-4] for f in os.listdir(copies_dir) if f[:-4] not in before)
+    key("Down", steps("dashboard", "activity"))
+    key("Right")
+    key_to_end("Down")         # the last line: Account shown first
+    go_to("All games", "Up")
+    key("Return")
+    time.sleep(1)
+    shot("01_covers")
+    key("Return")              # the first: the most played this week
+    time.sleep(1)
+    shot("02_game")
+    go_to("Change the picture")
+    key("Return")
+    time.sleep(3)
+    shot("03_pictures")        # its own, then the poster of its name before the others
+    key("Right", 3)
+    time.sleep(1)
+    shot("04_too_large")
+    key("Return")              # refused
+    time.sleep(1)
+    shot("05_refused")
+    key("Return")
+    if chosen():
+        fail(f"a picture too large was kept: {chosen()}")
+    key("Left", 2)
+    key("q")                   # its square a quarter up
+    time.sleep(1)
+    shot("06_poster")
+    key("Return")
+    time.sleep(3)
+    shot("07_chosen")
+    game = list(chosen())[0]
+    if chosen() != {game: ("Star Kart Racers.png", 25)} or copies() != [game]:
+        fail(f"the poster was not kept: {chosen()}, copies {copies()}")
+    key("Escape")
+    time.sleep(1)
+    shot("08_covers_chosen")
+    key("Right", 4)            # sphaira's cover
+    key("Return")
+    time.sleep(1)
+    go_to("Change the picture")
+    key("Return")
+    time.sleep(3)
+    key("Right")               # "a harbour", the first by name
+    key("Return")
+    time.sleep(3)
+    shot("09_homebrew")
+    both = {"050537E2542E2000", "0505A1B2C3D4E000"}
+    if {t: p for t, p in chosen().items() if t != game} != {t: ("a harbour.jpg", 50) for t in both}:
+        fail(f"sphaira's two forwarders do not share the picture: {chosen()}")
+    if copies() != sorted(both | {game}):
+        fail(f"the copies do not match: {copies()}")
+    key("Escape")
+    time.sleep(1)
+    shot("10_homebrew_covers")
+    key("Left", 4)
+    key("Return")
+    time.sleep(1)
+    go_to("Restore the original icon")
+    key("Return")
+    time.sleep(3)
+    shot("11_restored")
+    if game in chosen() or game in copies():
+        fail(f"the game kept its picture: {chosen()}, copies {copies()}")
     finish()
 if WEEK_BUDGET:
     # Play timer › Weekly limit: the screen with no budget, the picker, 10 h chosen (rules.json

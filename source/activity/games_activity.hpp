@@ -82,6 +82,7 @@ class GamesActivity : public aurore::Activity
     aurore::View* more = nullptr;          // "Show every game", after them, when rows are left out
     aurore::Box* grid_row = nullptr;       // the grid's row being filled
     size_t selected = 0;
+    unsigned covers = 0;   // game_cover::version() the icons shown are of
     int listener = 0;                    // play_data::listen id
     bool stale = false;                  // a read ended under a game's screen or a dialog
     std::shared_ptr<bool> alive = std::make_shared<bool>(true);

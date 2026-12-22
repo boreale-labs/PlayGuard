@@ -5,6 +5,8 @@
 
 #include <aurore/cadran/ui/cadran_list.hpp>
 
+#include "action/game_cover.hpp"
+#include "action/game_icons.hpp"
 #include "action/play_data.hpp"
 #include "app.hpp"
 #include "util/title_id.hpp"
@@ -185,12 +187,9 @@ aurore::Box* details_view(const GameFacts& g, GameIssue issue, u32 current_hos, 
 
 std::vector<unsigned char> icon_of(u64 app_id)
 {
-    PlayIcon icon = { app_id, nullptr, 0 };
-    playstats_icons(&icon, 1);
-    std::vector<unsigned char> bytes;
-    if (icon.jpeg) bytes.assign(icon.jpeg, icon.jpeg + icon.size);
-    free(icon.jpeg);
-    return bytes;
+    // The picture a parent chose for it, as in the lists, else its own icon.
+    std::vector<unsigned char> bytes = game_cover::read(game_cover::source(app_id));
+    return bytes.empty() ? game_icons::own_bytes(app_id) : bytes;
 }
 
 // The Cadran look: a section's games in a card while they are a list (the

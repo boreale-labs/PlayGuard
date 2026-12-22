@@ -453,6 +453,14 @@
             "restore": "Restaurar el nombre original",
             "note": "Solo PlayGuard muestra este nombre. El menú HOME, los datos de la consola y Acceso remoto conservan el original."
         },
+        "picture": {
+            "change": "Cambiar la imagen",
+            "restore": "Restaurar el ícono original",
+            "title": "Su imagen en PlayGuard",
+            "own_note": "El que tiene la consola",
+            "note": "Solo PlayGuard muestra esta imagen. El menú HOME, los forwarders y Acceso remoto conservan el ícono original.",
+            "save_err": "No se pudo guardar la imagen en la tarjeta SD."
+        },
         "sessions": {
             "title": "Sesiones",
             "by_weekday": "Por día de la semana",
@@ -1096,7 +1104,7 @@
         "icon_file_note": "Una imagen de la tarjeta SD",
         "icon_file_unreadable": "No se puede leer",
         "icon_file_when": "{} × {} píxeles",
-        "icon_file_bad": "No se puede leer esta imagen: usa un JPEG o PNG de 4096 píxeles de lado como máximo.",
+        "icon_file_bad": "No se puede leer esta imagen: usa un JPEG o PNG de 4096 píxeles de lado y 8 megapíxeles como máximo.",
         "icon_title": "Su icono en el menú HOME",
         "icon_library": "Iconos de PlayGuard",
         "icon_album": "Álbum",

@@ -3,7 +3,9 @@
 // bytes kept as an LRU (boreale-kit's util/icon_cache.hpp), made textures once for the
 // run (NVG images, up to a fixed number; past it, a cell gets its own and
 // frees it). None in applet mode (opened from the album: a few MB is too
-// much). UI thread only.
+// much). A title a parent chose a picture for (action/game_cover) is drawn
+// with it; the screens that show what the HOME menu has ask for own(id).
+// UI thread only, but for own_bytes().
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -27,6 +29,14 @@ constexpr int ICON_PX = 144;
 constexpr size_t ICONS_BEHIND = 12;
 constexpr size_t ICONS_AHEAD = 30;
 
+// The ID to give the functions below for the title's own icon, whatever
+// picture was chosen for it: `app_id` itself when none was.
+u64 own(u64 app_id);
+
+// The icon the console has for it, read here and now (from any thread; a
+// service call); empty when it has none.
+std::vector<unsigned char> own_bytes(u64 app_id);
+
 // False in applet mode: no icon is read at all.
 bool wanted();
 
@@ -48,7 +58,7 @@ int placeholder();
 bool known(u64 app_id);
 
 // Its icon read again next time: a forwarder made again (another icon, the
-// protected one's badge) has a new one under the same ID. Its old texture is
+// protected one's badge, a picture chosen) has a new one under the same ID. Its old texture is
 // not freed (a cell of another screen may still draw it): a few in a run.
 void forget(u64 app_id);
 

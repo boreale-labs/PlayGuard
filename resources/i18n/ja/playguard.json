@@ -453,6 +453,14 @@
             "restore": "元の名前に戻す",
             "note": "この名前はPlayGuardでのみ表示されます。HOMEメニュー、本体のデータ、リモートアクセスでは元の名前のままです。"
         },
+        "picture": {
+            "change": "画像を変更",
+            "restore": "元のアイコンに戻す",
+            "title": "PlayGuardで表示する画像",
+            "own_note": "本体のアイコン",
+            "note": "この画像はPlayGuardでのみ表示されます。HOMEメニュー、フォワーダー、リモートアクセスでは元のアイコンのままです。",
+            "save_err": "画像をSDカードに保存できませんでした。"
+        },
         "sessions": {
             "title": "セッション",
             "by_weekday": "曜日別",
@@ -1096,7 +1104,7 @@
         "icon_file_note": "SDカードの画像",
         "icon_file_unreadable": "読み込めません",
         "icon_file_when": "{} × {} ピクセル",
-        "icon_file_bad": "この画像は読み込めません：1辺4096ピクセル以下の JPEG または PNG を使ってください。",
+        "icon_file_bad": "この画像は読み込めません：1辺4096ピクセル以下、800万画素以下の JPEG または PNG を使ってください。",
         "icon_title": "HOMEメニューのアイコン",
         "icon_library": "PlayGuardのアイコン",
         "icon_album": "アルバム",

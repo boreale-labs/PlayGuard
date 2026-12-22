@@ -44,6 +44,7 @@ UPWARD = re.compile(r'^\s*#\s*include\s+"((?:activity|tab)/[^"]+)"', re.M)
 ACTION_SCREENS = {
     "source/action/clock_check.cpp": {"tab/clock_tab.hpp"},                     # opens the network clock's screen
     "source/action/fw_gate.cpp": {"activity/firmware_gate_activity.hpp"},       # the firmware screen
+    "source/action/game_cover.cpp": {"activity/icon_sheet.hpp"},                # the sheet of pictures
     "source/action/game_notice.cpp": {"activity/game_check_activity.hpp"},      # the installed games check
     "source/action/ha_update_flow.cpp": {"activity/ha_update_activity.hpp"},    # the integration's What's new
     "source/action/notice_sources.cpp": {"activity/onboarding_activity.hpp",           # what the bell's entries open:

@@ -236,6 +236,7 @@ void install_screen_hooks()
             { "ga_launches", "gamepad" }, { "ga_first", "flag" }, { "ga_last", "timer" }, { "ga_rating", "shield" },
             { "ga_sessions", "list" },
             { "ga_owner", "user" }, { "ga_rename", "pencil" }, { "ga_restore", "restore" },
+            { "ga_picture", "sparkle" }, { "ga_picture_restore", "restore" },
         };
     };
 
