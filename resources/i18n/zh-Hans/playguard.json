@@ -452,6 +452,14 @@
             "prompt": "在PlayGuard中显示的名称",
             "restore": "恢复原名称",
             "note": "只有PlayGuard显示此名称。HOME菜单、主机数据和远程访问仍使用原名称。"
+        },
+        "picture": {
+            "change": "更换图片",
+            "restore": "恢复原始图标",
+            "title": "在PlayGuard中显示的图片",
+            "own_note": "主机上的图标",
+            "note": "只有PlayGuard显示此图片。HOME菜单、转发器和远程访问仍使用原始图标。",
+            "save_err": "无法将图片保存到 SD 卡。"
         }
     },
     "library": {
@@ -1087,7 +1095,7 @@
         "icon_file_note": "来自 SD 卡的图片",
         "icon_file_unreadable": "无法读取",
         "icon_file_when": "{} × {} 像素",
-        "icon_file_bad": "无法读取这张图片：请使用边长不超过 4096 像素的 JPEG 或 PNG。",
+        "icon_file_bad": "无法读取这张图片：请使用边长不超过 4096 像素、总像素不超过 800 万的 JPEG 或 PNG。",
         "icon_title": "在HOME菜单上的图标",
         "icon_library": "PlayGuard图标",
         "icon_album": "相册",

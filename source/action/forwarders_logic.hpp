@@ -244,7 +244,9 @@ struct IconFiles
     int                      wrong_kind = 0, too_big = 0, empty = 0, beyond = 0;
     int skipped() const { return wrong_kind + too_big + empty + beyond; }
 };
-IconFiles usable_icon_files(const std::vector<IconFile>& files);
+// `first`: names (without the extension, case aside) that go before the
+// others, such as a game's and its title ID.
+IconFiles usable_icon_files(const std::vector<IconFile>& files, const std::vector<std::string>& first = {});
 // "holiday" from ".../holiday.PNG" (the name without its folder and extension).
 std::string icon_file_title(const std::string& path);
 

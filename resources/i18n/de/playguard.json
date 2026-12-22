@@ -452,6 +452,14 @@
             "prompt": "In PlayGuard angezeigter Name",
             "restore": "Ursprünglichen Namen wiederherstellen",
             "note": "Nur PlayGuard zeigt diesen Namen. Das HOME-Menü, die Daten der Konsole und Fernzugriff behalten den ursprünglichen."
+        },
+        "picture": {
+            "change": "Bild ändern",
+            "restore": "Original-Symbol wiederherstellen",
+            "title": "Sein Bild in PlayGuard",
+            "own_note": "Das der Konsole",
+            "note": "Nur PlayGuard zeigt dieses Bild. Das HOME-Menü, die Forwarder und Fernzugriff behalten das Original-Symbol.",
+            "save_err": "Das Bild konnte nicht auf der SD-Karte gespeichert werden."
         }
     },
     "library": {
@@ -1087,7 +1095,7 @@
         "icon_file_note": "Ein Bild der SD-Karte",
         "icon_file_unreadable": "Nicht lesbar",
         "icon_file_when": "{} × {} Pixel",
-        "icon_file_bad": "Dieses Bild lässt sich nicht lesen: nehmen Sie ein JPEG oder PNG mit höchstens 4096 Pixeln Kantenlänge.",
+        "icon_file_bad": "Dieses Bild lässt sich nicht lesen: nehmen Sie ein JPEG oder PNG mit höchstens 4096 Pixeln Kantenlänge und 8 Megapixeln.",
         "icon_title": "Sein Symbol im HOME-Menü",
         "icon_library": "PlayGuard-Symbole",
         "icon_album": "Album",

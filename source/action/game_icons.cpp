@@ -2,6 +2,7 @@
 #include "action/game_icons.hpp"
 
 #include <aurore.hpp>
+#include <algorithm>
 #include <cstdlib>
 #include <map>
 #include <memory>
@@ -9,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "action/game_cover.hpp"
 #include "util/icon_cache.hpp"
 #include "util/icon_decode.hpp"
 #include "util/paths.hpp"
@@ -19,6 +21,9 @@ namespace
 {
 using icon_decode::Pixels;
 using Bytes = std::vector<unsigned char>;
+
+// own(id): a bit no title ID has.
+constexpr u64 OWN = 1ULL << 63;
 
 // Decoded icons kept for the run, at most this many: past it, a cell decodes
 // its own and frees it (about 80 KB of texture each). The Games screen's
@@ -67,16 +72,41 @@ void read_queued()
 {
     if (s.busy || s.queued.empty()) return;
     auto wanted = std::make_shared<std::vector<PlayIcon>>();
-    for (u64 id : s.queued) wanted->push_back(PlayIcon{ id, nullptr, 0 });
+    auto covers = std::make_shared<std::vector<game_cover::Source>>();
+    for (u64 id : s.queued) {
+        wanted->push_back(PlayIcon{ id, nullptr, 0 });
+        covers->push_back(id & OWN ? game_cover::Source() : game_cover::source(id));
+    }
     s.queued.clear();
     s.busy = true;
     aurore::Logger::debug("icons: reading {} icon(s) from the console", wanted->size());
-    aurore::async([wanted]() {
-        playstats_icons(wanted->data(), wanted->size());
-        auto decoded = std::make_shared<std::vector<Pixels>>();
-        for (const PlayIcon& icon : *wanted) {
-            if (playstats_cancelled()) break;
-            decoded->push_back(icon.jpeg && icon.size ? decode(icon.jpeg, icon.size) : Pixels{});
+    aurore::async([wanted, covers]() {
+        // The pictures chosen first, each a small copy; the console is asked
+        // for the others, and for those whose copy is gone or damaged.
+        auto decoded = std::make_shared<std::vector<Pixels>>(wanted->size());
+        std::vector<PlayIcon> asked;
+        std::vector<size_t> places;
+        for (size_t i = 0; i < wanted->size(); i++) {
+            PlayIcon& icon = (*wanted)[i];
+            if (!(*covers)[i].empty() && !playstats_cancelled()) {
+                const Bytes copy = game_cover::read((*covers)[i]);
+                if (!copy.empty()) (*decoded)[i] = decode(copy.data(), copy.size());
+                if (!(*decoded)[i].empty()) icon.jpeg = (unsigned char*)std::malloc(copy.size());
+                if (icon.jpeg) {
+                    std::copy(copy.begin(), copy.end(), icon.jpeg);
+                    icon.size = copy.size();
+                    continue;
+                }
+            }
+            asked.push_back(PlayIcon{ icon.app_id & ~OWN, nullptr, 0 });
+            places.push_back(i);
+        }
+        if (!asked.empty()) playstats_icons(asked.data(), asked.size());
+        for (size_t k = 0; k < asked.size(); k++) {
+            PlayIcon& icon = (*wanted)[places[k]];
+            icon.jpeg = asked[k].jpeg;
+            icon.size = asked[k].size;
+            if (icon.jpeg && icon.size && !playstats_cancelled()) (*decoded)[places[k]] = decode(icon.jpeg, icon.size);
         }
         if (playstats_cancelled()) {   // quitting: nobody to show them
             aurore::Logger::debug("icons: read cancelled, {} icon(s) dropped", wanted->size());
@@ -105,7 +135,8 @@ void read_queued()
             }
             aurore::Logger::debug("icons: {} read, {} without icon; {} texture(s), {} still queued", wanted->size(), none,
                                   s.textures.size(), s.queued.size());
-            if (s.done) s.done();
+            // A copy: it may call load(), which replaces s.done.
+            if (const auto done = s.done) done();
             read_queued();
         });
     });
@@ -189,10 +220,27 @@ bool known(u64 app_id)
 
 void forget(u64 app_id)
 {
-    s.textures.erase(app_id);
-    s.pixels.erase(app_id);
-    s.no_icon.erase(app_id);
-    s.icons.erase(app_id);
+    for (const u64 key : { app_id, app_id | OWN }) {
+        s.textures.erase(key);
+        s.pixels.erase(key);
+        s.no_icon.erase(key);
+        s.icons.erase(key);
+    }
+}
+
+u64 own(u64 app_id)
+{
+    return app_id && !game_cover::source(app_id).empty() ? app_id | OWN : app_id;
+}
+
+std::vector<unsigned char> own_bytes(u64 app_id)
+{
+    PlayIcon icon = { app_id, nullptr, 0 };
+    playstats_icons(&icon, 1);
+    std::vector<unsigned char> bytes;
+    if (icon.jpeg) bytes.assign(icon.jpeg, icon.jpeg + icon.size);
+    std::free(icon.jpeg);
+    return bytes;
 }
 
 void load(const std::vector<u64>& ids, std::function<void()> done)

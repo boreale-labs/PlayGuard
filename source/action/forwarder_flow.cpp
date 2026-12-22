@@ -824,7 +824,7 @@ std::string icon_files_folder()
     return std::string(ICONS_DIR).substr(1);
 }
 
-IconFilesFound icon_files()
+IconFilesFound icon_files(const std::vector<std::string>& first)
 {
     IconFilesFound out;
     const std::string dir = on_sd(ICONS_DIR);
@@ -841,7 +841,7 @@ IconFilesFound icon_files()
         files.push_back({ name, (uint64_t)st.st_size });
         aurore::Logger::verbose("forwarders: icons folder: {} ({} bytes)", name, (uint64_t)st.st_size);
     }
-    out.counted = forwarders_logic::usable_icon_files(files);
+    out.counted = forwarders_logic::usable_icon_files(files, first);
     for (const std::string& name : out.counted.usable) out.paths.push_back(nro::sdmc_path(std::string(ICONS_DIR) + "/" + name));
     aurore::Logger::debug("forwarders: icons folder {}: {} files, {} usable, {} left out (kind {}, big {}, empty {}, beyond {})",
                           dir, files.size(), out.paths.size(), out.counted.skipped(), out.counted.wrong_kind, out.counted.too_big,

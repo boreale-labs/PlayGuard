@@ -452,6 +452,14 @@
             "prompt": "Nom affiché dans PlayGuard",
             "restore": "Rétablir le nom d'origine",
             "note": "PlayGuard est seul à afficher ce nom. Le menu HOME, les données de la console et Accès à distance gardent le nom d'origine."
+        },
+        "picture": {
+            "change": "Changer l'image",
+            "restore": "Rétablir l'icône d'origine",
+            "title": "Son image dans PlayGuard",
+            "own_note": "Celle de la console",
+            "note": "PlayGuard est seul à afficher cette image. Le menu HOME, les forwarders et Accès à distance gardent l'icône d'origine.",
+            "save_err": "L'image n'a pas pu être enregistrée sur la carte SD."
         }
     },
     "library": {
@@ -1087,7 +1095,7 @@
         "icon_file_note": "Une image de la carte SD",
         "icon_file_unreadable": "Illisible",
         "icon_file_when": "{} × {} pixels",
-        "icon_file_bad": "Cette image est illisible : prenez un JPEG ou un PNG de 4096 pixels de côté au plus.",
+        "icon_file_bad": "Cette image est illisible : prenez un JPEG ou un PNG de 4096 pixels de côté et 8 mégapixels au plus.",
         "icon_title": "Son icône sur le menu HOME",
         "icon_library": "Icônes PlayGuard",
         "icon_album": "Album",

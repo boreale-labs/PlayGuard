@@ -9,6 +9,7 @@
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/ui/cadran_list.hpp>
 
+#include "action/game_cover.hpp"
 #include "action/game_icons.hpp"
 #include "action/games_logic.hpp"
 #include "action/play_data.hpp"
@@ -209,6 +210,11 @@ void GamesActivity::rebuild()
     bool same = !this->entries.empty() && this->entries.size() == shown_n && (this->more != nullptr) == more_now;
     for (size_t i = 0; same && i < this->entries.size(); i++) same = this->entries[i].app_id == now[i]->app_id;
     this->rows = std::move(now);
+    // A picture chosen since for one of them: every cover shown again.
+    if (this->covers != game_cover::version()) {
+        this->covers = game_cover::version();
+        for (Entry& e : this->entries) e.iconed = false;
+    }
     if (same) {
         for (size_t i = 0; i < this->entries.size(); i++) this->fill(this->entries[i], *this->rows[i]);
         if (auto* cell = dynamic_cast<aurore::DetailCell*>(this->more)) cell->setDetailText(std::to_string(this->rows.size()));
