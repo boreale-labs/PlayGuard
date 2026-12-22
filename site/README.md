@@ -211,14 +211,21 @@ pages; no framework, nothing to install but that.
   `<out-dir>/<language>/<screen>.webp`, on the desktop smoke test's console
   (8 October 2026, 16:00 UTC; the focus without its glow). `SITE_SCREENSHOTS=<out-dir>`
   tells `build_site.py` to use them, on the home page and in the
-  documentation. Taking them takes about three hours on a CI runner (both
-  themes), so CI takes them by hand (*Actions › web › Run workflow*, `all`)
+  documentation. Each is on a start of its own, on its tab, the focus in the
+  page (the sidebar, open, covers its left side), with the keys of
+  `tools/readme_screenshots.py`; CI warns when an English one is not the
+  screen of its name in `images/screenshots/`. Taking them, with the tours,
+  takes hours on a CI runner, so CI takes them by hand (*Actions › web › Run workflow*, `all`)
   and for a release (main, its version changed: the header's badge), in a run
   of their own: the release's site goes out first, in minutes, with the
   repository's English screenshots (`images/screenshots/`, taken for the
   release) and main's in the other languages, then its `release-screens` job
   starts that `all` run, published once it ends; any other build takes main's
-  (its `site` artifact). A change to the screenshots'
+  (its `site` artifact). The release's `all` run then starts *Actions ›
+  boreale-shot* (`.github/workflows/boreale-shot.yml`, `tools/boreale_shot.py`):
+  its English dashboard, 960×540, offered as a pull request on
+  boreale-labs/boreale for PlayGuard's card on boreale.dev, which someone looks
+  at and merges; by hand it is a dry run unless told otherwise. A change to the screenshots'
   script, or to a screen between releases, shows once taken by hand. A new screen in the gallery is a name in both files: its
   tab, and the keys that lead to it from there.
 - **The preview images**: `tools/site_social.mjs <out-dir>` (Node and
