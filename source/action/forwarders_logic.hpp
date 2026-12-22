@@ -117,6 +117,20 @@ bool stale_gate(bool pin, const std::string& made, const std::string& current, b
 // the one this build draws, `current` (empty: unknown here, none).
 bool stale_badge(bool pin, const std::string& made, const std::string& current);
 
+// What this build would make a forwarder with (forwarder_flow's loader_id,
+// gate_nro and badge_id).
+struct Build
+{
+    std::string loader, gate, badge;
+    bool        pinned = false;   // `gate` is the build's own file
+};
+// Of `rows`, those made here from `made` with something else than `now` and
+// still on the HOME menu: to make again.
+std::vector<Row> to_refresh(const std::vector<Row>& rows, const std::vector<forwarders::Made>& made, const Build& now);
+// Those protected before they carried their rules (Made::carried),
+// PlayGuard's own apart.
+std::vector<Row> to_remake(const std::vector<Row>& rows, const std::vector<forwarders::Made>& made);
+
 // Whether `nro` ("sdmc:/…") is a homebrew menu, which starts any other
 // .nro: hbmenu (sdmc:/hbmenu.nro, the one the album starts, or a copy of
 // it elsewhere) or sphaira, by their file names.

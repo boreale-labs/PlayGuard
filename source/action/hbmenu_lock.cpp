@@ -384,14 +384,17 @@ void unlock(std::function<void(bool)> done)
     finish(true);
 }
 
-// The bell's forwarders to make again (made before they carried their
-// rules, or with an older loader), as they are now.
-void forwarder_notices()
+namespace
 {
+// The bell's forwarders to make again, of `rows` (made before they carried their
+// rules, or with an older loader), as they are now.
+void tell_to_make_again(const std::vector<forwarders_logic::Row>& rows)
+{
+    perf::Timed timed("hbmenu lock: to make again");
     // Protected before they carried their rules and their gate's hash: made
     // again from the bell (or Console › Forwarders).
     std::string old;
-    for (const auto& r : forwarder_flow::to_remake()) old += (old.empty() ? "" : ", ") + r.name;
+    for (const auto& r : forwarder_flow::to_remake(rows)) old += (old.empty() ? "" : ", ") + r.name;
     if (old.empty()) notices::clear("gate_remake");
     else
         notices::set("gate_remake", notices::Level::Action, "playguard/forwarders/remake_title"_i18n,
@@ -400,12 +403,21 @@ void forwarder_notices()
     // Built with an older loader than this build's (or before it was kept):
     // made again from the bell (or Console › Forwarders).
     std::string stale;
-    for (const auto& r : forwarder_flow::to_refresh()) stale += (stale.empty() ? "" : ", ") + r.name;
+    const std::vector<forwarders_logic::Row> refresh = forwarder_flow::to_refresh(rows);
+    for (const auto& r : refresh) stale += (stale.empty() ? "" : ", ") + r.name;
+    if (!refresh.empty()) aurore::Logger::info("hbmenu lock: {} forwarder(s) to make again", refresh.size());
     if (stale.empty()) notices::clear("forwarder_loader");
     else
         notices::set("forwarder_loader", notices::Level::Action, "playguard/forwarders/refresh_title"_i18n,
                      aurore::getStr("playguard/forwarders/refresh_detail", stale), "playguard/forwarders/remake"_i18n,
                      []() { forwarder_flow::refresh([](bool) {}); });
+}
+
+}   // namespace
+
+void forwarder_notices()
+{
+    tell_to_make_again(forwarder_flow::rows());
 }
 
 void at_start(std::function<void()> open)
@@ -488,7 +500,7 @@ void at_start(std::function<void()> open)
     else
         notices::set("gate_paused", notices::Level::Info, "playguard/forwarders/paused_title"_i18n, paused,
                      "playguard/hbmenu/open"_i18n, open);
-    forwarder_notices();
+    tell_to_make_again(rows);
     if (gone.empty()) notices::clear("forwarder_gone");
     else
         notices::set("forwarder_gone", notices::Level::Info, "playguard/hbmenu/gone"_i18n,

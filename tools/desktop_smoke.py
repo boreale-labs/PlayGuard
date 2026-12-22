@@ -119,6 +119,9 @@ The "loading" scenario stops the start-up on the loading screen
 other scenario waits for the first screen after it, at least 2 s later (the
 intro), but "lock" and "startchild", which turn the intro off in config.json.
 
+The "startgate" scenario starts with forwarders made and a gate slow to work
+out (PLAYGUARD_SIM_GATE_MS): the freeze watch must have nothing to tell.
+
 The "sync" scenario starts a local Mosquitto (needs mosquitto and
 mosquitto-clients) and sets the remote link up in an earlier version's
 sync.conf (schema 1) and the broker's settings in config/boreale/link.conf:
@@ -168,7 +171,7 @@ the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt), its
 start at boot turned off, then removed, each change in the history; then
 the screen's Overview tab, from which Ⓐ opens a module's tab.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|
+Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -205,6 +208,7 @@ LIBRARY = SCENARIO == "library"
 OUTSIDE = SCENARIO == "outside"
 MOVED = SCENARIO == "moved"
 LOADING = SCENARIO == "loading"
+STARTGATE = SCENARIO == "startgate"
 ALARM = SCENARIO == "alarm"
 SYSNOTES = SCENARIO == "sysnotes"
 AGENTLATEST = SCENARIO == "agentlatest"
@@ -957,6 +961,12 @@ if STARTCHILD:
     json.dump({"schema": 1, "pin_lock": "open", "start_child": True, "intro": False}, open(config_file, "w"))
 if LOADING:
     env["PLAYGUARD_SIM_HOLD_LOADING"] = "1"
+if STARTGATE:
+    # Forwarders made, one protected, by a build that carries its gate and
+    # its loader, on a card where the gate takes longer than the freeze
+    # watch allows: the main screen must not wait for it (check_freezes).
+    env["PLAYGUARD_SIM_FORWARDERS"] = "1"
+    env["PLAYGUARD_SIM_GATE_MS"] = "600"
 if ROLLBACK:
     # A build installed in place whose last start never reached its first
     # screen, the build before it kept: the start-up screen offers it before
@@ -3482,6 +3492,11 @@ if LOCK:
     shot("01_unlocked")        # the PIN screen answered at once: Today
     if not main_opened():
         fail("the right PIN left the lock screen up; messages: " + repr(messages()))
+    finish()
+if STARTGATE:
+    wait_until("start-up check of the forwarders", lambda: logged("start-up steps over"), 15)
+    if not logged("hbmenu lock: 3 forwarder(s) to make again"):
+        fail("the forwarders made with another loader were not told")
     finish()
 if STARTCHILD:
     time.sleep(1)
