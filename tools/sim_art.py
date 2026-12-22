@@ -9,7 +9,11 @@ compile in:
   its name in Sora (resources/font, OFL) as a logo;
 - source/sim/sim_shots.h: SIM_SHOT_<n>_<moment>, 1280 × 720 JPEG, the game
   as the console's screenshot shows it, with the head-up display of its
-  kind of game (sim_album.cpp).
+  kind of game (sim_album.cpp);
+- web/samples/atlas/: `covers.json` and <cover>.jpg, 256 × 256 JPEG, what
+  Atlas and wsrv.nl would answer for *Activity › Game covers from Atlas*
+  (PLAYGUARD_SIM_ATLAS), for the table's games with a `cover`: another
+  moment of the scene, the name above it.
 
 Every picture is a scene of its kind (tools/sim_art_scenes.py: an open sky
 of islands, a kart track, a harbour village…) in the game's colours, as SVG
@@ -36,6 +40,8 @@ import sim_art_scenes as scenes  # noqa: E402
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 FONT = os.path.join(ROOT, "resources", "font", "sora_bold_latin.ttf")
 ICON_QUALITY = 82           # JPEG
+COVER_QUALITY = 75          # what is asked of wsrv.nl
+COVER_MOMENT = 3
 SHOT_QUALITY = 72
 
 
@@ -50,11 +56,13 @@ html,body{{margin:0;padding:0;background:#000;overflow:hidden}}
 .logo{{position:absolute;left:6%;right:6%;bottom:6.5%;text-align:center;font-family:Sora,sans-serif;font-weight:700;color:#fff}}
 .kicker{{display:inline-block;font-size:{kick}px;letter-spacing:.18em;text-transform:uppercase;padding:.28em .8em .22em;border-radius:999px;
   background:{accent};color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);margin-bottom:.45em;box-shadow:0 4px 14px rgba(0,0,0,.35)}}
+.cover .shade{{top:0;bottom:auto;height:58%;transform:scaleY(-1)}}
+.cover .logo{{top:7%;bottom:auto}}
 .name{{font-size:{size}px;line-height:1.02;letter-spacing:-.01em;
   background:linear-gradient(180deg,#ffffff 0%,#ffffff 48%,{tint} 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   -webkit-text-stroke:{stroke}px rgba(20,12,40,.85);paint-order:stroke fill;filter:drop-shadow(0 {drop}px {blur}px rgba(0,0,0,.55))}}
 {hud_css}
-</style></head><body><div class="stage">{svg}{over}</div>
+</style></head><body><div class="stage {kind}">{svg}{over}</div>
 <script>
 // The name as large as its box allows: smaller until it fits.
 const n = document.querySelector('.name');
@@ -84,13 +92,13 @@ def split_name(name):
 
 
 def page(game, v, kind, w, h, font):
-    """The HTML of one of the game's pictures: `kind` icon or screen."""
+    """The HTML of one of the game's pictures: `kind` icon, cover or screen."""
     p = scenes.Palette(game["hues"])
     rnd = random.Random(f"{game['name']}/{v}")
-    picture = scenes.svg(game["art"], p, rnd, v, "square" if kind == "icon" else "wide")
+    picture = scenes.svg(game["art"], p, rnd, v, {"icon": "square", "cover": "cover"}.get(kind, "wide"))
     over, hud_css = "", ""
     size = kick = stroke = drop = blur = max_h = 0
-    if kind == "icon":
+    if kind != "screen":
         series, own = split_name(game.get("logo", game["name"]))
         kicker = f'<div class="kicker">{series}</div><br>' if series else ""
         over = f'<div class="shade"></div><div class="logo">{kicker}<div class="name">{own}</div></div>'
@@ -99,7 +107,7 @@ def page(game, v, kind, w, h, font):
     else:
         over = scenes.hud(scenes.HUD_OF.get(game["art"], "adventure"), game["name"], sum(map(ord, game["name"])), v)
         hud_css = scenes.HUD_CSS
-    return PAGE.format(font=font, w=w, h=h, svg=picture, over=over, hud_css=hud_css, size=size, kick=kick, stroke=stroke,
+    return PAGE.format(font=font, kind=kind, w=w, h=h, svg=picture, over=over, hud_css=hud_css, size=size, kick=kick, stroke=stroke,
                        drop=drop, blur=blur, max_h=max_h, accent=p.accent, tint=p.light)
 
 
@@ -154,14 +162,24 @@ def main():
         games = json.load(f)["games"]
     font = font_data()
     render = Renderer()
-    icons, shots = [], []
+    icons, shots, covers = [], [], {}
+    atlas = os.path.join(ROOT, "web", "samples", "atlas")
+    os.makedirs(atlas, exist_ok=True)
     for n, g in enumerate(games):
         icon = render.shot(page(g, 0, "icon", 512, 512, font), 512, 512)
         icons.append((f"SIM_ICON_{n}", jpeg(icon, (256, 256), ICON_QUALITY)))
+        if "cover" in g:
+            covers[g["title"]] = g["cover"]
+            cover = render.shot(page(g, COVER_MOMENT, "cover", 512, 512, font), 512, 512)
+            with open(os.path.join(atlas, g["cover"] + ".jpg"), "wb") as f:
+                f.write(jpeg(cover, (256, 256), COVER_QUALITY))
         for v in g.get("shots", []):
             shot = render.shot(page(g, v, "screen", 1280, 720, font), 1280, 720)
             shots.append((f"SIM_SHOT_{n}_{v}", jpeg(shot, (1280, 720), SHOT_QUALITY)))
     render.close()
+    with open(os.path.join(atlas, "covers.json"), "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "platform": "switch", "generated": "2026-12-22", "source": "tools/sim_art.py", "games": covers}, f, indent=1)
+        f.write("\n")
     sim = os.path.join(ROOT, "source", "sim")
     names = [n for n, _ in icons]
     header(os.path.join(sim, "sim_icons.h"),
@@ -181,7 +199,7 @@ def main():
            "// Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).\n",
            shots, "")
     size = sum(len(d) for _, d in icons + shots)
-    print(f"sim_art: {len(icons)} icons, {len(shots)} screenshots, {size // 1024} KB of JPEG")
+    print(f"sim_art: {len(icons)} icons, {len(shots)} screenshots, {len(covers)} covers, {size // 1024} KB of JPEG")
 
 
 if __name__ == "__main__":

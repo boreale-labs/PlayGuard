@@ -161,7 +161,8 @@ the page has no loader for boreale-site's catalogs, so a site added to
   gives the release notes of Atmosphère 1.12.1, hekate 6.5.4 and firmware
   23.0.0 and 23.0.1, `dev_builds=sample` two releases, main's builds and a
   pull request's, installable (the *Updates to install* preset sets them with
-  the rest). Their variables also take `offline` or nothing.
+  the rest), `atlas=sample` the covers of nine games (*Activity › Game covers
+  from Atlas*, off until turned on; drawn by `tools/sim_art.py`). Their variables also take `offline` or nothing.
 - `<body data-playguard>` says where PlayGuard is: `loading`, `running`,
   `ready` (its first screen is up, `start-up: first screen ready` in its
   log), `error`.

@@ -153,6 +153,7 @@
   "sys_notes": {"label": "版本說明（GitHub、switchbrew）", "options": {"": "無法連線", "sample": "範例回應", "offline": "離線"}},
   "dev_builds": {"label": "開發版本（GitHub API）", "options": {"": "無法連線", "sample": "範例回應", "offline": "離線"}},
   "dev_builds_delay": {"label": "GitHub 每次回應延遲（毫秒）"},
+  "atlas": {"label": "遊戲封面（Atlas、wsrv.nl）", "options": {"": "無法連線", "sample": "範例回應", "offline": "離線"}},
   "github_login": {"label": "登入 GitHub", "options": {"": "無法連線", "ok": "已核准", "denied": "已拒絕", "offline": "離線"}},
   "paste": {"label": "「線上傳送報告」的回應"},
   "fail": {"label": "讓以下操作失敗", "options": {"unlock": "解除", "unverified": "解除未確認", "relock": "重新鎖定", "write": "所有設定寫入", "timer": "讀取計時器", "clock": "設定時鐘", "pin": "讀取 PIN碼", "pin_entry": "取消 PIN碼畫面", "bedtime": "就寢時間", "remove": "刪除遊戲", "launch": "重設啟動版本", "verify": "完整性檢查", "forwarder": "安裝或移除轉發器"}},

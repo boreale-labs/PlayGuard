@@ -6,6 +6,7 @@
 #include <map>
 #include <set>
 
+#include "action/atlas_cover_flow.hpp"
 #include "action/forwarder_flow.hpp"
 #include "action/game_icons.hpp"
 #include "action/game_rename.hpp"
@@ -14,6 +15,7 @@
 #include "action/title_names.hpp"
 #include "activity/icon_sheet.hpp"
 #include "ui/play_ui.hpp"
+#include "util/atlas_covers.hpp"
 #include "util/forwarder_icon.hpp"
 #include "util/game_covers.hpp"
 #include "util/homebrew_view.hpp"
@@ -190,6 +192,12 @@ unsigned version()
     return s_version;
 }
 
+void redraw()
+{
+    s_version++;
+    play_data::notify();
+}
+
 bool can_choose(uint64_t id)
 {
     return game_rename::can_rename(id) && game_icons::wanted();
@@ -201,7 +209,11 @@ void ask(const GameStat& game, std::function<void()> done)
     icon_sheet::Subject subject;
     subject.name = play_data::game_name(game);
     subject.title = "playguard/activity/picture/title"_i18n;
-    subject.own_note = "playguard/activity/picture/own_note"_i18n;
+    // What it shows without a chosen picture: its cover from Atlas once that is
+    // on the SD card, else the console's icon.
+    const std::string cover = atlas_cover_flow::file(id);
+    const bool covered = !cover.empty() && paths::file_exists(cover);
+    subject.own_note = covered ? "playguard/activity/atlas/own_note"_i18n : "playguard/activity/picture/own_note"_i18n;
     subject.pictures_first = true;
     if (from) {
         subject.chosen = true;
@@ -210,7 +222,10 @@ void ask(const GameStat& game, std::function<void()> done)
         // The copy itself: the picture may be gone, or another by now.
         subject.now = [now = source(id)]() { return read(now); };
     }
-    subject.own = [id]() { return own_icon(id); };
+    subject.own = [id, cover = covered ? cover : ""]() {
+        const Bytes bytes = atlas_covers::read_picture(cover);
+        return bytes.empty() ? own_icon(id) : bytes;
+    };
     klog::debug("covers", "{}: pictures offered, {} in use", title_id::text(id), from ? "one" : "none");
     // Those named after the game first: a card can hold more than are offered.
     const auto files = forwarder_flow::icon_files({ title_id::text(id), play_data::own_name(game), subject.name });
