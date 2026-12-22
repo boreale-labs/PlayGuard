@@ -233,6 +233,9 @@ log_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp $(KIT)/util
 profile_privacy_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp source/util/profiles.cpp source/util/profile_privacy.cpp tests/profile_privacy/test.cpp
 profile_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
 profile_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
+time_server_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp $(KIT)/util/ntp_servers.cpp source/util/time_server_privacy.cpp tests/time_server_privacy/test.cpp
+time_server_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
+time_server_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
 prodinfo_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp $(KIT)/util/privacy.cpp source/util/prodinfo.cpp tests/prodinfo/test.cpp
 pt_logic_SRC   := source/action/pt_logic.cpp source/util/week_start.cpp $(KIT)/util/date.cpp tests/pt_logic/test.cpp
 pin_lock_logic_SRC   := source/action/pin_lock_logic.cpp tests/pin_lock_logic/test.cpp
