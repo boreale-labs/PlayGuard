@@ -27,6 +27,13 @@
 #include "util/paths.hpp"
 #include "util/perf.hpp"
 #include "util/sha256.hpp"
+#ifndef __SWITCH__
+#include <chrono>
+#include <cstdlib>
+#include <thread>
+
+#include "core/sim_env.h"
+#endif
 
 using namespace aurore::literals;
 
@@ -113,10 +120,11 @@ Gate gate_nro()
 {
     // Worked out once per run: the romfs gate is read and hashed, the card's
     // two copies compared with it, one time (two reads of the romfs file and
-    // four of the card cost over half a second at start-up). A later call
+    // four of the card cost over half a second at start-up: the task of
+    // prefetch_home_menu asks first). A later call
     // gets the same answer as long as the pinned file is still there; one
     // that went missing is written again. Called from the UI thread and from
-    // the start-up write (write_later), so one at a time.
+    // the start-up tasks, so one at a time: who comes second waits.
     static std::mutex lock;
     static Gate       known;
     static std::string known_file;   // the pinned file on the card
@@ -170,6 +178,14 @@ Gate gate_nro()
         }
         aurore::Logger::warning("forwarders: the gate not written ({}): PlayGuard is the gate", err);
     } else {
+#ifndef __SWITCH__
+        // PLAYGUARD_SIM_GATE_MS: what a console's first answer costs (the gate read, hashed, compared with the card's).
+        static bool sim_paid = false;
+        if (const char* ms = sim_env("PLAYGUARD_SIM_GATE_MS"); ms && !sim_paid) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(std::atoi(ms)));
+            sim_paid = true;
+        }
+#endif
         aurore::Logger::info("forwarders: this build carries no gate: PlayGuard is the gate");
     }
     g.path = self_nro();

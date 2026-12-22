@@ -29,6 +29,7 @@
   {"name": "hbloader", "live": true, "group": "console", "type": "bool"},
   {"name": "forwarders", "group": "console", "type": "bool"},
   {"name": "home_menu_ms", "group": "console", "type": "number", "min": 0, "panel": false},
+  {"name": "gate_ms", "group": "console", "type": "number", "min": 0, "panel": false},
   {"name": "docked", "group": "console", "type": "bool"},
   {"name": "battery", "live": true, "group": "console", "type": "bool"},
   {"name": "boot_choice", "group": "console", "type": "select", "options": ["", "a"]},

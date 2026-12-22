@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cerrno>
+#include <chrono>
 #include <ctime>
 #include <sys/stat.h>
 #include <functional>
@@ -34,6 +35,7 @@
 #include "util/paths.hpp"
 #include "util/sha256.hpp"
 #ifndef __SWITCH__
+#include "core/sim_env.h"
 #include "sim/sim_homebrew.hpp"
 #endif
 
@@ -53,8 +55,24 @@ struct Prefetched
 {
     std::vector<ForwarderRecord> records;
     Result rc = 0;
+    forwarders_logic::Build build;
 };
 std::shared_ptr<Prefetched> s_prefetched;
+
+// What this build makes a forwarder with, for the forwarders `made`: nothing
+// read when there is none, nor the gate when none is protected.
+forwarders_logic::Build build_for(const std::vector<forwarders::Made>& made)
+{
+    forwarders_logic::Build b;
+    if (made.empty()) return b;
+    b.loader = loader_id();
+    if (b.loader.empty() || std::ranges::none_of(made, &forwarders::Made::pin)) return b;
+    const Gate gate = gate_nro();
+    b.gate = gate.path;
+    b.pinned = gate.pinned;
+    b.badge = badge_id();
+    return b;
+}
 }   // namespace
 
 void prefetch_home_menu(std::function<void()> done)
@@ -68,6 +86,13 @@ void prefetch_home_menu(std::function<void()> done)
         u32 count = 0;
         read->rc = forwarder_list(read->records.data(), FORWARDER_MAX, &count);
         read->records.resize(count);
+        if (ui::quitting()) return;
+        // Here and not on the main thread, which would wait for the gate: over
+        // half a second on a console's SD card.
+        const auto start = std::chrono::steady_clock::now();
+        read->build = build_for(forwarders::list());
+        aurore::Logger::debug("forwarders: loader, gate and badge known in {:.1f} ms, off the main thread",
+                              std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
         if (ui::quitting()) return;
         aurore::sync([read, done]() {
             s_prefetched = read;
@@ -137,46 +162,42 @@ bool loader_present()
 #endif
 }
 
+// Both read once per run, by whichever thread asks first (start-up's task, or
+// a screen opened before it is over).
 std::string loader_id()
 {
 #ifdef __SWITCH__
-    static std::string id;
-    static bool read = false;
-    if (!read) {
-        read = true;
+    static const std::string id = []() -> std::string {
         std::string main, npdm;
-        if (paths::read_file(AURORE_ASSET("forwarder/main"), main) && paths::read_file(AURORE_ASSET("forwarder/main.npdm"), npdm)) {
-            Sha256 hash;
-            hash.update(main);
-            hash.update(npdm);
-            // How forwarder_pack patches the NPDM, which the files above do
-            // not show: raised when that changes, so the forwarders made
-            // before are offered to be made again. 2: ForceDebug in the
-            // ACID too, without which Atmosphère 1.8.0+ refused to start them.
-            constexpr std::string_view PACK_REVISION = "pack 2";
-            hash.update(PACK_REVISION);
-            id = hash.hex().substr(0, 16);
-        }
-    }
+        if (!paths::read_file(AURORE_ASSET("forwarder/main"), main) || !paths::read_file(AURORE_ASSET("forwarder/main.npdm"), npdm))
+            return "";
+        Sha256 hash;
+        hash.update(main);
+        hash.update(npdm);
+        // How forwarder_pack patches the NPDM, which the files above do
+        // not show: raised when that changes, so the forwarders made
+        // before are offered to be made again. 2: ForceDebug in the
+        // ACID too, without which Atmosphère 1.8.0+ refused to start them.
+        constexpr std::string_view PACK_REVISION = "pack 2";
+        hash.update(PACK_REVISION);
+        return hash.hex().substr(0, 16);
+    }();
     return id;
 #else
-    return "";
+    // PLAYGUARD_SIM_GATE_MS: a build that carries its loader, as a console's does.
+    return sim_env("PLAYGUARD_SIM_GATE_MS") ? "51a10adeb51a10ad" : "";
 #endif
 }
 
 std::string badge_id()
 {
-    static std::string id;
-    static bool read = false;
-    if (!read) {
-        read = true;
+    static const std::string id = []() -> std::string {
         std::string png;
-        if (paths::read_file(std::string(AURORE_ASSET("")) + forwarder_library::BADGE, png)) {
-            Sha256 hash;
-            hash.update(png);
-            id = hash.hex().substr(0, 16);
-        }
-    }
+        if (!paths::read_file(std::string(AURORE_ASSET("")) + forwarder_library::BADGE, png)) return "";
+        Sha256 hash;
+        hash.update(png);
+        return hash.hex().substr(0, 16);
+    }();
     return id;
 }
 
@@ -669,21 +690,13 @@ void protect_all(std::function<void(bool)> done)
 
 std::vector<forwarders_logic::Row> to_refresh()
 {
-    std::vector<forwarders_logic::Row> out;
-    const std::string current = loader_id();
-    if (current.empty()) return out;
-    const Gate gate = gate_nro();
-    const std::string badge = badge_id();
-    for (const auto& r : made_rows(true)) {
-        forwarders::Made m;
-        if (r.state != forwarders_logic::State::NotInstalled && r.state != forwarders_logic::State::Elsewhere &&
-            forwarders::find(r.id, &m) &&
-            (forwarders_logic::stale_loader(m.loader, current) ||
-             forwarders_logic::stale_gate(m.pin, m.gate, gate.path, gate.pinned) ||
-             forwarders_logic::stale_badge(m.pin, m.badge, badge)))
-            out.push_back(r);
-    }
-    return out;
+    return to_refresh(rows());
+}
+
+std::vector<forwarders_logic::Row> to_refresh(const std::vector<forwarders_logic::Row>& rows)
+{
+    const std::vector<forwarders::Made> made = forwarders::list();
+    return forwarders_logic::to_refresh(rows, made, s_prefetched ? s_prefetched->build : build_for(made));
 }
 
 void refresh(std::function<void(bool)> done)

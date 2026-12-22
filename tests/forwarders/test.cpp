@@ -812,6 +812,53 @@ static void test_stale_loader()
     CHECK(!stale_badge(true, "0123456789abcdef", ""));   // unknown here: none
 }
 
+// What start-up tells from one reading of the rows and of forwarders.json.
+static void test_to_make_again()
+{
+    using forwarders_logic::Row;
+    using forwarders_logic::State;
+    const auto row = [](uint64_t id, State state, bool pin, bool self = false) {
+        Row r;
+        r.id = id;
+        r.nro = "sdmc:/switch/a.nro";
+        r.state = state;
+        r.pin = pin;
+        r.self = self;
+        return r;
+    };
+    const auto made = [](uint64_t id, const char* loader, bool pin, const char* gate, const char* badge, bool carried) {
+        forwarders::Made m;
+        m.id = id;
+        m.loader = loader;
+        m.pin = pin;
+        m.gate = gate;
+        m.badge = badge;
+        m.carried = carried;
+        return m;
+    };
+    const std::vector<Row> rows = {
+        row(1, State::Ready, false, true), row(2, State::Ready, true),        row(3, State::Ready, true),
+        row(4, State::GateMissing, true),  row(5, State::NotInstalled, true), row(6, State::Elsewhere, false),
+        row(7, State::Ready, true),   // not remembered
+    };
+    const std::vector<forwarders::Made> all = {
+        made(1, "old", false, "", "", false),    made(2, "now", true, "gate", "badge", true),
+        made(3, "now", true, "gate0", "badge", true), made(4, "now", true, "gate", "badge0", false),
+        made(5, "old", true, "gate0", "", false), made(6, "old", false, "", "", false),
+    };
+    const auto ids = [](const std::vector<Row>& of) {
+        std::vector<uint64_t> out;
+        for (const Row& r : of) out.push_back(r.id);
+        return out;
+    };
+    forwarders_logic::Build now{ "now", "gate", "badge", true };
+    CHECK(ids(forwarders_logic::to_refresh(rows, all, now)) == (std::vector<uint64_t>{ 1, 3, 4 }));
+    now.pinned = false;   // PlayGuard is the gate: it says nothing of the others
+    CHECK(ids(forwarders_logic::to_refresh(rows, all, now)) == (std::vector<uint64_t>{ 1, 4 }));
+    CHECK(forwarders_logic::to_refresh(rows, all, {}).empty());   // unknown here (the desktop)
+    CHECK(ids(forwarders_logic::to_remake(rows, all)) == (std::vector<uint64_t>{ 4 }));
+}
+
 static void test_patches()
 {
     using forwarders_logic::Patches;
@@ -1069,5 +1116,6 @@ int main()
     test_guard();
     test_patches();
     test_stale_loader();
+    test_to_make_again();
     return CHECK_DONE("forwarders tests passed");
 }

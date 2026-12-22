@@ -406,13 +406,12 @@ std::vector<forwarders_logic::Refusals> at_start()
 
 std::vector<forwarders_logic::Row> to_remake()
 {
-    std::vector<forwarders_logic::Row> out;
-    for (const auto& r : made_rows(false)) {
-        forwarders::Made m;
-        if (r.pin && r.state != forwarders_logic::State::NotInstalled && forwarders::find(r.id, &m) && !m.carried)
-            out.push_back(r);
-    }
-    return out;
+    return to_remake(rows());
+}
+
+std::vector<forwarders_logic::Row> to_remake(const std::vector<forwarders_logic::Row>& rows)
+{
+    return forwarders_logic::to_remake(rows, forwarders::list());
 }
 
 void remake(std::function<void(bool)> done)

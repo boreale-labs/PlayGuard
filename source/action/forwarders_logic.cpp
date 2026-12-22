@@ -222,6 +222,44 @@ bool stale_badge(bool pin, const std::string& made, const std::string& current)
     return pin && !current.empty() && made != current;
 }
 
+namespace
+{
+const forwarders::Made* made_as(const std::vector<forwarders::Made>& made, uint64_t id)
+{
+    const auto it = std::ranges::find(made, id, &forwarders::Made::id);
+    return it == made.end() ? nullptr : &*it;
+}
+
+// Made here and on the HOME menu.
+bool ours(const Row& r)
+{
+    return r.state != State::NotInstalled && r.state != State::Elsewhere && !r.nro.empty();
+}
+}   // namespace
+
+std::vector<Row> to_refresh(const std::vector<Row>& rows, const std::vector<forwarders::Made>& made, const Build& now)
+{
+    std::vector<Row> out;
+    if (now.loader.empty()) return out;   // unknown here: none is out of date
+    for (const Row& r : rows) {
+        const forwarders::Made* m = ours(r) ? made_as(made, r.id) : nullptr;
+        if (m && (stale_loader(m->loader, now.loader) || stale_gate(m->pin, m->gate, now.gate, now.pinned) ||
+                  stale_badge(m->pin, m->badge, now.badge)))
+            out.push_back(r);
+    }
+    return out;
+}
+
+std::vector<Row> to_remake(const std::vector<Row>& rows, const std::vector<forwarders::Made>& made)
+{
+    std::vector<Row> out;
+    for (const Row& r : rows) {
+        const forwarders::Made* m = ours(r) && r.pin && !r.self ? made_as(made, r.id) : nullptr;
+        if (m && !m->carried) out.push_back(r);
+    }
+    return out;
+}
+
 std::string patch_gaps(const patches::Report& r)
 {
     std::string out;

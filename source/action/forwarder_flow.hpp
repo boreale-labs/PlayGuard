@@ -21,8 +21,10 @@ namespace forwarder_flow
 std::vector<forwarders_logic::Row> rows();
 
 // Start-up: reads the HOME menu on a task of its own (the console's service
-// only, no screen state), then `done` runs on the main thread; rows() uses
-// that reading until release_home_menu(). The read takes a second or more
+// only, no screen state), and works out what this build makes a forwarder
+// with (its loader, its gate, its badge: files read and hashed) when some
+// were made; then `done` runs on the main thread. rows() and to_refresh()
+// use that reading until release_home_menu(). It takes a second or more
 // with many games on a console, which the main thread must not wait for.
 void prefetch_home_menu(std::function<void()> done);
 void release_home_menu();
@@ -55,6 +57,8 @@ std::string badge_id();
 // (forwarders_logic::stale_badge), still on the HOME menu; made again
 // (confirmed first, and their patches checked) by refresh.
 std::vector<forwarders_logic::Row> to_refresh();
+// The same from `rows` (rows()), already read: the SD card is not read again for them.
+std::vector<forwarders_logic::Row> to_refresh(const std::vector<forwarders_logic::Row>& rows);
 void refresh(std::function<void(bool)> done);
 
 // Why a forwarder would not start on this console now (its signature
@@ -229,6 +233,7 @@ std::string week_climb();
 // gate's hash: their free hours are not honoured, a gate changed on the SD
 // card would start. Made again (confirmed first) by remake.
 std::vector<forwarders_logic::Row> to_remake();
+std::vector<forwarders_logic::Row> to_remake(const std::vector<forwarders_logic::Row>& rows);   // from rows(), already read
 void remake(std::function<void(bool)> done);
 
 // Deletes it from the HOME menu (asked first), and from what PlayGuard

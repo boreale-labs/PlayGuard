@@ -441,23 +441,35 @@ void MainActivity::start_steps()
     steps->push_back({ "Start-up: bell", []() { notices::sweep(); } });
 
     auto next = std::make_shared<std::function<void(size_t)>>();
-    *next = [this, steps, next, alive = std::weak_ptr<bool>(this->alive)](size_t i) {
-        if (alive.expired() || i >= steps->size()) return;
+    const auto begun = std::chrono::steady_clock::now();
+    const auto ms_since = [](std::chrono::steady_clock::time_point t) {
+        return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t).count();
+    };
+    *next = [this, steps, next, begun, ms_since, alive = std::weak_ptr<bool>(this->alive)](size_t i) {
+        if (alive.expired()) return;
+        if (i >= steps->size()) {
+            aurore::Logger::info("start-up steps over after {:.0f} ms", ms_since(begun));
+            return;
+        }
         const Step& step = (*steps)[i];
         if (step.run_async) {
             // Timed from here to the end of the task, on the main thread.
             const auto start = std::chrono::steady_clock::now();
             const char* name = step.name;
-            step.run_async([next, i, start, name]() {
-                perf::record(name, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
+            step.run_async([next, i, start, name, ms_since]() {
+                const double ms = ms_since(start);
+                perf::record(name, ms);
+                aurore::Logger::debug("{}: {:.1f} ms, the screen drawn meanwhile", name, ms);
                 aurore::sync([next, i]() { (*next)(i + 1); });
             });
             return;
         }
+        const auto start = std::chrono::steady_clock::now();
         {
             perf::Timed timed(step.name);
             step.run();
         }
+        aurore::Logger::debug("{}: {:.1f} ms on the main thread", step.name, ms_since(start));
         aurore::sync([next, i]() { (*next)(i + 1); });
     };
     // Two frames first: the first one draws the screen.
