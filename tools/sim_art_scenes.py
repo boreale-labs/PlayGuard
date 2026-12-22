@@ -1077,17 +1077,17 @@ SCENES = {
 
 
 def svg(art, p, rnd, v, aspect="wide"):
-    """The scene as an SVG document; `aspect` square crops its middle (the icon)."""
+    """The scene as an SVG document; `aspect` square crops its middle (the icon), cover too, its subject lower."""
     FOCUS[:] = [W / 2, H / 2, H]
     body = SCENES[art](p, rnd, v + p.shift) + finish()
     if aspect == "wide":
         box = f"0 0 {W} {H}"
     else:
-        # The subject in the upper part: the name goes under it.
+        # The subject in the upper part, the name under it; the other way round on a cover.
         x, y, size = FOCUS
         size = min(size, H)
         left = min(max(x - size / 2, 0), W - size)
-        top = min(max(y - size * 0.3, 0), H - size)
+        top = min(max(y - size * (0.7 if aspect == "cover" else 0.3), 0), H - size)
         box = f"{left:.0f} {top:.0f} {size:.0f} {size:.0f}"
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">{body}</svg>'
 

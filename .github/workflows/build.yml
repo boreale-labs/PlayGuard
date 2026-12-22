@@ -571,7 +571,7 @@ jobs:
           # library 18, rescue 15, bedtime 9, the others 8 or less; and on a
           # PC, activity_import 40, activity_history 35, week_budget 35,
           # hiddentabs 15, agentlatest 14, latestkept 10,
-          # game_names 55, game_covers 45, game_sessions 60, full_backup 60. Each scenario starts the program anew: any of them
+          # game_names 55, game_covers 45, game_sessions 60, atlas_covers 60, full_backup 60. Each scenario starts the program anew: any of them
           # can go to any shard, but each has to be in one (tools/check_smoke_shards.py).
           # 13 shards with the languages: about 20 jobs for the run, half the
           # 40 a Pro account runs at once.
@@ -584,11 +584,11 @@ jobs:
           - shard: states
             scenarios: gate cadranlarge alarm cadranstates hiddentabs agentlatest latestkept
           - shard: hbmenu
-            scenarios: hbmenu outside moved
+            scenarios: hbmenu outside moved full_backup
           - shard: homebrew
             scenarios: homebrew library rescue cadranunlocked game_covers
           - shard: developer
-            scenarios: devbuild forwarders game_names full_backup
+            scenarios: devbuild forwarders game_names atlas_covers
           - shard: system
             scenarios: update errors sysnotes rollback activity_import week_budget
           # The remote link against a real broker (Mosquitto, MQTT 5.0 and

@@ -123,6 +123,12 @@ forwarders shown as one line) from their screens in Activity: game_names.json
 must hold the names and the originals, no other file has them, the lists show
 them, and the game goes back to its own name in one press.
 
+The "atlas_covers" scenario turns Activity › Game covers from Atlas on
+(PLAYGUARD_SIM_ATLAS, a copy of web/samples/atlas with one cover damaged):
+nothing is read before the parent has read what is sent and agreed, each cover
+then takes its icon's place, a picture chosen earlier stays, the icons come
+back once it is off, and on again the covers come from the SD card, the
+folder gone.
 The "game_covers" scenario gives the game played most a picture of the SD
 card's icons folder (one too large refused first), then sphaira another:
 game_covers.json and the copies must follow, and the game goes back to its own
@@ -197,7 +203,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -259,6 +265,7 @@ HOMEBREW = SCENARIO == "homebrew"
 HOMEBREW_OWNER = SCENARIO == "homebrew_owner"
 GAME_NAMES = SCENARIO == "game_names"
 GAME_COVERS = SCENARIO == "game_covers"
+ATLAS_COVERS = SCENARIO == "atlas_covers"
 GAME_SESSIONS = SCENARIO == "game_sessions"
 FULL_BACKUP = SCENARIO == "full_backup"
 SYNC = SCENARIO in ("sync", "sync-311")
@@ -916,6 +923,25 @@ if GAME_COVERS:
                    "polygon 40,220 128,70 216,220", os.path.join(copies_dir, "0100A1B2C3D41000.jpg")], check=True)
     with open(os.path.join(copies_dir, "0100A1B2C3D42000.jpg"), "w") as f:
         f.write("damaged\n")
+if ATLAS_COVERS:
+    # Atlas' answers: the web simulator's (web/samples/atlas), Pixel Quest Deluxe's cover damaged.
+    atlas_dir = os.path.join(OUT, "atlas")
+    atlas_cache = os.path.join(run_dir, "playguard_data", "cache", "atlas_covers")
+    shutil.rmtree(atlas_dir, ignore_errors=True)
+    shutil.rmtree(atlas_cache, ignore_errors=True)
+    for f in (atlas_cache + ".json", os.path.join(nand_dir, "game_covers.json"), config_file):
+        if os.path.exists(f):
+            os.remove(f)
+    shutil.copytree(os.path.join(ROOT, "web", "samples", "atlas"), atlas_dir)
+    with open(os.path.join(atlas_dir, "pixelquest.jpg"), "w") as f:
+        f.write("damaged\n")
+    env["PLAYGUARD_SIM_ATLAS"] = os.path.abspath(atlas_dir)
+    # Island Builders has a picture chosen in an earlier run: it comes before the cover.
+    os.makedirs(os.path.join(nand_dir, "covers"), exist_ok=True)
+    json.dump({"schema": 1, "titles": {"0100A1B2C3D41000": {"picture": "sdmc:/config/playguard/icons/tent.png", "x": 50}}},
+              open(os.path.join(nand_dir, "game_covers.json"), "w"))
+    subprocess.run(IM + ["convert", "-size", "256x256", "gradient:#143d2b-#9fd38a", "-fill", "#f2c14e", "-draw",
+                   "polygon 40,220 128,70 216,220", os.path.join(nand_dir, "covers", "0100A1B2C3D41000.jpg")], check=True)
 if GAME_SESSIONS:
     # Months of play in the console's log, sphaira's forwarders among the games, given to nobody.
     env["PLAYGUARD_SIM_JOURNAL"] = "2"
@@ -3960,6 +3986,79 @@ if GAME_COVERS:
     shot("11_restored")
     if game in chosen() or game in copies():
         fail(f"the game kept its picture: {chosen()}, copies {copies()}")
+    finish()
+if ATLAS_COVERS:
+    # Activity › Game covers from Atlas: off, then on, All games, a game's screen and its pictures,
+    # then off again and on with nothing left to download.
+    time.sleep(3)
+    ATLAS_LINE = "Game covers from Atlas (via wsrv.nl)"
+    def kept():
+        return sorted(os.listdir(atlas_cache)) if os.path.isdir(atlas_cache) else []
+    def wait_kept(names, seconds=15):
+        end = time.time() + seconds
+        while kept() != names and time.time() < end:
+            time.sleep(0.3)
+        if kept() != names:
+            fail(f"covers kept: {kept()}, not {names}")
+    def is_on():
+        return bool(json.load(open(config_file)).get("atlas_covers"))
+    key("Down", steps("dashboard", "activity"))
+    key("Right")
+    time.sleep(1)
+    shot("01_icons")
+    go_to(ATLAS_LINE, most=40)
+    shot("02_off")
+    key("Return")
+    time.sleep(1)
+    shot("03_what_is_sent")
+    key("Escape")
+    time.sleep(1)
+    if is_on() or kept() or os.path.exists(atlas_cache + ".json"):
+        fail("something of Atlas' was read, or the setting turned on, without the parent's word")
+    key("Return")
+    time.sleep(1)
+    key("Right")               # Turn on
+    key("Return")
+    # The games shown so far, but the damaged one and the one a chosen picture stands for.
+    wait_kept(["puzzlegarden.jpg", "starkart.jpg"])
+    time.sleep(1)
+    shot("04_on")
+    if not is_on():
+        fail("the setting was not saved")
+    go_to("All games", "Up")
+    key("Return")
+    time.sleep(2)
+    wait_kept(["puzzlegarden.jpg", "starkart.jpg"])   # the games shown, no other
+    shot("05_all_games")
+    key("Return")
+    time.sleep(1)
+    shot("06_game")
+    go_to("Change the picture")
+    key("Return")
+    time.sleep(3)
+    shot("07_pictures")        # its cover in the original icon's place
+    for _ in range(3):
+        key("Escape")
+        time.sleep(1)
+    key_to_end("Up")
+    shot("08_covers")
+    go_to(ATLAS_LINE, most=40)
+    key("Return")
+    time.sleep(1)
+    if is_on():
+        fail("the setting was not turned off")
+    key_to_end("Up")
+    shot("09_icons_again")
+    # On again, nothing to be had from the network: the covers are the SD card's.
+    shutil.rmtree(atlas_dir)
+    go_to(ATLAS_LINE, most=40)
+    key("Return")
+    time.sleep(1)
+    key("Right")
+    key("Return")
+    time.sleep(1)
+    key_to_end("Up")
+    shot("10_from_sd_card")
     finish()
 if WEEK_BUDGET:
     # Play timer › Weekly limit: the screen with no budget, the picker, 10 h chosen (rules.json

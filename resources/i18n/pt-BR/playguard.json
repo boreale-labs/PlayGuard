@@ -461,6 +461,12 @@
             "note": "Só o PlayGuard mostra esta imagem. O menu HOME, os forwarders e o Acesso remoto mantêm o ícone original.",
             "save_err": "Não foi possível salvar a imagem no cartão SD."
         },
+        "atlas": {
+            "title": "Capas dos jogos do Atlas (via wsrv.nl)",
+            "note": "A capa de cada jogo no lugar do ícone, só no PlayGuard. Desativado, nada é pedido. Ativado, o PlayGuard lê a lista completa de capas do Atlas (no jsDelivr) e depois baixa cada capa uma única vez do wsrv.nl, que vê seu endereço IP e a capa pedida, ou seja, o jogo. Nenhuma conta, tempo de jogo ou identificador do console é enviado. Uma imagem escolhida por você vem primeiro. Dados de IGDB.com.",
+            "turn_on": "Ativar",
+            "own_note": "A capa dele no Atlas"
+        },
         "sessions": {
             "title": "Sessões",
             "by_weekday": "Por dia da semana",

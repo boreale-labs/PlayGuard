@@ -47,7 +47,7 @@ constexpr uint64_t SLACK_S = 60;
 // dev_mode), servers and tokens, and what was seen or read on this console.
 constexpr const char* SETTING_KEYS[] = {
     "language", "theme", "theme_file", "text_size", "effects", "rail", "cadran_glow", "extra_auto_restore",
-    "extra_amounts", "hidden_tabs", "start_tab", "week_start", "activity_period", "games_grid", "check_grid",
+    "extra_amounts", "hidden_tabs", "start_tab", "week_start", "activity_period", "games_grid", "atlas_covers", "check_grid",
     "export_format", "backup_keep", "controller_led", "haptics", "keep_awake_always", "clock_check", "intro",
     "update_via", "update_daily", "logs_keep", "logs_keep_days", "logs_keep_mb", "log_level", "log_max_kb",
     "log_keep_files", "support_reminder", "notices_system", "notices_summary", "notices_reminders",

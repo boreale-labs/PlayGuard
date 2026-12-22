@@ -127,6 +127,8 @@ class ActivityTab : public TabBase
 
     AURORE_BIND(PlayDaysView,     days,        "ac_days");
     AURORE_BIND(aurore::DetailCell, account_default, "ac_account_default");
+    AURORE_BIND(aurore::BooleanCell, atlas,     "ac_atlas");
+    AURORE_BIND(aurore::Label,      atlas_note,  "ac_atlas_note");
     AURORE_BIND(aurore::Label,      new_account, "ac_new_account");
     AURORE_BIND(aurore::DetailCell, per_day,     "ac_per_day");
     AURORE_BIND(aurore::DetailCell, top,         "ac_top");

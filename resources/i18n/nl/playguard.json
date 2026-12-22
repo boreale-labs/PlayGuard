@@ -461,6 +461,12 @@
             "note": "Alleen PlayGuard toont deze afbeelding. Het HOME-menu, de forwarders en Toegang op afstand houden het oorspronkelijke pictogram.",
             "save_err": "De afbeelding kon niet op de SD-kaart worden opgeslagen."
         },
+        "atlas": {
+            "title": "Gamecovers van Atlas (via wsrv.nl)",
+            "note": "De cover van elke game in plaats van het pictogram, alleen in PlayGuard. Uit: er wordt niets opgevraagd. Aan: PlayGuard leest de hele coverlijst van Atlas (bij jsDelivr) en downloadt daarna elke cover één keer van wsrv.nl, dat je IP-adres en de gevraagde cover ziet, en dus de game. Er wordt geen account, speeltijd of console-ID verstuurd. Een afbeelding die je zelf koos gaat voor. Gegevens van IGDB.com.",
+            "turn_on": "Inschakelen",
+            "own_note": "De cover van Atlas"
+        },
         "sessions": {
             "title": "Sessies",
             "by_weekday": "Per dag van de week",

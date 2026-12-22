@@ -40,6 +40,10 @@ unsigned version();
 // The files on the SD card changed (a full backup restored): read again.
 void reload();
 
+// An icon changed otherwise (its cover from Atlas): version() raised, the
+// screens told.
+void redraw();
+
 // `id` can take a picture: a game or a homebrew, on a console that shows
 // icons (not in applet mode, which spares the memory).
 bool can_choose(uint64_t id);

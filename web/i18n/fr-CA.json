@@ -153,6 +153,7 @@
   "sys_notes": {"label": "Notes de version (GitHub, switchbrew)", "options": {"": "Injoignables", "sample": "Réponses d’exemple", "offline": "Hors ligne"}},
   "dev_builds": {"label": "Builds de développement (API GitHub)", "options": {"": "Injoignable", "sample": "Réponses d’exemple", "offline": "Hors ligne"}},
   "dev_builds_delay": {"label": "Chaque réponse de GitHub retardée de (ms)"},
+  "atlas": {"label": "Jaquettes des jeux (Atlas, wsrv.nl)", "options": {"": "Injoignable", "sample": "Réponses d’exemple", "offline": "Hors ligne"}},
   "github_login": {"label": "Connexion GitHub", "options": {"": "Injoignable", "ok": "Approuvée", "denied": "Refusée", "offline": "Hors ligne"}},
   "paste": {"label": "Réponse à « Envoyer un rapport en ligne »"},
   "fail": {"label": "Faire échouer", "options": {"unlock": "Déverrouillage", "unverified": "Déverrouillage non confirmé", "relock": "Reverrouillage", "write": "Toute écriture de réglage", "timer": "Lecture du minuteur", "clock": "Réglage de l'horloge", "pin": "Lecture du NIP", "pin_entry": "Écran du NIP annulé", "bedtime": "Heure du coucher", "remove": "Suppression d'un jeu", "launch": "Réinitialisation de version", "verify": "Vérification d'intégrité", "forwarder": "Installation ou retrait d'un forwarder"}},
