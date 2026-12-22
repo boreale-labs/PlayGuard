@@ -435,7 +435,19 @@
             "late": "Jugado entre las 21:00 y las 06:00"
         },
         "rating": "Clasificación por edad",
-        "rating_blocked": "{} · bloqueado en el nivel actual"
+        "rating_blocked": "{} · bloqueado en el nivel actual",
+        "homebrew": {
+            "title": "Quién juega a los homebrews",
+            "without": "{} sin cuenta",
+            "played_by": "Jugado por",
+            "nobody": "Nadie en particular",
+            "who": "¿Quién juega a {}?",
+            "given": "{} (tu elección)",
+            "intro": "La consola no dice quién juega a un homebrew: su tiempo está en el total de todas las cuentas, pero en el de nadie. Asigna cada uno a la persona que lo juega.",
+            "note": "Todo su tiempo, pasado y futuro, cuenta entonces en la actividad de esa cuenta. Los límites de tiempo y los datos de la consola no cambian.",
+            "none": "Ningún homebrew jugado sin cuenta.",
+            "err_newer": "Esta elección la guardó una versión más reciente. Actualiza PlayGuard para cambiarla."
+        }
     },
     "library": {
         "title": "Juegos",

@@ -27,6 +27,15 @@ Key key_of(const PlayAccount* account);   // nullptr: every account
 // The last read for `key` (the last run's, from the SD card, before this
 // run's first), or null when there is none.
 std::shared_ptr<const PlayStats> latest(const Key& key = "");
+// latest() as the Activity screens show it: a homebrew's titles as one, and
+// those a parent gave to this account (action/homebrews) in its figures. The
+// console's own figures stay latest()'s: the limits, the week's budget, the
+// archive and Remote access read those. Keep the pointer as long as anything
+// points into it.
+std::shared_ptr<const PlayStats> shown(const Key& key = "");
+// A homebrew went from one of `keys` to the other ("" nobody): their figures
+// are made again, their hours read again, and the listeners told.
+void owners_changed(const std::vector<Key>& keys);
 // The dated archive's figures for `key`'s account (the Year and History
 // periods, a game's months, what imports gave), read after each read of the
 // play data; null until then. Listeners are told when it arrives.

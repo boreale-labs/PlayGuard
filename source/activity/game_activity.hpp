@@ -3,7 +3,8 @@
 // first and last play, its age rating (and whether the level in force blocks
 // it), and the all-time play time of each user account (read in the
 // background when the screen opens: a few requests for this game only), with
-// the time no account holds.
+// the time no account holds. A homebrew says who plays it, and asks
+// (action/homebrews).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -30,21 +31,32 @@ class GameActivity : public aurore::Activity
                  bool every_account, std::shared_ptr<const activity_history::History> history = nullptr);
 
     void onContentAvailable() override;
+    ~GameActivity() override;
 
   private:
-    // The accounts' figures, once read (an error `rc` when there are none).
-    void show_accounts(const std::vector<AccountPlay>& by_account, Result rc);
+    // The accounts' figures, once read (an error `accounts_rc` when there are none).
+    void show_accounts();
     void show_months();
+    // Who plays it: a homebrew no account has a figure for, on a console with
+    // accounts to choose from.
+    void show_owner();
 
     GameStat game;
     std::shared_ptr<const PlayStats> stats;
     std::shared_ptr<const activity_history::History> history;
     std::vector<unsigned char> icon_bytes;
     bool every_account;
+    bool no_account = false;   // the console has no account's figure for it
+    std::vector<AccountPlay> by_account;
+    Result accounts_rc = 0;
+    bool owner_ready = false;   // the line asking who plays it is up
+    int  listener = 0;          // play_data::listen(): who plays it changed
     std::shared_ptr<bool> alive = std::make_shared<bool>(true);   // guards the accounts' read
 
     AURORE_BIND(aurore::Image,      icon,     "ga_icon");
     AURORE_BIND(aurore::Label,      name,     "ga_name");
+    AURORE_BIND(aurore::Box,        owner_box, "ga_owner_box");
+    AURORE_BIND(aurore::DetailCell, owner,    "ga_owner");
     AURORE_BIND(PlayDaysView,     days,     "ga_days");
     AURORE_BIND(aurore::DetailCell, today,    "ga_today");
     AURORE_BIND(aurore::DetailCell, week,     "ga_week");

@@ -435,7 +435,19 @@
             "late": "Gespielt zwischen 21:00 und 06:00"
         },
         "rating": "Alterseinstufung",
-        "rating_blocked": "{} · auf der aktuellen Stufe blockiert"
+        "rating_blocked": "{} · auf der aktuellen Stufe blockiert",
+        "homebrew": {
+            "title": "Wer spielt die Homebrews",
+            "without": "{} ohne Nutzer",
+            "played_by": "Gespielt von",
+            "nobody": "Niemand Bestimmtes",
+            "who": "Wer spielt {}?",
+            "given": "{} (Ihre Wahl)",
+            "intro": "Die Konsole sagt nicht, wer eine Homebrew-App spielt: Die Zeit steht in der Summe aller Nutzer, aber bei keinem einzelnen. Ordnen Sie jede der Person zu, die sie spielt.",
+            "note": "Die gesamte Zeit, vergangene und künftige, zählt dann in der Aktivität dieses Nutzers. Die Zeitlimits und die Daten der Konsole ändern sich nicht.",
+            "none": "Keine Homebrew-App ohne Nutzer gespielt.",
+            "err_newer": "Diese Wahl wurde von einer neueren Version gespeichert. Aktualisieren Sie PlayGuard, um sie zu ändern."
+        }
     },
     "library": {
         "title": "Spiele",

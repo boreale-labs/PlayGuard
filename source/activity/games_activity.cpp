@@ -192,7 +192,7 @@ void GamesActivity::rebuild()
 {
     const play_data::Key key = play_data::key_of(this->account());
     const bool reading = play_data::busy(key);
-    this->data = play_data::latest(key);
+    this->data = play_data::shown(key);
     this->history = play_data::history(key);
     std::vector<const GameStat*> now;
     if (this->data) {

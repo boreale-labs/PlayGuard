@@ -579,7 +579,7 @@ jobs:
           - shard: default
             scenarios: smoke forged activity_history
           - shard: games
-            scenarios: games bedtime breaks
+            scenarios: games bedtime breaks homebrew_owner
           - shard: cadran
             scenarios: cadran lock startchild startchildunlocked loading startgate
           - shard: states

@@ -234,6 +234,7 @@ void install_screen_hooks()
             // A game
             { "ga_today", "today" }, { "ga_week", "calendar" }, { "ga_total", "history" },
             { "ga_launches", "gamepad" }, { "ga_first", "flag" }, { "ga_last", "timer" }, { "ga_rating", "shield" },
+            { "ga_owner", "user" },
         };
     };
 

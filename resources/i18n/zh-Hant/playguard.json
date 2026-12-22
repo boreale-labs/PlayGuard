@@ -435,7 +435,19 @@
             "late": "21:00 至 06:00 之間的遊玩"
         },
         "rating": "年齡分級",
-        "rating_blocked": "{} · 目前限制等級下被限制"
+        "rating_blocked": "{} · 目前限制等級下被限制",
+        "homebrew": {
+            "title": "誰在玩Homebrew",
+            "without": "{}個無帳號",
+            "played_by": "遊玩者",
+            "nobody": "不指定",
+            "who": "誰在玩{}？",
+            "given": "{}（您的選擇）",
+            "intro": "主機不會記錄是誰在玩Homebrew：它的時長計入所有帳號的合計，但不屬於任何一個帳號。請把每個Homebrew分配給玩它的人。",
+            "note": "分配後，它過去和以後的全部時長都會計入該帳號的活動紀錄。時間限制和主機資料不會改變。",
+            "none": "沒有無帳號的Homebrew紀錄。",
+            "err_newer": "此選擇由較新的版本儲存。請更新PlayGuard後再修改。"
+        }
     },
     "library": {
         "title": "遊戲",

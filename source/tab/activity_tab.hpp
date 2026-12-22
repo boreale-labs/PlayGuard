@@ -13,7 +13,8 @@
 // current limit (every account only). It starts on the account shown last,
 // or one chosen under "Account by default" (config's activity_account). A
 // user account new to PlayGuard is flagged under the account filter
-// (action/outside_watch).
+// (action/outside_watch). "Who plays the homebrews" gives each homebrew to an
+// account (activity/homebrews_activity): the console tells none for them.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -57,6 +58,7 @@ class ActivityTab : public TabBase
     // and its games that the read has not: the cards may point into `extra`.
     std::shared_ptr<const activity_history::History> history;
     activity_summary::Extra extra;
+    std::shared_ptr<const PlayStats> kept;   // the figures on screen
     // A game card: its icon, name, time today and over the period, its week.
     struct Card
     {
@@ -139,6 +141,7 @@ class ActivityTab : public TabBase
     AURORE_BIND(aurore::DetailCell, busy_hours,  "ac_busy_hours");
     AURORE_BIND(aurore::DetailCell, late,        "ac_late");
     AURORE_BIND(aurore::DetailCell, games,       "ac_games");
+    AURORE_BIND(aurore::DetailCell, homebrews,   "ac_homebrews");
     AURORE_BIND(aurore::Box,        progress,    "ac_progress");
     AURORE_BIND(aurore::Label,      capped,      "ac_capped");
     AURORE_BIND(aurore::Label,      status,      "ac_status");

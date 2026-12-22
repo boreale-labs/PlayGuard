@@ -435,7 +435,19 @@
             "late": "Gespeeld tussen 21:00 en 06:00"
         },
         "rating": "Leeftijdsclassificatie",
-        "rating_blocked": "{} · geblokkeerd op het huidige niveau"
+        "rating_blocked": "{} · geblokkeerd op het huidige niveau",
+        "homebrew": {
+            "title": "Wie de homebrews speelt",
+            "without": "{} zonder account",
+            "played_by": "Gespeeld door",
+            "nobody": "Niemand in het bijzonder",
+            "who": "Wie speelt {}?",
+            "given": "{} (je keuze)",
+            "intro": "De console zegt niet wie een homebrew speelt: de tijd staat in het totaal van alle accounts, maar bij niemand apart. Wijs elke homebrew toe aan wie hem speelt.",
+            "note": "Alle tijd, vroeger en later, telt dan mee in de activiteit van dat account. De tijdslimieten en de gegevens van de console veranderen niet.",
+            "none": "Geen homebrew gespeeld zonder account.",
+            "err_newer": "Deze keuze is opgeslagen door een nieuwere versie. Werk PlayGuard bij om ze te wijzigen."
+        }
     },
     "library": {
         "title": "Games",

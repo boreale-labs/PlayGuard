@@ -11,6 +11,7 @@
 #include <string.h>
 
 #include "core/calendar.h"
+#include "../core/owned_log.h"
 #include "../core/playstats.h"
 #include "core/sim_env.h"
 #include "../core/time_ops.h"
@@ -113,6 +114,44 @@ static void sim_hours(PlayStats *out)
     out->hours_ok = true;
 }
 
+// PLAYGUARD_SIM_HOMEBREW: sphaira's forwarder, 20 minutes two days ago; a
+// forwarder deleted since, its name gone, 10 minutes yesterday; with 2,
+// sphaira's older forwarder too, played the week before: shown as one. The
+// console logs no account for any of them, and the remote link names none.
+static bool sim_is_homebrew(u64 app_id)
+{
+    return (app_id >> 56) == 0x05;
+}
+
+static void sim_homebrews(PlayStats *out)
+{
+    static const struct {
+        u64         id;
+        const char *name;
+        int         day;
+        u32         min, total_min, prev_week_min;
+    } HOMEBREW[] = { { 0x050537E2542E2000ULL, "sphaira", 2, 20, 300, 0 },
+                     { 0x052EB87E6426D000ULL, "", 1, 10, 40, 0 },
+                     { 0x0505A1B2C3D4E000ULL, "Sphaira", 0, 0, 90, 30 } };
+    const size_t n = (size_t)sim_env_int("PLAYGUARD_SIM_HOMEBREW", 0, 0, 2);
+    for (size_t h = 0; n && h < n + 1 && out->count < PLAYSTATS_MAX; h++) {
+        GameStat *g = &out->games[out->count++];
+        memset(g, 0, sizeof(*g));
+        g->app_id = HOMEBREW[h].id;
+        snprintf(g->name, sizeof(g->name), "%s", HOMEBREW[h].name);
+        g->totals_ok = true;
+        g->day_s[HOMEBREW[h].day] = HOMEBREW[h].min * 60;
+        g->week_s = HOMEBREW[h].min * 60;
+        g->prev_week_s = HOMEBREW[h].prev_week_min * 60;
+        g->month_s = g->week_s + g->prev_week_s;
+        g->total_s = (u64)HOMEBREW[h].total_min * 60;
+        g->launches = 2;
+        g->last_played = out->now - (u64)(HOMEBREW[h].min ? HOMEBREW[h].day : 9) * 86400;
+        g->first_played = out->now - 60ULL * 86400;
+        out->prev_week_s += g->prev_week_s;
+    }
+}
+
 // One made-up game's figures (`first`: the game PLAYGUARD_SIM_SKIP's time
 // goes to, as the timer counts it), as `account` played it (NULL: everyone).
 // False when the account never played it.
@@ -184,30 +223,8 @@ void playstats_fetch_for(PlayStats *out, const PlayAccount *account)
     out->prev_week_ok = true;
     out->prev_week_s = idle_weeks ? 0 : (u32)share(480ULL * 60, account);
     out->month_ok = true;
-    // Homebrews played this week (PLAYGUARD_SIM_HOMEBREW): sphaira's
-    // forwarder, 20 minutes two days ago, and a forwarder deleted since, its
-    // name gone, 10 minutes yesterday; the remote link sends neither.
-    if (sim_env_flag("PLAYGUARD_SIM_HOMEBREW") && !idle_weeks && !account) {
-        static const struct {
-            u64         id;
-            const char *name;
-            int         day;
-            u32         min, total_min;
-        } HOMEBREW[] = { { 0x050537E2542E2000ULL, "sphaira", 2, 20, 300 }, { 0x052EB87E6426D000ULL, "", 1, 10, 40 } };
-        for (size_t h = 0; h < sizeof(HOMEBREW) / sizeof(HOMEBREW[0]) && out->count < PLAYSTATS_MAX; h++) {
-            GameStat *g = &out->games[out->count++];
-            memset(g, 0, sizeof(*g));
-            g->app_id = HOMEBREW[h].id;
-            snprintf(g->name, sizeof(g->name), "%s", HOMEBREW[h].name);
-            g->totals_ok = true;
-            g->day_s[HOMEBREW[h].day] = HOMEBREW[h].min * 60;
-            g->week_s = g->month_s = HOMEBREW[h].min * 60;
-            g->total_s = (u64)HOMEBREW[h].total_min * 60;
-            g->launches = 2;
-            g->last_played = out->now - (u64)HOMEBREW[h].day * 86400;
-            g->first_played = out->now - 60ULL * 86400;
-        }
-    }
+    // Homebrews played this week (PLAYGUARD_SIM_HOMEBREW), on no account.
+    if (!idle_weeks && !account) sim_homebrews(out);
     // A large library: filler games, each played a little this week.
     const int n = (int)sim_env_int("PLAYGUARD_SIM_GAMES", 0, 0, 100000);
     int i = 0;
@@ -248,7 +265,7 @@ size_t playstats_by_account(u64 app_id, AccountPlay *out, size_t max, Result *rc
     PlayStats all;
     playstats_fetch(&all);
     for (u32 i = 0; i < all.count; i++) {
-        if (all.games[i].app_id != app_id || !all.games[i].totals_ok) continue;
+        if (all.games[i].app_id != app_id || !all.games[i].totals_ok || sim_is_homebrew(app_id)) continue;
         const u64 t = all.games[i].total_s - nobody_s(app_id);
         for (size_t k = 0; k < n; k++) {
             snprintf(out[k].nickname, sizeof(out[k].nickname), "%s", SIM_ACCOUNT_NAMES[k]);
@@ -257,5 +274,25 @@ size_t playstats_by_account(u64 app_id, AccountPlay *out, size_t max, Result *rc
         }
         return n;
     }
+    return 0;
+}
+
+// The account's made-up week with its homebrews in it, as sim_hours() plays it.
+Result owned_log_read(const PlayAccount *account, const u64 *ids, size_t n_ids, OwnedLog *out)
+{
+    memset(out, 0, sizeof(*out));
+    if (sim_no_pdm()) return (Result)0x1A0C;
+    static PlayStats all, mine;   // one read at a time (Aurore's task thread)
+    playstats_fetch(&all);
+    playstats_fetch_for(&mine, account);
+    for (u32 i = 0; i < all.count; i++)
+        for (size_t k = 0; k < n_ids; k++)
+            if (all.games[i].app_id == ids[k] && mine.count < PLAYSTATS_MAX) {
+                mine.games[mine.count++] = all.games[i];
+                mine.prev_week_s += all.games[i].prev_week_s;
+            }
+    sim_hours(&mine);
+    out->hours = mine.hours;
+    out->prev_week_s = mine.prev_week_s;
     return 0;
 }

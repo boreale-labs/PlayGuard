@@ -15,6 +15,7 @@
 #include "action/forwarders_text.hpp"
 #include "action/game_icons.hpp"
 #include "action/hbmenu_lock.hpp"
+#include "action/homebrews.hpp"
 #include "activity/forwarders_pickers.hpp"
 #include "activity/icon_sheet.hpp"
 #include "app.hpp"
@@ -557,6 +558,7 @@ void ForwardersActivity::actions(const Row& row)
     const std::string files = "playguard/forwarders/sheet_install"_i18n;
     std::vector<ui::Choice> choices;
     choices.push_back({ "playguard/forwarders/action_details"_i18n, [this, r]() { this->details(r); }, "info", "", own });
+    const auto played_by = [](const Row& which) { return [which]() { homebrews::choose(which.id, which.name); }; };
     const auto rebuild = [this, r]() { forwarder_flow::rebuild(r, "", "", this->then_rebuild(r.id)); };
     if (r.state == State::Ready || r.state == State::NroMissing || r.state == State::GateMissing) {
         choices.push_back({ "playguard/forwarders/action_rename"_i18n, [this, r]() { this->rename(r); }, "pencil", "", own });
@@ -578,6 +580,10 @@ void ForwardersActivity::actions(const Row& row)
         choices.push_back(ui::Choice("playguard/forwarders/action_ask_user"_i18n,
                                      option([](forwarder_flow::Options& o) { o.ask_user = !o.ask_user; }), "user", "", launch)
                               .switched(r.ask_user));
+        // Whose play time it is, when the console does not ask.
+        if (!r.ask_user && homebrews::can_give(r.id))
+            choices.push_back({ "playguard/activity/homebrew/played_by"_i18n, played_by(r), "gamepad",
+                                homebrews::account_name(homebrews::owner(r.id, r.name)), launch });
         choices.push_back(ui::Choice("playguard/forwarders/action_screenshots"_i18n,
                                      option([](forwarder_flow::Options& o) { o.screenshots = !o.screenshots; }), "eye", "", launch)
                               .switched(r.screenshots));
@@ -612,6 +618,10 @@ void ForwardersActivity::actions(const Row& row)
         choices.push_back({ "playguard/forwarders/action_export_nsp"_i18n,
                             [r]() { forwarder_flow::export_nsp(r, nullptr); }, "download", forwarder_flow::nsp_folder(), files });
     }
+    // Another app's: PlayGuard changes nothing in it, but its time can be given.
+    if (r.state == State::Elsewhere && homebrews::can_give(r.id))
+        choices.push_back({ "playguard/activity/homebrew/played_by"_i18n, played_by(r), "gamepad",
+                            homebrews::account_name(homebrews::owner(r.id, r.name)), own });
     if (r.state == State::NotInstalled) {
         choices.push_back({ "playguard/forwarders/action_rebuild"_i18n, rebuild, "refresh", "", files });
         choices.push_back({ "playguard/forwarders/action_forget"_i18n,

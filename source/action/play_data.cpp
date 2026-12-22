@@ -11,9 +11,12 @@
 #include <set>
 #include <vector>
 
+#include "core/owned_log.h"
 #include "util/activity_archive.hpp"
+#include "util/homebrew_view.hpp"
 #include "util/paths.hpp"
 #include "util/play_cache.hpp"
+#include "action/homebrews.hpp"
 #include "action/title_names.hpp"
 #include "util/number.hpp"
 #include "util/system_titles.hpp"
@@ -35,6 +38,17 @@ struct Entry
     std::string nickname;
     std::chrono::steady_clock::time_point read_at;   // never fresh when from the SD card
     bool busy = false;
+    // The account's hours with the homebrews given to it, and which these
+    // were: read with its data, null when it has none or they could not be.
+    std::shared_ptr<const OwnedLog> owned_log;
+    std::set<uint64_t> owned;
+    // What shown() made last, and from what.
+    struct
+    {
+        std::shared_ptr<const PlayStats> made, base, all;
+        std::shared_ptr<const OwnedLog> log;
+        unsigned version = 0;
+    } view;
 };
 std::map<Key, Entry> s_entries;
 std::map<int, std::function<void()>> s_listeners;
@@ -128,7 +142,7 @@ bool local_today(u64 now, date::Ymd* out)
 // figures for `account` read, kept for `key`, and the listeners told.
 void update_archive(const Key& key, const std::string& account, const date::Ymd& today, std::vector<activity_log::Row> rows)
 {
-    aurore::async([key, account, today, rows = std::move(rows)]() {
+    aurore::async([key, account, today, rows = std::move(rows), homebrew = homebrews::for_history(key)]() {
         const std::string dir = paths::nand_dir() + "/activity";
         if (!rows.empty()) {
             const activity_archive::Outcome out = activity_archive::record(dir, rows);
@@ -136,7 +150,7 @@ void update_archive(const Key& key, const std::string& account, const date::Ymd&
         }
         std::vector<activity_log::Row> all;
         activity_archive::load_all(dir, &all);
-        auto history = std::make_shared<const activity_history::History>(activity_history::build(all, account, today));
+        auto history = std::make_shared<const activity_history::History>(activity_history::build(all, account, today, homebrew));
         if (playstats_cancelled()) return;
         aurore::sync([key, history]() {
             s_entries[key].history = history;
@@ -155,6 +169,12 @@ void archive_days(const Key& key, const PlayStats& stats, const std::string& acc
     if (activity_archive::recordable(stats))
         rows = activity_archive::day_rows(stats, today, account, [](const GameStat& g) { return known_name(g); });
     update_archive(key, account, today, std::move(rows));
+}
+
+void reload_history(const Key& key, const Entry& e)
+{
+    date::Ymd today;
+    if (e.has_account && e.stats && local_today(e.stats->now, &today)) update_archive(key, e.nickname, today, {});
 }
 }   // namespace
 
@@ -186,6 +206,36 @@ std::shared_ptr<const PlayStats> latest(const Key& key)
     return e.stats;
 }
 
+std::shared_ptr<const PlayStats> shown(const Key& key)
+{
+    const std::shared_ptr<const PlayStats> base = latest(key);
+    if (!base) return base;
+    const std::shared_ptr<const PlayStats> all = key.empty() ? base : latest("");
+    Entry& e = entry(key);
+    const std::set<uint64_t> owned = homebrews::owned(key);
+    // Read for the homebrews it has now, or not at all.
+    const std::shared_ptr<const OwnedLog> log = e.owned == owned ? e.owned_log : nullptr;
+    auto& v = e.view;
+    if (v.made && v.base == base && v.all == all && v.log == log && v.version == homebrews::version()) return v.made;
+    auto made = std::make_shared<PlayStats>();
+    homebrew_view::show(*base, all.get(), owned, log.get(), homebrews::groups(), *made);
+    klog::debug("play", "figures shown for {}: {} title(s) of {}, {} homebrew(s) given to it", key.empty() ? "every account" : "one account",
+                (size_t)made->count, (size_t)base->count, owned.size());
+    v = { made, base, all, log, homebrews::version() };
+    return made;
+}
+
+void owners_changed(const std::vector<Key>& keys)
+{
+    for (const Key& key : keys) {
+        auto it = s_entries.find(key);
+        // Read again by the next screen that shows it.
+        if (!key.empty() && it != s_entries.end()) it->second.read_at = std::chrono::steady_clock::time_point::min();
+    }
+    reload_history();
+    notify();
+}
+
 std::shared_ptr<const activity_history::History> history(const Key& key)
 {
     auto it = s_entries.find(key);
@@ -194,11 +244,7 @@ std::shared_ptr<const activity_history::History> history(const Key& key)
 
 void reload_history()
 {
-    for (auto& [key, e] : s_entries) {
-        date::Ymd today;
-        if (!e.has_account || !e.stats || !local_today(e.stats->now, &today)) continue;
-        update_archive(key, e.nickname, today, {});
-    }
+    for (const auto& [key, e] : s_entries) reload_history(key, e);
 }
 
 bool fresh(const Key& key, std::chrono::seconds max_age)
@@ -229,27 +275,51 @@ void fetch(const PlayAccount* account)
     // The last read (this run's, or the SD card's): the names it holds are
     // not read from each game again.
     const std::shared_ptr<const PlayStats> known = e.stats;
-    aurore::async([key, one, who, known]() {
+    // The homebrews given to the account: their figures are in every
+    // account's read, asked for too when it is old; their hours are read here.
+    const std::set<uint64_t> owned = homebrews::owned(key);
+    if (!owned.empty() && !fresh("", std::chrono::minutes(1)) && !busy("")) fetch(nullptr);
+    aurore::async([key, one, who, known, owned]() {
         auto data = std::make_shared<PlayStats>();
         playstats_remember(known.get());
         const auto started = std::chrono::steady_clock::now();
         playstats_fetch_for(data.get(), one ? &who : nullptr);
         klog::debug("play", "play log read in {} ms: rc {:#010x}, {} games", (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - started).count(), (unsigned)data->rc, (size_t)data->count);
+        std::shared_ptr<OwnedLog> log;
+        if (!owned.empty()) {
+            log = std::make_shared<OwnedLog>();
+            const std::vector<uint64_t> ids(owned.begin(), owned.end());
+            const Result rc = owned_log_read(&who, ids.data(), ids.size(), log.get());
+            klog::debug("play", "hours with {} homebrew(s) given to the account: rc {:#010x}, {} session(s)", ids.size(), (unsigned)rc,
+                        log->hours.sessions);
+            if (R_FAILED(rc)) {
+                klog::warn("play", "hours of the account's homebrews not read (0x{:08X})", (unsigned)rc);
+                log.reset();
+            }
+        }
         // Quitting: cut short, so neither kept nor shown.
         if (playstats_cancelled()) return;
         if (data->approximate) aurore::Logger::info("play_data: only the newest part of the log was read (clock set back?)");
         // Kept for the next run from here, off the UI thread: a slow SD card
         // must not hold a frame (one file per account, one read at a time).
         save(key, *data);
-        aurore::sync([key, data, one, who]() {
+        aurore::sync([key, data, one, who, log, owned]() {
             title_names::learn(*data);   // the forwarders' names, kept for when they are gone
             Entry& done = s_entries[key];
             done.has_account = true;
             done.nickname    = one ? std::string(who.nickname) : std::string();
+            done.busy      = false;
+            done.stats     = data;
+            done.owned_log = log;
+            done.owned     = owned;
+            // Given to another meanwhile: read again when next shown.
+            done.read_at = owned == homebrews::owned(key) ? std::chrono::steady_clock::now()
+                                                          : std::chrono::steady_clock::time_point::min();
             archive_days(key, *data, done.nickname);
-            done.busy    = false;
-            done.stats   = data;
-            done.read_at = std::chrono::steady_clock::now();
+            // The accounts read before it know the homebrews only now.
+            if (key.empty())
+                for (auto& [other, theirs] : s_entries)
+                    if (!homebrews::owned(other).empty()) reload_history(other, theirs);
             notify();
         });
     });

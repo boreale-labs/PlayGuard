@@ -17,12 +17,14 @@
 
 #include "action/hbmenu_lock.hpp"
 #include "action/history_flow.hpp"
+#include "action/homebrews.hpp"
 #include "action/pin_lock.hpp"
 #include "action/sigpatch_flow.hpp"
 #include "action/forwarders_logic.hpp"
 #include "app.hpp"
 #include "kit_text.hpp"
 #include "core/forwarder.h"
+#include "core/forwarder_pack.h"
 #include "core/pctl_ops.h"
 #include "ui/play_ui.hpp"
 #include "core/gate.h"
@@ -343,25 +345,37 @@ void create_checked(const std::string& sd_path, std::function<void(bool)> done, 
             if (done) done(false);
             return;
         }
-        std::string body = aurore::getStr("playguard/forwarders/confirm_add", name, shown);
-        if (pin) body += "\n\n" + aurore::getStr("playguard/forwarders/pin_confirm", name);
-        aurore::sync([icon, name, author, body, sdmc, pin, done]() {
+        const auto confirm = [icon, name, author, shown, sdmc, pin, done](const play_data::Key& account, bool at_launch) {
+            std::string body = aurore::getStr("playguard/forwarders/confirm_add", name, shown);
+            if (pin) body += "\n\n" + aurore::getStr("playguard/forwarders/pin_confirm", name);
+            // Whose play time it is, in the Activity.
+            const std::string who = at_launch ? "playguard/forwarders/option_ask_user"_i18n
+                                  : account.empty() ? std::string() : homebrews::account_name(account);
+            if (!who.empty()) body += "\n\n" + "playguard/activity/homebrew/played_by"_i18n + " · " + who;
             confirm_preview(icon, name, author, body,
-                            [sdmc, name, author, pin, done]() {
+                            [sdmc, name, author, pin, account, at_launch, done]() {
                                 forwarders::Made m;
                                 m.nro = sdmc;
                                 m.argv = argv_of(sdmc);
                                 m.name = name;
                                 m.author = author;
                                 m.pin = pin;
+                                m.ask_user = at_launch;
                                 const bool ok = pin ? install(m, false, "protect_forwarder",
                                                               aurore::getStr("playguard/forwarders/pin_added", name))
                                                     : install(m, false);
+                                if (ok && !account.empty()) homebrews::give(forwarder_id(m.nro.c_str(), m.argv.c_str()), account, name);
                                 if (done) done(ok);
                             },
                             [done]() {
                                 if (done) done(false);
                             });
+        };
+        // A menu made protected (protect_a_menu) is a step on the way to a
+        // lock: nothing more is asked there.
+        aurore::sync([name, pin, confirm]() {
+            if (pin) confirm("", false);
+            else homebrews::ask_for_new(name, confirm);
         });
     });
 }
@@ -564,6 +578,9 @@ void set_options(const forwarders_logic::Row& row, const Options& o, std::functi
                             aurore::getStr("playguard/forwarders/options_set", m.name));
     if (ok) {
         const std::string what = options_label(o);
+        // The console logs the user picked from now on: given to nobody, or
+        // that play would count twice.
+        if (o.ask_user && !homebrews::owner(row.id, m.name).empty()) homebrews::give(row.id, "", m.name);
         history_flow::record_event("forwarder_options", "",
                                    history_label(m.name, m.id) + " · " +
                                        (what.empty() ? "playguard/forwarders/options_default"_i18n : what));
