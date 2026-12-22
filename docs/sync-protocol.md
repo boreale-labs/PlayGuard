@@ -225,7 +225,7 @@ its session is open, with its version only (its documents carry their own
 again when that set or a version changes:
 
 ```json
-{"schema": 1, "platform": "switch", "modules": {"playguard": {"schema": 1, "version": "1.4.0"}, "playshelf": {"version": "1.2.0"}}}
+{"schema": 1, "platform": "switch", "modules": {"playguard": {"schema": 1, "version": "1.4.0"}, "pulka": {"version": "1.2.0"}}}
 ```
 
 ## `notices`
@@ -242,7 +242,7 @@ connection.
  "homebrews": [{"module": "playguard", "name": "PlayGuard", "notices": [
      {"id": "pin_weak", "level": "todo", "title": "The PIN is easy to guess", "detail": "Like 0000 or 1234…",
       "lang": "en-US", "updated": 1790990000, "route": "security"}]},
-   {"module": "playshelf", "name": "PlayShelf", "notices": [
+   {"module": "pulka", "name": "Pulka", "notices": [
      {"id": "downloads_failed", "level": "todo", "title": "1 download failed", "detail": "",
       "lang": "en-US", "progress": 40, "updated": 1790990100, "route": "downloads"}]}],
  "todo": 2, "error": 0}
@@ -924,7 +924,7 @@ connection.
 - Publications wait on the agent while the broker is out of reach, and go out
   when it is back.
 
-Not yet: the homebrews' own use of it beyond PlayShelf's `state` and pause button.
+Not yet: the homebrews' own use of it beyond Pulka's `state` and pause button.
 
 ## Schema and compatibility
 

@@ -101,7 +101,7 @@ accent = #3ddc97
   endroit (nommez-le `.inc`, pour qu'il n'apparaisse pas comme une palette).
 
 Chaque couleur de PlayGuard est une clé de thème : celles d'Aurore
-(`aurore/…`), celles de Cadran, l'apparence que PlayGuard partage avec PlayShelf
+(`aurore/…`), celles de Cadran, l'apparence que PlayGuard partage avec Pulka
 (`cadran/…`), et celles de PlayGuard (`playguard/…`). Le [guide des thèmes](https://github.com/boreale-labs/Aurore/blob/main/docs/themes.md)
 d'Aurore (en anglais) liste les deux premières avec ce que chacune colore, et
 ce que fixe chaque clé de la palette.

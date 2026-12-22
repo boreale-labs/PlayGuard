@@ -97,7 +97,7 @@ accent = #3ddc97
   place (name it `.inc`, so that it is not listed as a palette of its own).
 
 Every key PlayGuard draws with is a theme key: Aurore's (`aurore/…`), Cadran's,
-the look PlayGuard shares with PlayShelf (`cadran/…`), and PlayGuard's own
+the look PlayGuard shares with Pulka (`cadran/…`), and PlayGuard's own
 (`playguard/…`). Aurore's [theme guide](https://github.com/boreale-labs/Aurore/blob/main/docs/themes.md)
 lists the first two with what each one colours, and what each palette key
 sets.

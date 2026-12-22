@@ -186,12 +186,12 @@ void BorealeHubTab::refresh_homebrews()
         box->addView(c);
         if (!first && c->isFocusable()) first = c;
     }
-    // In a card, each with its sign: PlayGuard's and PlayShelf's own, a
+    // In a card, each with its sign: PlayGuard's and Pulka's own, a
     // gamepad for the others.
     std::vector<std::pair<const char*, const char*>> icons;
     for (size_t i = 0; i < apps.size(); i++)
         icons.push_back({ ids[i].c_str(), apps[i].module == "playguard" ? "shield"
-                                          : apps[i].module == "playshelf" ? "shelf" : "gamepad" });
+                                          : apps[i].module == "pulka" ? "shelf" : "gamepad" });
     cadran::List(box, box).apply(icons);
     aurore::View* old = this->homebrews->getChildren().empty() ? nullptr : this->homebrews->getChildren()[0];
     this->homebrews->addView(box);

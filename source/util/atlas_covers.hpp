@@ -2,7 +2,7 @@
 // boreale-labs/Atlas: platforms/switch/covers.json), shown in place of their
 // icons when Activity › Game covers from Atlas is on. The file is read whole,
 // never one game of it; each picture is IGDB's, asked once of wsrv.nl (an
-// image cache and resize service) as PlayShelf does, and kept on the SD card.
+// image cache and resize service) as Pulka does, and kept on the SD card.
 // No homebrew is in the file. No UI, no console calls: host-tested
 // (tests/atlas_covers); the requests are in atlas_covers_net.cpp.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
