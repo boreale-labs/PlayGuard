@@ -34,7 +34,7 @@ tree goes under another prefix.
 |---|---|---|---|
 | `boreale/<id>/availability` | yes | console → | `online` or `offline`. Last will (`offline`), and `offline` published before a clean disconnect. |
 | `boreale/<id>/playguard/state` | yes | console → | The state snapshot (below). |
-| `boreale/<id>/system` | yes | console → | The console itself: versions, model, name, storage, power, network (below). With the state, every `poll_s`. |
+| `boreale/<id>/system` | yes | console → | The console itself: versions, model, name, storage, power, network (below). With the state, when it changed (`ts` and `uptime_s` aside), and at least every 5 minutes. |
 | `boreale/<id>/notices` | yes | console → | Every Boréale homebrew's shared bell (below): what waits, runs or failed in each. With the state, when it changed, and at each connection. |
 | `boreale/<id>/playguard/games` | yes | console (app) → | The games installed and played, each with its play time in all, and the homebrews as counts only (below), published by PlayGuard after a read of the play log. |
 | `boreale/<id>/icon/<APP_ID>` | yes | console (app; agent: the game played) → | A game's icon: the raw JPEG of its control data, for every game installed or played (below). An empty retained message clears it. |

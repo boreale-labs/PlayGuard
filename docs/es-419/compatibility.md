@@ -35,7 +35,7 @@ PlayGuard comprueba que Atmosphère esté en ejecución, no su versión: lo que 
 
 ### Lanzadores
 
-Se recomienda iniciarlo sobre un juego (title override). La aplicación indica si se ejecuta como aplicación (sobre un juego, o desde su propio forwarder en el menú HOME) o como applet (Álbum). Sobre un juego, la consola cuenta el tiempo en PlayGuard como tiempo de ese juego. En la actividad, se asigna al usuario elegido al iniciar: ábralo con el usuario de un adulto, no con el de un niño. El temporizador de juego es el de la consola, el mismo para todos los usuarios: cuenta ese tiempo sin importar quién abrió PlayGuard, salvo que el temporizador esté desactivado o que el PIN haya puesto en pausa el control parental ([detalles](features.md#el-pin-pone-en-pausa-el-control-parental-mientras-está-en-playguard)).
+Se recomienda iniciarlo sobre un juego (title override). La aplicación indica si se ejecuta como aplicación (sobre un juego, o desde su propio forwarder en el menú HOME) o como applet (Álbum). Sobre un juego, la consola cuenta el tiempo en PlayGuard como tiempo de ese juego. En la actividad, se asigna al usuario elegido al iniciar: ábrelo con el usuario de un adulto, no con el de un niño. El temporizador de juego es el de la consola, el mismo para todos los usuarios: cuenta ese tiempo sin importar quién abrió PlayGuard, salvo que el temporizador esté desactivado o que el PIN haya puesto en pausa el control parental ([detalles](features.md#el-pin-pone-en-pausa-el-control-parental-mientras-estás-en-playguard)).
 
 ### Menús HOME de reemplazo
 
@@ -47,19 +47,19 @@ No es compatible: no existe Atmosphère para ella.
 
 ### Firmware más reciente
 
-Por encima del firmware más reciente probado en una consola, PlayGuard se abre en **solo lectura** y comprueba si una versión más reciente es compatible con él. Si la hay, ofrece actualizar (en el propio PlayGuard, con sphaira o con el Homebrew App Store). Si no, usted elige: solo lectura, solo lectura con las herramientas de desarrollo (para investigar el firmware) o todas las funciones bajo su propia responsabilidad. La elección se puede recordar para ese firmware y esa versión de la aplicación; *Consola › Compatibilidad* vuelve a mostrar la pantalla.
+Por encima del firmware más reciente probado en una consola, PlayGuard se abre en **solo lectura** y comprueba si una versión más reciente es compatible con él. Si la hay, ofrece actualizar (en el propio PlayGuard, con sphaira o con el Homebrew App Store). Si no, tú eliges: solo lectura, solo lectura con las herramientas de desarrollo (para investigar el firmware) o todas las funciones bajo tu propia responsabilidad. La elección se puede recordar para ese firmware y esa versión de la aplicación; *Consola › Compatibilidad* vuelve a mostrar la pantalla.
 
 ### emuMMC y sysMMC
 
-Cada una tiene su propio control parental, y PlayGuard solo ve el del sistema en el que se ejecuta. En emuMMC, *Consola* y *Primeros pasos* lo indican; en sysMMC también, cuando hay una emuMMC configurada en la tarjeta SD. Configure el control parental en ambas, u oculte el menú de arranque de hekate para que un niño no pueda elegir el otro sistema. PlayGuard guarda por separado el historial, los respaldos y el estado de cada sistema (la sysMMC y la emuMMC, en `nand/`); las preferencias y los perfiles son compartidos.
+Cada una tiene su propio control parental, y PlayGuard solo ve el del sistema en el que se ejecuta. En emuMMC, *Consola* y *Primeros pasos* lo indican; en sysMMC también, cuando hay una emuMMC configurada en la tarjeta SD. Configura el control parental en ambas, u oculta el menú de arranque de hekate para que un niño no pueda elegir el otro sistema. PlayGuard guarda por separado el historial, los respaldos y el estado de cada sistema (la sysMMC y la emuMMC, en `nand/`); las preferencias y los perfiles son compartidos.
 
 ### ¿Puede hacer que baneen la consola?
 
-PlayGuard nunca se comunica con Nintendo: en línea, solo se conecta a servidores de hora públicos, a GitHub (actualizaciones, y los informes que usted envíe), a switchbrew (el firmware más reciente y sus notas de la versión) y a la CDN del Homebrew App Store, `switch.cdn.fortheusers.org` (la versión de PlayGuard que ofrece). Lo que hace que baneen una consola es un firmware personalizado o una emuMMC que se conecta en línea con Nintendo ([preguntas frecuentes de switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), en inglés). No hay ningún baneo documentado relacionado con cambios en el control parental o en el reloj; eso no es una garantía.
+PlayGuard nunca se comunica con Nintendo: en línea, solo se conecta a servidores de hora públicos, a GitHub (actualizaciones, y los informes que envíes), a switchbrew (el firmware más reciente y sus notas de la versión) y a la CDN del Homebrew App Store, `switch.cdn.fortheusers.org` (la versión de PlayGuard que ofrece). Lo que hace que baneen una consola es un firmware personalizado o una emuMMC que se conecta en línea con Nintendo ([preguntas frecuentes de switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), en inglés). No hay ningún baneo documentado relacionado con cambios en el control parental o en el reloj; eso no es una garantía.
 
 ### Una consola sin Internet
 
-Para eso está PlayGuard, y el temporizador de juego igual necesita un reloj de red ajustado. Sin un servidor de hora al que consultar, *Tiempo de juego › Reloj de red › Medir la diferencia horaria* ofrece ajustarlo al reloj de la consola: verifique primero el reloj de la consola, con *Sincronizar el reloj por Internet* desactivado, y active esa opción solo después (consulte [reloj de red](features.md#ningún-servidor-responde)).
+Para eso está PlayGuard, y el temporizador de juego igual necesita un reloj de red ajustado. Sin un servidor de hora al que consultar, *Tiempo de juego › Reloj de red › Medir la diferencia horaria* ofrece ajustarlo al reloj de la consola: verifica primero el reloj de la consola, con *Sincronizar el reloj por Internet* desactivado, y activa esa opción solo después (consulta [reloj de red](features.md#ningún-servidor-responde)).
 
 ### Notificaciones en el celular
 
@@ -85,4 +85,4 @@ PlayGuard maneja el control parental integrado en la consola (el servicio `pctl`
 | **Después de una actualización del firmware** | El control parental de la consola sigue funcionando; PlayGuard se abre en solo lectura hasta que una versión sea compatible con el firmware | El control depende de que el sysmodule siga funcionando |
 | **Eliminado de la tarjeta SD** | Los límites siguen en la consola | El control desaparece con él |
 
-**¿Necesita un límite distinto para cada niño?** Elija un sysmodule de reemplazo: el temporizador de la consola tiene un solo límite para toda la consola. Si no, PlayGuard conserva el control parental de Nintendo y simplemente lleva su configuración a la consola.
+**¿Necesitas un límite distinto para cada niño?** Elige un sysmodule de reemplazo: el temporizador de la consola tiene un solo límite para toda la consola. Si no, PlayGuard conserva el control parental de Nintendo y simplemente lleva su configuración a la consola.
