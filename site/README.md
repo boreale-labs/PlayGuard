@@ -214,7 +214,7 @@ pages; no framework, nothing to install but that.
   tells `build_site.py` to use them, on the home page and in the
   documentation. Each is on a start of its own, on its tab, the focus in the
   page (the sidebar, open, covers its left side), with the keys of
-  `tools/readme_screenshots.py`; CI warns when an English one is not the
+  `tools/readme_screenshots.py`; CI warns when one is not the
   screen of its name in `images/screenshots/`. Taking them, with the tours,
   takes hours on a CI runner, so CI takes them by hand (*Actions › web › Run workflow*, `all`)
   and for a release (main, its version changed: the header's badge), in a run

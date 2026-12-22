@@ -116,17 +116,35 @@ const screen = (page) => page.evaluate(() => {
 });
 const differ = (a, b) => a.filter((v, i) => Math.abs(v - b[i]) > 16).length > 8;
 
-// The screen once it stopped moving: the same twice, 0.4 s apart (10 s at most).
+// `ms` and `frames` more frames of the page: on a machine that draws one a
+// second, a wait in milliseconds alone sees the same frame twice.
+const wait = (page, ms, frames) => page.evaluate(([ms, frames]) => new Promise((done) => {
+  const start = performance.now();
+  const next = () => (frames-- <= 0 && performance.now() - start >= ms ? done() : requestAnimationFrame(next));
+  requestAnimationFrame(next);
+}), [ms, frames]);
+
+// The screen once it stopped moving: the same twice, 0.4 s and a few frames
+// apart (25 times at most).
 async function still(page) {
   let last = await screen(page);
-  for (let waited = 0; waited < 10000; waited += 400) {
-    await sleep(400);
+  for (let i = 0; i < 25; i++) {
+    await wait(page, 400, 3);
     const now = await screen(page);
     if (!differ(now, last)) return now;
     last = now;
   }
   return last;
 }
+
+// The console's button of a key (Aurore's ControllerButton, web/simulator.js),
+// down and up between two frames: exactly one press for PlayGuard. A key held
+// by Playwright lasts as long as a slow frame, which repeats it past 0.25 s.
+const BUTTONS = { ArrowUp: 3, ArrowRight: 4, ArrowDown: 5, ArrowLeft: 6, Enter: 13 };
+const press = (page, key) => page.evaluate((button) => {
+  window.Module._aurore_web_button(button, 1);
+  window.Module._aurore_web_button(button, 0);
+}, BUTTONS[key]);
 
 // One start of PlayGuard in `lang` and its screens. A browser of its own:
 // SwiftShader's WebGL can crash one (its GPU process), which then opens no
@@ -169,17 +187,16 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
     }
     await page.focus('#canvas');
     for (const [name, ...keys] of screens) {
-      // A busy machine can miss a press: each one must change the screen
-      // (above the footer, whose clock always does), else it is pressed
-      // again, after 8 s (pressed again too soon, the focus would go one
-      // further); and each
-      // waits for a still screen (an editor that opens a picker, Aurore's
-      // animations), or it could land in the middle.
+      // PlayGuard drops a press while a screen opens: each one waits for a
+      // still screen (an editor that opens a picker, Aurore's animations),
+      // then must change it (above the footer, whose clock always does), else
+      // it is pressed again, after 8 s (pressed again too soon, the focus
+      // would go one further).
       for (const key of keys) {
         if (key === TOP) {
           for (let last = await still(page), same = 0; same < 2;) {
-            await page.keyboard.press('ArrowUp');
-            await sleep(400);
+            await press(page, 'ArrowUp');
+            await wait(page, 400, 3);
             const now = await still(page);
             same = differ(now, last) ? 0 : same + 1;
             last = now;
@@ -189,9 +206,9 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
         const before = await still(page);
         let changed = false;
         for (let attempt = 0; attempt < 3 && !changed; attempt++) {
-          await page.keyboard.press(key);
-          for (let waited = 0; waited < 8000 && !changed; waited += 250) {
-            await sleep(250);
+          await press(page, key);
+          for (let i = 0; i < 32 && !changed; i++) {
+            await wait(page, 250, 2);
             changed = differ(await screen(page), before);
           }
         }
