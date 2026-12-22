@@ -203,6 +203,8 @@ forwarder_pack_SRC   := source/core/forwarder_pack.c tests/forwarder_pack/test.c
 forwarder_pack_FLAGS := -std=c11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 playlog_SRC   := $(PG)/util/playlog.c tests/playlog/test.c
 playlog_FLAGS := -std=c11 -I$(PG)/util -I$(KIT)/util -I$(KIT)
+owned_log_SRC   := $(PG)/util/playlog.c source/core/owned_log.c tests/owned_log/test.c
+owned_log_FLAGS := -std=gnu11 -Isource -Isource/core -I$(PG) -I$(PG)/core -I$(KIT)/core -I$(KIT)
 playstats_SRC   := $(PG)/core/playstats_logic.c $(KIT)/core/nacp.c tests/playstats/test.c
 playstats_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/playstats -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 playstats_LIBS  := -lz
@@ -326,6 +328,8 @@ game_cache_CSRC   := source/core/gamecheck_rules.c
 game_cache_CFLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 activity_summary_SRC   := $(KIT)/util/date.cpp source/util/activity_history.cpp source/util/activity_summary.cpp tests/activity_summary/test.cpp
 activity_history_SRC   := $(KIT)/util/date.cpp source/util/activity_history.cpp tests/activity_history/test.cpp
+homebrew_view_SRC   := source/util/homebrew_view.cpp tests/homebrew_view/test.cpp
+play_owners_SRC   := source/util/play_owners.cpp tests/play_owners/test.cpp
 activity_archive_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp tests/activity_archive/test.cpp
 activity_log_SRC   := $(KIT)/util/date.cpp source/util/activity_log.cpp tests/activity_log/test.cpp
 # PlayGuard's text helpers that only translate, over

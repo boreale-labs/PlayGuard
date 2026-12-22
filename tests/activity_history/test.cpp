@@ -136,6 +136,34 @@ static void test_robust()
     CHECK(h.totals.seconds == 60 && h.first == "2026-11-02");
 }
 
+// Homebrews: two forwarders of one shown as one game, and one given to an
+// account counted in its figures, from the every-account rows.
+static void test_homebrews()
+{
+    const date::Ymd today{ 2026, 11, 30 };
+    const std::string OLD = "0505000000001000", NEW = "0505000000002000";
+    const std::vector<activity_log::Row> a = {
+        row("2026-11-20", KART, "Kart", "", 900),
+        row("2026-11-20", KART, "Kart", "Ana", 600),
+        row("2026-10-02", OLD, "Sample Box", "", 100),
+        row("2026-11-20", NEW, "Sample Box", "", 40),
+    };
+    Homebrews h;
+    h.shown_as = [&](const std::string& id, const std::string&) { return id == NEW ? OLD : id; };
+    const History everyone = build(a, "", today, h);
+    CHECK(everyone.totals.seconds == 1040 && everyone.games.size() == 2);
+    CHECK(find(everyone, OLD) && find(everyone, OLD)->totals.seconds == 140 && find(everyone, OLD)->months.size() == 2);
+    CHECK(find(everyone, NEW) == find(everyone, OLD));   // found by either ID
+
+    h.owned = { OLD, NEW };
+    const History ana = build(a, "Ana", today, h);
+    CHECK(ana.totals.seconds == 740 && find(ana, KART)->totals.seconds == 600);
+    CHECK(find(ana, OLD) && find(ana, OLD)->totals.seconds == 140);
+
+    h.owned.clear();
+    CHECK(build(a, "Ana", today, h).totals.seconds == 600);
+}
+
 int main()
 {
     test_totals();
@@ -143,5 +171,6 @@ int main()
     test_accounts();
     test_lookup_and_names();
     test_robust();
+    test_homebrews();
     return CHECK_DONE("activity_history tests passed");
 }

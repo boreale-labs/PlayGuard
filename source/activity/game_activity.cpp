@@ -1,10 +1,13 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "activity/game_activity.hpp"
 
+#include <algorithm>
+#include <cstring>
 #include <format>
 #include <string>
 #include <vector>
 
+#include "action/homebrews.hpp"
 #include "action/play_data.hpp"
 #include "action/rating_flow.hpp"
 #include "action/rating_logic.hpp"
@@ -68,18 +71,66 @@ void GameActivity::onContentAvailable()
     // off the UI thread (the screen is up meanwhile, the note says so).
     accounts_note->setText("playguard/activity/loading"_i18n);
     if (!g.totals_ok) {
-        this->show_accounts({}, 0);
+        this->show_accounts();
         return;
     }
     std::weak_ptr<bool> weak = this->alive;
-    const u64 app_id = g.app_id;
-    ui::in_background("account play", [this, weak, app_id]() {
-        auto found = std::make_shared<std::vector<AccountPlay>>(PLAYSTATS_MAX_ACCOUNTS);
+    // Every title a homebrew is shown for, added up per account.
+    const std::vector<uint64_t> titles = homebrews::groups().members(g.app_id);
+    ui::in_background("account play", [this, weak, titles]() {
+        auto found = std::make_shared<std::vector<AccountPlay>>();
         Result rc = 0;
-        found->resize(playstats_by_account(app_id, found->data(), found->size(), &rc));
+        for (const uint64_t title : titles) {
+            AccountPlay read[PLAYSTATS_MAX_ACCOUNTS];
+            Result one = 0;
+            const size_t n = playstats_by_account(title, read, PLAYSTATS_MAX_ACCOUNTS, &one);
+            if (R_FAILED(one)) rc = one;
+            for (size_t i = 0; i < n; i++) {
+                auto same = std::find_if(found->begin(), found->end(), [&](const AccountPlay& a) { return !strcmp(a.nickname, read[i].nickname); });
+                if (same == found->end() || titles.size() == 1) {
+                    found->push_back(read[i]);
+                    continue;
+                }
+                same->total_s += read[i].total_s;
+                same->launches += read[i].launches;
+            }
+        }
         if (ui::quitting()) return;
-        aurore::sync(ui::guarded(weak, [this, found, rc]() { this->show_accounts(*found, rc); }));
+        aurore::sync(ui::guarded(weak, [this, found, rc]() {
+            this->by_account  = *found;
+            this->accounts_rc = rc;
+            this->no_account  = found->empty() && R_SUCCEEDED(rc);
+            this->show_accounts();
+            this->show_owner();
+        }));
     });
+}
+
+void GameActivity::show_owner()
+{
+    const uint64_t id = this->game.app_id;
+    const play_data::Key who = homebrews::owner(id);
+    // Given before an account had a figure for it: shown, so it can be taken back.
+    const bool shown = play_data::accounts().size() > 1 && (this->no_account || !who.empty());
+    klog::debug("game", "who plays it: {} (no account's figure {})", !shown ? "not asked" : who.empty() ? "nobody" : "an account", this->no_account);
+    owner->setDetailText(ui::opens(homebrews::account_name(who)));
+    ui::set_visible(owner_box.getView(), shown);
+    if (!shown || this->owner_ready) return;
+    this->owner_ready = true;
+    this->listener    = play_data::listen([this]() {
+        this->show_owner();
+        this->show_accounts();
+    });
+    owner->registerClickAction([this, id](aurore::View*) {
+        homebrews::choose(id, play_data::game_name(this->game));
+        return true;
+    });
+    if (ui::on_top(this)) aurore::Application::giveFocus(owner);
+}
+
+GameActivity::~GameActivity()
+{
+    if (this->owner_ready) play_data::unlisten(this->listener);
 }
 
 // The last twelve months the archive holds for the game, newest first (this
@@ -110,9 +161,11 @@ void GameActivity::show_months()
     ui::set_visible_all({ { months_header.getView(), !list.empty() }, { months.getView(), !list.empty() } });
 }
 
-void GameActivity::show_accounts(const std::vector<AccountPlay>& by_account, Result rc)
+void GameActivity::show_accounts()
 {
     const GameStat& g = this->game;
+    const Result rc = this->accounts_rc;
+    accounts->clearViews();
     for (const AccountPlay& a : by_account) {
         auto* cell = new aurore::DetailCell();
         cell->setFocusable(false);
@@ -125,18 +178,23 @@ void GameActivity::show_accounts(const std::vector<AccountPlay>& by_account, Res
     // every account's total (one account's is already its own), and the
     // accounts read.
     const bool comparable = this->every_account && g.totals_ok && R_SUCCEEDED(rc);
-    const uint64_t nobody = comparable ? activity_summary::unattributed_s(g.total_s, by_account.data(), by_account.size()) : 0;
+    uint64_t nobody = comparable ? activity_summary::unattributed_s(g.total_s, by_account.data(), by_account.size()) : 0;
+    const play_data::Key who = homebrews::owner(g.app_id);
+    // In one account's figures, a homebrew given to it is there whole.
+    if (!this->every_account && !who.empty() && by_account.empty()) nobody = g.total_s;
     if (nobody) {
         auto* cell = new aurore::DetailCell();
         cell->setFocusable(false);
-        cell->setText("playguard/activity/account_nobody"_i18n);
+        // A homebrew's, given to an account: said as the parent's choice.
+        cell->setText(who.empty() ? "playguard/activity/account_nobody"_i18n
+                                  : aurore::getStr("playguard/activity/homebrew/given", homebrews::account_name(who)));
         cell->setDetailText(ui::fmt_duration(nobody));
         accounts->addView(cell);
     }
     std::string note;
     if (!g.totals_ok) note = "playguard/activity/accounts_none"_i18n;
     else if (by_account.empty() && R_FAILED(rc)) note = "playguard/activity/err_stats"_i18n + " — " + ui::rc_text(rc);
-    else if (by_account.empty()) note = "playguard/activity/accounts_none"_i18n;
+    else if (by_account.empty() && !nobody) note = "playguard/activity/accounts_none"_i18n;
     accounts_note->setText(note);
     ui::set_visible(accounts_note.getView(), !note.empty());
 }

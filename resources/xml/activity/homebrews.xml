@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Who plays the homebrews: each homebrew with the account it was given to;
+     A asks who plays it. Filled by source/activity/homebrews_activity.cpp. -->
+
+<aurore:AppletFrame
+    iconInterpolation="linear">
+
+    <ScrollView
+        title="@i18n/playguard/activity/homebrew/title"
+        icon="@res/img/app_icon.png"
+        width="auto"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        grow="1.0">
+
+        <aurore:Box
+            width="auto"
+            height="auto"
+            axis="column"
+            alignItems="stretch"
+            paddingTop="@style/aurore/sidebar/padding_top"
+            paddingRight="@style/aurore/sidebar/padding_right"
+            paddingBottom="@style/aurore/sidebar/padding_bottom"
+            paddingLeft="@style/aurore/sidebar/padding_left">
+
+            <aurore:Label id="hb_intro" text="@i18n/playguard/activity/homebrew/intro" fontSize="20" marginBottom="20" textColor="@theme/cadran/text3"/>
+            <aurore:Box id="hb_progress" axis="row" alignItems="center" marginTop="10" marginBottom="10">
+                <aurore:ProgressSpinner width="30" height="30" marginRight="14"/>
+                <aurore:Label text="@i18n/playguard/activity/loading" fontSize="20" grow="1.0" textColor="@theme/cadran/text3"/>
+            </aurore:Box>
+            <aurore:Box id="hb_list" width="auto" height="auto" axis="column" alignItems="stretch"/>
+            <aurore:Label id="hb_empty" text="@i18n/playguard/activity/homebrew/none" fontSize="20" marginTop="10" textColor="@theme/cadran/text3" visibility="gone"/>
+            <aurore:Label id="hb_note" text="@i18n/playguard/activity/homebrew/note" fontSize="20" marginTop="16" marginBottom="6" textColor="@theme/cadran/text3"/>
+
+        </aurore:Box>
+
+    </ScrollView>
+
+</aurore:AppletFrame>

@@ -13,7 +13,9 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -84,8 +86,19 @@ class History
 // "import:…" rows (activity_log::batch sources) are imports.
 bool is_import(const std::string& source);
 
+// The homebrews, as the screens show them (util/homebrew_view): `shown_as`
+// says which title a row's is shown as (16 hex digits, lower case, both), and
+// `owned` the titles whose time is all `account`'s, the rows of every account
+// included (the console logs no account for them).
+struct Homebrews
+{
+    std::function<std::string(const std::string& title_id, const std::string& name)> shown_as;
+    std::set<std::string> owned;
+};
+
 // `archive` as load_all() gives it. `account` "" for every account, else a
 // nickname. A row with no account is "every account".
-History build(const std::vector<activity_log::Row>& archive, const std::string& account, const date::Ymd& today);
+History build(const std::vector<activity_log::Row>& archive, const std::string& account, const date::Ymd& today,
+              const Homebrews& homebrews = {});
 
 }   // namespace activity_history

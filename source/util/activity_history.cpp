@@ -70,30 +70,36 @@ bool is_import(const std::string& source)
     return source.rfind("import:", 0) == 0;
 }
 
-History build(const std::vector<activity_log::Row>& archive, const std::string& account, const date::Ymd& today)
+History build(const std::vector<activity_log::Row>& archive, const std::string& account, const date::Ymd& today,
+              const Homebrews& homebrews)
 {
     History h;
     h.account = account;
     h.today = today;
 
-    // Per game, per date.
+    // Per title of the archive, per date; a homebrew's titles then join the
+    // one they are shown as.
     std::map<std::string, std::map<std::string, Cell>> cells;
     std::map<std::string, Game> games;
     std::map<std::string, std::string> name_date;
+    std::map<std::string, std::string> shown;   // a row's key -> its game's
     for (const activity_log::Row& r : archive) {
         date::Ymd d;
         if (!date::parse_valid(r.date, &d) || r.seconds == 0) continue;
-        if (!account.empty() && r.account != account) continue;
-        const std::string key = key_of(r);
+        const bool owned = !account.empty() && homebrews.owned.count(r.title_id);
+        if (!account.empty() && !owned && r.account != account) continue;
+        const std::string row_key = key_of(r);
+        std::string& key = shown[row_key];
+        if (key.empty()) key = homebrews.shown_as && !r.title_id.empty() ? homebrews.shown_as(r.title_id, r.name) : row_key;
         Game& g = games[key];
-        if (g.title_id.empty()) g.title_id = r.title_id;
+        if (g.title_id.empty() && !r.title_id.empty()) g.title_id = key;
         if (!r.name.empty() && r.date >= name_date[key]) {
             g.name = r.name;
             name_date[key] = r.date;
         }
-        Cell& c = cells[key][r.date];
+        Cell& c = cells[row_key][r.date];
         const uint64_t imported = is_import(r.source) ? r.seconds : 0;
-        if (account.empty() && r.account.empty()) {
+        if ((account.empty() || owned) && r.account.empty()) {
             c.has_all = true;
             c.all += r.seconds;
             c.all_import += imported;
@@ -104,7 +110,7 @@ History build(const std::vector<activity_log::Row>& archive, const std::string& 
     }
 
     for (auto& [key, by_date] : cells) {
-        Game& g = games[key];
+        Game& g = games[shown[key]];
         for (const auto& [day, c] : by_date) {
             const uint64_t s  = c.has_all ? c.all : c.each;
             const uint64_t im = c.has_all ? c.all_import : c.each_import;
@@ -155,6 +161,9 @@ History build(const std::vector<activity_log::Row>& archive, const std::string& 
         if (!h.games[i].title_id.empty()) h.by_id[h.games[i].title_id] = i;
         else h.by_name[h.games[i].name] = i;
     }
+    // A homebrew is found by any of its titles.
+    for (const auto& [row_key, key] : shown)
+        if (auto it = h.by_id.find(key); it != h.by_id.end()) h.by_id.emplace(row_key, it->second);
     return h;
 }
 

@@ -164,6 +164,7 @@ else ()
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/forwarder_pack.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/gate.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/hbl_lock.c
+                              ${CMAKE_CURRENT_SOURCE_DIR}/source/core/owned_log.c
                               ${PLAYGUARD_MODULE}/core/rescue.c
                               ${BOREALE_KIT}/core/write_guard.c
                               ${BOREALE_KIT}/core/led.c

@@ -114,6 +114,10 @@ hours sphaira never opens, the pause's rule, Star Atlas's icon from the
 album, from PlayGuard's library and from a picture of the SD card's icons folder, the rescue sheet's page to print; the gate's files, forwarders.json
 and the change history must follow.
 
+The "homebrew_owner" scenario opens Activity › Who plays the homebrews: the
+two forwarders of sphaira as one line, given to Alice; homebrew_owners.json
+must hold both, and Alice's figures then count them.
+
 The "loading" scenario stops the start-up on the loading screen
 (PLAYGUARD_SIM_HOLD_LOADING), at its last step, for its screenshot. Every
 other scenario waits for the first screen after it, at least 2 s later (the
@@ -172,7 +176,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|
+Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -229,6 +233,7 @@ BREAKS = SCENARIO == "breaks"
 FORWARDERS = SCENARIO == "forwarders"
 HBMENU = SCENARIO == "hbmenu"
 HOMEBREW = SCENARIO == "homebrew"
+HOMEBREW_OWNER = SCENARIO == "homebrew_owner"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -818,6 +823,12 @@ if HOMEBREW:
     os.makedirs(data_dir, exist_ok=True)
     open(os.path.join(data_dir, "gate_pause.txt"), "w").write(
         "0\t%d\tsdmc:/switch/sphaira/sphaira.nro\n" % (int(time.time()) + 3600))
+if HOMEBREW_OWNER:
+    # Homebrews played with no account, sphaira's by two forwarders; given to nobody yet.
+    env["PLAYGUARD_SIM_HOMEBREW"] = "2"
+    owners_file = os.path.join(nand_dir, "homebrew_owners.json")
+    if os.path.exists(owners_file):
+        os.remove(owners_file)
 if LIBRARY:
     # A large library: All games builds its first covers, then the rest on
     # "Show every game".
@@ -2419,12 +2430,18 @@ if FORWARDERS:
     key("Return")              # Add it anyway (no signature patches here, as for PlayGuard's)
     shot("07_name")            # its name from its .nro, to change or keep
     key("Return")              # kept
+    shot("08_who")             # who plays it: nobody, an account, or asked at each launch
+    go_to("Alice")
+    key("Return")
     shot("08_confirm")         # what the HOME menu will show: its icon, name and publisher
     key("Right")               # Add
     key("Return")
     time.sleep(3)
     if [n for _, n in made()] != ["PlayGuard", "Star Atlas"]:
         fail("Star Atlas's forwarder was not remembered: " + repr(made()))
+    with open(os.path.join(nand_dir, "homebrew_owners.json"), encoding="utf-8") as f:
+        if [e.get("account") for e in json.load(f)["titles"].values()] != ["%016X%016X" % (1, 1)]:
+            fail("Star Atlas's play time was not given to Alice when its forwarder was made")
     shot("09_two")             # by group: PlayGuard, Star Atlas (without the PIN), Save Keeper (another app's)
     key("Down")                # Star Atlas
     key("Return")
@@ -2591,6 +2608,7 @@ if HBMENU:
     key("Down", 5)             # Star Atlas, after sphaira
     key("Return")
     key("Return")
+    key("Return")              # who plays it: nobody in particular
     key("Right")
     key("Return")
     time.sleep(3)
@@ -3452,6 +3470,57 @@ if ACTIVITY_HISTORY:
     shot("05_activity_game")
     key("Down", 12)
     shot("06_activity_game_months")
+    finish()
+if HOMEBREW_OWNER:
+    # Activity › Who plays the homebrews: the two forwarders of sphaira as one line, given to
+    # Alice; the file it is kept in; then Alice's figures with it, and its own screen.
+    time.sleep(3)
+    key("Down", steps("dashboard", "activity"))
+    key("Right")               # Every account, the first chip
+    key("Return")
+    time.sleep(1)
+    shot("01_everyone")
+    go_to("Who plays the homebrews", most=40)
+    shot("02_line")
+    key("Return")
+    time.sleep(1)
+    shot("03_list")
+    key("Return")              # sphaira, the most played
+    shot("04_who")
+    key("Down")                # Alice
+    key("Return")
+    time.sleep(1)
+    shot("05_given")
+    given = json.load(open(owners_file, encoding="utf-8"))
+    alice = "%016X%016X" % (1, 1)
+    if given.get("schema") != 1 or {t: e.get("account") for t, e in given["titles"].items()} != \
+            {"050537E2542E2000": alice, "0505A1B2C3D4E000": alice}:
+        fail(f"sphaira's two forwarders not given to Alice: {given}")
+    key("Escape")
+    key("Up", 12)              # back to the accounts' chips
+    key("Right")               # Alice
+    key("Return")
+    time.sleep(2)
+    shot("06_alice")
+    key_to_end("Down")         # the last line: Account shown first
+    go_to("All games", "Up")
+    key("Return")
+    time.sleep(1)
+    shot("06_games")
+    key("Right", 3)            # sphaira's cover
+    key("Return")              # its own screen: Played by, and the time as Alice's
+    time.sleep(1)
+    shot("07_game")
+    key("Down", 12)
+    shot("08_game_accounts")
+    key("Up", 12)
+    key("Return")              # taken back
+    key("Up", 3)
+    key("Return")
+    time.sleep(1)
+    shot("09_taken_back")
+    if json.load(open(owners_file, encoding="utf-8")).get("titles"):
+        fail("sphaira is still given to an account")
     finish()
 if WEEK_BUDGET:
     # Play timer › Weekly limit: the screen with no budget, the picker, 10 h chosen (rules.json

@@ -14,10 +14,12 @@
 #include "action/activity_import.hpp"
 #include "action/export_flow.hpp"
 #include "action/game_icons.hpp"
+#include "action/homebrews.hpp"
 #include "action/outside_watch.hpp"
 #include "action/play_data.hpp"
 #include "activity/game_activity.hpp"
 #include "activity/games_activity.hpp"
+#include "activity/homebrews_activity.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_summary.hpp"
 #include "util/config.hpp"
@@ -79,7 +81,7 @@ std::string default_label(const std::string& setting)
 
 std::shared_ptr<const PlayStats> shown_stats()
 {
-    return play_data::latest(play_data::key_of(chosen_account()));
+    return play_data::shown(play_data::key_of(chosen_account()));
 }
 
 // Seven bars, oldest first, today last (teal); `values[k]`: k days ago.
@@ -99,7 +101,7 @@ void show_bars(const std::vector<aurore::View*>& bars, const T* values, float mo
 ActivityTab::ActivityTab()
     : TabBase("xml/tab/activity.xml"), list(this)
 {
-    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" } });
+    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" }, { "ac_homebrews", "gamepad" } });
     this->build_cards();
     period_chip->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "activity: period picker opened (now {})", this->period);
@@ -150,6 +152,11 @@ ActivityTab::ActivityTab()
         klog::debug("tab", "activity: all games opened (period {}, account {})", this->period, s_cache.account);
         // Every game of the period, as a list or as covers, on its own screen.
         aurore::Application::pushActivity(new GamesActivity(this->period, s_cache.account));
+        return true;
+    });
+    homebrews->registerClickAction([](aurore::View*) {
+        klog::debug("tab", "activity: who plays the homebrews opened");
+        aurore::Application::pushActivity(new HomebrewsActivity());
         return true;
     });
     this->period = config::get().activity_period;
@@ -255,6 +262,11 @@ void ActivityTab::rebuild()
     const bool reading = play_data::busy(play_data::key_of(who));
     if (!reading) this->spinner = false;
     const std::shared_ptr<const PlayStats> data = shown_stats();
+    this->kept = data;   // the cards point into it
+    // Who plays the homebrews: once one was played, on a console with accounts to choose from.
+    const size_t given_to_none = homebrews::without_account();
+    ui::set_visible(homebrews.getView(), given_to_none > 0 || !homebrews::list().empty());
+    homebrews->setDetailText(given_to_none ? ui::opens(aurore::getStr("playguard/activity/homebrew/without", (int)given_to_none)) : ui::opens());
     if (!data) {
         klog::verbose("tab", "activity: rebuild with nothing read yet (reading {})", reading);
         // Nothing read for this account yet: no figures, not the previous ones.
