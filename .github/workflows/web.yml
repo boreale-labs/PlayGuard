@@ -326,26 +326,31 @@ jobs:
           node tools/site_social.mjs shots
           TOUR_JOBS="$(nproc)" node tools/render_tour.mjs shots
       # A screenshot of another screen than its name says goes unseen among
-      # 150 (1.4.0's gallery): the English ones against the repository's of
-      # the same name (images/screenshots/, taken for the release), small and
-      # grey, the header and the footer left out. The same screen is under 3 %
-      # apart, another one over 4 %. A warning: a screen can have changed.
-      - name: The English screenshots against the repository's
+      # 150 (1.4.0's gallery): each language's against the repository's of
+      # the same name (images/screenshots/, taken for the release, in
+      # English), small and grey, the header and the footer left out. The same
+      # screen is under 3 % apart, in another language too; another one over
+      # 4 %. A warning: a screen can have changed.
+      - name: The screenshots against the repository's
         if: env.TAKE_SCREENS == '1'
         run: |
           small() { convert "$1" -crop 1280x544+0+96 +repage -colorspace Gray -resize '160x68!' "$2"; }
           for ref in images/screenshots/*.png; do
             name=$(basename "$ref" .png)
-            shot="shots/en-US/$name-dark.webp"
-            [ -f "$shot" ] || continue
+            [ -f "shots/en-US/$name-dark.webp" ] || continue
             small "$ref" "$RUNNER_TEMP/ref.png"
-            small "$shot" "$RUNNER_TEMP/shot.png"
-            apart=$(compare -metric MAE "$RUNNER_TEMP/ref.png" "$RUNNER_TEMP/shot.png" null: 2>&1 || true)
-            apart=$(sed -E 's/.*\((.*)\).*/\1/' <<< "$apart")
-            echo "$name: $apart"
-            if awk -v a="$apart" 'BEGIN { exit !(a > 0.035) }'; then
-              echo "::warning::$name: the website's screenshot is not images/screenshots/$name.png's screen ($apart apart): look at it"
-            fi
+            line="$name:"
+            for shot in shots/*/"$name-dark.webp"; do
+              lang=$(basename "$(dirname "$shot")")
+              small "$shot" "$RUNNER_TEMP/shot.png"
+              apart=$(compare -metric MAE "$RUNNER_TEMP/ref.png" "$RUNNER_TEMP/shot.png" null: 2>&1 || true)
+              apart=$(sed -E 's/.*\((.*)\).*/\1/' <<< "$apart")
+              line="$line $lang $apart"
+              if awk -v a="$apart" 'BEGIN { exit !(a > 0.035) }'; then
+                echo "::warning::$name in $lang: the website's screenshot is not images/screenshots/$name.png's screen ($apart apart): look at it"
+              fi
+            done
+            echo "$line"
           done
       - name: Main's screenshots, preview images and tours
         if: env.TAKE_SCREENS != '1'

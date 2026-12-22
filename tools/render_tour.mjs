@@ -88,8 +88,9 @@ if (shots) {
   const LANGUAGES = ['fr', 'fr-CA', 'de', 'es', 'es-419', 'it', 'nl', 'pt', 'pt-BR', 'ru', 'ja', 'ko', 'zh-Hans', 'zh-Hant'];
   // libnx's SetLanguage numbers, which the gate's preview takes (source/core/gate_text.c).
   const SET_LANGUAGE = { ja: 0, fr: 2, de: 3, it: 4, es: 5, ko: 7, nl: 8, pt: 9, ru: 10, 'fr-CA': 13, 'es-419': 14, 'zh-Hans': 15, 'zh-Hant': 16, 'pt-BR': 17 };
-  // The website's screenshots the tour uses (tour.html's shot), in their dark theme, PlayGuard's default.
-  const SHOTS = ['dashboard', 'play_timer', 'per_day', 'activity', 'restrictions', 'security', 'clock', 'console'];
+  // The website's screenshots the tour uses (tour.html's shot, or img and imgs), in their dark theme, PlayGuard's default.
+  const SHOTS = ['dashboard', 'play_timer', 'per_day', 'activity', 'restrictions', 'security', 'clock', 'console',
+    'week_budget', 'breaks', 'activity_history'];
   const preview = join(root, 'build', 'gate-preview', 'gate_preview');
   const gates = existsSync(preview) || spawnSync('make', ['-C', root, 'gate-preview'], { stdio: 'ignore' }).status === 0;
   const data = (file, type) => `data:image/${type};base64,${readFileSync(file).toString('base64')}`;
