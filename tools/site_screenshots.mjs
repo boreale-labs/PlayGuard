@@ -1,11 +1,10 @@
 // The website's screenshots in each of the console's languages (site/README.md):
 // the web simulator (web/README.md, `make web`) in a headless Chromium,
-// written as <out-dir>/<language>/<screen>.webp (the light theme) and
-// <screen>-dark.webp (the dark one) for tools/build_site.py to use
-// (SITE_SCREENSHOTS=<out-dir>). The same console as the desktop smoke test's
+// written as <out-dir>/<language>/<screen>-dark.webp for tools/build_site.py
+// to use (SITE_SCREENSHOTS=<out-dir>). The same console as the desktop smoke test's
 // (tools/desktop_smoke.py): Thursday 8 October 2026, 16:00 UTC, the focus
 // without its glow, a release's version badge. SITE_SCREENSHOT_THEMES:
-// the themes to take (light,dark by default).
+// the themes to take (dark by default, the site's; light: <screen>.webp).
 // Needs Node and Playwright (Chromium).
 //   node tools/site_screenshots.mjs build-web/simulator <out-dir> [version] [language...]
 // (every language when none is named; the version is the header's badge, 1.2.0).
@@ -21,28 +20,32 @@ if (!simulator || !out) {
   process.exit(2);
 }
 const LANGUAGES = ['en-US', 'fr', 'fr-CA', 'de', 'es', 'es-419', 'it', 'nl', 'pt', 'pt-BR', 'ru', 'ja', 'ko', 'zh-Hans', 'zh-Hant'];
-// The screens of the home page's gallery (build_site.py's SCREENSHOTS), a few
-// per start of PlayGuard (a start takes the longest): the tab it opens on,
-// then each screen with the keys to it from the one before.
+// A key pressed until it changes nothing more: Play timer opens with the focus
+// on its first line to do, further down than its top.
+const TOP = 'ArrowUp to the top';
+// The screens of the home page's gallery (build_site.py's SCREENSHOTS), as the
+// README's (tools/readme_screenshots.py, the same keys): each on a start of
+// its own, on its tab, the focus moved into the page (the open sidebar covers
+// the page's left side), then the keys to it. Never one tab after the other
+// down the sidebar: a press too many there and every screen that follows is
+// its neighbour (1.4.0's gallery).
 const RUNS = [
-  // The tabs, down the sidebar, to Security.
-  { tab: '', screens: [['dashboard'], ['play_timer', 'ArrowDown'], ['activity', 'ArrowDown'],
-    ['restrictions', 'ArrowDown'], ['security', 'ArrowDown']] },
-  // Console on a start of its own (History is between it and Security, see
-  // below), then its Network clock (the tile with its badge, where the tab
-  // opens: the simulated clock is off).
-  { tab: 'console', screens: [['console'], ['clock', 'ArrowRight', 'Enter']] },
-  // The week: the profiles' chip, Monday, Monday edited (the documentation's
+  { tab: '', screens: [['dashboard', 'ArrowRight']] },
+  // Its week, then Monday edited and raised by 15 minutes (the documentation's
   // "Play timer › editing a day").
-  { tab: 'play_timer', screens: [['per_day', 'ArrowRight', 'ArrowDown', 'Enter']] },
-  // Not past History: on a busy machine it can take long enough to build
-  // that a press seems missed, and pressed again goes one tab too far.
-  { tab: 'preferences', screens: [['preferences']] },
-  // Activity's first game card (under the accounts' chips), its own screen:
-  // the documentation's "A game".
-  { tab: 'activity', screens: [['activity_game', 'ArrowRight', 'ArrowDown', 'Enter']] },
+  { tab: 'play_timer', screens: [['play_timer', 'ArrowRight', TOP],
+    ['per_day', 'ArrowDown', 'ArrowRight', 'Enter', 'ArrowUp']] },
+  // Play timer's Network clock line.
+  { tab: 'play_timer', screens: [['clock', 'ArrowRight', TOP, ...Array(7).fill('ArrowDown'), 'Enter']] },
+  // The tab, then its first game card (under the accounts' chips), its own
+  // screen: the documentation's "A game".
+  { tab: 'activity', screens: [['activity', 'ArrowRight'], ['activity_game', 'ArrowDown', 'Enter']] },
+  { tab: 'restrictions', screens: [['restrictions', 'ArrowRight']] },
+  { tab: 'security', screens: [['security', 'ArrowRight']] },
+  { tab: 'console', screens: [['console', 'ArrowRight']] },
+  { tab: 'preferences', screens: [['preferences', 'ArrowRight']] },
 ];
-const THEMES = (process.env.SITE_SCREENSHOT_THEMES || 'light,dark').split(',').filter(Boolean);
+const THEMES = (process.env.SITE_SCREENSHOT_THEMES || 'dark').split(',').filter(Boolean);
 const file = (name, theme) => `${name}${theme === 'dark' ? '-dark' : ''}.webp`;
 const NOW = 1791475200;   // tools/desktop_smoke.py's PLAYGUARD_SIM_NOW
 
@@ -153,6 +156,16 @@ async function run(lang, theme, { tab, screens }) {
       // waits for a still screen (an editor that opens a picker, Aurore's
       // animations), or it could land in the middle.
       for (const key of keys) {
+        if (key === TOP) {
+          for (let last = await still(page), same = 0; same < 2;) {
+            await page.keyboard.press('ArrowUp');
+            await sleep(400);
+            const now = await still(page);
+            same = differ(now, last) ? 0 : same + 1;
+            last = now;
+          }
+          continue;
+        }
         const before = await still(page);
         let changed = false;
         for (let attempt = 0; attempt < 3 && !changed; attempt++) {
