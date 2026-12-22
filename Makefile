@@ -524,7 +524,7 @@ check: test
 	python3 tools/check_sources.py --allow-unreleased-pins .
 	python3 tools/check_smoke_shards.py .
 	python3 tools/test_pins_repin.py
-	python3 tools/test_minify_catalogs.py
+	python3 tools/test_pack_catalogs.py
 	python3 tools/test_release_page.py
 	python3 tools/test_rescue_manifest.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync
