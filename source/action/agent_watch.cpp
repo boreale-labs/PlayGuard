@@ -39,7 +39,7 @@ void log_change(Found now, const std::string& seen)
 
 Reading read(const std::string& seen, const std::string& today)
 {
-    // Its file only: sysmodule::state() also hashes it, too much for every minute.
+    // Its file only: sysmodule::state() also hashes it, too much for each of the bell's readings.
     const std::string path = modules::dir(paths::sd_root(), modules::get(modules::Id::Agent)) + "/exefs.nsp";
     struct stat st;
     const bool present = stat(path.c_str(), &st) == 0;
