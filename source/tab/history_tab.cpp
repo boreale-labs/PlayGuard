@@ -6,6 +6,7 @@
 #include <aurore/cadran/ui/cadran_frame.hpp>
 
 #include "action/backup_flow.hpp"
+#include "action/full_backup_flow.hpp"
 #include "action/history_flow.hpp"
 #include "action/notice_rules.hpp"
 #include "activity/history_activity.hpp"
@@ -72,9 +73,22 @@ HistoryTab::HistoryTab()
         return true;
     });
 
+    full_note->setSingleLine(false);
+    full_note->setText(aurore::getStr("playguard/full_backup/note", paths::full_backups_dir()));
+    full_save->registerClickAction([this](aurore::View*) {
+        klog::info("tab", "history: full backup asked");
+        full_backup_flow::save_now(this->refresher());
+        return true;
+    });
+    full_restore->registerClickAction([this](aurore::View*) {
+        klog::info("tab", "history: restore of a full backup asked");
+        full_backup_flow::choose_and_restore(this->refresher());
+        return true;
+    });
+
     this->list.tiles({ { "hs_changes", "history" }, { "hs_last_backup", "save" } }, false);
     this->list.apply({ { "hs_backup_save", "save" }, { "hs_backup_restore", "restore" },
-                       { "hs_backup_keep", "folder" } });
+                       { "hs_backup_keep", "folder" }, { "hs_full_save", "save" }, { "hs_full_restore", "restore" } });
 }
 
 void HistoryTab::refresh()
@@ -98,6 +112,7 @@ void HistoryTab::refresh()
     backup_restore->setDetailText(backups.empty() ? "" : aurore::getStr("playguard/tools/backup_count", (int)backups.size()));
     // Read-only: restoring would write; it stays in sight, greyed.
     ui::show_writable(backup_restore, !app::read_only());
+    ui::show_writable(full_restore, !app::read_only());
     this->list.sync();
     cadran::set_pill("");
 }

@@ -1,4 +1,4 @@
-<!-- translated from docs/hardware-test.md, sha256 75f90d2e74fd -->
+<!-- translated from docs/hardware-test.md, sha256 f8ef7afd65cc -->
 # Tester sur une console : forwarders et menu homebrew
 
 Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME de la console, son écran du code PIN, Atmosphère qui lit `override_config.ini`, le sysmodule de récupération au démarrage. À dérouler sur une console après une modification de *Sécurité › Forwarders* (les fichiers `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), en notant dans la pull request ce qui a été vérifié, et sur quels firmware et Atmosphère.
@@ -65,6 +65,9 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ *Historique › Essais de la semaine* : les refus de la section 2, par jour.
 - ☐ *Historique › Faire une sauvegarde* avec des forwarders créés : le fichier (`config/playguard/backups/`) a une partie `forwarders`.
 - ☐ Un forwarder supprimé dans les Paramètres, la sauvegarde restaurée : PlayGuard propose de le remettre ; une fois remis, il est sur le menu HOME, protégé comme avant.
+- ☐ *Historique › Sauvegarde complète › Tout sauvegarder dans un fichier* : un `.zip` dans `config/playguard/full_backups/`, qui s'ouvre sur un ordinateur et ne contient ni le code PIN ni un jeton.
+- ☐ Ce fichier restauré sur la même console : rien à changer. Avec `config/playguard/nand/` renommé avant (comme après une carte SD perdue), les comptes des homebrews, les noms, les images et l'historique de jeu reviennent, et *Depuis toujours* correspond aux chiffres de la console.
+- ☐ Ce fichier restauré sur une autre console : PlayGuard demande quel compte est lequel, demande le code PIN, et *Activité › Importer* retire l'historique de jeu d'un geste.
 
 ## Ensuite
 

@@ -14,6 +14,7 @@ std::string profiles_dir();
 // In nand_dir(): the settings backups, and config's per-system part
 // (util/config.hpp).
 std::string backups_dir();
+std::string full_backups_dir();   // the complete backups (util/full_backup)
 std::string state_file();
 
 }   // namespace paths

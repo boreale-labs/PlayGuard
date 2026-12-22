@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "util/activity_log.hpp"
+#include "util/carried_play.hpp"
 #include "util/date.hpp"
 
 namespace activity_history
@@ -39,6 +40,10 @@ struct Totals
     uint64_t year_s = 0;
     uint64_t imported_s = 0;        // of `seconds`
     uint64_t year_imported_s = 0;   // of `year_s`
+    // The time of an earlier console before its dated history began
+    // (util/carried_play): on no day, so in none of the figures above; for
+    // "All time" alone, imported too.
+    uint64_t carried_s = 0;
 };
 
 struct Game
@@ -97,8 +102,10 @@ struct Homebrews
 };
 
 // `archive` as load_all() gives it. `account` "" for every account, else a
-// nickname. A row with no account is "every account".
+// nickname. A row with no account is "every account". `carried`: the file of
+// util/carried_play, per game the row of the account asked for, or for every
+// account the one with no account, else the accounts' added up.
 History build(const std::vector<activity_log::Row>& archive, const std::string& account, const date::Ymd& today,
-              const Homebrews& homebrews = {});
+              const Homebrews& homebrews = {}, const std::vector<carried_play::Row>& carried = {});
 
 }   // namespace activity_history

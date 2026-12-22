@@ -190,6 +190,19 @@ unsigned version()
     return s_version;
 }
 
+void reload()
+{
+    klog::debug("covers", "chosen pictures to be read again");
+    std::set<uint64_t> titles;
+    for (const auto& [id, cover] : covers().by_title) titles.insert(id);
+    s_covers = {};
+    s_fresh.clear();
+    s_loaded = false;
+    s_version++;
+    for (const auto& [id, cover] : covers().by_title) titles.insert(id);
+    for (const uint64_t id : titles) game_icons::forget(id);
+}
+
 bool can_choose(uint64_t id)
 {
     return game_rename::can_rename(id) && game_icons::wanted();

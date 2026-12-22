@@ -130,6 +130,10 @@ icon in one press. Two games had a picture before the start, their files
 deleted since: one is shown by its copy, the other's copy is damaged and its
 icon stands in.
 
+The "full_backup" scenario saves everything in one file from History, checks
+what the file holds (and that no PIN, server or token is in it), has a damaged
+file refused, then restores the file of another console.
+
 The "game_sessions" scenario opens the sessions of the game played most from
 its screen in Activity (PLAYGUARD_SIM_JOURNAL=2: a long play log): every
 account's down to the last lines, then those of a homebrew played with no
@@ -193,7 +197,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -204,6 +208,7 @@ import atexit
 import ctypes
 import ctypes.util
 import glob
+import hashlib
 import json
 import os
 import re
@@ -212,6 +217,7 @@ import signal
 import subprocess
 import sys
 import time
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "build-desktop", "playguard")
@@ -254,6 +260,7 @@ HOMEBREW_OWNER = SCENARIO == "homebrew_owner"
 GAME_NAMES = SCENARIO == "game_names"
 GAME_COVERS = SCENARIO == "game_covers"
 GAME_SESSIONS = SCENARIO == "game_sessions"
+FULL_BACKUP = SCENARIO == "full_backup"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -854,6 +861,17 @@ if ACTIVITY_IMPORT:
     env["PLAYGUARD_SIM_JOURNAL"] = "1"
     if os.path.exists(os.path.join(nand_dir, "play_journal.json")):
         os.remove(os.path.join(nand_dir, "play_journal.json"))
+if FULL_BACKUP:
+    # sphaira's two forwarders among the games, given to Alice, and a game renamed: what a backup keeps.
+    env["PLAYGUARD_SIM_HOMEBREW"] = "2"
+    full_dir = os.path.join(run_dir, "playguard_data", "full_backups")
+    names_file = os.path.join(nand_dir, "game_names.json")
+    shutil.rmtree(full_dir, ignore_errors=True)
+    if os.path.exists(os.path.join(nand_dir, "carried_play.json")):
+        os.remove(os.path.join(nand_dir, "carried_play.json"))
+    os.makedirs(nand_dir, exist_ok=True)
+    with open(names_file, "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "titles": {"050537E2542E2000": {"name": "File manager", "original": "sphaira"}}}, f)
 if GAME_NAMES:
     # sphaira's two forwarders among the games; no name chosen yet.
     env["PLAYGUARD_SIM_HOMEBREW"] = "2"
@@ -3519,6 +3537,147 @@ if ACTIVITY_IMPORT:
         fail("the batch was not taken out of the archive")
     if journal_rows() != want:     # the log read again in full: nothing twice
         fail("the play log read again changed the archive: " + repr(journal_rows()))
+    finish()
+if FULL_BACKUP:
+    # History › Full backup: everything saved in one file, read here as any zip; then three files made
+    # from it: a damaged one and one of a newer version, both refused, and another console's, restored
+    # (its accounts, what it changes, the parts), the state before kept and nothing secret in any file.
+    time.sleep(3)
+    def read_pack(path):
+        with zipfile.ZipFile(path) as z:
+            files = {n: z.read(n) for n in z.namelist()}
+        return json.loads(files.pop("manifest.json")), files
+    def write_pack(name, manifest, files):
+        manifest = dict(manifest, files=[{"name": n, "size": len(d), "sha256": hashlib.sha256(d).hexdigest()} for n, d in files.items()])
+        with zipfile.ZipFile(os.path.join(full_dir, name), "w", zipfile.ZIP_DEFLATED) as z:   # as a computer packs it
+            z.writestr("manifest.json", json.dumps(manifest))
+            for n, d in files.items():
+                z.writestr(n, d)
+    def packs(prefix):
+        return sorted(n for n in os.listdir(full_dir) if n.startswith(prefix)) if os.path.isdir(full_dir) else []
+    key("Down", steps("dashboard", "history"))
+    key("Right")
+    go_to("Restore from a file…")
+    shot("01_history")
+    key("Return")              # none yet: said, with the folder
+    shot("02_none")
+    key("Return")
+    go_to("Save everything in one file", "Up")
+    key("Return")
+    wait_until("the full backup", lambda: packs("playguard_"), 20)
+    time.sleep(1)
+    shot("03_saved")
+    mine = packs("playguard_")[0]
+    manifest, files = read_pack(os.path.join(full_dir, mine))
+    # No console id in the simulator (set:sys is a console's): none is made up, and the restore asks.
+    if manifest["schema"] != 1 or manifest["about"]["system"] != "sysmmc" or manifest["about"]["console"]:
+        fail(f"the backup's manifest is not as expected: {manifest}")
+    for want in ("settings.json", "controls.json", "accounts.json", "totals.json", "systems/sysmmc/game_names.json"):
+        if want not in files:
+            fail(f"{want} is not in the backup: {sorted(files)}")
+    totals = json.loads(files["totals.json"])["titles"]
+    if not any(t["account"] == "Alice" and t["seconds"] for t in totals):
+        fail("the totals per account are not in the backup")
+    for n, d in files.items():
+        if b"pin_" in d or b"token" in d or b"ntp_server" in d:
+            fail(f"{n} holds what a backup leaves out")
+    # Another console's: 40 days of play there, more than its dated days say, a game renamed otherwise,
+    # an account of another name, other settings.
+    game = next(t["title_id"] for t in totals if t["name"] == "Star Kart Racers")
+    now = int(env["PLAYGUARD_SIM_NOW"])
+    rows = [{"date": time.strftime("%Y-%m-%d", time.gmtime(now - d * 86400)), "title_id": game, "name": "Star Kart Racers",
+             "account": a, "seconds": 1800, "source": "console"} for d in range(300, 340) for a in ("", "Lilou")]
+    theirs = dict(files)
+    theirs["accounts.json"] = json.dumps({"schema": 1, "accounts": [{"uid": "0" * 31 + "7", "nickname": "Lilou"}]}).encode()
+    theirs["totals.json"] = json.dumps({"schema": 1, "titles": [
+        {"title_id": game, "name": "Star Kart Racers", "account": a, "seconds": 180000, "launches": 90, "first": 0, "last": 0} for a in ("", "Lilou")]}).encode()
+    for n in [n for n in theirs if n.startswith("systems/sysmmc/activity/")]:
+        del theirs[n]
+    for year in sorted({r["date"][:4] for r in rows}):
+        theirs[f"systems/sysmmc/activity/{year}.json"] = json.dumps({"schema": 1, "rows": [r for r in rows if r["date"][:4] == year]}).encode()
+    theirs["systems/sysmmc/game_names.json"] = json.dumps({"schema": 1, "titles": {
+        game.upper(): {"name": "The karts", "original": "Star Kart Racers"}, "050537E2542E2000": {"name": "My files", "original": "sphaira"}}}).encode()
+    settings = dict(json.loads(files["settings.json"]), extra_amounts=[10, 20, 30], games_grid=False)
+    theirs["settings.json"] = json.dumps(settings).encode()
+    there = dict(manifest, about=dict(manifest["about"], console="another-console"), created="2026-11-02 19:05")
+    write_pack("playguard_20990103_000000.zip", dict(there, schema=2), theirs)
+    with open(os.path.join(full_dir, mine), "rb") as f:
+        whole = f.read()
+    with open(os.path.join(full_dir, "playguard_20990102_000000.zip"), "wb") as f:
+        f.write(whole[:len(whole) * 2 // 3])
+    write_pack("playguard_20990101_000000.zip", there, theirs)
+    go_to("Restore from a file…")
+    key("Return")
+    shot("04_files")
+    key("Return")              # the newer version's
+    time.sleep(1)
+    shot("05_newer")
+    key("Return")
+    key("Return")
+    key("Down")
+    key("Return")              # the damaged one
+    time.sleep(1)
+    shot("06_damaged")
+    key("Return")
+    if packs("before_restore_"):
+        fail("a refused file touched the SD card")
+    key("Return")
+    key("Down", 2)
+    key("Return")              # the other console's
+    time.sleep(1)
+    shot("07_whose")           # this console's, or another's?
+    key("Down")
+    key("Return")
+    time.sleep(2)
+    shot("08_accounts")
+    key("Up")                  # Lilou: nobody of that name here
+    key("Return")
+    go_to("Alice")
+    shot("09_account_pick")
+    key("Return")
+    time.sleep(1)
+    key("Down")                # Continue
+    key("Return")
+    time.sleep(2)
+    shot("10_summary")
+    key("Right")
+    key("Return")
+    time.sleep(1)
+    shot("11_parts")
+    key_to_end("Down")
+    key("Return")              # Restore the chosen ones
+    shot("12_confirm")
+    key("Right")
+    key("Return")
+    wait_until("the state kept before the restore", lambda: packs("before_restore_"), 20)
+    wait_until("the restore", lambda: "The karts" in open(names_file, encoding="utf-8").read(), 20)
+    time.sleep(2)
+    shot("13_restored")
+    kept, before_files = read_pack(os.path.join(full_dir, packs("before_restore_")[0]))
+    if b"File manager" not in before_files["systems/sysmmc/game_names.json"] or b"The karts" in before_files["systems/sysmmc/game_names.json"]:
+        fail("the state kept is not the one before the restore")
+    names = {t: e["name"] for t, e in json.load(open(names_file, encoding="utf-8"))["titles"].items()}
+    if names != {game.upper(): "The karts", "050537E2542E2000": "My files"}:
+        fail(f"the names were not put back: {names}")
+    brought = []
+    for n in os.listdir(os.path.join(nand_dir, "activity")):
+        if n.endswith(".json"):
+            brought += [r for r in json.load(open(os.path.join(nand_dir, "activity", n), encoding="utf-8"))["rows"] if r["source"].startswith("import:")]
+    if len(brought) != 80 or {r.get("account", "") for r in brought} != {"", "Alice"}:
+        fail(f"the play history did not come back as an import: {len(brought)} rows, {({r.get('account', '') for r in brought})}")
+    carried = json.load(open(os.path.join(nand_dir, "carried_play.json"), encoding="utf-8"))["rows"]
+    if sorted((r.get("account", ""), r["seconds"]) for r in carried) != [("", 108000), ("Alice", 108000)]:
+        fail(f"the time before the dated history is not as expected: {carried}")
+    config = json.load(open(config_file, encoding="utf-8"))
+    if config.get("extra_amounts") != [10, 20, 30] or config.get("games_grid") is not False:
+        fail("the settings were not put back")
+    # Seen in Activity: the total with the other console's part.
+    key("Escape")
+    key("Left")
+    key("Up", steps("activity", "history"))
+    key("Right")
+    time.sleep(1)
+    shot("14_activity")
     finish()
 if ACTIVITY_HISTORY:
     # Activity › This year and Whole history, from the made-up archive and the spreadsheet

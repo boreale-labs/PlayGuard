@@ -37,6 +37,8 @@ Bytes read(const Source& source);
 
 // Raised by every change: an icon drawn before may be out of date.
 unsigned version();
+// The files on the SD card changed (a full backup restored): read again.
+void reload();
 
 // `id` can take a picture: a game or a homebrew, on a console that shows
 // icons (not in applet mode, which spares the memory).

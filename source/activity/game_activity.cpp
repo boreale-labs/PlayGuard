@@ -47,9 +47,9 @@ void GameActivity::onContentAvailable()
     week->setDetailText(windows ? ui::fmt_duration(g.week_s) : na);
     // The console's total, and what imports added to it, said apart.
     const activity_history::Totals archived = this->history ? this->history->figures(g.app_id, g.name) : activity_history::Totals();
-    if (archived.imported_s)
-        total->setDetailText(aurore::getStr("playguard/activity/total_imported", ui::fmt_duration((g.totals_ok ? g.total_s : 0) + archived.imported_s),
-                                            ui::fmt_duration(archived.imported_s)));
+    if (const uint64_t brought = archived.imported_s + archived.carried_s)
+        total->setDetailText(aurore::getStr("playguard/activity/total_imported", ui::fmt_duration((g.totals_ok ? g.total_s : 0) + brought),
+                                            ui::fmt_duration(brought)));
     else
         total->setDetailText(g.totals_ok ? ui::fmt_duration(g.total_s) : na);
     this->show_months();

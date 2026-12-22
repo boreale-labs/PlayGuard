@@ -24,6 +24,8 @@ namespace game_rename
 std::string chosen(uint64_t id, const std::string& own = "");
 // Raised by every change: what was made with the names before is out of date.
 unsigned version();
+// The file on the SD card changed (a full backup restored): read again.
+void reload();
 
 // `id` can be renamed: a game or a homebrew, not a program of the console's.
 bool can_rename(uint64_t id);

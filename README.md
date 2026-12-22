@@ -35,7 +35,7 @@ PlayGuard brings the settings of Nintendo's [Parental Controls](https://apps.app
 - 🔒 **Restrictions and PIN** — age rating, temporary unlock, PlayGuard itself behind the PIN.
 - 🕒 **Console** — a network clock that counts right offline, the installed games checked and repaired.
 - 🚀 **Forwarders** — PlayGuard and other homebrew on the HOME menu, started from it like games, each one behind the PIN if you choose.
-- ↩️ **History, backups, notifications** — every change logged and undoable.
+- ↩️ **History, backups, notifications** — every change logged and undoable; everything saved in one file, for a new console or a lost SD card.
 - 🩺 **Journal and diagnostics** — the app's log by level and module, and a report to send with a question.
 - 🏠 **Home Assistant (optional)** — over MQTT on your local network: the state and play time in Home Assistant, orders from it (extra time, limits, *Block all games*). Off by default. [Guide](docs/home-assistant.md).
 - 🌍 **Everywhere** — every console language, the Cadran look, light and dark themes, palettes, and [theme files of your own](docs/themes.md).

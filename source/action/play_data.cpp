@@ -13,6 +13,7 @@
 
 #include "core/owned_log.h"
 #include "util/activity_archive.hpp"
+#include "util/carried_play.hpp"
 #include "util/homebrew_view.hpp"
 #include "util/paths.hpp"
 #include "util/play_cache.hpp"
@@ -152,7 +153,7 @@ void update_archive(const Key& key, const std::string& account, const date::Ymd&
         }
         std::vector<activity_log::Row> all;
         activity_archive::load_all(dir, &all);
-        auto history = std::make_shared<const activity_history::History>(activity_history::build(all, account, today, homebrew));
+        auto history = std::make_shared<const activity_history::History>(activity_history::build(all, account, today, homebrew, carried_play::load(paths::nand_dir()).rows));
         if (playstats_cancelled()) return;
         aurore::sync([key, history]() {
             s_entries[key].history = history;

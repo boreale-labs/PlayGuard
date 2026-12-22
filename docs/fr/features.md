@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 b3259f1ed4e6 -->
+<!-- translated from docs/features.md, sha256 f0fae4dd9697 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -466,6 +466,9 @@ Deux confirmations, irréversible ; une sauvegarde des réglages est d'abord enr
 - **Sauvegarder / restaurer les réglages** sur la carte SD : niveau de restriction, réglages personnalisés, mode VR, organisme de classification, limites quotidiennes, alarme « temps écoulé » (avec les actions avancées activées), et pour mémoire le bloc brut du minuteur — jamais le code PIN.
 - La restauration liste ce que contient la sauvegarde, chaque réglage avec « maintenant → sauvegarde », et laisse cocher ce qui est réécrit (ce qui diffère est coché au départ ; ce qui est déjà identique est seulement listé). Une seule confirmation nomme ce qui sera écrit ; les limites quotidiennes passent toujours par le déverrouillage du temps de jeu. Les forwarders qui ne sont plus sur le menu HOME forment un élément de plus. Rien à changer : elle le dit simplement, sans déverrouillage ni écriture. Une alarme du coucher que la sauvegarde avait activée est listée comme non réécrite.
 - Nombre de sauvegardes conservées au choix.
+- **Tout dans un fichier** (*Sauvegarde complète › Tout sauvegarder dans un fichier*) : les réglages de PlayGuard, le contrôle parental, l'historique de jeu de chaque système et de chaque compte avec les totaux de la console, les homebrews et qui y joue, les noms et les images choisis, les profils, les pauses et la limite de la semaine. Un seul `.zip` dans `config/playguard/full_backups/`, vérifié une fois écrit, à copier sur un ordinateur. Jamais dedans : le code PIN et la façon dont PlayGuard le demande, les serveurs, les jetons de Home Assistant, Lantern et GitHub.
+- **Restaurer depuis un fichier…** vérifie d'abord tout le fichier : abîmé, ou fait par un PlayGuard plus récent, il est refusé et rien ne change. PlayGuard dit ce qui changerait, laisse cocher les parties, demande le code PIN, et sauvegarde ce qu'il y a ici dans le même dossier avant d'écrire (les trois dernières sont gardées). Sur la console qui a fait le fichier (carte SD perdue), l'historique de jeu redevient le sien ; sur une autre console, ou après une réinitialisation, il revient comme un import, que *Activité › Importer* retire d'un geste. Vous dites quel compte d'ici est lequel ; un jour déjà présent reste, et le même fichier deux fois ne change rien.
+- Le temps joué avant le début de l'historique par jour revient en un seul chiffre par jeu, compté seulement dans *Depuis toujours*.
 
 ## Console — les jeux installés, ce que fait tourner la console
 

@@ -35,6 +35,8 @@ std::set<uint64_t> owned(const play_data::Key& account);
 activity_history::Homebrews for_history(const play_data::Key& account);
 // Raised by every give() and every new name (action/game_rename): what play_data::shown() made before is out of date.
 unsigned version();
+// The file on the SD card changed (a full backup restored): read again.
+void reload();
 
 // A homebrew to give, or given: its figures, every account together.
 struct Item
