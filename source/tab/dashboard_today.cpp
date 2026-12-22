@@ -254,7 +254,8 @@ void DashboardTab::show_profile()
         const std::string current = profiles::match(this->pt.day_min);
         const std::string text = current.empty() ? "playguard/cadran/today/profiles"_i18n : current;
         if (profile->getText() != text) {
-            klog::debug("tab", "today: profile button now '{}'", text);
+            if (current.empty()) klog::debug("tab", "today: profile button now the list, no saved profile in force");
+            else klog::debug("tab", "today: profile button now '{}'", current);
             profile->setText(text);
             cadran::kit::fit_button(profile);
         }
