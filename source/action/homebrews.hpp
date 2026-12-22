@@ -35,7 +35,11 @@ play_data::Key owner(uint64_t id, const std::string& name = "");
 std::set<uint64_t> owned(const play_data::Key& account);
 // The same for the dated archive (activity_history::build), on any thread.
 activity_history::Homebrews for_history(const play_data::Key& account);
-// homebrew_owners.json as it is now, for Remote access's time per account
+// Brings homebrew_owners.json up to what Activity shows, for the agent, which
+// reads it alone: an account deleted from the console has nothing any more,
+// and a forwarder made again under the same name goes with the others.
+void settle();
+// homebrew_owners.json as it is now (settled), for Remote access's time per account
 // (util/account_time), "" when nobody was given one. The first call with a
 // homebrew given notes `today` ("YYYY-MM-DD") as the day it counts from there.
 std::string owners_text(const std::string& today);

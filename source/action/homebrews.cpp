@@ -126,8 +126,25 @@ play_data::Key owner(uint64_t id, const std::string& name)
     return "";
 }
 
+void settle()
+{
+    play_owners::Owners& o = owners();
+    if (o.by_title.empty()) return;
+    std::set<std::string> accounts;
+    for (const PlayAccount& a : play_data::accounts()) accounts.insert(play_data::key_of(&a));
+    const size_t gone = play_owners::keep_accounts(o, accounts);
+    std::set<uint64_t> shown;
+    for (const auto& [title, account] : o.by_title) shown.insert(groups().shown_as(title));
+    size_t alike = 0;
+    for (const uint64_t id : shown) alike += play_owners::give_alike(o, groups().members(id));
+    if (!gone && !alike) return;
+    klog::info("homebrew", "{} homebrew title(s) of a deleted account given to nobody, {} given with the others of their name", gone, alike);
+    save_owners(o);
+}
+
 std::string owners_text(const std::string& today)
 {
+    settle();
     play_owners::Owners& o = owners();
     if (o.by_title.empty()) return "";
     if (play_owners::note_since(o, today)) {

@@ -8,9 +8,12 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <map>
+#include <set>
 #include <string>
+#include <vector>
 
 #include <aurore/extern/nlohmann/json.hpp>
 
@@ -38,6 +41,16 @@ std::string text(const Owners& owners);
 std::string of(const Owners& owners, uint64_t title);
 // Gives `title` to `account` ("": to none). True when it changed.
 bool set(Owners& owners, uint64_t title, const std::string& account);
+
+// The agent reads the file alone: it knows neither the console's accounts nor
+// which titles are the same homebrew. These two keep it as Activity shows it;
+// how many titles changed.
+// Takes back what was given to an account not among `accounts`, the console's
+// (none: not read, nothing is taken back).
+size_t keep_accounts(Owners& owners, const std::set<std::string>& accounts);
+// Gives the titles of `same` (one homebrew) that have no account to the one
+// the first of the others has.
+size_t give_alike(Owners& owners, const std::vector<uint64_t>& same);
 
 // The day from which a finished day is published with the homebrews in their
 // account's time (util/account_time): the first with any given, "" not noted
