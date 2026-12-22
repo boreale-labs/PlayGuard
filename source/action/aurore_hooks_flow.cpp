@@ -22,8 +22,10 @@ namespace aurore_hooks_flow
 
 namespace
 {
-aurore::HookToken              s_notices;
-std::vector<aurore::HookToken> s_dev;   // the counters and the panel: developer mode only
+// The counters and the panel: developer mode only. A token must be gone before
+// Aurore's lists are (locals of its functions, made after this vector and so
+// destroyed before it when the program ends): stop() drops them.
+std::vector<aurore::HookToken> s_dev;
 
 double textures()
 {
@@ -89,10 +91,12 @@ void install()
 {
     // The toasts, for the journal: a parent who says "it said something and
     // went" has the words in the Journal. Not taken over: the toast is made.
-    s_notices = aurore::hooks().notice_sink.subscribe([](const aurore::Notice& notice) -> std::optional<bool> {
+    // For the whole run, whichever way it ends: detached, so no token is left
+    // to unplug from a list already destroyed (a double free at exit).
+    aurore::hooks().notice_sink.subscribe([](const aurore::Notice& notice) -> std::optional<bool> {
         klog::debug("toast", "{}", notice.text);
         return std::nullopt;
-    });
+    }).detach();
     klog::debug("hooks", "toasts go to the journal (notice_sink)");
 }
 
@@ -108,6 +112,13 @@ void apply()
         s_dev.push_back(aurore::Inspector::addPanel("PlayGuard", { 4 }, draw_panel));
     }
     klog::debug("hooks", "profiler counters and inspector panel {}", on ? "on" : "off");
+}
+
+void stop()
+{
+    if (s_dev.empty()) return;
+    s_dev.clear();
+    klog::debug("hooks", "profiler counters and inspector panel unplugged, the app is closing");
 }
 
 }   // namespace aurore_hooks_flow

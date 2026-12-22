@@ -20,4 +20,8 @@ void install();
 // unplugs them. At start-up and whenever the mode changes.
 void apply();
 
+// The end of the run (main's shut_down()): unplugs what apply() plugged while
+// Aurore's lists are still there.
+void stop();
+
 }   // namespace aurore_hooks_flow
