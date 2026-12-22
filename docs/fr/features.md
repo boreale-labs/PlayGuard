@@ -375,6 +375,7 @@ Le code PIN dans PlayGuard lui-même :
 
 - Une fois saisi, le code vaut jusqu'à la fermeture de PlayGuard ; *Redemander le code PIN après 5 minutes* (activé par défaut) le redemande après ce délai, et ramène l'écran verrouillé de *Pour ouvrir PlayGuard* quand PlayGuard revient après 5 min ou plus hors de l'écran.
 - Vérifié dans la couche service, donc aucune modification n'y échappe ; reverrouiller ne le demande jamais. *Afficher le code PIN* le demande à chaque fois, dans tous les modes et même juste après sa saisie, et un `config.json` absent ou abîmé compte comme *Avant une modification*.
+- La console montre la dernière image de l'app, floutée, au-dessus de son écran du code PIN : PlayGuard en dessine une exprès, unie, aux couleurs de son thème, avec la raison de la demande (*Pour ouvrir PlayGuard*, *Pour modifier un réglage*, *Pour afficher le code PIN*), et l'écran protégé ne se devine plus derrière.
 #### Le code PIN met le contrôle parental en pause pendant votre visite
 
 - Seulement avec *Sécurité › Contrôle parental en pause dans PlayGuard* activé (activé par défaut ; désactivé, saisir le code PIN laisse alors le contrôle parental tel quel, et le temps passé dans PlayGuard compte comme du temps de jeu). L'activer demande le code PIN.

@@ -80,7 +80,7 @@ void CadranChildActivity::onContentAvailable()
     }
     // Back to the parent's screens only with the PIN (none on the console: at once).
     this->getContentView()->registerAction("playguard/cadran/child/back"_i18n, aurore::BUTTON_A, [](aurore::View*) {
-        if (!pin_lock::ask()) {
+        if (!pin_lock::ask(pin_lock::Reason::Open)) {
             ui::refuse(pin_lock::refusal_text());
             return true;
         }

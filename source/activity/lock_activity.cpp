@@ -27,7 +27,7 @@ void LockActivity::onContentAvailable()
 
 void LockActivity::try_unlock()
 {
-    if (!pin_lock::ask()) {
+    if (!pin_lock::ask(pin_lock::Reason::Open)) {
         klog::info("lock", "unlock refused (PIN not accepted)");
         ui::refuse(pin_lock::refusal_text());
         return;
