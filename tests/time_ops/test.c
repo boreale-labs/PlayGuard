@@ -208,8 +208,18 @@ static void test_snapshot_failures(void)
     CHECK(snapshot.location_rc == 0 && strcmp(snapshot.location, "Europe/Paris") == 0);
     assert_released();
 
+    /* time:s refused, as to the agent: read through time:u. */
     reset();
     model.fail_root_call = 1;
+    time_clock_snapshot(&snapshot);
+    CHECK(model.root_calls == 2 && !strcmp(model.last_root, "time:u"));
+    CHECK(snapshot.service_rc == 0 && snapshot.network_rc == 0 && snapshot.network_time == 1000);
+    assert_released();
+
+    /* Both refused. */
+    reset();
+    model.fail_root_call = 1;
+    model.fail_root_call2 = 2;
     time_clock_snapshot(&snapshot);
     CHECK(snapshot.service_rc == MOCK_ERROR && snapshot.user_rc == MOCK_ERROR);
     CHECK(snapshot.network_rc == MOCK_ERROR && snapshot.local_rc == MOCK_ERROR);
@@ -261,7 +271,7 @@ static void test_automatic_gate(bool read_only)
             model.fail_flag_root = 1;
             model.fail_flag_command = 100;
         }
-        if (scenario == 2) model.fail_root_call = 1;
+        if (scenario == 2) { model.fail_root_call = 1; model.fail_root_call2 = 2; }   /* time:s, then time:u */
         time_clock_apply(2000, &apply);
         CHECK(!apply.write_attempted && !apply.verify_attempted && !apply.verified);
         CHECK(model.writes == 0);
@@ -269,7 +279,7 @@ static void test_automatic_gate(bool read_only)
             CHECK(apply.open_rc == NXM_RC_READ_ONLY);   /* read-only is checked first */
         } else {
             CHECK(apply.refused_automatic);
-            CHECK(model.root_calls == 1);
+            CHECK(model.root_calls == (scenario == 2 ? 2 : 1));
         }
         assert_released();
     }
