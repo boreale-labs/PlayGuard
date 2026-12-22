@@ -330,6 +330,9 @@ activity_summary_SRC   := $(KIT)/util/date.cpp source/util/activity_history.cpp 
 activity_history_SRC   := $(KIT)/util/date.cpp source/util/activity_history.cpp tests/activity_history/test.cpp
 homebrew_view_SRC   := source/util/homebrew_view.cpp tests/homebrew_view/test.cpp
 play_owners_SRC   := source/util/play_owners.cpp tests/play_owners/test.cpp
+account_time_SRC   := source/util/account_time.cpp source/util/play_owners.cpp tests/account_time/test.cpp
+account_time_CSRC  := $(PG)/util/playlog.c $(PG)/sync/sync_owners.c library/boreale-link/source/bl_jread.c
+account_time_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG)/util -I$(PG) -Ilibrary/boreale-link/source -I$(PG)/core -I$(KIT)/core -I$(KIT)
 game_names_SRC   := source/util/game_names.cpp source/util/homebrew_view.cpp tests/game_names/test.cpp
 game_covers_SRC   := $(KIT)/util/paths.cpp source/util/game_covers.cpp source/util/homebrew_view.cpp tests/game_covers/test.cpp
 activity_archive_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp tests/activity_archive/test.cpp

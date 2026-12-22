@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "core/gamecheck.h"
+#include "util/account_time.hpp"
 #include "util/activity_history.hpp"
 #include "util/pctl_ops_c.hpp"
 
@@ -30,10 +31,14 @@ Key key_of(const PlayAccount* account);   // nullptr: every account
 std::shared_ptr<const PlayStats> latest(const Key& key = "");
 // latest() as the Activity screens show it: a homebrew's titles as one, and
 // those a parent gave to this account (action/homebrews) in its figures. The
-// console's own figures stay latest()'s: the limits, the week's budget, the
-// archive and Remote access read those. Keep the pointer as long as anything
-// points into it.
+// console's own figures stay latest()'s: the limits, the week's budget and the
+// archive read those (Remote access: account_days() for the accounts). Keep
+// the pointer as long as anything points into it.
 std::shared_ptr<const PlayStats> shown(const Key& key = "");
+// Each account's time per day as Remote access publishes it, read with every
+// account's data: null until then, and while a homebrew given since is not
+// counted in it yet (a new read is then on its way).
+std::shared_ptr<const account_time::Days> account_days();
 // A homebrew went from one of `keys` to the other ("" nobody): their figures
 // are made again, their hours read again, and the listeners told.
 void owners_changed(const std::vector<Key>& keys);

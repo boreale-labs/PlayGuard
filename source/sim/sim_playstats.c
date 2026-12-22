@@ -298,6 +298,57 @@ Result owned_log_read(const PlayAccount *account, const u64 *ids, size_t n_ids, 
     return 0;
 }
 
+// What the remote link publishes per account (util/account_time): each one's
+// made-up week, and the homebrews', played on no account, given to their owners.
+size_t playstats_days(PlayLogTotal *out, size_t max, u64 *now, u8 day_wday[7], u64 *playing, u64 *playing_since,
+                      u64 *waiting, const PlayLogOwners *owners, PlayLogAccountDays *accounts, size_t max_accounts,
+                      size_t *n_accounts, Result *rc)
+{
+    *playing = *playing_since = 0;
+    if (waiting) *waiting = 0;
+    *n_accounts = SIZE_MAX;
+    static PlayStats all, mine;   // one read at a time (Aurore's task thread)
+    playstats_fetch(&all);
+    *now = all.now;
+    memcpy(day_wday, all.day_wday, sizeof(all.day_wday));
+    if (rc) *rc = all.events_rc;
+    if (R_FAILED(all.events_rc)) return 0;
+    size_t n = 0;
+    for (u32 i = 0; i < all.count && n < max; i++) {
+        if (!all.games[i].week_s) continue;
+        PlayLogTotal *t = &out[n++];
+        memset(t, 0, sizeof(*t));
+        t->app_id = all.games[i].app_id;
+        t->today_s = all.games[i].today_s;
+        t->week_s = all.games[i].week_s;
+        memcpy(t->day_s, all.games[i].day_s, sizeof(t->day_s));
+    }
+    PlayAccount who[SIM_ACCOUNTS_MAX];
+    const size_t listed = playstats_accounts(who, SIM_ACCOUNTS_MAX, NULL);
+    size_t count = 0;
+    for (size_t a = 0; a < listed && count < max_accounts; a++) {
+        playstats_fetch_for(&mine, &who[a]);
+        PlayLogAccountDays *d = &accounts[count];
+        memset(d, 0, sizeof(*d));
+        d->uid[0] = who[a].uid[0];
+        d->uid[1] = who[a].uid[1];
+        u32 week_s = 0;
+        for (u32 i = 0; i < mine.count; i++)
+            for (int k = 0; k < 7; k++) {
+                d->day_s[k] += mine.games[i].day_s[k];
+                week_s += mine.games[i].day_s[k];
+            }
+        if (week_s) count++;   // an account that did not play is left out
+    }
+    // Only a homebrew is played with no account here: a game's time has its own.
+    size_t alone = 0;
+    PlayLogTotal unopened[4];
+    for (size_t i = 0; i < n && alone < 4; i++)
+        if (sim_is_homebrew(out[i].app_id)) unopened[alone++] = out[i];
+    *n_accounts = playlog_owner_add(owners, unopened, alone, accounts, count, max_accounts);
+    return n;
+}
+
 // The older play log: none, or with PLAYGUARD_SIM_JOURNAL an hour of the first
 // game by the first account 200, 199 and 198 days ago, and an hour of
 // sphaira's forwarder, on no account, 199 days ago.

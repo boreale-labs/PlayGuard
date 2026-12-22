@@ -72,6 +72,20 @@ bool set(Owners& o, uint64_t title, const std::string& account)
     if (account.empty()) o.by_title.erase(title);
     else if (is_account(account)) o.by_title[title] = account;
     else return false;
+    if (o.by_title.empty() && o.document.is_object()) o.document.erase("since");
+    return true;
+}
+
+std::string since(const Owners& o)
+{
+    const std::string date = json_util::string_at(o.document, "since");
+    return date.size() == 10 ? date : "";
+}
+
+bool note_since(Owners& o, const std::string& date)
+{
+    if (o.newer || o.by_title.empty() || date.size() != 10 || !since(o).empty()) return false;
+    o.document["since"] = date;
     return true;
 }
 

@@ -12,6 +12,7 @@
 #include <aurore/extern/nlohmann/json.hpp>
 
 #include "action/game_scan.hpp"
+#include "action/homebrews.hpp"
 #include "action/play_data.hpp"
 #include "action/sys_update_flow.hpp"
 #include "action/title_names.hpp"
@@ -21,6 +22,7 @@
 #include "sync/sync_state.h"
 #include "sync/sync_system.h"
 #include "ui/play_ui.hpp"
+#include "util/account_time.hpp"
 #include "util/doc_buffer.hpp"
 #include "util/game_cache.hpp"
 #include "util/nro.hpp"
@@ -35,27 +37,10 @@ namespace
 {
 using Clock = std::chrono::steady_clock;
 
-constexpr auto ACCOUNTS_FRESH = std::chrono::minutes(15);
 // The largest document a builder is let grow to (a console with hundreds of games).
 constexpr size_t DOC_LIMIT = 1024 * 1024;
 constexpr auto SPACE_EVERY = std::chrono::minutes(5);
 constexpr size_t GAMES_MAX = 64 * 1024;   // the agent's slot (AGENT_DOC_LARGE): the most played that fit
-
-// Every account's data, when each was read by this run not long ago (the
-// Activity tab's account filter reads them); else none: a partial split
-// would be wrong.
-std::vector<std::pair<PlayAccount, std::shared_ptr<const PlayStats>>> accounts_fresh()
-{
-    std::vector<std::pair<PlayAccount, std::shared_ptr<const PlayStats>>> out;
-    const auto& list = play_data::accounts();
-    if (list.empty()) return out;
-    for (const auto& a : list) {
-        const play_data::Key key = play_data::key_of(&a);
-        if (!play_data::fresh(key, std::chrono::duration_cast<std::chrono::seconds>(ACCOUNTS_FRESH))) return {};
-        out.push_back({ a, play_data::latest(key) });
-    }
-    return out;
-}
 
 // Today's activity (k = 0) or a finished day's (k = 1..6).
 // Only games go to the broker by their ID or name (sync/sync_titles.h): a
@@ -103,15 +88,15 @@ std::string activity_doc(const PlayStats& stats, int k, const std::string& date,
         if (is_game(stats.games[i].app_id)) apps.push_back({ stats.games[i].app_id, s });
         else homebrew_s += s;
     }
+    // Today with the homebrews given to each account, as the agent counts them.
     std::vector<SyncAccountTime> accounts;
-    const auto fresh = accounts_fresh();
-    for (const auto& a : fresh) {
-        SyncAccountTime t{};
-        t.uid[0] = a.first.uid[0];
-        t.uid[1] = a.first.uid[1];
-        for (uint32_t i = 0; a.second && i < a.second->count; i++)
-            t.seconds += k == 0 ? a.second->games[i].today_s : a.second->games[i].day_s[k];
-        accounts.push_back(t);
+    accounts.reserve(PLAYSTATS_MAX_ACCOUNTS);   // never null: nobody played is not "not read"
+    const auto days = play_data::account_days();
+    const bool known = days && days->known;
+    if (known) {
+        const std::string since = homebrews::published_since();
+        const account_time::Rows* rows = k == 0 ? &days->shared : &account_time::finished(*days, date, since);
+        for (const PlayLogAccountDays& a : *rows) accounts.push_back({ { a.uid[0], a.uid[1] }, a.day_s[k] });
     }
     SyncActivity act{};
     act.source = "app";
@@ -121,7 +106,7 @@ std::string activity_doc(const PlayStats& stats, int k, const std::string& date,
     act.apps = apps.data();
     act.n_apps = apps.size();
     act.homebrew_s = homebrew_s;
-    act.accounts = fresh.empty() ? nullptr : accounts.data();
+    act.accounts = known ? accounts.data() : nullptr;
     act.n_accounts = accounts.size();
     // While PlayGuard is in front, no game is being played.
     act.now_playing = 0;
@@ -172,15 +157,13 @@ std::string week_doc(const PlayStats& stats, const LocalTime& today, uint64_t ts
     for (int k = 6; k >= 0; k--) homebrew.push_back(homebrew_s[k] / 60);
     j["homebrew_min"] = homebrew;
     nlohmann::json accounts = nlohmann::json::array();
-    for (const auto& a : accounts_fresh()) {
-        nlohmann::json min = nlohmann::json::array();
-        for (int k = 6; k >= 0; k--) {
-            uint32_t s = 0;
-            for (uint32_t i = 0; a.second && i < a.second->count; i++) s += a.second->games[i].day_s[k];
-            min.push_back(s / 60);
+    const auto per_account = play_data::account_days();
+    if (per_account && per_account->known)
+        for (const PlayLogAccountDays& a : per_account->shared) {
+            nlohmann::json min = nlohmann::json::array();
+            for (int k = 6; k >= 0; k--) min.push_back(a.day_s[k] / 60);
+            accounts.push_back({ { "uid", title_id::text(a.uid[0]) + title_id::text(a.uid[1]) }, { "min", min } });
         }
-        accounts.push_back({ { "uid", title_id::text(a.first.uid[0]) + title_id::text(a.first.uid[1]) }, { "min", min } });
-    }
     j["accounts"] = accounts;
     return j.dump(-1, ' ', false, nlohmann::json::error_handler_t::replace);
 }
