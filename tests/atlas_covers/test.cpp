@@ -72,8 +72,38 @@ static void test_files()
     CHECK(tmp.remove());
 }
 
+static void test_offered()
+{
+    atlas_covers::Book book;
+    book.games = { { 1, "co1aaa" }, { 2, "co1bbb" }, { 3, "co1aaa" }, { 5, "co1ccc" } };
+    using Ids = std::vector<uint64_t>;
+    // The most played first; the cover of 1 and 3 once; 4 has none.
+    CHECK(atlas_covers::offered(book, { { 1, 10 }, { 2, 30 }, { 3, 20 }, { 4, 99 }, { 5, 30 } }) == Ids({ 2, 5, 3 }));
+    CHECK(atlas_covers::offered(book, {}).empty() && atlas_covers::offered({}, { { 1, 10 } }).empty());
+    std::vector<std::pair<uint64_t, uint64_t>> many;
+    for (uint64_t i = 100; i < 200; i++) {
+        book.games[i] = "co1many" + std::to_string(i);
+        many.emplace_back(i, i);
+    }
+    const Ids most = atlas_covers::offered(book, many);
+    CHECK(most.size() == atlas_covers::OFFERED_MAX && most.front() == 199);
+}
+
+static void test_ref()
+{
+    const std::string icon = atlas_covers::ref_of("co1abc");
+    CHECK(icon == "sdmc:/config/playguard/icons/atlas/co1abc.jpg");
+    CHECK(atlas_covers::name_of_ref(icon) == "co1abc");
+    CHECK(atlas_covers::ref_of("../../x").empty());
+    for (const char* other : { "", "lib:files", "sdmc:/config/playguard/icons/co1abc.jpg", "sdmc:/config/playguard/icons/atlas/.jpg",
+                               "sdmc:/config/playguard/icons/atlas/../../a.jpg", "sdmc:/config/playguard/icons/atlas/co1abc.png" })
+        CHECK(atlas_covers::name_of_ref(other).empty());
+}
+
 int main()
 {
+    test_offered();
+    test_ref();
     test_parse();
     test_refused();
     test_address();

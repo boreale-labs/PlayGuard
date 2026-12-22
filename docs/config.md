@@ -75,7 +75,6 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `activity_period` | integer | Activity's period: `0` today, `1` last 7 days, `3` last 30 days, `2` all time | `1` | Activity, Activity › All games |
 | `games_grid` | boolean | *Activity › All games* shows the games as a grid of covers; off, as a list | `true` | Activity › All games (Ⓨ) |
 | `check_grid` | boolean | *Console › Installed games* shows the games as covers; off, as a list | `true` | Console › Installed games (*View*) |
-| `atlas_covers` | boolean | each game's cover in place of its icon: Atlas' list of covers is read from jsDelivr once a week, and each cover downloaded once from wsrv.nl, which sees the console's IP address and the cover asked for. Off, nothing is asked | `false` | Activity (*Game covers from Atlas*) |
 | `activity_account` | string | the account Activity shows when PlayGuard starts: `"last"` (the one shown last, `activity_account_last`), `""` every account, or one user account's uid as 32 upper-case hex digits; an account no longer on the console reads as every account | `"last"` | Activity (*Account by default*) |
 | `activity_account_last` | string | the account Activity showed last: `""` every account, or a uid as above | `""` | Activity (*Account*) |
 | `export_format` | integer | the last export format: `0` CSV, `1` JSON, `2` XLSX, `3` PDF | `0` | Activity › Export |

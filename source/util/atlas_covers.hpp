@@ -1,7 +1,7 @@
 // atlas_covers — the games' covers named by Atlas (https://github.com/
-// boreale-labs/Atlas: platforms/switch/covers.json), shown in place of their
-// icons when Activity › Game covers from Atlas is on. The file is read whole,
-// never one game of it; each picture is IGDB's, asked once of wsrv.nl (an
+// boreale-labs/Atlas: platforms/switch/covers.json), offered as the icon of a
+// forwarder (action/atlas_cover_flow, activity/icon_sheet). The file is read
+// whole, never one game of it; each picture is IGDB's, asked once of wsrv.nl (an
 // image cache and resize service) as Pulka does, and kept on the SD card.
 // No homebrew is in the file. No UI, no console calls: host-tested
 // (tests/atlas_covers); the requests are in atlas_covers_net.cpp.
@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace atlas_covers
@@ -24,6 +25,7 @@ constexpr size_t PICTURE_MAX_BYTES = 256 * 1024;   // a picture is about 20 KB
 constexpr int    PICTURE_PX = 256;                 // a square, as the console's icons
 constexpr size_t FOLDER_MAX_BYTES = 32 * 1024 * 1024;   // all the pictures kept
 constexpr long   BOOK_KEEP_S = 7 * 24 * 3600;      // Atlas makes the file once a week
+constexpr size_t OFFERED_MAX = 40;                 // covers in the icon sheet, as the pictures of the SD card
 
 struct Book
 {
@@ -37,6 +39,17 @@ struct Book
 Book parse(const std::string& text);
 // The name of a game's cover, "" when Atlas has none.
 std::string name_of(const Book& book, uint64_t title);
+
+// Of the games played (title ID, seconds), those with a cover: the most played
+// first, OFFERED_MAX at most, a cover two of them share once.
+std::vector<uint64_t> offered(const Book& book, std::vector<std::pair<uint64_t, uint64_t>> played);
+
+// How a forwarder's icon names a cover: the copy kept beside the pictures of
+// the SD card's icons folder, which clearing the cache leaves
+// ("co1abc" -> "sdmc:/config/playguard/icons/atlas/co1abc.jpg").
+std::string ref_of(const std::string& name);
+// The cover `icon` names, "" when it is another picture.
+std::string name_of_ref(const std::string& icon);
 
 // 6 to 40 lower-case letters and digits: safe in an address and a file name.
 bool plain_name(const std::string& name);
