@@ -299,6 +299,7 @@ static void test_preferences()
     CHECK(d.week_start == -1);   // follows the language until chosen
     CHECK(d.activity_period == 1 && d.games_grid && d.check_grid && d.export_format == 0 && d.backup_keep == 0);
     CHECK(d.activity_account == "last" && d.activity_account_last.empty());
+    CHECK(!d.atlas_covers);   // nothing asked of the network until the parent turns it on
     CHECK(d.logs_keep == 20 && d.logs_keep_days == 0 && d.logs_keep_mb == 0);
     CHECK(d.update_daily && d.update_checked.empty() && d.clock_check && d.pin_lock == "changes" && d.pin_ask_again && d.pin_pauses);
     CHECK(!d.start_child && d.onboarding_at_start && d.intro && d.redraw_on_demand && d.dev_builds_order == "newest");
@@ -336,7 +337,7 @@ static void test_preferences()
     // Values from the lists are kept.
     write_config(R"({"start_tab": "activity", "extra_amounts": [30, 60, 90], "activity_period": 3, "effects": "full", "rail": "icons",
                     "activity_account": "0123456789ABCDEF0123456789ABCDEF", "activity_account_last": "",
-                    "games_grid": false, "check_grid": true, "export_format": 3, "backup_keep": 10, "update_daily": true, "sphaira_entry": false,
+                    "games_grid": false, "check_grid": true, "atlas_covers": true, "export_format": 3, "backup_keep": 10, "update_daily": true, "sphaira_entry": false,
                     "update_checked": "2026-10-07", "clock_check": true, "intro": false, "festive": false, "appearance": "native",
                     "logs_keep": 0, "logs_keep_days": 30, "logs_keep_mb": 5, "dev_builds_order": "number",
                     "update_via": "inplace", "update_latest": "1.2.0", "update_snooze_version": "1.2.0",
@@ -350,6 +351,7 @@ static void test_preferences()
     CHECK(c.logs_keep == 0 && c.logs_keep_days == 30 && c.logs_keep_mb == 5);
     CHECK(c.start_tab == "activity" && c.extra_amounts == std::vector<int>({ 30, 60, 90 }));
     CHECK(c.activity_period == 3 && !c.games_grid && c.check_grid && c.export_format == 3 && c.backup_keep == 10);
+    CHECK(c.atlas_covers);
     CHECK(c.look.effects == "full" && c.look.rail == "icons");
     CHECK(c.activity_account == "0123456789ABCDEF0123456789ABCDEF" && c.activity_account_last.empty());
     // The week's first day: a day is kept, anything else follows the language.

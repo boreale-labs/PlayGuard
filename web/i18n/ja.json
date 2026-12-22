@@ -153,6 +153,7 @@
   "sys_notes": {"label": "リリースノート（GitHub、switchbrew）", "options": {"": "接続できない", "sample": "サンプルの応答", "offline": "オフライン"}},
   "dev_builds": {"label": "開発ビルド（GitHub API）", "options": {"": "接続できない", "sample": "サンプルの応答", "offline": "オフライン"}},
   "dev_builds_delay": {"label": "GitHub の応答ごとの遅延（ミリ秒）"},
+  "atlas": {"label": "ゲームのジャケット（Atlas、wsrv.nl）", "options": {"": "接続できない", "sample": "サンプルの応答", "offline": "オフライン"}},
   "github_login": {"label": "GitHub へのサインイン", "options": {"": "接続できない", "ok": "承認", "denied": "拒否", "offline": "オフライン"}},
   "paste": {"label": "「レポートをオンラインで送信」の応答"},
   "fail": {"label": "失敗させる操作", "options": {"unlock": "解除", "unverified": "解除が確認されない", "relock": "再ロック", "write": "設定の書き込みすべて", "timer": "タイマーの読み込み", "clock": "時計の設定", "pin": "暗証番号の読み込み", "pin_entry": "暗証番号の画面をキャンセル", "bedtime": "おやすみ時間", "remove": "ソフトの削除", "launch": "起動バージョンのリセット", "verify": "整合性チェック", "forwarder": "フォワーダーのインストール・削除"}},

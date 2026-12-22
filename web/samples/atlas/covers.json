@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "platform": "switch",
+ "generated": "2026-12-22",
+ "source": "tools/sim_art.py",
+ "games": {
+  "0100A1B2C3D40000": "starkart",
+  "0100A1B2C3D41000": "islandbuilders",
+  "0100A1B2C3D42000": "pixelquest",
+  "0100A1B2C3D43000": "dragonvalley",
+  "0100A1B2C3D44000": "puzzlegarden",
+  "0100A1B2C3D4A000": "skykingdom",
+  "0100A1B2C3D48000": "hedgehogrush",
+  "0100A1B2C3D4B000": "oceanexplorer",
+  "0100A1B2C3D4D000": "moonracer"
+ }
+}
