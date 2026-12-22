@@ -881,13 +881,28 @@ jobs:
             exit 1
           fi
 
+  # The website and the web simulator, its smoke test and the site's layout
+  # (web.yml), called here for a pull request and the merge queue so that
+  # `ci-ok` waits for them: a job can only wait for jobs of its own workflow.
+  # web.yml sorts out by itself what a change needs, documentation included.
+  # On main it runs on its own. The permissions are the most its jobs ask for
+  # (GitHub refuses the call otherwise): `actions: write` is only for its
+  # release jobs, which main alone runs; the others declare less.
+  web:
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    permissions:
+      contents: read
+      pages: read
+      actions: write
+    uses: ./.github/workflows/web.yml
+
   # The one check the branch rules wait for (with conventional-title and
   # release-ready): every job above passed or was left out on purpose (skipped
   # by `changes`, or by the reduced run). A failed or cancelled job fails it;
   # run always, a skipped required check would let a failure through.
   ci-ok:
     if: ${{ always() && !inputs.tag }}
-    needs: [ meta, changes, host-tests, host-tests-clang-coverage, desktop-build, desktop-smoke, draw-budget, pr-captures, switch ]
+    needs: [ meta, changes, host-tests, host-tests-clang-coverage, desktop-build, desktop-smoke, draw-budget, pr-captures, switch, web ]
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:

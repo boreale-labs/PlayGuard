@@ -24,3 +24,5 @@ rules:
       # `uses: ./.github/workflows/build.yml` is the release's asset build; the
       # `$/` form is not worth a change on the release path.
       - release-please.yml
+      # `uses: ./.github/workflows/web.yml`: the same form, in the same build.
+      - build.yml

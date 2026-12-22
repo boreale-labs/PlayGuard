@@ -87,6 +87,7 @@ jobs:
       discussions: write
       pull-requests: read
       actions: write
+      pages: read   # asked by the build's `web` job, which a release skips
     uses: ./.github/workflows/build.yml
     # Only the secrets the build asks for (its workflow_call secrets), not
     # every secret of the repository: the Docker Hub login for the switch

@@ -287,7 +287,8 @@ then `SITE_SCREENSHOTS=/tmp/shots python3 tools/build_site.py /tmp/site`.
 
 `.github/workflows/web.yml` builds the site with the simulator in it for main
 and for each pull request (the `site` artifact, kept 30 days), which checks
-that it builds. It starts from main's last site and makes only what changed
+that it builds; for a pull request `build.yml` calls it, so that `ci-ok` waits
+for it. It starts from main's last site and makes only what changed
 since the commit that one was built from: the simulator (and its smoke test,
 about ten minutes) when the app, its resources, the simulator or the workflow
 changed; the screenshots and tours by hand, or for a release in a run after its site (above); the
@@ -305,8 +306,8 @@ screens; axe on the English pages and each language's home page. main's builds r
 Actions as the source of GitHub Pages: main's at the root, each open pull
 request's in `pr-<number>/` (not a fork's: its pages would be served from this
 site), then edits the pull request's comment with the links. It runs where
-main's workflows run (after each `web` run, when a pull request is closed, or
-by hand), as the `github-pages` environment requires, and only puts in place
+main's workflows run (after each `web` run of main, after each `build` run of
+a pull request whose web jobs passed, or by hand), as the `github-pages` environment requires, and only puts in place
 the files `web.yml` built. Each run publishes everything again, so a closed
 pull request's preview goes at the next one.
 
