@@ -173,7 +173,7 @@ pages; no framework, nothing to install but that.
   `docs/fr/`), else the English page, with a note saying it is not
   translated yet. A translation's first line,
   `<!-- translated from docs/<page>.md, sha256 <12 hex> -->`
-  (`tools/doc_stamp.py docs/<language>/<page>.md`), is the English page it
+  (`library/boreale-site/tools/doc_stamp.py docs/<language>/<page>.md`), is the English page it
   matches: once that page changes, the site says under the translation that
   the English one may be more recent, and links to it. GitHub's `> [!WARNING]` blocks become callouts, headings
   keep GitHub's anchors, a paragraph after `<!-- github-only -->` is left out

@@ -73,7 +73,7 @@ elif [ -z "$prev" ] && gh api "repos/$GH_REPO/contributors" --jq '[.[] | select(
   args+=(--contributors "$work/contributors.json")   # a first release: everyone so far
 fi
 # The screens that look different: this release's playguard-screens.zip
-# (the reference screens of its build, tools/visual_refs.py) against the
+# (the reference screens of its build, library/boreale-kit/tools/visual_refs.py) against the
 # previous release's, a before/after image attached to the release for the
 # page's "On screen" section (--apply; else only listed). A release without
 # the zip (before 1.3.0), or a previous one without it: no section.
@@ -95,7 +95,7 @@ if [ "$(grep -cx playguard-screens.zip <<< "$assets")" = 2 ]; then
       && unzip -q "$work/now/playguard-screens.zip" -d "$work/now/refs" \
       && unzip -q "$work/before/playguard-screens.zip" -d "$work/before/refs"; }; then
     no_sheet "the reference screens of $tag and $prev could not be downloaded (see the log above)"
-  elif ! python3 "$here/visual_refs.py" diff "$work/before/refs" "$work/now/refs" \
+  elif ! python3 "$here/../library/boreale-kit/tools/visual_refs.py" diff "$work/before/refs" "$work/now/refs" \
        --json "$work/screens.json" --sheet "$work/playguard-screens-changed.png"; then
     no_sheet "the screens could not be compared with $prev's (see the log above)"
   elif [ ! -s "$work/playguard-screens-changed.png" ]; then
