@@ -9,9 +9,9 @@ default), each on its own X display and D-Bus session
 (xvfb-run -a ... dbus-run-session), into <out-dir>/<scenario>/, with its
 output in <out-dir>/<scenario>.log.
 
-Then tools/visual_check.py compares each scenario that passed and has
+Then library/boreale-kit/tools/visual_check.py compares each scenario that passed and has
 tests/visual/<scenario>/SCREENS with its references, .visual-refs/<scenario>/
-(main's screens: `tools/visual_refs.py fetch` takes the latest release's,
+(main's screens: `library/boreale-kit/tools/visual_refs.py fetch` takes the latest release's,
 or a run's with --run). With --update, this run's screens become the
 local references instead (visual_refs.py keep), to compare the next run with.
 
@@ -32,8 +32,9 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SMOKE = os.path.join(ROOT, "tools", "desktop_smoke.py")
-VISUAL = os.path.join(ROOT, "tools", "visual_check.py")
-VISUAL_REFS = os.path.join(ROOT, "tools", "visual_refs.py")
+KIT_TOOLS = os.path.join(ROOT, "library", "boreale-kit", "tools")
+VISUAL = os.path.join(KIT_TOOLS, "visual_check.py")
+VISUAL_REFS = os.path.join(KIT_TOOLS, "visual_refs.py")
 SCREENS = os.path.join(ROOT, "tests", "visual")
 REFERENCES = os.environ.get("PLAYGUARD_VISUAL_REFS") or os.path.join(ROOT, ".visual-refs")
 DEFAULT = "smoke"   # the scenario run with no argument, as tests/visual/ names it
@@ -85,7 +86,7 @@ def only_freezes(log_path):
 def visual_check(shots, name, update):
     """Compares a scenario's screens with its references. Returns (state,
     changed screens): state is "ok", "changed", "none" (no references of
-    main's here: `tools/visual_refs.py fetch`) or "updated"."""
+    main's here: `library/boreale-kit/tools/visual_refs.py fetch`) or "updated"."""
     reference = os.path.join(REFERENCES, name)
     if update:
         out = subprocess.run([sys.executable, VISUAL_REFS, "keep", shots, name], capture_output=True, text=True)
@@ -170,7 +171,7 @@ def main():
             print(f"{name}: side-by-side images in {os.path.join(out_dir, name, 'visual_diff')}")
     if any(r[3] == "none" for r in rows):
         print(f"No references of main's in {os.path.relpath(REFERENCES, ROOT)}/ for some scenarios: "
-              "`python3 tools/visual_refs.py fetch` takes the latest release's.")
+              "`python3 library/boreale-kit/tools/visual_refs.py fetch` takes the latest release's.")
     if any(r[3] == "updated" for r in rows):
         print(f"This run's screens are now the local references ({os.path.relpath(REFERENCES, ROOT)}/).")
     return 1 if failed else 0

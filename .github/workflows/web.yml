@@ -172,7 +172,7 @@ jobs:
           "$RUNNER_TEMP/emsdk/emsdk" install "$EMSDK_VERSION"
           "$RUNNER_TEMP/emsdk/emsdk" activate "$EMSDK_VERSION"
       # Japanese, Korean and Chinese in the simulator: a CJK font cut out of
-      # Noto Sans CJK with fontTools (tools/web_cjk_font.py); the website's
+      # Noto Sans CJK with fontTools (library/boreale-kit/tools/web_cjk_font.py); the website's
       # documentation is Markdown (tools/build_site.py).
       # The packages as downloaded by main's last build (68 MB, the CJK font
       # 61 MB of it): an Ubuntu mirror served them at 78 kB/s once, 14 minutes
@@ -330,7 +330,7 @@ jobs:
           if [ "$RELEASE" = 1 ]; then rm -rf shots/en-US; echo "A release: the repository's English screenshots."; fi
           echo "$(find shots -type f | wc -l) files from main's site"
       # The screens against main's, published with its site: which ones this
-      # pull request changes (tools/visual_check.py, the footer clock masked;
+      # pull request changes (library/boreale-kit/tools/visual_check.py, the footer clock masked;
       # side by side in shots/visual_diff/), for its comment (pages.yml,
       # shots/compare.json) and the run's summary. A report, not a gate: a
       # change can be meant. A screen main does not have yet is left out.
@@ -348,7 +348,7 @@ jobs:
             echo "No screens on main's site yet: nothing to compare."
             exit 0
           fi
-          python3 tools/visual_check.py build-web/shots build-web/main-shots > build-web/compare.txt 2>&1 || true
+          python3 library/boreale-kit/tools/visual_check.py build-web/shots build-web/main-shots > build-web/compare.txt 2>&1 || true
           cat build-web/compare.txt
           python3 - <<'EOF'
           import json, os, re
@@ -379,7 +379,7 @@ jobs:
           cp -r build-web/simulator out/simulator
           cp -r build-web/shots out/simulator/shots
           # Its visits counted as the site's (not a preview's): Umami's tracker.
-          python3 tools/simulator_audience.py out/simulator
+          python3 library/boreale-kit/tools/simulator_audience.py out/simulator
           python3 - <<'EOF'
           import json, os
           build = {k.lower(): os.environ[k] for k in ("REPO", "SHA", "REF", "TITLE")}

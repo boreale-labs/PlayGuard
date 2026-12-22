@@ -371,7 +371,7 @@ set(ASSEMBLE_RESOURCES
             -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/bundle_sysmodules.cmake)
 
 # The web simulator: Japanese, Korean and Chinese drawn with the characters
-# the catalogs use, cut out of Noto Sans CJK (tools/web_cjk_font.py), as the
+# the catalogs use, cut out of Noto Sans CJK (library/boreale-kit/tools/web_cjk_font.py), as the
 # console draws them with its system fonts. It is served next to the page, not
 # packaged: the page waits for it only in those languages, and fetches it
 # after PlayGuard started in the others (web/README.md). Without the font or
@@ -386,15 +386,15 @@ if (PLAYGUARD_WEB)
     endif ()
     if (Python3_FOUND AND NOT PLAYGUARD_NO_FONTTOOLS AND EXISTS "${PLAYGUARD_WEB_CJK_FONT}")
         set(PLAYGUARD_CJK_CATALOGS)
-        foreach (resources ${PROJECT_RESOURCES} ${AURORE_RESOURCES})
+        foreach (resources ${PROJECT_RESOURCES} ${BOREALE_KIT}/../resources ${AURORE_RESOURCES})
             file(GLOB catalogs ${resources}/i18n/ja/*.json ${resources}/i18n/ko/*.json
                  ${resources}/i18n/zh-Hans/*.json ${resources}/i18n/zh-Hant/*.json)
             list(APPEND PLAYGUARD_CJK_CATALOGS ${catalogs})
         endforeach ()
         add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/cjk.otf
-            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/web_cjk_font.py
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-kit/tools/web_cjk_font.py
                     ${PLAYGUARD_WEB_CJK_FONT} ${CMAKE_BINARY_DIR}/cjk.otf ${CMAKE_CURRENT_SOURCE_DIR}
-            DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tools/web_cjk_font.py ${PLAYGUARD_CJK_CATALOGS}
+            DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-kit/tools/web_cjk_font.py ${PLAYGUARD_CJK_CATALOGS}
             COMMENT "Cutting the web simulator's CJK font out of ${PLAYGUARD_WEB_CJK_FONT}")
         add_custom_target(${PROJECT_NAME}_cjk DEPENDS ${CMAKE_BINARY_DIR}/cjk.otf)
         set(PLAYGUARD_SITE_CJK COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/cjk.otf ${CMAKE_BINARY_DIR}/simulator/cjk.otf)

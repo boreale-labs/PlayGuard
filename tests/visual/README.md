@@ -6,12 +6,12 @@ run (console time fixed, footer clock redrawn at the console's time, 16:00), one
 
 Each folder's `SCREENS` names the stable screens compared, one a line: that
 list is all git keeps. The references are **main's own screens**, never
-files kept by hand (`tools/visual_refs.py`): each smoke shard of a run of
+files kept by hand (`library/boreale-kit/tools/visual_refs.py`): each smoke shard of a run of
 main keeps its scenarios' screens, masked, in `.visual-refs/<scenario>/`,
 in the Actions cache for the next runs (`visual-refs-<shard>-…`, as the
 coverage and `.nro` size baselines) and as the run's `…-refs-<shard>`
 artifact. A pull request restores main's and compares with them
-(`tools/visual_check.py`); a scenario without any (a cache gone, a new
+(`library/boreale-kit/tools/visual_check.py`); a scenario without any (a cache gone, a new
 scenario) takes the latest release's `playguard-screens.zip`, or compares
 nothing yet, said as a warning. Each release attaches that zip, the
 reference screens of its build, and its page compares them with the
@@ -49,16 +49,16 @@ Locally, the same check against main's screens:
 
 ```sh
 make desktop
-python3 tools/visual_refs.py fetch                  # the latest release's playguard-screens.zip into .visual-refs/
+python3 library/boreale-kit/tools/visual_refs.py fetch                  # the latest release's playguard-screens.zip into .visual-refs/
                                                     # (a scenario added since that release comes from main's last run, with gh signed in)
-python3 tools/visual_refs.py fetch --run <run id>   # or a run's refs artifacts, with gh signed in
+python3 library/boreale-kit/tools/visual_refs.py fetch --run <run id>   # or a run's refs artifacts, with gh signed in
 xvfb-run -s "-screen 0 1280x720x24" python3 tools/desktop_smoke.py smoke
-python3 tools/visual_check.py smoke .visual-refs/smoke --screens tests/visual/smoke/SCREENS --scenario smoke
+python3 library/boreale-kit/tools/visual_check.py smoke .visual-refs/smoke --screens tests/visual/smoke/SCREENS --scenario smoke
 ```
 
 (`smoke-games … games`, `smoke-errors … errors` and so on the same way);
 `--expected "smoke/01_dashboard"` or `--expected any` as the `Screens:` line
-would. `python3 tools/visual_refs.py keep smoke smoke` makes this run's
+would. `python3 library/boreale-kit/tools/visual_refs.py keep smoke smoke` makes this run's
 screens the local references instead, to compare the next run with.
 Every scenario at once, three at a time (`-j` for more), with a summary:
 
