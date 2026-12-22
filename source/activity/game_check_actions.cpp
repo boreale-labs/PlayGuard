@@ -149,7 +149,7 @@ void GameCheckActivity::save_list(const std::vector<GameFacts>& games,
                   { "problem", "playguard/games/col_problem"_i18n, false } };
     for (const GameFacts& g : games) {
         const GameIssue issue = gamecheck_classify(&g, hos);
-        t.rows.push_back({ game_name(g), title_id::text(g.app_id), g.display_version, short_text(g, issue) });
+        t.rows.push_back({ game_check_text::listed_name(g, words()), title_id::text(g.app_id), g.display_version, short_text(g, issue) });
     }
     const std::string text = list_text(games);
     // Written off the UI thread, as the other exports; `done` back on it.

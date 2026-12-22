@@ -447,6 +447,11 @@
             "note": "Alle tijd, vroeger en later, telt dan mee in de activiteit van dat account. De tijdslimieten en de gegevens van de console veranderen niet.",
             "none": "Geen homebrew gespeeld zonder account.",
             "err_newer": "Deze keuze is opgeslagen door een nieuwere versie. Werk PlayGuard bij om ze te wijzigen."
+        },
+        "rename": {
+            "prompt": "Naam in PlayGuard",
+            "restore": "Oorspronkelijke naam herstellen",
+            "note": "Alleen PlayGuard toont deze naam. Het HOME-menu, de gegevens van de console en Toegang op afstand houden de oorspronkelijke."
         }
     },
     "library": {

@@ -58,16 +58,20 @@ std::vector<uint64_t> Groups::members(uint64_t id) const
 }
 
 Groups group(const PlayStats& all, const std::function<bool(const GameStat&)>& is_homebrew,
-             const std::function<std::string(const GameStat&)>& name_of)
+             const std::function<std::string(const GameStat&)>& name_of,
+             const std::function<std::string(const GameStat&)>& chosen)
 {
     Groups g;
     std::map<std::string, std::vector<const GameStat*>> names;
+    std::map<std::string, uint64_t> renamed;   // own name -> a title that has another
     for (uint32_t i = 0; i < all.count && i < PLAYSTATS_MAX; i++) {
         const GameStat& s = all.games[i];
         if (!is_homebrew(s)) continue;
         g.into[s.app_id] = s.app_id;
-        const std::string name = same_name(name_of(s));
+        const std::string own = same_name(name_of(s)), given = chosen ? same_name(chosen(s)) : "";
+        const std::string& name = given.empty() ? own : given;
         if (!name.empty()) names[name].push_back(&s);
+        if (!own.empty() && own != name) renamed.emplace(own, s.app_id);
     }
     for (const auto& [name, titles] : names) {
         const GameStat* most = *std::max_element(titles.begin(), titles.end(), [](const GameStat* a, const GameStat* b) {
@@ -76,6 +80,7 @@ Groups group(const PlayStats& all, const std::function<bool(const GameStat&)>& i
         for (const GameStat* s : titles) g.into[s->app_id] = most->app_id;
         g.by_name[name] = most->app_id;
     }
+    for (const auto& [own, id] : renamed) g.by_name.emplace(own, g.into[id]);
     return g;
 }
 

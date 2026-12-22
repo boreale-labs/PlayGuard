@@ -3,7 +3,8 @@
 // first and last play, its age rating (and whether the level in force blocks
 // it), and the all-time play time of each user account (read in the
 // background when the screen opens: a few requests for this game only), with
-// the time no account holds. A homebrew says who plays it, and asks
+// the time no account holds. Its name can be changed for PlayGuard's screens
+// (action/game_rename), and a homebrew says who plays it, and asks
 // (action/homebrews).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
@@ -40,6 +41,8 @@ class GameActivity : public aurore::Activity
     // Who plays it: a homebrew no account has a figure for, on a console with
     // accounts to choose from.
     void show_owner();
+    // Its name, chosen or its own, and the lines to change it (action/game_rename).
+    void show_name();
 
     GameStat game;
     std::shared_ptr<const PlayStats> stats;
@@ -49,14 +52,17 @@ class GameActivity : public aurore::Activity
     bool no_account = false;   // the console has no account's figure for it
     std::vector<AccountPlay> by_account;
     Result accounts_rc = 0;
+    bool rename_ready = false;  // the lines that rename it have their actions
     bool owner_ready = false;   // the line asking who plays it is up
     int  listener = 0;          // play_data::listen(): who plays it changed
     std::shared_ptr<bool> alive = std::make_shared<bool>(true);   // guards the accounts' read
 
     AURORE_BIND(aurore::Image,      icon,     "ga_icon");
     AURORE_BIND(aurore::Label,      name,     "ga_name");
-    AURORE_BIND(aurore::Box,        owner_box, "ga_owner_box");
     AURORE_BIND(aurore::DetailCell, owner,    "ga_owner");
+    AURORE_BIND(aurore::DetailCell, rename,   "ga_rename");
+    AURORE_BIND(aurore::DetailCell, restore,  "ga_restore");
+    AURORE_BIND(aurore::Label,      rename_note, "ga_rename_note");
     AURORE_BIND(PlayDaysView,     days,     "ga_days");
     AURORE_BIND(aurore::DetailCell, today,    "ga_today");
     AURORE_BIND(aurore::DetailCell, week,     "ga_week");

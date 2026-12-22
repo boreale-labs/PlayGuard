@@ -66,6 +66,23 @@ static void test_groups()
     CHECK(g.by_name.at("sample box") == OLD);
 }
 
+// Named by a parent: the two apart when only one of the names is another's,
+// a third with them when it is given their name.
+static void test_chosen()
+{
+    const auto all = everyone();
+    const auto homebrew = [](const GameStat& g) { return (g.app_id >> 56) == 5; };
+    const auto own = [](const GameStat& g) { return std::string(g.name); };
+    Groups g = group(*all, homebrew, own, [](const GameStat& s) { return s.app_id == NAMELESS ? "Sample box" : ""; });
+    CHECK(g.shown_as(NAMELESS) == OLD && g.members(OLD).size() == 3);
+    g = group(*all, homebrew, own, [](const GameStat& s) { return s.app_id == NEW ? "Files" : ""; });
+    CHECK(g.shown_as(NEW) == NEW && g.shown_as(OLD) == OLD);
+    CHECK(g.by_name.at("files") == NEW && g.by_name.at("sample box") == OLD);
+    // Both renamed: still found by the name their next forwarder will have.
+    g = group(*all, homebrew, own, [](const GameStat& s) { return s.app_id == NAMELESS ? "" : "Files"; });
+    CHECK(g.shown_as(NEW) == OLD && g.by_name.at("files") == OLD && g.by_name.at("sample box") == OLD);
+}
+
 static void test_everyone()
 {
     const auto all = everyone();
@@ -137,6 +154,7 @@ int main()
 {
     test_names();
     test_groups();
+    test_chosen();
     test_everyone();
     test_account();
     test_full();

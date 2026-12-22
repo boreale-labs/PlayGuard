@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <aurore.hpp>
 
+#include "action/game_rename.hpp"
 #include "action/pin_lock.hpp"
 #include "action/title_names.hpp"
 #include "sync/sync_titles.h"
@@ -92,10 +93,13 @@ const homebrew_view::Groups& groups()
 {
     static std::shared_ptr<const PlayStats> from;
     static homebrew_view::Groups made;
+    static unsigned names = 0;
     const auto all = play_data::latest("");
-    if (all != from) {
-        from = all;
-        made = all ? homebrew_view::group(*all, is_homebrew, [](const GameStat& g) { return play_data::known_name(g); })
+    if (all != from || names != game_rename::version()) {
+        from  = all;
+        names = game_rename::version();
+        made = all ? homebrew_view::group(*all, is_homebrew, [](const GameStat& g) { return play_data::known_name(g); },
+                                          [](const GameStat& g) { return game_rename::chosen(g.app_id, play_data::known_name(g)); })
                    : homebrew_view::Groups();
         klog::debug("homebrew", "{} homebrew title(s), {} name(s)", made.into.size(), made.by_name.size());
     }
@@ -147,7 +151,7 @@ activity_history::Homebrews for_history(const play_data::Key& account)
 
 unsigned version()
 {
-    return s_version;
+    return s_version + game_rename::version();
 }
 
 std::vector<Item> list()

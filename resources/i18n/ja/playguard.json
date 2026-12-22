@@ -209,7 +209,7 @@
         "profile_action_edit": "上限を編集…",
         "profile_action_rename": "名前を変更…",
         "profile_edit_title": "プリセット：{}",
-        "section_reliability": "Reliability",
+        "section_reliability": "信頼性",
         "section_bedtime": "おやすみアラーム",
         "bedtime_reset": "再び遊べる時刻",
         "bedtime_note": "毎日、または曜日ごとに適用されます。おやすみ時刻になると、本体はアラームを表示し、ソフトを中断することもあります（「時間になったとき」を参照）。再び遊べる時刻まで続きます。PlayGuardは本体が新しい時刻を返すことを確認し、返さない場合は元の設定に戻します。",
@@ -447,6 +447,11 @@
             "note": "割り当てると、これまでとこれからのすべての時間が、そのユーザーのプレイ記録に入ります。時間の制限と本体のデータは変わりません。",
             "none": "ユーザーなしでプレイしたHomebrewはありません。",
             "err_newer": "この選択は新しいバージョンで保存されています。変更するにはPlayGuardを更新してください。"
+        },
+        "rename": {
+            "prompt": "PlayGuardで表示する名前",
+            "restore": "元の名前に戻す",
+            "note": "この名前はPlayGuardでのみ表示されます。HOMEメニュー、本体のデータ、リモートアクセスでは元の名前のままです。"
         }
     },
     "library": {
