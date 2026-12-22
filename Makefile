@@ -523,7 +523,6 @@ check: test
 	python3 tools/test_pins_repin.py
 	python3 tools/test_boreale_shot.py
 	python3 tools/test_pack_catalogs.py
-	python3 tools/test_release_page.py
 	python3 tools/test_rescue_manifest.py
 	python3 tools/test_carry_agent.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync

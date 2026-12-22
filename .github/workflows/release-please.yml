@@ -3,76 +3,50 @@ name: release-please
 # On every push to main, release-please keeps a "chore(main): release X.Y.Z"
 # pull request up to date (CHANGELOG.md, version in CMakeLists.txt) from the
 # conventional commits. Merging that PR creates the vX.Y.Z tag and the GitHub
-# release; the build below then attaches the .nro / .zip to it. build.yml
-# does not run on tags, hence the direct call.
+# release, a pre-release at first; the build below then attaches the .nro /
+# .zip to it and lays out its page, and pages.yml publishes it once the site is
+# out too. build.yml does not run on tags, hence the direct call.
+#
+# By hand on another branch, or with "dry-run", it only writes in the run's
+# summary what it would do with that branch's configuration.
 on:
   push:
     branches: [ main ]
   # Re-run by hand, e.g. after editing a merged PR's release notes.
   workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only say what it would do (always so on another branch than main)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  pull-requests: read   # the dry run's; the rest is done with the release app's token
 
 jobs:
   release-please:
     runs-on: ubuntu-slim
-    permissions:
-      contents: write
-      pull-requests: write
     timeout-minutes: 10
     outputs:
-      release_created: ${{ steps.release.outputs.release_created || steps.retry.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name || steps.retry.outputs.tag_name }}
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      # A token of the "PlayGuard Release" GitHub App, not GITHUB_TOKEN: the
-      # app is on the tag ruleset's bypass list (GITHUB_TOKEN cannot create
-      # the vX.Y.Z tag), and its pushes to the release PR trigger the other
-      # workflows, so the required checks report on it.
-      # This token keeps the app's whole installation grant on purpose
-      # (.github/zizmor.yml): listing what release-please needs by permission-*
-      # inputs risks a missing one stopping a release.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          # The app's client ID (or, until RELEASE_APP_CLIENT_ID is set, its app ID:
-          # GitHub takes either as the JWT's issuer); "app-id" is deprecated.
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID || vars.RELEASE_APP_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-      # GitHub's GraphQL API now and then answers "Something went wrong while
-      # executing your query" (2026-10-22, on f11c5fa): one more try a minute
-      # later rather than a red main until the next push. release-please
-      # reads its state from GitHub (the release pull request's label, the
-      # releases made), so the second try starts from where the first stopped.
-      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+      # Shared by the repositories of the organisation: the release app's token,
+      # a second try after a failure, an error when the app is missing.
+      - uses: boreale-labs/.github/.github/actions/release-please@4d54434b6147c3b9073f744654766576316976db
         id: release
-        continue-on-error: true
         with:
-          token: ${{ steps.app-token.outputs.token }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-      - name: Wait before trying again
-        if: steps.release.outcome == 'failure'
-        run: sleep 60
-      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
-        id: retry
-        if: steps.release.outcome == 'failure'
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-      # A pre-release until its assets are attached, its page laid out and
-      # the site built with it (pages.yml publishes it then): releases/latest,
-      # which the app's update check and the site's download links read,
-      # stays on the previous release meanwhile, and on it should the assets
-      # job fail (Actions › build › Run workflow, its tag, then).
-      - name: The release a pre-release until its assets are there
-        if: ${{ (steps.release.outputs.release_created || steps.retry.outputs.release_created) == 'true' }}
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ steps.release.outputs.tag_name || steps.retry.outputs.tag_name }}
-        run: gh release edit "$TAG" --prerelease
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          target-branch: ${{ github.ref_name }}
+          dry-run: ${{ inputs.dry-run || github.ref != 'refs/heads/main' }}
+          # Until its assets are attached, its page laid out and the site built
+          # with it (pages.yml publishes it then): releases/latest, which the
+          # app's update check and the site's download links read, stays on the
+          # previous release meanwhile, and on it should the assets job fail
+          # (Actions › build › Run workflow, its tag, then).
+          prerelease: "true"
 
   assets:
     needs: release-please
