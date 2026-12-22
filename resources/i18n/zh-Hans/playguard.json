@@ -209,7 +209,7 @@
         "profile_action_edit": "编辑限制…",
         "profile_action_rename": "重命名…",
         "profile_edit_title": "配置：{}",
-        "section_reliability": "Reliability",
+        "section_reliability": "可靠性",
         "section_bedtime": "就寝时间",
         "bedtime_reset": "可再次游玩的时间",
         "bedtime_note": "适用于每一天，或按星期设置。到就寝时间时，主机会显示提醒，也可能中断软件（见“时间到时”），直到可以再次游玩。PlayGuard 会检查主机是否报告新的时间，否则会恢复之前的设置。",
@@ -447,6 +447,11 @@
             "note": "分配后，它过去和以后的全部时长都会计入该用户的游玩记录。时间限制和主机数据不会改变。",
             "none": "没有无用户的Homebrew记录。",
             "err_newer": "此选择由更新的版本保存。请更新PlayGuard后再修改。"
+        },
+        "rename": {
+            "prompt": "在PlayGuard中显示的名称",
+            "restore": "恢复原名称",
+            "note": "只有PlayGuard显示此名称。HOME菜单、主机数据和远程访问仍使用原名称。"
         }
     },
     "library": {

@@ -447,6 +447,11 @@
             "note": "Todo o tempo dele, passado e futuro, conta então na atividade dessa conta. Os limites de tempo e os dados da consola não mudam.",
             "none": "Nenhum homebrew jogado sem conta.",
             "err_newer": "Esta escolha foi guardada por uma versão mais recente. Atualize o PlayGuard para a alterar."
+        },
+        "rename": {
+            "prompt": "Nome mostrado no PlayGuard",
+            "restore": "Repor o nome original",
+            "note": "Só o PlayGuard mostra este nome. O menu HOME, os dados da consola e o Acesso remoto mantêm o original."
         }
     },
     "library": {
@@ -1844,7 +1849,7 @@
             "pin_weak": "Fácil de adivinhar",
             "pin_lock_off": "Abre sem ele",
             "alarm_off": "Alarme desligado",
-            "clock": "Não é preciso",
+            "clock": "Impreciso",
             "games": "Alguns não arrancam",
             "patches": "A verificar",
             "sd_space": "Quase cheio",

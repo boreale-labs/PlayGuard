@@ -77,9 +77,10 @@ std::string console_code(Result rc)
     return std::format("{:04}-{:04}", 2000u + (unsigned)(rc & 0x1FF), (unsigned)((rc >> 9) & 0x1FFF));
 }
 
-std::string game_name(const GameFacts& g, const std::function<std::string(const std::string& id)>& unnamed)
+std::string listed_name(const GameFacts& g, const Words& w)
 {
-    return g.name[0] ? std::string(g.name) : unnamed(title_id::text(g.app_id));
+    const std::string name = w.name(g);
+    return g.name[0] && name != g.name ? name + " (" + g.name + ")" : name;
 }
 
 Sorted sort_broken(const std::vector<GameFacts>& games, u32 hos, const Words& w)
@@ -95,7 +96,7 @@ Sorted sort_broken(const std::vector<GameFacts>& games, u32 hos, const Words& w)
     for (auto& group : out.by_group)
         std::stable_sort(group.begin(), group.end(), [&w](const Broken& a, const Broken& b) {
             if (a.issue != b.issue) return a.issue < b.issue;
-            return strcasecmp(game_name(a.game, w.unnamed).c_str(), game_name(b.game, w.unnamed).c_str()) < 0;
+            return strcasecmp(w.name(a.game).c_str(), w.name(b.game).c_str()) < 0;
         });
     return out;
 }
@@ -103,13 +104,13 @@ Sorted sort_broken(const std::vector<GameFacts>& games, u32 hos, const Words& w)
 std::map<u64, std::string> line_names(const std::vector<Broken>& broken, const Words& w)
 {
     std::map<std::string, std::vector<const GameFacts*>> same_name;
-    for (const Broken& b : broken) same_name[game_name(b.game, w.unnamed)].push_back(&b.game);
+    for (const Broken& b : broken) same_name[w.name(b.game)].push_back(&b.game);
     std::map<u64, std::string> out;
     for (const Broken& b : broken) {
         const GameFacts& g = b.game;
-        const std::string name = game_name(g, w.unnamed);
+        const std::string name = w.name(g);
         const auto& twins = same_name[name];
-        if (twins.size() < 2 || !g.name[0]) {
+        if (twins.size() < 2) {
             out[g.app_id] = name;
             continue;
         }
@@ -153,7 +154,7 @@ std::string list_text(const std::vector<GameFacts>& games, u32 hos, const Words&
     std::string text = w.list_title + "\n\n";
     for (const GameFacts& g : games) {
         const GameIssue issue = gamecheck_classify(&g, hos);
-        text += title_id::text(g.app_id) + "  " + game_name(g, w.unnamed) +
+        text += title_id::text(g.app_id) + "  " + listed_name(g, w) +
                 (g.display_version[0] ? " · " + w.version(g.display_version) : "") + " · " + w.problem(g, issue) + "\n";
     }
     return text;
@@ -162,7 +163,7 @@ std::string list_text(const std::vector<GameFacts>& games, u32 hos, const Words&
 std::string name_lines(const std::vector<GameFacts>& games, const Words& w)
 {
     std::string names;
-    for (size_t i = 0; i < games.size() && i < NAMES_SHOWN; i++) names += "\n" + game_name(games[i], w.unnamed);
+    for (size_t i = 0; i < games.size() && i < NAMES_SHOWN; i++) names += "\n" + w.name(games[i]);
     if (games.size() > NAMES_SHOWN) names += "\n…";
     return names;
 }

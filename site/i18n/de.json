@@ -162,7 +162,7 @@
  "f_timer_title": "Spielzeitlimit",
  "f_timer_text": "Jeden Tag gleich oder eines pro Tag, ein Wochenlimit, ein Schlafenszeit-Alarm, Augenpausen, Profile, zusätzliche Zeit oder für heute nicht mehr spielen mit einem Druck, „{{app:console_lock/title}}“ mit einem Schalter.",
  "f_activity_title": "Aktivität",
- "f_activity_text": "Zeit pro Spiel und pro Benutzer, Diagramme, Export als CSV, JSON, XLSX oder PDF.",
+ "f_activity_text": "Zeit pro Spiel und pro Benutzer, Diagramme, eigene Namen für Spiele, Export als CSV, JSON, XLSX oder PDF.",
  "f_restrictions_title": "Einschränkungen und Geheimzahl",
  "f_restrictions_text": "Einschränkungsstufe, Altersfreigabe, Geheimzahl, vorübergehendes Entsperren, geschützte Forwarder im HOME-Menü.",
  "f_console_title": "Konsole",

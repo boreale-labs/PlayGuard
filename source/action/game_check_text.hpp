@@ -51,6 +51,7 @@ u32 required_hos(const GameFacts& g);
 std::string fix_key(const GameFacts& g, GameIssue issue, u32 current_hos);
 
 // What the change history keeps: "Name (0100…)", the ID alone when unnamed.
+// The game's own name: a record outlives the one a parent chose.
 std::string history_label(const GameFacts& g);
 // A system result as the console shows it: "2016-0601".
 std::string console_code(Result rc);
@@ -59,7 +60,7 @@ std::string console_code(Result rc);
 // reads them from the catalogs).
 struct Words
 {
-    std::function<std::string(const std::string& id)> unnamed;   // a game without a name, from its ID
+    std::function<std::string(const GameFacts&)>      name;      // the game's name as the screens say it
     std::function<std::string(const std::string& v)>  version;   // "version 1.4.0", from the game's own
     std::function<std::string(const GameFacts&, GameIssue)> problem;   // the cell's value: what the HOME menu shows
     std::string list_title;                                      // the list to install again's
@@ -67,8 +68,9 @@ struct Words
     std::function<std::string(int)> checked_min, checked_h;      // "Checked 12 min ago.", "… 3 h ago."
 };
 
-// The game's name, or `unnamed` of its ID.
-std::string game_name(const GameFacts& g, const std::function<std::string(const std::string& id)>& unnamed);
+// The game in a list to keep: "Name (own name)" when it was given another,
+// since the own one is what to look for to install it again.
+std::string listed_name(const GameFacts& g, const Words& w);
 
 // A game with a problem.
 struct Broken

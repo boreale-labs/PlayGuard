@@ -330,6 +330,7 @@ activity_summary_SRC   := $(KIT)/util/date.cpp source/util/activity_history.cpp 
 activity_history_SRC   := $(KIT)/util/date.cpp source/util/activity_history.cpp tests/activity_history/test.cpp
 homebrew_view_SRC   := source/util/homebrew_view.cpp tests/homebrew_view/test.cpp
 play_owners_SRC   := source/util/play_owners.cpp tests/play_owners/test.cpp
+game_names_SRC   := source/util/game_names.cpp source/util/homebrew_view.cpp tests/game_names/test.cpp
 activity_archive_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp tests/activity_archive/test.cpp
 play_journal_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp source/util/play_journal.cpp tests/play_journal/test.cpp
 play_journal_CSRC  := $(CALENDAR_C) $(PG)/util/playlog.c

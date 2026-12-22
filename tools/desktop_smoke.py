@@ -118,6 +118,11 @@ The "homebrew_owner" scenario opens Activity › Who plays the homebrews: the
 two forwarders of sphaira as one line, given to Alice; homebrew_owners.json
 must hold both, and Alice's figures then count them.
 
+The "game_names" scenario renames the game played most, then sphaira (two
+forwarders shown as one line) from their screens in Activity: game_names.json
+must hold the names and the originals, no other file has them, the lists show
+them, and the game goes back to its own name in one press.
+
 The "loading" scenario stops the start-up on the loading screen
 (PLAYGUARD_SIM_HOLD_LOADING), at its last step, for its screenshot. Every
 other scenario waits for the first screen after it, at least 2 s later (the
@@ -176,7 +181,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|
+Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -234,6 +239,7 @@ FORWARDERS = SCENARIO == "forwarders"
 HBMENU = SCENARIO == "hbmenu"
 HOMEBREW = SCENARIO == "homebrew"
 HOMEBREW_OWNER = SCENARIO == "homebrew_owner"
+GAME_NAMES = SCENARIO == "game_names"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -834,6 +840,12 @@ if ACTIVITY_IMPORT:
     env["PLAYGUARD_SIM_JOURNAL"] = "1"
     if os.path.exists(os.path.join(nand_dir, "play_journal.json")):
         os.remove(os.path.join(nand_dir, "play_journal.json"))
+if GAME_NAMES:
+    # sphaira's two forwarders among the games; no name chosen yet.
+    env["PLAYGUARD_SIM_HOMEBREW"] = "2"
+    names_file = os.path.join(nand_dir, "game_names.json")
+    if os.path.exists(names_file):
+        os.remove(names_file)
 if LIBRARY:
     # A large library: All games builds its first covers, then the rest on
     # "Show every game".
@@ -3544,6 +3556,67 @@ if HOMEBREW_OWNER:
     shot("09_taken_back")
     if json.load(open(owners_file, encoding="utf-8")).get("titles"):
         fail("sphaira is still given to an account")
+    finish()
+if GAME_NAMES:
+    # Activity › All games, a game's screen › Rename: the name typed over its own, seen there, in
+    # the list and in the file; then back to its own; then sphaira, whose two forwarders share theirs.
+    time.sleep(3)
+    def chosen():
+        return {t: (e.get("name"), e.get("original")) for t, e in
+                json.load(open(names_file, encoding="utf-8")).get("titles", {}).items()}
+    def rename(length, name):
+        go_to("Rename")
+        key("Return")          # the keyboard, on the name it has
+        time.sleep(1)
+        key("BackSpace", length)
+        for c in name:
+            key({" ": "space"}.get(c, c))
+        shot("02_keyboard" if name.startswith("k") else "06_keyboard")
+        key("Return")
+        time.sleep(1)
+    key("Down", steps("dashboard", "activity"))
+    key("Right")
+    key_to_end("Down")         # the last line: Account shown first
+    go_to("All games", "Up")
+    key("Return")
+    time.sleep(1)
+    key("Return")              # the first: the most played this week
+    time.sleep(1)
+    shot("01_game")
+    own = "Star Kart Racers"
+    rename(len(own), "karts of dad")
+    shot("03_renamed")
+    if list(chosen().values()) != [("karts of dad", own)]:
+        fail(f"the game was not renamed: {chosen()}")
+    key("Escape")
+    time.sleep(1)
+    shot("04_list")
+    key("Return")
+    time.sleep(1)
+    go_to("Restore the original name")
+    key("Return")
+    time.sleep(1)
+    shot("05_restored")
+    if chosen():
+        fail(f"the game kept the name chosen: {chosen()}")
+    key("Escape")
+    time.sleep(1)
+    key("Right", 4)            # sphaira's cover
+    key("Return")
+    time.sleep(1)
+    rename(len("sphaira"), "file manager")
+    shot("07_homebrew")
+    if chosen() != {"050537E2542E2000": ("file manager", "sphaira"), "0505A1B2C3D4E000": ("file manager", "Sphaira")}:
+        fail(f"sphaira's two forwarders were not renamed: {chosen()}")
+    # A name of PlayGuard's own: in no other file (the archive, what the agent reads).
+    for root, _, files in os.walk(nand_dir):
+        for f in files:
+            with open(os.path.join(root, f), "rb") as read:
+                if f != "game_names.json" and b"file manager" in read.read():
+                    fail(f"the name chosen is in {f}")
+    key("Escape")
+    time.sleep(1)
+    shot("08_homebrew_list")
     finish()
 if WEEK_BUDGET:
     # Play timer › Weekly limit: the screen with no budget, the picker, 10 h chosen (rules.json

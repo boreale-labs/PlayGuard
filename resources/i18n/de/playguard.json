@@ -447,6 +447,11 @@
             "note": "Die gesamte Zeit, vergangene und künftige, zählt dann in der Aktivität dieses Nutzers. Die Zeitlimits und die Daten der Konsole ändern sich nicht.",
             "none": "Keine Homebrew-App ohne Nutzer gespielt.",
             "err_newer": "Diese Wahl wurde von einer neueren Version gespeichert. Aktualisieren Sie PlayGuard, um sie zu ändern."
+        },
+        "rename": {
+            "prompt": "In PlayGuard angezeigter Name",
+            "restore": "Ursprünglichen Namen wiederherstellen",
+            "note": "Nur PlayGuard zeigt diesen Namen. Das HOME-Menü, die Daten der Konsole und Fernzugriff behalten den ursprünglichen."
         }
     },
     "library": {

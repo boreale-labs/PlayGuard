@@ -162,7 +162,7 @@
  "f_timer_title": "Speeltijdlimiet",
  "f_timer_text": "Elke dag dezelfde of één per dag, een weeklimiet, een bedtijdalarm, oogpauzes, profielen, extra tijd of vandaag niet meer spelen met één druk, '{{app:console_lock/title}}' met één schakelaar.",
  "f_activity_title": "Activiteit",
- "f_activity_text": "Tijd per game en per gebruiker, grafieken, export naar CSV, JSON, XLSX of PDF.",
+ "f_activity_text": "Tijd per game en per gebruiker, grafieken, een eigen naam voor een game, export naar CSV, JSON, XLSX of PDF.",
  "f_restrictions_title": "Beperkingen en pincode",
  "f_restrictions_text": "Beperkingsniveau, leeftijdsclassificatie, pincode, tijdelijk ontgrendelen, beveiligde forwarders in het HOME-menu.",
  "f_console_title": "Console",

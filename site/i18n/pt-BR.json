@@ -162,7 +162,7 @@
  "f_timer_title": "Limite de tempo de jogo",
  "f_timer_text": "O mesmo todos os dias ou um por dia, um limite semanal, um alarme de dormir, pausas para os olhos, perfis, tempo extra ou parar de jogar por hoje com um toque, \"{{app:console_lock/title}}\" em um só botão.",
  "f_activity_title": "Atividade",
- "f_activity_text": "Tempo por jogo e por usuário, gráficos, exportação para CSV, JSON, XLSX ou PDF.",
+ "f_activity_text": "Tempo por jogo e por usuário, gráficos, um nome à sua escolha para um jogo, exportação para CSV, JSON, XLSX ou PDF.",
  "f_restrictions_title": "Restrições e PIN",
  "f_restrictions_text": "Nível de restrição, classificação indicativa, PIN, desbloqueio temporário, forwarders do menu HOME protegidos.",
  "f_console_title": "Console",

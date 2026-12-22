@@ -447,6 +447,11 @@
             "note": "Tutto il suo tempo, passato e futuro, conta allora nell'attività di quell'utente. I limiti di tempo e i dati della console non cambiano.",
             "none": "Nessun homebrew giocato senza utente.",
             "err_newer": "Questa scelta è stata salvata da una versione più recente. Aggiorna PlayGuard per modificarla."
+        },
+        "rename": {
+            "prompt": "Nome mostrato in PlayGuard",
+            "restore": "Ripristina il nome originale",
+            "note": "Solo PlayGuard mostra questo nome. Il menu HOME, i dati della console e Accesso remoto mantengono quello originale."
         }
     },
     "library": {

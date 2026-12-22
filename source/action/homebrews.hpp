@@ -33,7 +33,7 @@ play_data::Key owner(uint64_t id, const std::string& name = "");
 std::set<uint64_t> owned(const play_data::Key& account);
 // The same for the dated archive (activity_history::build), on any thread.
 activity_history::Homebrews for_history(const play_data::Key& account);
-// Raised by every give(): what play_data::shown() made before is out of date.
+// Raised by every give() and every new name (action/game_rename): what play_data::shown() made before is out of date.
 unsigned version();
 
 // A homebrew to give, or given: its figures, every account together.

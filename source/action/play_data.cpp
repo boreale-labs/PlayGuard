@@ -16,6 +16,7 @@
 #include "util/homebrew_view.hpp"
 #include "util/paths.hpp"
 #include "util/play_cache.hpp"
+#include "action/game_rename.hpp"
 #include "action/homebrews.hpp"
 #include "action/play_journal_flow.hpp"
 #include "action/title_names.hpp"
@@ -392,7 +393,20 @@ std::string known_name(const GameStat& g)
     return system.empty() ? title_names::recorded(g.app_id) : system;
 }
 
+std::string installed_name(const GameFacts& g)
+{
+    const std::string chosen = game_rename::chosen(g.app_id, g.name);
+    if (!chosen.empty()) return chosen;
+    return g.name[0] ? std::string(g.name) : unnamed(title_id::text(g.app_id));
+}
+
 std::string game_name(const GameStat& g)
+{
+    const std::string chosen = game_rename::chosen(g.app_id, known_name(g));
+    return chosen.empty() ? own_name(g) : chosen;
+}
+
+std::string own_name(const GameStat& g)
 {
     if (g.name[0]) return g.name;
     const std::string id = title_id::text(g.app_id);

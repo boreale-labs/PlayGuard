@@ -17,12 +17,6 @@ namespace
 {
 constexpr float ICON_SIZE = 72;
 
-// A game without a name: its ID (a system program: its name).
-std::string unnamed_text(const std::string& id)
-{
-    return play_data::unnamed(id);
-}
-
 // A version as people know it: "version 1.4.0" when it is the installed
 // one (the game says how it shows it), else "update #4" (an update's version
 // is its number times 0x10000) or "the game without its updates".
@@ -69,7 +63,7 @@ std::string developer_text(const GameFacts& g)
 
 std::string game_name(const GameFacts& g)
 {
-    return game_check_text::game_name(g, unnamed_text);
+    return play_data::installed_name(g);
 }
 
 // The cell's value: what the HOME menu shows, in a few words.
@@ -84,7 +78,7 @@ std::string short_text(const GameFacts& g, GameIssue issue)
 game_check_text::Words words()
 {
     game_check_text::Words w;
-    w.unnamed = unnamed_text;
+    w.name = play_data::installed_name;
     w.version = [](const std::string& v) { return aurore::getStr("playguard/games/version", v); };
     w.problem = short_text;
     w.list_title = "playguard/games/list_title"_i18n;

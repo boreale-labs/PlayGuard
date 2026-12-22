@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- One game of the Activity tab: its icon and name, its last seven days as
-     bars, the figures and the play time of each user account. Read-only (B
-     goes back; nothing to focus, the D-pad scrolls), but for a homebrew: who
-     plays it, a choice of PlayGuard's own. Filled by
+     bars, the figures and the play time of each user account. Its name
+     can be changed for PlayGuard's screens, and a homebrew says who plays it:
+     choices of PlayGuard's own, the rest is read-only. Filled by
      source/activity/game_activity.cpp. -->
 
 <aurore:AppletFrame
@@ -32,10 +32,11 @@
                 <aurore:Image id="ga_icon" width="72" height="72" cornerRadius="@style/cadran/radius/icon" marginRight="20"/>
                 <aurore:Label id="ga_name" text="" fontSize="28" grow="1.0"/>
             </aurore:Box>
-            <aurore:Box id="ga_owner_box" width="auto" height="auto" axis="column" alignItems="stretch" marginBottom="24" visibility="gone">
-                <aurore:DetailCell id="ga_owner" title="@i18n/playguard/activity/homebrew/played_by"/>
-            </aurore:Box>
-            <aurore:Header title="@i18n/playguard/activity/week" marginBottom="8"/>
+            <aurore:DetailCell id="ga_owner" title="@i18n/playguard/activity/homebrew/played_by" visibility="gone"/>
+            <aurore:DetailCell id="ga_rename" title="@i18n/playguard/forwarders/action_rename"/>
+            <aurore:DetailCell id="ga_restore" title="@i18n/playguard/activity/rename/restore" visibility="gone"/>
+            <aurore:Label id="ga_rename_note" text="@i18n/playguard/activity/rename/note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
+            <aurore:Header title="@i18n/playguard/activity/week" marginTop="24" marginBottom="8"/>
             <PlayDaysView id="ga_days" width="auto" height="auto" marginTop="8" marginBottom="16"/>
             <aurore:Header title="@i18n/playguard/activity/section_game_time" marginTop="8" marginBottom="8"/>
             <aurore:DetailCell id="ga_today" focusable="false" title="@i18n/playguard/activity/today"/>

@@ -15,6 +15,7 @@
 #include "action/clock_flow.hpp"
 #include "action/component_flow.hpp"
 #include "action/console_actions.hpp"
+#include "action/game_rename.hpp"
 #include "action/nintendo_dns.hpp"
 #include "action/notice_rules.hpp"
 #include "action/notices.hpp"
@@ -271,8 +272,8 @@ void note_play_data(const PtState& pt)
             detail += " " + (trend.trend == Trend::More   ? aurore::getStr("playguard/notices/week_more", ui::fmt_limit(trend.amount_min))
                              : trend.trend == Trend::Less ? aurore::getStr("playguard/notices/week_less", ui::fmt_limit(trend.amount_min))
                                                           : "playguard/notices/week_same"_i18n);
-        if (week.top >= 0 && stats->games[week.top].name[0])
-            detail += "\n" + aurore::getStr("playguard/notices/week_top", std::string(stats->games[week.top].name),
+        if (week.top >= 0 && (stats->games[week.top].name[0] || !game_rename::chosen(stats->games[week.top].app_id, play_data::known_name(stats->games[week.top])).empty()))
+            detail += "\n" + aurore::getStr("playguard/notices/week_top", play_data::game_name(stats->games[week.top]),
                                           ui::fmt_duration(week.top_s));
         notices::set("week", Level::Info, aurore::getStr("playguard/notices/week", ui::fmt_duration(week.total_s)), detail,
             open_label("activity"), []() {
