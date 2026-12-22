@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Static checks on the app resources (run in CI and by `make check`).
 
+- a text of the app's or the website's catalogs still in English is
+  warned about;
 - every i18n JSON file parses, and every language (resources/i18n/<code>/
   playguard.json) defines exactly the keys of en-US, with as many "{}";
 - Aurore's ui::LANGUAGES (library/aurore, the language picker's list that
@@ -97,6 +99,8 @@ warnings = []
 # Names that read the same in every language.
 SAME_IN_EVERY_LANGUAGE = {"about/made_in_france", "tools/update_via_values/appstore", "update/appstore",
                           "tools/storage_emummc", "tools/storage_sysmmc"}
+# The same, in the website's catalogs (site/i18n/).
+SITE_SAME_IN_EVERY_LANGUAGE = {"tour_console_b1"}
 
 
 def flatten(d, prefix=""):
@@ -145,6 +149,30 @@ for lang, cat in sorted(catalogs.items()):
     for k in sorted(set(base) & set(cat)):
         if str(base[k]).count("{}") != str(cat[k]).count("{}"):
             errors.append(f"{lang}: placeholder count differs for {k}")
+
+# The website's texts left in English, by the same rule.
+def site_catalog(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return flatten(json.load(f))
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"{path}: {e}")
+        return {}
+
+
+site_english = f"{ROOT}/site/i18n/{BASE}.json"
+if os.path.exists(site_english):
+    site_base = site_catalog(site_english)
+    for path in sorted(glob.glob(f"{ROOT}/site/i18n/*.json")):
+        lang = os.path.basename(path)[:-len(".json")]
+        if lang == BASE:
+            continue
+        cat = site_catalog(path)
+        for k in sorted(set(site_base) & set(cat)):
+            v = str(cat[k])
+            if v == str(site_base[k]) and k not in SITE_SAME_IN_EVERY_LANGUAGE \
+                    and len(re.findall(r"[A-Za-z]{2,}", v)) >= 3:
+                warnings.append(f"site {lang}: {k} is still in English")
 
 # A text for exactly one ("files_one") goes with the text for any other count
 # ("files"): the code reads the second one for every count but 1.
