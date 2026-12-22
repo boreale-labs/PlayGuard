@@ -21,7 +21,11 @@
 # created. A release laid out before is laid out again from its lists (a
 # changed summary file, a new layout), keeping its summary when there is no
 # file for it: no second call to OpenRouter. The same page is not edited.
-# Nothing here fails a release: a part that cannot be had is left out.
+# Nothing here fails a release: a part that cannot be had is left out. The
+# image of the screens that changed is the one part whose absence is an
+# error: it is said as one, and in Actions the step's `screens` output is
+# "missing", which the workflows turn into a failed job once all the rest is
+# done ("ok": attached; "none": nothing to show). Needs ImageMagick for it.
 set -euo pipefail
 tag=${1:?usage: tools/release_page.sh vX.Y.Z [--apply]}
 apply=${2:-}
@@ -73,21 +77,37 @@ fi
 # previous release's, a before/after image attached to the release for the
 # page's "On screen" section (--apply; else only listed). A release without
 # the zip (before 1.3.0), or a previous one without it: no section.
-if [ -n "$prev" ] && gh release download "$tag" -p playguard-screens.zip -D "$work/now" 2>/dev/null \
-    && gh release download "$prev" -p playguard-screens.zip -D "$work/before" 2>/dev/null; then
+screens=none
+no_sheet() {   # no_sheet <why>
+  screens=missing
+  echo "::error title=Release page::$tag has no image of the screens that changed: $1"
+  echo "❌ **Release page** — no image of the screens that changed: $1" >> "$summary_out"
+}
+assets=""
+if [ -n "$prev" ] && ! assets=$(for t in "$tag" "$prev"; do
+     gh release view "$t" --json assets --jq '.assets[].name' || exit 1; done); then
+  no_sheet "the assets of $tag and $prev could not be listed"
+fi
+if [ "$(grep -cx playguard-screens.zip <<< "$assets")" = 2 ]; then
   mkdir -p "$work/now/refs" "$work/before/refs"
-  unzip -q "$work/now/playguard-screens.zip" -d "$work/now/refs"
-  unzip -q "$work/before/playguard-screens.zip" -d "$work/before/refs"
-  if python3 "$here/visual_refs.py" diff "$work/before/refs" "$work/now/refs" \
+  if ! { gh release download "$tag" -p playguard-screens.zip -D "$work/now" \
+      && gh release download "$prev" -p playguard-screens.zip -D "$work/before" \
+      && unzip -q "$work/now/playguard-screens.zip" -d "$work/now/refs" \
+      && unzip -q "$work/before/playguard-screens.zip" -d "$work/before/refs"; }; then
+    no_sheet "the reference screens of $tag and $prev could not be downloaded (see the log above)"
+  elif ! python3 "$here/visual_refs.py" diff "$work/before/refs" "$work/now/refs" \
        --json "$work/screens.json" --sheet "$work/playguard-screens-changed.png"; then
-    if [ -s "$work/playguard-screens-changed.png" ] && [ "$apply" = --apply ]; then
-      gh release upload "$tag" --clobber "$work/playguard-screens-changed.png"
-    fi
-    args+=(--screens "$work/screens.json")
+    no_sheet "the screens could not be compared with $prev's (see the log above)"
+  elif [ ! -s "$work/playguard-screens-changed.png" ]; then
+    args+=(--screens "$work/screens.json")   # not a screen differs: no section
+  elif [ "$apply" = --apply ] && ! gh release upload "$tag" --clobber "$work/playguard-screens-changed.png"; then
+    no_sheet "it could not be attached (see the log above)"
   else
-    echo "::warning title=Release page::the screens could not be compared with $prev's (see the log above)"
+    screens=ok
+    args+=(--screens "$work/screens.json")
   fi
 fi
+[ -z "${GITHUB_OUTPUT:-}" ] || echo "screens=$screens" >> "$GITHUB_OUTPUT"
 if [ "${GITHUB_WORKFLOW:-}" = release-please ] && [ -n "${GITHUB_RUN_ID:-}" ]; then
   run_url="$repo_url/actions/runs/$GITHUB_RUN_ID"
 else

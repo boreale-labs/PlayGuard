@@ -58,7 +58,18 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           # Only to edit the release's discussion (tools/release_page.sh).
           permission-discussions: write
+      # The before/after image of the screens that changed is drawn with
+      # ImageMagick, which the runner's image does not have (1.4.0 went out
+      # without it), and the font of the screens' names. An install that fails
+      # leaves the rest of the page to be laid out; the job's last step says it.
+      - name: ImageMagick
+        continue-on-error: true
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update
+          sudo apt-get install -y -q --no-install-recommends imagemagick fonts-dejavu-core
       - name: Release page
+        id: page
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -71,3 +82,8 @@ jobs:
         run: |
           [ -n "$TAG" ] || TAG=$(gh release view --json tagName --jq .tagName)
           tools/release_page.sh "$TAG" $APPLY
+      - name: The image of the screens that changed is there
+        if: steps.page.outputs.screens == 'missing'
+        run: |
+          echo "::error title=Release page::the image of the screens that changed is missing (see the Release page step)"
+          exit 1
