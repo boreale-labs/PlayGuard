@@ -1,18 +1,19 @@
 name: web
 
 # PlayGuard's website (site/README.md) with the web simulator in it
-# (web/README.md), built for main and for each pull request into one artifact,
-# `site`: the home page and the documentation in the console's 15 languages,
+# (web/README.md), built for main and for each pull request (called there by
+# build.yml, whose `ci-ok` waits for it) into one artifact, `site`: the home page and the documentation in the console's 15 languages,
 # their screenshots taken in each language from the simulator, and the
 # simulator in simulator/. pages.yml publishes them on GitHub Pages:
 # main's at the root, each open pull request's in pr-<number>/.
 on:
   push:
     branches: [ main ]
-  pull_request:
-  # The merge queue (build.yml says why): the site built once more on top of
-  # main, its links checked, nothing published (pages.yml leaves it out).
-  merge_group:
+  # By build.yml, for a pull request and for the merge queue (build.yml says
+  # why): there the site is built once more on top of main, its links checked,
+  # nothing published (pages.yml leaves it out). `github.event_name` is the
+  # caller's.
+  workflow_call:
   # By hand (Actions › web › Run workflow): `all` builds the simulator, takes
   # every screenshot and renders every tour again, whatever changed.
   workflow_dispatch:
