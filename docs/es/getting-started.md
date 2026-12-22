@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 6b46b5d26c07 -->
+<!-- translated from docs/getting-started.md, sha256 e0d245e79c5e -->
 # Guía de inicio
 
 De la tarjeta SD a una consola configurada para tu hijo o tu hija, en unos diez minutos, y después las tareas de cada día. Volver al [README](../../README.md).
@@ -28,7 +28,7 @@ Abre PlayGuard **sobre un juego** (mantén pulsado R al iniciar un juego, con hb
 
 ## 3. Sigue *Primeros pasos*
 
-En el primer inicio aparece la guía *Primeros pasos* (más adelante: *Acerca de › Primeros pasos*). *Hoy* muestra los mismos pasos en una tarjeta hasta que se completan (*1 de 3*):
+En el primer inicio aparece la guía *Primeros pasos* (más adelante: *Acerca de › Ayuda y diagnóstico › Primeros pasos*). *Hoy* muestra los mismos pasos en una tarjeta hasta que se completan (*1 de 3*):
 
 1. **El PIN.** El PIN de la propia consola, que el menú HOME pide para iniciar un juego pasado el límite o para cambiar los ajustes. Evita 0000, 1234 o 2580: PlayGuard señala un PIN que cualquiera probaría primero.
 2. **Un límite diario.** El mismo todos los días, o uno para entre semana y otro para el fin de semana. Cambia cualquier día suelto más adelante en *Tiempo de juego*.
@@ -74,6 +74,11 @@ Una consola sin Internet: cuando ningún servidor responde, PlayGuard ofrece aju
 | Pasar del curso escolar a las vacaciones | *Tiempo de juego › Perfiles*. |
 | Ver quién ha jugado a qué | *Actividad*: por juego, por cuenta, hoy, 7 días, desde siempre; exportación. |
 | Bloquear todos los juegos por ahora | *Tiempo de juego › Bloquear todos los juegos*. Al desactivarlo, vuelven los límites anteriores. |
+| Pedir una pausa tras un rato de juego | *Tiempo de juego › Pausas* ([pausas para la vista](features.md#pausas-para-la-vista)). |
+| Poner un tope a toda la semana | *Tiempo de juego › Límite semanal ›* ([detalles](features.md#límite-semanal)). |
+| Poner una hora de dormir, o una por día | *Tiempo de juego › Alarma de hora de dormir* (Ⓨ *Por día* para entre semana, el fin de semana o un día). |
+| Proteger un homebrew del menú HOME | *Seguridad › Forwarders ›* ([detalles](features.md#forwarders)). |
+| Consultar el registro | *Preferencias › Abrir el registro de la app* (el nivel registrado se elige debajo). |
 | Deshacer un cambio | **ZR** *Deshacer* justo después, o *Historial › Cambios hechos con PlayGuard* en cualquier momento. |
 | Guardar una copia de los ajustes | *Historial › Hacer una copia de los ajustes* (nunca el PIN). |
 | Saber qué requiere tu atención | La campana (Ⓨ): lo que hay que hacer en ámbar, lo que conviene saber con una «i». |
