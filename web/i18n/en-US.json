@@ -154,6 +154,7 @@
   "dev_builds": {"label": "Development builds (GitHub API)", "options": {"": "Unreachable", "sample": "Sample answers", "offline": "Offline"}},
   "dev_builds_delay": {"label": "Each GitHub answer delayed by (ms)"},
   "atlas": {"label": "Game covers (Atlas, wsrv.nl)", "options": {"": "Unreachable", "sample": "Sample answers", "offline": "Offline"}},
+  "lantern": {"label": "Lantern server", "options": {"": "Takes backups", "closed": "No new backups", "off": "Does not offer backups", "old": "Needs a new sign-in", "down": "Does not answer"}},
   "github_login": {"label": "GitHub sign-in", "options": {"": "Unreachable", "ok": "Approved", "denied": "Refused", "offline": "Offline"}},
   "paste": {"label": "\"Send a report online\" answers"},
   "fail": {"label": "Make these fail", "options": {"unlock": "Unlock", "unverified": "Unlock not confirmed", "relock": "Locking again", "write": "Every setting write", "timer": "Play-timer read", "clock": "Setting the clock", "pin": "PIN read", "pin_entry": "PIN screen cancelled", "bedtime": "Bedtime", "remove": "Removing a game", "launch": "Launch version reset", "verify": "Integrity check", "forwarder": "Installing or removing a forwarder"}},

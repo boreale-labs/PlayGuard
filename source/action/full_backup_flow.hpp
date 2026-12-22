@@ -8,6 +8,10 @@
 #pragma once
 
 #include <functional>
+#include <memory>
+#include <string>
+
+#include "util/full_backup.hpp"
 
 namespace full_backup_flow
 {
@@ -17,5 +21,16 @@ namespace full_backup_flow
 void save_now(std::function<void()> done = nullptr);
 
 void choose_and_restore(std::function<void()> refresh);
+
+// The same backup, for a server rather than the SD card
+// (action/server_backup_flow), which asked for the PIN.
+// The file's bytes and what tells it from another (full_backup::make): off the
+// UI thread, which it asks. False with why.
+bool make(std::string* bytes, std::string* print, std::string* why);
+// One received, checked whole: null with why, in the person's language.
+std::shared_ptr<const full_backup::Contents> read(const std::string& bytes, std::string* why);
+// Then as from the SD card: whose, its accounts, what would change, the parts.
+// `name`: what the history calls it. UI thread.
+void restore(const full_backup::Contents& from, const std::string& name, std::function<void()> refresh);
 
 }   // namespace full_backup_flow

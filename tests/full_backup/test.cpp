@@ -466,10 +466,30 @@ void test_damaged_parts()
 }
 }   // namespace
 
+// What the backup of the day compares: the same as long as nothing changed.
+void test_print()
+{
+    Card card("full_print");
+    std::string error, first, same, other;
+    std::tm     later = when();
+    later.tm_mday++;
+    const Console here = console("aaaa", 10800, 7200);
+    const auto    made = [&](const std::tm& t, const std::string& settings, std::string* print) {
+        return make(t, "1.5.0", here, R"({"schema":1,"created":")" + std::to_string(t.tm_mday) + R"("})", settings, false, &error, print);
+    };
+    CHECK(!made(when(), R"({"schema":1,"language":"fr"})", &first).empty());
+    CHECK(!made(later, R"({"schema":1,"language":"fr"})", &same).empty());
+    CHECK(!made(later, R"({"schema":1,"language":"de"})", &other).empty());
+    CHECK(first.size() == 64);
+    CHECK(first == same);
+    CHECK(first != other);
+}
+
 int main()
 {
     paths::set_nand("emummc");
     test_content();
+    test_print();
     test_files();
     test_same_console();
     test_other_console();

@@ -67,6 +67,9 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ *History › Full backup › Save everything in one file*: a `.zip` in `config/playguard/full_backups/`, which opens on a computer and holds neither the PIN nor a token.
 - ☐ That file restored on the same console: nothing to change. With `config/playguard/nand/` renamed first (as after a lost SD card), the homebrews' accounts, the names, the pictures and the play history come back, and *All time* matches the console's own figures.
 - ☐ That file restored on another console: PlayGuard asks which account is which, asks for the PIN, and *Activity › Import* takes the play history away in one go.
+- ☐ *History › Lantern server*, with a server that keeps the backups of apps: found on the network (or its address entered), the sign-in approved from a phone, *Encrypted backups* appears; the recovery phrase written down and checked, the backup sent, and seen on the server's page without anything readable in it.
+- ☐ That encrypted backup restored on the same console, then on another one with the phrase entered. The next day, PlayGuard started after some play sends one more by itself; with nothing changed, none.
+- ☐ A console signed in before its server kept the backups of apps is told to sign in again; with the server off, PlayGuard starts and closes as fast as before.
 
 ## Afterwards
 

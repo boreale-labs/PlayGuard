@@ -1926,8 +1926,10 @@
             "patches": "Need a look",
             "sd_space": "Almost full",
             "backup": "Backup due",
-            "console_lock_long": "Blocked for a while"
-        }
+            "console_lock_long": "Blocked for a while",
+            "server_backup": "Not sent"
+        },
+        "server_backup": "The encrypted backup was not sent"
     },
     "cadran": {
         "today": {
@@ -2162,6 +2164,12 @@
         "upload": {
             "confirm_gist": "A secret gist in your GitHub account: anyone with the link can read it, until you delete it on GitHub. It never contains the PIN or the serial number.",
             "done": "Report sent\n\nTo report a bug, scan the code on the right. If someone is already helping you, give them the one on the left.\n\nThe link stays in the notifications. To delete the report, sign in on gist.github.com."
+        },
+        "backup": {
+            "restore_text": "It holds {2}. {0} first shows what it would change here, then you choose what to put back.",
+            "restore_yes": "Continue",
+            "restored": "Backup opened: choose what to put back.",
+            "restoring": "Opening the backup…"
         }
     },
     "breaks": {
@@ -2178,5 +2186,30 @@
         "no_week": "The play timer’s week could not be read: the pauses cannot be set up yet.",
         "newer": "The pauses are kept in a file written by a newer PlayGuard: it is left as it is.",
         "write_err": "The pauses could not be saved to the SD card."
+    },
+    "server": {
+        "section": "On your own server",
+        "title": "Lantern server",
+        "backups": "Encrypted backups",
+        "not_connected": "Not connected",
+        "signed_out": "Sign in again",
+        "connect_why": "Connect PlayGuard to your own Lantern server. What that server can do for PlayGuard shows here.",
+        "note_asking": "Asking the server what it can do for PlayGuard…",
+        "note_backups": "Encrypted on this console before it leaves: the server cannot read it. Once you agree, PlayGuard sends one a day at most, when something changed. Never in it: the PIN, your servers and their accesses.",
+        "note_nothing": "This server has nothing for PlayGuard at the moment.",
+        "note_silent": "The server does not answer at the moment.",
+        "note_signed_out": "The server no longer takes this console's access. Sign in again to go on.",
+        "find": "Find on this network",
+        "finding": "Looking for Lantern servers on this network…",
+        "find_none": "No Lantern server answered on this network. Is it on, and on the same network as the console? You can also enter its address.",
+        "found_title": "Servers on this network",
+        "type": "Enter its address",
+        "address_header": "The server's address (https://…)",
+        "https_only": "This is not an https:// address. PlayGuard only talks to a server over a secure connection.",
+        "sign_in_again": "Sign in again",
+        "forget": "Disconnect this server",
+        "forget_ask": "Disconnect {}?\n\nPlayGuard sends it nothing more. The backups it already has stay there: to erase them, open Encrypted backups first.",
+        "save_failed": "The server could not be saved",
+        "what": "play history, limits and settings"
     }
 }

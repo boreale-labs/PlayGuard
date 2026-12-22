@@ -1926,8 +1926,10 @@
             "patches": "需要檢查",
             "sd_space": "快滿了",
             "backup": "需要備份",
-            "console_lock_long": "已長時間鎖定"
-        }
+            "console_lock_long": "已長時間鎖定",
+            "server_backup": "備份未傳送"
+        },
+        "server_backup": "加密備份未傳送"
     },
     "cadran": {
         "today": {
@@ -2162,6 +2164,12 @@
         "upload": {
             "confirm_gist": "你 GitHub 帳戶中的秘密 Gist：在你於 GitHub 上刪除之前，任何擁有連結的人都能查看。報告中絕不包含 PIN 或序號。",
             "done": "報告已傳送\n\n要回報錯誤，請掃描右側的 QR 碼。如果已經有人在協助你，請把左側的 QR 碼給對方。\n\n連結會保留在通知中。要刪除報告，請登入 gist.github.com。"
+        },
+        "backup": {
+            "restore_text": "其中包含：{2}。{0} 會先顯示它將在此處變更的內容，然後由你選擇要還原的內容。",
+            "restore_yes": "繼續",
+            "restored": "備份已開啟：請選擇要還原的內容。",
+            "restoring": "正在開啟備份…"
         }
     },
     "breaks": {
@@ -2178,5 +2186,30 @@
         "no_week": "無法讀取計時器的一週設定：暫時無法設定休息。",
         "newer": "休息儲存在較新版 PlayGuard 寫入的檔案中：保持原樣。",
         "write_err": "無法將休息設定儲存到 SD 卡。"
+    },
+    "server": {
+        "section": "在你自己的伺服器上",
+        "title": "Lantern 伺服器",
+        "backups": "加密備份",
+        "not_connected": "未連線",
+        "signed_out": "請重新登入",
+        "connect_why": "將 PlayGuard 連線到你自己的 Lantern 伺服器。該伺服器能為 PlayGuard 做的事會顯示在這裡。",
+        "note_asking": "正在詢問伺服器能為 PlayGuard 做什麼…",
+        "note_backups": "傳送前先在此主機上加密：伺服器無法讀取。你同意後，PlayGuard 每天最多傳送一份，且僅在內容有變更時傳送。其中絕不包含 PIN 碼、你的伺服器及其存取權限。",
+        "note_nothing": "此伺服器目前沒有可供 PlayGuard 使用的功能。",
+        "note_silent": "伺服器目前沒有回應。",
+        "note_signed_out": "伺服器不再接受此主機的存取權限。請重新登入以繼續。",
+        "find": "在此網路中尋找",
+        "finding": "正在此網路中尋找 Lantern 伺服器…",
+        "find_none": "此網路中沒有 Lantern 伺服器回應。它是否已開啟，並與主機位於同一網路？你也可以輸入它的位址。",
+        "found_title": "此網路中的伺服器",
+        "type": "輸入位址",
+        "address_header": "伺服器位址（https://…）",
+        "https_only": "這不是 https:// 位址。PlayGuard 只透過安全連線與伺服器通訊。",
+        "sign_in_again": "重新登入",
+        "forget": "中斷此伺服器的連線",
+        "forget_ask": "中斷與 {} 的連線？\n\nPlayGuard 不再向它傳送任何內容。它已有的備份會保留在那裡：要刪除它們，請先開啟「加密備份」。",
+        "save_failed": "無法儲存伺服器",
+        "what": "活動紀錄、限制和設定"
     }
 }

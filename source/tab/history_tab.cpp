@@ -8,7 +8,10 @@
 #include "action/backup_flow.hpp"
 #include "action/full_backup_flow.hpp"
 #include "action/history_flow.hpp"
+#include "action/lantern_server_flow.hpp"
 #include "action/notice_rules.hpp"
+#include "action/pin_lock.hpp"
+#include "action/server_backup_flow.hpp"
 #include "activity/history_activity.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -17,6 +20,7 @@
 #include "util/app_paths.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
+#include "view/server_card.hpp"
 
 using namespace aurore::literals;
 
@@ -86,9 +90,28 @@ HistoryTab::HistoryTab()
         return true;
     });
 
+    server_note->setSingleLine(false);
+    this->mark(server_backups.getView(), { "server_backup" });
+    server->registerClickAction([this](aurore::View*) {
+        klog::info("tab", "history: Lantern server asked");
+        if (!pin_lock::confirm()) {
+            klog::info("tab", "history: Lantern server refused: no PIN");
+            ui::refuse(pin_lock::refusal_text());
+            return true;
+        }
+        lantern_server_flow::manage(this->refresher());
+        return true;
+    });
+    server_backups->registerClickAction([this](aurore::View*) {
+        klog::info("tab", "history: encrypted backups asked");
+        server_backup_flow::open(this->refresher());
+        return true;
+    });
+
     this->list.tiles({ { "hs_changes", "history" }, { "hs_last_backup", "save" } }, false);
     this->list.apply({ { "hs_backup_save", "save" }, { "hs_backup_restore", "restore" },
-                       { "hs_backup_keep", "folder" }, { "hs_full_save", "save" }, { "hs_full_restore", "restore" } });
+                       { "hs_backup_keep", "folder" }, { "hs_full_save", "save" }, { "hs_full_restore", "restore" },
+                       { "hs_server", "server" }, { "hs_server_backups", "lock" } });
 }
 
 void HistoryTab::refresh()
@@ -113,8 +136,34 @@ void HistoryTab::refresh()
     // Read-only: restoring would write; it stays in sight, greyed.
     ui::show_writable(backup_restore, !app::read_only());
     ui::show_writable(full_restore, !app::read_only());
+    this->show_server();
     this->list.sync();
     cadran::set_pill("");
+}
+
+// The Lantern server, and what it offers: nothing is named that it has not
+// said it has.
+void HistoryTab::show_server()
+{
+    using lantern_server_flow::Answer;
+    const auto mine = lantern_server_flow::current();
+    const auto& seen = lantern_server_flow::seen();
+    const bool offered = server_backup_flow::shown();
+    const bool signed_out = mine && (mine->uid.empty() || seen.answer == Answer::SIGNED_OUT);
+    ui::set_detail(server, !mine ? "playguard/server/not_connected"_i18n
+                           : signed_out ? "playguard/server/signed_out"_i18n
+                                        : lantern_server_flow::name_of(*mine));
+    ui::set_visible(server_backups, offered);
+    const int64_t last = server_backup_flow::last();
+    server_backups->setDetailText(last > 0 ? server_card::ago(last) : "playguard/backup/tile_none"_i18n);
+    server_note->setText(!mine ? "playguard/server/connect_why"_i18n
+                         : offered ? "playguard/server/note_backups"_i18n
+                         : seen.answer == Answer::READ ? "playguard/server/note_nothing"_i18n
+                         : seen.answer == Answer::SILENT ? "playguard/server/note_silent"_i18n
+                         : signed_out ? "playguard/server/note_signed_out"_i18n
+                                      : "playguard/server/note_asking"_i18n);
+    klog::debug("tab", "history: server {}, backups {}", !mine ? "none" : signed_out ? "signed out" : "connected", offered ? "shown" : "not shown");
+    lantern_server_flow::look(this->refresher());
 }
 
 aurore::View* HistoryTab::create()

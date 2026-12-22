@@ -1926,8 +1926,10 @@
             "patches": "Nakijken",
             "sd_space": "Bijna vol",
             "backup": "Back-up nodig",
-            "console_lock_long": "Lang geblokkeerd"
-        }
+            "console_lock_long": "Lang geblokkeerd",
+            "server_backup": "Niet verstuurd"
+        },
+        "server_backup": "De versleutelde back-up is niet verstuurd"
     },
     "cadran": {
         "today": {
@@ -2162,6 +2164,12 @@
         "upload": {
             "confirm_gist": "Een geheime gist in je GitHub-account: iedereen met de link kan hem lezen, tot je hem op GitHub verwijdert. Hij bevat nooit de pincode of het serienummer.",
             "done": "Rapport verstuurd\n\nScan de rechtercode om een bug te melden. Helpt iemand je al, geef die dan de linker.\n\nDe link blijft in de meldingen staan. Log in op gist.github.com om het rapport te verwijderen."
+        },
+        "backup": {
+            "restore_text": "Hij bevat: {2}. {0} toont eerst wat hij hier zou veranderen, daarna kies je wat je terugzet.",
+            "restore_yes": "Doorgaan",
+            "restored": "Back-up geopend: kies wat je terugzet.",
+            "restoring": "Back-up openen…"
         }
     },
     "breaks": {
@@ -2178,5 +2186,30 @@
         "no_week": "De week van de timer kon niet worden gelezen: de pauzes kunnen nog niet worden ingesteld.",
         "newer": "De pauzes staan in een bestand van een nieuwere PlayGuard: het blijft ongewijzigd.",
         "write_err": "De pauzes konden niet op de SD-kaart worden opgeslagen."
+    },
+    "server": {
+        "section": "Op je eigen server",
+        "title": "Lantern-server",
+        "backups": "Versleutelde back-ups",
+        "not_connected": "Niet verbonden",
+        "signed_out": "Meld je opnieuw aan",
+        "connect_why": "Verbind PlayGuard met je eigen Lantern-server. Wat die server voor PlayGuard kan doen, staat dan hier.",
+        "note_asking": "De server wordt gevraagd wat hij voor PlayGuard kan doen…",
+        "note_backups": "Versleuteld op deze console voordat hij vertrekt: de server kan hem niet lezen. Als je akkoord gaat, verstuurt PlayGuard er hooguit één per dag, als er iets veranderd is. Nooit erin: de pincode, je servers en hun toegang.",
+        "note_nothing": "Deze server heeft op dit moment niets voor PlayGuard.",
+        "note_silent": "De server antwoordt op dit moment niet.",
+        "note_signed_out": "De server accepteert de toegang van deze console niet meer. Meld je opnieuw aan om door te gaan.",
+        "find": "Zoeken op dit netwerk",
+        "finding": "Lantern-servers zoeken op dit netwerk…",
+        "find_none": "Geen enkele Lantern-server heeft op dit netwerk geantwoord. Staat hij aan, en op hetzelfde netwerk als de console? Je kunt ook zijn adres invoeren.",
+        "found_title": "Servers op dit netwerk",
+        "type": "Zijn adres invoeren",
+        "address_header": "Het adres van de server (https://…)",
+        "https_only": "Dit is geen https://-adres. PlayGuard praat alleen via een beveiligde verbinding met een server.",
+        "sign_in_again": "Opnieuw aanmelden",
+        "forget": "Deze server loskoppelen",
+        "forget_ask": "{} loskoppelen?\n\nPlayGuard stuurt er niets meer naartoe. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",
+        "save_failed": "De server kon niet worden opgeslagen",
+        "what": "speelgeschiedenis, limieten en instellingen"
     }
 }

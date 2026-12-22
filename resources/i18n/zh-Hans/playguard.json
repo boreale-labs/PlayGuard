@@ -1926,8 +1926,10 @@
             "patches": "需要检查",
             "sd_space": "快满了",
             "backup": "需要备份",
-            "console_lock_long": "已长时间锁定"
-        }
+            "console_lock_long": "已长时间锁定",
+            "server_backup": "备份未发送"
+        },
+        "server_backup": "加密备份未发送"
     },
     "cadran": {
         "today": {
@@ -2162,6 +2164,12 @@
         "upload": {
             "confirm_gist": "你 GitHub 账户中的私密 Gist：在你于 GitHub 上删除之前，任何拥有链接的人都可以查看。报告中从不包含 PIN 或序列号。",
             "done": "报告已发送\n\n要报告错误，请扫描右侧的二维码。如果已经有人在帮助你，请把左侧的二维码给对方。\n\n链接会保留在通知中。要删除报告，请登录 gist.github.com。"
+        },
+        "backup": {
+            "restore_text": "其中包含：{2}。{0} 会先显示它将在此处更改的内容，然后由你选择要恢复的内容。",
+            "restore_yes": "继续",
+            "restored": "备份已打开：请选择要恢复的内容。",
+            "restoring": "正在打开备份…"
         }
     },
     "breaks": {
@@ -2178,5 +2186,30 @@
         "no_week": "无法读取计时器的一周设置：暂时无法设置休息。",
         "newer": "休息保存在更新版 PlayGuard 写入的文件中：保持原样。",
         "write_err": "无法将休息设置保存到 SD 卡。"
+    },
+    "server": {
+        "section": "在你自己的服务器上",
+        "title": "Lantern 服务器",
+        "backups": "加密备份",
+        "not_connected": "未连接",
+        "signed_out": "请重新登录",
+        "connect_why": "将 PlayGuard 连接到你自己的 Lantern 服务器。该服务器能为 PlayGuard 做的事会显示在这里。",
+        "note_asking": "正在询问服务器能为 PlayGuard 做什么…",
+        "note_backups": "发送前先在此主机上加密：服务器无法读取。你同意后，PlayGuard 每天最多发送一份，且仅在内容有变化时发送。其中绝不包含 PIN 码、你的服务器及其访问权限。",
+        "note_nothing": "此服务器目前没有可供 PlayGuard 使用的功能。",
+        "note_silent": "服务器目前没有响应。",
+        "note_signed_out": "服务器不再接受此主机的访问权限。请重新登录以继续。",
+        "find": "在此网络中查找",
+        "finding": "正在此网络中查找 Lantern 服务器…",
+        "find_none": "此网络中没有 Lantern 服务器响应。它是否已开启，并与主机处于同一网络？你也可以输入它的地址。",
+        "found_title": "此网络中的服务器",
+        "type": "输入地址",
+        "address_header": "服务器地址（https://…）",
+        "https_only": "这不是 https:// 地址。PlayGuard 只通过安全连接与服务器通信。",
+        "sign_in_again": "重新登录",
+        "forget": "断开此服务器",
+        "forget_ask": "断开 {}？\n\nPlayGuard 不再向它发送任何内容。它已有的备份会保留在那里：要删除它们，请先打开“加密备份”。",
+        "save_failed": "无法保存服务器",
+        "what": "游玩记录、限制和设置"
     }
 }

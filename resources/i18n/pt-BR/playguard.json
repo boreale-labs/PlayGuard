@@ -1926,8 +1926,10 @@
             "patches": "Verificar",
             "sd_space": "Quase cheio",
             "backup": "Backup pendente",
-            "console_lock_long": "Bloqueados há algum tempo"
-        }
+            "console_lock_long": "Bloqueados há algum tempo",
+            "server_backup": "Backup não enviado"
+        },
+        "server_backup": "O backup criptografado não foi enviado"
     },
     "cadran": {
         "today": {
@@ -2162,6 +2164,12 @@
         "upload": {
             "confirm_gist": "Um gist secreto na sua conta do GitHub: qualquer pessoa com o link pode lê-lo, até você apagá-lo no GitHub. Ele nunca contém o PIN nem o número de série.",
             "done": "Relatório enviado\n\nPara relatar um bug, escaneie o código da direita. Se alguém já está ajudando você, passe o da esquerda.\n\nO link fica nas notificações. Para excluir o relatório, entre em gist.github.com."
+        },
+        "backup": {
+            "restore_text": "Ele contém: {2}. O {0} mostra primeiro o que mudaria aqui, depois você escolhe o que recuperar.",
+            "restore_yes": "Continuar",
+            "restored": "Backup aberto: escolha o que recuperar.",
+            "restoring": "Abrindo o backup…"
         }
     },
     "breaks": {
@@ -2178,5 +2186,30 @@
         "no_week": "Não foi possível ler a semana do timer: as pausas ainda não podem ser configuradas.",
         "newer": "As pausas estão em um arquivo escrito por um PlayGuard mais recente: ele fica como está.",
         "write_err": "Não foi possível salvar as pausas no cartão SD."
+    },
+    "server": {
+        "section": "No seu próprio servidor",
+        "title": "Servidor Lantern",
+        "backups": "Backups criptografados",
+        "not_connected": "Não conectado",
+        "signed_out": "Entre de novo",
+        "connect_why": "Conecte o PlayGuard ao seu próprio servidor Lantern. O que esse servidor pode fazer pelo PlayGuard aparece aqui.",
+        "note_asking": "Perguntando ao servidor o que ele pode fazer pelo PlayGuard…",
+        "note_backups": "Criptografado neste console antes de sair: o servidor não consegue ler. Depois que você aceita, o PlayGuard envia no máximo um por dia, quando algo mudou. Nunca inclui o PIN, os seus servidores nem os acessos deles.",
+        "note_nothing": "No momento, este servidor não tem nada para o PlayGuard.",
+        "note_silent": "No momento, o servidor não responde.",
+        "note_signed_out": "O servidor não aceita mais o acesso deste console. Entre de novo para continuar.",
+        "find": "Procurar nesta rede",
+        "finding": "Procurando servidores Lantern nesta rede…",
+        "find_none": "Nenhum servidor Lantern respondeu nesta rede. Ele está ligado e na mesma rede que o console? Você também pode digitar o endereço dele.",
+        "found_title": "Servidores nesta rede",
+        "type": "Digitar o endereço",
+        "address_header": "O endereço do servidor (https://…)",
+        "https_only": "Este não é um endereço https://. O PlayGuard só fala com um servidor por uma conexão segura.",
+        "sign_in_again": "Entrar de novo",
+        "forget": "Desconectar este servidor",
+        "forget_ask": "Desconectar {}?\n\nO PlayGuard não envia mais nada para ele. Os backups que ele já tem ficam lá: para apagá-los, abra antes Backups criptografados.",
+        "save_failed": "Não foi possível salvar o servidor",
+        "what": "histórico de jogo, limites e configurações"
     }
 }

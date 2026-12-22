@@ -1926,8 +1926,10 @@
             "patches": "Prüfen",
             "sd_space": "Fast voll",
             "backup": "Sicherung fällig",
-            "console_lock_long": "Lange gesperrt"
-        }
+            "console_lock_long": "Lange gesperrt",
+            "server_backup": "Nicht gesendet"
+        },
+        "server_backup": "Die verschlüsselte Sicherung wurde nicht gesendet"
     },
     "cadran": {
         "today": {
@@ -2162,6 +2164,12 @@
         "upload": {
             "confirm_gist": "Ein geheimer Gist in Ihrem GitHub-Konto: Jeder mit dem Link kann ihn lesen, bis Sie ihn auf GitHub löschen. Er enthält nie die PIN oder die Seriennummer.",
             "done": "Bericht gesendet\n\nUm einen Fehler zu melden, scannen Sie den rechten Code. Wenn Ihnen schon jemand hilft, geben Sie ihm den linken.\n\nDer Link bleibt in den Benachrichtigungen. Um den Bericht zu löschen, melden Sie sich auf gist.github.com an."
+        },
+        "backup": {
+            "restore_text": "Sie enthält: {2}. {0} zeigt zuerst, was sie hier ändern würde, dann wählen Sie, was wiederhergestellt wird.",
+            "restore_yes": "Weiter",
+            "restored": "Sicherung geöffnet: Wählen Sie, was wiederhergestellt wird.",
+            "restoring": "Sicherung wird geöffnet…"
         }
     },
     "breaks": {
@@ -2178,5 +2186,30 @@
         "no_week": "Die Woche des Timers konnte nicht gelesen werden: Die Pausen lassen sich noch nicht einrichten.",
         "newer": "Die Pausen stehen in einer Datei einer neueren PlayGuard-Version: Sie bleibt unverändert.",
         "write_err": "Die Pausen konnten nicht auf der SD-Karte gespeichert werden."
+    },
+    "server": {
+        "section": "Auf Ihrem eigenen Server",
+        "title": "Lantern-Server",
+        "backups": "Verschlüsselte Sicherungen",
+        "not_connected": "Nicht verbunden",
+        "signed_out": "Neu anmelden",
+        "connect_why": "Verbinden Sie PlayGuard mit Ihrem eigenen Lantern-Server. Was dieser Server für PlayGuard tun kann, steht dann hier.",
+        "note_asking": "PlayGuard fragt den Server, was er für PlayGuard tun kann…",
+        "note_backups": "Wird auf dieser Konsole verschlüsselt, bevor sie gesendet wird: Der Server kann sie nicht lesen. Nach Ihrer Zustimmung sendet PlayGuard höchstens eine pro Tag, wenn sich etwas geändert hat. Nie enthalten: die PIN, Ihre Server und deren Zugänge.",
+        "note_nothing": "Dieser Server bietet PlayGuard derzeit nichts an.",
+        "note_silent": "Der Server antwortet derzeit nicht.",
+        "note_signed_out": "Der Server akzeptiert den Zugang dieser Konsole nicht mehr. Melden Sie sich neu an, um fortzufahren.",
+        "find": "In diesem Netzwerk suchen",
+        "finding": "Suche nach Lantern-Servern in diesem Netzwerk…",
+        "find_none": "Kein Lantern-Server hat in diesem Netzwerk geantwortet. Ist er eingeschaltet und im selben Netzwerk wie die Konsole? Sie können auch seine Adresse eingeben.",
+        "found_title": "Server in diesem Netzwerk",
+        "type": "Adresse eingeben",
+        "address_header": "Die Adresse des Servers (https://…)",
+        "https_only": "Das ist keine https://-Adresse. PlayGuard spricht nur über eine sichere Verbindung mit einem Server.",
+        "sign_in_again": "Neu anmelden",
+        "forget": "Diesen Server trennen",
+        "forget_ask": "{} trennen?\n\nPlayGuard sendet ihm nichts mehr. Die Sicherungen, die er schon hat, bleiben dort: Um sie zu löschen, öffnen Sie zuerst Verschlüsselte Sicherungen.",
+        "save_failed": "Der Server konnte nicht gespeichert werden",
+        "what": "Spielverlauf, Limits und Einstellungen"
     }
 }

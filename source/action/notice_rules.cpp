@@ -31,6 +31,7 @@ notice_logic::Rules table()
         { .id = "clock_off", .tab = "play_timer" },
         { .id = "console_lock_long", .tab = "play_timer", .kind = KIND_REMINDERS },
         { .id = "backup", .tab = "history", .kind = KIND_REMINDERS },
+        { .id = "server_backup", .tab = "history", .ignorable = true },
         { .id = "update", .tab = "about" },
         { .id = "installed", .tab = "about" },
         { .id = "crash", .tab = "about" },

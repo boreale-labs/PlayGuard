@@ -27,6 +27,7 @@
 #include "core/led.h"
 #include "ui/haptics.hpp"
 #include "ui/play_ui.hpp"
+#include "ui/wait_ui.hpp"
 #include "util/activity_archive.hpp"
 #include "util/app_paths.hpp"
 #include "util/config.hpp"
@@ -405,6 +406,15 @@ const char* reason_of(backup_pack::Status st)
     }
 }
 
+// The backup against the console, on the queue the play data is read on.
+void compare(const RestorePtr& r)
+{
+    read_totals(r->now);
+    r->origin = full_backup::origin(r->from, r->now.console);
+    r->has_controls = !r->from.controls.empty() && backup::from_json(r->from.controls, r->controls) && !r->controls.empty();
+    klog::debug("backup", "full backup: origin {}, parental controls {}", (int)r->origin, r->has_controls ? "in it" : "not in it");
+}
+
 void open_file(const std::string& name, std::function<void()> refresh)
 {
     auto r = std::make_shared<Restore>();
@@ -425,10 +435,7 @@ void open_file(const std::string& name, std::function<void()> refresh)
             aurore::sync([why]() { ui::error("playguard/full_backup/err_title"_i18n, aurore::getStr(why)); });
             return;
         }
-        read_totals(r->now);
-        r->origin = full_backup::origin(r->from, r->now.console);
-        r->has_controls = !r->from.controls.empty() && backup::from_json(r->from.controls, r->controls) && !r->controls.empty();
-        klog::debug("backup", "full backup: origin {}, parental controls {}", (int)r->origin, r->has_controls ? "in it" : "not in it");
+        compare(r);
         if (playstats_cancelled()) return;
         aurore::sync([r]() { ask_origin(r); });
     });
@@ -480,6 +487,50 @@ void choose_and_restore(std::function<void()> refresh)
         icons.push_back(full_backup::is_before(name) ? "history" : "save");
     }
     ui::pick("playguard/full_backup/pick_title"_i18n, labels, 0, [names, refresh](int i) { open_file((*names)[(size_t)i], refresh); }, false, details, icons);
+}
+
+bool make(std::string* bytes, std::string* print, std::string* why)
+{
+    // No PIN here: the caller asked, or the parent agreed to one a day.
+    const auto asked = ui::from_ui<std::shared_ptr<Now>>([]() { return s_busy ? nullptr : std::make_shared<Now>(read_now()); });
+    if (!asked || !*asked) {
+        *why = asked ? "another backup or restore is under way" : "PlayGuard is closing";
+        klog::warn("backup", "full backup not made: {}", *why);
+        return false;
+    }
+    const std::shared_ptr<Now> now = *asked;
+    if (!ui::from_queue<bool>([now]() { return read_totals(*now), true; })) {
+        *why = "PlayGuard is closing";
+        return false;
+    }
+    ui::settle_writes();   // what was just chosen is on the SD card
+    *bytes = full_backup::make(now->at, app::version(), now->console, now->controls, now->shared, false, why, print);
+    return !bytes->empty();
+}
+
+std::shared_ptr<const full_backup::Contents> read(const std::string& bytes, std::string* why)
+{
+    auto from = std::make_shared<full_backup::Contents>();
+    const backup_pack::Status st = full_backup::open(bytes, from.get());
+    if (st == backup_pack::Status::Ok) return from;
+    *why = aurore::getStr(reason_of(st));
+    klog::warn("backup", "a full backup received is refused: {}", reason_of(st));
+    return nullptr;
+}
+
+void restore(const full_backup::Contents& from, const std::string& name, std::function<void()> refresh)
+{
+    if (ui::refuse_read_only() || s_busy) return;
+    auto r = std::make_shared<Restore>();
+    r->name = name;
+    r->from = from;
+    r->refresh = std::move(refresh);
+    r->now = read_now();
+    aurore::async([r]() {
+        compare(r);
+        if (playstats_cancelled()) return;
+        aurore::sync([r]() { ask_origin(r); });
+    });
 }
 
 }   // namespace full_backup_flow

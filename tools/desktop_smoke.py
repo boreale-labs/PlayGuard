@@ -140,6 +140,13 @@ The "full_backup" scenario saves everything in one file from History, checks
 what the file holds (and that no PIN, server or token is in it), has a damaged
 file refused, then restores the file of another console.
 
+The "server_backup" scenario connects PlayGuard to a made-up Lantern server
+(PLAYGUARD_SIM_LANTERN) found on the network: a first sign-in without the
+right to app backups, a second with it, the agreement, the recovery phrase
+written down and checked, a backup sent (encrypted: what the server got names
+nothing), opened and restored, then the backups stopped and the server
+disconnected.
+
 The "game_sessions" scenario opens the sessions of the game played most from
 its screen in Activity (PLAYGUARD_SIM_JOURNAL=2: a long play log): every
 account's down to the last lines, then those of a homebrew played with no
@@ -203,7 +210,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -211,10 +218,12 @@ the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
 build (PLAYGUARD_SIM_VERSION) unless set.
 """
 import atexit
+import base64
 import ctypes
 import ctypes.util
 import glob
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -268,6 +277,7 @@ GAME_COVERS = SCENARIO == "game_covers"
 ATLAS_COVERS = SCENARIO == "atlas_covers"
 GAME_SESSIONS = SCENARIO == "game_sessions"
 FULL_BACKUP = SCENARIO == "full_backup"
+SERVER_BACKUP = SCENARIO == "server_backup"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -887,6 +897,20 @@ if FULL_BACKUP:
     os.makedirs(nand_dir, exist_ok=True)
     with open(names_file, "w", encoding="utf-8") as f:
         json.dump({"schema": 1, "titles": {"050537E2542E2000": {"name": "File manager", "original": "sphaira"}}}, f)
+if SERVER_BACKUP:
+    # A Lantern server on the network whose first sign-in gives no right to app backups, nothing of an earlier run.
+    env["PLAYGUARD_SIM_LANTERN"] = "old"
+    data_dir = os.path.join(run_dir, "playguard_data")
+    shelf_dir = os.path.join(data_dir, "sim_lantern")
+    vault_file = os.path.join(data_dir, "sd", "config", "boreale", "backup_key.json")
+    names_file = os.path.join(nand_dir, "game_names.json")
+    shutil.rmtree(shelf_dir, ignore_errors=True)
+    for path in [vault_file] + [os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json")]:
+        if os.path.exists(path):
+            os.remove(path)
+    os.makedirs(nand_dir, exist_ok=True)
+    with open(names_file, "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "titles": {"0100A1B2C3D41000": {"name": "Karts", "original": "Star Kart Racers"}}}, f)
 if GAME_NAMES:
     # sphaira's two forwarders among the games; no name chosen yet.
     env["PLAYGUARD_SIM_HOMEBREW"] = "2"
@@ -3725,6 +3749,181 @@ if FULL_BACKUP:
     time.sleep(1)
     shot("14_activity")
     finish()
+if SERVER_BACKUP:
+    # History › On your own server: found, signed in to twice (the first access is without the right to
+    # app backups), the phrase written down and checked, a backup sent, restored, then everything stopped.
+    time.sleep(3)
+    def openssl(*args, data):
+        return subprocess.run(["openssl", *args], input=data, capture_output=True, check=True).stdout
+    def phrase():
+        """The recovery phrase on the screen, from the key this simulated console keeps sealed: opened as
+        util/secret_box.cpp does, written as the SDK's SaveKey::phrase()."""
+        with open(os.path.join(data_dir, "device.key"), "rb") as f:
+            console = f.read()
+        vault = json.load(open(vault_file, encoding="utf-8"))
+        box = base64.b64decode(next(k["key"] for k in vault["keys"] if k["id"] == vault["current"])[len("v1:"):])
+        sealed_by = hmac.new(console, b"boreale secret box: encrypt", hashlib.sha256).digest()[:16]
+        raw = openssl("enc", "-d", "-aes-128-ctr", "-K", sealed_by.hex(), "-iv", box[:16].hex(), data=box[16:-32])
+        bits = int.from_bytes(raw + hashlib.sha256(b"lantern-save-key" + raw).digest()[:3], "big")
+        text = "".join("23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[bits >> 5 * (55 - i) & 31] for i in range(56))
+        return [text[i:i + 4] for i in range(0, 56, 4)]
+    def kept():
+        return sorted(n for n in os.listdir(shelf_dir) if n.endswith(".bak")) if os.path.isdir(shelf_dir) else []
+    key("Down", steps("dashboard", "history"))
+    key("Right")
+    go_to("Lantern server")
+    shot("01_history")
+    key("Return")
+    shot("02_connect")
+    key("Return")              # Find on this network
+    time.sleep(1.5)
+    shot("03_found")
+    key("Return")
+    time.sleep(1.5)
+    shot("04_sign_in")
+    wait_log("the sign-in", "signed in, uid kept", 15)
+    time.sleep(1)
+    shot("05_signed_in")
+    key("Return")
+    time.sleep(2)
+    go_to("Encrypted backups")
+    shot("06_offered")
+    key("Return")
+    time.sleep(2)
+    shot("07_sign_in_again")
+    key("Return")
+    time.sleep(6)
+    shot("08_no_backup")
+    key("Return")              # Back up now
+    time.sleep(1)
+    shot("10_agree")
+    key("Right")
+    key("Return")
+    time.sleep(1.5)
+    words = phrase()
+    shot("11_phrase")
+    key("Return")              # I have written it down
+    time.sleep(1)
+    shot("12_check")
+    def type_group(text):
+        key("Return")
+        time.sleep(1)
+        for c in text:
+            key(c)
+        key("Return")
+        time.sleep(1)
+    for _ in range(3):         # a wrong one first: what it says names the group asked for
+        type_group("2222")
+        asked = re.search(r"not group (\d+)", messages()[-1])
+        if not asked:
+            fail(f"a wrong group of the phrase was not refused: {messages()[-1]!r}")
+        key("Return")
+        type_group(words[int(asked.group(1)) - 1])
+    time.sleep(3)
+    shot("13_sent")
+    if len(kept()) != 1:
+        fail(f"not one backup on the server: {kept()}")
+    with open(os.path.join(shelf_dir, kept()[0]), "rb") as f:
+        sent = f.read()
+    # What the server got: the encrypted container, naming nothing of what it holds.
+    for word in (b"PK\x03\x04", b"manifest.json", b"controls.json", b"Alice", b"Karts"):
+        if word in sent:
+            fail(f"the backup on the server can be read: it holds {word!r}")
+    agreed = json.load(open(os.path.join(data_dir, "backups.json"), encoding="utf-8"))
+    if not agreed.get("server") or not agreed.get("sent") or not agreed.get("print"):
+        fail(f"the backup sent was not noted: {agreed}")
+    key("Down", 3)
+    key("Left")                # the backup
+    key("Return")
+    time.sleep(1)
+    shot("14_the_backup")
+    key("Return")              # Restore this backup
+    time.sleep(1)
+    shot("15_restore_ask")
+    key("Right")
+    key("Return")
+    time.sleep(4)
+    shot("16_whose")           # PlayGuard's own restore from here (the full_backup scenario's)
+    key("Return")              # this console's
+    time.sleep(2)
+    shot("17_summary")
+    key("Right")
+    key("Return")
+    time.sleep(1)
+    shot("18_parts")
+    key_to_end("Down")
+    key("Return")              # Restore the chosen ones
+    time.sleep(1)
+    shot("19_confirm")
+    key("Right")
+    key("Return")
+    time.sleep(3)
+    shot("20_nothing_to_change")
+    key("Return")
+    # As the next start finds them, put back once this run is over.
+    signed = {}
+    for name in ("servers.json", "lantern.json", "backups.json"):
+        with open(os.path.join(data_dir, name), "rb") as f:
+            signed[name] = f.read()
+    key("Down", 2)             # Stop the backups
+    key("Return")
+    time.sleep(1)
+    shot("21_stop")
+    key("Return")              # those on the server are kept
+    time.sleep(3)
+    shot("22_stopped")
+    if os.path.exists(os.path.join(data_dir, "backups.json")) and json.load(open(os.path.join(data_dir, "backups.json"), encoding="utf-8")).get("server"):
+        fail("the backups are still agreed to after Stop")
+    if len(kept()) != 1:
+        fail("Stop erased the backup it was to keep")
+    key("Escape")
+    time.sleep(1)
+    go_to("Lantern server", "Up")
+    key("Return")
+    time.sleep(1)
+    go_to("Disconnect this server")
+    shot("23_server")
+    key("Return")
+    time.sleep(1)
+    shot("24_disconnect_ask")
+    key("Right")
+    key("Return")
+    time.sleep(2)
+    shot("25_disconnected")
+    if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+        fail("the server is still there once disconnected")
+    def next_starts():
+        """The backup of the day: sent at the next start once a day has gone by and something changed, then
+        refused by a server that takes no new ones, which the bell says."""
+        def start(mode, name, done):
+            for path, data in signed.items():
+                with open(os.path.join(data_dir, path), "wb") as f:
+                    f.write(data)
+            choice = json.loads(signed["backups.json"])
+            choice.update(sent=choice["sent"] - 2 * 86400, print="another")
+            json.dump(choice, open(os.path.join(data_dir, "backups.json"), "w", encoding="utf-8"))
+            with open(os.path.join(OUT, name + ".log"), "w") as run_log:
+                p = subprocess.Popen(cmd, cwd=run_dir, env=dict(env, PLAYGUARD_SIM_LANTERN=mode), stdout=run_log,
+                                     stderr=subprocess.STDOUT, start_new_session=True)
+                end = time.time() + 30
+                while p.poll() is None and time.time() < end and not done():
+                    time.sleep(0.5)
+                time.sleep(3)
+                if mode == "closed":
+                    key("y")
+                    time.sleep(1)
+                subprocess.run(IM + ["import", "-window", "root", os.path.join(OUT, name + ".png")], env=env)
+                os.killpg(p.pid, signal.SIGTERM)
+                p.wait()
+        start("open", "26_next_day", lambda: len(kept()) == 2)
+        if len(kept()) != 2:
+            fail("no backup of the day at the next start")
+        start("closed", "27_closed", lambda: "of the day: closed" in journal_text())
+        if len(kept()) != 2:
+            fail("a server that takes no new backup got one")
+        if "of the day: closed" not in journal_text():
+            fail("the backup the server refused is not in the journal")
+    finish(next_starts)
 if ACTIVITY_HISTORY:
     # Activity › This year and Whole history, from the made-up archive and the spreadsheet
     # imported (old-console.csv): the periods, the total with "including … imported", and a
