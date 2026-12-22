@@ -443,6 +443,7 @@ void test_settings()
     CHECK(changes == 0);
     CHECK(settings_into(R"({"schema":9})", "{}", &changes).empty() && settings_into("{}", R"({"schema":9})", &changes).empty());
     CHECK(settings_from("damaged").empty());
+    CHECK(settings_from(R"({"schema":1,"atlas_covers":true})").find("atlas_covers") != std::string::npos);
 }
 
 void test_damaged_parts()
