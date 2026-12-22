@@ -154,7 +154,7 @@ aurore::BooleanCell* tab_toggle(aurore::Box* column, const char* id, const char*
     const std::string name = tab;
     return toggle(column, id, tab_name(name), !sidebar_logic::is_hidden(config::get().hidden_tabs, name), [name](bool shown) {
         klog::info("tab", "prefs: sidebar tab '{}' {}", name, shown ? "shown" : "hidden");
-        config::get().hidden_tabs = sidebar_logic::set_hidden(config::get().hidden_tabs, name, !shown);
+        config::get().hidden_tabs = sidebar_logic::set_hidden(MainActivity::SIDEBAR, config::get().hidden_tabs, name, !shown);
         klog::debug("tab", "prefs: {} tab(s) hidden", config::get().hidden_tabs.size());
         ui::save_config();
         MainActivity::apply_hidden_tabs();

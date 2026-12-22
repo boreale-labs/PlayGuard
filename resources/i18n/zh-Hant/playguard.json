@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "直接在主機上使用的家長監護",
-        "step_console": "正在檢查主機…",
-        "step_settings": "正在讀取設定…",
-        "step_screen": "正在開啟 PlayGuard…",
-        "step_closing": "正在鎖定家長監護，返回HOME選單…",
-        "skip": "略過"
+        "tagline": "直接在主機上使用的家長監護"
     },
     "tabs": {
         "dashboard": "今天",
@@ -55,12 +50,6 @@
         "4": "週四",
         "5": "週五",
         "6": "週六"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "無法開啟家長監護服務。",
-        "body": "本自製軟體僅能在執行自訂韌體（Atmosphère）的主機上使用。未修改的主機無法開啟pctl服務。",
-        "firmware": "韌體{} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "尚未支援此韌體",
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "未輸入PIN碼，因此未變更任何設定",
             "session_closed": "系統已關閉家長監護工作階段，請再試一次"
+        },
+        "init_error": {
+            "headline": "無法開啟家長監護服務。",
+            "body": "本自製軟體僅能在執行自訂韌體（Atmosphère）的主機上使用。未修改的主機無法開啟pctl服務。"
+        },
+        "loading": {
+            "step_closing": "正在鎖定家長監護，返回HOME選單…"
         },
         "upload": {
             "confirm_gist": "你 GitHub 帳戶中的秘密 Gist：在你於 GitHub 上刪除之前，任何擁有連結的人都能查看。報告中絕不包含 PIN 或序號。",

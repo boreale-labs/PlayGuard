@@ -72,7 +72,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `haptics` | boolean | the controller vibrates briefly when an important choice is confirmed and when a task is done or fails | `true` | Preferences (*Haptic feedback (controller vibration)*) |
 | `keep_awake_always` | boolean | the console does not go to sleep by itself while PlayGuard is open (long tasks hold it awake whatever this says) | `false` | Preferences (*Keep the console awake*) |
 | `start_child` | boolean | PlayGuard opens on the child screen, in place of the lock screen of *To open PlayGuard*; the parent comes in with Ⓐ and the PIN | `false` | Preferences (*Start on the child screen*) |
-| `intro` | boolean | the loading screen stays 0.8 seconds at start-up (Ⓐ skips it, Ⓑ quits); off, the first screen comes as soon as it is ready | `true` | Preferences (*Show the intro*) |
+| `intro` | boolean | the loading screen stays 0.8 seconds at start-up (Ⓐ skips it, Ⓑ quits); off, the first screen comes as soon as it is ready | `true` | Preferences (*Show the intro at start-up*) |
 | `activity_period` | integer | Activity's period: `0` today, `1` last 7 days, `3` last 30 days, `2` all time | `1` | Activity, Activity › All games |
 | `games_grid` | boolean | *Activity › All games* shows the games as a grid of covers; off, as a list | `true` | Activity › All games (Ⓨ) |
 | `check_grid` | boolean | *Console › Installed games* shows the games as covers; off, as a list | `true` | Console › Installed games (*View*) |

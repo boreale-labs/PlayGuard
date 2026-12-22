@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "El control parental, directamente en la consola",
-        "step_console": "Verificando la consola…",
-        "step_settings": "Leyendo la configuración…",
-        "step_screen": "Abriendo PlayGuard…",
-        "step_closing": "Bloqueando el control parental, volviendo al menú HOME…",
-        "skip": "Omitir"
+        "tagline": "El control parental, directamente en la consola"
     },
     "tabs": {
         "dashboard": "Hoy",
@@ -55,12 +50,6 @@
         "4": "Jue",
         "5": "Vie",
         "6": "Sáb"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "No se pudo abrir el servicio de control parental.",
-        "body": "Este homebrew solo funciona en una consola con firmware personalizado (Atmosphère). Una consola sin modificar no puede abrir el servicio pctl.",
-        "firmware": "Firmware {} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "Firmware aún no compatible",
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "no se ingresó el PIN, así que no se cambió nada",
             "session_closed": "el sistema cerró la sesión del control parental; inténtelo de nuevo"
+        },
+        "init_error": {
+            "headline": "No se pudo abrir el servicio de control parental.",
+            "body": "Este homebrew solo funciona en una consola con firmware personalizado (Atmosphère). Una consola sin modificar no puede abrir el servicio pctl."
+        },
+        "loading": {
+            "step_closing": "Bloqueando el control parental, volviendo al menú HOME…"
         },
         "upload": {
             "confirm_gist": "Un gist secreto en tu cuenta de GitHub: cualquiera con el enlace puede leerlo hasta que lo elimines en GitHub. Nunca contiene el PIN ni el número de serie.",

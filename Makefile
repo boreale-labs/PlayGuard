@@ -103,7 +103,7 @@ rescue:
 # The PIN gate's screen as PNG files, one per state (tools/gate_preview.c).
 gate-preview:
 	@mkdir -p build/gate-preview
-	@$(CC) -std=gnu11 -O2 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem library/aurore/library/include tools/gate_preview.c source/core/gate.c \
+	@$(CC) -std=gnu11 -O2 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem library/aurore/library/lib/extern/nanovg/src tools/gate_preview.c source/core/gate.c \
 		source/core/gate_screen.c source/core/gate_text.c extern/stb/pg_stb.c extern/stb/stb_image_write.c -lm \
 		-o build/gate-preview/gate_preview
 	@build/gate-preview/gate_preview build/gate-preview $(or $(GATE_LANG),1) $(or $(GATE_THEME),dark)
@@ -196,7 +196,7 @@ console_info_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KI
 rescue_SRC   := $(PG)/core/rescue.c tests/rescue/test.c
 rescue_FLAGS := -std=c11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 gate_screen_SRC   := source/core/gate_screen.c source/core/gate_text.c extern/stb/pg_stb.c tests/gate_screen/test.c
-gate_screen_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem library/aurore/library/include
+gate_screen_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem library/aurore/library/lib/extern/nanovg/src
 gate_screen_LIBS  := -lm
 rescue_page_SRC   := source/util/rescue_page.cpp library/aurore/library/lib/extern/qrcodegen/qrcodegen.cpp tests/rescue_page/test.cpp
 rescue_page_FLAGS := $(TEST_CXXFLAGS) -Isource -isystem library/aurore/library/include/aurore/extern/qrcodegen
@@ -234,7 +234,6 @@ pt_logic_SRC   := source/action/pt_logic.cpp source/util/week_start.cpp $(KIT)/u
 pin_lock_logic_SRC   := source/action/pin_lock_logic.cpp tests/pin_lock_logic/test.cpp
 session_pause_logic_SRC   := source/action/session_pause_logic.cpp tests/session_pause_logic/test.cpp
 break_logic_SRC   := source/action/break_logic.cpp source/util/rules_file.cpp tests/break_logic/test.cpp
-screen_name_logic_SRC   := source/action/screen_name_logic.cpp tests/screen_name_logic/test.cpp
 console_lock_logic_SRC   := source/action/console_lock_logic.cpp tests/console_lock_logic/test.cpp
 history_logic_SRC   := $(KIT)/util/date.cpp source/action/history_logic.cpp tests/history_logic/test.cpp
 self_test_logic_SRC   := source/action/self_test_logic.cpp tests/self_test_logic/test.cpp
@@ -289,7 +288,6 @@ sys_notes_sim_CSRC  := $(sys_notes_net_CSRC)
 sys_notes_sim_CFLAGS := $(sys_notes_net_CFLAGS)
 offline_clock_logic_SRC   := source/action/offline_clock_logic.cpp tests/offline_clock_logic/test.cpp
 clock_logic_SRC   := source/action/clock_logic.cpp tests/clock_logic/test.cpp
-sidebar_logic_SRC := source/action/sidebar_logic.cpp tests/sidebar_logic/test.cpp
 icon_logic_SRC   := source/action/icon_logic.cpp tests/icon_logic/test.cpp
 games_logic_SRC   := source/action/games_logic.cpp tests/games_logic/test.cpp
 system_titles_SRC   := source/util/system_titles.cpp tests/system_titles/test.cpp
@@ -307,16 +305,18 @@ table_export_LIBS  := -lz
 config_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/date.cpp source/util/config.cpp tests/config/test.cpp
 profiles_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/profiles.cpp tests/profiles/test.cpp
 forwarders_SRC    := $(KIT)/util/paths.cpp source/util/nro.cpp source/util/forwarders.cpp source/util/forwarder_icon.cpp source/util/forwarder_library.cpp source/util/forwarder_gate.cpp $(KIT)/util/patches.cpp source/action/forwarders_logic.cpp tests/forwarders/test.cpp
-forwarders_FLAGS  := $(TEST_CXXFLAGS) -isystem library/aurore/library/include/aurore/extern/nanovg -isystem extern/stb
+forwarders_FLAGS  := $(TEST_CXXFLAGS) -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
 forwarders_CSRC   := tests/forwarders/stb.c extern/stb/stb_image_write.c source/core/gate.c $(KIT)/core/calendar.c
-forwarders_CFLAGS := -std=gnu11 -w -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -isystem library/aurore/library/include/aurore/extern/nanovg -isystem extern/stb
+forwarders_CFLAGS := -std=gnu11 -w -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
 forwarders_LIBS   := -lm
 forwarder_rules_logic_SRC   := $(KIT)/util/paths.cpp source/util/forwarders.cpp $(KIT)/util/patches.cpp $(KIT)/util/date.cpp source/util/gate_tally.cpp source/action/forwarders_logic.cpp source/action/forwarder_rules_logic.cpp tests/forwarder_rules_logic/test.cpp
 forwarder_rules_logic_CSRC   := source/core/gate.c $(KIT)/core/calendar.c
 forwarder_rules_logic_CFLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 pt_block_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/pt_block.cpp tests/pt_block/test.cpp
 history_SRC   := $(KIT)/util/paths.cpp source/util/history.cpp tests/history/test.cpp
-log_upload_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/pt_log.cpp source/util/pt_block.cpp $(KIT)/util/log_files.cpp $(KIT)/util/log_upload.cpp source/util/pt_upload.cpp tests/log_upload/test.cpp
+log_upload_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/pt_log.cpp source/util/pt_block.cpp $(KIT)/util/log_files.cpp $(KIT)/util/log_upload.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp source/util/pt_upload.cpp tests/log_upload/test.cpp
+log_upload_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
+log_upload_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
 # A secret sealed for this console: AES and HMAC, and the console's key
 # (the desktop build's random one: sim/sim_device_key.cpp).
 SECRET_BOX := $(KIT)/util/secret_box.cpp $(KIT)/util/aes.cpp $(KIT)/sim/sim_device_key.cpp
@@ -348,7 +348,7 @@ i18n_threads_SRC   := library/aurore/library/lib/core/i18n.cpp library/aurore/li
                       library/aurore/library/lib/core/inflate.cpp library/aurore/library/lib/core/profile.cpp \
                       tests/i18n_threads/test.cpp
 i18n_threads_FLAGS := -std=c++23 -isystem library/aurore/library/include \
-                      $(addprefix -isystem library/aurore/library/,include/aurore/extern include/aurore/extern/nanovg \
+                      $(addprefix -isystem library/aurore/library/,include/aurore/extern lib/extern/nanovg/src \
                         include/aurore/extern/tinyxml2 lib/extern/tweeny/include lib/extern/yoga) \
                       -DAURORE_RESOURCES='"./"'
 i18n_threads_LIBS  := -pthread
@@ -370,12 +370,12 @@ sim_backend_CSRC   := $(KIT)/sim/sim_sysinfo.c $(KIT)/sim/sim_local_time.c $(add
 # Atomic coverage counters: the suite runs the same code from several threads
 # at once, and gcov's plain counters then come out wrong (negative ones, that
 # gcovr refuses).
-sim_backend_FLAGS  := $(TEST_CXXFLAGS) -fprofile-update=atomic -isystem library/aurore/library/include/aurore/extern/nanovg -isystem extern/stb
-sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem library/aurore/library/include/aurore/extern/nanovg -isystem extern/stb
+sim_backend_FLAGS  := $(TEST_CXXFLAGS) -fprofile-update=atomic -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
+sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
 sim_backend_LIBS   := -pthread -lm
 # A whole text read as a number (header only).
 log_files_SRC   := $(KIT)/util/paths.cpp source/util/nand.cpp $(KIT)/util/log_files.cpp source/util/data_move.cpp tests/log_files/test.cpp
-modules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp tests/modules/test.cpp
+modules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp tests/modules/test.cpp
 # The remote link's files on the SD card, with its C parts (built by $(CC):
 # g++ would build a .c as C++).
 sync_files_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/config.cpp source/util/profiles.cpp source/util/sync_files.cpp tests/sync_files/test.cpp

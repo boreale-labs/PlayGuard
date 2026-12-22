@@ -10,6 +10,7 @@
 #include <unistd.h>
 
 #include "util/log_upload.hpp"
+#include "util/outgoing.hpp"
 #include "util/app_paths.hpp"
 #include "util/paths.hpp"
 #include "util/pt_log.hpp"
@@ -26,6 +27,34 @@ static std::vector<log_upload::Part> debug_files(bool play_timer_log = false)
     std::vector<log_upload::Part> out = pt_upload::debug_files(play_timer_log);
     for (auto& f : log_upload::debug_files()) out.push_back(std::move(f));
     return out;
+}
+
+// What leaves the console says neither whose account it is, nor the broker,
+// nor the console's id: the files as PlayGuard writes them, through the way
+// out the kit's send and share flows take (util/outgoing).
+static void test_identifiers_out()
+{
+    const std::string uid = "00112233445566778899aabbccddeeff";
+    CHECK(paths::ensure_dir(paths::sd_root() + "/config/boreale"));
+    write(paths::sd_root() + "/config/boreale/link.conf",
+          "schema=1\nenabled=1\nhost=relay.example.org\nport=8883\nusername=mqtt\nconsole_id=0a1b2c3d\n");
+    write(paths::config_file(), "{\"activity_account\": \"" + uid + "\", \"activity_account_last\": \"" + uid + "\", \"pin_lock\": \"off\"}");
+
+    std::vector<log_upload::Part> parts = debug_files();
+    parts.push_back({ "report.txt", "link: connecting to relay.example.org:8883\nhomeassistant/device/playguard_0a1b2c3d/config\n"
+                                    "publish playguard/0a1b2c3d/state\n" });
+    outgoing::clean(parts);
+    bool config_there = false;
+    for (const auto& p : parts) {
+        for (const std::string& told : { uid, std::string("relay.example.org"), std::string("0a1b2c3d") })
+            CHECK(p.content.find(told) == std::string::npos);
+        if (p.name != "config.json") continue;
+        config_there = true;
+        CHECK(p.content.find("\"pin_lock\": \"off\"") != std::string::npos);   // the settings still read
+    }
+    CHECK(config_there);
+    CHECK(std::remove((paths::sd_root() + "/config/boreale/link.conf").c_str()) == 0);
+    CHECK(std::remove(paths::config_file().c_str()) == 0);
 }
 
 static void test_files()
@@ -322,6 +351,7 @@ int main()
     TempDir tmp("log_upload", TempDir::Enter);   // paths::data_dir() is ./playguard_data on the host
 
     test_files();
+    test_identifiers_out();
     test_recent_history();
     test_crashes();
     test_sessions();

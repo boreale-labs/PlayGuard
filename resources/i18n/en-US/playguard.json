@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "Parental controls, right on the console",
-        "step_console": "Checking the console…",
-        "step_settings": "Reading the settings…",
-        "step_screen": "Opening PlayGuard…",
-        "step_closing": "Locking parental controls, back to the HOME menu…",
-        "skip": "Skip"
+        "tagline": "Parental controls, right on the console"
     },
     "tabs": {
         "dashboard": "Today",
@@ -55,12 +50,6 @@
         "4": "Thu",
         "5": "Fri",
         "6": "Sat"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "Could not open the parental-control service.",
-        "body": "This homebrew only works on a console running custom firmware (Atmosphère). A retail console cannot open the pctl service.",
-        "firmware": "Firmware {} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "Firmware not supported yet",
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "the PIN was not entered, so nothing was changed",
             "session_closed": "the system closed the parental-control session; try again"
+        },
+        "init_error": {
+            "headline": "Could not open the parental-control service.",
+            "body": "This homebrew only works on a console running custom firmware (Atmosphère). A retail console cannot open the pctl service."
+        },
+        "loading": {
+            "step_closing": "Locking parental controls, back to the HOME menu…"
         },
         "upload": {
             "confirm_gist": "A secret gist in your GitHub account: anyone with the link can read it, until you delete it on GitHub. It never contains the PIN or the serial number.",

@@ -417,7 +417,7 @@ static void watchdog(void *arg)
 
 // ---------------------------------------------------------------- the opening
 
-// One turn of the mark's arc, as PlayGuard's loading screen (view/loading_mark.cpp).
+// One turn of the mark's arc, as PlayGuard's loading screen (boreale-kit's view/loading_mark.cpp).
 #define TURN_NS 1600000000ULL
 
 // The opening screen's time (GATE_WAIT_NAME), in nanoseconds.

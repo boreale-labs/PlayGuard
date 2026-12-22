@@ -7,9 +7,16 @@
 
 #include <aurore/cadran/ui/guarded.hpp>
 
+#include "action/sidebar_logic.hpp"
+#include "util/config.hpp"
+
 class MainActivity : public aurore::Activity
 {
   public:
+    // The sidebar as the kit's sidebar_logic takes it: the tabs that may be
+    // hidden, and Today, where PlayGuard opens when the chosen one is.
+    static constexpr sidebar_logic::Tabs SIDEBAR{ config::HIDEABLE_TABS, "dashboard" };
+
     // activity/main.xml.
     aurore::View* createContentView() override;
 

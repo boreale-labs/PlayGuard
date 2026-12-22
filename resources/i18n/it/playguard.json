@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "Il filtro famiglia, direttamente sulla console",
-        "step_console": "Verifica della console…",
-        "step_settings": "Lettura delle impostazioni…",
-        "step_screen": "Apertura di PlayGuard…",
-        "step_closing": "Blocco del filtro famiglia, ritorno al menu HOME…",
-        "skip": "Salta"
+        "tagline": "Il filtro famiglia, direttamente sulla console"
     },
     "tabs": {
         "dashboard": "Oggi",
@@ -55,12 +50,6 @@
         "4": "Gio",
         "5": "Ven",
         "6": "Sab"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "Impossibile aprire il servizio del filtro famiglia.",
-        "body": "Questo homebrew funziona solo su una console con firmware personalizzato (Atmosphère). Una console non modificata non può aprire il servizio pctl.",
-        "firmware": "Firmware {} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "Firmware non ancora supportato",
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "il PIN non è stato inserito, quindi non è stato modificato nulla",
             "session_closed": "il sistema ha chiuso la sessione del filtro famiglia; riprova"
+        },
+        "init_error": {
+            "headline": "Impossibile aprire il servizio del filtro famiglia.",
+            "body": "Questo homebrew funziona solo su una console con firmware personalizzato (Atmosphère). Una console non modificata non può aprire il servizio pctl."
+        },
+        "loading": {
+            "step_closing": "Blocco del filtro famiglia, ritorno al menu HOME…"
         },
         "upload": {
             "confirm_gist": "Un gist segreto nel tuo account GitHub: chiunque abbia il link può leggerlo, finché non lo elimini su GitHub. Non contiene mai il PIN né il numero di serie.",
