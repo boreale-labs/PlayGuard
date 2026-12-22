@@ -10,6 +10,7 @@
 
 #include "action/pin_lock_logic.hpp"
 #include "action/session_pause.hpp"
+#include "ui/pin_backdrop.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -33,6 +34,17 @@ bool s_away = false;
 bool s_remote_bypass = false;   // an order PlayGuard carries out for the remote link
 Result s_last_rc = 0;   // what the last ask() got
 int s_tightening = 0;   // Tightening scopes alive
+Reason s_reason = Reason::Change;   // of the ask() in progress
+
+// The console's PIN screen is about to open (pctl_pin_screen_watch): the frame
+// it keeps behind it says why, in place of the screen being protected. The app's
+// own screen comes back with the next frame, whatever the PIN screen answers.
+void pin_screen_opens()
+{
+    pin_backdrop::show(s_reason == Reason::Open     ? pin_backdrop::to_open()
+                       : s_reason == Reason::Reveal ? pin_backdrop::to_reveal()
+                                                    : pin_backdrop::to_change());
+}
 
 // The service layer's change check (write_guard.h). Runs on the UI thread,
 // with no pctl session open.
@@ -63,7 +75,7 @@ bool reveal_check()
         s_reveal_until = {};
         return true;
     }
-    return ask();
+    return ask(Reason::Reveal);
 }
 }   // namespace
 
@@ -74,6 +86,7 @@ void install()
 {
     core_set_change_check(check);
     core_set_reveal_check(reveal_check);
+    pctl_pin_screen_watch(pin_screen_opens);
 }
 
 void watch_focus(std::function<void()> lock)
@@ -115,8 +128,9 @@ bool at_start()
     return config::get().pin_lock == "open";
 }
 
-bool ask()
+bool ask(Reason why)
 {
+    s_reason = why;
     Result rc;
     {
         perf::Timed timed("PIN asked (pctl_ask_pin)");   // the diagnostic report's timings
@@ -153,7 +167,7 @@ bool before_handing_over(bool menu_locked)
 
 bool before_show_pin()
 {
-    if (!ask()) {
+    if (!ask(Reason::Reveal)) {
         ui::refuse(refusal_text());
         return false;
     }

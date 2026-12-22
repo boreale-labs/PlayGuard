@@ -987,6 +987,7 @@ if LOCK:
     # app in its place. And without the intro (Preferences): no intro hold.
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open", "intro": False}, open(config_file, "w"))
+    env["PLAYGUARD_SIM_PIN_MS"] = "8000"   # long enough to see what is behind it
 if STARTCHILD_UNLOCKED:
     env.setdefault("PLAYGUARD_SIM_UNLOCKED", "1")
 if STARTCHILD:
@@ -3603,7 +3604,11 @@ if LOADING:
     shot("01_loading")         # the icon, the wordmark, the bar at its last step
     finish()
 if LOCK:
-    shot("01_unlocked")        # the PIN screen answered at once: Today
+    shot("00_pin_backdrop")    # what the console's PIN screen opens over, in place of the lock screen
+    if logged("pctl_ask_pin returned"):
+        fail("the PIN screen closed before its backdrop was seen")
+    wait_until("the PIN entered", lambda: logged("pctl_ask_pin returned"), 20)
+    shot("01_unlocked")        # the PIN screen answered: Today
     if not main_opened():
         fail("the right PIN left the lock screen up; messages: " + repr(messages()))
     finish()
