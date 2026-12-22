@@ -337,7 +337,7 @@ El PIN en el propio PlayGuard:
 
 - Si la aplicación Control parental de Nintendo Switch está vinculada, su última sincronización y **desvincularla** (si no, su próxima sincronización sobrescribe los límites fijados aquí: mientras está vinculada, cada cambio que PlayGuard pide confirmar lo advierte).
 - Cuando la redirección DNS de Atmosphère (`atmosphere/hosts`) desvía a otro sitio el servidor del control parental de Nintendo, la aplicación no puede sincronizarse: PlayGuard indica entonces aquí *sincronización bloqueada (DNS)* y no menciona la aplicación en ningún otro sitio (ninguna nota en los cuadros de diálogo, ninguna entrada en la campana, ningún paso en los primeros pasos, ninguna píldora en *Hoy*, ninguna ayuda para descifrar, y la desvinculación se pide sin decir qué sobrescribiría la aplicación).
-- Mientras está vinculada y puede sincronizarse, *Antes de desvincular: ayude a descifrar…* abre la comparación del bloque (consulta [CONTRIBUTING.md](../../CONTRIBUTING.md#no-code-needed), en inglés).
+- Mientras está vinculada y puede sincronizarse, *Antes de desvincular: ayuda a descifrar…* abre la comparación del bloque (consulta [CONTRIBUTING.md](../../CONTRIBUTING.md#no-code-needed), en inglés).
 
 ### Eliminar todo el control parental
 
