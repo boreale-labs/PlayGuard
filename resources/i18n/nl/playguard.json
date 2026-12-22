@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "Uit wat alle systemen deelden",
         "migration_icons": "Gedeelde spelpictogrammen",
         "migration_icons_detail": "Eigen pictogrammenmap van PlayGuard verwijderd",
+        "migration_log_ids": "Kenmerken in de logboeken",
+        "migration_log_ids_detail": "Serienummer en kenmerken uit eerdere logboeken verwijderd",
         "migrations_confirm": "Uitvoeren",
         "migrations_done": "Migraties opnieuw uitgevoerd ({} stappen). Verplaatste items: {}. De details staan in het sessielog.",
         "enabled": "De ontwikkelaarsmodus staat aan: zie Info › Ontwikkelaar.",

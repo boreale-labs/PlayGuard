@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "Depuis ce que tous les systèmes partageaient",
         "migration_icons": "Icônes de jeux partagées",
         "migration_icons_detail": "Dossier d'icônes propre à PlayGuard supprimé",
+        "migration_log_ids": "Identifiants dans les journaux",
+        "migration_log_ids_detail": "Numéro de série et identifiants retirés des anciens journaux",
         "migrations_confirm": "Rejouer",
         "migrations_done": "Migrations rejouées ({} étapes). Éléments déplacés : {}. Le détail est dans le journal de session.",
         "enabled": "Mode développeur activé : voir À propos › Développeur.",

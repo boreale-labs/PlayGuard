@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "Aus dem, was alle Systeme gemeinsam hatten",
         "migration_icons": "Gemeinsame Spielsymbole",
         "migration_icons_detail": "PlayGuards eigener Symbolordner entfernt",
+        "migration_log_ids": "Kennungen in den Protokollen",
+        "migration_log_ids_detail": "Seriennummer und Kennungen aus älteren Protokollen entfernt",
         "migrations_confirm": "Ausführen",
         "migrations_done": "Migrationen erneut ausgeführt ({} Schritte). Verschobene Einträge: {}. Die Einzelheiten stehen im Sitzungsprotokoll.",
         "enabled": "Entwicklermodus aktiv: siehe Info › Entwickler.",

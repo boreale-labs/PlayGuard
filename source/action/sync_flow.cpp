@@ -51,6 +51,7 @@
 #include "util/config.hpp"
 #include "util/diagnostics.hpp"
 #include "util/game_cache.hpp"
+#include "util/log_privacy.hpp"
 #include "util/nro.hpp"
 #include "util/paths.hpp"
 #include "util/profiles.hpp"
@@ -905,7 +906,7 @@ std::string report_section()
     if (st.agent) {
         const std::vector<std::string> lines = log_lines();
         for (size_t i = lines.size() > AGENT_REPORT_LINES ? lines.size() - AGENT_REPORT_LINES : 0; i < lines.size(); i++)
-            tail += "  " + without_broker(lines[i], c.host) + "\n";
+            tail += "  " + log_privacy::hide(without_broker(lines[i], c.host)) + "\n";
         if (!tail.empty()) tail = "agent's log : its last lines, oldest first\n" + tail;
     }
     // The agent's watchdog keeps its lines on the SD card too: a console

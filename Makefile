@@ -225,7 +225,8 @@ CALENDAR_C      := $(KIT)/core/calendar.c
 C := library/aurore/library/lib/cadran
 CALENDAR_CFLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 # The header-only helpers: utf8, emoji, text, json_util.
-prodinfo_SRC   := $(KIT)/util/paths.cpp source/util/prodinfo.cpp tests/prodinfo/test.cpp
+log_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp source/util/log_privacy.cpp tests/log_privacy/test.cpp
+prodinfo_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp source/util/log_privacy.cpp source/util/prodinfo.cpp tests/prodinfo/test.cpp
 pt_logic_SRC   := source/action/pt_logic.cpp source/util/week_start.cpp $(KIT)/util/date.cpp tests/pt_logic/test.cpp
 pin_lock_logic_SRC   := source/action/pin_lock_logic.cpp tests/pin_lock_logic/test.cpp
 session_pause_logic_SRC   := source/action/session_pause_logic.cpp tests/session_pause_logic/test.cpp

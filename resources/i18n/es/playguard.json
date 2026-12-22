@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "Desde lo que compartían todos los sistemas",
         "migration_icons": "Iconos de juegos compartidos",
         "migration_icons_detail": "Carpeta de iconos propia de PlayGuard eliminada",
+        "migration_log_ids": "Identificadores en los registros",
+        "migration_log_ids_detail": "Número de serie e identificadores quitados de los registros anteriores",
         "migrations_confirm": "Ejecutar",
         "migrations_done": "Migraciones ejecutadas de nuevo ({} pasos). Elementos movidos: {}. El detalle está en el registro de sesión.",
         "enabled": "Modo desarrollador activado: consulte Acerca de › Desarrollador.",

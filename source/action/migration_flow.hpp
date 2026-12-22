@@ -22,6 +22,12 @@ void at_start();
 // paths::set_nand().
 void for_system();
 
+// The logs of 1.4.0 and earlier without the serial number and the other ids
+// they hold (util/log_privacy.hpp), once: on the SD-card write queue, as it
+// reads every log kept. "Send a report…" settles that queue before it reads
+// the files it attaches.
+void clean_logs();
+
 // Going back to the previous build, which knows the steps up to `level` (-1:
 // not known): each step done above it undoes what it moved, when it can
 // (util/migrations.hpp undo_to), then every step runs again at the next start

@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "すべてのシステムで共有していたものから",
         "migration_icons": "共有のゲームアイコン",
         "migration_icons_detail": "PlayGuard 独自のアイコンフォルダーを削除",
+        "migration_log_ids": "ログ内の識別情報",
+        "migration_log_ids_detail": "以前のログからシリアル番号と ID を削除",
         "migrations_confirm": "実行",
         "migrations_done": "移行をもう一度実行しました（{} ステップ）。移動した項目：{}。詳細はセッションログにあります。",
         "enabled": "開発者モードをONにしました。「情報 › 開発者」を見てください。",

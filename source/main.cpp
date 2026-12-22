@@ -298,6 +298,7 @@ void show_first(aurore::Activity* first)
     aurore::Logger::debug("start-up: redraw on demand {}", config::get().redraw_on_demand ? "on" : "off");
     crypto_flow::apply();       // Help & diagnostics › Developer › Encryption: which AES and SHA-256 the sealed secrets run on
     log_prune_flow::run();  // the reports and crashes past the limits of About › Help & diagnostics
+    migration_flow::clean_logs();   // after the prune: only what is kept is read
     mark_step(StartupStep_FirstScreen, "firstscreen");
     rollback_flow::started();   // this build starts: nothing to go back from
     aurore::Logger::info("start-up: first screen ready after {} ms", startup_elapsed_ms(StartupStep_Main, StartupStep_FirstScreen));

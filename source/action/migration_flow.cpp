@@ -13,8 +13,10 @@
 #include "util/data_cleanup.hpp"
 #include "util/data_move.hpp"
 #include "util/log_files.hpp"
+#include "util/log_privacy.hpp"
 #include "util/migrations.hpp"
 #include "util/paths.hpp"
+#include "util/session_log.hpp"
 
 using namespace aurore::literals;
 
@@ -32,6 +34,7 @@ enum : int
     LogsDirs = 2,   // logs/ before its subfolders (data_move::logs)
     NandDirs = 3,   // what every system shared, to the first one's nand/<key> (data_move::to_nand)
     SharedIcons = 4, // cache/icons/ gone: the icons are the Boréale homebrews' shared cache (config/boreale/cache/)
+    CleanLogs = 5,   // the serial number and other ids out of the logs 1.4.0 and earlier wrote (log_privacy::clean_logs)
 };
 
 // The lines of util/migrations.hpp, in the log, after `prefix`.
@@ -83,6 +86,17 @@ const std::vector<Known>& known()
             // Nothing to put back: 1.3.0 reads the icons again from the console as it needs them.
             []() -> size_t { return 0; } },
           "playguard/dev/migration_icons", "playguard/dev/migration_icons_detail" },
+        // The logs 1.4.0 and earlier wrote name the console (its serial
+        // number, in a PRODINFO backup's name): "Send a report…" attaches
+        // them. Goes once those logs are pruned everywhere (after April 2027).
+        { { CleanLogs, "identifiers out of the logs",
+            []() {
+                return log_privacy::clean_logs(paths::reports_dir(), paths::crashes_dir(), paths::sessions_dir(),
+                                               session_log::current_name());
+            },
+            // Nothing to put back: an earlier build reads the cleaned files as they are.
+            []() -> size_t { return 0; } },
+          "playguard/dev/migration_log_ids", "playguard/dev/migration_log_ids_detail" },
     };
     return all;
 }
@@ -159,7 +173,7 @@ void choose(std::vector<bool> chosen, int focus)
 
 void at_start()
 {
-    migrations::set_latest(SharedIcons);
+    migrations::set_latest(CleanLogs);
     migrations::run(paths::migrations_file(),
                     steps({}, std::make_shared<size_t>(0), DataDir, LogsDirs), app::version(),
                     log_to("start-up"));
@@ -170,6 +184,14 @@ void for_system()
     migrations::run(paths::migrations_file(),
                     steps({}, std::make_shared<size_t>(0), NandDirs, SharedIcons), app::version(),
                     log_to("start-up"));
+}
+
+void clean_logs()
+{
+    ui::write_later("log identifiers", []() {
+        migrations::run(paths::migrations_file(), steps({}, std::make_shared<size_t>(0), CleanLogs, CleanLogs),
+                        app::version(), log_to("start-up"));
+    });
 }
 
 void going_back(int level, const migrations::Log& log)

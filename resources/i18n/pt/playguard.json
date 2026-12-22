@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "Do que todos os sistemas partilhavam",
         "migration_icons": "Ícones de jogos partilhados",
         "migration_icons_detail": "Pasta de ícones própria do PlayGuard removida",
+        "migration_log_ids": "Identificadores nos registos",
+        "migration_log_ids_detail": "Número de série e identificadores removidos dos registos anteriores",
         "migrations_confirm": "Executar",
         "migrations_done": "Migrações executadas de novo ({} passos). Elementos movidos: {}. O detalhe está no registo de sessão.",
         "enabled": "Modo de programador ativo: veja Sobre › Programador.",

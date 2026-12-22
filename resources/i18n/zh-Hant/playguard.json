@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "來自所有系統共用的內容",
         "migration_icons": "共用的遊戲圖示",
         "migration_icons_detail": "已刪除 PlayGuard 自己的圖示資料夾",
+        "migration_log_ids": "記錄中的識別資訊",
+        "migration_log_ids_detail": "已從舊記錄中刪除序號和 ID",
         "migrations_confirm": "執行",
         "migrations_done": "已重新執行移轉（{} 個步驟）。移動的項目：{}。詳細資訊請見工作階段記錄。",
         "enabled": "開發者模式已開啟：請查看「關於 › 開發者」。",

@@ -305,7 +305,7 @@ int start_account(const std::string& setting, const std::string& last, const std
 {
     const std::string& key = setting == "last" ? last : setting;
     if (key.empty()) {
-        klog::verbose("activity", "start account: none chosen ('{}' set, no last one)", setting);
+        klog::verbose("activity", "start account: none chosen ({})", setting == "last" ? "no last one" : "every account set");
         return -1;
     }
     for (size_t i = 0; i < keys.size(); i++)
