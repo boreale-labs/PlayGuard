@@ -118,7 +118,7 @@ Nothing in the app or its sysmodule calls an AI service. More on [boreale.dev](h
 
 ## 📜 License and credits
 
-**GPLv3**, see [`LICENSE`](LICENSE). Maintained by [JigSawFr](https://github.com/JigSawFr), part of [Boréale](https://boreale.dev/?utm_source=github&utm_medium=readme) with [PlayShelf](https://github.com/boreale-labs/PlayShelf) and [Aurore](https://github.com/boreale-labs/Aurore).
+**GPLv3**, see [`LICENSE`](LICENSE). Maintained by [JigSawFr](https://github.com/JigSawFr), part of [Boréale](https://boreale.dev/?utm_source=github&utm_medium=readme) with [Pulka](https://github.com/boreale-labs/Pulka) and [Aurore](https://github.com/boreale-labs/Aurore).
 
 <details>
 <summary>Credits</summary>

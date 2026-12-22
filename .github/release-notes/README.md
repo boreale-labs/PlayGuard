@@ -1,7 +1,7 @@
 # Release summaries
 
 Once a release exists, the build's release job lays out its page
-(boreale-kit's `tools/release_page.sh`, shared with PlayShelf: its
+(boreale-kit's `tools/release_page.sh`, shared with Pulka: its
 [README](https://github.com/boreale-labs/boreale-kit/blob/main/tools/README.md#the-release-page)): the title
 `PlayGuard X.Y.Z`, then under the heading `## X.Y.Z · <date>`
 

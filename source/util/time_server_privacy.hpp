@@ -3,7 +3,7 @@
 // a whole report, so its lines still read. They are config.json's
 // custom_servers, then ntp_server when it is not one of them. The built-in
 // pools (util/ntp_servers) name nobody and stay, and so does a name of one
-// label ("nas"), which may be a word like any other (as PlayShelf does).
+// label ("nas"), which may be a word like any other (as Pulka does).
 // Plain C++ (no Aurore screen): host-tested (tests/time_server_privacy).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once

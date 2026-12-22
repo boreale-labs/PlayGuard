@@ -516,7 +516,7 @@ FORMER_ID = "0badc0de"
 FORMER_TREE = tuple(f"boreale/{FORMER_ID}/{t}" for t in (
     "system", "capabilities", "notices", "playguard/state", "playguard/week", "playguard/activity/2026-10-05",
     "playguard/limit_mon/set", "icon/0100A1B2C3D4A000", "icon/0100FFFFFFFF0000")) + (f"playguard/{FORMER_ID}/state",)
-FORMER_KEPT = (f"boreale/{FORMER_ID}/availability", f"boreale/{FORMER_ID}/playshelf/state")
+FORMER_KEPT = (f"boreale/{FORMER_ID}/availability", f"boreale/{FORMER_ID}/pulka/state")
 
 
 def icons_target(port, console_id):
