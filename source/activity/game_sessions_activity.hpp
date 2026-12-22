@@ -37,10 +37,11 @@ class GameSessionsActivity : public aurore::Activity
     AURORE_BIND(aurore::Box,        progress, "gss_progress");
     AURORE_BIND(aurore::Label,      loading,  "gss_loading");
     AURORE_BIND(aurore::Label,      status,   "gss_status");
-    AURORE_BIND(aurore::Box,        figures,  "gss_figures");
     AURORE_BIND(aurore::DetailCell, sessions, "gss_sessions");
     AURORE_BIND(aurore::DetailCell, longest,  "gss_longest");
+    AURORE_BIND(aurore::Header,     weekdays_header, "gss_weekdays_header");
     AURORE_BIND(PlayDaysView,       weekdays, "gss_weekdays");
+    AURORE_BIND(aurore::Header,     latest_header, "gss_latest_header");
     AURORE_BIND(aurore::Box,        latest,   "gss_latest");
     AURORE_BIND(aurore::Label,      note,     "gss_note");
 };

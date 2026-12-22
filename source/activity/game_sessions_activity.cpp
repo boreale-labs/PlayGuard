@@ -69,7 +69,10 @@ void GameSessionsActivity::show(Result rc, const std::shared_ptr<const game_sess
 {
     perf::Timed timed("Game sessions shown");   // the diagnostic report's timings
     const bool any = found && found->count;
-    ui::set_visible_all({ { progress.getView(), false }, { status.getView(), !any }, { figures.getView(), any } });
+    ui::set_visible_all({ { progress.getView(), false }, { status.getView(), !any },
+                          { sessions.getView(), any }, { longest.getView(), any },
+                          { weekdays_header.getView(), any }, { weekdays.getView(), any },
+                          { latest_header.getView(), any }, { latest.getView(), any }, { note.getView(), any } });
     if (!found) {
         status->setText("playguard/activity/err_log"_i18n + " — " + ui::rc_text(rc));
         status->setThemeColor("textColor", "cadran/amber");

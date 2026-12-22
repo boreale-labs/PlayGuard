@@ -32,15 +32,13 @@
                 <aurore:Label id="gss_loading" text="" fontSize="20" grow="1.0" textColor="@theme/cadran/text3"/>
             </aurore:Box>
             <aurore:Label id="gss_status" text="" fontSize="20" marginTop="10" textColor="@theme/cadran/text3" visibility="gone"/>
-            <aurore:Box id="gss_figures" width="auto" height="auto" axis="column" alignItems="stretch" visibility="gone">
-                <aurore:DetailCell id="gss_sessions" focusable="false" title="@i18n/playguard/activity/hours/sessions"/>
-                <aurore:DetailCell id="gss_longest" focusable="false" title="@i18n/playguard/activity/hours/longest"/>
-                <aurore:Header title="@i18n/playguard/activity/sessions/by_weekday" marginTop="24" marginBottom="8"/>
-                <PlayDaysView id="gss_weekdays" width="auto" height="auto" marginTop="8" marginBottom="16"/>
-                <aurore:Header title="@i18n/playguard/activity/sessions/latest" marginTop="8" marginBottom="8"/>
-                <aurore:Box id="gss_latest" width="auto" height="auto" axis="column" alignItems="stretch"/>
-                <aurore:Label id="gss_note" text="" fontSize="20" marginTop="16" marginBottom="6" textColor="@theme/cadran/text3"/>
-            </aurore:Box>
+            <aurore:DetailCell id="gss_sessions" focusable="false" title="@i18n/playguard/activity/hours/sessions" visibility="gone"/>
+            <aurore:DetailCell id="gss_longest" focusable="false" title="@i18n/playguard/activity/hours/longest" visibility="gone"/>
+            <aurore:Header id="gss_weekdays_header" title="@i18n/playguard/activity/sessions/by_weekday" marginTop="24" marginBottom="8" visibility="gone"/>
+            <PlayDaysView id="gss_weekdays" width="auto" height="auto" marginTop="8" marginBottom="16" visibility="gone"/>
+            <aurore:Header id="gss_latest_header" title="@i18n/playguard/activity/sessions/latest" marginTop="8" marginBottom="8" visibility="gone"/>
+            <aurore:Box id="gss_latest" width="auto" height="auto" axis="column" alignItems="stretch" visibility="gone"/>
+            <aurore:Label id="gss_note" text="" fontSize="20" marginTop="16" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
 
         </aurore:Box>
 
