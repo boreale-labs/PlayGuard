@@ -1879,6 +1879,8 @@
         "sys_firmware_detail": "这台主机是 {}。请等 Atmosphère（以及你使用的 hekate）支持该固件后再更新，否则 Atmosphère 将无法启动。",
         "ha_integration": "PlayGuard 集成 {} 已发布",
         "ha_integration_detail": "Home Assistant 中的版本为 {}。",
+        "agent_gone": "SD 卡上已没有 Boréale 代理",
+        "agent_gone_detail": "上次在卡上看到它是 {}，并且不是通过 PlayGuard 移除的。没有它，远程连接只在 PlayGuard 打开时有效。如果您需要它，请重新安装。",
         "pin_weak": "PIN 很容易被猜到",
         "pin_weak_detail": "像 0000 或 1234 这样，是别人最先会试的。请换一个更难猜到的。",
         "pin_lock_off": "打开 PlayGuard 不需要 PIN",

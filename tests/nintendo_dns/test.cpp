@@ -7,6 +7,7 @@
 #include "check.h"
 #include "temp_dir.hpp"
 
+#include <aurore.hpp>
 #include <cstdlib>
 #include <string>
 #include <sys/wait.h>
@@ -94,6 +95,31 @@ static void scenario_report_with_log()
     CHECK(r.find("redirecting api-") != std::string::npos);
 }
 
+// How many lines of `level` hold `text`.
+static int logged(char level, const std::string& text)
+{
+    int n = 0;
+    for (const std::string& line : aurore::Logger::lines()) n += line[0] == level && line.find(text) != std::string::npos;
+    return n;
+}
+
+static void scenario_said_once()
+{
+    // Today asks every 5 s: a redirection the owner chose is said once a run
+    // and for each server, as information; the rest is in Verbose.
+    paths::set_nand("sysmmc");
+    put("atmosphere/hosts/sysmmc.txt", "127.0.0.1 *nintendo*\n");
+    for (int i = 0; i < 50; i++) CHECK(nintendo_dns::pctl_blocked() && nintendo_dns::time_blocked());
+    CHECK(logged('W', "is redirected") == 0);
+    CHECK(logged('I', "is redirected") == 2);
+    CHECK(logged('I', std::string(dns_hosts::PCTL_HOST) + " is redirected by atmosphere/hosts/sysmmc.txt") == 1);
+    CHECK(logged('I', std::string(dns_hosts::TIME_HOST) + " is redirected by atmosphere/hosts/sysmmc.txt") == 1);
+    CHECK(logged('V', "is redirected (asked 50 times)") == 2);
+    // A server left alone says nothing.
+    CHECK(!nintendo_dns::redirected("example.org"));
+    CHECK(logged('I', "example.org") == 0);
+}
+
 static void scenario_unknown_nand()
 {
     // Neither SysMMC nor emuMMC (no Atmosphère seen): no hosts file is tried.
@@ -128,6 +154,7 @@ int main()
     run("emummc", scenario_emummc_id);
     run("emummc raw id", scenario_emummc_raw_id);
     run("report", scenario_report_with_log);
+    run("said once", scenario_said_once);
     run("other", scenario_unknown_nand);
     CHECK_DONE("nintendo_dns");
 }

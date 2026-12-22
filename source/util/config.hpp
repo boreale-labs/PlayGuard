@@ -79,6 +79,10 @@ struct Config : kit_settings::Settings
     // answered "Later" to at start-up: not offered again at start (Console ›
     // Optional modules still offers it).
     std::string agent_update_skipped;
+    // The last day ("YYYY-MM-DD") the agent was seen on the SD card, "" never
+    // or removed from PlayGuard: gone without that, the bell says so
+    // (action/agent_watch).
+    std::string agent_seen;
 
     // The newest crash file (logs/crashes/) the notification bell told about:
     // a newer one means PlayGuard closed unexpectedly since.

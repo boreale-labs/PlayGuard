@@ -13,7 +13,7 @@ namespace nintendo_dns
 {
 
 // `host` sent elsewhere: DNS.mitm on (system_settings.ini) and the hosts file
-// Atmosphère reads naming it.
+// Atmosphère reads naming it. The log says it once a run for each host.
 bool redirected(const char* host);
 
 bool pctl_blocked();   // dns_hosts::PCTL_HOST
