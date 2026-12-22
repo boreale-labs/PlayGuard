@@ -1880,7 +1880,7 @@
         "ha_integration": "PlayGuard 整合 {} 已發布",
         "ha_integration_detail": "Home Assistant 中的版本為 {}。",
         "agent_gone": "SD 卡上已沒有 Boréale 代理程式",
-        "agent_gone_detail": "上次在卡上看到它是 {}，而且不是透過 PlayGuard 移除的。沒有它，遠端連線只在 PlayGuard 開啟時有效。如果您需要它，請重新安裝。",
+        "agent_gone_detail": "上次在卡上看到它是 {}，而且不是透過 PlayGuard 移除的。沒有它，遠端連線只在 PlayGuard 開啟時有效。如果你需要它，請重新安裝。",
         "pin_weak": "PIN 很容易被猜到",
         "pin_weak_detail": "像 0000 或 1234 這樣，是別人最先會試的。請換一個更難猜到的。",
         "pin_lock_off": "開啟 PlayGuard 不需要 PIN",
