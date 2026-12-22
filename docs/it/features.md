@@ -343,10 +343,6 @@ Il PIN in PlayGuard stesso:
 
 Due conferme, irreversibile; prima viene salvato un backup delle impostazioni.
 
-### Bloccato?
-
-Ultimo nella scheda: il modulo di ripristino facoltativo, per un PIN dimenticato con un limite di 0 minuti. Ⓐ lo apre in *Boréale › Moduli facoltativi*, che lo installa.
-
 ## Cronologia — cosa ha cambiato PlayGuard, e i backup
 
 *[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
@@ -371,7 +367,7 @@ Ultimo nella scheda: il modulo di ripristino facoltativo, per un PIN dimenticato
 
 *[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=console&utm_source=github&utm_medium=docs)*
 
-**In alto**, ciò che esegue la console come tessere, sotto *Sistema* (il firmware, Atmosphère, hekate quando è sulla scheda SD e sys-patch quando è installato; Ⓐ apre le sue note di rilascio), poi gli strumenti come tessere, sotto *Strumenti* (*Orologio di rete*, *Giochi installati* e *Forwarder*; i primi due mostrano ciò che richiede un'occhiata nel loro angolo; poi *Accesso remoto* e *Moduli facoltativi*), poi le righe della console, prima la compatibilità (solo una spunta verde acqua quando PlayGuard è stato verificato su questo firmware, altrimenti un avviso e cosa non va).
+**In alto**, ciò che esegue la console come tessere, sotto *Sistema* (il firmware, Atmosphère, hekate quando è sulla scheda SD e sys-patch quando è installato; Ⓐ apre le sue note di rilascio), poi gli strumenti come tessere, sotto *Strumenti* (*Orologio di rete*, *Giochi installati* e *Forwarder*; i primi due mostrano ciò che richiede un'occhiata nel loro angolo; poi *Accesso remoto* e *Componenti*), poi le righe della console, prima la compatibilità (solo una spunta verde acqua quando PlayGuard è stato verificato su questo firmware, altrimenti un avviso e cosa non va).
 
 ### Orologio di rete
 
@@ -466,9 +462,9 @@ Su una console senza Internet, *Usa l'orologio della console* è proposto nella 
 
 *Accesso remoto ›*, una tessera sotto *Strumenti*: un collegamento facoltativo con un broker MQTT e Home Assistant sulla tua rete locale, disattivato per impostazione predefinita ([la guida a Home Assistant](../home-assistant.md), in inglese). Il broker e la sua versione MQTT, il nome della console, cosa fare dei comandi (chiedere sulla console, eseguirli, rifiutarli), se possono cambiare il tempo di gioco (disattivato per impostazione predefinita), il rilevamento di Home Assistant, le informazioni della console stessa (modello, versioni, memoria, batteria, rete, giochi e l'icona di ciascuno; il numero di serie solo con *Pubblica il numero di serie*), i codici QR che installano l'integrazione PlayGuard dal Marketplace e aggiungono la console (una volta installata, la sua versione e la sua versione più recente), lo stato in tempo reale, *Sincronizza ora* e il registro.
 
-### Moduli facoltativi
+### Componenti
 
-*Moduli facoltativi ›*, una tessera sotto *Strumenti*: installare, aggiornare, avviare all'accensione o rimuovere il modulo di ripristino e l'agente del collegamento remoto, ognuno nella sua scheda, dalle copie contenute in PlayGuard (senza bisogno di un computer). Ogni modifica chiede il PIN quando lo prevede *Proteggi PlayGuard con il PIN*.
+La riga *Componenti* della scheda *Boréale* dice come stanno i piccoli moduli che PlayGuard può installare: l'agente Boréale, che mantiene la connessione al broker quando PlayGuard è chiuso, e il modulo di ripristino. Ⓐ apre il loro elenco. La pagina di ciascuno mostra la versione installata, quella proposta (la copia contenuta in PlayGuard o una più recente da GitHub) e se è compatibile con questo PlayGuard; se l'ultima richiede un PlayGuard più recente, viene proposta quella adatta. Se un nuovo agente non risponde entro 10 secondi, torna il precedente; il modulo di ripristino agisce solo dopo un riavvio della console.
 
 ### Le righe della console
 

@@ -160,16 +160,17 @@ Console › Remote access, and close its session at exit.
 
 The "agent-update" and "agent-rollback" scenarios start with an old agent
 on the simulated SD card (it speaks another protocol) and a new one carried
-by PlayGuard: the offer to update it must come at start-up; accepted, the
+by PlayGuard: from Boréale › Components, accepted, the
 new agent must be in place and answering ("agent-update"), or, when the new
 one never answers, the old one back after 10 s and running again
 ("agent-rollback"), each in the history.
 
 The "modules" scenario carries a made-up recovery module
-(PLAYGUARD_SIM_BUNDLED): from Security › Locked out?, it must be installed on
-the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt), its
-start at boot turned off, then removed, each change in the history; then
-the screen's Overview tab, from which Ⓐ opens a module's tab.
+(PLAYGUARD_SIM_BUNDLED): from Boréale › Components, it must be installed on
+the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt),
+wait for a restart of the console, then be removed, each change in the
+history; then the agent's screen, whose latest release asks for a newer
+PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
 Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
@@ -279,6 +280,9 @@ env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
 # The start-up network clock check asks a real time server, whose time is not the
 # simulated date: no network in a smoke run, so the bell is the same on every host.
 env.setdefault("PLAYGUARD_SIM_NTP", "offline")
+# The components' releases: none published, unless a scenario says otherwise.
+if not MODULES:
+    env.setdefault("PLAYGUARD_SIM_AGENT_RELEASE", "none")
 # ImageMagick 7 keeps the version 6 commands (import, convert, montage) as
 # aliases of `magick` that warn on every call; version 6 has no `magick`.
 IM = ["magick"] if shutil.which("magick") else []
@@ -626,13 +630,15 @@ if AGENT_UPDATE:
     OLD_NSP = b"PFS0 old agent build"
     open(os.path.join(AGENT_DIR, "exefs.nsp"), "wb").write(OLD_NSP)
     open(os.path.join(AGENT_DIR, "flags", "boot2.flag"), "w").close()
-    open(os.path.join(AGENT_DIR, "version.txt"), "w").write("version=0.9.0\n")
+    open(os.path.join(AGENT_DIR, "version.txt"), "w").write(
+        f"version=0.9.0\nsha256={hashlib.sha256(OLD_NSP).hexdigest()}\n")
     NEW_NSP = b"PFS0 broken agent build" if AGENT_ROLLBACK else b"PFS0 new agent build"
     bundle = os.path.join(OUT, "bundle")
     os.makedirs(os.path.join(bundle, "agent"), exist_ok=True)
     open(os.path.join(bundle, "agent", "exefs.nsp"), "wb").write(NEW_NSP)
     open(os.path.join(bundle, "agent", "version.txt"), "w").write(
-        f"version=9.9.9\ncommit=smoke00\nsha256={hashlib.sha256(NEW_NSP).hexdigest()}\n")
+        f"version=9.9.9\ncommit=smoke00\nsha256={hashlib.sha256(NEW_NSP).hexdigest()}\n"
+        "source=boreale-link\nchannel=main\ndate=2026-10-07T09:00:31Z\n")
     env.setdefault("PLAYGUARD_SIM_BUNDLED", bundle)
     os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
     write_link_conf(f"enabled=1\nhost=127.0.0.1\nport=1\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n")
@@ -650,8 +656,15 @@ if MODULES:
     os.makedirs(os.path.join(bundle, "rescue"), exist_ok=True)
     open(os.path.join(bundle, "rescue", "exefs.nsp"), "wb").write(nsp)
     open(os.path.join(bundle, "rescue", "version.txt"), "w").write(
-        f"version=9.8.7\ncommit=smoke00\nsha256={hashlib.sha256(nsp).hexdigest()}\n")
+        f"version=9.8.7\ncommit=smoke00\nsha256={hashlib.sha256(nsp).hexdigest()}\nsource=playguard\nchannel=release\n")
     env.setdefault("PLAYGUARD_SIM_BUNDLED", bundle)
+    # What goes with what: the latest agent speaks another protocol, for a later PlayGuard.
+    compat = os.path.join(OUT, "compat.json")
+    json.dump({"schema": 1, "agents": [
+        {"version": "2.0.0", "protocols": {"relay": 2, "ipc": 3}, "apps": {"playguard": "1.9.0"}},
+        {"version": "1.2.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}},
+        {"version": "1.1.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}}]}, open(compat, "w"))
+    env.setdefault("PLAYGUARD_SIM_AGENT_RELEASE", os.path.abspath(compat))
     shutil.rmtree(RESCUE_DIR, ignore_errors=True)
     history = os.path.join(nand_dir, "history.json")
     if os.path.exists(history):
@@ -778,9 +791,15 @@ if HBMENU:
     # The rescue module of an older PlayGuard: the check says which, and how
     # to replace it.
     module = os.path.join(run_dir, "playguard_data", "sd", "atmosphere", "contents", "4200000000505247")
-    os.makedirs(module, exist_ok=True)
-    open(os.path.join(module, "exefs.nsp"), "w").write("NSP0")
-    open(os.path.join(module, "playguard-rescue.txt"), "w").write("1.2.0 000000000000\n")
+    import hashlib
+    def rescue_note(folder, nsp, version):
+        os.makedirs(folder, exist_ok=True)
+        open(os.path.join(folder, "exefs.nsp"), "wb").write(nsp)
+        open(os.path.join(folder, "version.txt"), "w").write(
+            f"version={version}\ncommit=smoke00\nsha256={hashlib.sha256(nsp).hexdigest()}\nsource=playguard\nchannel=release\n")
+    rescue_note(module, b"NSP0", "1.2.0")
+    rescue_note(os.path.join(OUT, "bundle", "rescue"), b"NSP1", "9.8.7")
+    env.setdefault("PLAYGUARD_SIM_BUNDLED", os.path.join(OUT, "bundle"))
     for kind in ("fs_patches", "loader_patches"):
         d = os.path.join(run_dir, "playguard_data", "sd", "atmosphere", "kip_patches", kind)
         os.makedirs(d, exist_ok=True)
@@ -2199,25 +2218,37 @@ def wait_log(what, text, timeout=30):
     fail(f"no {what} after {timeout} s (no '{text}' in the log)")
 
 
+def open_component(title):
+    """From the first tab: Boréale › Components › `title`."""
+    key("Down", steps("dashboard", "boreale"))
+    key("Right")               # Remote access, the Boréale tab's first line
+    go_to("Components")
+    shot("01_boreale")         # one line, what the components need under it
+    key("Return")
+    go_to(title)
+    shot("02_components")
+    key("Return")
+
+
 if AGENT_UPDATE:
     wait_log("the old agent's refusal", "sim agent: Hello -> refused (old agent)")
-    time.sleep(3)              # the offer comes 2.5 s after the main screen
-    shot("01_offer")           # the agent on the SD card is not the one PlayGuard carries
-    key("Right")               # Update (Later has the focus)
-    key("Return")
-    end_step = "rolled_back" if AGENT_ROLLBACK else "done"
-    wait_log("the end of the update", f"agent update: {end_step}", 40)
-    shot("02_after")
+    open_component("Boréale agent")
+    shot("03_agent")           # the one on the SD card, the one PlayGuard carries, Update focused
+    key("Return")              # Update
+    # The new one in place, or, silent for 10 s, the old one back.
+    if AGENT_ROLLBACK:
+        wait_until("the old agent put back", lambda: open(os.path.join(OUT, "app.log"), errors="replace").read()
+                   .count("sim agent: Hello -> refused (old agent)") >= 2, 40)
+        time.sleep(1)
+    else:
+        wait_log("the end of the update", "toast: Agent main smoke00 is in place", 40)
+    shot("04_after")
     nsp = open(os.path.join(AGENT_DIR, "exefs.nsp"), "rb").read()
     if nsp != (OLD_NSP if AGENT_ROLLBACK else NEW_NSP):
         fail(f"unexpected agent on the SD card after the update: {nsp!r}")
     if os.path.exists(os.path.join(AGENT_DIR, "exefs.nsp.bak")):
         fail("the backup was left behind")
-    if AGENT_ROLLBACK:
-        wait_log("the old agent running again", "agent update: restart ok")
-        if not any("did not start" in m for m in messages()):
-            fail("no dialog for the update undone; messages: " + repr(messages()))
-    else:
+    if not AGENT_ROLLBACK:
         if "version=9.9.9" not in open(os.path.join(AGENT_DIR, "version.txt")).read():
             fail("version.txt is not the new agent's")
         wait_log("the new agent's session", "sim agent: Hello -> accepted")
@@ -2274,55 +2305,33 @@ if AGENT:
             fail("the session on the agent was not closed at exit")
     finish(checked)
 if MODULES:
-    key("Down", steps("dashboard", "security"))
-    key("Right")
-    go_to("Recovery module", most=40)   # Locked out?, the tab's last line
-    shot("01_security_end")
-    key("Return")                # opens the recovery module's screen, State focused
-    shot("02_modules")           # not installed; Install has the focus next
-    key("Down")                  # Install
+    open_component("Recovery module")
+    shot("03_not_installed")     # what it does, Install focused
     key("Return")
-    shot("03_install")
-    key("Right")                 # Install (Cancel has the focus)
-    key("Return")
+    wait_log("the module in place", "toast: Recovery module 9.8.7 is in place")
     time.sleep(1)
-    shot("04_installed")
+    shot("04_restart")           # it only starts with the console: Restart the console
     for f in ("exefs.nsp", "flags/boot2.flag", "toolbox.json", "version.txt"):
         if not os.path.exists(os.path.join(RESCUE_DIR, f)):
             fail("not installed: no " + f)
     if "version=9.8.7" not in open(os.path.join(RESCUE_DIR, "version.txt")).read():
         fail("version.txt is not the bundle's")
-    key("Up")                    # State
-    key("Down")                  # Start at boot (Install is gone)
-    key("Return")
-    time.sleep(1)
-    if os.path.exists(os.path.join(RESCUE_DIR, "flags", "boot2.flag")):
-        fail("boot2.flag still there after turning Start at boot off")
-    key("Down")                  # Remove
+    go_to("Remove")
     key("Return")
     shot("05_remove")
     key("Right")                 # Remove (Cancel has the focus)
     key("Return")
+    wait_log("the module removed", "toast: Recovery module is removed")
     time.sleep(1)
     shot("06_removed")
     if os.path.exists(RESCUE_DIR):
         fail("the module's folder is still there after Remove")
-    key("Escape")                # back on Security's tab
-    key("Left")                  # the sidebar
-    key("Down", steps("security", "boreale"))
-    key("Right")                 # Remote access
-    key("Down")                  # the recovery module, first of the Optional modules
-    time.sleep(0.5)
-    shot("07_overview")          # each module's state, on the Boréale tab
-    key("Right")                 # the agent, the tile beside it
-    key("Return")                # Ⓐ opens boreale-kit's screen for it
-    time.sleep(0.5)
-    shot("08_agent")             # its state, Install (the app carries no copy here: the screen says so)
-    key("Escape")                # back on the Boréale tab, the agent's tile
-    key("Left")                  # the recovery module
-    key("Return")                # Ⓐ opens that module's screen
-    time.sleep(0.5)
-    shot("09_rescue_screen")
+    key("Escape")                # the components again
+    go_to("Boréale agent")
+    key("Return")
+    shot("07_agent")             # the latest needs a newer PlayGuard: the one before it is offered
+    key_to_end("Down")
+    shot("08_agent_end")         # its releases, what each one needs
 
     def recorded():
         try:
@@ -2330,8 +2339,8 @@ if MODULES:
         except (OSError, ValueError) as e:
             fail(f"no history written: {e}")
         kinds = [e.get("kind") for e in entries]
-        if kinds.count("module") != 3:
-            fail(f"expected 3 module entries in the history, got {kinds}")
+        if kinds.count("module") != 2:
+            fail(f"expected 2 module entries in the history, got {kinds}")
     finish(recorded)
 def main_opened():
     log.flush()
@@ -2920,7 +2929,7 @@ if CADRAN:
     # Boréale tab › the Boréale homebrews, listed: PlayGuard, then the made-up Lantern.
     key("Up", steps("boreale", "about"))   # the sidebar, from About up to Boréale
     key("Right")               # its first line, Remote access
-    key("Down", 2)             # past the two optional modules (side by side): Lantern
+    key("Down", 2)             # past Components: Lantern
     time.sleep(0.6)
     shot("10_homebrews")
     key("Left")                # the sidebar

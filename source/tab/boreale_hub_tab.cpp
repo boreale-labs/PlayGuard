@@ -5,20 +5,32 @@
 #include <chrono>
 #include <memory>
 
-#include "action/agent_manage_flow.hpp"
-#include "action/agent_update.hpp"
-#include "activity/agent_activity.hpp"
-#include "activity/modules_activity.hpp"
+#include "action/component_flow.hpp"
+#include "action/components_setup.hpp"
+#include "action/sync_flow.hpp"
 #include "activity/sync_activity.hpp"
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "util/launcher.hpp"
-#include "util/modules.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
 
 using namespace aurore::literals;
+
+namespace
+{
+// The remote link's state ("Online", "Offline", "Off").
+std::string remote_state()
+{
+    const sync_flow::Status link = sync_flow::status();
+    if (!link.enabled) return "playguard/sync/state_off"_i18n;
+    const std::string text = link.running && link.link.state == SyncLink_Online ? "playguard/sync/state_online"_i18n
+                                                                                : "playguard/sync/state_offline"_i18n;
+    // Held by the agent: said, so that the two sections of this tab read as one.
+    return link.agent ? aurore::getStr("playguard/sync/state_agent", text) : text;
+}
+}   // namespace
 
 BorealeHubTab::BorealeHubTab()
     : TabBase("xml/tab/boreale_hub.xml"), list(this)
@@ -28,31 +40,23 @@ BorealeHubTab::BorealeHubTab()
         aurore::Application::pushActivity(new SyncActivity());
         return true;
     });
-    rescue->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "hub: rescue module screen opened");
-        aurore::Application::pushActivity(new ModuleActivity(modules::Id::Rescue));
-        return true;
-    });
-    agent->registerClickAction([](aurore::View*) {
+    components->registerClickAction([](aurore::View*) {
         // The screen is the kit's, shared with the other apps; the PIN and the
-        // history are PlayGuard's, through the flow's hooks.
-        klog::debug("tab", "hub: agent screen opened");
-        agent_update::install_hooks();
-        aurore::Application::pushActivity(new AgentActivity());
+        // history are PlayGuard's (action/components_setup).
+        klog::debug("tab", "hub: components screen opened");
+        component_flow::open();
         return true;
     });
-    // As Console's: the link as a tile (an action: its words under the title),
-    // the two modules side by side as action tiles too, their state under the
-    // title in amber when it needs an update.
+    // As Console's: tiles (actions: their words under the title), the components'
+    // in amber when one has something to do.
     this->list.tiles({ { "bh_remote", "server" } }, false);
-    this->list.tiles({ { "bh_rescue", "unlock" }, { "bh_agent", "bolt" } }, false);
+    this->list.tiles({ { "bh_components", "bolt" } }, false);
     this->list.apply({});
-    // The agent's state is read from the kit's flow, which needs PlayGuard's
-    // hooks (the bundled modules' folder) before the tile says anything: they
-    // were only installed when its screen was opened, so the tile first said
-    // "not carried by this build". Read again every second while this tab is
-    // on top: coming back from the agent's screen shows what it just did.
-    agent_update::install_hooks();
+    // The list again: built anew when the language changed, its words are to be
+    // read in the new one. Before the tile says anything.
+    components_setup::install();
+    // Read again every second while this tab is on top: coming back from the
+    // components' screen shows what it just did.
     this->enable_auto_refresh(1000);
 }
 
@@ -60,40 +64,29 @@ void BorealeHubTab::refresh()
 {
     perf::Timed timed("Boreale hub refresh");   // the diagnostic report's timings
     klog::verbose("tab", "hub: refresh");
-    remote->setDetailText(ModulesActivity::remote_state());
-    // The rest reads the SD card (modules' state, the homebrews' list) on the
+    remote->setDetailText(remote_state());
+    // The rest reads the SD card (the components' state, the homebrews' list) on the
     // UI thread: not every second, every three (and at once on the first call).
     if (!sd_gate.due(std::chrono::milliseconds(3000))) {
         aurore::Logger::verbose("hub: SD card not read again yet");
         cadran::set_pill("");
         return;
     }
-    aurore::Logger::verbose("hub: SD card read for the modules and the homebrews");
-    // Each module's state under its title, amber with an amber outline when
-    // it needs an update, calm otherwise.
-    const auto tile = [](aurore::DetailCell* cell, const std::string& text, bool warn) {
-        cell->setDetailText(text);
-        ui::tile_tone(cell, warn);
-    };
-    const char* color = nullptr;
-    const std::string rescue_text = ModulesActivity::summary(modules::Id::Rescue, &color);
-    tile(rescue, rescue_text, color && std::string(color) == "cadran/amber");
-    color = nullptr;
-    const std::string agent_text = ModulesActivity::agent_summary(&color);
-    // The agent installed but not running reports nothing while PlayGuard is
-    // closed: amber too, its screen offers to start it.
-    const auto agent_state = agent_manage_flow::status();
-    tile(agent, agent_text, (color && std::string(color) == "cadran/amber") || (agent_state.state.installed && !agent_state.running));
-    // A module this build does not carry, and that is not installed, has
-    // nothing to show or to open: its tile goes, and the section with the
-    // last of them.
-    const bool rescue_here = ModulesActivity::available(modules::Id::Rescue);
-    const bool agent_here = ModulesActivity::available(modules::Id::Agent);
-    ui::set_visible(rescue.getView(), rescue_here);
-    ui::set_visible(agent.getView(), agent_here);
-    ui::set_visible(modules_header.getView(), rescue_here || agent_here);
-    klog::debug("tab", "hub: rescue here {} ('{}'), agent here {} ('{}', installed {}, running {})", rescue_here, rescue_text, agent_here,
-                agent_text, agent_state.state.installed, agent_state.running);
+    aurore::Logger::verbose("hub: SD card read for the components and the homebrews");
+    // The components with something to say, in amber; else how the agent and the
+    // recovery module are.
+    std::string news, calm;
+    for (const component_flow::Entry* e : component_flow::entries()) {
+        const char*       color = nullptr;
+        const std::string text = e->title + ": " + component_flow::summary(*e, &color);
+        const bool        warn = color && std::string(color) == "cadran/amber";
+        klog::debug("tab", "hub: {} (to do: {})", text, warn);
+        if (e->component.developer_only && !warn) continue;
+        std::string& line = warn ? news : calm;
+        line += (line.empty() ? "" : " · ") + text;
+    }
+    components->setDetailText(news.empty() ? calm : news);
+    ui::tile_tone(components, !news.empty());
     this->refresh_homebrews();
     this->list.sync();
     cadran::set_pill("");

@@ -9,14 +9,10 @@
 
 #include "action/data_notice.hpp"
 #include "action/history_flow.hpp"
-#include "action/notices.hpp"
+#include "action/component_logic.hpp"
 #include "action/bundled_modules.hpp"
-#include "app.hpp"
 #include "core/led.h"
 #include "core/platform.h"
-#include "ui/haptics.hpp"
-#include "ui/play_ui.hpp"
-#include "util/critical_section.hpp"
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/paths.hpp"
@@ -72,13 +68,9 @@ bool proven(const RescueReport& report, const RescueProof& proof)
     return ok;
 }
 
-// atmosphere/contents/<id>/ on the SD card, with its trailing slash.
-std::string module_dir()
+const modules::Module& module()
 {
-    std::string path = paths::sd_root();
-    if (path.empty() || path.back() != '/') path += '/';   // "/" on the console
-    path += RESCUE_SYSMODULE_PATH;
-    return path.substr(0, path.rfind('/') + 1);
+    return modules::get(modules::Id::Rescue);
 }
 
 std::string restart_path()
@@ -88,160 +80,106 @@ std::string restart_path()
     return path + RESCUE_RESTART_PATH;
 }
 
-// The module was updated and the console has not restarted since (the old
-// one still runs at boot until then): an entry to do until it has.
-// `pending`: the marker is there, or the module was updated just now (whether
-// or not the marker could be written). The marker is read by scan_version().
-void note_restart(bool pending)
+// The value of `key` in a version.txt's lines, "" without one.
+std::string note_value(const std::string& text, const std::string& key)
 {
-    // The controller's HOME light stays on (steady) while the console must restart.
-    led_set_restart(pending);
-    aurore::Logger::debug("rescue: restart pending {}", pending);
-    if (!pending) {
-        notices::clear("rescue_restart");
-        return;
-    }
-    notices::set("rescue_restart", notices::Level::Action, "playguard/notices/rescue_restart"_i18n,
-                 "playguard/notices/rescue_restart_detail"_i18n);
+    const std::string lines = "\n" + text, head = "\n" + key + "=";
+    const size_t      at = lines.find(head);
+    if (at == std::string::npos) return "";
+    const size_t from = at + head.size();
+    return lines.substr(from, lines.find_first_of("\r\n", from) - from);
 }
 }   // namespace
 
-const char* revision()
+component::Component component()
 {
-#ifdef APP_RESCUE_REV
-    return APP_RESCUE_REV;
-#else
-    return "";
-#endif
+    component::Component c;
+    c.id = "rescue";
+    c.repo = "boreale-labs/PlayGuard";
+    c.workflow = "build.yml";
+    c.artifact_head = "playguard";
+    c.artifact_tail = "rescue";
+    c.file = "playguard-rescue.nsp";
+    c.manifest = "playguard-rescue.json";
+    c.format = component::Format::Nsp;
+    c.max_size = 4 * 1024 * 1024;
+    c.contract = RESCUE_PROOF_FORMAT;   // another format's proof is never believed (confirmed())
+    c.source = "playguard";
+    c.place = component::Place::Module;
+    c.module = module();
+    c.at_boot = true;
+    // Builds of main and of pull requests stay closed until it is known, on a
+    // console, that a module crashing at boot leaves the way back open.
+    c.test_builds = false;
+    return c;
 }
-
-namespace
-{
-// The installed module's playguard-rescue.txt, "1.2.0 84d0eaa86878": the
-// version it came with (into *version), and its revision, returned. Empty
-// when there is none (installed before it was written).
-std::string installed_revision(std::string* version)
-{
-    std::string text, rev;
-    if (version) version->clear();
-    if (paths::read_file(module_dir() + "playguard-rescue.txt", text)) {
-        const size_t space = text.find(' ');
-        if (space != std::string::npos) {
-            if (version) *version = text.substr(0, space);
-            rev = text.substr(space + 1);
-            rev = rev.substr(0, rev.find_first_of("\r\n "));
-        }
-    }
-    return rev;
-}
-}   // namespace
 
 bool outdated()
 {
-    return installed() && *revision() && installed_revision(nullptr) != revision();
-}
-
-VersionScan scan_version()
-{
-    VersionScan out;
-    out.installed = installed();
-    if (!out.installed || !*revision()) return out;
-    out.restart_pending = paths::exists_or_pending(restart_path());
-    out.revision        = installed_revision(&out.version);
-    out.bundled         = bundled();
-    return out;
-}
-
-void note_version() { note_version(scan_version()); }
-
-void note_version(const VersionScan& found)
-{
-    if (!found.installed || !*revision()) {
-        notices::clear("rescue_old");
-        notices::clear("rescue_restart");
-        return;
-    }
-    note_restart(found.restart_pending);
-    const std::string& version = found.version;
-    if (found.revision == revision()) {
-        notices::clear("rescue_old");
-        return;
-    }
-    if (!found.bundled) {
-        const std::string detail = version.empty()
-            ? aurore::getStr("playguard/notices/rescue_unknown", app::version())
-            : aurore::getStr("playguard/notices/rescue_old_detail", version, app::version());
-        notices::set("rescue_old", notices::Level::Action, "playguard/notices/rescue_old"_i18n, detail);
-        return;
-    }
-    const std::string detail = version.empty()
-        ? aurore::getStr("playguard/notices/rescue_unknown_update", app::version())
-        : aurore::getStr("playguard/notices/rescue_old_update", version, app::version());
-    notices::set("rescue_old", notices::Level::Action, "playguard/notices/rescue_old"_i18n, detail,
-                 "playguard/notices/rescue_update"_i18n, []() { update_now(); });
+    return modules::offer(modules::state(paths::sd_root(), module()), modules::bundled(bundled_modules::dir(), module())) ==
+           modules::Offer::Update;
 }
 
 std::string installed_version()
 {
-    std::string version;
-    if (installed()) installed_revision(&version);
-    return version;
+    return modules::state(paths::sd_root(), module()).version;
 }
 
-void update_now(std::function<void(bool)> done)
+bool restart_pending(std::string* active)
 {
-    std::string error;
-    aurore::Logger::info("rescue: updating the module on request");
-    critical_section::Guard critical("rescue module update");   // the module and its revision file go together
-    led_work_begin();
-    if (!update(&error)) {
-        // The dialog below is the user seeing it: no blinking left behind.
-        led_work_end(false);
-        led_ack();
-        ui::haptic(haptics::Event::ERROR);
-        ui::error(aurore::getStr("playguard/notices/rescue_update_failed", error));
-        if (done) done(false);
+    if (active) active->clear();
+    if (!installed() || !paths::exists_or_pending(restart_path())) return false;
+    std::string text;
+    if (active && paths::read_file(restart_path(), text))
+        *active = component_logic::version_label(note_value(text, "version"), note_value(text, "channel"), note_value(text, "commit"));
+    return true;
+}
+
+void changed(const std::string& what)
+{
+    if (what == "removed") {
+        aurore::Logger::info("rescue: module removed, no restart to wait for");
+        led_set_restart(false);
         return;
     }
-    led_work_end(true);
-    ui::haptic(haptics::Event::DONE);
-    notices::clear("rescue_old");
-    note_restart(true);
-    ui::info("playguard/notices/rescue_updated"_i18n);
-    if (done) done(true);
-}
-
-bool bundled()
-{
-    return modules::bundled(bundled_modules::dir(), modules::get(modules::Id::Rescue)).present;
-}
-
-bool update(std::string* error)
-{
-    // The one Console › Optional modules installs (romfs:/sysmodules/rescue/).
-    const modules::Bundle b = modules::bundled(bundled_modules::dir(), modules::get(modules::Id::Rescue));
-    std::string nsp;
-    if (!b.present || !paths::read_file(b.nsp, nsp) || nsp.empty()) {
-        if (error) *error = "This build does not carry the module";
-        return false;
-    }
-    const std::string dir = module_dir();
-    // The module first, then the file naming it: should the module not be
-    // written, the next start still reads the old revision and offers this again.
-    if (!paths::atomic_write(dir + "exefs.nsp", nsp, error)) {
-        aurore::Logger::error("rescue: the module could not be updated: {}", error ? *error : "");
-        return false;
-    }
-    if (!paths::atomic_write(dir + "playguard-rescue.txt", app::version() + " " + revision() + "\n", error)) {
-        aurore::Logger::error("rescue: playguard-rescue.txt could not be written: {}", error ? *error : "");
-        return false;
+    if (what != "installed" && what != "updated") return;
+    std::string running;
+    const bool  waiting = paths::read_file(restart_path(), running);
+    const modules::State now = modules::state(paths::sd_root(), module());
+    if (waiting && !now.sha256.empty() && note_value(running, "sha256") == now.sha256) {
+        aurore::Logger::info("rescue: back to the module the console runs, no restart needed");
+        std::remove(restart_path().c_str());
+        led_set_restart(false);
+        return;
     }
     // Until the module removes it at the next boot (sysmodule/rescue/source/main.c).
-    std::string ignore;
-    if (!paths::atomic_write(restart_path(), "", &ignore))
-        aurore::Logger::warning("rescue: {} could not be written: {}", RESCUE_RESTART_PATH, ignore);
-    aurore::Logger::info("rescue: module updated to revision {} ({} bytes)", revision(), nsp.size());
-    return true;
+    // What the console runs until then is in it, as its version.txt said; a second
+    // change before the restart leaves it.
+    if (!waiting) {
+        const modules::Bundle before = sysmodule::previous(paths::sd_root(), module());
+        std::string error;
+        if (!paths::atomic_write(restart_path(), what == "updated" && before.present ? sysmodule::version_txt(before) : "", &error))
+            aurore::Logger::warning("rescue: {} could not be written: {}", RESCUE_RESTART_PATH, error);
+    }
+    aurore::Logger::info("rescue: module {} ({}), used from the next start of the console", what, now.version);
+    led_set_restart(true);
+}
+
+bool scan_restart()
+{
+    // What PlayGuard 1.4.0 and earlier wrote beside the module to tell its
+    // version, version.txt's since. To go with util/migrations' oldest steps,
+    // after April 2027.
+    if (std::remove((modules::dir(paths::sd_root(), module()) + "/playguard-rescue.txt").c_str()) == 0)
+        aurore::Logger::info("rescue: playguard-rescue.txt removed, version.txt says the version now");
+    return restart_pending();
+}
+
+void at_start(bool restart_needed)
+{
+    // The controller's HOME light stays on (steady) while the console must restart.
+    aurore::Logger::debug("rescue: restart pending {}", restart_needed);
+    led_set_restart(restart_needed);
 }
 
 bool installed()

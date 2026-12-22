@@ -2,8 +2,8 @@
 
 <!-- Boréale: what PlayGuard shares with the other Boréale homebrews: the
      remote link (MQTT, Home Assistant: activity/sync_activity.hpp), the
-     optional sysmodules, among them the Boréale agent that keeps the link
-     going with PlayGuard closed (activity/modules_activity.hpp), and the
+     components, among them the Boréale agent that keeps the link going with
+     PlayGuard closed (boreale-kit's activity/components_activity.hpp), and the
      homebrews installed on the console, listed (action/boreale_apps_logic). -->
 
 <aurore:Box
@@ -27,9 +27,8 @@
 
             <aurore:Header title="@i18n/playguard/hub/section_link" marginBottom="8"/>
             <aurore:DetailCell id="bh_remote" title="@i18n/playguard/sync/title"/>
-            <aurore:Header id="bh_modules_header" title="@i18n/playguard/hub/section_modules" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="bh_rescue" title="@i18n/playguard/modules/rescue/tab"/>
-            <aurore:DetailCell id="bh_agent" title="@i18n/playguard/modules/agent/title"/>
+            <aurore:Header title="@i18n/playguard/hub/section_modules" marginTop="24" marginBottom="8"/>
+            <aurore:DetailCell id="bh_components" title="@i18n/kit/component/title"/>
             <aurore:Header title="@i18n/playguard/hub/section_homebrews" marginTop="24" marginBottom="8"/>
             <aurore:Box id="bh_list" width="auto" height="auto" axis="column" alignItems="stretch"/>
 

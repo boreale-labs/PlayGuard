@@ -37,9 +37,6 @@
             <aurore:DetailCell id="sc_forwarders" title="@i18n/playguard/forwarders/open"/>
             <aurore:Header id="sc_danger_header" title="@i18n/playguard/security/section_danger" marginTop="24" marginBottom="8"/>
             <aurore:DetailCell id="sc_delete" title="@i18n/playguard/security/delete"/>
-            <aurore:Header title="@i18n/playguard/modules/locked_out" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="sc_rescue" title="@i18n/playguard/modules/rescue/short_title"/>
-            <aurore:Label id="sc_rescue_about" text="@i18n/playguard/modules/rescue/about" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
 
         </aurore:Box>
 

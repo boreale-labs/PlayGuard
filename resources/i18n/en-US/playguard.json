@@ -1712,32 +1712,6 @@
         }
     },
     "modules": {
-        "status": "State",
-        "install": "Install",
-        "update": "Update",
-        "at_boot": "Start at boot",
-        "remove": "Remove",
-        "removed": "Module removed.",
-        "error": "The module could not be changed",
-        "meta_err": "The module is installed, but its version could not be written on the SD card: it may be offered again",
-        "locked_out": "Locked out?",
-        "state": {
-            "not_installed": "Not installed",
-            "not_bundled": "Not in this build",
-            "installed": "Installed, up to date",
-            "update": "Installed, an update is available"
-        },
-        "short": {
-            "installed": "Installed",
-            "update": "Update available"
-        },
-        "details": {
-            "where": "Folder: {}",
-            "installed": "Installed: version {} ({})",
-            "by_hand": "installed by hand",
-            "bundled": "Carried by PlayGuard: version {} ({})",
-            "not_bundled": "This build of PlayGuard carries no copy of this module (a desktop build, or one made without devkitPro)."
-        },
         "done": {
             "installed": "{}: installed",
             "updated": "{}: updated",
@@ -1750,21 +1724,14 @@
             "failed": "{}: the update failed"
         },
         "rescue": {
-            "title": "Recovery module (forgotten PIN)",
-            "tab": "Recovery module",
+            "title": "Recovery module",
             "about": "If a 0-minute limit keeps everything from starting and the PIN is forgotten, an empty file named RESCUE in config/playguard on the SD card makes this module unlock the console at the next boot. It does nothing else, and stops at once.",
-            "install_body": "Install the recovery module (version {})? It runs at each boot and acts only when a RESCUE file is on the SD card.",
-            "update_body": "Update the recovery module to version {}?",
-            "installed": "Recovery module installed. It acts at the next boot when a RESCUE file is there.",
-            "updated": "Recovery module updated.",
             "remove_body": "Remove the recovery module? Without it, a forgotten PIN with a 0-minute limit needs a computer to fix.",
-            "short_title": "Recovery module"
+            "proof": "Recovery proof",
+            "proof_format": "Format {}"
         },
         "agent": {
-            "title": "Boréale agent",
-            "other_protocol": "it speaks protocol {}",
-            "offer_body": "The Boréale agent on the SD card is not the one this PlayGuard carries (version {}). Update it now? It stops for a moment, and the previous one is put back if the new one does not answer.",
-            "offer_refused": "It speaks an older protocol: the remote link does not work until it is updated."
+            "other_protocol": "it speaks protocol {}"
         }
     },
     "chart": {
@@ -1861,16 +1828,6 @@
         "games_one": "One installed game cannot start",
         "games": "{} installed games cannot start",
         "games_more": "{} and {} more",
-        "rescue_old": "The recovery sysmodule is out of date",
-        "rescue_old_detail": "It comes with PlayGuard {}. Extract playguard-rescue.zip of PlayGuard {} at the SD card root, then restart the console.",
-        "rescue_unknown": "It was installed before it said which version it is. Extract playguard-rescue.zip of PlayGuard {} at the SD card root, then restart the console.",
-        "rescue_old_update": "It comes with PlayGuard {}. Update installs the one of PlayGuard {}; it runs from the next start of the console.",
-        "rescue_unknown_update": "It was installed before it said which version it is. Update installs the one of PlayGuard {}; it runs from the next start of the console.",
-        "rescue_update": "Update",
-        "rescue_update_failed": "The recovery sysmodule could not be updated ({}). Extract playguard-rescue.zip at the SD card root instead.",
-        "rescue_updated": "The recovery sysmodule is up to date. It runs from the next start of the console.",
-        "rescue_restart": "Restart the console to use the updated recovery sysmodule",
-        "rescue_restart_detail": "It was updated, but the old one stays in use until the console restarts.",
         "sys_atmosphere": "Atmosphère {} is available",
         "sys_atmosphere_detail": "This console runs Atmosphère {}.",
         "sys_hekate": "hekate {} is available",
@@ -2159,7 +2116,7 @@
         "summary": "Every {}, {} pause",
         "blocked_suspend": "Pauses need “Warning only” (Play timer › When the time is up): the console would stop the game at each pause.",
         "blocked_alarm": "Turn on the “\"Time's up\" alarm” alarm (Play timer › Advanced): without it the console shows no message.",
-        "blocked_agent": "The Boréale agent applies the pauses, and it is not installed (Boréale › Optional modules). Without it nothing reminds anyone to rest.",
+        "blocked_agent": "The Boréale agent applies the pauses, and it is not installed (Boréale › Components). Without it nothing reminds anyone to rest.",
         "range": "Play in a row is 5 min to 4 h, a pause 1 min to 1 h, and shorter than the play.",
         "no_week": "The play timer’s week could not be read: the pauses cannot be set up yet.",
         "newer": "The pauses are kept in a file written by a newer PlayGuard: it is left as it is.",

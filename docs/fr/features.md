@@ -99,7 +99,7 @@ Les entrées qui concernent la console plutôt que le contrôle parental viennen
 - des jeux installés qui ne peuvent pas démarrer (*Vérifier les jeux installés*), des patchs de jeux à vérifier ;
 - la carte SD presque pleine (moins de 500 Mo) ;
 - un fichier de PlayGuard qui n'a pas pu être mis de côté ou écrit sur la carte SD ;
-- le sysmodule de récupération pas à jour (pas celui fourni avec cette version, ou installé avant qu'il n'indique sa version ; *Mettre à jour* installe celui que cette version contient), puis la console à redémarrer pour qu'il serve, jusqu'à ce qu'elle l'ait été ;
+- un composant qui a quelque chose à faire : un agent ou un module de secours plus récent à installer, ou la console à redémarrer pour le module de secours, jusqu'à ce qu'elle l'ait été (*Ouvrir* le montre dans *Boréale › Composants*) ;
 - une version qui n'a pas fini de démarrer et dont PlayGuard est revenu (*Envoyer un rapport*).
 
 Celles pour information : un retour à la version précédente, un firmware non testé avec cette version, une nouvelle version d'Atmosphère, de hekate ou du firmware (lue dans les vérifications de l'agent quand il en fait (actives par défaut, *Accès à distance › Agent Boréale*), sinon vérifiée par PlayGuard en arrière-plan au démarrage quand la dernière vérification a plus d'un jour ; l'entrée du firmware conseille d'attendre qu'Atmosphère le prenne en charge), une nouvelle version de l'intégration Home Assistant (une fois qu'elle a indiqué la version que Home Assistant utilise : *Nouveautés* montre ce qui a changé depuis et le QR code qui l'ouvre dans la Marketplace), le numéro de série non masqué sur emuMMC, le contrôle parental propre à l'autre système, un fichier de PlayGuard trouvé endommagé et mis de côté (une notification au lancement y renvoie).
@@ -173,7 +173,7 @@ Le temps de jeu du jour reparti de zéro le même jour (un changement d'horloge 
 
 ### Les réglages ont bougé
 
-Après une mise à jour qui a regroupé les écrans, la première ouverture d'*Aujourd'hui* affiche une carte turquoise qui dit où sont maintenant quatre réglages : l'horloge réseau (Temps de jeu › Fiabilité), les forwarders (Sécurité › Forwarders), les réglages de mise à jour (À propos › Mises à jour), l'accès à distance, les modules facultatifs et les homebrews Boréale (l'onglet Boréale). Ⓐ la masque pour de bon ; une première installation ne l'affiche jamais.
+Après une mise à jour qui a regroupé les écrans, la première ouverture d'*Aujourd'hui* affiche une carte turquoise qui dit où sont maintenant quatre réglages : l'horloge réseau (Temps de jeu › Fiabilité), les forwarders (Sécurité › Forwarders), les réglages de mise à jour (À propos › Mises à jour), l'accès à distance, les composants et les homebrews Boréale (l'onglet Boréale). Ⓐ la masque pour de bon ; une première installation ne l'affiche jamais.
 
 ### À la limite
 
@@ -241,7 +241,7 @@ En texte plus grand, *Aujourd'hui* tient toujours sur un écran : la ligne au-de
 *Temps de jeu › Pauses* demande une pause après un temps de jeu d'affilée (*Me rappeler après* : désactivées, 30, 45, 60 ou 90 min, ou une autre durée de 5 min à 4 h) et fixe la durée minimale d'une pause (*Une pause dure au moins* : 5, 10 ou 15 min, ou une autre de 1 min à 1 h, toujours plus courte que le temps de jeu). Exemple : deux heures de jeu en quatre blocs de 30 minutes, séparés de 5 minutes. En mode développeur, les listes ajoutent des valeurs courtes (2, 5 et 10 min pour le temps de jeu, 1 et 2 min pour la pause) et *Autre…* accepte un temps de jeu dès 2 min, pour essayer les pauses sans attendre ; la console tient ses limites en minutes entières, donc rien en dessous d'une minute.
 
 - **Comment ça marche.** La console n'a qu'une limite par jour et rien ne peut s'afficher par-dessus un jeu : le rappel est donc le message de fin de temps de la console. L'agent Boréale règle la limite du jour sur la fin du bloc en cours, puis la remet après une pause, ou quand le jeu continue au-delà (un autre rappel revient un temps de jeu plus tard). Une pause, c'est le temps de jeu qui n'avance plus pendant au moins la durée de pause, quelle qu'en soit la raison : menu HOME, veille ou console éteinte. Le temps en veille ne compte pas comme du jeu : se reposer en veille ne coûte rien. La vraie limite du jour, quand elle arrive la première, reste la limite habituelle.
-- **Demande *Quand le temps est écoulé › Avertir seulement*,** sinon la console arrêterait le jeu à chaque rappel (l'écran est grisé avec cette raison), et l'alarme « temps écoulé » activée (*Temps de jeu › Avancé*), sinon la console n'affiche aucun message. L'agent doit être installé (*Boréale › Modules facultatifs*) : PlayGuard ne tourne pas pendant qu'on joue.
+- **Demande *Quand le temps est écoulé › Avertir seulement*,** sinon la console arrêterait le jeu à chaque rappel (l'écran est grisé avec cette raison), et l'alarme « temps écoulé » activée (*Temps de jeu › Avancé*), sinon la console n'affiche aucun message. L'agent doit être installé (*Boréale › Composants*) : PlayGuard ne tourne pas pendant qu'on joue.
 - **L'appli Nintendo Switch Parental Controls voit la limite changer** à chaque bloc : environ une écriture par bloc, quatre pour deux heures en blocs de 30 minutes.
 - **Où c'est gardé :** dans `rules.json` du dossier du système (`breaks`, [formats, en anglais](../contributing/formats.md)), relu à chaque fois : un changement fait depuis Home Assistant (*Intervalle de pause*, *Durée de pause*) est celui qu'on voit. La première fois, le fichier part de la semaine actuelle de la console, comme la semaine réglée par le parent.
 
@@ -395,10 +395,6 @@ Le code PIN dans PlayGuard lui-même :
 
 Deux confirmations, irréversible ; une sauvegarde des réglages est d'abord enregistrée.
 
-### Bloqué ?
-
-Le dernier de l'onglet : le sysmodule de récupération facultatif, pour un code PIN oublié avec une limite de 0 minute. Ⓐ l'ouvre dans *Boréale › Modules facultatifs*, qui l'installe.
-
 ### Forwarders
 
 *Forwarders ›*, un écran à part, une ligne de *Sécurité* (aussi *Sécurité › Verrouiller le menu homebrew*) — un homebrew sur le menu HOME, avec son icône et son nom, lancé de là comme un jeu (un forwarder de NRO, comme sphaira les crée).
@@ -508,19 +504,27 @@ Une ligne en fin d'écran ouvre *Tous les jeux* (chaque jeu joué, tous les comp
 - Le **vrai numéro de série** de la console, le milieu caché, sur une seule ligne (en orange avec une icône d'avertissement en emuMMC quand Atmosphère ne le masque pas, ce que Ⓐ explique d'abord) : s'il est masqué, lu dans la sauvegarde du PRODINFO qu'Atmosphère garde dans `atmosphere/automatic_backups/` (celle de cette console, d'après son identifiant, quand la carte SD en contient plusieurs). Ⓐ sur son icône d'info l'affiche en entier et dit d'où il vient.
 - **Patchs de jeux** (sys-patch ou fichiers sigpatches, avec une recommandation de sys-patch quand seuls des fichiers sont utilisés : une icône d'information, ou d'avertissement quand quelque chose est à vérifier, que Ⓐ explique).
 
-## Boréale — le lien distant, les modules facultatifs, les autres homebrews
+## Boréale — le lien distant, les composants, les autres homebrews
 
 *[L'essayer dans le simulateur ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
 
-Ce que PlayGuard partage avec les autres homebrews Boréale, dans un onglet à part : *Accès à distance*, *Modules facultatifs* et *Homebrews Boréale*.
+Ce que PlayGuard partage avec les autres homebrews Boréale, dans un onglet à part : *Accès à distance*, *Composants* et *Homebrews Boréale*.
 
 ### Accès à distance
 
 *Accès à distance ›*, la première ligne de l'onglet *Boréale* : un lien facultatif avec un broker MQTT et Home Assistant sur votre réseau local, réglé depuis l'application et désactivé par défaut ([le guide Home Assistant](../home-assistant.fr.md)). Les réglages du broker (son adresse, l'utilisateur, la version de MQTT, le nom de la console : l'écran que partagent les autres homebrews Boréale), que faire des ordres (demander sur la console, les exécuter, les refuser), s'ils peuvent changer le temps de jeu (activé par défaut), la découverte Home Assistant, les informations de la console elle-même (modèle, versions, stockage, batterie, réseau, jeux et l'icône de chacun ; le numéro de série seulement avec *Publier le numéro de série*), des QR codes qui installent l'intégration PlayGuard depuis la Marketplace et ajoutent la console (une fois installée, sa version et sa nouvelle version), les vérifications réseau de l'agent (chercher les nouvelles versions et comparer l'horloge à un serveur de temps une fois par jour, toutes deux actives par défaut, et le serveur de temps, le même que *Minuteur › Horloge réseau* : le choisir à l'un des deux endroits change les deux), l'état en direct, *Synchroniser maintenant* et le journal (un écran à part : filtre, export).
 
-### Modules facultatifs
+### Composants
 
-La section *Modules facultatifs* de l'onglet *Boréale*, une ligne par module (son état à droite ; Ⓐ ouvre son écran) : installer, mettre à jour, lancer au démarrage ou supprimer le sysmodule de récupération (son propre écran, une liste comme celui de l'agent) et l'agent Boréale, commun à tous les homebrews Boréale : il garde la connexion au broker quand PlayGuard est fermé, reçoit les ordres et vérifie les mises à jour (son propre écran, le même que dans les autres applications Boréale : on peut aussi le démarrer et l'arrêter), depuis les copies que contient PlayGuard (sans ordinateur). Chaque changement demande le code PIN quand *Protéger PlayGuard par le code PIN* le fait. Un module que cette version de PlayGuard ne contient pas et qui n'est pas installé n'a pas de ligne, et la section disparaît quand aucun des deux n'est là.
+La ligne *Composants* de l'onglet *Boréale* dit où en sont les petits modules que PlayGuard sait installer, en orange quand l'un d'eux a quelque chose à faire. Ⓐ ouvre leur liste : l'**agent Boréale**, commun à tous les homebrews Boréale, qui garde la connexion au broker quand PlayGuard est fermé, reçoit les ordres et vérifie les mises à jour ; le **module de secours**, pour un code PIN oublié avec une limite de 0 minute ; et, en mode développeur, l'outil de mesure de Boréale. *Vérifier maintenant* cherche les nouvelles versions, *Vérifier chaque jour* le fait tout seul.
+
+Chaque composant a sa page :
+
+- **ce qui est installé et ce qui est proposé** : la copie que contient PlayGuard (sans ordinateur ni connexion), ou une version plus récente publiée sur GitHub, vérifiée avec sa somme de contrôle avant de remplacer quoi que ce soit ;
+- **si elle convient à ce PlayGuard** : *Compatible*, *Compatible, pas encore essayé*, ou la version de PlayGuard qu'elle demande. Quand la dernière version demande un PlayGuard plus récent, celle qui convient est proposée à la place, et *Mettre à jour PlayGuard* est sur la même page. *Versions et compatibilité* liste les versions connues ([la matrice complète](https://github.com/boreale-labs/boreale-link/blob/main/docs/compatibility.md)) ;
+- **revenir à la version précédente**, gardée sur la carte SD après une mise à jour, démarrer ou arrêter l'agent, supprimer.
+
+L'agent est remplacé sur place : si le nouveau ne répond pas en 10 secondes, l'ancien est remis. Le module de secours n'agit qu'au démarrage : *Redémarrage nécessaire* reste affiché jusqu'à ce que la console ait redémarré. Chaque changement demande le code PIN quand *Protéger PlayGuard par le code PIN* le fait. Un agent venu d'un build de développement s'affiche avec son commit (*main 2bef168*), jamais comme une version publiée.
 
 ### Les homebrews Boréale
 
@@ -547,7 +551,7 @@ La section *Homebrews* de l'onglet *Boréale* liste les homebrews de la famille 
   - **Garder la console éveillée (consomme plus de batterie)** (désactivé par défaut) : la console ne se met pas en veille toute seule tant que PlayGuard est ouvert. Les tâches longues (mise à jour, restauration, import) la gardent éveillée d'elles-mêmes, quoi que dise ce réglage, et la relâchent à leur fin.
   - Pendant qu'une restauration, une mise à jour de module, un nettoyage sigpatch ou un import écrit sur la carte SD, le bouton HOME est bloqué et une demande de fermeture attend la fin de l'écriture : la carte n'est jamais laissée à moitié écrite.
 - Les messages qu'il affiche : les types de notifications (voir [plus haut](#comportement-des-entrées)).
-- Un réglage qui ne concerne qu'une fonction est à côté d'elle : le temps en plus dans *Temps de jeu*, la réactivation dans *Sécurité*, la vérification de l'horloge dans *Temps de jeu › Horloge réseau*. L'historique des modifications et les sauvegardes ont leur onglet, [Historique](#historique--ce-que-playguard-a-changé-et-les-sauvegardes) ; sa mise à jour, *Premiers pas* et *Aide et diagnostic* sont dans *À propos* ; le lien distant, les modules facultatifs et les autres homebrews Boréale dans *Boréale*.
+- Un réglage qui ne concerne qu'une fonction est à côté d'elle : le temps en plus dans *Temps de jeu*, la réactivation dans *Sécurité*, la vérification de l'horloge dans *Temps de jeu › Horloge réseau*. L'historique des modifications et les sauvegardes ont leur onglet, [Historique](#historique--ce-que-playguard-a-changé-et-les-sauvegardes) ; sa mise à jour, *Premiers pas* et *Aide et diagnostic* sont dans *À propos* ; le lien distant, les composants et les autres homebrews Boréale dans *Boréale*.
 
 ## À propos
 

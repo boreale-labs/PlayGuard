@@ -1712,32 +1712,6 @@
         }
     },
     "modules": {
-        "status": "État",
-        "install": "Installer",
-        "update": "Mettre à jour",
-        "at_boot": "Démarrer au démarrage de la console",
-        "remove": "Supprimer",
-        "removed": "Module supprimé.",
-        "error": "Le module n'a pas pu être modifié",
-        "meta_err": "Le module est installé, mais sa version n'a pas pu être écrite sur la carte SD : il pourra être proposé à nouveau",
-        "locked_out": "Bloqué ?",
-        "state": {
-            "not_installed": "Non installé",
-            "not_bundled": "Absent de cette version",
-            "installed": "Installé, à jour",
-            "update": "Installé, une mise à jour est disponible"
-        },
-        "short": {
-            "installed": "Installé",
-            "update": "Mise à jour disponible"
-        },
-        "details": {
-            "where": "Dossier : {}",
-            "installed": "Installé : version {} ({})",
-            "by_hand": "installé à la main",
-            "bundled": "Contenu dans PlayGuard : version {} ({})",
-            "not_bundled": "Cette version de PlayGuard ne contient pas ce module (une version pour ordinateur, ou faite sans devkitPro)."
-        },
         "done": {
             "installed": "{} : installé",
             "updated": "{} : mis à jour",
@@ -1750,21 +1724,14 @@
             "failed": "{} : la mise à jour a échoué"
         },
         "rescue": {
-            "title": "Module de secours (code PIN oublié)",
-            "tab": "Module de secours",
+            "title": "Module de secours",
             "about": "Si une limite de 0 minute empêche tout de démarrer et que le code PIN est oublié, un fichier vide nommé RESCUE dans config/playguard sur la carte SD fait déverrouiller la console par ce module au démarrage suivant. Il ne fait rien d'autre, et s'arrête aussitôt.",
-            "install_body": "Installer le module de secours (version {}) ? Il se lance à chaque démarrage et n'agit que si un fichier RESCUE est sur la carte SD.",
-            "update_body": "Mettre à jour le module de secours en version {} ?",
-            "installed": "Module de secours installé. Il agit au prochain démarrage si un fichier RESCUE est là.",
-            "updated": "Module de secours mis à jour.",
             "remove_body": "Supprimer le module de secours ? Sans lui, un code PIN oublié avec une limite de 0 minute demande un ordinateur.",
-            "short_title": "Module de secours"
+            "proof": "Preuve de secours",
+            "proof_format": "Format {}"
         },
         "agent": {
-            "title": "Agent Boréale",
-            "other_protocol": "il parle le protocole {}",
-            "offer_body": "L'agent Boréale présent sur la carte SD n'est pas celui que contient ce PlayGuard (version {}). Le mettre à jour maintenant ? Il s'arrête un instant, et le précédent est remis si le nouveau ne répond pas.",
-            "offer_refused": "Il parle un protocole plus ancien : le lien à distance ne fonctionne pas tant qu'il n'est pas mis à jour."
+            "other_protocol": "il parle le protocole {}"
         }
     },
     "chart": {
@@ -1861,16 +1828,6 @@
         "games_one": "Un jeu installé ne peut pas démarrer",
         "games": "{} jeux installés ne peuvent pas démarrer",
         "games_more": "{} et {} autres",
-        "rescue_old": "Le sysmodule de récupération n'est pas à jour",
-        "rescue_old_detail": "Il vient de PlayGuard {}. Extrayez playguard-rescue.zip de PlayGuard {} à la racine de la carte SD, puis redémarrez la console.",
-        "rescue_unknown": "Il a été installé avant d'indiquer sa version. Extrayez playguard-rescue.zip de PlayGuard {} à la racine de la carte SD, puis redémarrez la console.",
-        "rescue_old_update": "Il vient de PlayGuard {}. Mettre à jour installe celui de PlayGuard {} ; il servira dès le prochain démarrage de la console.",
-        "rescue_unknown_update": "Il a été installé avant d'indiquer sa version. Mettre à jour installe celui de PlayGuard {} ; il servira dès le prochain démarrage de la console.",
-        "rescue_update": "Mettre à jour",
-        "rescue_update_failed": "Le sysmodule de récupération n'a pas pu être mis à jour ({}). Extrayez plutôt playguard-rescue.zip à la racine de la carte SD.",
-        "rescue_updated": "Le sysmodule de récupération est à jour. Il servira dès le prochain démarrage de la console.",
-        "rescue_restart": "Redémarrez la console pour utiliser le sysmodule de récupération à jour",
-        "rescue_restart_detail": "Il a été mis à jour, mais l'ancien reste en service jusqu'au redémarrage de la console.",
         "sys_atmosphere": "Atmosphère {} est disponible",
         "sys_atmosphere_detail": "Cette console utilise Atmosphère {}.",
         "sys_hekate": "hekate {} est disponible",
@@ -2159,7 +2116,7 @@
         "summary": "Toutes les {}, pause de {}",
         "blocked_suspend": "Les pauses demandent «Avertir seulement» (Temps de jeu › Quand le temps est écoulé) : la console arrêterait le jeu à chaque pause.",
         "blocked_alarm": "Activez l’alarme «Alarme « temps écoulé »» (Temps de jeu › Avancé) : sans elle, la console n’affiche aucun message.",
-        "blocked_agent": "L’agent Boréale applique les pauses, et il n’est pas installé (Boréale › Modules facultatifs). Sans lui, rien ne rappelle de se reposer.",
+        "blocked_agent": "L’agent Boréale applique les pauses, et il n’est pas installé (Boréale › Composants). Sans lui, rien ne rappelle de se reposer.",
         "range": "Le jeu d’affilée va de 5 min à 4 h, une pause de 1 min à 1 h, et elle est plus courte que le jeu.",
         "no_week": "La semaine du minuteur n’a pas pu être lue : les pauses ne peuvent pas encore être réglées.",
         "newer": "Les pauses sont dans un fichier écrit par un PlayGuard plus récent : il est laissé tel quel.",

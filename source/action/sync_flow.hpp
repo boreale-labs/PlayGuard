@@ -46,12 +46,12 @@ void sync_now();
 // at the next second rather than at the next poll.
 void changed();
 
-// Console › Optional modules, before the agent is stopped: PlayGuard ends its
+// Boréale › Components, before the agent is stopped: PlayGuard ends its
 // session, the agent says "offline"; `then` once it did, or after 2 s, without
 // waiting on the UI thread. reload() afterwards takes the link up again: the
 // agent's session, or PlayGuard's own link when the agent is gone.
 void agent_stopping(std::function<void()> then);
-// While an update of the agent runs (action/agent_update): the link does not
+// While an update of the agent runs (action/components_setup): the link does not
 // look for the agent, which comes and goes.
 void hold(bool on);
 

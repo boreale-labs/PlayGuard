@@ -258,19 +258,13 @@ set(APP_NEXT_VERSION "")
 if ("$ENV{PLAYGUARD_NEXT_VERSION}" MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
     set(APP_NEXT_VERSION "$ENV{PLAYGUARD_NEXT_VERSION}")
 endif ()
-# The recovery sysmodule this version ships with (tools/rescue_rev.cmake).
-include(${CMAKE_CURRENT_SOURCE_DIR}/tools/rescue_rev.cmake)
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${RESCUE_REV_SOURCES})
-message(STATUS "PlayGuard recovery sysmodule revision: ${RESCUE_REV}")
-# On the two files that read them only: on every other file's command line
+# On the one file that reads them only: on every other file's command line
 # the commit (and the pull request) would change it at each build, and ccache
 # would have to preprocess each file again before finding it already compiled
 # (the desktop's precompiled header, below, would be built anew every time).
 set_property(SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/source/app.cpp APPEND PROPERTY COMPILE_DEFINITIONS
              APP_VERSION="${APP_VERSION}" APP_COMMIT="${APP_COMMIT}" APP_PR=${APP_PR} APP_RELEASE_PR=${APP_RELEASE_PR} APP_RELEASE=${APP_RELEASE}
              APP_NEXT_VERSION="${APP_NEXT_VERSION}")
-set_property(SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/source/action/rescue.cpp APPEND PROPERTY COMPILE_DEFINITIONS
-             APP_RESCUE_REV="${RESCUE_REV}")
 target_link_libraries(${PROJECT_NAME} PRIVATE Aurore::aurore ${APP_PLATFORM_LIB})
 # On the desktop: Aurore and the standard headers most files include,
 # parsed once (a precompiled header) instead of in each of the 200-odd C++

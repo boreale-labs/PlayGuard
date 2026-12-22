@@ -343,10 +343,6 @@ Die Geheimzahl in PlayGuard selbst:
 
 Zwei Bestätigungen, unumkehrbar; vorher wird eine Sicherung der Einstellungen gespeichert.
 
-### Ausgesperrt?
-
-Als Letztes im Tab: das optionale Wiederherstellungsmodul, für eine vergessene Geheimzahl bei einem Limit von 0 Minuten. Ⓐ öffnet es in *Boréale › Optionale Module*, wo es installiert wird.
-
 ## Verlauf — was PlayGuard geändert hat, und die Sicherungen
 
 *[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
@@ -371,7 +367,7 @@ Als Letztes im Tab: das optionale Wiederherstellungsmodul, für eine vergessene 
 
 *[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=console&utm_source=github&utm_medium=docs)*
 
-**Oben**, was auf der Konsole läuft, als Kacheln, unter *System* (die Firmware, Atmosphère, hekate, wenn es auf der SD-Karte liegt, und sys-patch, wenn es installiert ist; Ⓐ öffnet seine Versionshinweise), dann die Werkzeuge als Kacheln, unter *Werkzeuge* (*Netzwerkuhr*, *Installierte Spiele* und *Forwarder*; die ersten beiden zeigen in ihrer Ecke, was einen Blick braucht; dann *Fernzugriff* und *Optionale Module*), dann die Zeilen der Konsole, die Kompatibilität zuerst (nur ein Häkchen in Petrol, wenn PlayGuard auf dieser Firmware geprüft wurde, sonst eine Warnung und was nicht stimmt).
+**Oben**, was auf der Konsole läuft, als Kacheln, unter *System* (die Firmware, Atmosphère, hekate, wenn es auf der SD-Karte liegt, und sys-patch, wenn es installiert ist; Ⓐ öffnet seine Versionshinweise), dann die Werkzeuge als Kacheln, unter *Werkzeuge* (*Netzwerkuhr*, *Installierte Spiele* und *Forwarder*; die ersten beiden zeigen in ihrer Ecke, was einen Blick braucht; dann *Fernzugriff* und *Komponenten*), dann die Zeilen der Konsole, die Kompatibilität zuerst (nur ein Häkchen in Petrol, wenn PlayGuard auf dieser Firmware geprüft wurde, sonst eine Warnung und was nicht stimmt).
 
 ### Netzwerkuhr
 
@@ -466,9 +462,9 @@ Auf einer Konsole ohne Internet wird *Konsolenuhr verwenden* im Dialog des Ergeb
 
 *Fernzugriff ›*, eine Kachel unter *Werkzeuge*: eine optionale Verbindung zu einem MQTT-Broker und Home Assistant in deinem lokalen Netzwerk, standardmäßig aus ([die Home-Assistant-Anleitung](../home-assistant.md), auf Englisch). Der Broker und seine MQTT-Version, der Name der Konsole, was mit Befehlen geschieht (auf der Konsole fragen, sie ausführen, sie ablehnen), ob sie die Spielzeit ändern dürfen (standardmäßig aus), die Discovery von Home Assistant, die eigenen Informationen der Konsole (Modell, Versionen, Speicher, Akku, Netzwerk, Spiele und das Symbol jedes Spiels; die Seriennummer nur mit *Die Seriennummer veröffentlichen*), QR-Codes, die die PlayGuard-Integration aus dem Marketplace installieren und die Konsole hinzufügen (sobald sie installiert ist, ihre Version und ihre neuere Version), der Live-Status, *Jetzt synchronisieren* und das Protokoll.
 
-### Optionale Module
+### Komponenten
 
-*Optionale Module ›*, eine Kachel unter *Werkzeuge*: das Wiederherstellungsmodul und den Agenten der Fernverbindung installieren, aktualisieren, beim Systemstart starten oder entfernen, jedes in seinem eigenen Tab, aus den Kopien, die PlayGuard mitbringt (kein Computer nötig). Jede Änderung fragt nach der Geheimzahl, wenn *PlayGuard mit der Geheimzahl schützen* das vorsieht.
+Die Zeile *Komponenten* im Tab *Boréale* zeigt, wie es um die kleinen Module steht, die PlayGuard installieren kann: den Boréale-Agenten, der die Verbindung zum Broker hält, wenn PlayGuard geschlossen ist, und das Wiederherstellungsmodul. Ⓐ öffnet ihre Liste. Die Seite jedes Moduls zeigt die installierte Version, die angebotene (die Kopie in PlayGuard oder eine neuere von GitHub) und ob sie zu diesem PlayGuard passt; braucht die neueste ein neueres PlayGuard, wird die passende angeboten. Antwortet ein neuer Agent nicht innerhalb von 10 Sekunden, kommt der vorherige zurück; das Wiederherstellungsmodul wirkt erst nach einem Neustart der Konsole.
 
 ### Die Zeilen der Konsole
 

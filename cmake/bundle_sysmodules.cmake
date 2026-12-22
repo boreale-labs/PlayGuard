@@ -1,22 +1,23 @@
-# Copies the optional sysmodules built beside the app (sysmodule/<name>/out/
-# playguard-<name>.nsp) into the romfs, as sysmodules/<name>/exefs.nsp with a
-# version.txt (app version, commit, SHA-256), for Console › Optional modules
-# (source/util/modules.hpp). The agent is the shared one, built from
-# library/boreale-link/agent/out/boreale-link.nsp (make agent). A module not
-# built (the desktop build, a checkout without devkitPro) is left out: the
-# screen then says so.
+# Copies the optional sysmodules made beside the app into the romfs, as
+# sysmodules/<name>/exefs.nsp and version.txt, for Boréale › Components (what the
+# kit's screen installs from: boreale-kit's util/sysmodule):
+# - rescue: sysmodule/rescue/out/playguard-rescue.nsp, with the app's version,
+#   whose number it follows (source=playguard);
+# - agent: the shared one as `make agent` prepared it (tools/carry_agent.py), with
+#   the version.txt that says which boreale-link it is.
+# A module not made (the desktop build, a checkout without devkitPro) is left
+# out: the screen then says so.
 #   cmake -DSOURCE_DIR=… -DDEST=… -DAPP_VERSION=… -DAPP_COMMIT=… -P bundle_sysmodules.cmake
-foreach (name rescue agent)
-    if (name STREQUAL "agent")
-        set(src "${SOURCE_DIR}/library/boreale-link/agent/out/boreale-link.nsp")
-    else ()
-        set(src "${SOURCE_DIR}/sysmodule/${name}/out/playguard-${name}.nsp")
-    endif ()
-    if (EXISTS "${src}")
-        file(MAKE_DIRECTORY "${DEST}/${name}")
-        configure_file("${src}" "${DEST}/${name}/exefs.nsp" COPYONLY)
-        file(SHA256 "${src}" hash)
-        file(WRITE "${DEST}/${name}/version.txt" "version=${APP_VERSION}\ncommit=${APP_COMMIT}\nsha256=${hash}\n")
-        message(STATUS "romfs: sysmodule ${name} ${hash}")
-    endif ()
-endforeach ()
+set(rescue "${SOURCE_DIR}/sysmodule/rescue/out/playguard-rescue.nsp")
+if (EXISTS "${rescue}")
+    file(MAKE_DIRECTORY "${DEST}/rescue")
+    configure_file("${rescue}" "${DEST}/rescue/exefs.nsp" COPYONLY)
+    file(SHA256 "${rescue}" hash)
+    file(WRITE "${DEST}/rescue/version.txt" "version=${APP_VERSION}\ncommit=${APP_COMMIT}\nsha256=${hash}\nsource=playguard\nchannel=release\n")
+    message(STATUS "romfs: sysmodule rescue ${hash}")
+endif ()
+set(agent "${SOURCE_DIR}/build-agent")
+if (EXISTS "${agent}/exefs.nsp" AND EXISTS "${agent}/version.txt")
+    file(COPY "${agent}/exefs.nsp" "${agent}/version.txt" DESTINATION "${DEST}/agent")
+    message(STATUS "romfs: sysmodule agent")
+endif ()

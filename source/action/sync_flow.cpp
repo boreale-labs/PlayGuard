@@ -572,7 +572,7 @@ void tick()
     // The NAND could not be read: once it is, PlayGuard's own session moves to
     // the id made from it.
     if (s_conf.enabled && !A().active && !sync_id::settled() && now - s_id_tried >= ID_EVERY && refresh_link()) apply_conf();
-    // The agent started or stopped (Console › Optional modules, a crash): the
+    // The agent started or stopped (Boréale › Components, a crash): the
     // link follows.
     if (!A().hold && wanted() && !A().active && now - A().last_probe >= PROBE_EVERY) {
         A().last_probe = now;
@@ -682,8 +682,8 @@ bool agent_join()
     klog::debug("ipc", "pg:agent opened: version {}, protocol {}, accepted {}", A().hello.version, (unsigned)r.protocol, (unsigned)r.accepted);
     halt();   // "offline" from PlayGuard's own session first; the agent says "online" again below
     if (!r.accepted) {
-        // Another protocol: the agent keeps the link to itself (Console ›
-        // Optional modules updates it).
+        // Another protocol: the agent keeps the link to itself (Boréale ›
+        // Components updates it).
         A().refused = true;
         refresh_link();
         aurore::Logger::warning("sync: the agent {} speaks protocol {}, PlayGuard {}", A().hello.version, r.protocol,
@@ -842,7 +842,7 @@ void agent_stopping(std::function<void()> then)
     // The agent's own control (bl:link, the same for every Boréale homebrew) works
     // whether or not PlayGuard has a session on it (another homebrew may have
     // installed it): it leaves the broker, "offline" said, and stays away until
-    // it is stopped or told to come back (agent_update does, at its end).
+    // it is stopped or told to come back (the kit's agent_manage_flow does, at its end).
     if (bl_relay_available() && bl_relay_shutdown() == 0) {
         wait_offline_control(20, std::move(then));
         return;

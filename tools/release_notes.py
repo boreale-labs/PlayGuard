@@ -76,7 +76,7 @@ INSTALL = """## 📦 Install
 
 3. **Locked out?** [`playguard-rescue.zip`]({dl}/playguard-rescue.zip){size_rescue} is the optional recovery sysmodule, for a [forgotten PIN]({site}docs/troubleshooting/{utm}#locked-out).
 
-4. **Home Assistant?** [`boreale-link.zip`]({dl}/boreale-link.zip){size_agent} is the optional remote link's sysmodule, which keeps the [link to MQTT and Home Assistant]({repo}/blob/main/docs/home-assistant.md) going while PlayGuard is closed. PlayGuard also installs it from *Console › Optional modules*.
+4. **Home Assistant?** [`boreale-link.zip`]({dl}/boreale-link.zip){size_agent} is the optional remote link's sysmodule, which keeps the [link to MQTT and Home Assistant]({repo}/blob/main/docs/home-assistant.md) going while PlayGuard is closed. PlayGuard also installs it from *Boréale › Components*.
 
 > [!NOTE]
 > Requires custom firmware (**Atmosphère**).{firmware} [Compatibility]({site}docs/compatibility/{utm})"""

@@ -5,9 +5,10 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
-#include <functional>
 #include <optional>
 #include <string>
+
+#include "util/component.hpp"
 
 extern "C" {
 #include "core/rescue.h"
@@ -42,47 +43,26 @@ bool confirmed(const RescueReport& report, const RescueProof& proof, bool* old_m
 // can edit the card can unlock or wipe the parental controls at boot.
 bool installed();
 
-// The revision of the module this PlayGuard comes with (tools/rescue_rev.cmake).
-const char* revision();
-// Whether the module is installed and is not the one this PlayGuard comes
-// with: its playguard-rescue.txt says another revision, or there is none.
+// The module's sheet for the Components screen (action/components_setup): where
+// its releases are, the format of proof this PlayGuard checks.
+component::Component component();
+
+// Whether the module on the SD card is behind the one this build carries (or does
+// not say what it is): the Components screen offers this one.
 bool outdated();
-// The version of PlayGuard the installed module came with (its
-// playguard-rescue.txt): "" when there is none or no module.
+// The version of the installed module (its version.txt): "" when it is not known.
 std::string installed_version();
-// MainActivity, once per start: when the module is installed and is not the
-// one this PlayGuard comes with (its playguard-rescue.txt says another
-// revision, or there is none: installed before it was written), an entry of
-// the notification bell says so, with Update when this build carries the
-// module (bundled), else to install this release's playguard-rescue.zip.
-// After an update, another entry says to restart the console, until the new
-// module has run (it removes RESCUE_RESTART_PATH at boot).
-void note_version();
 
-// What note_version reads from the SD card, so that a task of its own can read
-// it and the notice be set after, on the UI thread.
-struct VersionScan
-{
-    bool        installed       = false;
-    bool        restart_pending = false;   // updated, the console not restarted since
-    bool        bundled         = false;
-    std::string version;                   // the PlayGuard the module came with, "" when unknown
-    std::string revision;                  // "" when there is none
-};
-VersionScan scan_version();
-void note_version(const VersionScan& found);
+// A change of the module takes effect at the next start of the console, which runs
+// the one before until then (*active: its version, "" when not known): from
+// changed() until the new module has run (it removes RESCUE_RESTART_PATH at boot).
+bool restart_pending(std::string* active = nullptr);
+// The Components screen changed it: "installed", "updated" or "removed".
+void changed(const std::string& what);
 
-// Whether this build carries its module (romfs:/sysmodules/rescue/, the one
-// Console › Optional modules installs: Switch builds; the desktop one does not).
-bool bundled();
-// Replaces the installed module with the bundled one and writes its
-// playguard-rescue.txt (this version, revision()), as extracting the zip
-// would; its flags/boot2.flag is left as it is. It runs from the next boot:
-// RESCUE_RESTART_PATH says so until then.
-// False, with a short English reason in *error, when it could not.
-bool update(std::string* error);
-// update(), as the bell's Update does: the failure said, else the notice
-// cleared, the restart asked and said. `done(updated)` after.
-void update_now(std::function<void(bool)> done = nullptr);
+// At start-up: restart_pending(), with the file of the versions before cleaned up
+// (reads the SD card: on a task of its own), then the controller's light (UI thread).
+bool scan_restart();
+void at_start(bool restart_needed);
 
 }   // namespace rescue

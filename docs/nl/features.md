@@ -343,10 +343,6 @@ De pincode in PlayGuard zelf:
 
 Twee bevestigingen, onomkeerbaar; eerst wordt een back-up van de instellingen opgeslagen.
 
-### Buitengesloten?
-
-Als laatste op het tabblad: de optionele herstelmodule, voor een vergeten pincode met een limiet van 0 minuten. Ⓐ opent hem in *Boréale › Optionele modules*, dat hem installeert.
-
 ## Geschiedenis — wat PlayGuard veranderde, en de back-ups
 
 *[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
@@ -371,7 +367,7 @@ Als laatste op het tabblad: de optionele herstelmodule, voor een vergeten pincod
 
 *[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=console&utm_source=github&utm_medium=docs)*
 
-**Bovenaan** wat de console draait, als tegels, onder *Systeem* (de firmware, Atmosphère, hekate als het op de SD-kaart staat en sys-patch als het is geïnstalleerd; Ⓐ opent de release-opmerkingen), dan de hulpmiddelen als tegels, onder *Hulpmiddelen* (*Netwerkklok*, *Games* en *Forwarders*; de eerste twee tonen in hun hoek wat aandacht nodig heeft; dan *Toegang op afstand* en *Optionele modules*), dan de regels van de console, compatibiliteit eerst (alleen een blauwgroen vinkje als PlayGuard op deze firmware is gecontroleerd, anders een waarschuwing en wat er mis is).
+**Bovenaan** wat de console draait, als tegels, onder *Systeem* (de firmware, Atmosphère, hekate als het op de SD-kaart staat en sys-patch als het is geïnstalleerd; Ⓐ opent de release-opmerkingen), dan de hulpmiddelen als tegels, onder *Hulpmiddelen* (*Netwerkklok*, *Games* en *Forwarders*; de eerste twee tonen in hun hoek wat aandacht nodig heeft; dan *Toegang op afstand* en *Onderdelen*), dan de regels van de console, compatibiliteit eerst (alleen een blauwgroen vinkje als PlayGuard op deze firmware is gecontroleerd, anders een waarschuwing en wat er mis is).
 
 ### Netwerkklok
 
@@ -466,9 +462,9 @@ Op een console zonder internet wordt *Consoleklok gebruiken* aangeboden in het d
 
 *Toegang op afstand ›*, een tegel onder *Hulpmiddelen*: een optionele verbinding met een MQTT-broker en Home Assistant op je lokale netwerk, standaard uit ([de Home Assistant-handleiding](../home-assistant.md), in het Engels). De broker en zijn MQTT-versie, de naam van de console, wat er met opdrachten gebeurt (vragen op de console, ze uitvoeren, ze weigeren), of ze de speeltijdtimer mogen wijzigen (standaard uit), de discovery van Home Assistant, de eigen gegevens van de console (model, versies, opslag, batterij, netwerk, games en het icoon van elke game; het serienummer alleen met *Het serienummer publiceren*), QR-codes die de PlayGuard-integratie vanuit de Marketplace installeren en de console toevoegen (eenmaal geïnstalleerd: de versie ervan, en de nieuwere release), de live status, *Nu synchroniseren* en het logboek.
 
-### Optionele modules
+### Onderdelen
 
-*Optionele modules ›*, een tegel onder *Hulpmiddelen*: de herstelmodule en de agent voor de verbinding op afstand installeren, bijwerken, starten bij het opstarten of verwijderen, elk op een eigen tabblad, vanuit de kopieën die PlayGuard meebrengt (geen computer nodig). Elke wijziging vraagt om de pincode als *PlayGuard beveiligen met de pincode* dat doet.
+De regel *Onderdelen* op het tabblad *Boréale* laat zien hoe het staat met de kleine modules die PlayGuard kan installeren: de Boréale-agent, die de verbinding met de broker in stand houdt als PlayGuard gesloten is, en de herstelmodule. Ⓐ opent de lijst. De pagina van elke module toont de geïnstalleerde versie, de aangeboden versie (de kopie in PlayGuard of een nieuwere van GitHub) en of die bij deze PlayGuard past; heeft de nieuwste een nieuwere PlayGuard nodig, dan wordt de passende aangeboden. Antwoordt een nieuwe agent niet binnen 10 seconden, dan komt de vorige terug; de herstelmodule werkt pas na een herstart van de console.
 
 ### De regels van de console
 

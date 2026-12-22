@@ -316,6 +316,7 @@ jobs:
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
           check "Release page (the image of the screens that changed)" python3 tools/test_release_page.py
           check "Recovery sysmodule's manifest" python3 tools/test_rescue_manifest.py
+          check "Agent carried in the .nro" python3 tools/test_carry_agent.py
           check "Python tools compile" python3 -m py_compile tools/*.py
           exit $status
       # A translation of the user guide whose English page changed since it
@@ -989,7 +990,7 @@ jobs:
           # (source/core/*.c, the __SWITCH__ paths) is only built here.
           make dist CMAKE_ARGS=-DPLAYGUARD_WERROR=ON
           # make dist builds the optional sysmodules first and bundles them in
-          # the romfs (Console › Optional modules); each is also its own asset
+          # the romfs (Boréale › Components); each is also its own asset
           # (sysmodule/rescue/, library/boreale-link/agent/).
           make dist-rescue dist-agent
           # This build's hit rate, for the summary (the second build below takes nothing from it).
@@ -1026,7 +1027,8 @@ jobs:
           fi
           # The raw sysmodules next to their zips, for their artifacts.
           cp sysmodule/rescue/out/playguard-rescue.nsp playguard-rescue.nsp
-          cp library/boreale-link/agent/out/boreale-link.nsp boreale-link.nsp
+          cp build-agent/exefs.nsp boreale-link.nsp
+          cat build-agent/version.txt
           # Only what these builds used goes back to the cache (a hit refreshes
           # an object's date), not 350 MB of builds gone by.
           ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
@@ -1058,7 +1060,11 @@ jobs:
           # libnx's 21.0.0 marker (LNY2 after MOD0), which hbmenu checks; the
           # .nro files after --romfs with their RomFS in their assets (the PIN
           # gate's font, and something after its code for the forwarders' loader).
-          python3 library/boreale-kit/tools/check_nro.py sysmodule/rescue/out/playguard-rescue.elf library/boreale-link/agent/out/boreale-link.elf --romfs playguard.nro gate/out/gate.nro
+          # The agent's ELF only when it was compiled here: on a tag of
+          # boreale-link, its release's file is carried (tools/carry_agent.py).
+          agent_elf=library/boreale-link/agent/out/boreale-link.elf
+          [ -f "$agent_elf" ] || agent_elf=
+          python3 library/boreale-kit/tools/check_nro.py sysmodule/rescue/out/playguard-rescue.elf $agent_elf --romfs playguard.nro gate/out/gate.nro
       # compat.json (schema 1, for every installed version) and
       # compat-<schema>.json (what this version and later ones read).
       - name: compat.json
