@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "From what every system shared",
         "migration_icons": "Shared game icons",
         "migration_icons_detail": "PlayGuard's own icon folder removed",
+        "migration_log_ids": "Identifiers in the logs",
+        "migration_log_ids_detail": "Serial number and ids removed from earlier logs",
         "migrations_confirm": "Run",
         "migrations_done": "Migrations run again ({} steps). Entries moved: {}. The details are in the session log.",
         "enabled": "Developer mode is on: see About › Developer.",

@@ -11,6 +11,7 @@
 
 #include "core/sysinfo.h"
 #include "util/klog.hpp"
+#include "util/log_privacy.hpp"
 #include "util/number.hpp"
 #include "util/paths.hpp"
 
@@ -108,15 +109,17 @@ Found find(const std::string& root, bool device_id_valid, uint64_t device_id)
     bool any = false;
     for (const std::string& name : paths::list_files(root + "/" + rel, ".bin")) {
         if (!name.contains("PRODINFO")) continue;
+        // Atmosphère names the backup after the serial number: never in a log.
+        const std::string shown = log_privacy::hide(rel + "/" + name);
         std::string data;
         std::string why;
         // paths::read_file (also tries a ".tmp"), then stdio: both must fail
         // before a backup counts as unreadable.
         if (!paths::read_file(root + "/" + rel + "/" + name, data) && !read_backup(root + "/" + rel + "/" + name, data, why)) {
-            klog::warn("prodinfo", "{}/{} could not be read ({})", rel, name, why);
+            klog::warn("prodinfo", "{} could not be read ({})", shown, why);
             continue;
         }
-        klog::verbose("prodinfo", "{}/{} read ({} bytes)", rel, name, data.size());
+        klog::verbose("prodinfo", "{} read ({} bytes)", shown, data.size());
         const std::string serial = serial_of(data);
         if (serial.empty()) continue;   // BLANK_ / INVALID_ backups
         any = true;
@@ -126,7 +129,7 @@ Found find(const std::string& root, bool device_id_valid, uint64_t device_id)
                 found.source = Source::Matched;
                 found.serial = serial;
                 found.file   = rel + "/" + name;
-                klog::debug("prodinfo", "serial matched this console's device id in {}", found.file);
+                klog::debug("prodinfo", "serial matched this console's device id in {}", shown);
                 return found;
             }
             continue;
@@ -141,7 +144,7 @@ Found find(const std::string& root, bool device_id_valid, uint64_t device_id)
         klog::debug("prodinfo", "{} PRODINFO backup(s) found, none matches this console", rel);
         found.source = Source::Others;
     } else if (serials.size() == 1) {
-        klog::debug("prodinfo", "one PRODINFO serial among the backups: {}", single_file);
+        klog::debug("prodinfo", "one PRODINFO serial among the backups: {}", log_privacy::hide(single_file));
         found.source = Source::Single;
         found.serial = *serials.begin();
         found.file   = single_file;

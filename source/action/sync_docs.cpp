@@ -299,7 +299,7 @@ std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, Syn
     const std::string id_source = sync_files::apply_console_id(named, author_ok ? author : nullptr);
     char former_device[SYNC_ID_LEN + 1];
     sync_conf_id_to_device(named.former_console_id, named.emummc, former_device);
-    aurore::Logger::verbose("sync: console id {} ({}), former '{}'", named.console_id, id_source, named.former_console_id);
+    aurore::Logger::verbose("sync: console id from {}, {}", id_source, named.former_console_id[0] ? "a former one published" : "no former one");
     SyncSystem s{ ts, &si, &live, &sd, &nand, hekate.c_str(), version.c_str(), nullptr,
                   serial.empty() ? nullptr : serial.c_str(), &named, nullptr, nullptr, nullptr, id_source.c_str(), former_device };
     return doc_buffer::build_sized("system doc", 4096, DOC_LIMIT, [&](char* out, size_t cap) { return sync_system_build(&s, out, cap); });

@@ -1494,7 +1494,7 @@ if GATE:
     shot("05_dev_top")         # the modes, the system, the reports
     key_to_end("Down", hold=0.15) # down to its last cell
     shot("05_dev_tools")
-    # Run the migrations again (its last cell), two of the four chosen: a
+    # Run the migrations again (its last cell), two of the five chosen: a
     # diagnostic report saved in the logs/ layout before its subfolders, left
     # there while PlayGuard runs, goes to logs/reports/ (then away: the
     # cleanup below counts its files).
@@ -1502,16 +1502,18 @@ if GATE:
     with open(old_report, "w") as f:
         f.write("smoke test\n")
     key("Return")
-    shot("05b_migrations")     # a line per migration, all checked, then "Run the 4 chosen"
+    shot("05b_migrations")     # a line per migration, all checked, then "Run the 5 chosen"
     key("Return")              # the data folder unchecked: the list again, on it
-    shot("05c_migrations_two") # "Run the 3 chosen"
+    shot("05c_migrations_two") # "Run the 4 chosen"
     key("Down", 2)             # the system's folder unchecked too
     key("Return")
     key("Down")                # the shared icons too
     key("Return")
-    key("Up", 3)               # the data folder checked again
+    key("Down")                # and the identifiers in the logs
     key("Return")
-    key("Down", 4)             # Run the 2 chosen (the data folder and the logs' subfolders)
+    key("Up", 4)               # the data folder checked again
+    key("Return")
+    key("Down", 5)             # Run the 2 chosen (the data folder and the logs' subfolders)
     key("Return")
     shot("05d_migrations_confirm")   # the migrations chosen, Run
     key("Right")               # Run

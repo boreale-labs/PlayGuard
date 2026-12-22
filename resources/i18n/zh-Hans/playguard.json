@@ -1411,6 +1411,8 @@
         "migration_nand_detail": "来自所有系统共用的内容",
         "migration_icons": "共享的游戏图标",
         "migration_icons_detail": "已删除 PlayGuard 自己的图标文件夹",
+        "migration_log_ids": "日志中的标识信息",
+        "migration_log_ids_detail": "已从旧日志中删除序列号和 ID",
         "migrations_confirm": "运行",
         "migrations_done": "已重新运行迁移（{} 步）。移动的项目：{}。详细信息见会话日志。",
         "enabled": "开发者模式已开启：请查看“关于 › 开发者”。",

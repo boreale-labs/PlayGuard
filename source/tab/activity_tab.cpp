@@ -136,8 +136,8 @@ ActivityTab::ActivityTab()
         for (const auto& a : accounts) labels.push_back(account_label(&a));
         const std::string& setting = config::get().activity_account;
         const int selected = setting == "last" ? 0 : activity_summary::start_account(setting, "", keys) + 2;
-        ui::pick("playguard/activity/account_default"_i18n, labels, selected, [this, keys](int index) {
-            klog::info("tab", "activity: start account '{}' -> choice {}", config::get().activity_account, index);
+        ui::pick("playguard/activity/account_default"_i18n, labels, selected, [this, keys, selected](int index) {
+            klog::info("tab", "activity: start account, choice {} -> {}", selected, index);
             config::get().activity_account = index == 0 ? "last" : index == 1 ? "" : keys[index - 2];
             ui::save_config();
             this->account_default->setDetailText(default_label(config::get().activity_account));
@@ -165,7 +165,8 @@ ActivityTab::ActivityTab()
         s_cache.account_set = true;
         const auto& cfg = config::get();
         s_cache.account = activity_summary::start_account(cfg.activity_account, cfg.activity_account_last, account_keys());
-        klog::debug("tab", "activity: starts on account {} (setting '{}')", s_cache.account, cfg.activity_account);
+        klog::debug("tab", "activity: starts on account {} (setting: {})", s_cache.account,
+                    cfg.activity_account == "last" ? "the last one" : cfg.activity_account.empty() ? "every account" : "one account");
     }
     // No account to choose between on a console with one (or none listed).
     ui::set_visible(account_default.getView(), play_data::accounts().size() > 1);
