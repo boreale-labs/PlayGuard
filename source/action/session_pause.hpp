@@ -1,7 +1,7 @@
 // session_pause — parental controls paused while the parent is in PlayGuard.
 //
 // Only with Security › Pause parental controls while I'm in PlayGuard on
-// (config pin_pauses, off by default: the PIN alone then changes nothing).
+// (config pin_pauses, on by default; off, the PIN alone changes nothing).
 // Once the parent's PIN is entered (pin_lock::ask: the lock screen, the
 // first change, the child screen's way back…), PlayGuard unlocks parental
 // controls temporarily (pt_flow::unlock_temporarily, the same unlock as

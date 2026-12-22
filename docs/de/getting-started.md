@@ -23,8 +23,8 @@ Suchen Sie im Homebrew App Store oder im App Store von sphaira nach *PlayGuard* 
 Öffnen Sie PlayGuard **über ein Spiel** (halten Sie R gedrückt, während Sie ein Spiel starten, mit hbmenu, sphaira oder dem Homebrew App Store), mit **dem Benutzer eines Elternteils**:
 
 - über einem Spiel läuft PlayGuard als Anwendung, mit seinem ganzen Arbeitsspeicher; aus dem Album läuft es als Applet, mit weniger;
-- diese Zeit zählt als Spielzeit des Kindes, es sei denn, *Sicherheit › Jugendschutz pausieren, solange ich in PlayGuard bin* ist eingeschaltet (standardmäßig aus): dann pausiert PlayGuard, sobald die Geheimzahl eingegeben ist, den Jugendschutz, solange Sie darin sind, und er wird wieder aktiv, sobald Sie es verlassen.
-- sobald die Geheimzahl eingegeben ist, pausiert PlayGuard den Jugendschutz, solange Sie darin sind, sodass diese Zeit nicht von der des Kindes abgeht; er wird wieder aktiv, sobald Sie es verlassen.
+- die Konsole zählt die Zeit in PlayGuard als Zeit dieses Spiels und schreibt sie dem beim Start gewählten Benutzer zu: dem eines Elternteils, nicht dem eines Kindes;
+- diese Zeit zählt als Spielzeit des Kindes, es sei denn, *Sicherheit › Jugendschutz pausieren, solange ich in PlayGuard bin* ist eingeschaltet (standardmäßig ein): dann pausiert PlayGuard, sobald die Geheimzahl eingegeben ist, den Jugendschutz, solange Sie darin sind, und er wird wieder aktiv, sobald Sie es verlassen.
 
 ## 3. *Erste Schritte* folgen
 

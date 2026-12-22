@@ -320,11 +320,11 @@ De pincode in PlayGuard zelf:
 | *Vóór een wijziging* (standaard) | Iedereen kan kijken, alleen de ouder wijzigt iets |
 | *Om PlayGuard te openen* | Een vergrendelscherm bij het opstarten |
 
-- Eenmaal ingevoerd, geldt de pincode tot PlayGuard wordt gesloten; *Na 5 minuten opnieuw om de pincode vragen* (standaard uit) vraagt er daarna opnieuw om, en brengt het vergrendelscherm van *Om PlayGuard te openen* terug als PlayGuard na 5 min of langer op de achtergrond weer op de voorgrond komt.
+- Eenmaal ingevoerd, geldt de pincode tot PlayGuard wordt gesloten; *Na 5 minuten opnieuw om de pincode vragen* (standaard aan) vraagt er daarna opnieuw om, en brengt het vergrendelscherm van *Om PlayGuard te openen* terug als PlayGuard na 5 min of langer op de achtergrond weer op de voorgrond komt.
 - Gecontroleerd in de servicelaag, dus geen enkele wijziging slaat het over; opnieuw vergrendelen vraagt er nooit om. *Pincode tonen* vraagt er elke keer om, in elke modus en zelfs vlak nadat hij is ingevoerd, en een ontbrekend of beschadigd `config.json` geldt als *Vóór een wijziging*.
 #### De pincode pauzeert ouderlijk toezicht zolang je in PlayGuard bent
 
-- Alleen met *Beveiliging › Ouderlijk toezicht pauzeren zolang ik in PlayGuard ben* aan (standaard uit: dan laat het invoeren van de pincode ouderlijk toezicht zoals het is, en telt de tijd in PlayGuard als speeltijd). Aanzetten vraagt om de pincode.
+- Alleen met *Beveiliging › Ouderlijk toezicht pauzeren zolang ik in PlayGuard ben* aan (standaard aan; staat het uit, dan laat het invoeren van de pincode ouderlijk toezicht zoals het is, en telt de tijd in PlayGuard als speeltijd). Aanzetten vraagt om de pincode.
 - Zodra de pincode is ingevoerd (het vergrendelscherm van *Om PlayGuard te openen*, de eerste wijziging met *Vóór een wijziging*, de weg terug vanaf het kinderscherm…), ontgrendelt PlayGuard ouderlijk toezicht tijdelijk, zodat de tijd die je erin doorbrengt niet van de speeltijd van het kind afgaat; *Vanuit een game geopend* verdwijnt uit Vandaag.
 - De pil in de kopregel zegt *Ouderlijk toezicht gepauzeerd*, in blauwgroen; erop tikken legt uit wat dat is, met *Nu weer aanzetten* (daarna niet opnieuw gepauzeerd tot de pincode weer wordt ingevoerd). Vandaag toont de dag zoals die voor het kind is, en de tegel Beveiliging zegt *Ouderlijk toezicht gepauzeerd*, zonder waarschuwing.
 - Het gaat vanzelf weer aan zodra PlayGuard wordt verlaten (HOME-menu, slaapstand) of gesloten, ook via het HOME-menu (het afsluiten wacht erop), en zolang het kinderscherm of het vergrendelscherm wordt getoond. Terug in PlayGuard, terwijl de pincode nog geldt, pauzeert het weer.
@@ -460,7 +460,7 @@ Op een console zonder internet wordt *Consoleklok gebruiken* aangeboden in het d
 
 ### Toegang op afstand
 
-*Toegang op afstand ›*, een tegel onder *Hulpmiddelen*: een optionele verbinding met een MQTT-broker en Home Assistant op je lokale netwerk, standaard uit ([de Home Assistant-handleiding](../home-assistant.md), in het Engels). De broker en zijn MQTT-versie, de naam van de console, wat er met opdrachten gebeurt (vragen op de console, ze uitvoeren, ze weigeren), of ze de speeltijdtimer mogen wijzigen (standaard uit), de discovery van Home Assistant, de eigen gegevens van de console (model, versies, opslag, batterij, netwerk, games en het icoon van elke game; het serienummer alleen met *Het serienummer publiceren*), QR-codes die de PlayGuard-integratie vanuit de Marketplace installeren en de console toevoegen (eenmaal geïnstalleerd: de versie ervan, en de nieuwere release), de live status, *Nu synchroniseren* en het logboek.
+*Toegang op afstand ›*, een tegel onder *Hulpmiddelen*: een optionele verbinding met een MQTT-broker en Home Assistant op je lokale netwerk, standaard uit ([de Home Assistant-handleiding](../home-assistant.md), in het Engels). De broker en zijn MQTT-versie, de naam van de console, wat er met opdrachten gebeurt (vragen op de console, ze uitvoeren, ze weigeren), of ze de speeltijdtimer mogen wijzigen (standaard aan), de discovery van Home Assistant, de eigen gegevens van de console (model, versies, opslag, batterij, netwerk, games en het icoon van elke game; het serienummer alleen met *Het serienummer publiceren*), QR-codes die de PlayGuard-integratie vanuit de Marketplace installeren en de console toevoegen (eenmaal geïnstalleerd: de versie ervan, en de nieuwere release), de live status, *Nu synchroniseren* en het logboek.
 
 ### Onderdelen
 
