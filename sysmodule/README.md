@@ -16,7 +16,7 @@ Both are built with devkitPro's libnx rules, the ARM flags and `out/<name>.nsp`
 
 ```sh
 make rescue          # sysmodule/rescue/out/playguard-rescue.nsp
-make dist-rescue     # playguard-rescue.zip
+make dist-rescue     # playguard-rescue.zip, playguard-rescue.json (its manifest)
 make agent           # library/boreale-link/agent/out/boreale-link.nsp
 make dist-agent      # boreale-link.zip
 make                 # the .nro, with the modules built first and bundled (cmake/bundle_sysmodules.cmake)

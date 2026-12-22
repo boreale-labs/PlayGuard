@@ -126,11 +126,32 @@ settings first, while `delete` erases everything at boot with no backup.
   PIN" case recoverable without a computer-side guide.
 - **Not for stock consoles.** Like all of PlayGuard it needs Atmosphère.
 
+## The manifest
+
+Each PlayGuard release, and the `-rescue` artifact of each CI build, holds the
+module as `playguard-rescue.nsp` with `playguard-rescue.json` beside it
+(`tools/rescue_manifest.py`), in the shape of the agent's `boreale-link.json`:
+
+| Key | Value |
+|---|---|
+| `schema` | 1. A key added keeps it; a reader skips what it does not know |
+| `name`, `version` | `playguard-rescue`, PlayGuard's version (between two releases, the last one's) |
+| `protocol` | The format of the proof the module writes (`RESCUE_PROOF_FORMAT`, `core/rescue.h`) |
+| `tid`, `sha256` | The program ID, the `.nsp`'s SHA-256 |
+| `kit`, `commit` | The commits of boreale-kit and of PlayGuard it was built from |
+| `files` | One entry per console: `platform` (`switch`), `name`, `size`, `sha256` |
+
+`protocol` is what makes a module and a PlayGuard compatible: PlayGuard believes
+the proof of a module of its own number only, whatever their versions. It goes
+up when `rescue_mac_message` or `rescue_proof_mac` changes. No version of
+PlayGuard reads the manifest yet: it installs the module it carries, which is
+always of its own number.
+
 ## Build
 
 ```sh
 make rescue                # -> sysmodule/rescue/out/playguard-rescue.nsp (needs devkitPro, DEVKITPRO set)
-make dist-rescue           # -> playguard-rescue.zip  (SD-card layout)
+make dist-rescue           # -> playguard-rescue.zip  (SD-card layout) and playguard-rescue.json (its manifest)
 make                       # the .nro, with this module bundled in its romfs
 ```
 

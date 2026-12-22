@@ -3,7 +3,7 @@
 #   make              -> ./playguard.nro            (needs devkitPro, DEVKITPRO set)
 #   make dist         -> ./playguard.zip            (unzip onto the SD card root)
 #   make rescue       -> sysmodule/out/playguard-rescue.nsp (the recovery sysmodule; needs devkitPro)
-#   make dist-rescue  -> ./playguard-rescue.zip     (the recovery sysmodule, SD card layout)
+#   make dist-rescue  -> ./playguard-rescue.zip     (the recovery sysmodule, SD card layout; its manifest, playguard-rescue.json)
 #   make desktop      -> ./build-desktop/playguard  (UI with a simulated backend; SDL3, built with it)
 #   make web          -> ./build-web/simulator/          (the same in a browser; needs Emscripten's emcmake)
 #   make web-serve    -> serves it at http://localhost:8000 (with the headers its threads need)
@@ -93,7 +93,9 @@ dist: all
 RESCUE_TID := 4200000000505247
 # playguard-rescue.txt next to the module: the PlayGuard version it comes
 # with and its revision (tools/rescue_rev.cmake), which the app compares with
-# its own to tell a module out of date (action/rescue.hpp).
+# its own to tell a module out of date (action/rescue.hpp). Beside the zip,
+# playguard-rescue.json says which build the .nsp is and the format of the
+# proof it writes (tools/rescue_manifest.py).
 RESCUE_VERSION := $(shell sed -n 's/^set(VERSION_[A-Z]* "\([0-9]*\)").*/\1/p' CMakeLists.txt | paste -sd.)
 rescue:
 	@$(MAKE) --no-print-directory -C sysmodule/rescue
@@ -117,6 +119,7 @@ dist-rescue: rescue
 	@cp LICENSE out-rescue/atmosphere/contents/$(RESCUE_TID)/LICENSE.txt
 	@printf '%s %s\n' '$(RESCUE_VERSION)' "$$(cmake -DROOT=$(CURDIR) -P tools/rescue_rev.cmake)" > out-rescue/atmosphere/contents/$(RESCUE_TID)/playguard-rescue.txt
 	@cd out-rescue && $(ZIP_TREE) ../playguard-rescue.zip
+	@python3 tools/rescue_manifest.py sysmodule/rescue/out/playguard-rescue.nsp playguard-rescue.json --commit '$(PLAYGUARD_COMMIT)'
 
 # The optional remote-link agent (library/boreale-link/agent/, shared with the
 # other Boréale homebrews and built from here, where the kit is its sibling):
@@ -523,12 +526,13 @@ check: test
 	python3 tools/test_pins_repin.py
 	python3 tools/test_minify_catalogs.py
 	python3 tools/test_release_page.py
+	python3 tools/test_rescue_manifest.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync
 	python3 tools/gen_compat.py . $(BUILD)/compat.json
 
 clean:
 	@echo clean ...
-	@rm -rf $(BUILD) $(DESKTOP) $(WEB) out out-rescue out-agent $(TARGET).zip playguard-rescue.zip boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
+	@rm -rf $(BUILD) $(DESKTOP) $(WEB) out out-rescue out-agent $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
 	@$(MAKE) --no-print-directory -C sysmodule/rescue clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C forwarder clean 2>/dev/null || true
