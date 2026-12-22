@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 ec841a9d4e19 -->
+<!-- translated from docs/features.md, sha256 0468f09793d6 -->
 # 功能
 
 每個分頁能做什麼、PlayGuard 如何安全地寫入設定，以及主機把哪些時間算作遊玩時間。第一次使用 PlayGuard？請從[開始使用](getting-started.md)開始。返回 [README](../../README.md)。

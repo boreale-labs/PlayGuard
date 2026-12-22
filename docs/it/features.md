@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 ec841a9d4e19 -->
+<!-- translated from docs/features.md, sha256 0468f09793d6 -->
 # Funzioni
 
 Cosa fa ogni scheda, come PlayGuard scrive senza rischi, e cosa la console conta come tempo di gioco. Nuovo su PlayGuard? Comincia da [Per iniziare](getting-started.md). Torna al [README](../../README.md).

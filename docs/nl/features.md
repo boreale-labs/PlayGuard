@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 ec841a9d4e19 -->
+<!-- translated from docs/features.md, sha256 0468f09793d6 -->
 # Functies
 
 Wat elk tabblad doet, hoe PlayGuard veilig schrijft, en wat de console als speeltijd telt. Nieuw met PlayGuard? Begin met [aan de slag](getting-started.md). Terug naar de [README](../../README.md).

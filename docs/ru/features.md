@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 ec841a9d4e19 -->
+<!-- translated from docs/features.md, sha256 0468f09793d6 -->
 # Возможности
 
 Что делает каждая вкладка, как PlayGuard безопасно записывает настройки и что консоль считает игровым временем. Впервые с PlayGuard? Начните с [начала работы](getting-started.md). Назад к [README](../../README.md).

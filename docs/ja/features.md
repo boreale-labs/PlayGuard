@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 ec841a9d4e19 -->
+<!-- translated from docs/features.md, sha256 0468f09793d6 -->
 # 機能
 
 各タブでできること、PlayGuard が安全に書き込むしくみ、本体がプレイ時間として数えるものについて説明します。PlayGuard を初めて使うなら、[はじめに](getting-started.md)から読んでください。トップページは [README](../../README.md)。
