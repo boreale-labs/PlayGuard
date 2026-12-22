@@ -1347,25 +1347,6 @@ static void test_records_and_progress(void)
 static bool s_confirm;
 static bool confirm(void) { return s_confirm; }
 
-static void test_occupied(void)
-{
-    // An entry with no storage counts for nothing, nor a size below 0.
-    u8 raw[0x80] = { 0 };
-    const s64 nand[3] = { 100, 20, 3 }, none[3] = { 999, 999, 999 }, sd[3] = { -5, 1000, 0 };
-    raw[0x00] = 4;
-    memcpy(raw + 0x08, nand, sizeof nand);
-    memcpy(raw + 0x28, none, sizeof none);   // entry 1: storage 0
-    raw[0x40] = 5;
-    memcpy(raw + 0x48, sd, sizeof sd);
-    CHECK(gamecheck_occupied_sum(raw) == 1123);
-    // Through ns: the game and its update on the SD card.
-    reset();
-    u64 bytes = 1;
-    CHECK(gamecheck_occupied(0x0100000000010000ULL, &bytes) == 0);
-    CHECK(bytes == (3ULL << 30) + (512ULL << 20));
-    CHECK(C.ns_open == 0);
-}
-
 static void test_remove(void)
 {
     reset();
@@ -1647,7 +1628,6 @@ int main(void)
     test_categories();
     test_records_and_progress();
     test_paging();
-    test_occupied();
     test_remove();
     test_remove_content();
     test_reset_launch_version();

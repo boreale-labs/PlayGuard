@@ -364,7 +364,6 @@ def issue_suffixes():
 # list gains, needs its keys; a key no value names is reported unused.
 DYNAMIC_KEYS = {
     # Loops over 0..N-1 (the screens' pickers and the week).
-    "activity/formats/": numbers(4),     # history_activity.cpp, activity_tab.cpp: f < 4
     "activity/import_skip/": numbers(6),   # activity_import.cpp: one per activity_log::Skip
     "activity/none/": numbers(6),        # activity_tab.cpp: one per period (activity_summary::PERIODS)
     "activity/periods/": numbers(6),     # activity_tab.cpp: activity_summary::PERIODS
@@ -384,11 +383,11 @@ DYNAMIC_KEYS = {
     "pin_lock/notes/": array_of("source/action/pin_lock_logic.cpp", "MODES"),
     "pin_lock/again_on/": [m for m in array_of("source/action/pin_lock_logic.cpp", "MODES") if m != "off"],   # pin_lock.cpp, note_text
     "tabs/": array_of("source/util/config.hpp", "START_TABS") +
-    re.findall(r'open_label\("(\w+)"\)', read(f"{ROOT}/source/action/notices_sources.cpp")) +
+    re.findall(r'open_label\("(\w+)"\)', read(f"{ROOT}/source/action/notice_sources.cpp")) +
     re.findall(r'"tab/(\w+)"', read(f"{ROOT}/source/activity/screen_hooks.cpp")),   # a tab's screen name, for the way back
     "restrictions/org_where/": array_of("source/tab/restrictions_tab.cpp", "ORG_WHERE"),
     "forwarders/icon_lib/": array_of("source/util/forwarder_library.cpp", "IDS"),   # icon_sheet.cpp: the library's icons
-    # notices::reason_of: what a row's badge is for, the ids its tab marks
+    # notice_sources::reason_of: what a row's badge is for, the ids its tab marks
     # (TabBase::mark(row, { "id", ... })).
     "notices/short/": [i for f in glob.glob(f"{ROOT}/source/tab/*.cpp")
                        for ids in re.findall(r'\bmark\([^,;]+,\s*\{([^}]*)\}\)', read(f))

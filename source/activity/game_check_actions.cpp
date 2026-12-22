@@ -28,8 +28,8 @@
 #include "action/games_logic.hpp"
 #include "action/upload_flow.hpp"
 #include "app.hpp"
+#include "core/game_control.h"
 #include "util/config.hpp"
-#include "util/app_paths.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
 #include "util/table_export.hpp"
@@ -431,7 +431,7 @@ void GameCheckActivity::remove_next(std::shared_ptr<Removal> removal, size_t at)
         const GameFacts& game = removal->games[at];
         // What it takes, read before it goes (0: unknown).
         u64 bytes = 0;
-        gamecheck_occupied(game.app_id, &bytes);
+        core_game_size(game.app_id, &bytes);
         const Result rc = gamecheck_remove(game.app_id);
         if (R_SUCCEEDED(rc)) {
             history_flow::record_event("remove_game", "", history_label(game));

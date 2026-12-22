@@ -10,10 +10,12 @@
 
 #include "app.hpp"
 #include "ui/play_ui.hpp"
+#include "util/config.hpp"
 #include "util/data_cleanup.hpp"
 #include "util/data_move.hpp"
 #include "util/log_files.hpp"
 #include "util/log_privacy.hpp"
+#include "util/look_back.hpp"
 #include "util/migrations.hpp"
 #include "util/paths.hpp"
 #include "util/session_log.hpp"
@@ -201,6 +203,13 @@ void going_back(int level, const migrations::Log& log)
         for (const Known& k : known()) all.push_back(k.step);
         migrations::undo_to(paths::migrations_file(), all, level, log);
     }
+    // Seasonal decor and Appearance as every build reads them (util/look_back.hpp
+    // says when this goes): whatever is saved before PlayGuard closes, and the
+    // file as it is.
+    config::keep_old_look();
+    ui::settle_writes("config");
+    const size_t moved = look_back::file(paths::config_file(), config::SCHEMA);
+    if (log && moved) log(false, "config.json: " + std::to_string(moved) + " setting(s) of the look put back where earlier builds read them");
     migrations::earlier_build_next(paths::migrations_file(), log);
 }
 

@@ -17,7 +17,6 @@
 #include <utility>
 #include <vector>
 
-#include "bl_app.h"
 #include "sync/sync_conf.h"
 #include "sync/sync_exec.h"
 #include "util/config.hpp"
@@ -28,7 +27,6 @@ namespace sync_files
 
 std::string conf_file();    // data_dir()/sync.conf
 std::string link_file();    // sd:/config/boreale/link.conf, the broker's settings every Boréale homebrew shares
-std::string app_file();     // sd:/config/boreale/apps/playguard.conf, PlayGuard in the Boréale homebrews' registry
 std::string agent_log_file();   // sd:/config/boreale/agent.log, the agent's journal (rotated: .1, .2 …)
 std::string agent_file();   // sd:/config/boreale/agent.conf, what the agent may ask of the network (boreale-link's bl_agent_conf)
 std::string dir();          // data_dir()/sync: shared by every system
@@ -90,14 +88,6 @@ bool save_agent_log(const std::string& level, int max_kb, int keep_files, bool* 
 // other keys kept. False, with `error`, when it could not be written, the name
 // is not valid or a newer version wrote the file; `changed` tells whether it was.
 bool save_agent_ntp(const std::string& host, bool* changed = nullptr, std::string* error = nullptr);
-
-// PlayGuard in the registry of the Boréale homebrews installed (bl_app.h),
-// so that the others know it is there: its version, and where its .nro is
-// from the SD card's root ("/switch/PlayGuard/PlayGuard.nro", app::self_path();
-// "" unknown keeps the one written before). Written only when something
-// changed, its unknown keys kept; left as it is when a newer version wrote
-// it. False when the SD card refused it (`error` says why).
-bool register_app(const std::string& version, const std::string& nro, std::string* error = nullptr);
 
 // How the files the agent reads are written (nro_state.txt, profiles.txt,
 // names.txt): their text is made at the call, on the caller's thread; the

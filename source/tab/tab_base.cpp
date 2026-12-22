@@ -7,6 +7,7 @@
 #include <aurore/cadran/ui/motion.hpp>
 #include <aurore/cadran/view/tab_badge.hpp>
 
+#include "action/notice_sources.hpp"
 #include "action/notices.hpp"
 #include "action/frame_stats_flow.hpp"
 #include "action/play_data.hpp"
@@ -74,7 +75,7 @@ void TabBase::update_marks()
         if (auto* cell = dynamic_cast<aurore::DetailCell*>(m.row))
             if (cadran::kit::without_chevron(cell->detail->getFullText()).empty()) {
                 cell->detail->setVisibility(count > 0 ? aurore::Visibility::GONE : aurore::Visibility::VISIBLE);
-                if (count > 0) reason = notices::reason_of(m.ids);
+                if (count > 0) reason = notice_sources::reason_of(m.ids);
             }
         // On a tile (a column), where its value starts, under its title (its
         // line fitted by the tile: cadran::List::tiles()).

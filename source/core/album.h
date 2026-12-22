@@ -23,10 +23,6 @@ typedef struct {
 // 0 when caps:a cannot be asked: the screenshots then go unnamed.
 size_t album_shots_of_games(AlbumShot *out, size_t max);
 
-// The name of `app_id` in the console's language, as the HOME menu shows it;
-// false, `out` empty, when ns knows none (a game deleted since).
-bool album_game_name(u64 app_id, char *out, size_t out_size);
-
 #ifdef __cplusplus
 }
 #endif

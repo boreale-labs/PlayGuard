@@ -46,9 +46,11 @@
 #include "action/log_prefs_flow.hpp"
 #include "action/log_prune_flow.hpp"
 #include "action/migration_flow.hpp"
+#include "action/notice_sources.hpp"
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_log_flow.hpp"
+#include "action/registry.hpp"
 #include "action/report_sections.hpp"
 #include "action/rescue.hpp"
 #include "action/rollback_flow.hpp"
@@ -62,7 +64,6 @@
 #include "activity/rescue_activity.hpp"
 #include "activity/screen_hooks.hpp"
 #include "app.hpp"
-#include "bl_app.h"
 #include "bl_hosver.h"
 #include "kit_text.hpp"
 #include "core/gate.h"
@@ -88,6 +89,7 @@
 #include "util/data_cleanup.hpp"
 #include "util/diagnostics.hpp"
 #include "util/http.hpp"
+#include "util/look_extra.hpp"
 #include "util/nand.hpp"
 #include "util/paths.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -197,11 +199,11 @@ const log_logic::Prefix LOG_PREFIXES[] = {
     { "lock at exit: ", "lock" },        { "timer health: ", "timer" },      { "games list: ", "games" },
     { "games check: ", "games" },        { "games cache: ", "games" },       { "history list: ", "history" },
     { "rescue report: ", "rescue" },     { "rescue report ", "rescue" },     { "clock check at start-up: ", "clock" },
-    { "shared bell: ", "shared" },       { "shared look: ", "shared" },      { "remote link: ", "link" },
+    { "shared look: ", "shared" },      { "remote link: ", "link" },
     { "dev tools: ", "dev" },            { "system update check: ", "sysupdate" }, { "system versions: ", "sysupdate" },
     { "agent update: ", "agent" },       { "Icon picker: ", "icons" },       { "developer mode: ", "mode" },
     { "child screen while unlocked: ", "lock" }, { "quitting while unlocked: ", "lock" },
-    { "Boréale registry: ", "registry" }, { "main screen opened", "ui" },    { "NTP ", "ntp" },
+    { "main screen opened", "ui" },    { "NTP ", "ntp" },
     { "pctl_", "pctl" },
 };
 
@@ -669,7 +671,7 @@ int main(int argc, char* argv[])
     // the app's and, in agent.conf, the agent's.
     log_prefs_flow::apply();
     s_start_sink.reset();   // the kit's sink (Logger::addSink "journal") takes over
-    aurore_hooks_flow::install();
+    notice_sources::start();   // the bell's rules, before anything sets an entry; it keeps the toasts too
     // The kit's controller light (Preferences › Controller light) reads its setting here;
     // "Keep the console awake" holds the sleep off for as long as the app runs when on.
     led_flow::install();
@@ -690,7 +692,7 @@ int main(int argc, char* argv[])
 
     // Preferences › Appearance: the profile of Aurore the app wears, chosen before Aurore starts.
     appearance_flow::apply(false);
-    aurore::Logger::debug("config: appearance {}", config::get().appearance);
+    aurore::Logger::debug("config: appearance {}", look_extra::appearance(config::get().look));
     if (!aurore::Application::init()) {
         aurore::Logger::error("Unable to init Aurore Application");
         session_log::end("exit: Aurore could not start");
@@ -701,11 +703,7 @@ int main(int argc, char* argv[])
     critical_section_flow::install();
     // In the Boréale homebrews' registry, for the others to know it is there
     // (written only when its version or place changed).
-    ui::write_later("Boréale registry", []() {
-        std::string why;
-        if (!sync_files::register_app(app::build(BL_APP_VERSION_MAX), app::self_path(), &why))
-            aurore::Logger::error("Boréale registry: {} not saved: {}", sync_files::app_file(), why);
-    }, sync_files::app_file());
+    registry::write();
 
     // PlayGuard's own colours, before the window reads the theme file that
     // may change them.

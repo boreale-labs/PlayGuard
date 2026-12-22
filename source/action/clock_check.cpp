@@ -33,7 +33,7 @@ static void report(long long signed_off, const std::string& server)
     const long long off = std::llabs(signed_off);
     const clock_logic::Drift drift = clock_logic::classify_drift(off);
     if (drift == clock_logic::Drift::None) {
-        notices::clear("clock_off");
+        notices::resolved("clock_off");   // read as right: told again if it drifts later
         return;
     }
     const std::string text = aurore::getStr("playguard/clock/start_off", ui::fmt_duration((uint64_t)off), server);
@@ -41,8 +41,7 @@ static void report(long long signed_off, const std::string& server)
     if (impact) ui::notify(text);
     // Kept in the bell after the toast, until put away (info) or fixed (to do).
     notices::set("clock_off", impact ? notices::Level::Action : notices::Level::Info, "playguard/notices/clock"_i18n, text,
-                 aurore::getStr("playguard/notices/open_tab", "playguard/tabs/clock"_i18n),
-                 []() { ClockTab::open_screen(); });
+                 notices::open_label("playguard/tabs/clock"_i18n), []() { ClockTab::open_screen(); }, server);
 }
 
 void at_start()

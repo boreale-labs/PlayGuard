@@ -53,7 +53,6 @@ struct Config : kit_settings::Settings
     // hex digits (play_data::key_of); an account gone since: every account.
     std::string activity_account = "last";
     std::string activity_account_last;   // "" every account, or a uid as above
-    int  export_format   = 0;          // last export format (table_export::Format)
     int  backup_keep     = 0;          // backups kept after a new one (0: all of them)
     bool clock_check = true;   // measure the network clock at start-up, say when it is off
     bool start_child = false;          // start on the child screen (activity/cadran_child_activity.hpp), the parent coming in with the PIN
@@ -84,19 +83,12 @@ struct Config : kit_settings::Settings
     // a newer one means PlayGuard closed unexpectedly since.
     std::string crash_seen;
 
-    // The notification bell (action/notices): which kinds of entries it
-    // shows (Preferences › Notifications), the entries for information read
-    // ("id:hash" of their text, the newest last, at most 48: a read one comes
-    // back when its text changes), the entries to do ignored ("id:print:day",
-    // at most 16; notice_logic::ack_key), whether those count again after 30
-    // days, and the day the weekly summary was read.
+    // The notification bell (action/notice_sources): which kinds of entries it
+    // shows (Preferences › Notifications), and the day the weekly summary was
+    // read. What was read and ignored is in kit_settings::Settings.
     bool notices_system    = true;   // newer Atmosphère, hekate, firmware
     bool notices_summary   = true;   // the week's play time, a limit passed several days
     bool notices_reminders = true;   // a backup to make, the other system, a long console lock
-    std::vector<std::string> notices_read;
-    std::vector<std::string> notices_acked;
-    bool notices_ack_remind = true;
-    bool notices_others     = true;   // the other Boréale homebrews' notices in the bell, counted on it
     bool look_shared        = true;   // the look shared with the other Boréale homebrews (action/shared_look)
     std::string summary_seen;
     // The screens' layout the parent was told about (Today's "Settings have
@@ -203,6 +195,9 @@ Loaded  loaded();
 // SCHEMA) at the last load(): read as missing, never written over.
 bool    shared_newer();
 bool    state_newer();
+// PlayGuard goes back to the previous build: what is saved from now on has the
+// look's settings where that build reads them (util/look_back).
+void    keep_old_look();
 // A save in two steps, so the write can be left to another thread: the
 // files' content now (false: Loaded::Stuck, nothing may be written), then
 // writing them. write() touches no config state: callable from any thread.

@@ -12,6 +12,7 @@
 #include "action/fw_gate.hpp"
 #include "action/hbmenu_lock.hpp"
 #include "action/nintendo_dns.hpp"
+#include "action/shared_bell_logic.hpp"
 #include "action/sync_flow.hpp"
 #include "core/sysinfo.h"
 #include "core/sysmodule_nx.h"
@@ -63,7 +64,8 @@ std::string agent_files_section()
                            R_FAILED(rc) ? std::format(" (could not be told: 0x{:08X})", (unsigned)rc) : "",
                            agent_client::available() ? "registered" : "not registered");
     }
-    out += "--- " + sync_files::app_file() + " ---\n" + file_end(sync_files::app_file());
+    const std::string entry = shared_bell_logic::app_file(paths::sd_root());
+    out += "--- " + entry + " ---\n" + file_end(entry);
     const std::string watchdog = sync_files::system_dir() + "/agent_watchdog.log";
     out += "--- agent_watchdog.log (end) ---\n" + file_end(watchdog);
     const std::string crashes = paths::sd_root() + "/atmosphere/crash_reports";

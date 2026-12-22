@@ -59,7 +59,7 @@ void entry(const char* id, const std::string& latest, const std::string& running
            const std::string& detail)
 {
     if (latest.empty() || running.empty() || update::compare_versions(latest, running) <= 0) notices::clear(id);
-    else notices::set(id, notices::Level::Info, title, detail);
+    else notices::set(id, notices::Level::Info, title, detail, "", nullptr, latest);
 }
 
 // The entries from what the last check found, against what runs now.

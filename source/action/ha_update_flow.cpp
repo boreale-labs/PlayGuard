@@ -107,7 +107,7 @@ void note()
     }
     notices::set(NOTICE, notices::Level::Info, aurore::getStr("playguard/notices/ha_integration", newest),
                  aurore::getStr("playguard/notices/ha_integration_detail", s_info.version), kit_text::str("notices/whats_new"),
-                 []() { open(); });
+                 []() { open(); }, newest);
     fetch_notes(newest);
 }
 

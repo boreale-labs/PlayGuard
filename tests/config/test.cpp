@@ -16,8 +16,10 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <aurore/extern/nlohmann/json.hpp>
 #include "util/config.hpp"
 #include "util/app_paths.hpp"
+#include "util/look_extra.hpp"
 #include "util/paths.hpp"
 
 // config.json alone, as the versions before state.json left it: its
@@ -302,8 +304,8 @@ static void test_preferences()
     CHECK(!d.start_child && d.onboarding_at_start && d.intro && d.redraw_on_demand && d.dev_builds_order == "newest");
     CHECK(d.look.effects == "full");
     CHECK(d.support_reminder && d.support_reminded.empty() && d.seen_version.empty());
-    CHECK(d.sphaira_entry && d.festive);   // the seasonal decor is on until turned off
-    CHECK(d.appearance == "aurore");       // the app's own look until the user picks the system's
+    CHECK(d.sphaira_entry && look_extra::festive(d.look));   // the seasonal decor is on until turned off
+    CHECK(look_extra::appearance(d.look) == "aurore");       // the app's own look until the user picks the system's
     write_config(R"({"support_reminder": false, "support_reminded": "2026-10-09", "seen_version": "1.1.0"})");
     config::load();
     CHECK(!config::get().support_reminder && config::get().support_reminded == "2026-10-09");
@@ -343,8 +345,8 @@ static void test_preferences()
     auto c = config::get();
     CHECK(c.update_via == "inplace" && c.update_latest == "1.2.0");
     CHECK(c.update_snooze_version == "1.2.0" && c.update_snooze_until == "2026-11-01");
-    CHECK(!c.intro && !c.festive && c.dev_builds_order == "number");
-    CHECK(c.appearance == "native");
+    CHECK(!c.intro && !look_extra::festive(c.look) && c.dev_builds_order == "number");
+    CHECK(look_extra::appearance(c.look) == "native");   // the keys of 1.4.0 and earlier, taken over
     CHECK(c.logs_keep == 0 && c.logs_keep_days == 30 && c.logs_keep_mb == 5);
     CHECK(c.start_tab == "activity" && c.extra_amounts == std::vector<int>({ 30, 60, 90 }));
     CHECK(c.activity_period == 3 && !c.games_grid && c.check_grid && c.export_format == 3 && c.backup_keep == 10);
@@ -713,6 +715,30 @@ static void test_schema()
     paths::set_nand("unknown");
 }
 
+// Seasonal decor and Appearance: the keys of 1.4.0 taken over, saved in
+// look_extra; PlayGuard going back to the previous build saves them as keys
+// again. Last: keep_old_look() holds for the rest of the run.
+static void test_look()
+{
+    write_config(R"({"festive": false, "appearance": "native", "notices_read": ["week:1a2b3c4d", ""]})");
+    config::load();
+    CHECK(config::get().notices_read.size() == 1);
+    CHECK(save_config());
+    std::string text;
+    CHECK(paths::read_file(paths::config_file(), text));
+    auto saved = nlohmann::json::parse(text);
+    CHECK(!saved.contains("festive") && !saved.contains("appearance"));
+    CHECK(saved["look_extra"]["values"]["kit/festive"] == "off" && saved["look_extra"]["values"]["kit/appearance"] == "native");
+    config::load();
+    CHECK(!look_extra::festive(config::get().look) && look_extra::appearance(config::get().look) == "native");
+
+    config::keep_old_look();
+    CHECK(save_config());
+    CHECK(paths::read_file(paths::config_file(), text));
+    saved = nlohmann::json::parse(text);
+    CHECK(saved["festive"] == false && saved["appearance"] == "native" && saved["look_extra"]["values"].empty());
+}
+
 int main()
 {
     TempDir tmp("config", TempDir::Enter);   // paths::data_dir() is ./playguard_data on the host
@@ -726,6 +752,7 @@ int main()
     test_tmp_recovery();
     test_systems();
     test_schema();
+    test_look();
 
     CHECK(tmp.remove());
     return CHECK_DONE("config fields, ranges, round trip, .tmp recovery, damaged-file, per-system state and schema assertions passed");

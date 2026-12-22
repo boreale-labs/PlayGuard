@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "core/calendar.h"
+#include "core/game_control.h"
 #include "core/time_ops.h"
 #include "sim/sim_games.h"
 #include "sim/sim_homebrew.hpp"
@@ -226,13 +227,18 @@ size_t album_shots_of_games(AlbumShot* out, size_t max)
     return n;
 }
 
-bool album_game_name(u64 app_id, char* out, size_t out_size)
+// boreale-kit's core/game_control.c (excluded here), as far as PlayGuard asks:
+// a simulated game's name.
+bool core_game_control(u64 app_id, char* name, size_t name_size, char* version, size_t version_size, void* icon, size_t* icon_size)
 {
-    if (!out || !out_size) return false;
-    out[0] = '\0';
+    (void)icon;
+    if (version && version_size) version[0] = '\0';
+    if (icon_size) *icon_size = 0;
+    if (!name || !name_size) return false;
+    name[0] = '\0';
     const SimGame* g = app_id ? sim_game(app_id) : nullptr;
     if (!g || !g->name || !g->name[0]) return false;
-    std::strncpy(out, g->name, out_size - 1);
-    out[out_size - 1] = '\0';
+    std::strncpy(name, g->name, name_size - 1);
+    name[name_size - 1] = '\0';
     return true;
 }

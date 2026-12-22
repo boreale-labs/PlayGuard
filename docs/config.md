@@ -66,8 +66,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `onboarding_at_start` | boolean | *First steps* opens by itself at start-up while no PIN is set | `true` | First steps (*Show at start-up*) |
 | `clock_check` | boolean | measures the network clock at start-up and says in the bell when it is off (a to-do from a minute, an info from 5 s) | `true` | Play timer › Network clock |
 | `redraw_on_demand` | boolean | the screen is drawn when something changed (and at least once a second) instead of every frame: the same picture for a fraction of the work, so less heat and battery while PlayGuard is open. Off, every frame is drawn as before. Left as drawn every frame while *Frame statistics* is on, which measures frames | `true` | — (`config.json` only) |
-| `festive` | boolean | the Christmas decor of 1 to 28 December (a garland of lights, firs, snow, a sleigh and a greeting); `false` draws and says none of it | `true` | Preferences (*Seasonal decor*) |
-| `appearance` | string | the look PlayGuard wears: `"aurore"` (PlayGuard's own look) or `"native"` (the system's profile of Aurore, where there is one: Windows, macOS, GNOME); the id of one of Aurore's profiles is kept as it is; an unreadable value reads as `"aurore"`. Not offered on the console | `"aurore"` | Preferences (*Appearance*, computer only) |
+| `look_extra` | object | the look's settings only some homebrews offer: `{"schema": 1, "values": {…}}`, each value a text. `kit/festive`: the Christmas decor of 1 to 28 December (a garland of lights, firs, snow, a sleigh and a greeting), `"on"` or `"off"` (draws and says none of it). `kit/appearance`: the look PlayGuard wears, `"aurore"` (PlayGuard's own look) or `"native"` (the system's profile of Aurore, where there is one: Windows, macOS, GNOME); the id of one of Aurore's profiles is kept as it is; not offered on the console. A key PlayGuard does not know is kept; a section with a newer `schema` reads as absent and is never written over. Up to 1.4 these were `festive` and `appearance`, taken over once at start-up | absent: `kit/festive` `"on"`, `kit/appearance` `"aurore"` | Preferences (*Seasonal decor*; *Appearance*, computer only) |
 | `controller_led` | boolean | the HOME light of a right Joy-Con or a Pro Controller shows the state of long tasks (a pulse while it runs, two flashes when done, three blinks when it failed, steady when the console must restart) | `true` | Preferences (*Controller light (HOME button)*) |
 | `haptics` | boolean | the controller vibrates briefly when an important choice is confirmed and when a task is done or fails | `true` | Preferences (*Haptic feedback (controller vibration)*) |
 | `keep_awake_always` | boolean | the console does not go to sleep by itself while PlayGuard is open (long tasks hold it awake whatever this says) | `false` | Preferences (*Keep the console awake*) |
@@ -146,7 +145,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `notices_system` | boolean | the notification bell shows newer Atmosphère, hekate and firmware releases (*Preferences › Notifications*) | `true` |
 | `notices_summary` | boolean | the bell shows the week's play time and a limit passed on several days | `true` |
 | `notices_reminders` | boolean | the bell reminds of a settings backup to make, the other system's parental controls and *Block all games* on for a week | `true` |
-| `notices_read` | array of strings | the bell's entries for information marked as read, `"id:hash"` of their text, the newest last, at most 48 (one longer than 96 characters is dropped); a read entry comes back when its text changes | `[]` |
+| `notices_read` | array of strings | the bell's entries for information marked as read, `"id:print"`: the hash of what it was about (the version, the file…), or of its text when it names nothing; the newest last, at most 200 (one longer than 96 characters is dropped); a read entry comes back when what it is about changes, not when the language does | `[]` |
 | `notices_acked` | array of strings | the bell's entries to do the parent chose to ignore (a weak PIN, PlayGuard open without the PIN, the "time's up" alarm off, the SD card nearly full), `"id:print:YYYY-MM-DD"`: what it was about (the PIN's length for a weak PIN, never the PIN; empty otherwise) and the day; at most 16 (one longer than 96 characters is dropped); an entry comes back once what it says is fixed and then seen again, or when what it was about changes | `[]` |
 | `look_shared` | boolean | the language, the theme, the text size and the visual effects shared with the other Boréale homebrews (`config/boreale/prefs.conf`): taken at start-up, written at each change (*Preferences › Same look as the other Boréale homebrews*) | `true` |
 | `notices_others` | boolean | the notification bell lists the other Boréale homebrews' notices and counts those to do or failed (*Preferences › Notifications*) | `true` |
@@ -282,8 +281,7 @@ line; the order does not matter when it reads them:
   "clock_check": true,
   "start_child": false,
   "intro": true,
-  "festive": true,
-  "appearance": "aurore",
+  "look_extra": {"schema": 1, "values": {"kit/festive": "on"}},
   "controller_led": true,
   "haptics": true,
   "keep_awake_always": false,

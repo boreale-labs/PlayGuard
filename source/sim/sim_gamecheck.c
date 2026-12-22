@@ -12,6 +12,7 @@
 #include <time.h>
 
 #include "../core/gamecheck.h"
+#include "core/game_control.h"
 #include "core/sim_env.h"
 #include "core/write_guard.h"
 #include "sim_games.h"
@@ -183,17 +184,12 @@ static void sim_bump(SimFixes *f, u64 id)
     sim_remember(f->bumps, &f->bump_count, COUNT_OF(f->bumps), id);
 }
 
-Result gamecheck_occupied(u64 app_id, u64 *bytes)
+// boreale-kit's core/game_control.c (excluded here): what a game takes,
+// between 0.5 and 8 GB, the same from one run to the next.
+bool core_game_size(u64 app_id, u64 *bytes)
 {
-    // Between 0.5 and 8 GB, the same for a game from one run to the next.
     *bytes = (512ULL + (app_id >> 12) % 7680ULL) << 20;
-    return 0;
-}
-
-u64 gamecheck_occupied_sum(const u8 raw[0x80])
-{
-    (void)raw;
-    return 0;
+    return true;
 }
 
 Result gamecheck_remove(u64 app_id)

@@ -1381,9 +1381,22 @@ else:
 os.remove(probe)
 
 
-def logged(text):
-    log.flush()
-    return any(text in l for l in open(os.path.join(OUT, "app.log"), errors="replace"))
+def journal_text():
+    """This start's session journal, where the kit's own lines are (they are not all on the standard output)."""
+    sessions = glob.glob(os.path.join(run_dir, "playguard_data", "logs", "sessions", "session_*.txt"))
+    return open(max(sessions), errors="replace").read() if sessions else ""
+
+
+def logged(text, wait=0):
+    """Whether the app logged `text`; the journal is written now and then: up to `wait` seconds for it."""
+    end = time.time() + wait
+    while True:
+        log.flush()
+        if any(text in l for l in open(os.path.join(OUT, "app.log"), errors="replace")) or text in journal_text():
+            return True
+        if time.time() >= end:
+            return False
+        time.sleep(0.25)
 
 
 def wait_until(what, check, timeout=10):
@@ -2875,7 +2888,7 @@ if OUTSIDE:
     key("y")                   # the notification bell's list (the keyboard's Y): both, the
     # simulated network clock (not accurate) and PIN (1234) to do; the broken
     # games under Console, on one line.
-    if not logged("notices: 4 to do") or not logged("1 about the console to do"):
+    if not logged("4 to do, ", 10) or not logged("1 about the console to do", 10):
         fail("the notification bell does not hold four notices to do and one about the console")
     shot("03_notices")
     key("Down", 3)             # the weak PIN, the last to do: X ignores it, once confirmed
@@ -2884,7 +2897,7 @@ if OUTSIDE:
     # only to show the focus again.
     key("Right", 2)            # Ignore
     key("Return")
-    if not logged("notices: pin_weak ignored"):
+    if not logged("pin_weak ignored", 10):
         fail("the weak PIN was not ignored from the notification bell's list")
     time.sleep(1)              # written in the background
     if "pin_weak:4:" not in open(config_file).read():
@@ -3049,13 +3062,14 @@ if CADRAN:
     key("Escape")
 
     # The notification bell's list (Y, the keyboard's y), its entries in cards;
-    # at its end, another Boréale homebrew's, under its name.
+    # at its end, another Boréale homebrew's, under its name, then the messages
+    # gone by.
     key("y")
     time.sleep(1)              # the screen's own entrance over
     shot("20_notices")
-    if not logged("1 other homebrews"):
+    if not logged("1 other homebrews", 10):
         fail("the bell's list does not read the other homebrew's notices")
-    key("Down", 20)
+    key("Down", 20)            # the messages gone by, last
     time.sleep(1)
     shot("20_notices_others")
     key("Escape")

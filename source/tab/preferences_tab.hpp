@@ -36,8 +36,6 @@ class PreferencesTab : public TabBase
     aurore::BooleanCell* notices_system = nullptr;
     aurore::BooleanCell* notices_summary = nullptr;
     aurore::BooleanCell* notices_reminders = nullptr;
-    aurore::BooleanCell* notices_ack_remind = nullptr;
-    aurore::BooleanCell* notices_others = nullptr;
     aurore::DetailCell*  log_level = nullptr;
     aurore::DetailCell*  log_max_kb = nullptr;
     aurore::DetailCell*  log_keep_files = nullptr;

@@ -78,51 +78,6 @@ std::string agent_file()
     return root + BL_AGENT_CONF_FILE;
 }
 
-std::string app_file()
-{
-    std::string root = paths::sd_root();
-    if (root.empty() || root.back() != '/') root += '/';
-    char file[BL_APP_PATH_MAX];
-    bl_app_path(SYNC_MODULE, file, sizeof(file));
-    return root + file;
-}
-
-bool register_app(const std::string& version, const std::string& nro, std::string* error)
-{
-    BlApp a;
-    bl_app_defaults(&a);
-    std::string before;
-    const std::string file = app_file();
-    if (unreadable::file(file)) {
-        klog::warn("link", "settings not saved: {}", "the registry entry could not be read, left as it is");
-        if (error) *error = "the registry entry could not be read, left as it is";
-        return false;
-    }
-    if (paths::read_file(file, before)) bl_app_parse(&a, before.data(), before.size());
-    if (!bl_app_may_write(&a)) return true;   // a newer version's: it says what it knows
-    std::snprintf(a.name, sizeof(a.name), "PlayGuard");
-    std::snprintf(a.version, sizeof(a.version), "%s", version.c_str());
-    std::snprintf(a.repo, sizeof(a.repo), "boreale-labs/PlayGuard");
-    a.publish = true;   // the agent carries PlayGuard's module (a setting of its own comes with the shared screens)
-    const std::string under_root = !nro.empty() && nro[0] == '/' ? nro.substr(1) : nro;
-    if (!under_root.empty() && under_root.size() < sizeof(a.nro))
-        std::snprintf(a.nro, sizeof(a.nro), "%s", under_root.c_str());
-    std::string text(2048, '\0');
-    const size_t n = bl_app_write(&a, &text[0], text.size());
-    if (n == 0) {
-        klog::warn("link", "settings not saved: {}", "the registry entry does not fit");
-        if (error) *error = "the registry entry does not fit";
-        return false;
-    }
-    text.resize(n);
-    if (text == before) return true;   // the SD card is not written at each start
-    paths::ensure_dir(file.substr(0, file.rfind('/')));
-    const bool written = paths::atomic_write(file, text, error);
-    if (written) klog::info("link", "{} written ({} bytes)", file, text.size());
-    else klog::error("link", "{} not written{}", file, error ? ": " + *error : std::string());
-    return written;
-}
-
 std::string dir()
 {
     return paths::data_dir() + "/sync";

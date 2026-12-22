@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "core/nacp.h"
 
 // What is read of the album at most: far past the screenshots an SD card
 // holds (0x20 bytes each).
@@ -37,20 +36,4 @@ size_t album_shots_of_games(AlbumShot *out, size_t max)
     }
     capsaExit();
     return n;
-}
-
-bool album_game_name(u64 app_id, char *out, size_t out_size)
-{
-    if (!out || !out_size) return false;
-    out[0] = '\0';
-    if (!app_id || R_FAILED(nsInitialize())) return false;
-    u32 title_index = 0;
-    nacp_console_language(&title_index);
-    NsApplicationControlData *cd = (NsApplicationControlData *)malloc(sizeof(NsApplicationControlData));
-    u64 size = 0;
-    const bool ok = cd && nacp_read_control(app_id, cd, false, &size) &&
-                    nacp_name(&cd->nacp, sizeof(cd->nacp), title_index, out, out_size);
-    free(cd);
-    nsExit();
-    return ok;
 }

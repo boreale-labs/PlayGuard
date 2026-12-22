@@ -1,16 +1,13 @@
-// notices (the bell's sources) — what each part of PlayGuard tells the bell:
-// Today's readings and the minute's sweep, the start-up scan, the files that
-// could not be written. The store and its rules are in notices.cpp.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
-#include "action/notices.hpp"
-#include "action/notices_internal.hpp"
+#include "action/notice_sources.hpp"
 #include "core/fw_policy.h"
 #include <algorithm>
 #include <aurore.hpp>
 #include <chrono>
 #include <cstdio>
-#include <ctime>
-#include <map>
+#include <format>
+#include <iterator>
+#include <utility>
 #include <sys/statvfs.h>
 #include <aurore/cadran/util/text.hpp>
 #include "action/agent_watch.hpp"
@@ -19,13 +16,15 @@
 #include "action/component_flow.hpp"
 #include "action/console_actions.hpp"
 #include "action/nintendo_dns.hpp"
+#include "action/notice_rules.hpp"
+#include "action/notices.hpp"
 #include "action/outside_watch.hpp"
 #include "action/pairing_state.hpp"
 #include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_flow.hpp"
 #include "action/session_pause.hpp"
-#include "action/shared_bell_logic.hpp"
+#include "action/sys_update_flow.hpp"
 #include "action/upload_flow.hpp"
 #include "activity/onboarding_activity.hpp"
 #include "app.hpp"
@@ -40,9 +39,12 @@
 #include "util/paths.hpp"
 using namespace aurore::literals;
 
-namespace notices
+namespace notice_sources
 {
-using namespace detail;
+using notices::Level;
+using notices::clear;
+using notices::toggle;
+using notices::toggle_or_resolve;
 
 namespace
 {
@@ -50,10 +52,49 @@ namespace
 PctlStatus                            s_status{};
 std::chrono::steady_clock::time_point s_status_at;
 bool                                  s_status_known = false;
-}   // namespace
 
-namespace
+// "Open <tab>", the tab named as in the catalogs.
+std::string open_label(const char* tab)
 {
+    return notices::open_label(aurore::getStr(std::string("playguard/tabs/") + tab));
+}
+
+// Free space on the SD card, bytes; false when it cannot be read. On the
+// desktop build, PLAYGUARD_SIM_SD_FREE_MB only (the computer's disk says
+// nothing about a console).
+bool sd_free(uint64_t* bytes)
+{
+#ifndef __SWITCH__
+    const long long mb = sim_env_int("PLAYGUARD_SIM_SD_FREE_MB", -1, 0, 1LL << 40);
+    if (mb < 0) return false;
+    *bytes = (uint64_t)mb << 20;
+    return true;
+#else
+    struct statvfs st;
+    if (statvfs(paths::sd_root().c_str(), &st) != 0) return false;
+    *bytes = (uint64_t)st.f_bavail * st.f_frsize;
+    return true;
+#endif
+}
+
+// sd_free(), asked again at most once a minute, or after a backup written
+// (sd_written()): Today refreshes every 5 s.
+notice_rules::Every s_free_every(60 * 1000);
+
+bool sd_free_kept(uint64_t* bytes)
+{
+    static bool     known = false;
+    static uint64_t kept  = 0;
+    const int64_t now = std::chrono::duration_cast<std::chrono::milliseconds>(
+                            std::chrono::steady_clock::now().time_since_epoch()).count();
+    if (s_free_every.due(now)) {
+        known = sd_free(&kept);
+        s_free_every.taken(now);
+    }
+    *bytes = kept;
+    return known;
+}
+
 // What leaves the parental controls open: no PIN, a temporary unlock,
 // PlayGuard itself without its PIN, the phone app linked, the console lock
 // left on.
@@ -78,7 +119,7 @@ void note_security(const PctlStatus& s, bool writable)
     // A linked phone app overwrites what is set here at its next sync (not
     // when Atmosphère's DNS blocks its server).
     toggle(pairing_state::syncs(s), "pairing", Level::Info, "playguard/notices/pairing"_i18n,
-           "playguard/notices/pairing_detail"_i18n, open_label("security"), []() { open_tab(ui::tab::security); });
+           "playguard/notices/pairing_detail"_i18n, open_label("security"), []() { open_tab(ui::tab::security); }, "linked");
 
     const auto& cfg = config::get();
     const bool has_pin = s.pin_length_ok && s.pin_length > 0;
@@ -89,10 +130,10 @@ void note_security(const PctlStatus& s, bool writable)
                       "playguard/notices/pin_lock_choose"_i18n, []() { pin_lock::choose([]() { sweep(); }); });
 
     // The console lock on for a week or more.
-    toggle(notice_logic::console_lock_long(cfg.console_lock, cfg.console_lock_since, ui::today_date()),
+    toggle(notice_rules::console_lock_long(cfg.console_lock, cfg.console_lock_since, ui::today_date()),
            "console_lock_long", Level::Info, aurore::getStr("playguard/notices/console_lock_long", cfg.console_lock_since),
            "playguard/notices/console_lock_long_detail"_i18n, open_label("play_timer"),
-           []() { open_tab(ui::tab::play_timer, "pt_console_lock"); });
+           []() { open_tab(ui::tab::play_timer, "pt_console_lock"); }, cfg.console_lock_since);
 }
 
 // What the play timer counts on: its limits back to usual, its alarm, the
@@ -112,7 +153,7 @@ void note_timer(const PtState& pt, Result accuracy_rc, bool accurate, bool writa
                    sweep();
                    ui::refresh_shown_tab();
                }, true);
-           });
+           }, config::get().extra_date + " " + std::to_string(config::get().extra_value));
 
     // The "Time's up" alarm off: nothing says when time is up. Read as on
     // (or the timer off): fixed, told again if it goes off again.
@@ -149,9 +190,10 @@ void note_timer(const PtState& pt, Result accuracy_rc, bool accurate, bool writa
 void note_system(const SysInfo& si)
 {
     toggle(sysinfo_compat(&si) != SysCompat_Ok, "compat", Level::Info, "playguard/notices/compat"_i18n,
-           ui::fw_text(si) + " · " + ui::compat_text(si), open_label("console"), []() { open_tab(ui::tab::console); });
+           ui::fw_text(si) + " · " + ui::compat_text(si), open_label("console"), []() { open_tab(ui::tab::console); },
+           std::format("{} {}", si.hos_version, (int)sysinfo_compat(&si)));
     toggle(ui::serial_warning(si), "serial", Level::Info, "playguard/notices/serial"_i18n,
-           "playguard/notices/serial_detail"_i18n, open_label("console"), []() { open_tab(ui::tab::console); });
+           "playguard/notices/serial_detail"_i18n, open_label("console"), []() { open_tab(ui::tab::console); }, "shown");
     const patches::Report& report = ui::patch_report();
     bool warn = false;
     toggle(ui::patches_warning(report), "patches", Level::Action, "playguard/notices/patches"_i18n,
@@ -161,7 +203,7 @@ void note_system(const SysInfo& si)
     // The other system (sysMMC / emuMMC) has parental controls of its own.
     const std::string other = ui::other_storage_note(si);
     toggle(!other.empty(), "other_system", Level::Info, "playguard/notices/other_system"_i18n, other, open_label("console"),
-           []() { open_tab(ui::tab::console); });
+           []() { open_tab(ui::tab::console); }, sysinfo_storage(&si) == SysStorage_EmuMMC ? "sysMMC" : "emuMMC");
 }
 
 // The agent that was on the SD card and is not any more, though it was not
@@ -179,7 +221,7 @@ void note_agent()
     // comes back and goes another time.
     toggle(r.gone, "agent_gone", Level::Info, "playguard/notices/agent_gone"_i18n,
            aurore::getStr("playguard/notices/agent_gone_detail", r.seen), open_label("boreale"),
-           []() { open_tab(ui::tab::boreale, "bh_components"); });
+           []() { open_tab(ui::tab::boreale, "bh_components"); }, r.seen);
 }
 
 // The SD card: the settings backups, its free space.
@@ -188,18 +230,18 @@ void note_storage()
     // No settings backup yet, or none for 30 days (listed once, then after
     // each backup saved: backup_flow).
     const std::vector<std::string>& backups = backup_flow::names();
-    const std::string last = backups.empty() ? "" : notice_logic::backup_date(backups.front());
-    toggle(notice_logic::backup_due(backups, ui::today_date()), "backup", Level::Info,
+    const std::string last = backups.empty() ? "" : notice_rules::backup_date(backups.front());
+    toggle(notice_rules::backup_due(backups, ui::today_date()), "backup", Level::Info,
            backups.empty() ? "playguard/notices/backup_none"_i18n : aurore::getStr("playguard/notices/backup_old", last),
            "playguard/notices/backup_detail"_i18n, "playguard/notices/backup_now"_i18n, []() {
                backup_flow::save_now();
                sweep();
-           });
+           }, last.empty() ? "none" : last);
 
     // The SD card nearly full: PlayGuard's own writes start failing.
     uint64_t free_b = 0;
     const bool free_known = sd_free_kept(&free_b);   // before the text below, which shows it
-    toggle_or_resolve(free_known, notice_logic::sd_space_low(free_known, free_b), "sd_space", Level::Action,
+    toggle_or_resolve(free_known, notice_rules::sd_space_low(free_known, free_b), "sd_space", Level::Action,
                       "playguard/notices/sd_space"_i18n,
                       aurore::getStr("playguard/notices/sd_space_detail", (int)(free_b >> 20)));
 }
@@ -209,9 +251,10 @@ void note_storage()
 void note_play_data(const PtState& pt)
 {
     // A user account never seen before (flagged in the Activity tab too).
-    const std::vector<std::string> accounts = outside_watch::new_account_lines();
+    std::string who;
+    const std::vector<std::string> accounts = outside_watch::new_account_lines(&who);
     toggle(!accounts.empty(), "new_account", Level::Info, "playguard/notices/new_account"_i18n, text::join(accounts, "\n"),
-           open_label("activity"), []() { open_tab(ui::tab::activity); });
+           open_label("activity"), []() { open_tab(ui::tab::activity); }, who);
 
     // The play data (read in the background for Today).
     const auto stats = play_data::latest("");
@@ -219,7 +262,7 @@ void note_play_data(const PtState& pt)
     // The week, once every 7 days until read.
     const auto& cfg = config::get();
     const activity_summary::Summary week = activity_summary::summarize(*stats, activity_summary::Week);
-    if (notice_logic::week_due(week.known, week.total_s, cfg.summary_seen, ui::today_date())) {
+    if (notice_rules::week_due(week.known, week.total_s, cfg.summary_seen, ui::today_date())) {
         std::string detail = aurore::getStr("playguard/notices/week_detail", ui::fmt_duration(week.per_day_s));
         // Against the 7 days before, as on Activity.
         using activity_summary::Trend;
@@ -231,24 +274,59 @@ void note_play_data(const PtState& pt)
         if (week.top >= 0 && stats->games[week.top].name[0])
             detail += "\n" + aurore::getStr("playguard/notices/week_top", std::string(stats->games[week.top].name),
                                           ui::fmt_duration(week.top_s));
-        set("week", Level::Info, aurore::getStr("playguard/notices/week", ui::fmt_duration(week.total_s)), detail,
+        notices::set("week", Level::Info, aurore::getStr("playguard/notices/week", ui::fmt_duration(week.total_s)), detail,
             open_label("activity"), []() {
                 config::get().summary_seen = ui::today_date();
                 ui::save_config();
                 clear("week");
                 open_tab(ui::tab::activity);
-            });
+            }, notice_rules::week_print(cfg.summary_seen, ui::today_date()));
     } else {
         clear("week");
     }
     // The console only warning at the limit, and the limit passed on
     // several of the last 7 days.
-    const int over = notice_logic::over_limit_days(pt, *stats);
+    const int over = notice_rules::over_limit_days(pt, *stats);
     toggle(over >= 2, "over_limit", Level::Info, aurore::getStr("playguard/notices/over_limit", over),
            "playguard/notices/over_limit_detail"_i18n, open_label("play_timer"),
-           []() { open_tab(ui::tab::play_timer); });
+           []() { open_tab(ui::tab::play_timer); }, std::to_string(over));
 }
 }   // namespace
+
+void start()
+{
+    static const char* const TABS[] = { "dashboard", "play_timer", "activity", "security", "history", "console", "boreale", "preferences", "about" };
+    static const int POSITIONS[] = { ui::tab::dashboard, ui::tab::play_timer, ui::tab::activity, ui::tab::security, ui::tab::history,
+                                     ui::tab::console, ui::tab::boreale, ui::tab::preferences, ui::tab::about };
+    notices::Setup setup;
+    setup.rules = notice_rules::table();
+    // Each tab counts its own entries to do on a badge: where to look, without opening the list.
+    for (size_t i = 0; i < std::size(TABS); i++) setup.tabs.push_back({ POSITIONS[i], TABS[i] });
+    // Preferences › Notifications: the system's news, the play summaries, the reminders.
+    setup.kind_shown = [](const std::string& kind) {
+        const auto& cfg = config::get();
+        if (kind == notice_rules::KIND_SYSTEM) return cfg.notices_system;
+        if (kind == notice_rules::KIND_SUMMARY) return cfg.notices_summary;
+        return kind != notice_rules::KIND_REMINDERS || cfg.notices_reminders;
+    };
+    // Ignoring something to do lowers the protection: the PIN first.
+    setup.may_ignore = []() {
+        if (pin_lock::confirm()) return true;
+        ui::refuse(pin_lock::refusal_text());
+        return false;
+    };
+    setup.refresh = []() {
+        sweep();
+        sys_update_flow::refresh_entries();
+    };
+    notices::start(std::move(setup));
+}
+
+std::string reason_of(const std::vector<std::string>& ids)
+{
+    const std::string id = notices::first_of(ids);
+    return id.empty() ? "" : aurore::getStr("playguard/notices/short/" + id);
+}
 
 void refresh_status(const PctlStatus& s, const PtState& pt, const SysInfo& si, Result accuracy_rc, bool accurate)
 {
@@ -258,16 +336,13 @@ void refresh_status(const PctlStatus& s, const PtState& pt, const SysInfo& si, R
     s_status_known = true;
     ui::SameTime same;   // the date and the weekday of every entry below, read once
 
-    // By topic; the bell lists them in its own order (notice_logic's ranks).
+    // By topic; the bell lists them in its own order (notice_rules' table).
     note_security(s, writable);
     note_timer(pt, accuracy_rc, accurate, writable);
     note_system(si);
     note_agent();
     note_storage();
     note_play_data(pt);
-
-    // An entry ignored 30 days ago counts again (the PIN's, set once per start, too).
-    recheck_acks();
 }
 
 void note_pin_strength(const PctlStatus& s)
@@ -295,7 +370,7 @@ void note_timer_stalled(bool stalled)
            "playguard/play_timer/not_counting"_i18n, open_label("play_timer"), []() { open_tab(ui::tab::play_timer); });
 }
 
-StartScan scan_start(bool others_enabled, const std::string& crash_seen)
+StartScan scan_start(const std::string& crash_seen)
 {
     StartScan out;
     const std::vector<std::string> crashes = log_files::list(paths::crashes_dir(), log_files::CRASH);
@@ -308,9 +383,7 @@ StartScan scan_start(bool others_enabled, const std::string& crash_seen)
             if (paths::read_file(paths::crashes_dir() + "/" + out.newest, text)) out.crash_line = text.substr(0, text.find('\n'));
         }
     }
-    out.others = read_others(others_enabled, aurore::Application::getLocale());
-    aurore::Logger::debug("notices: start-up reading done ({} crash files, newest '{}', {} entries to do elsewhere)",
-                          crashes.size(), out.newest, out.others);
+    aurore::Logger::debug("notices: start-up reading done ({} crash files, newest '{}')", crashes.size(), out.newest);
     return out;
 }
 
@@ -325,10 +398,10 @@ void note_crash(const StartScan& found)
     ui::save_config();
     if (first) return;
     const std::string text = found.crash_line;
-    set("crash", Level::Info, "playguard/notices/crash"_i18n, text, "cadran/notices/send_report"_i18n, []() {
-        dismiss("crash");
+    notices::set("crash", Level::Info, "playguard/notices/crash"_i18n, text, "cadran/notices/send_report"_i18n, []() {
+        notices::dismiss("crash");
         upload_flow::choose();
-    });
+    }, newest);
 }
 
 void note_write(const char* what, bool ok, const std::string& error)
@@ -339,7 +412,7 @@ void note_write(const char* what, bool ok, const std::string& error)
         return;
     }
     const std::string file = std::string(what) == "config" ? "config.json" : std::string(what) + ".json";
-    set(id, Level::Action, "playguard/notices/sd_write"_i18n,
+    notices::set(id, Level::Action, "playguard/notices/sd_write"_i18n,
         aurore::getStr("playguard/notices/sd_write_detail", file) + (error.empty() ? "" : " (" + error + ")"));
 }
 
@@ -367,13 +440,11 @@ void sweep()
     outside_watch::observe(pt);
     refresh_status(s, pt, si, accuracy_rc, accurate);
     note_pin_strength(s);
-    count_others();
 }
 
-void publish(const StartScan& found)
+void sd_written()
 {
-    write_shared_bell();
-    apply_others(found.others);
+    s_free_every.forget();
 }
 
 void open_tab(int position, const std::string& row)
@@ -381,4 +452,4 @@ void open_tab(int position, const std::string& row)
     ui::open_tab(position, row);
 }
 
-}   // namespace notices
+}   // namespace notice_sources

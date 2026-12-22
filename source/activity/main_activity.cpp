@@ -9,7 +9,6 @@
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_modal.hpp>
-#include <aurore/cadran/view/tab_badge.hpp>
 
 #include "action/sidebar_logic.hpp"
 #include "action/clock_check.hpp"
@@ -19,6 +18,7 @@
 #include "action/game_notice.hpp"
 #include "action/hbmenu_lock.hpp"
 #include "action/nintendo_dns.hpp"
+#include "action/notice_sources.hpp"
 #include "action/notices.hpp"
 #include "action/pt_flow.hpp"
 #include "action/rescue.hpp"
@@ -30,7 +30,6 @@
 #include "activity/forwarders_activity.hpp"
 #include "activity/cadran_child_activity.hpp"
 #include "activity/loading_activity.hpp"
-#include "activity/notices_activity.hpp"
 #include "activity/onboarding_activity.hpp"
 #include "app.hpp"
 #include "tab/boreale_hub_tab.hpp"
@@ -39,6 +38,7 @@
 #include "util/config.hpp"
 #include "util/perf.hpp"
 #include "util/pctl_ops_c.hpp"
+#include "view/notice_bell.hpp"
 #include "view/title_state.hpp"
 #include "util/klog.hpp"
 
@@ -249,23 +249,13 @@ void MainActivity::onContentAvailable()
         return true;
     });
 
-    // Y: the notification bell's list, from any tab, its count in the footer.
-    // A tab with its own Ⓨ shows that one instead (the focused view's wins).
+    // Y: the notification bell's list, from any tab, its count in the footer,
+    // and each tab's entries to do on a badge (boreale-kit's NoticeBell). A tab
+    // with its own Ⓨ shows that one instead (the focused view's wins).
     // With − below, the footer's optional keys: left out of it, − first, when
     // a screen's own keys need their room (Aurore, patch 0020).
     aurore::setHintsOptionalOwner(this->getContentView());
-    this->getContentView()->registerAction("playguard/notices/hint"_i18n, aurore::BUTTON_Y, [](aurore::View*) {
-        NoticesActivity::open();
-        return true;
-    });
-#if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-    // The desktop build: the keyboard has no Ⓨ, so the Y key (smoke test). Not in
-    // a browser, where the page presses Ⓨ itself for the Y key (web/README.md).
-    this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_Y), [](aurore::View*) {
-        NoticesActivity::open();
-        return true;
-    });
-#endif
+    this->notice_listener = NoticeBell::attach(this->getContentView());
     // −: the language and the theme, in the footer (also a tap on them in
     // the header, which shows them).
     this->getContentView()->registerAction("playguard/quick/hint"_i18n, aurore::BUTTON_BACK, [](aurore::View*) {
@@ -278,8 +268,6 @@ void MainActivity::onContentAvailable()
         return true;
     });
 #endif
-    this->notice_listener = notices::listen([this]() { this->update_notice_hint(); });
-    this->update_notice_hint();
 
     // Preferences › Start on: that tab rather than Today (first, so the
     // questions below keep the focus they take); the one another Boréale
@@ -322,7 +310,7 @@ void MainActivity::onContentAvailable()
     this->notice_timer.setPeriod(60000);
     this->notice_timer.setCallback([this]() {
         if (!app::in_focus() || !ui::on_top(this)) return;
-        notices::sweep_if_stale();
+        notice_sources::sweep_if_stale();
     });
     this->notice_timer.start();
 
@@ -380,19 +368,18 @@ void MainActivity::start_steps()
     // read on a task of their own (a tenth of a second or more on a cold SD
     // card), the notices set after, on the main thread.
     steps->push_back({ "Start-up: data notices", nullptr, [](std::function<void()> finish) {
-        const bool others_enabled = config::get().notices_others;
         const std::string crash_seen = config::get().crash_seen;
-        ui::in_background("data notices", [finish, others_enabled, crash_seen]() {
+        ui::in_background("data notices", [finish, crash_seen]() {
             const auto start = std::chrono::steady_clock::now();
             struct Read
             {
                 data_notice::Scan data;
-                notices::StartScan bell;
+                notice_sources::StartScan bell;
                 bool rescue_restart = false;
             };
             auto read = std::make_shared<Read>();
             read->data   = data_notice::scan();
-            read->bell   = notices::scan_start(others_enabled, crash_seen);
+            read->bell   = notice_sources::scan_start(crash_seen);
             read->rescue_restart = rescue::scan_restart();
             aurore::Logger::debug("start-up: data notices read in {:.1f} ms",
                                   std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
@@ -402,8 +389,8 @@ void MainActivity::start_steps()
                     perf::Timed timed("Start-up: data notices shown");
                     data_notice::at_start(read->data);
                     rollback_flow::note_went_back();
-                    notices::note_crash(read->bell);
-                    notices::publish(read->bell);
+                    notice_sources::note_crash(read->bell);
+                    notices::publish();
                     rescue::at_start(read->rescue_restart);
                 }
                 finish();
@@ -434,7 +421,7 @@ void MainActivity::start_steps()
     } });
     // What the bell shows, read now and every minute after that: Today reads
     // the same every 5 s while it is shown.
-    steps->push_back({ "Start-up: bell", []() { notices::sweep(); } });
+    steps->push_back({ "Start-up: bell", []() { notice_sources::sweep(); } });
 
     auto next = std::make_shared<std::function<void(size_t)>>();
     const auto begun = std::chrono::steady_clock::now();
@@ -477,26 +464,6 @@ MainActivity::~MainActivity()
     notices::unlisten(this->notice_listener);
     if (s_live == this) s_live = nullptr;
     if (aurore::getHintsOptionalOwner() == this->getContentView()) aurore::setHintsOptionalOwner(nullptr);
-}
-
-void MainActivity::update_notice_hint()
-{
-    const int n = notices::bell_count();
-    this->getContentView()->updateActionHint(aurore::BUTTON_Y, n > 0 ? aurore::getStr("playguard/notices/hint_count", n)
-                                                                    : "playguard/notices/hint"_i18n);
-    aurore::Application::getGlobalHintsUpdateEvent()->fire();
-    // Each tab counts its own entries to do (notice_logic::tab_of), on a
-    // badge by its name: where to look, without opening the list.
-    auto* frame   = this->getView("main_tabs");
-    auto* sidebar = frame ? dynamic_cast<aurore::Sidebar*>(frame->getView("aurore/tab_frame/sidebar")) : nullptr;
-    if (!sidebar) return;
-    static const std::pair<int, const char*> TABS[] = {
-        { ui::tab::dashboard, "dashboard" }, { ui::tab::play_timer, "play_timer" }, { ui::tab::activity, "activity" },
-        { ui::tab::security, "security" },   { ui::tab::history, "history" },       { ui::tab::console, "console" },
-        { ui::tab::boreale, "boreale" }, { ui::tab::preferences, "preferences" }, { ui::tab::about, "about" },
-    };
-    for (const auto& t : TABS)
-        if (TabBadge* badge = TabBadge::of(sidebar->getItem(t.first))) badge->set_count(notices::tab_count(t.second));
 }
 
 void MainActivity::open_tab(int position, const std::string& row)

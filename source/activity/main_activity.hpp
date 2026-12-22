@@ -64,7 +64,6 @@ class MainActivity : public aurore::Activity
     // entries are to do; the state behind it read again every minute.
     aurore::RepeatingTimer notice_timer;
     int notice_listener = 0;
-    void update_notice_hint();
 
     // The checks of start-up, one per frame once the screen is drawn.
     void start_steps();
