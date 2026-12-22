@@ -460,6 +460,15 @@
             "own_note": "O do console",
             "note": "Só o PlayGuard mostra esta imagem. O menu HOME, os forwarders e o Acesso remoto mantêm o ícone original.",
             "save_err": "Não foi possível salvar a imagem no cartão SD."
+        },
+        "sessions": {
+            "title": "Sessões",
+            "by_weekday": "Por dia da semana",
+            "weekday_legend": "O tempo jogado em cada dia, todas as semanas juntas",
+            "latest": "Últimas sessões",
+            "loading": "Lendo o registro de jogo do console… {} %",
+            "none": "Nenhuma sessão deste jogo no registro do console.",
+            "note": "Segundo o registro de jogo do console, que começa aqui: {}. Com o tempo, o console apaga as entradas mais antigas, então as sessões podem somar menos que o tempo total. Uma pausa de menos de 5 minutos continua na sessão."
         }
     },
     "library": {

@@ -3,8 +3,10 @@
 // first and last play, its age rating (and whether the level in force blocks
 // it), and the all-time play time of each user account (read in the
 // background when the screen opens: a few requests for this game only), with
-// the time no account holds. Its name can be changed for PlayGuard's screens
-// (action/game_rename), its picture too (action/game_cover), and a homebrew says who plays it, and asks
+// the time no account holds. Its sessions have a screen of their own
+// (activity/game_sessions_activity). Its name can be changed for PlayGuard's
+// screens (action/game_rename), its picture too (action/game_cover), and a
+// homebrew says who plays it, and asks
 // (action/homebrews).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
@@ -13,6 +15,7 @@
 #include <memory>
 #include <vector>
 
+#include "action/play_data.hpp"
 #include "util/activity_history.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "view/play_days.hpp"
@@ -23,13 +26,13 @@ class GameActivity : public aurore::Activity
     CONTENT_FROM_XML_RES("activity/game.xml");
 
     // `stats` is the Activity tab's read (for the weekday names and whether
-    // the 7-day figures are meaningful); `icon` may be empty. `every_account`:
-    // `game` holds every account's figures (the time no account holds can be
-    // told), not one account's.
+    // the 7-day figures are meaningful); `icon` may be empty. `account`: whose
+    // figures `game` holds, "" every account's (the time no account holds can
+    // then be told).
     // `history`: the dated archive's figures for the same accounts (the months
     // and what imports gave), null until it was read.
     GameActivity(GameStat game, std::shared_ptr<const PlayStats> stats, std::vector<unsigned char> icon,
-                 bool every_account, std::shared_ptr<const activity_history::History> history = nullptr);
+                 play_data::Key account, std::shared_ptr<const activity_history::History> history = nullptr);
 
     void onContentAvailable() override;
     ~GameActivity() override;
@@ -51,6 +54,7 @@ class GameActivity : public aurore::Activity
     std::shared_ptr<const PlayStats> stats;
     std::shared_ptr<const activity_history::History> history;
     std::vector<unsigned char> icon_bytes;
+    play_data::Key account;
     bool every_account;
     bool no_account = false;   // the console has no account's figure for it
     std::vector<AccountPlay> by_account;
@@ -77,6 +81,7 @@ class GameActivity : public aurore::Activity
     AURORE_BIND(aurore::DetailCell, launches, "ga_launches");
     AURORE_BIND(aurore::DetailCell, first,    "ga_first");
     AURORE_BIND(aurore::DetailCell, last,     "ga_last");
+    AURORE_BIND(aurore::DetailCell, sessions, "ga_sessions");
     AURORE_BIND(aurore::DetailCell, rating,   "ga_rating");
     AURORE_BIND(aurore::Header,     months_header, "ga_months_header");
     AURORE_BIND(aurore::Box,        months,   "ga_months");
