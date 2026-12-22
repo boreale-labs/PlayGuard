@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "core/gamecheck.h"
 #include "util/activity_history.hpp"
 #include "util/pctl_ops_c.hpp"
 
@@ -58,20 +59,26 @@ void unlisten(int id);
 // Calls every listener now, as at the end of a read.
 void notify();
 
-// A title's name: its own, a system program's (the HOME menu, the Album …:
+// A title's name, as every screen says it: the one a parent chose
+// (action/game_rename), else own_name().
+std::string game_name(const GameStat& g);
+// Its name without that choice: its own, a system program's (the HOME menu, the Album …:
 // util/system_titles), the one recorded for a forwarder deleted since
 // (action/title_names), "PlayGuard" for its own forwarder, "Homebrew (<title
 // ID>)" for another homebrew, or
 // "Deleted game (<title ID>)" for a game with none.
-std::string game_name(const GameStat& g);
+std::string own_name(const GameStat& g);
 // A system program's name, translated; "" for any other title ID.
 std::string system_name(u64 app_id);
 // What an installed title without a name is called, from its 16-digit ID: a
 // system program's name, a forwarder's recorded one, "Homebrew (<ID>)", else
 // "Unknown game (<ID>)".
 std::string unnamed(const std::string& id);
+// An installed title's name: the one a parent chose, its own, else unnamed().
+std::string installed_name(const GameFacts& g);
 // The title's own name, a system program's or the one recorded; "" when none
-// is known (names.txt, which the agent reads).
+// is known (names.txt, which the agent reads, and the dated archive: never
+// the one a parent chose).
 std::string known_name(const GameStat& g);
 
 // The console's user accounts, read once per run (acc:u0 is quick).

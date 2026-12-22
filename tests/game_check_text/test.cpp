@@ -40,7 +40,8 @@ GameFacts fine(u64 id, const char* name, const char* version = "")
 game_check_text::Words words()
 {
     game_check_text::Words w;
-    w.unnamed = [](const std::string& id) { return "Game " + id; };
+    // 0x99: a game the parent gave a name to.
+    w.name = [](const GameFacts& g) { return g.app_id == 0x99 ? "Mine" : g.name[0] ? std::string(g.name) : "Game " + title_id::text(g.app_id); };
     w.version = [](const std::string& v) { return "v" + v; };
     w.problem = [](const GameFacts&, GameIssue issue) { return std::string(game_check_text::issue_key(issue)); };
     w.list_title = "To install again";
@@ -134,7 +135,9 @@ static void test_list()
     const u32 hos = MAKEHOSVERSION(20, 0, 0);
     // An unnamed game: its ID.
     GameFacts unnamed = fine(0x1A, "");
-    CHECK(game_name(unnamed, w.unnamed) == "Game 000000000000001A" && game_name(fine(1, "Zelda"), w.unnamed) == "Zelda");
+    CHECK(listed_name(unnamed, w) == "Game 000000000000001A" && listed_name(fine(1, "Fine"), w) == "Fine");
+    // One given another name: its own beside it, when it has one.
+    CHECK(listed_name(fine(0x99, "Fine"), w) == "Mine (Fine)" && listed_name(fine(0x99, ""), w) == "Mine");
 
     // Fine, archived (to install again), its name and icon unread (to check),
     // corrupt (to install again).

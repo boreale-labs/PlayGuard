@@ -447,6 +447,11 @@
             "note": "All of its time, past and to come, then counts in that account's activity. The time limits and the console's data do not change.",
             "none": "No homebrew played without an account.",
             "err_newer": "This choice was saved by a newer version. Update PlayGuard to change it."
+        },
+        "rename": {
+            "prompt": "Name shown in PlayGuard",
+            "restore": "Restore the original name",
+            "note": "Only PlayGuard shows this name. The HOME menu, the console's data and Remote access keep the original one."
         }
     },
     "library": {

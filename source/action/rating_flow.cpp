@@ -5,7 +5,6 @@
 #include <memory>
 #include <vector>
 
-#include "action/game_check_text.hpp"
 #include "action/game_scan.hpp"
 #include "action/play_data.hpp"
 #include "action/rating_logic.hpp"
@@ -87,7 +86,7 @@ void show_blocked(const PctlStatus& st, int age)
     }
     std::vector<std::string> names, ratings;
     for (const GameFacts* g : b.games) {
-        names.push_back(game_check_text::game_name(*g, play_data::unnamed));
+        names.push_back(play_data::installed_name(*g));
         ratings.push_back(game_rating(st, *g));
     }
     ui::pick(aurore::getStr("playguard/restrictions/blocked_title", org, age), names, 0, [](int) {}, false, ratings);

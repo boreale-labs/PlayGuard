@@ -22,12 +22,15 @@
 namespace homebrew_view
 {
 
-// Which titles are the same homebrew: same name, whatever the case and the
-// spaces around and between its words. A title with no name stays alone.
+// Which titles are the same homebrew: same name (the one a parent chose, else
+// its own), whatever the case and the spaces around and between its words. A
+// title with no name stays alone.
 struct Groups
 {
     std::map<uint64_t, uint64_t>    into;      // each homebrew -> the one it is shown as
-    std::map<std::string, uint64_t> by_name;   // a name, as same_name() writes it -> the same
+    // A name, as same_name() writes it -> the same. The own name of a renamed
+    // one too, unless another homebrew has it: its next forwarder has it again.
+    std::map<std::string, uint64_t> by_name;
 
     // What `id` is shown as: itself when it is no homebrew, or alone.
     uint64_t shown_as(uint64_t id) const;
@@ -38,9 +41,11 @@ struct Groups
 std::string same_name(const std::string& name);
 
 // The groups of `all` (every account's read). `is_homebrew` and `name_of` say
-// what each title is; the most played of a group is the one it is shown as.
+// what each title is, `chosen` the name a parent gave it ("" none); the most
+// played of a group is the one it is shown as.
 Groups group(const PlayStats& all, const std::function<bool(const GameStat&)>& is_homebrew,
-             const std::function<std::string(const GameStat&)>& name_of);
+             const std::function<std::string(const GameStat&)>& name_of,
+             const std::function<std::string(const GameStat&)>& chosen = nullptr);
 
 // `base` as shown, into `out` (another PlayStats: 60 KB, never on the stack).
 // `owned`: the titles given to its account (none for every

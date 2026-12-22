@@ -162,7 +162,7 @@
  "f_timer_title": "Play-time limit",
  "f_timer_text": "The same every day or one per day, a weekly limit, a bedtime alarm, eye-care pauses, profiles, extra time or no more play today in one press, “{{app:console_lock/title}}” in one switch.",
  "f_activity_title": "Activity",
- "f_activity_text": "Time per game and per account, charts, export to CSV, JSON, XLSX or PDF.",
+ "f_activity_text": "Time per game and per account, charts, your own name for a game, export to CSV, JSON, XLSX or PDF.",
  "f_restrictions_title": "Restrictions and PIN",
  "f_restrictions_text": "Restriction level, age rating, PIN, temporary unlock, protected HOME-menu forwarders.",
  "f_console_title": "Console",

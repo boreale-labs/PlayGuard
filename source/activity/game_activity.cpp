@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "action/game_rename.hpp"
 #include "action/homebrews.hpp"
 #include "action/play_data.hpp"
 #include "action/rating_flow.hpp"
@@ -33,7 +34,7 @@ void GameActivity::onContentAvailable()
     const std::string na = "cadran/common/unavailable"_i18n;
     const GameStat& g = this->game;
 
-    name->setText(play_data::game_name(g));
+    this->show_name();
     if (!this->icon_bytes.empty()) icon->setImageFromMem(this->icon_bytes.data(), (int)this->icon_bytes.size());
     else ui::set_visible(icon.getView(), false);
 
@@ -114,7 +115,7 @@ void GameActivity::show_owner()
     const bool shown = play_data::accounts().size() > 1 && (this->no_account || !who.empty());
     klog::debug("game", "who plays it: {} (no account's figure {})", !shown ? "not asked" : who.empty() ? "nobody" : "an account", this->no_account);
     owner->setDetailText(ui::opens(homebrews::account_name(who)));
-    ui::set_visible(owner_box.getView(), shown);
+    ui::set_visible(owner.getView(), shown);
     if (!shown || this->owner_ready) return;
     this->owner_ready = true;
     this->listener    = play_data::listen([this]() {
@@ -125,7 +126,36 @@ void GameActivity::show_owner()
         homebrews::choose(id, play_data::game_name(this->game));
         return true;
     });
-    if (ui::on_top(this)) aurore::Application::giveFocus(owner);
+}
+
+// Its name, and the lines that change it: a title of the console's own keeps
+// its own.
+void GameActivity::show_name()
+{
+    const std::string shown = play_data::game_name(this->game), own = game_rename::original(this->game);
+    const bool renamed = shown != own && !game_rename::chosen(this->game.app_id, play_data::known_name(this->game)).empty();
+    klog::debug("game", "name shown: {}", renamed ? "the one chosen" : "its own");
+    name->setText(shown);
+    restore->setDetailText(own);
+    ui::set_visible_all({ { rename.getView(), game_rename::can_rename(this->game.app_id) },
+                          { restore.getView(), renamed }, { rename_note.getView(), renamed } });
+    if (this->rename_ready) return;
+    this->rename_ready = true;
+    rename_note->setSingleLine(false);
+    rename->setDetailText(ui::opens(""));
+    rename->registerClickAction([this](aurore::View*) {
+        klog::debug("game", "tap: rename");
+        game_rename::ask(this->game, ui::guarded(this->alive, [this]() { this->show_name(); }));
+        return true;
+    });
+    restore->registerClickAction([this](aurore::View*) {
+        klog::debug("game", "tap: original name");
+        // Next frame: the line whose action runs now goes away.
+        aurore::sync(ui::guarded(this->alive, [this]() {
+            game_rename::restore(this->game, ui::guarded(this->alive, [this]() { this->show_name(); }));
+        }));
+        return true;
+    });
 }
 
 GameActivity::~GameActivity()

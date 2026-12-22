@@ -209,7 +209,7 @@
         "profile_action_edit": "編輯上限…",
         "profile_action_rename": "重新命名…",
         "profile_edit_title": "設定檔：{}",
-        "section_reliability": "Reliability",
+        "section_reliability": "可靠性",
         "section_bedtime": "就寢時間",
         "bedtime_reset": "可再次遊玩的時間",
         "bedtime_note": "適用於每一天，或依星期設定。到就寢時間時，主機會顯示鬧鐘，也可能中斷軟體（見「時間到時」），直到可以再次遊玩。PlayGuard 會檢查主機是否回報新的時間，否則會還原先前的設定。",
@@ -447,6 +447,11 @@
             "note": "分配後，它過去和以後的全部時長都會計入該帳號的活動紀錄。時間限制和主機資料不會改變。",
             "none": "沒有無帳號的Homebrew紀錄。",
             "err_newer": "此選擇由較新的版本儲存。請更新PlayGuard後再修改。"
+        },
+        "rename": {
+            "prompt": "在PlayGuard中顯示的名稱",
+            "restore": "恢復原名稱",
+            "note": "只有PlayGuard顯示此名稱。HOME選單、主機資料和遠端存取仍使用原名稱。"
         }
     },
     "library": {
