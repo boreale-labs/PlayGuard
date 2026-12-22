@@ -293,6 +293,7 @@ void ActivityTab::rebuild()
     const size_t given_to_none = homebrews::without_account();
     ui::set_visible(homebrews.getView(), given_to_none > 0 || !homebrews::list().empty());
     homebrews->setDetailText(given_to_none ? ui::opens(aurore::getStr("playguard/activity/homebrew/without", (int)given_to_none)) : ui::opens());
+    atlas->setOn(config::get().atlas_covers, false);   // a restored backup may have changed it
     if (!data) {
         klog::verbose("tab", "activity: rebuild with nothing read yet (reading {})", reading);
         // Nothing read for this account yet: no figures, not the previous ones.

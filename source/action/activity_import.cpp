@@ -18,6 +18,7 @@
 #include "action/play_journal_flow.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_archive.hpp"
+#include "util/carried_play.hpp"
 #include "util/file_limit.hpp"
 #include "util/paths.hpp"
 
@@ -202,6 +203,17 @@ void list_batches()
         auto rows = std::make_shared<std::vector<activity_log::Row>>();
         activity_archive::load_all(archive_dir(), rows.get());
         auto bs = std::make_shared<std::vector<activity_archive::Batch>>(activity_archive::batches(*rows));
+        // A full backup's may also hold time from before the dated history.
+        for (const carried_play::Row& r : carried_play::load(paths::nand_dir()).rows) {
+            auto b = std::find_if(bs->begin(), bs->end(), [&](const auto& one) { return one.source == r.source; });
+            if (b == bs->end()) {
+                bs->push_back({});
+                b = bs->end() - 1;
+                b->source = r.source;
+            }
+            b->rows++;
+            if (r.account.empty()) b->seconds += r.seconds;   // the accounts' are part of it
+        }
         if (ui::quitting()) return;
         aurore::sync([bs]() {
             if (bs->empty()) {
@@ -211,8 +223,9 @@ void list_batches()
             std::vector<std::string> labels, details;
             for (const auto& b : *bs) {
                 labels.push_back(batch_file(b.source) + " · " + batch_date(b.source));
-                details.push_back(aurore::getStr("playguard/activity/import_batch", (int)b.rows, b.first, b.last,
-                                                 ui::fmt_duration(b.seconds)));
+                details.push_back(b.first.empty() ? ui::fmt_duration(b.seconds)
+                                                  : aurore::getStr("playguard/activity/import_batch", (int)b.rows, b.first, b.last,
+                                                                   ui::fmt_duration(b.seconds)));
             }
             ui::pick("playguard/activity/import_batches"_i18n, labels, 0,
                      [bs](int i) {
@@ -222,7 +235,16 @@ void list_batches()
                              "playguard/activity/import_remove"_i18n, [source]() {
                                  ui::in_background("activity batch removal", [source]() {
                                      size_t removed = 0;
-                                     const activity_archive::Outcome out = activity_archive::remove_batch(archive_dir(), source, &removed);
+                                     activity_archive::Outcome out = activity_archive::remove_batch(archive_dir(), source, &removed);
+                                     carried_play::Carried carried = carried_play::load(paths::nand_dir());
+                                     if (const size_t gone = carried_play::remove(carried, source)) {
+                                         std::string error;
+                                         if (carried_play::save(paths::nand_dir(), carried, &error)) removed += gone;
+                                         else {
+                                             out.refused++;
+                                             if (out.error.empty()) out.error = error;
+                                         }
+                                     }
                                      aurore::sync([out, removed]() {
                                          play_data::reload_history();
                                          if (removed) play_journal_flow::read_again();   // the console's own days it stood in for

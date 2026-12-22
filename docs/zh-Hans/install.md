@@ -32,6 +32,7 @@
 
 - **`config.json`** — 偏好设置（语言、主题、NTP 服务器、*用PIN保护PlayGuard* 等）；所有键见 [config.md](../config.md)（英文）。如果无法读取，它会被保留为 `config.json.bad`（之前的一份保留为 `.bad.1`），设置恢复为默认值；PlayGuard 会在启动时提示一次
 - **`profiles/`** — 已保存的游戏时间限制配置
+- **`full_backups/`** — 完整备份（*历史记录 › 完整备份*），每份一个 `.zip`，以及恢复前保留的最近三个状态（`before_restore_…`）
 - **`exports/`** — 游玩记录的导出文件
 - **`nand/<system>/`** — 属于某一个系统的文件，每个系统都有自己的家长控制：`sysmmc/` 对应 sysMMC，`emummc/` 对应 emuMMC。其中：`history.json` 是更改历史（最近 500 条，包括主机拒绝的更改；无法读取时会保留为 `history.json.bad`，之前的一份保留为 `.bad.1`，而不是被覆盖，PlayGuard 会提示一次；回退版本后，由较新版本的 PlayGuard 写入的文件会保持原样，PlayGuard 会在通知中说明）；`state.json` 记录 *阻止所有游戏*、加时、待重新启用的锁定和系统版本选择需要记住的内容（[config.md](../config.md#state-kept-between-launches)，英文）；`forwarders.json` 是 PlayGuard 创建的转发器（无法读取时保留为 `forwarders.json.bad`，绝不覆盖；存在但读不出来的文件，包括 `link.conf`、`sync.conf`、`agent.conf` 或 Homebrew 菜单的配置，会保持原样，更改会被拒绝，而不是用默认值替换）；`watch.json` 记录 PlayGuard 上次看到的主机状态，用来发现在它之外发生的更改（[config.md](../config.md#watchjson)，英文；删除它没有影响）；`backups/` 是设置备份（从不包含 PIN）；`cache/` 是最近读取的游玩记录（所有用户，以及查看过的每个用户），下次启动时立即显示，同时重新读取记录。这些文件夹出现之前的版本留下的文件，会归入 PlayGuard 首次启动的那个系统
 - **`cache/`** — 游戏图标（`icons/`，最多 16 MB，主机语言更改时清空），所有系统共用，这样每次启动时不必重新读取每个游戏的名称和图标；Atmosphère、hekate、sys-patch 和系统版本的版本说明（`sys_notes.json`，用于 *主机*），以及 PlayGuard 自己的版本说明（用于 *关于*）；在开发者模式下，还有 *安装其他构建* 的列表（`dev_builds.json`）

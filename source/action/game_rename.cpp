@@ -134,6 +134,14 @@ unsigned version()
     return s_version;
 }
 
+void reload()
+{
+    klog::debug("names", "chosen names to be read again");
+    s_names = {};
+    s_loaded = false;
+    s_version++;
+}
+
 bool can_rename(uint64_t id)
 {
     return id && play_data::system_name(id).empty();

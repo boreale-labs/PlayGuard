@@ -236,6 +236,11 @@ static const std::vector<Profile>& cached()
     return g_cache;
 }
 
+void reload()
+{
+    g_cache_valid = false;
+}
+
 size_t count()
 {
     return cached().size();

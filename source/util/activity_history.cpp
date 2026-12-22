@@ -62,6 +62,7 @@ void add_totals(Totals& to, const Totals& from)
     to.year_s += from.year_s;
     to.imported_s += from.imported_s;
     to.year_imported_s += from.year_imported_s;
+    to.carried_s += from.carried_s;
 }
 }   // namespace
 
@@ -71,7 +72,7 @@ bool is_import(const std::string& source)
 }
 
 History build(const std::vector<activity_log::Row>& archive, const std::string& account, const date::Ymd& today,
-              const Homebrews& homebrews)
+              const Homebrews& homebrews, const std::vector<carried_play::Row>& carried)
 {
     History h;
     h.account = account;
@@ -126,6 +127,28 @@ History build(const std::vector<activity_log::Row>& archive, const std::string& 
         }
     }
 
+    // The time carried from an earlier console: a figure of its own per game.
+    std::map<std::string, Cell> brought;
+    for (const carried_play::Row& r : carried) {
+        const bool owned = !account.empty() && homebrews.owned.count(r.title_id);
+        if (!account.empty() && !owned && r.account != account) continue;
+        std::string& key = shown[r.title_id];
+        if (key.empty()) key = homebrews.shown_as ? homebrews.shown_as(r.title_id, r.name) : r.title_id;
+        Game& g = games[key];
+        if (g.title_id.empty()) g.title_id = key;
+        if (g.name.empty()) g.name = r.name;
+        Cell& c = brought[r.title_id];
+        if ((account.empty() || owned) && r.account.empty()) {
+            c.has_all = true;
+            c.all += r.seconds;
+        } else c.each += r.seconds;
+    }
+    for (const auto& [id, c] : brought) {
+        const uint64_t s = c.has_all ? c.all : c.each;
+        games[shown[id]].totals.carried_s += s;
+        h.totals.carried_s += s;
+    }
+
     // A game known by its name only joins the most played game of that name
     // that has a title ID (an import's row for a game also read here).
     std::map<std::string, std::string> titled;   // name -> key of the most played titled game
@@ -148,7 +171,7 @@ History build(const std::vector<activity_log::Row>& archive, const std::string& 
     }
 
     for (auto& [key, g] : games) {
-        if (g.totals.seconds == 0) continue;
+        if (g.totals.seconds == 0 && g.totals.carried_s == 0) continue;
         sort_months(g.months);
         h.games.push_back(std::move(g));
     }

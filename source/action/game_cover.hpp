@@ -37,6 +37,9 @@ Bytes read(const Source& source);
 
 // Raised by every change: an icon drawn before may be out of date.
 unsigned version();
+// The files on the SD card changed (a full backup restored): read again.
+void reload();
+
 // An icon changed otherwise (its cover from Atlas): version() raised, the
 // screens told.
 void redraw();

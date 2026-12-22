@@ -30,6 +30,9 @@ size_t count();
 // "Restore a backup…": list of the backups → summary → confirmation → write.
 void choose_and_restore(std::function<void()> refresh);
 
+// The same for a backup already read (a full backup's: action/full_backup_flow).
+void restore(const backup::Snapshot& s, std::function<void()> refresh);
+
 // Before "Delete all parental controls": saves a backup, then runs `next`.
 // If the backup cannot be made, asks whether to go on without one.
 void backup_then(std::function<void()> next);

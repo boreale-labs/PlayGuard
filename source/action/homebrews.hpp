@@ -45,6 +45,8 @@ std::string published_since();
 const std::map<uint64_t, play_data::Key>& given();
 // Raised by every give() and every new name (action/game_rename): what play_data::shown() made before is out of date.
 unsigned version();
+// The file on the SD card changed (a full backup restored): read again.
+void reload();
 
 // A homebrew to give, or given: its figures, every account together.
 struct Item

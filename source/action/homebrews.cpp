@@ -183,6 +183,14 @@ unsigned version()
     return s_version + game_rename::version();
 }
 
+void reload()
+{
+    klog::debug("homebrew", "owners to be read again");
+    s_owners = {};
+    s_loaded = false;
+    s_version++;
+}
+
 std::vector<Item> list()
 {
     std::vector<Item> out;

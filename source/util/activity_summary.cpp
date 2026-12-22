@@ -22,6 +22,10 @@ activity_history::Totals figures(const GameStat& g, const Extra* x)
 {
     return x && x->history ? x->history->figures(g.app_id, g.name) : activity_history::Totals();
 }
+
+// What the console's own total lacks: the imports' days, and the time carried
+// from an earlier console.
+uint64_t brought(const activity_history::Totals& t) { return t.imported_s + t.carried_s; }
 }   // namespace
 
 Extra make_extra(const PlayStats& s, const activity_history::History* history)
@@ -48,7 +52,7 @@ uint64_t value(const GameStat& g, int period, const Extra* x)
         case Month: return g.month_s;
         case Year:  return x && x->history ? figures(g, x).year_s + g.today_s : 0;
         case History: return x && x->history ? figures(g, x).seconds + g.today_s : 0;
-        default:    return (g.totals_ok ? g.total_s : 0) + figures(g, x).imported_s;
+        default:    return (g.totals_ok ? g.total_s : 0) + brought(figures(g, x));
     }
 }
 
@@ -56,8 +60,8 @@ uint64_t imported(const GameStat& g, int period, const Extra* x)
 {
     switch (period) {
         case Year:    return figures(g, x).year_imported_s;
-        case History:
-        case AllTime: return figures(g, x).imported_s;
+        case History: return figures(g, x).imported_s;
+        case AllTime: return brought(figures(g, x));
         default:      return 0;
     }
 }

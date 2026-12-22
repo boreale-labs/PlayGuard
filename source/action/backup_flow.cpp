@@ -209,6 +209,8 @@ void offer_forwarders(const backup::Snapshot& s, bool put_back)
     });
 }
 
+}   // namespace
+
 void restore(const backup::Snapshot& s, std::function<void()> refresh)
 {
     if (ui::refuse_read_only()) return;
@@ -256,6 +258,8 @@ void restore(const backup::Snapshot& s, std::function<void()> refresh)
     partial_restore_flow::run(std::move(req));
 }
 
+namespace
+{
 backup_logic::Listing s_listing;   // the backups on the SD card
 
 std::string save_snapshot(std::string* error)

@@ -55,6 +55,8 @@ bool find_same_file(const std::string& name, const std::string& except_file, Pro
 // header can call it on every refresh without reading the SD card.
 std::string match(const uint16_t days[7]);
 size_t      count();   // same cache
+// The folder changed (a full backup restored): listed again.
+void        reload();
 
 // A display name: printable characters only (no control characters, no '/'
 // or '\\'), spaces trimmed, at most MAX_NAME characters. Invalid UTF-8 is

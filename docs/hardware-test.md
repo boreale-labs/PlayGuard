@@ -64,6 +64,9 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ *History › Tries this week*: the refusals of section 2, by day.
 - ☐ *History › Save a backup* with forwarders made: the file (`config/playguard/backups/`) has a `forwarders` part.
 - ☐ A forwarder deleted in System Settings, the backup restored: PlayGuard offers to put it back; once put back, it is on the HOME menu, protected as it was.
+- ☐ *History › Full backup › Save everything in one file*: a `.zip` in `config/playguard/full_backups/`, which opens on a computer and holds neither the PIN nor a token.
+- ☐ That file restored on the same console: nothing to change. With `config/playguard/nand/` renamed first (as after a lost SD card), the homebrews' accounts, the names, the pictures and the play history come back, and *All time* matches the console's own figures.
+- ☐ That file restored on another console: PlayGuard asks which account is which, asks for the PIN, and *Activity › Import* takes the play history away in one go.
 
 ## Afterwards
 
