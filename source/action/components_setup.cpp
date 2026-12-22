@@ -20,7 +20,7 @@
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
 
-#include "agent_ipc.h"
+#include "sync/agent_ipc.h"
 
 using namespace aurore::literals;
 
