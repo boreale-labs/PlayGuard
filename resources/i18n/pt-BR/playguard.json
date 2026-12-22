@@ -1598,7 +1598,7 @@
         "none": "Não definido",
         "section_console": "Este console",
         "id": "ID do console",
-        "id_body": "O ID do console no broker: {}. Os tópicos dele começam com {}. É aleatório, criado uma vez, e nunca é o número de série.",
+        "id_body": "O ID do console no broker: {}. Os tópicos dele começam com {}. O próprio console o cria, e ele nunca é o número de série.",
         "policy": "Ordens recebidas",
         "policies": {
             "ask": "Perguntar no console",

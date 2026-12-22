@@ -16,7 +16,6 @@
 #include "action/sys_update_flow.hpp"
 #include "action/title_names.hpp"
 #include "app.hpp"
-#include "core/console_author.h"
 #include "core/console_info.h"
 #include "sync/sync_games.h"
 #include "sync/sync_state.h"
@@ -259,7 +258,7 @@ std::string games_doc(const PlayStats& stats, uint64_t ts)
 // Atmosphère's PRODINFO backup of this console when blanked), which the
 // agent publishes too (sync_files::set_serial, nro_state.txt). `device`: the
 // console as it read it, for the discovery.
-std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, SyncDevice* device)
+std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, const char* id_source, SyncDevice* device)
 {
     static ConsoleSpace sd{ -1, -1 }, nand{ -1, -1 };
     static std::string hekate;
@@ -281,27 +280,10 @@ std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, Syn
     console_live_read(&live);
     sync_device_of(&si, &live, device);
     const std::string version = app::version();
-    // The id the agent goes by, made from the NAND (bl_console_id.h): the
-    // author id is read once, a failed read is tried again at the next document.
-    static uint8_t author[CONSOLE_AUTHOR_SIZE];
-    static bool author_ok = false;
-    static unsigned author_fails = 0;
-    if (!author_ok) {
-        unsigned rc = 0;
-        author_ok = console_author_read(author, &rc);
-        if (!author_ok) {
-            ++author_fails;
-            if (author_fails == 1) aurore::Logger::warning("sync: the author id cannot be read (set:sys, rc 0x{:X}): the stored console id stays", rc);
-            else aurore::Logger::debug("sync: the author id cannot be read (rc 0x{:X}, try {})", rc, author_fails);
-        }
-    }
-    SyncConf named = conf;   // link.conf keeps its id: only the document says the NAND's
-    const std::string id_source = sync_files::apply_console_id(named, author_ok ? author : nullptr);
     char former_device[SYNC_ID_LEN + 1];
-    sync_conf_id_to_device(named.former_console_id, named.emummc, former_device);
-    aurore::Logger::verbose("sync: console id from {}, {}", id_source, named.former_console_id[0] ? "a former one published" : "no former one");
+    sync_conf_id_to_device(conf.former_console_id, conf.emummc, former_device);
     SyncSystem s{ ts, &si, &live, &sd, &nand, hekate.c_str(), version.c_str(), nullptr,
-                  serial.empty() ? nullptr : serial.c_str(), &named, nullptr, nullptr, nullptr, id_source.c_str(), former_device };
+                  serial.empty() ? nullptr : serial.c_str(), &conf, nullptr, nullptr, nullptr, id_source, former_device };
     return doc_buffer::build_sized("system doc", 4096, DOC_LIMIT, [&](char* out, size_t cap) { return sync_system_build(&s, out, cap); });
 }
 

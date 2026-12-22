@@ -30,6 +30,7 @@
 #include "action/sync_agent.hpp"
 #include "action/sync_docs.hpp"
 #include "action/sync_icons.hpp"
+#include "action/sync_id.hpp"
 #include "action/title_names.hpp"
 #include "action/sync_orders.hpp"
 #include "action/sync_worker.hpp"
@@ -88,6 +89,7 @@ constexpr size_t AGENT_REPORT_LINES = 20;   // the agent's last lines in a repor
 constexpr size_t WATCHDOG_REPORT_LINES = 6;  // its watchdog's, from the SD card
 constexpr auto PROBE_EVERY = std::chrono::seconds(5);
 constexpr auto INTEGRATION_EVERY = std::chrono::seconds(30);
+constexpr auto ID_EVERY = std::chrono::seconds(30);   // the console id not read yet: tried again
 constexpr auto SPACE_EVERY = std::chrono::minutes(5);
 constexpr size_t GAMES_MAX = 64 * 1024;   // the agent's slot (AGENT_DOC_LARGE): the most played that fit
 
@@ -95,7 +97,10 @@ constexpr size_t GAMES_MAX = 64 * 1024;   // the agent's slot (AGENT_DOC_LARGE):
 
 std::shared_ptr<Shared> s_shared;
 std::thread s_worker;
-SyncConf s_conf{};
+SyncConf s_conf{};   // as the files say it: what is saved
+SyncConf s_link{};   // s_conf under the id the console goes by: what is published, never saved
+const char* s_id_source = "none";
+Clock::time_point s_id_tried{};
 bool s_started = false;
 aurore::RepeatingTimer* s_timer = nullptr;
 int s_listen = 0;
@@ -120,7 +125,20 @@ bool running()
 
 bool wanted()
 {
-    return s_conf.enabled && !sync_conf_problem(&s_conf);
+    return s_conf.enabled && !sync_conf_problem(&s_link);
+}
+
+// s_link from s_conf: the console's id as the agent works it out, or the one
+// the agent said it goes by while it holds the link. True when the id changed.
+bool refresh_link()
+{
+    const SyncConf was = s_link;
+    s_link = s_conf;
+    s_id_source = sync_id::resolve(s_link);
+    s_id_tried = Clock::now();
+    if ((A().active || A().refused) && sync_files::follow_agent_id(s_link, A().hello.console_id))
+        klog::debug("link", "the agent goes by another console id: PlayGuard uses the agent's");
+    return std::strcmp(was.console_id, s_link.console_id) != 0;
 }
 
 // The link is up: the agent's, or PlayGuard's own session.
@@ -266,7 +284,7 @@ void build_state()
     s.local_min = dated ? today.hour * 60 + today.minute : 0;
     s.clock_accurate_ok = accurate_ok;
     s.clock_accurate = accurate;
-    s.conf = &s_conf;
+    s.conf = &s_link;
     s.sys = &si;
     char nickname[0x80];
     console_nickname_read(nickname);
@@ -344,7 +362,7 @@ void build_state()
         return;
     }
     SyncDevice device;
-    const std::string system = sync_docs::system_doc(si, posix, s_conf, &device);
+    const std::string system = sync_docs::system_doc(si, posix, s_link, s_id_source, &device);
     std::lock_guard<std::mutex> lk(s_shared->m);
     s_shared->state = doc;
     s_shared->system = system;
@@ -495,6 +513,8 @@ void pump()
         // and the old tree once cleared.
         s_conf.ha_discovery = conf.ha_discovery;
         std::memcpy(s_conf.legacy_prefix, conf.legacy_prefix, sizeof(s_conf.legacy_prefix));
+        s_link.ha_discovery = s_conf.ha_discovery;
+        std::memcpy(s_link.legacy_prefix, s_conf.legacy_prefix, sizeof(s_link.legacy_prefix));
         const SyncConf c = s_conf;
         ui::write_later("sync.conf", [c]() {
             std::string error;
@@ -549,6 +569,9 @@ void agent_tick()
 void tick()
 {
     const auto now = Clock::now();
+    // The NAND could not be read: once it is, PlayGuard's own session moves to
+    // the id made from it.
+    if (s_conf.enabled && !A().active && !sync_id::settled() && now - s_id_tried >= ID_EVERY && refresh_link()) apply_conf();
     // The agent started or stopped (Console › Optional modules, a crash): the
     // link follows.
     if (!A().hold && wanted() && !A().active && now - A().last_probe >= PROBE_EVERY) {
@@ -558,7 +581,7 @@ void tick()
     if (A().active) agent_tick();
     if (!running()) return;
     pump();
-    sync_icons::step(s_conf, online());
+    sync_icons::step(s_link, online());
     if (!app::in_focus()) return;
     if (s_dirty || now - s_last_state >= std::chrono::seconds(s_conf.poll_s)) {
         s_dirty = false;
@@ -575,9 +598,10 @@ void tick()
 
 void launch()
 {
+    refresh_link();   // an agent that held the link is gone: its id no longer counts
     auto sh = std::make_shared<Shared>();
     sh->pump = pump;
-    sh->conf = s_conf;
+    sh->conf = s_link;
     sh->read_only = app::read_only();
     // What the first discovery needs, before the worker connects.
     const auto list = profiles::list();
@@ -591,7 +615,7 @@ void launch()
     console_live_read(&live);
     sync_device_of(&si, &live, &sh->device);
     try {
-        s_worker = std::thread(sync_worker::run, sh, s_conf, app::version());
+        s_worker = std::thread(sync_worker::run, sh, s_link, app::version());
     } catch (const std::system_error& e) {
         aurore::Logger::error("sync: no thread for the remote link ({})", e.what());
         return;
@@ -661,11 +685,13 @@ bool agent_join()
         // Another protocol: the agent keeps the link to itself (Console ›
         // Optional modules updates it).
         A().refused = true;
+        refresh_link();
         aurore::Logger::warning("sync: the agent {} speaks protocol {}, PlayGuard {}", A().hello.version, r.protocol,
                               AGENT_PROTOCOL);
         return true;
     }
     A().active = true;
+    refresh_link();
     A().fg = -1;
     A().status = AgentStatus{};
     A().state_at = {};
@@ -705,7 +731,7 @@ void apply_conf()
         return;
     }
     std::lock_guard<std::mutex> lk(s_shared->m);
-    s_shared->conf = s_conf;
+    s_shared->conf = s_link;
     s_shared->reconf = true;
     s_shared->read_only = app::read_only();
     wake(*s_shared);
@@ -717,6 +743,7 @@ void start()
     if (s_started) return;
     s_started = true;
     s_conf = sync_files::load();
+    refresh_link();
     // The agent session ends: the orders held for it are dropped, and an answer
     // from before never reaches the next session.
     sync_agent::set_on_leave([]() {
@@ -749,6 +776,7 @@ void reload()
 {
     const SyncConf was = s_conf;
     s_conf = sync_files::load();
+    refresh_link();
     s_dirty = true;
     if (s_started) apply_conf();
     // What is published again goes out at once.
@@ -830,11 +858,23 @@ void hold(bool on)
     A().hold = on;
 }
 
+std::string device_id()
+{
+    SyncConf c = s_link;
+    if (!s_started) {
+        c = sync_files::load();
+        sync_id::resolve(c);
+    }
+    char id[SYNC_ID_LEN + 1];
+    sync_conf_device_id(&c, id);
+    return id;
+}
+
 Status status()
 {
     Status st;
     st.enabled = s_conf.enabled;
-    st.ready = s_conf.enabled && !sync_conf_problem(&s_conf);
+    st.ready = wanted();
     st.running = running();
     st.agent = A().active;
     st.agent_refused = A().refused;

@@ -55,6 +55,13 @@ bool ensure_id(SyncConf& c, const uint8_t random[4]);
 // not be read: the stored id stays. Never saved: link.conf keeps what it had
 // (the agent's rule). Returns the source ("nand", "stored" or "none").
 const char* apply_console_id(SyncConf& c, const uint8_t* author);
+// While the agent holds the link, its id is the one on the broker: `device` is
+// what its Hello said (the device id, sync_conf_device_id's). When `c`, after
+// apply_console_id(), goes by another one (an agent from before the NAND's id,
+// or one of the two could not read the NAND), it takes the agent's, with no
+// former id: nothing moved. "" (its link was off) or not an id: `c` stays.
+// True when it changed.
+bool follow_agent_id(SyncConf& c, const char* device);
 
 // The agent's own settings (agent.conf): the two network checks, on unless the
 // file says 0, and the time server. The agent reads the file again when its

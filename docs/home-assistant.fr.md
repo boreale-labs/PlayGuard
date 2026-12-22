@@ -377,6 +377,10 @@ identifiant aléatoire garde la forme de ses topics ; l'identifiant qu'elle avai
 est publié dans `identity.former_id` du document système, pour que l'intégration
 rattache la console qu'elle connaissait. `link.conf` n'est pas réécrit. Si
 l'identifiant de la console est illisible, celui qui est stocké sert.
+PlayGuard et l'agent utilisent le même identifiant, celui qu'affiche *Accès à
+distance*. À la première ouverture de PlayGuard après le changement, il renvoie
+les icônes des jeux sous le nouvel identifiant et efface ce que le broker
+gardait sous l'ancien, sauf son `offline`. Rien n'est retiré de Home Assistant.
 
 ## Sous le capot
 

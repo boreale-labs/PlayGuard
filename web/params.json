@@ -33,6 +33,7 @@
   {"name": "battery", "live": true, "group": "console", "type": "bool"},
   {"name": "boot_choice", "group": "console", "type": "select", "options": ["", "a"]},
   {"name": "model", "group": "console", "type": "number", "min": 0, "panel": false},
+  {"name": "author", "group": "console", "type": "text", "panel": false},
   {"name": "battery_pct", "group": "console", "type": "text", "panel": false},
   {"name": "network", "group": "console", "type": "select", "options": ["", "ethernet", "none"], "panel": false},
   {"name": "modules", "group": "console", "type": "text", "panel": false},

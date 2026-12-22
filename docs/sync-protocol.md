@@ -12,7 +12,9 @@ integration. The design and its reasons are in
 
 Conventions: `<id>` is the console id (8 lowercase hex characters, made from the
 console's NAND (a secret the console made at setup, never the serial number), so a reinstall keeps it;
-the random one `link.conf` held before is published as `former_id` in the system document). `sync.conf` is shared by every
+the random one `link.conf` held before is published as `former_id` in the system document). PlayGuard and the agent
+work it out the same way, for every topic, document and icon; when they differ (an older agent, a read that failed),
+PlayGuard uses the id the agent says in its `Hello`. `link.conf` is never rewritten with it. `sync.conf` is shared by every
 system on the SD card, and a sysMMC and an emuMMC each have their own parental
 controls: on an emuMMC, `<id>` is the console id with its first digit's top
 bit flipped (`5a0c3e11` becomes `da0c3e11`), so the two are two devices, each
@@ -373,13 +375,24 @@ nor go through `pg:agent`; a connection that fails is tried again 5 minutes
 later. Each icon is sent once: what was sent, and to which broker, host,
 port and `<prefix>/<id>` (a hash), is kept in `nand/<system>/sync/icons.txt`,
 so a new run sends only the new games, and a new broker or console id gets
-them all again. A game no longer installed nor in the play log has its icon
+them all again (those under the console's former id, or an earlier version's
+topics, are cleared there). A game no longer installed nor in the play log has its icon
 cleared (an empty retained message), and so does every one when
 `publish_icons` is turned off; nothing is cleared before the installed games
 were checked once. *Sync now* on the console sends them all again (an icon
 the broker lost, a game whose update changed its icon). A broker whose
 maximum packet size (5.0) is smaller than an icon does not get it; that one
 is not tried again.
+
+**What is left under the former id** is cleared once over the same connection
+(empty retained messages), so that Home Assistant does not offer the console a
+second time: the `system`, `capabilities`, `notices` and `integration`
+documents, PlayGuard's own with its finished days, and the orders. Its
+`availability` stays, `offline`, for a Home Assistant entry that has not
+followed the console yet; so do another homebrew's topics and the MQTT
+discovery's device. `icons.txt` then says `former=<hash>`. Nothing is cleared
+while `availability` says `online` there: the SD card was copied to a second
+console, which still uses that id.
 
 **The agent publishes one icon itself:** the game played, when the broker
 does not have it yet (neither `icons.txt` nor its own `agent_icons.txt`

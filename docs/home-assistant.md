@@ -350,6 +350,10 @@ console set up with a random id keeps its topics' form; the id it had is
 published as `identity.former_id` in the system document, so that the
 integration can attach the console it already knew. `link.conf` is not
 rewritten. If the console's id cannot be read, the stored one is used.
+PlayGuard and the agent use the same id, which *Remote access* shows. The
+first time PlayGuard is opened after the change, it sends the games' icons
+again under the new id and clears what the broker kept under the old one,
+but for its `offline`. Nothing is removed from Home Assistant.
 
 ## Under the hood
 

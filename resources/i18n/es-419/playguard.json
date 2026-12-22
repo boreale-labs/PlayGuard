@@ -1598,7 +1598,7 @@
         "none": "Sin definir",
         "section_console": "Esta consola",
         "id": "ID de la consola",
-        "id_body": "El identificador de la consola en el broker: {}. Sus temas empiezan con {}. Es aleatorio, se crea una vez y nunca es el número de serie.",
+        "id_body": "El identificador de la consola en el broker: {}. Sus temas empiezan con {}. Lo crea la propia consola y nunca es el número de serie.",
         "policy": "Órdenes recibidas",
         "policies": {
             "ask": "Preguntar en la consola",

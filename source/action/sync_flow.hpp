@@ -69,6 +69,9 @@ struct Status
     uint64_t    agent_quiet_ms = 0;      // since the agent's link last ran a turn (its status says)
 };
 Status status();
+// The id this system goes by on the broker (topics, Home Assistant's device):
+// the agent's while it holds the link. "" when there is none yet.
+std::string device_id();
 
 // The worker's last lines (newest last), for the Sync screen's log.
 std::vector<std::string> log_lines();

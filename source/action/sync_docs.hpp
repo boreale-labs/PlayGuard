@@ -27,6 +27,7 @@ std::string names_doc(const PlayStats& stats, uint64_t ts);
 std::string week_doc(const PlayStats& stats, const LocalTime& today, uint64_t ts);
 std::string games_doc(const PlayStats& stats, uint64_t ts);
 // The console read now; `device`: the console as read, for the discovery.
-std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, SyncDevice* device);
+// `conf` holds the id the console goes by (sync_id::resolve, which said `id_source`).
+std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, const char* id_source, SyncDevice* device);
 
 }   // namespace sync_docs

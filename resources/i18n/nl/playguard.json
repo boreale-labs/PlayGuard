@@ -1598,7 +1598,7 @@
         "none": "Niet ingesteld",
         "section_console": "Deze console",
         "id": "Console-ID",
-        "id_body": "De id van de console op de broker: {}. De topics beginnen met {}. De id is willekeurig, één keer aangemaakt en nooit het serienummer.",
+        "id_body": "De id van de console op de broker: {}. De topics beginnen met {}. De console maakt de id zelf aan; het is nooit het serienummer.",
         "policy": "Ontvangen opdrachten",
         "policies": {
             "ask": "Vragen op de console",

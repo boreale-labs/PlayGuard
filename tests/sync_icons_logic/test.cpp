@@ -1,5 +1,7 @@
 // Host tests for source/action/sync_icons_logic.cpp: which games' icons the
 // remote link publishes, what is left to send or clear, and icons.txt.
+#include <algorithm>
+
 #include "check.h"
 
 #include "action/sync_icons_logic.hpp"
@@ -132,11 +134,50 @@ static void test_merge()
     CHECK(!merge(sent, Sent{}, t));
 }
 
+// The console goes by another id than link.conf's: where the icons were, and
+// what else is left there.
+static void test_former()
+{
+    const std::string id = "a1b2c3d4", former = "0badc0de";
+    using Bases = std::vector<std::string>;
+    CHECK(old_bases("boreale", "playguard", id, former) == Bases({ "boreale/0badc0de", "playguard/0badc0de", "playguard/a1b2c3d4" }));
+    CHECK(old_bases("boreale", "playguard", id, "") == Bases({ "playguard/a1b2c3d4" }));   // only the tree changed
+    CHECK(old_bases("playguard", "playguard", id, "").empty());
+    CHECK(old_bases("playguard", "playguard", id, former) == Bases({ "playguard/0badc0de" }));
+
+    // 1.4.0's icons.txt, then this version under the NAND's id: every icon again, the old ones cleared.
+    const std::string was = target_of("broker.lan", 1883, "boreale/0badc0de"), now = target_of("broker.lan", 1883, "boreale/a1b2c3d4");
+    Sent sent = parse("target=" + was + "\n0000000000000001=40000\n0000000000000002=0\n");
+    const Plan p = plan({ 1, 2, 3 }, sent, now, was);
+    CHECK(p.send == std::vector<uint64_t>({ 1, 2, 3 }) && p.clear_old == std::vector<uint64_t>({ 1 }));
+
+    // The tree cleared is remembered, across the icons' move too.
+    CHECK(sent.former.empty() && text(sent).find("former=") == std::string::npos);
+    sent.former = was;
+    record(sent, now, 1, 40000, false);
+    const Sent back = parse(text(sent));
+    CHECK(back.target == now && back.former == was && back.icons.size() == 1);
+
+    const std::vector<std::string> topics = former_topics("boreale/0badc0de", false, { "limit_mon" }, { "2026-10-07" });
+    const auto has = [&](const std::string& t) { return std::find(topics.begin(), topics.end(), t) != topics.end(); };
+    CHECK(has("boreale/0badc0de/system") && has("boreale/0badc0de/playguard/state") && has("boreale/0badc0de/capabilities"));
+    CHECK(has("boreale/0badc0de/playguard/limit_mon/set") && has("boreale/0badc0de/playguard/activity/2026-10-07"));
+    // Home Assistant's entry not moved yet reads "offline" there; the rest is not PlayGuard's.
+    for (const std::string& t : topics) {
+        CHECK(!t.ends_with("/availability") && t.find("/icon/") == std::string::npos && t.find("playshelf") == std::string::npos);
+        CHECK(t.starts_with("boreale/0badc0de/"));
+    }
+    const std::vector<std::string> flat = former_topics("playguard/0badc0de", true, { "limit_mon" }, {});
+    CHECK(std::find(flat.begin(), flat.end(), "playguard/0badc0de/state") != flat.end());
+    CHECK(std::find(flat.begin(), flat.end(), "playguard/0badc0de/limit_mon/set") != flat.end());
+}
+
 int main()
 {
     test_wanted();
     test_plan();
     test_file();
     test_merge();
+    test_former();
     return CHECK_DONE("sync_icons_logic: all tests passed");
 }
