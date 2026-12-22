@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 dbe5760f150d -->
+<!-- translated from docs/troubleshooting.md, sha256 2a2b5242466d -->
 # Dépannage
 
 Reprendre la main sur une console bloquée, les problèmes courants, signaler un bug, et le mode développeur. Retour au [README](../../README.md).
@@ -25,7 +25,7 @@ Le module doit suivre la version de PlayGuard : à chaque mise à jour de PlayGu
 
 ### Menu homebrew verrouillé
 
-*Security › Forwarders › Verrouiller le menu homebrew* empêche l'album et un jeu lancé avec R d'ouvrir le menu homebrew. Si le forwarder de PlayGuard et le menu protégé ont tous deux disparu (supprimés dans les Paramètres, ou sur l'autre système : le verrou est sur la carte SD, lu par sysMMC comme par emuMMC) :
+*Sécurité › Forwarders › Verrouiller le menu homebrew* empêche l'album et un jeu lancé avec R d'ouvrir le menu homebrew. Si le forwarder de PlayGuard et le menu protégé ont tous deux disparu (supprimés dans les Paramètres, ou sur l'autre système : le verrou est sur la carte SD, lu par sysMMC comme par emuMMC) :
 
 - **Depuis un ordinateur :** supprimez `atmosphere/config/override_config.ini` sur la carte SD (ou remettez `config/playguard/override_config.ini.backup`, le fichier d'origine), puis redémarrez la console.
 - **Avec le sysmodule de récupération installé** (facultatif) : déposez un fichier vide `config/playguard/RESCUE` sur la carte SD et redémarrez ; le sysmodule lève le verrou au démarrage, et PlayGuard le signale à l'ouverture suivante. Une mise à jour d'Atmosphère depuis le verrouillage le lève de la même façon.
@@ -76,15 +76,15 @@ La console fait tourner un firmware plus récent que le plus récent testé : Pl
 
 ### Un forwarder protégé affiche l'erreur 2347-0100
 
-Sa porte (`config/playguard/gate-….nro`) n'est plus le fichier avec lequel le forwarder a été fait : elle a été modifiée ou remplacée sur la carte SD, et le forwarder ne la lance pas. Ouvrez PlayGuard depuis son propre forwarder : il réécrit la porte au démarrage ; *Security › Forwarders › Tout réinstaller* refait chaque forwarder avec elle.
+Sa porte (`config/playguard/gate-….nro`) n'est plus le fichier avec lequel le forwarder a été fait : elle a été modifiée ou remplacée sur la carte SD, et le forwarder ne la lance pas. Ouvrez PlayGuard depuis son propre forwarder : il réécrit la porte au démarrage ; *Sécurité › Forwarders › Tout réinstaller* refait chaque forwarder avec elle.
 
 ### Un forwarder protégé se ferme aussitôt (« une erreur est survenue »)
 
-Avant tout écran de PlayGuard, sans code d'erreur (le rapport d'Atmosphère dans `atmosphere/crash_reports/` nomme le module `forwarder`, résultat `2000-0000`) : il a été fait par un PlayGuard dont la porte était construite sans ses ressources, que le chargeur du forwarder refusait. Mettez PlayGuard à jour, puis refaites-le : la cloche et *Security › Forwarders* le proposent pour chaque forwarder fait avec un ancien chargeur.
+Avant tout écran de PlayGuard, sans code d'erreur (le rapport d'Atmosphère dans `atmosphere/crash_reports/` nomme le module `forwarder`, résultat `2000-0000`) : il a été fait par un PlayGuard dont la porte était construite sans ses ressources, que le chargeur du forwarder refusait. Mettez PlayGuard à jour, puis refaites-le : la cloche et *Sécurité › Forwarders* le proposent pour chaque forwarder fait avec un ancien chargeur.
 
 ### Un forwarder protégé reste sur l'écran de sa porte après le PIN
 
-Le PIN accepté, l'écran avec l'icône du homebrew reste et plus rien ne se passe : sa porte dessinait cet écran avec un seul tampon, et attendait sans fin de pouvoir dessiner le suivant. Mettez PlayGuard à jour, puis refaites-le : la cloche et *Security › Forwarders* le proposent pour chaque forwarder fait avec une ancienne porte.
+Le PIN accepté, l'écran avec l'icône du homebrew reste et plus rien ne se passe : sa porte dessinait cet écran avec un seul tampon, et attendait sans fin de pouvoir dessiner le suivant. Mettez PlayGuard à jour, puis refaites-le : la cloche et *Sécurité › Forwarders* le proposent pour chaque forwarder fait avec une ancienne porte.
 
 ### Un forwarder affiche « Le logiciel n'a pas pu être démarré »
 
@@ -93,7 +93,7 @@ La console a refusé de le lancer : une vérification de signature est toujours 
 - **Des fichiers sigpatches à côté de sys-patch.** Des fichiers `.ips` dans `atmosphere/kip_patches/fs_patches`, `loader_patches` ou `atmosphere/exefs_patches/es_patches` alors que sys-patch tourne : deux outils patchent les mêmes vérifications, la cause que les fils sys-patch et sigpatches de GBAtemp citent le plus. *Console › Patchs de jeux* le signale, et Ⓐ y met ces fichiers de côté (déplacés dans `config/playguard/sigpatches-aside/`, jamais supprimés ; le `bootloader/patches.ini` de hekate reste). Redémarrez la console.
 - **Un motif que sys-patch n'a pas appliqué.** Les forwarders ont besoin de ses patchs fs et loader, de chaque motif qu'il prévoit pour ce firmware (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), pas seulement d'un par module. *À propos › Aide et diagnostic › Exporter un rapport de diagnostic* indique, sur sa ligne `game patches`, la version de sys-patch et chaque motif non appliqué ; `sd:/config/sys-patch/log.ini` contient la même chose. Vérifiez que `config/sys-patch/config.ini` patche ce système (`patch_emummc=1` sur emuMMC) et n'en désactive aucun ; selon le mainteneur de sys-patch, la 23.0.x ne demande pas de version plus récente que la 1.6.2.3.
 - **Pas de redémarrage depuis le changement de patchs.** sys-patch patche au démarrage.
-- **Un forwarder fait par un PlayGuard plus ancien.** La cloche et *Security › Forwarders* proposent de refaire ceux construits avec un ancien chargeur.
+- **Un forwarder fait par un PlayGuard plus ancien.** La cloche et *Sécurité › Forwarders* proposent de refaire ceux construits avec un ancien chargeur.
 
 ### La cloche ou un onglet affiche une pastille orange
 
@@ -133,7 +133,7 @@ Tout est dans `sd:/config/playguard/logs/`, en texte brut qu'un ordinateur ouvre
   Les fichiers de plantage écrits pendant que PlayGuard tourne se terminent par les 80 dernières lignes journalisées avant le plantage.
 - `reports/`, `uploads/`, `play_timer/` — les rapports enregistrés, les liens des rapports envoyés en ligne, l'enregistrement du temps de jeu.
 
-*À propos › Développeur* règle combien de rapports, de fichiers de plantage, de journaux de session et de liens sont gardés (chaque dossier de son côté ; le plus récent reste toujours).
+*Préférences › Journaux* règle combien de rapports, de fichiers de plantage, de journaux de session et de liens sont gardés (chaque dossier de son côté ; le plus récent reste toujours).
 
 ## Mode développeur (examiner un nouveau firmware)
 

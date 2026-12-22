@@ -132,7 +132,7 @@ Everything is in `sd:/config/playguard/logs/`, plain text a computer opens:
   The crash files caught while PlayGuard runs end with the last 80 lines logged before the crash.
 - `reports/`, `uploads/`, `play_timer/` — the saved reports, the links of the reports sent online, the play-timer recording.
 
-*About › Developer* sets how many reports, crash files, session logs and links are kept (each folder on its own; the newest always stays).
+*Preferences › Logs* sets how many reports, crash files, session logs and links are kept (each folder on its own; the newest always stays).
 
 ## Developer mode (investigating a new firmware)
 
