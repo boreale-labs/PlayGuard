@@ -207,7 +207,8 @@ pages; no framework, nothing to install but that.
   no tracker on a preview.
 - **The screenshots**: `tools/site_screenshots.mjs <simulator> <out-dir>
   [version]` (Node and Playwright) runs the web simulator in a headless
-  Chromium and saves each screen of the home page's gallery in each language,
+  Chromium and saves each screen of the home page's gallery, and the three of
+  the tour's "new" scene (`branding/tour.html`), in each language,
   `<out-dir>/<language>/<screen>.webp`, on the desktop smoke test's console
   (8 October 2026, 16:00 UTC; the focus without its glow). `SITE_SCREENSHOTS=<out-dir>`
   tells `build_site.py` to use them, on the home page and in the

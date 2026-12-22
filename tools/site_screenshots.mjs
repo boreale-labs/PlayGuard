@@ -28,7 +28,8 @@ const TOP = 'ArrowUp to the top';
 // its own, on its tab, the focus moved into the page (the open sidebar covers
 // the page's left side), then the keys to it. Never one tab after the other
 // down the sidebar: a press too many there and every screen that follows is
-// its neighbour (1.4.0's gallery).
+// its neighbour (1.4.0's gallery). params: the simulator's (web/params.json);
+// agent: the Boréale agent on its SD card (tools/readme_screenshots.py's agent()).
 const RUNS = [
   { tab: '', screens: [['dashboard', 'ArrowRight']] },
   // Its week, then Monday edited and raised by 15 minutes (the documentation's
@@ -44,6 +45,16 @@ const RUNS = [
   { tab: 'security', screens: [['security', 'ArrowRight']] },
   { tab: 'console', screens: [['console', 'ArrowRight']] },
   { tab: 'preferences', screens: [['preferences', 'ArrowRight']] },
+  // The tour's "new" scene (branding/tour.html), not in the gallery: the Weekly
+  // limit set to 10 h, Eye-care pauses every 45 min (a timer that only warns,
+  // the agent installed), Activity's Whole history. The last key of the
+  // first one changes nothing but the toast, once it goes: the wait for it.
+  { tab: 'play_timer', screens: [['week_budget', 'ArrowRight', TOP, ...Array(4).fill('ArrowDown'), 'Enter', 'Enter',
+    ...Array(4).fill('ArrowDown'), 'Enter', 'ArrowRight', 'Enter', 'ArrowUp']] },
+  { tab: 'play_timer', params: { alarm_only: '1' }, agent: true, screens: [['breaks', 'ArrowRight', TOP,
+    ...Array(9).fill('ArrowDown'), 'Enter', 'Enter', 'ArrowDown', 'ArrowDown', 'Enter']] },
+  { tab: 'activity', screens: [['activity_history', ...Array(6).fill('ArrowRight'), 'ArrowLeft', 'ArrowLeft', 'Enter',
+    TOP, ...Array(5).fill('ArrowDown'), 'Enter']] },
 ];
 const THEMES = (process.env.SITE_SCREENSHOT_THEMES || 'dark').split(',').filter(Boolean);
 const file = (name, theme) => `${name}${theme === 'dark' ? '-dark' : ''}.webp`;
@@ -120,7 +131,7 @@ async function still(page) {
 // One start of PlayGuard in `lang` and its screens. A browser of its own:
 // SwiftShader's WebGL can crash one (its GPU process), which then opens no
 // page; it takes nothing else along.
-async function run(lang, theme, { tab, screens }) {
+async function run(lang, theme, { tab, params = {}, agent, screens }) {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
     // WebGL 2 without a GPU; and no proxy for a page served from this machine.
@@ -132,7 +143,7 @@ async function run(lang, theme, { tab, screens }) {
     // The footer's clock follows the browser's: from the smoke test's 16:00 too.
     await page.clock.install({ time: new Date(NOW * 1000) });
     await page.clock.resume();
-    const query = new URLSearchParams({ lang, theme, still_focus: '1', now: String(NOW) });
+    const query = new URLSearchParams({ lang, theme, still_focus: '1', now: String(NOW), ...params });
     if (tab) query.set('tab', tab);
     if (version) query.set('version', `${version}:`);
     await page.goto(`${base}?${query}`);
@@ -147,6 +158,15 @@ async function run(lang, theme, { tab, screens }) {
       throw new Error(`${lang}/${theme}: PlayGuard did not start`);
     }
     await sleep(1000);
+    if (agent) {
+      await page.evaluate(() => {
+        const { FS } = window.Module;
+        const contents = '/playguard_data/sd/atmosphere/contents/4200000000504741';
+        FS.mkdirTree(`${contents}/flags`);
+        FS.writeFile(`${contents}/exefs.nsp`, `PFS0${'made-up agent'.repeat(64)}`);
+        FS.writeFile(`${contents}/version.txt`, 'version=9.9.9\n');
+      });
+    }
     await page.focus('#canvas');
     for (const [name, ...keys] of screens) {
       // A busy machine can miss a press: each one must change the screen
