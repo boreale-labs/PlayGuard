@@ -315,6 +315,7 @@ jobs:
           check "Web simulator's page logic (web/sim_logic.js)" node --test tests/web_page/*.test.js
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
           check "Release page (the image of the screens that changed)" python3 tools/test_release_page.py
+          check "boreale.dev's capture of a release (its pull request)" python3 tools/test_boreale_shot.py
           check "Recovery sysmodule's manifest" python3 tools/test_rescue_manifest.py
           check "Agent carried in the .nro" python3 tools/test_carry_agent.py
           check "Python tools compile" python3 -m py_compile tools/*.py

@@ -22,6 +22,12 @@ on:
         type: choice
         options: [ auto, all ]
         default: auto
+      # Given by the release-screens job below: once the screenshots are
+      # taken, boreale.dev's capture is made from them (the boreale-shot job).
+      release:
+        description: "The release (v1.5.0) the screenshots are of, with `all`: taken from its simulator, its capture offered to boreale.dev; empty: main's"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -37,9 +43,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-26.04
-    # Taking every screenshot in both themes and rendering the tours (a
-    # release, or by hand): about three hours, four languages at a time,
-    # 38 minutes each four (2026-10-24: 120 minutes stopped it at 8 of 15).
+    # Taking every screenshot and rendering the tours (a release, or by hand):
+    # hours, four languages at a time (2026-10-24, in both themes: 38 minutes
+    # each four, 120 minutes stopped it at 8 of 15).
     timeout-minutes: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && 30 || 300 }}
     outputs:
       release: ${{ steps.what.outputs.release }}
@@ -68,8 +74,8 @@ jobs:
       #   main's last site was built from: the app, its resources, the
       #   simulator, this workflow.
       #   Otherwise main's, its smoke test's screens with it.
-      # - The website's screenshots (both themes, every language, about three
-      #   hours) and the tours and preview images made from them: taken by
+      # - The website's screenshots (every language, hours) and the tours and
+      #   preview images made from them: taken by
       #   hand (`all`); otherwise main's published ones, in seconds. A release
       #   (main, its version changed: the header's badge) is published first
       #   with main's, in minutes, then this workflow runs again with `all`
@@ -281,8 +287,8 @@ jobs:
             echo "SITE_BASE=/${pages#*://*/}${PR:+pr-$PR/}"
             echo "SITE_NOINDEX=${PR:+1}"
           } | tee -a "$GITHUB_ENV"
-      # The website's screenshots, each screen in each language and in both
-      # themes (tools/site_screenshots.mjs), from the simulator just built in
+      # The website's screenshots, each screen in each language, in the site's
+      # dark theme (tools/site_screenshots.mjs), from the simulator just built in
       # the Chromium the step above installed; the preview image of each
       # language (tools/site_social.mjs) and the home page's tour in each
       # language but English (tools/render_tour.mjs) made from them. For a
@@ -290,16 +296,56 @@ jobs:
       # of Playwright goes into the site.
       - name: The screenshots, preview images and tours in each language
         if: env.TAKE_SCREENS == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RELEASE: ${{ inputs.release }}
         run: |
+          # A release's are of the app as published: from the simulator
+          # attached to it (pages.yml), whatever main has since. Just after a
+          # release it may not be there yet: the one just built, then.
+          simulator=build-web/simulator
+          version=$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')
+          if [ -n "$RELEASE" ]; then
+            version=${RELEASE#v}
+            if gh release download "$RELEASE" -R "$REPO" -p playguard-simulator.zip -D "$RUNNER_TEMP/release"; then
+              unzip -q "$RUNNER_TEMP/release/playguard-simulator.zip" -d "$RUNNER_TEMP/release/simulator"
+              simulator="$RUNNER_TEMP/release/simulator"
+            else
+              echo "::warning::$RELEASE has no simulator attached: its screenshots are of the one built from main"
+            fi
+          fi
+          echo "The screenshots: $version, from $simulator" >> "$GITHUB_STEP_SUMMARY"
           npm install --no-save --no-package-lock --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION" \
             || { echo "::warning::playwright@$PLAYWRIGHT_VERSION is not on npm (PyPI has it): its minor's newest npm patch instead"; \
                  npm install --no-save --no-package-lock --no-audit --no-fund "playwright@~${PLAYWRIGHT_VERSION%.*}.0"; }
           npx playwright install chromium
           sudo apt-get install -y -q --no-install-recommends ffmpeg
-          version=$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')
-          SITE_SCREENSHOT_JOBS="$(nproc)" node tools/site_screenshots.mjs build-web/simulator shots "$version"
+          SITE_SCREENSHOT_JOBS="$(nproc)" node tools/site_screenshots.mjs "$simulator" shots "$version"
           node tools/site_social.mjs shots
           TOUR_JOBS="$(nproc)" node tools/render_tour.mjs shots
+      # A screenshot of another screen than its name says goes unseen among
+      # 150 (1.4.0's gallery): the English ones against the repository's of
+      # the same name (images/screenshots/, taken for the release), small and
+      # grey, the header and the footer left out. The same screen is under 3 %
+      # apart, another one over 4 %. A warning: a screen can have changed.
+      - name: The English screenshots against the repository's
+        if: env.TAKE_SCREENS == '1'
+        run: |
+          small() { convert "$1" -crop 1280x544+0+96 +repage -colorspace Gray -resize '160x68!' "$2"; }
+          for ref in images/screenshots/*.png; do
+            name=$(basename "$ref" .png)
+            shot="shots/en-US/$name-dark.webp"
+            [ -f "$shot" ] || continue
+            small "$ref" "$RUNNER_TEMP/ref.png"
+            small "$shot" "$RUNNER_TEMP/shot.png"
+            apart=$(compare -metric MAE "$RUNNER_TEMP/ref.png" "$RUNNER_TEMP/shot.png" null: 2>&1 || true)
+            apart=$(sed -E 's/.*\((.*)\).*/\1/' <<< "$apart")
+            echo "$name: $apart"
+            if awk -v a="$apart" 'BEGIN { exit !(a > 0.035) }'; then
+              echo "::warning::$name: the website's screenshot is not images/screenshots/$name.png's screen ($apart apart): look at it"
+            fi
+          done
       - name: Main's screenshots, preview images and tours
         if: env.TAKE_SCREENS != '1'
         env:
@@ -445,7 +491,7 @@ jobs:
 
   # A release's screenshots, tours and preview images, once its site is out
   # (pages.yml publishes this run's as soon as it ends): this workflow again,
-  # by hand's way (`all`, about three hours), which pages.yml publishes in
+  # by hand's way (`all`, hours), which pages.yml publishes in
   # turn. GITHUB_TOKEN may start a workflow_dispatch run. It waits behind
   # this one (main's builds run one at a time) and a push meanwhile does not
   # replace it once it runs; should it fail, *Actions › web › Run workflow*,
@@ -457,11 +503,36 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: write   # the workflow_dispatch run
+      contents: read   # the release's version
     steps:
       - name: Every screenshot of the release, in a run of its own
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          gh workflow run web.yml -R "$REPO" --ref main -f screens=all
+          version=$(gh api "repos/$REPO/contents/.release-please-manifest.json?ref=$GITHUB_SHA" \
+                      -H 'Accept: application/vnd.github.raw+json' | jq -r '.["."]')
+          gh workflow run web.yml -R "$REPO" --ref main -f screens=all -f release="v$version"
           echo "The release's screenshots: a web run with \`all\` started, published once it ends." >> "$GITHUB_STEP_SUMMARY"
+
+  # The release's capture for boreale.dev's home page, out of the screenshots
+  # just taken: boreale-shot.yml opens a pull request there with it. Only in
+  # the run release-screens started (or by hand, the release named). A
+  # workflow of its own, so that its failure does not keep this run's site
+  # from being published (pages.yml takes the runs that succeeded).
+  boreale-shot:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.screens == 'all' && inputs.release != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: write   # the workflow_dispatch run
+    steps:
+      - name: The capture offered to boreale.dev
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          gh workflow run boreale-shot.yml -R "$REPO" --ref main -f release="$RELEASE" -f run="$GITHUB_RUN_ID" -f dry_run=false \
+            || echo "::warning::boreale.dev's capture of $RELEASE was not started: Actions › boreale-shot › Run workflow"

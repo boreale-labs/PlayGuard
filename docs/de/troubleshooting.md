@@ -5,30 +5,30 @@ Wieder Zugang zu einer gesperrten Konsole bekommen, die häufigen Probleme, eine
 
 ## Ausgesperrt?
 
-PlayGuard sieht nur den Jugendschutz des Systems, auf dem es läuft: **emuMMC und sysMMC haben jeweils ihren eigenen** (eine auf der einen entfernte Geheimzahl ist auf der anderen noch da). Starte es auf jeder, die korrigiert werden muss.
+PlayGuard sieht nur den Jugendschutz des Systems, auf dem es läuft: **emuMMC und sysMMC haben jeweils ihren eigenen** (eine auf der einen entfernte Geheimzahl ist auf der anderen noch da). Starten Sie es auf jeder, die korrigiert werden muss.
 
 ### Gebrauchte Konsole
 
-Du kennst die Geheimzahl, aber die Smart-Geräte-App des Vorbesitzers ist noch verknüpft (das Trennen schlägt fehl, oder ein Zurücksetzen auf Werkseinstellungen verlangt dessen Konto).
+Sie kennen die Geheimzahl, aber die Smart-Geräte-App des Vorbesitzers ist noch verknüpft (das Trennen schlägt fehl, oder ein Zurücksetzen auf Werkseinstellungen verlangt dessen Konto).
 
-*Sicherheit › Smart-Geräte-App trennen*, dann, wenn du gar keinen Jugendschutz mehr willst, *Alle Altersbeschränkungen löschen*. Beides funktioniert offline, auf emuMMC wie auf sysMMC.
+*Sicherheit › Smart-Geräte-App trennen*, dann, wenn Sie gar keinen Jugendschutz mehr wollen, *Alle Altersbeschränkungen löschen*. Beides funktioniert offline, auf emuMMC wie auf sysMMC.
 
 ### Geheimzahl vergessen
 
-*Geheimzahl anzeigen* fragt nach der Geheimzahl selbst, kann hier also nicht helfen. Mit installiertem Wiederherstellungs-Sysmodul (siehe unten) legst du eine Datei `RESCUE` ab und startest neu: Der Wiederherstellungsbildschirm legt dann eine neue fest (die alte zeigt er nie). Ohne das Sysmodul fängt *Alle Altersbeschränkungen löschen* von vorn an (vorher wird eine Sicherung der Einstellungen gespeichert; sie enthält nie die Geheimzahl): Ist *PlayGuard mit der Geheimzahl schützen* an (der Standard, *Vor einer Änderung*), stecke die SD-Karte zuerst in einen Computer und setze `"pin_lock"` in `sd:/config/playguard/config.json` auf `"off"`.
+*Geheimzahl anzeigen* fragt nach der Geheimzahl selbst, kann hier also nicht helfen. Mit installiertem Wiederherstellungs-Sysmodul (siehe unten) legen Sie eine Datei `RESCUE` ab und starten neu: Der Wiederherstellungsbildschirm legt dann eine neue fest (die alte zeigt er nie). Ohne das Sysmodul fängt *Alle Altersbeschränkungen löschen* von vorn an (vorher wird eine Sicherung der Einstellungen gespeichert; sie enthält nie die Geheimzahl): Ist *PlayGuard mit der Geheimzahl schützen* an (der Standard, *Vor einer Änderung*), stecken Sie die SD-Karte zuerst in einen Computer und setzen Sie `"pin_lock"` in `sd:/config/playguard/config.json` auf `"off"`.
 
 ### Der Timer sperrt alles (Limit von 0 Minuten) und die Geheimzahl ist vergessen
 
-PlayGuard selbst kann dann nicht starten. Installiere das optionale Wiederherstellungs-Sysmodul **vorher** (*Boréale › Komponenten* oder `playguard-rescue.zip` von Hand); bist du ausgesperrt, lege eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starte die Konsole — es hebt die Sperre der Konsole auf, damit PlayGuard öffnen kann. Siehe [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (auf Englisch).
+PlayGuard selbst kann dann nicht starten. Installieren Sie das optionale Wiederherstellungs-Sysmodul **vorher** (*Boréale › Komponenten* oder `playguard-rescue.zip` von Hand); sind Sie ausgesperrt, legen Sie eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starten Sie die Konsole — es hebt die Sperre der Konsole auf, damit PlayGuard öffnen kann. Siehe [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (auf Englisch).
 
-Das Sysmodul muss der Version von PlayGuard folgen: Entpacke bei jedem Update von PlayGuard die `playguard-rescue.zip` dieser Version erneut (oder *Aktualisieren* in *Boréale › Komponenten*) und starte die Konsole dann neu. Ein älteres Sysmodul hinterlässt einen Bericht, den PlayGuard nicht prüfen kann: Der Wiederherstellungsbildschirm bietet dann nichts an, sagt, dass das Sysmodul älter ist, und ein erneutes `RESCUE` ergibt dasselbe, bis es aktualisiert ist.
+Das Sysmodul muss der Version von PlayGuard folgen: Entpacken Sie bei jedem Update von PlayGuard die `playguard-rescue.zip` dieser Version erneut (oder *Aktualisieren* in *Boréale › Komponenten*) und starten Sie die Konsole dann neu. Ein älteres Sysmodul hinterlässt einen Bericht, den PlayGuard nicht prüfen kann: Der Wiederherstellungsbildschirm bietet dann nichts an, sagt, dass das Sysmodul älter ist, und ein erneutes `RESCUE` ergibt dasselbe, bis es aktualisiert ist.
 
 ### Homebrew-Menü gesperrt
 
 *Sicherheit › Forwarder › Homebrew-Menü sperren* verhindert, dass das Album und ein mit R gestartetes Spiel das Homebrew-Menü öffnen. Wenn der Forwarder von PlayGuard und das geschützte Menü beide weg sind (in den Systemeinstellungen gelöscht, oder auf dem anderen System: Die Sperre liegt auf der SD-Karte und wird von sysMMC und emuMMC gelesen):
 
-- **Von einem Computer aus:** Lösche `atmosphere/config/override_config.ini` auf der SD-Karte (oder lege `config/playguard/override_config.ini.backup` zurück, die Datei, wie sie war) und starte die Konsole dann neu.
-- **Mit installiertem Wiederherstellungs-Sysmodul** (optional): Lege eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starte neu; das Sysmodul hebt die Sperre beim Start auf, und PlayGuard sagt es bei seinem nächsten Start. Ein Update von Atmosphère seit dem Sperren hebt sie auf dieselbe Weise auf.
+- **Von einem Computer aus:** Löschen Sie `atmosphere/config/override_config.ini` auf der SD-Karte (oder legen Sie `config/playguard/override_config.ini.backup` zurück, die Datei, wie sie war) und starten Sie die Konsole dann neu.
+- **Mit installiertem Wiederherstellungs-Sysmodul** (optional): Legen Sie eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starten Sie neu; das Sysmodul hebt die Sperre beim Start auf, und PlayGuard sagt es bei seinem nächsten Start. Ein Update von Atmosphère seit dem Sperren hebt sie auf dieselbe Weise auf.
 
 ### Konsole nicht modifiziert
 
@@ -40,9 +40,9 @@ PlayGuard kann nicht helfen: Es braucht Atmosphère. Der offizielle Weg ist das 
 
 *Heute* sagt *Die Konsole zählt die Spielzeit gerade nicht*, wenn sie sich etwa 90 s lang nicht bewegt hat. Die wahrscheinlichen Ursachen:
 
-- **Die Netzwerkuhr wurde nie gestellt.** *Spielzeit › Netzwerkuhr › Zeitabweichung messen*, dann stelle sie ([Netzwerkuhr](features.md#netzwerkuhr)).
+- **Die Netzwerkuhr wurde nie gestellt.** *Spielzeit › Netzwerkuhr › Zeitabweichung messen*, dann stellen Sie sie ([Netzwerkuhr](features.md#netzwerkuhr)).
 - **Die Uhr wurde zurückgestellt.** Nach einem Sprung zurück hält die Zählung an, bis die Uhr die alte Uhrzeit überschreitet; nichts zu tun.
-- **Ein Limit wurde gerade geschrieben.** Starte ein Spiel für eine Minute, dann prüfe erneut.
+- **Ein Limit wurde gerade geschrieben.** Starten Sie ein Spiel für eine Minute, dann prüfen Sie erneut.
 - **Der Jugendschutz ist vorübergehend aufgehoben.** Die Spielzeit wird dann möglicherweise nicht gezählt: *Heute › Wieder aktivieren* (oder ein Tippen auf die Kapsel in der Kopfzeile).
 
 ### Meine Limits haben sich von selbst geändert
@@ -53,14 +53,14 @@ PlayGuard kann nicht helfen: Es braucht Atmosphère. Der offizielle Weg ist das 
 
 ### Das Kind hat über das Limit hinaus gespielt
 
-- **Die Konsole warnt nur.** *Spielzeit › Wenn die Zeit um ist*: Wähle *Software unterbrechen*.
+- **Die Konsole warnt nur.** *Spielzeit › Wenn die Zeit um ist*: Wählen Sie *Software unterbrechen*.
 - **Der Jugendschutz blieb aufgehoben.** Solange er es ist, ist das heutige Limit ausgesetzt: Die Kapsel in der Kopfzeile sagt das in jedem Tab, und ein Tippen darauf führt zu *Heute › Wieder aktivieren*. Ein Neustart der Konsole aktiviert ihn ebenfalls wieder.
 - **Die Uhr wurde zurückgestellt.** Die Zählung hält an, bis die Uhr die alte Uhrzeit überschreitet ([was zählt](features.md#was-als-spielzeit-zählt)).
-- **Das andere System.** emuMMC und sysMMC haben jeweils ihren eigenen Jugendschutz: Stelle ihn auf beiden ein oder blende das Bootmenü von hekate aus ([Kompatibilität](compatibility.md#emummc-und-sysmmc)).
+- **Das andere System.** emuMMC und sysMMC haben jeweils ihren eigenen Jugendschutz: Stellen Sie ihn auf beiden ein oder blenden Sie das Bootmenü von hekate aus ([Kompatibilität](compatibility.md#emummc-und-sysmmc)).
 
 ### Heute steht wieder das ganze Limit zur Verfügung
 
-Das Ändern der Uhr (der Netzwerkuhr oder der Konsolenuhr) lässt die heutige Spielzeit neu beginnen. Stelle die Uhr, bevor das Kind spielt, nicht danach.
+Das Ändern der Uhr (der Netzwerkuhr oder der Konsolenuhr) lässt die heutige Spielzeit neu beginnen. Stellen Sie die Uhr, bevor das Kind spielt, nicht danach.
 
 ### PlayGuard öffnet schreibgeschützt
 
@@ -76,49 +76,49 @@ Auf der Konsole läuft eine Firmware, die neuer ist als die neueste getestete: P
 
 ### Ein geschützter Forwarder zeigt Fehler 2347-0100
 
-Sein Tor (`config/playguard/gate-….nro`) ist nicht mehr die Datei, mit der der Forwarder erstellt wurde: Es wurde auf der SD-Karte verändert oder ersetzt, also startet der Forwarder es nicht. Öffne PlayGuard über seinen eigenen Forwarder: Es schreibt das Tor beim Start zurück; *Sicherheit › Forwarder › Alle neu installieren* erstellt damit jeden Forwarder neu.
+Sein Tor (`config/playguard/gate-….nro`) ist nicht mehr die Datei, mit der der Forwarder erstellt wurde: Es wurde auf der SD-Karte verändert oder ersetzt, also startet der Forwarder es nicht. Öffnen Sie PlayGuard über seinen eigenen Forwarder: Es schreibt das Tor beim Start zurück; *Sicherheit › Forwarder › Alle neu installieren* erstellt damit jeden Forwarder neu.
 
 ### Ein geschützter Forwarder schließt sich sofort („Ein Fehler ist aufgetreten“)
 
-Vor jedem Bildschirm von PlayGuard, ohne Fehlercode (der Bericht von Atmosphère in `atmosphere/crash_reports/` nennt das Modul `forwarder`, Ergebnis `2000-0000`): Er wurde von einem PlayGuard erstellt, dessen Tor ohne seine Ressourcen gebaut war, was der Loader des Forwarders abgelehnt hat. Aktualisiere PlayGuard und erstelle ihn dann neu: Die Glocke und *Sicherheit › Forwarder* bieten das für jeden Forwarder an, der mit einem älteren Loader erstellt wurde.
+Vor jedem Bildschirm von PlayGuard, ohne Fehlercode (der Bericht von Atmosphère in `atmosphere/crash_reports/` nennt das Modul `forwarder`, Ergebnis `2000-0000`): Er wurde von einem PlayGuard erstellt, dessen Tor ohne seine Ressourcen gebaut war, was der Loader des Forwarders abgelehnt hat. Aktualisieren Sie PlayGuard und erstellen Sie ihn dann neu: Die Glocke und *Sicherheit › Forwarder* bieten das für jeden Forwarder an, der mit einem älteren Loader erstellt wurde.
 
 ### Ein geschützter Forwarder bleibt nach der Geheimzahl auf dem Bildschirm seines Tors
 
-Die Geheimzahl wurde angenommen, der Bildschirm mit dem Symbol des Homebrews bleibt, und sonst passiert nichts: Sein Tor hat diesen Bildschirm mit einem einzigen Puffer gezeichnet und ewig darauf gewartet, den nächsten zu zeichnen. Aktualisiere PlayGuard und erstelle ihn dann neu: Die Glocke und *Sicherheit › Forwarder* bieten das für jeden Forwarder an, der mit einem älteren Tor erstellt wurde.
+Die Geheimzahl wurde angenommen, der Bildschirm mit dem Symbol des Homebrews bleibt, und sonst passiert nichts: Sein Tor hat diesen Bildschirm mit einem einzigen Puffer gezeichnet und ewig darauf gewartet, den nächsten zu zeichnen. Aktualisieren Sie PlayGuard und erstellen Sie ihn dann neu: Die Glocke und *Sicherheit › Forwarder* bieten das für jeden Forwarder an, der mit einem älteren Tor erstellt wurde.
 
 ### Ein Forwarder zeigt „Die Software konnte nicht gestartet werden“
 
-Die Konsole hat sich geweigert, ihn zu starten: Eine Signaturprüfung ist noch aktiv. In der Reihenfolge, in der du nachsehen solltest:
+Die Konsole hat sich geweigert, ihn zu starten: Eine Signaturprüfung ist noch aktiv. In der Reihenfolge, in der Sie nachsehen sollten:
 
-- **sigpatch-Dateien neben sys-patch.** `.ips`-Dateien in `atmosphere/kip_patches/fs_patches`, `loader_patches` oder `atmosphere/exefs_patches/es_patches`, während sys-patch läuft: zwei Werkzeuge, die dieselben Prüfungen patchen, die Ursache, die die Threads zu sys-patch und sigpatches auf GBAtemp am häufigsten nennen. *Konsole › Spiel-Patches* warnt davor, und Ⓐ dort legt sie beiseite (verschoben nach `config/playguard/sigpatches-aside/`, nie gelöscht; die `bootloader/patches.ini` von hekate bleibt). Starte die Konsole neu.
-- **Ein Muster, das sys-patch nicht angewendet hat.** Forwarder brauchen seine Patches für fs und loader, jedes Muster, das es für diese Firmware hat (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), nicht nur eines pro Modul. *Info › Hilfe & Diagnose › Diagnosebericht exportieren* führt in seiner Zeile `game patches` die Version von sys-patch und jedes ausgelassene Muster auf; `sd:/config/sys-patch/log.ini` enthält dasselbe. Prüfe, dass `config/sys-patch/config.ini` dieses System patcht (`patch_emummc=1` auf emuMMC) und keines davon ausschaltet; der Maintainer von sys-patch selbst sagt, dass 23.0.x kein neueres sys-patch als 1.6.2.3 braucht.
+- **sigpatch-Dateien neben sys-patch.** `.ips`-Dateien in `atmosphere/kip_patches/fs_patches`, `loader_patches` oder `atmosphere/exefs_patches/es_patches`, während sys-patch läuft: zwei Werkzeuge, die dieselben Prüfungen patchen, die Ursache, die die Threads zu sys-patch und sigpatches auf GBAtemp am häufigsten nennen. *Konsole › Spiel-Patches* warnt davor, und Ⓐ dort legt sie beiseite (verschoben nach `config/playguard/sigpatches-aside/`, nie gelöscht; die `bootloader/patches.ini` von hekate bleibt). Starten Sie die Konsole neu.
+- **Ein Muster, das sys-patch nicht angewendet hat.** Forwarder brauchen seine Patches für fs und loader, jedes Muster, das es für diese Firmware hat (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), nicht nur eines pro Modul. *Info › Hilfe & Diagnose › Diagnosebericht exportieren* führt in seiner Zeile `game patches` die Version von sys-patch und jedes ausgelassene Muster auf; `sd:/config/sys-patch/log.ini` enthält dasselbe. Prüfen Sie, dass `config/sys-patch/config.ini` dieses System patcht (`patch_emummc=1` auf emuMMC) und keines davon ausschaltet; der Maintainer von sys-patch selbst sagt, dass 23.0.x kein neueres sys-patch als 1.6.2.3 braucht.
 - **Kein Neustart, seit sich die Patches geändert haben.** sys-patch patcht beim Booten.
 - **Ein Forwarder, den ein älteres PlayGuard erstellt hat.** Die Glocke und *Sicherheit › Forwarder* bieten an, die mit einem älteren Loader gebauten neu zu erstellen.
 
 ### Die Glocke oder ein Tab zeigt ein bernsteinfarbenes Abzeichen
 
-Etwas braucht dich: Ⓨ öffnet die Liste, und Ⓐ auf einem Eintrag führt die Lösung aus oder öffnet, wo sie gemacht wird ([Benachrichtigungen](features.md#benachrichtigungen--was-dich-braucht-aus-jedem-tab)).
+Etwas braucht Sie: Ⓨ öffnet die Liste, und Ⓐ auf einem Eintrag führt die Lösung aus oder öffnet, wo sie gemacht wird ([Benachrichtigungen](features.md#benachrichtigungen--was-sie-braucht-aus-jedem-tab)).
 
 ## Einen Fehler melden
 
 Ein Fehler zeigt den Code des Systems (etwa `0x0001088E`) mit dem, was über ihn bekannt ist: was zu tun ist bei den Codes, deren Bedeutung dokumentiert ist, sonst hilft ein Bericht.
 
 1. *Info › Hilfe & Diagnose › Diagnosebericht exportieren* speichert eine Textdatei in `sd:/config/playguard/logs/reports/`: Firmware, Atmosphère-Version, wie lange der Start und die langsamen Bildschirme gedauert haben (der Änderungsverlauf, *Alle Spiele*, die Prüfung der installierten Spiele, die Tabs, die sich selbst aktualisieren), Uhren, Speicher, Status der Anonymisierung der Seriennummer und der Spiel-Patches, was die DNS-Umleitung von Atmosphère mit den Jugendschutz- und Zeitservern von Nintendo macht (aus seiner Hosts-Datei auf der SD-Karte gelesen, kein Netzwerktest, mit dem Ende von Atmosphères eigener `atmosphere/logs/dns_mitm_startup.log`), das rohe Ergebnis jeder Abfrage des Jugendschutzes, und die Protokolle: wie der letzte Lauf endete, der verbleibende Arbeitsspeicher und Platz auf der SD-Karte, die neuesten Absturzdateien und die letzten 80 protokollierten Zeilen. **Er enthält nie die Geheimzahl oder die Seriennummer.**
-2. [Eröffne ein Issue](https://github.com/boreale-labs/PlayGuard/issues/new) (auf Englisch oder Französisch) und hänge ihn an.
+2. [Eröffnen Sie ein Issue](https://github.com/boreale-labs/PlayGuard/issues/new) (auf Englisch oder Französisch) und hängen Sie ihn an.
 
 ### Einen Bericht online senden
 
-Mit der Konsole online sendet *Info › Hilfe & Diagnose › Bericht senden…* (Ⓧ auf dem Diagnosebericht im Entwicklermodus) ihn an einen geheimen Gist in deinem GitHub-Konto, nachdem es genau gesagt hat, was gesendet wird. Ein früher in `logs/reports/` gespeicherter Bericht kann auf dieselbe Weise gesendet werden.
+Mit der Konsole online sendet *Info › Hilfe & Diagnose › Bericht senden…* (Ⓧ auf dem Diagnosebericht im Entwicklermodus) ihn an einen geheimen Gist in Ihrem GitHub-Konto, nachdem es genau gesagt hat, was gesendet wird. Ein früher in `logs/reports/` gespeicherter Bericht kann auf dieselbe Weise gesendet werden.
 
 - **Was gesendet wird:** der Bericht und jede Datei als eigene Datei:
   - die neuesten Absturzberichte: die letzten 3 von PlayGuard in `logs/crashes/` und die letzten 2 von Atmosphère zu einem Homebrew der vergangenen Woche, in `sd:/atmosphere/crash_reports/` (der Absturz eines anderen Homebrews kann darunter sein: Die vor dem Senden gezeigte Liste sagt, welcher);
   - die Protokolle dieses Laufs und des vorherigen (`logs/sessions/`; bei einem langen: sein Anfang und seine letzten 64 KiB);
   - die Debug-Dateien: die Referenz des Spielzeit-Blocks, das Ende der Spielzeit-Aufzeichnung, solange *Spielzeit aufzeichnen* an ist, die letzten 20 Änderungen des Änderungsverlaufs (ohne Namen von Spielen, Benutzern oder Profilen, und nur mit ihrem Datum) und die Einstellungen von PlayGuard.
-- **Anmelden:** Bist du abgemeldet, bietet PlayGuard zuerst die Anmeldung an; *GitHub-Konto*, direkt darunter, sobald du angemeldet bist, meldet dich ab; lehnt GitHub den Gist ab, bietet PlayGuard eine erneute Anmeldung an.
-- **Danach:** Es zeigt zwei QR-Codes, mit dem Link unter dem ersten, seine ID in Vierergruppen zum Vorlesen oder Abtippen: den Bericht, für den, der dir schon hilft, und das Formular für Fehlerberichte mit dem Link, deinen Versionen, wie PlayGuard gestartet wurde (über ein Spiel, über sein Symbol im HOME-Menü oder aus dem Album; füge das Menü hinzu) und dem System (sysMMC oder emuMMC) schon ausgefüllt, zum Scannen, um einen Fehler zu melden. Der Link bleibt auch in den Benachrichtigungen, und jeder wird in `logs/uploads/` als Internetverknüpfung (`.url`) aufbewahrt, die ein Computer in seinem Browser öffnet.
+- **Anmelden:** Sind Sie abgemeldet, bietet PlayGuard zuerst die Anmeldung an; *GitHub-Konto*, direkt darunter, sobald Sie angemeldet sind, meldet Sie ab; lehnt GitHub den Gist ab, bietet PlayGuard eine erneute Anmeldung an.
+- **Danach:** Es zeigt zwei QR-Codes, mit dem Link unter dem ersten, seine ID in Vierergruppen zum Vorlesen oder Abtippen: den Bericht, für den, der Ihnen schon hilft, und das Formular für Fehlerberichte mit dem Link, Ihren Versionen, wie PlayGuard gestartet wurde (über ein Spiel, über sein Symbol im HOME-Menü oder aus dem Album; fügen Sie das Menü hinzu) und dem System (sysMMC oder emuMMC) schon ausgefüllt, zum Scannen, um einen Fehler zu melden. Der Link bleibt auch in den Benachrichtigungen, und jeder wird in `logs/uploads/` als Internetverknüpfung (`.url`) aufbewahrt, die ein Computer in seinem Browser öffnet.
 
 > [!WARNING]
-> Jeder mit dem Link kann den Bericht lesen, bis du den Gist auf GitHub löschst, und ein damit eröffneter Fehlerbericht ist öffentlich: Die Bestätigung sagt das.
+> Jeder mit dem Link kann den Bericht lesen, bis Sie den Gist auf GitHub löschen, und ein damit eröffneter Fehlerbericht ist öffentlich: Die Bestätigung sagt das.
 
 ### Was PlayGuard auf der SD-Karte speichert
 
@@ -137,13 +137,13 @@ Alles liegt in `sd:/config/playguard/logs/`, als einfacher Text, den ein Compute
 
 ## Entwicklermodus (eine neue Firmware untersuchen)
 
-Drücke siebenmal Ⓨ auf *Info › Version*; die Entwicklerwerkzeuge erscheinen am Ende von *Info › Hilfe & Diagnose*. Er fügt hinzu:
+Drücken Sie siebenmal Ⓨ auf *Info › Version*; die Entwicklerwerkzeuge erscheinen am Ende von *Info › Hilfe & Diagnose*. Er fügt hinzu:
 
 - einen Schalter **schreibgeschützt** — ist er an, kann die App nichts ändern: der sichere Weg, eine neue Firmware zu untersuchen (der Firmware-Bildschirm bietet ihn direkt an);
 - den Diagnosebericht auf dem Bildschirm (Ⓨ speichert ihn, Ⓧ sendet ihn online) und eine Abkürzung, um ihn aus dem Tab Spielzeit zu exportieren;
 - **Selbsttest der Konsole**: was PlayGuard auf dieser Konsole von selbst prüft, bevor [die Konsolen-Checkliste](../hardware-test.md) (auf Englisch) von Hand durchgegangen wird — die Geheimzahl, die Signatur-Patches, den Datenordner, jeden von PlayGuard erstellten Forwarder (im HOME-Menü, geschützt, durch sein Tor funktionierend gesehen), das Tor auf der SD-Karte, was Atmosphère von der Sperre des Homebrew-Menüs liest, die Rückwege, das Wiederherstellungs-Sysmodul. Er ändert nichts und schreibt sein Ergebnis als Markdown nach `config/playguard/self-test.md`, zum Einfügen in den Pull Request;
 - **Anderen Build installieren** an Ort und Stelle, um eine Korrektur zu testen, bevor sie veröffentlicht wird ([unten](#einen-anderen-build-installieren));
-- **Spielzeit-Block vergleichen** (nur solange die Smart-Geräte-App verknüpft ist und synchronisieren kann — nicht mit einer Hosts-Datei, die Nintendo blockiert; auch in *Sicherheit*), um Einstellungen zu entschlüsseln, die PlayGuard noch nicht anzeigt: Speichere den rohen Block als Referenz, ändere eine Einstellung in der Smart-Geräte-App, komm zurück — PlayGuard listet die Werte auf, die sich geändert haben (auf Wunsch in `logs/reports/` gespeichert). Unterschiedliche Schlafenszeiten pro Tag, in der Smart-Geräte-App eingestellt, könnten so bestätigt werden. Hänge diese Datei an ein Issue an oder sende sie mit dem Bericht (*Bericht senden…*).
+- **Spielzeit-Block vergleichen** (nur solange die Smart-Geräte-App verknüpft ist und synchronisieren kann — nicht mit einer Hosts-Datei, die Nintendo blockiert; auch in *Sicherheit*), um Einstellungen zu entschlüsseln, die PlayGuard noch nicht anzeigt: Speichern Sie den rohen Block als Referenz, ändern Sie eine Einstellung in der Smart-Geräte-App, kommen Sie zurück — PlayGuard listet die Werte auf, die sich geändert haben (auf Wunsch in `logs/reports/` gespeichert). Unterschiedliche Schlafenszeiten pro Tag, in der Smart-Geräte-App eingestellt, könnten so bestätigt werden. Hängen Sie diese Datei an ein Issue an oder senden Sie sie mit dem Bericht (*Bericht senden…*).
 - **Spielzeit aufzeichnen**: alle 30 s, solange PlayGuard offen ist, eine Zeile mit dem, was der Timer meldet (verbleibende Zeit, gespielte Zeit, der rohe Einstellungsblock…), in `logs/play_timer/log.csv`, einer Datei, die sich in einer Tabellenkalkulation öffnen lässt, dazu eine Zeile direkt nach jeder Änderung von PlayGuard, die sagt, welche (ihre letzte Spalte, `event`), und ein Vermerk, wenn sich die Uhr um mehr bewegt hat als die vergangene Zeit. Über Mitternacht offen gelassen, oder bis die Zeit um ist, zeigt es, was ein einzelner Bericht nicht kann: wann die gespielte Zeit zurückgesetzt wird, was die Konsole kurz vor dem Ende sagt. Der Schalter wird gemerkt; er zeichnet nur im Entwicklermodus auf. Was bisher bekannt ist, steht in [parental-controls.md](../parental-controls.md) (auf Englisch).
 - **Cache leeren** und **Protokolldateien löschen**, jeweils nach einer Bestätigung, die sagt, wie viele Dateien und wie viel Platz: Der Cache (`cache/` und das `nand/<system>/cache/` jedes Systems: Spielnamen und -symbole, die letzten Zahlen der Aktivität, die Build-Liste) wird bei Bedarf erneut von der Konsole gelesen; die Protokolldateien sind die Absturzdateien, die Sitzungsprotokolle (außer dem dieses Laufs, der noch geschrieben wird), die gespeicherten Berichte und die Spielzeit-Aufzeichnung, während `uploads/` (die Löschlinks der online gesendeten Berichte) und die Referenz des Blocks bleiben. Einstellungen, Verlauf, Sicherungen, Profile und Exporte werden nie angerührt.
 - **Migrationen erneut ausführen**: die Verschiebungen der früheren Anordnungen — der Datenordner neben der `.nro`, die Protokolle vor ihren Unterordnern, was alle Systeme gemeinsam hatten — jede auf einer Zeile zum An- oder Abhaken (anfangs alle angehakt; A schaltet eine um), dann *Die N gewählten ausführen* und eine Bestätigung, die sie mit dem auflistet, was jede verschiebt. Sie laufen sofort, egal was `migrations.json` festhält (sonst läuft jede nur einmal, beim ersten Start eines Builds, der sie braucht; die dort festgehaltene Stufe wird nie gesenkt); eine Datei, die schon an ihrem Platz ist, wird nie ersetzt. Ein Dialog sagt, wie viele Einträge verschoben wurden; jeder Schritt steht im Sitzungsprotokoll.
@@ -163,7 +163,7 @@ Drücke siebenmal Ⓨ auf *Info › Version*; die Entwicklerwerkzeuge erscheinen
 
 **Sicher zu lesen:** Alles, was von GitHub kommt, wird als einfacher Text angezeigt: Kein Link wird geöffnet, kein HTML oder Skript ausgeführt, und unsichtbare Zeichen, die einen Titel tarnen könnten (Rechts-nach-links-Umschaltungen, Zeichen ohne Breite, Steuerzeichen, ungültiges UTF-8), werden entfernt.
 
-**Anmelden.** Die Versionen brauchen nichts; die anderen sind die Artefakte des Build-Workflows, die GitHub nur angemeldeten Benutzern gibt. **GitHub-Konto** meldet dich mit einem Code und einem QR-Code zum Scannen mit einem Handy an. Die einzigen angefragten Berechtigungen sind, die Dateien des Build-Workflows zu lesen (Actions) und Gists zu erstellen, für *Bericht senden…*; ansonsten kann das Token nur lesen, was öffentlich ist. Es wird in `github_token` aufbewahrt, nie mit einem Bericht gesendet, und *GitHub-Konto* meldet dich ab. Angemeldet nimmt Ⓨ (*Suchen*) die Nummer eines Pull Requests (offen oder geschlossen) oder einen Commit (7 bis 40 Hexadezimalziffern) und findet seinen Build, nur aus einem Branch dieses Repositorys.
+**Anmelden.** Die Versionen brauchen nichts; die anderen sind die Artefakte des Build-Workflows, die GitHub nur angemeldeten Benutzern gibt. **GitHub-Konto** meldet Sie mit einem Code und einem QR-Code zum Scannen mit einem Handy an. Die einzigen angefragten Berechtigungen sind, die Dateien des Build-Workflows zu lesen (Actions) und Gists zu erstellen, für *Bericht senden…*; ansonsten kann das Token nur lesen, was öffentlich ist. Es wird in `github_token` aufbewahrt, nie mit einem Bericht gesendet, und *GitHub-Konto* meldet Sie ab. Angemeldet nimmt Ⓨ (*Suchen*) die Nummer eines Pull Requests (offen oder geschlossen) oder einen Commit (7 bis 40 Hexadezimalziffern) und findet seinen Build, nur aus einem Branch dieses Repositorys.
 
 **Installieren:** PlayGuard lädt den Build herunter, prüft ihn (Größe, die von GitHub erfasste SHA-256, den NRO-Header), setzt ihn an die Stelle seiner eigenen `.nro` und startet damit neu (vorher wird die Geheimzahl abgefragt, wann immer eine festgelegt ist). Sein Fenster sagt, bei welchem Schritt es ist, die Größe und Geschwindigkeit des Downloads und welchen Build er ersetzt; Abbrechen verschwindet, sobald der Build an seine Stelle gesetzt wird.
 

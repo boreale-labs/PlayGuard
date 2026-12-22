@@ -54,7 +54,7 @@
     "fw_gate": {
         "title": "尚未支援此韌體",
         "headline": "尚未支援韌體{}",
-        "body": "PlayGuard {}已在主機上測試可用至韌體{}。為了安全起見，在您選擇繼續方式之前，不會變更任何設定。所有內容仍可檢視。",
+        "body": "PlayGuard {}已在主機上測試可用至韌體{}。為了安全起見，在你選擇繼續方式之前，不會變更任何設定。所有內容仍可檢視。",
         "status_checking": "正在尋找支援此韌體的PlayGuard版本…",
         "section_continue": "或繼續使用",
         "read_only": "以唯讀模式繼續",
@@ -246,7 +246,7 @@
         "remove_body": "要移除每天的遊玩時間限制嗎？\n\n之後每天都沒有限制。如需復原：紀錄 › 變更",
         "remove_confirm": "移除",
         "gate": {
-            "body": "遊玩時間正在倒數，因此會先使用已儲存的PIN碼暫時解除家長監護（您不需要記住PIN碼）。",
+            "body": "遊玩時間正在倒數，因此會先使用已儲存的PIN碼暫時解除家長監護（你不需要記住PIN碼）。",
             "confirm": "解除並套用",
             "relock_manual": "變更完成後，可立即重新鎖定。",
             "failed": "無法解除家長監護"
@@ -561,7 +561,7 @@
             "bad_reply": "回應無效"
         },
         "start_off": "網路時鐘偏差{}（與{}比對）。遊玩時間限制依據此時鐘：請查看「遊玩時間限制 › 網路時鐘」。",
-        "guided_body": "網路時鐘不準確，而遊玩時間限制依據此時鐘。\n\n要立即以{}測量時間嗎？（主機必須連線至網路。）設定時鐘前會再次詢問您。",
+        "guided_body": "網路時鐘不準確，而遊玩時間限制依據此時鐘。\n\n要立即以{}測量時間嗎？（主機必須連線至網路。）設定時鐘前會再次詢問你。",
         "guided_measure": "立即測量",
         "guided_fine": "網路時鐘準確：不需要任何操作。",
         "confirm_apply_resets": "\n\n變更時鐘會讓今天的遊玩時間重新計算：每日上限將再次全部可用。",
@@ -670,12 +670,12 @@
         "section_done": "完成",
         "reset_pin": "設定新PIN碼",
         "continue": "開啟PlayGuard",
-        "note": "您是透過RESCUE檔案進入此畫面，因此這裡不會要求輸入PIN碼。請設定新PIN碼或刪除家長監護設定，然後開啟PlayGuard。",
+        "note": "你是透過RESCUE檔案進入此畫面，因此這裡不會要求輸入PIN碼。請設定新PIN碼或刪除家長監護設定，然後開啟PlayGuard。",
         "note_failed": "復原未完成，因此沒有 PIN碼 就無法在此變更任何內容。請用 RESCUE 檔案重試，或取出 SD 卡在電腦上變更設定。",
         "note_refused": "原本會刪除所有家長監護設定，但無法從 SD 卡移除請求檔案，它會在每次啟動時再次執行。請在電腦上刪除後再試。",
         "request_kept": "無法從 SD 卡移除 {} 檔案：在刪除之前，主機每次啟動都會再次解鎖。請在電腦上刪除它。",
         "note_deleted": "所有家長監護設定（包括PIN碼）都已刪除。開啟PlayGuard後隨時可以重新設定。",
-        "note_no_pin": "未設定家長監護的PIN碼，因此沒有需要解除的內容。您可以在這裡設定PIN碼，然後開啟PlayGuard。",
+        "note_no_pin": "未設定家長監護的PIN碼，因此沒有需要解除的內容。你可以在這裡設定PIN碼，然後開啟PlayGuard。",
         "failed_code": "主機回應：{}",
         "outcome": {
             "unlocked": "已解除家長監護，因此PlayGuard得以開啟。",
@@ -1310,7 +1310,7 @@
         "credit_upstream_value": "Taylor 的 Pctl Manager",
         "credit_fixes": "fw 22.5 修正與 NTP",
         "section_support": "支持 PlayGuard",
-        "support_note": "PlayGuard 免費、開源且無廣告。如果它對您的家庭有幫助，可以支持它的開發：用手機掃描 QR 碼（選取可放大）。",
+        "support_note": "PlayGuard 免費、開源且無廣告。如果它對你的家庭有幫助，可以支持它的開發：用手機掃描 QR 碼（選取可放大）。",
         "whats_new_close": "繼續"
     },
     "prefs": {
@@ -1837,7 +1837,7 @@
         "ha_integration": "PlayGuard 整合 {} 已發布",
         "ha_integration_detail": "Home Assistant 中的版本為 {}。",
         "agent_gone": "SD 卡上已沒有 Boréale 代理程式",
-        "agent_gone_detail": "上次在卡上看到它是 {}，而且不是透過 PlayGuard 移除的。沒有它，遠端連線只在 PlayGuard 開啟時有效。如果您需要它，請重新安裝。",
+        "agent_gone_detail": "上次在卡上看到它是 {}，而且不是透過 PlayGuard 移除的。沒有它，遠端連線只在 PlayGuard 開啟時有效。如果你需要它，請重新安裝。",
         "pin_weak": "PIN 很容易被猜到",
         "pin_weak_detail": "像 0000 或 1234 這樣，是別人最先會試的。請換一個更難猜到的。",
         "pin_lock_off": "開啟 PlayGuard 不需要 PIN",
@@ -1960,7 +1960,7 @@
             "pin_none": "未設 PIN"
         },
         "paused": {
-            "body": "您在PlayGuard中時，家長監護處於暫停狀態：在這裡花的時間不會計入孩子的遊玩時間。一旦離開PlayGuard（HOME選單、睡眠模式）或將其關閉，以及顯示孩子畫面期間，家長監護會自動恢復。\n\n現在恢復後，將保持開啟，直到再次輸入PIN碼。",
+            "body": "你在PlayGuard中時，家長監護處於暫停狀態：在這裡花的時間不會計入孩子的遊玩時間。一旦離開PlayGuard（HOME選單、睡眠模式）或將其關閉，以及顯示孩子畫面期間，家長監護會自動恢復。\n\n現在恢復後，將保持開啟，直到再次輸入PIN碼。",
             "relock": "立即恢復"
         },
         "week": {
@@ -2087,7 +2087,7 @@
     },
     "kit": {
         "about": {
-            "support_body": "{0} 免費、開源且無廣告。如果它對您的家庭有幫助，可以支持它的開發：用手機掃描 QR 碼。"
+            "support_body": "{0} 免費、開源且無廣告。如果它對你的家庭有幫助，可以支持它的開發：用手機掃描 QR 碼。"
         },
         "dev": {
             "clear_cache_body": "刪除快取（{2}）？\n\n遊戲的名稱和圖示、活動紀錄的最新數據以及開發建置清單。{0} 會在需要時從主機重新讀取：下次啟動時，活動紀錄分頁會稍慢一些。",

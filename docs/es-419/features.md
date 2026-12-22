@@ -1,7 +1,7 @@
 <!-- translated from docs/features.md, sha256 3dfefa80a8e1 -->
 # Funciones
 
-Qué hace cada pestaña, cómo escribe PlayGuard sin riesgos y qué cuenta la consola como tiempo de juego. ¿Es nuevo en PlayGuard? Empiece por [primeros pasos](getting-started.md). Volver al [README](../../README.md).
+Qué hace cada pestaña, cómo escribe PlayGuard sin riesgos y qué cuenta la consola como tiempo de juego. ¿Es nuevo en PlayGuard? Empieza por [primeros pasos](getting-started.md). Volver al [README](../../README.md).
 
 <!-- github-only: the website shows each language's screenshots, in the page's theme -->
 
@@ -42,7 +42,7 @@ La aplicación está organizada en pestañas, como la Configuración de la conso
 
 El aspecto de PlayGuard se llama Cadran: una barra de íconos para las pestañas, una paleta azul marino o blanco frío (según el tema), tarjetas en lugar de listas. Cada pestaña se abre en lo más importante (un anillo, mosaicos, tarjetas, chips), con sus demás opciones debajo.
 
-- **La píldora del encabezado** indica de qué trata la pestaña (*Control parental activo*, *Temporizador activo*…); mientras el control parental está desbloqueado, lo indica en todas las pestañas, y al tocarla se abre *Hoy › Reactivar*; mientras está en pausa para usted (vea [más abajo](#el-pin-pone-en-pausa-el-control-parental-mientras-está-en-playguard)), indica *Control parental en pausa*, sin alarmas, y al tocarla explica qué es. El texto secundario nunca baja de 15 px, para poder leerlo desde el sillón en una TV. El reloj del pie de página muestra las horas y los minutos (*16:00*).
+- **La píldora del encabezado** indica de qué trata la pestaña (*Control parental activo*, *Temporizador activo*…); mientras el control parental está desbloqueado, lo indica en todas las pestañas, y al tocarla se abre *Hoy › Reactivar*; mientras está en pausa para ti (ve [más abajo](#el-pin-pone-en-pausa-el-control-parental-mientras-estás-en-playguard)), indica *Control parental en pausa*, sin alarmas, y al tocarla explica qué es. El texto secundario nunca baja de 15 px, para poder leerlo desde el sillón en una TV. El reloj del pie de página muestra las horas y los minutos (*16:00*).
 - **Los cuadros de diálogo** son tarjetas con los botones en forma de píldora, la confirmación en turquesa (en coral cuando elimina o detiene algo).
   - Las opciones se abren como una tarjeta encima de las indicaciones de los botones, con la actual sobre un turquesa suave con su marca de verificación. El contorno turquesa es solo del foco, en todas partes: un nivel, una cuenta, una opción vigente conserva el fondo suave.
   - Un cuadro de diálogo largo se difumina en su parte inferior mientras hay más, y su advertencia (un juego a punto de suspenderse) va primero, en una tarjeta ámbar.
@@ -58,7 +58,7 @@ El aspecto de PlayGuard se llama Cadran: una barra de íconos para las pestañas
 - **Barra lateral** (*Preferencias*): *Automático: abierta al elegir una pestaña*, la opción predeterminada, deja la barra lateral reducida a sus íconos mientras una pestaña tiene el foco, para que la pestaña tenga el espacio; al volver a la barra (Ⓑ o ← desde una pestaña, o al tocar un ícono), se abre por encima de la pestaña con los nombres, y se vuelve a plegar en cuanto se entra en una pestaña (→, Ⓐ o al tocar la pestaña). La pestaña conserva su ancho en ambos casos: nada se mueve debajo. *Siempre abierta* mantiene los nombres junto a los íconos, como antes; *Solo íconos* deja solo los íconos, con las pestañas más anchas. Plegada, la insignia ámbar de una pestaña se ubica en la esquina de su ícono.
 - **Deshacer:** después de guardar un cambio, **ZR** *Deshacer* queda unos segundos en el pie de página: abre ese cambio en el historial de cambios, para restablecer el valor anterior. Un historial de cambios vacío lo indica en una tarjeta.
 
-## Notificaciones — lo que requiere su atención, desde cualquier pestaña
+## Notificaciones — lo que requiere tu atención, desde cualquier pestaña
 
 Una campana en el encabezado, a la izquierda de la versión, reúne lo que requiere la intervención del adulto; Ⓨ abre la lista desde cualquier pestaña (el contador de la campana indica *2* cuando hay dos cosas pendientes).
 
@@ -143,7 +143,7 @@ Debajo, lo que detiene el juego primero:
   - una indica si la redirección DNS de Atmosphère bloquea los servidores de Nintendo, y Ⓐ en ella, cuáles y qué cambia eso: la app para celular no se sincroniza y el reloj de red ya no se ajusta solo;
   - otra, al abrirlo como aplicación, que el tiempo que se pasa en PlayGuard cuenta: como ese juego cuando se abre sobre un juego (*Abierto desde un juego*), con el nombre de su ícono cuando se inicia desde un forwarder del menú HOME (*Abierto desde su ícono de HOME*), y Ⓐ explica cómo;
   - un juego que se deja abierto en el menú HOME aparece como una píldora ámbar (*sigue contando*, y Ⓐ explica por qué), cuando la píldora sobre el tiempo del propio PlayGuard no lo indica ya;
-  - ninguna de las dos mientras el control parental está en pausa para usted: el tiempo que se pasa aquí entonces no es el del niño.
+  - ninguna de las dos mientras el control parental está en pausa para ti: el tiempo que se pasa aquí entonces no es el del niño.
 - Las píldoras muestran primero lo que requiere la intervención del adulto (ámbar, con un triángulo), luego lo que está activado (turquesa, con una marca de verificación) y después el resto (gris, con un punto): la forma lo indica tanto como el color.
 - Lo que está bien y lo que solo se informa se agrupan en una sola píldora después de las que requieren la intervención del adulto (*✓ 3 comprobaciones correctas*); Ⓐ sobre ella las muestra, mientras la pestaña siga abierta.
 - Debajo de las píldoras, el tiempo extra que falta restablecer (Ⓐ lo restablece) y la alarma de “Se acabó el tiempo” mientras está desactivada (Ⓐ la vuelve a activar).
@@ -154,11 +154,11 @@ Hasta que se definan el PIN y los límites de la semana, una tarjeta encima de l
 
 ### ¿La consola está contando?
 
-El tiempo del propio PlayGuard cuenta mientras se ejecuta como aplicación, así que, con un límite hoy, el tiempo restante debería bajar mientras está abierto. Cuando no se movió durante unos 90 s en pantalla (temporizador activado, un límite hoy, sin desbloqueo ni pausa para usted, sin abrir desde el Álbum), una línea ámbar debajo del tiempo jugado indica *La consola no está contando el tiempo de juego en este momento*, con las causas probables:
+El tiempo del propio PlayGuard cuenta mientras se ejecuta como aplicación, así que, con un límite hoy, el tiempo restante debería bajar mientras está abierto. Cuando no se movió durante unos 90 s en pantalla (temporizador activado, un límite hoy, sin desbloqueo ni pausa para ti, sin abrir desde el Álbum), una línea ámbar debajo del tiempo jugado indica *La consola no está contando el tiempo de juego en este momento*, con las causas probables:
 
 - el reloj se atrasó (volverá a contar más tarde);
 - el reloj de red nunca se ajustó (*Tiempo de juego › Reloj de red*);
-- se acaba de escribir un límite (inicie un juego un minuto y vuelva a revisar).
+- se acaba de escribir un límite (inicia un juego un minuto y vuelve a revisar).
 
 Desaparece en cuanto el tiempo restante vuelve a moverse. Tiempo de juego también lo indica.
 
@@ -175,7 +175,7 @@ La consola muestra “Se acabó el tiempo” y luego suspende el juego (sin “c
 - **Tiempo extra hoy**: +15 min, +30 min, +1 h de forma predeterminada.
 - **No jugar más hoy**: límite 0 solo por hoy, *ahora* o *en 5 minutos* cuando se conoce el tiempo jugado (el límite pasa a ser el tiempo jugado + 5 min, tiempo para guardar). Al bloquearse, aparece el “Se acabó el tiempo” de la consola, y el progreso no guardado puede perderse: la confirmación lo indica.
 - **Al día siguiente** —al iniciar, o a la medianoche si la aplicación está abierta— PlayGuard restablece el límite habitual:
-  - después de tiempo extra, solo, sin preguntar ni pedir el PIN (solo baja el límite, como al reactivar el control parental), desbloqueando un momento si el temporizador está contando y volviendo a bloquear de inmediato. Espera mientras no puede escribir (modo de solo lectura, un firmware no compatible, *Bloquear todos los juegos* activado) y, una semana después el mismo día, mientras el límite más bajo detendría el juego en curso (entonces, al día siguiente). Para conservar más tiempo un día, cambie el límite de ese día;
+  - después de tiempo extra, solo, sin preguntar ni pedir el PIN (solo baja el límite, como al reactivar el control parental), desbloqueando un momento si el temporizador está contando y volviendo a bloquear de inmediato. Espera mientras no puede escribir (modo de solo lectura, un firmware no compatible, *Bloquear todos los juegos* activado) y, una semana después el mismo día, mientras el límite más bajo detendría el juego en curso (entonces, al día siguiente). Para conservar más tiempo un día, cambia el límite de ese día;
   - después de *No jugar más hoy*, pregunta si mantener 0 o restablecer el límite (con el PIN, como cualquier cambio que sube un límite), o lo restablece como cualquier cambio (*Tiempo de juego › Tras “No jugar más hoy”, restablecer el límite*); restablecer “sin límite” siempre se pregunta.
 - **Tiempo extra otro día** (*Tiempo extra › Otro día…*, al final de su lista): mañana o uno de los cinco días siguientes, cada uno con su límite, y luego la cantidad. El límite de ese día se sube de inmediato, solo para esa fecha, y se restablece solo (solo baja el límite) la próxima vez que se abre PlayGuard una vez terminado el día; no en una consola en la que no se abre PlayGuard, donde el mismo día de la semana siguiente también lo conserva. Uno a la vez: la lista ofrece entonces quitarlo (su límite se restablece de inmediato). Si mientras tanto cambia el límite de ese día (la semana, un perfil…), ese cambio prevalece: no se restablece nada.
 
@@ -322,7 +322,7 @@ El PIN en el propio PlayGuard:
 
 - Una vez ingresado, el PIN vale hasta que se cierra PlayGuard; *Volver a pedir el PIN tras 5 minutos* (desactivado de forma predeterminada) lo vuelve a pedir pasado ese tiempo, y vuelve a mostrar la pantalla de bloqueo de *Para abrir PlayGuard* cuando PlayGuard regresa tras 5 min o más en segundo plano.
 - Se comprueba en la capa de servicio, así que ningún cambio lo omite; volver a bloquear nunca lo pide. *Mostrar el PIN* lo pide cada vez, en todos los modos e incluso justo después de ingresarlo, y un `config.json` ausente o dañado cuenta como *Antes de un cambio*.
-#### El PIN pone en pausa el control parental mientras está en PlayGuard
+#### El PIN pone en pausa el control parental mientras estás en PlayGuard
 
 - Solo con *Seguridad › Pausar el control parental mientras estoy en PlayGuard* activado (desactivado de forma predeterminada: entonces ingresar el PIN deja el control parental como está, y el tiempo que se pasa en PlayGuard cuenta como tiempo de juego). Activarlo pide el PIN.
 - Una vez ingresado el PIN (la pantalla de bloqueo de *Para abrir PlayGuard*, el primer cambio con *Antes de un cambio*, el regreso desde la pantalla del niño…), PlayGuard desbloquea temporalmente el control parental, para que el tiempo que se pasa en él no se descuente del tiempo de juego del niño; *Abierto desde un juego* desaparece de Hoy.
@@ -330,14 +330,14 @@ El PIN en el propio PlayGuard:
 - Se reactiva solo en cuanto se sale de PlayGuard (menú HOME, modo de suspensión) o se cierra, también desde el menú HOME (la salida lo espera), y mientras está abierta la pantalla del niño o la pantalla de bloqueo. De regreso en PlayGuard con el PIN todavía válido, vuelve a pausarse.
 - No desde el Álbum (ahí el tiempo no cuenta, y puede quedar un juego abierto detrás), no en modo de solo lectura, y nunca sobre un desbloqueo hecho con *Desbloquear temporalmente*, que queda como está.
 - Se registra como cualquier desbloqueo: si PlayGuard se detuviera sin volver a bloquear, su siguiente inicio vuelve a bloquear, y un reinicio de la consola lo hace por sí solo. Se basa en que el tiempo no cuenta mientras está desbloqueado, algo deducido pero aún no medido ([más abajo](#qué-cuenta-como-tiempo-de-juego)).
-- **Bloquear el menú homebrew ›** abre *Seguridad › Forwarders*, donde se bloquea tras sus verificaciones (vea [Forwarders](#forwarders)).
+- **Bloquear el menú homebrew ›** abre *Seguridad › Forwarders*, donde se bloquea tras sus verificaciones (ve [Forwarders](#forwarders)).
 - **Salir** mientras el control parental sigue desbloqueado pregunta si volver a bloquearlo (*Reactivar y salir* también cierra el juego sobre el que se abrió PlayGuard, y vuelve al menú HOME en lugar de a hbmenu); si en cambio se cierra desde el menú HOME, PlayGuard lo vuelve a bloquear la próxima vez que se inicia, y un reinicio de la consola lo bloquea por sí solo. La pausa propia de PlayGuard no pregunta nada: termina al cerrarse PlayGuard.
 
 ### App para celular
 
 - Si la app Control parental de Nintendo Switch está vinculada, su última sincronización, y **desvincular** (si no, su próxima sincronización sobrescribe los límites configurados aquí: mientras está vinculada, cada cambio que PlayGuard pide confirmar lo indica).
 - Cuando la redirección DNS de Atmosphère (`atmosphere/hosts`) desvía a otro lugar el servidor del control parental de Nintendo, la app no puede sincronizarse: PlayGuard indica entonces aquí *sincronización bloqueada (DNS)* y no menciona la app en ningún otro lugar (ninguna nota en los cuadros de diálogo, ninguna entrada en la campana, ningún paso en los primeros pasos, ninguna píldora en *Hoy*, ninguna ayuda para descifrar, y la desvinculación se confirma sin decir qué sobrescribiría la app).
-- Mientras está vinculada y puede sincronizarse, *Antes de desvincular: ayude a descifrar…* abre la comparación del bloque (consulte [CONTRIBUTING.md](../../CONTRIBUTING.md#no-code-needed), en inglés).
+- Mientras está vinculada y puede sincronizarse, *Antes de desvincular: ayuda a descifrar…* abre la comparación del bloque (consulta [CONTRIBUTING.md](../../CONTRIBUTING.md#no-code-needed), en inglés).
 
 ### Eliminar todo el control parental
 
@@ -361,7 +361,7 @@ Dos confirmaciones, irreversible; antes se guarda un respaldo de la configuraci�
 
 - **Respaldar / restaurar la configuración** en la tarjeta SD: nivel de restricción, ajustes personalizados, modo RV, sistema de clasificación, límites diarios, la alarma de “Se acabó el tiempo” (con las acciones avanzadas activadas) y, como registro, el bloque sin procesar del temporizador de juego; nunca el PIN.
 - Una restauración enumera lo que contiene la copia, cada ajuste con “ahora → copia”, y deja marcar qué se vuelve a escribir (lo que difiere viene marcado; lo que ya es igual solo se enumera). Una sola confirmación nombra lo que se escribirá; los límites diarios siguen pasando por el desbloqueo del temporizador. Los forwarders que ya no están en el menú HOME son un elemento más. Si no hay nada que cambiar, simplemente lo dice, sin desbloquear ni escribir nada. Una alarma de hora de dormir que la copia tenía activada aparece como no restablecida.
-- Usted elige cuántos respaldos conservar.
+- Tú eliges cuántos respaldos conservar.
 
 ## Consola — el reloj de red, los juegos instalados, lo que ejecuta la consola
 
@@ -382,8 +382,8 @@ Dos confirmaciones, irreversible; antes se guarda un respaldo de la configuraci�
 
 En una consola sin Internet, *Usar el reloj de la consola* se ofrece en el cuadro de diálogo del resultado, y *Ajustar el reloj de red al reloj de la consola* debajo de la medición (y en la tarjeta del reloj de red de *Hoy*, cuando falla su medición), detrás de la misma confirmación.
 
-- PlayGuard no tiene nada más con qué comparar el reloj de la consola: la confirmación muestra su hora y le pide que primero la compare con un celular o un reloj, y se rechaza un reloj de consola anterior a 2026 (nunca ajustado).
-- Con *Sincronizar el reloj por Internet* desactivado, el reloj de la consola se queda donde está, y activar esa opción después ya no lo hace saltar; con la opción activada, el reloj de la consola ya sigue al reloj de red, así que la confirmación indica que la desactive y ajuste la hora a mano si es incorrecta.
+- PlayGuard no tiene nada más con qué comparar el reloj de la consola: la confirmación muestra su hora y te pide que primero la compares con un celular o un reloj, y se rechaza un reloj de consola anterior a 2026 (nunca ajustado).
+- Con *Sincronizar el reloj por Internet* desactivado, el reloj de la consola se queda donde está, y activar esa opción después ya no lo hace saltar; con la opción activada, el reloj de la consola ya sigue al reloj de red, así que la confirmación indica que la desactives y ajustes la hora a mano si es incorrecta.
 - Solo escribe el reloj, no el control parental, así que no necesita desbloqueo (el PIN de *Proteger PlayGuard con el PIN* sigue aplicándose); como cualquier cambio de reloj, pone a cero el tiempo de juego de hoy.
 - Todavía no se probó en una consola.
 
@@ -443,14 +443,14 @@ En una consola sin Internet, *Usar el reloj de la consola* se ofrece en el cuadr
   - El camino de vuelta del menú cuenta una vez que se vio funcionar: iniciado una vez desde el menú HOME, con el PIN ingresado en su puerta (lo indica el registro de la puerta, que se lee cuando PlayGuard se abre o bloquea). Un menú protegido que nunca se inició así aparece como tal.
   - Al bloquear se muestran las comprobaciones como una lista (una marca de verificación turquesa para lo que está listo, un triángulo ámbar o coral para lo que no), y se pide mantener Ⓐ 2 segundos en *Bloquear* (o un dedo sobre el botón), mientras se llena una barra; si se suelta antes, nada cambia. Luego viene la **hoja de rescate** (también escrita en `config/playguard/rescue.html`, una página para abrir e imprimir en una computadora, en el idioma que se muestra, con el código QR): cómo deshacerlo desde una computadora, o con el sysmodule de recuperación cuando está instalado, y un código QR a la ayuda ([más abajo](troubleshooting.md#menú-homebrew-bloqueado)); *Comprobar el menú homebrew* también la ofrece.
   - En emuMMC (o en una sysMMC con una emuMMC configurada), advierte que el bloqueo está en la tarjeta SD, así que ambos sistemas lo leen, mientras que los forwarders son de cada sistema: el otro sistema no tiene ninguno de estos caminos de vuelta.
-  - Mientras está bloqueado, se rechaza eliminar el forwarder de PlayGuard o el último menú protegido (o quitarle su PIN): desbloquee primero. Eliminar uno de varios menús protegidos pide confirmación, en coral, nombrando los que quedan.
+  - Mientras está bloqueado, se rechaza eliminar el forwarder de PlayGuard o el último menú protegido (o quitarle su PIN): desbloquea primero. Eliminar uno de varios menús protegidos pide confirmación, en coral, nombrando los que quedan.
   - Antes de bloquear, ofrece proteger de una vez los forwarders creados por PlayGuard que todavía no están protegidos, e indica cuáles seguirían iniciando homebrew sin el PIN (un menú sin proteger, o uno creado por otra app), cuáles escriben en la tarjeta SD (un administrador de archivos, un instalador como Cyberfoil o Goldleaf, un servidor FTP: podrían cambiar el archivo del bloqueo) y cuándo está instalado uLaunch (inicia los homebrew a su manera, y el bloqueo no llega hasta ahí).
   - El PIN rechazado tres veces o más en un mismo día en la puerta de un forwarder se indica en la campana (qué forwarder, el día, cuántas veces).
   - Cuando falla la escritura de un archivo, el error dice por qué cuando puede saberlo: la tarjeta SD está llena, o no se puede escribir nada en ella (su interruptor de bloqueo, o el bit de archivo que corrige *Tools* de hekate).
   - *Comprobar el menú homebrew* muestra lo que leerá Atmosphère (si el álbum y un juego iniciado con R abren el menú homebrew), los caminos de vuelta, los parches de firma, la versión de Atmosphère con la que se bloqueó y el sysmodule de recuperación; el informe de diagnóstico incluye lo mismo. Si no está bloqueado, lo indica primero y ofrece *Bloquear*, con los pasos que faltan (la hoja de rescate se queda); con un sysmodule de recuperación desactualizado, el PlayGuard con el que vino y cómo reemplazarlo (*Actualizar el módulo* cuando esta compilación lo incluye). En emuMMC, o en sysMMC con una emuMMC configurada, indica que el otro sistema también lee el bloqueo, sin los forwarders instalados aquí.
   - Son unas pocas líneas al final de `atmosphere/config/override_config.ini`, entre dos comentarios de PlayGuard; el resto del archivo se deja como está, y se guarda tal como estaba en `config/playguard/override_config.ini.backup`. Atmosphère lee el archivo cada vez que se inicia un programa: no hace falta reiniciar. Desbloquear quita esas líneas y vuelve a escribir los valores propios de Atmosphère para las claves que el resto del archivo no define (Atmosphère conserva lo que leyó hasta que se reinicia la consola).
   - Bloquear y desbloquear piden el PIN, diga lo que diga *Proteger PlayGuard con el PIN*, y quedan en el historial de cambios. Mientras está bloqueado, PlayGuard comprueba cada vez que se inicia que los dos caminos de vuelta siguen ahí; la campana indica cuando falta uno. Un bloqueo quitado del archivo fuera de PlayGuard (desde una computadora, un homebrew) se indica en la campana y en el historial de cambios; PlayGuard nunca lo vuelve a poner por sí solo, ya que eliminar el archivo es el camino de vuelta desde una computadora. Eliminar un forwarder (Configuración de la consola › Gestión de datos, donde no se pide ningún PIN) nunca quita el bloqueo: solo elimina un camino de vuelta.
-  - Desde una computadora: elimine `atmosphere/config/override_config.ini` (o vuelva a poner el respaldo) y luego reinicie la consola.
+  - Desde una computadora: elimina `atmosphere/config/override_config.ini` (o vuelve a poner el respaldo) y luego reinicia la consola.
   - Con el sysmodule de recuperación instalado (opcional, [sysmodule/README.md](../../sysmodule/README.md), en inglés), una solicitud `RESCUE` también lo quita al arrancar, igual que una actualización de Atmosphère desde que se bloqueó (sus parches de firma pueden ir con retraso, y ningún forwarder se inicia sin ellos): la siguiente vez que se inicia PlayGuard lo indica y ofrece volver a bloquearlo.
 - **Un forwarder eliminado fuera de PlayGuard** (en la Configuración de la consola): se indica una vez en el historial de cambios, y en la campana mientras dure, con *Volver a instalar* u *Olvidar* en su fila.
 - **Parches de firma:** la consola solo inicia un forwarder con parches de firma de fs y del loader (sys-patch, o archivos sigpatch), con todos los patrones que sys-patch tiene para este firmware aplicados. Cuando faltan, o sys-patch omitió uno (un sys-patch antiguo en un firmware más reciente), la pantalla lo indica arriba de la lista, nombrando lo que no está parcheado, y al agregar, crear el de PlayGuard o reinstalarlos todos advierte primero que el forwarder todavía no se iniciaría: agregarlo de todos modos (se inicia en cuanto los parches estén en su lugar) o cancelar. Bloquear el menú homebrew también los espera (*Consola › Parches de juegos* da los detalles). Se advierte de los archivos sigpatch que quedan junto a sys-patch, y *Consola › Parches de juegos* los aparta (los mueve, nunca los elimina). Cada forwarder conserva el cargador con el que se creó: se ofrece volver a crear los creados por un PlayGuard anterior (la campana, *Seguridad › Forwarders*). El `.nro` se queda donde está; eliminar un forwarder nunca lo toca.
@@ -460,7 +460,7 @@ En una consola sin Internet, *Usar el reloj de la consola* se ofrece en el cuadr
 
 ### Acceso remoto
 
-*Acceso remoto ›*, un mosaico en *Herramientas*: un enlace opcional con un broker MQTT y Home Assistant en su red local, desactivado de forma predeterminada ([la guía de Home Assistant](../home-assistant.md), en inglés). El broker y su versión de MQTT, el nombre de la consola, qué hacer con las órdenes (preguntar en la consola, ejecutarlas, rechazarlas), si pueden cambiar el temporizador de juego (desactivado de forma predeterminada), el descubrimiento de Home Assistant, la información propia de la consola (modelo, versiones, almacenamiento, batería, red, juegos y el ícono de cada uno; el número de serie solo con *Publicar el número de serie*), códigos QR que instalan la integración PlayGuard desde el Marketplace y agregan la consola (una vez instalada, su versión y su versión más reciente), el estado en tiempo real, *Sincronizar ahora* y el registro.
+*Acceso remoto ›*, un mosaico en *Herramientas*: un enlace opcional con un broker MQTT y Home Assistant en tu red local, desactivado de forma predeterminada ([la guía de Home Assistant](../home-assistant.md), en inglés). El broker y su versión de MQTT, el nombre de la consola, qué hacer con las órdenes (preguntar en la consola, ejecutarlas, rechazarlas), si pueden cambiar el temporizador de juego (desactivado de forma predeterminada), el descubrimiento de Home Assistant, la información propia de la consola (modelo, versiones, almacenamiento, batería, red, juegos y el ícono de cada uno; el número de serie solo con *Publicar el número de serie*), códigos QR que instalan la integración PlayGuard desde el Marketplace y agregan la consola (una vez instalada, su versión y su versión más reciente), el estado en tiempo real, *Sincronizar ahora* y el registro.
 
 ### Componentes
 
@@ -483,9 +483,9 @@ La línea *Componentes* de la pestaña *Boréale* dice cómo están los pequeño
   - **La paleta**: los colores propios de PlayGuard (*Predeterminada*), las paletas que incluye (alto contraste oscuro y claro, Océano, Amatista, Arena, una para cada estación y festividad, y *Según la estación*, que sigue el calendario) o un tema propio copiado en `config/playguard/themes/` de la tarjeta SD, aplicada de inmediato: un archivo, o una carpeta con imágenes (un fondo detrás de cada pantalla, un logo, la imagen de la pantalla de carga, decoraciones, partículas que solo flotan cuando *Efectos visuales* permite el movimiento). Cada fila de la lista muestra los colores de la paleta y su motivo. Cómo escribir uno: [themes.md](../themes.md) (en inglés).
   - **La intro** al iniciar: la pantalla de carga (su ícono con el anillo girando, la barra, la esfera de Cadran a la derecha) durante 0,8 segundos (activada de forma predeterminada; Ⓐ o Ⓑ la saltan; desactivada, PlayGuard se abre en cuanto está listo).
 - Los mensajes que muestra:
-  - Los tipos de notificaciones (vea [más arriba](#cómo-se-comportan-las-entradas)).
+  - Los tipos de notificaciones (ve [más arriba](#cómo-se-comportan-las-entradas)).
   - Un **recordatorio mensual para apoyar PlayGuard** (activado de forma predeterminada, nunca durante el primer mes ni justo después de una actualización; *No volver a mostrar* en el recordatorio o este interruptor lo desactivan para siempre, actualizaciones incluidas).
-- Cómo se actualiza: *Buscar actualizaciones cada día* al iniciar, y *Actualizar con* (vea [Información](#versión-y-actualizaciones)).
+- Cómo se actualiza: *Buscar actualizaciones cada día* al iniciar, y *Actualizar con* (ve [Información](#versión-y-actualizaciones)).
 - **Primeros pasos** otra vez (también en *Información › Ayuda y diagnóstico*).
 - Una opción que afecta a una sola función está junto a ella: el tiempo extra en *Tiempo de juego*, la reactivación del control parental en *Seguridad*, la comprobación del reloj en *Tiempo de juego › Reloj de red*. El historial de cambios y los respaldos tienen su pestaña, [Historial](#historial--lo-que-cambió-playguard-y-los-respaldos); buscar actualizaciones ahora y *Ayuda y diagnóstico* están en *Información*.
 
@@ -510,7 +510,7 @@ La línea *Componentes* de la pestaña *Boréale* dice cómo están los pequeño
 - **Arriba**, en *Para empezar*, dos mosaicos: *Primeros pasos* y *Enviar un informe…*; luego *Diagnóstico*.
 - **Primeros pasos** vuelve a abrir la guía (con un paso *Desvincular la app para celular* mientras está vinculada, un paso *Reactivar la alarma de “Se acabó el tiempo”* mientras está desactivada, un paso *Proteger PlayGuard* una vez definido el PIN —la opción *Proteger PlayGuard con el PIN*—, y un interruptor para que deje de aparecer al iniciar). Debajo de *Cerrar*, *Apoyar PlayGuard* muestra los códigos QR para apoyar el proyecto.
 - Cómo se inició PlayGuard (una aplicación sobre un juego o desde su ícono de HOME, o un applet) y su carpeta de datos.
-- **Exportar un informe de diagnóstico**, o **enviarlo en línea** (*Enviar un informe…*; consulte [Reportar un error](troubleshooting.md#reportar-un-error)); cuántos informes guardados, archivos de fallo, registros de sesión y enlaces de informes enviados en línea se conservan, por cantidad, antigüedad o tamaño.
+- **Exportar un informe de diagnóstico**, o **enviarlo en línea** (*Enviar un informe…*; consulta [Reportar un error](troubleshooting.md#reportar-un-error)); cuántos informes guardados, archivos de fallo, registros de sesión y enlaces de informes enviados en línea se conservan, por cantidad, antigüedad o tamaño.
 
 ### Créditos
 
@@ -534,10 +534,10 @@ El temporizador de juego es el de la consola: PlayGuard lo lee, no cuenta nada p
 | Situación | ¿Cuenta? | Con qué certeza |
 |---|---|---|
 | Un juego en ejecución | Sí | Medido (22.0.0) |
-| **Un juego que se deja abierto en el menú HOME** (suspendido en segundo plano) | **Sí**: ciérrelo, o ponga la consola en modo de suspensión | Reportado por padres y madres ([Arqade](https://gaming.stackexchange.com/questions/398954/)); coincide con las mediciones (la consola cuenta mientras hay una aplicación abierta) |
+| **Un juego que se deja abierto en el menú HOME** (suspendido en segundo plano) | **Sí**: ciérralo, o pon la consola en modo de suspensión | Reportado por padres y madres ([Arqade](https://gaming.stackexchange.com/questions/398954/)); coincide con las mediciones (la consola cuenta mientras hay una aplicación abierta) |
 | Modo de suspensión | No | Reportado ([Arqade](https://gaming.stackexchange.com/questions/398954/)); no medido por PlayGuard |
-| **PlayGuard abierto sobre un juego** (como aplicación) | **Sí**, como ese juego | Medido (22.0.0): ábralo con el usuario de un adulto, o desde el Álbum para echar un vistazo rápido |
+| **PlayGuard abierto sobre un juego** (como aplicación) | **Sí**, como ese juego | Medido (22.0.0): ábrelo con el usuario de un adulto, o desde el Álbum para echar un vistazo rápido |
 | **PlayGuard iniciado desde un forwarder** (su ícono del menú HOME, también una aplicación) | **Sí**, con el nombre del ícono | Deducido: una aplicación como cualquier otra; no medido por PlayGuard |
 | PlayGuard abierto desde el Álbum (modo applet) | No | Deducido: no es una aplicación, y el tiempo fuera de las aplicaciones no parecía contar |
-| Mientras el control parental está desbloqueado temporalmente (también la pausa de PlayGuard mientras está en él) | Quizás no | No medido: pregunta abierta |
+| Mientras el control parental está desbloqueado temporalmente (también la pausa de PlayGuard mientras estás en él) | Quizás no | No medido: pregunta abierta |
 | Después de cambiar el reloj | El día vuelve a empezar; tras un salto hacia atrás, el conteo se detiene hasta que el reloj pasa la hora anterior | Observado (22.0.0); *Hoy* indica cuando la consola no está contando |

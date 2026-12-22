@@ -670,12 +670,12 @@
         "section_done": "完成",
         "reset_pin": "设置新PIN",
         "continue": "打开PlayGuard",
-        "note": "您是通过RESCUE文件进入此画面的，因此这里不会要求输入PIN。请设置新PIN或删除家长控制，然后打开PlayGuard。",
+        "note": "你是通过RESCUE文件进入此画面的，因此这里不会要求输入PIN。请设置新PIN或删除家长控制，然后打开PlayGuard。",
         "note_failed": "恢复未完成，因此没有 PIN 就无法在此更改任何内容。请用 RESCUE 文件重试，或取出 SD 卡在电脑上修改设置。",
         "note_refused": "本应删除所有家长控制，但无法从 SD 卡移除请求文件，它会在每次启动时再次执行。请在电脑上删除它后重试。",
         "request_kept": "无法从 SD 卡移除 {} 文件：在删除之前，主机每次启动都会再次解锁。请在电脑上删除它。",
         "note_deleted": "所有家长控制（包括PIN）都已删除。打开PlayGuard，随时可以重新设置。",
-        "note_no_pin": "未设置家长控制PIN，因此没有需要解除的内容。您可以在这里设置PIN，然后打开PlayGuard。",
+        "note_no_pin": "未设置家长控制PIN，因此没有需要解除的内容。你可以在这里设置PIN，然后打开PlayGuard。",
         "failed_code": "主机返回：{}",
         "outcome": {
             "unlocked": "已解除家长控制，因此PlayGuard得以打开。",
@@ -1310,7 +1310,7 @@
         "credit_upstream_value": "Taylor 的 Pctl Manager",
         "credit_fixes": "fw 22.5 修复与 NTP",
         "section_support": "支持 PlayGuard",
-        "support_note": "PlayGuard 免费、开源且无广告。如果它对您的家庭有帮助，可以支持它的开发：用手机扫描二维码（选中可放大）。",
+        "support_note": "PlayGuard 免费、开源且无广告。如果它对你的家庭有帮助，可以支持它的开发：用手机扫描二维码（选中可放大）。",
         "whats_new_close": "继续"
     },
     "prefs": {
@@ -1837,7 +1837,7 @@
         "ha_integration": "PlayGuard 集成 {} 已发布",
         "ha_integration_detail": "Home Assistant 中的版本为 {}。",
         "agent_gone": "SD 卡上已没有 Boréale 代理",
-        "agent_gone_detail": "上次在卡上看到它是 {}，并且不是通过 PlayGuard 移除的。没有它，远程连接只在 PlayGuard 打开时有效。如果您需要它，请重新安装。",
+        "agent_gone_detail": "上次在卡上看到它是 {}，并且不是通过 PlayGuard 移除的。没有它，远程连接只在 PlayGuard 打开时有效。如果你需要它，请重新安装。",
         "pin_weak": "PIN 很容易被猜到",
         "pin_weak_detail": "像 0000 或 1234 这样，是别人最先会试的。请换一个更难猜到的。",
         "pin_lock_off": "打开 PlayGuard 不需要 PIN",
@@ -1960,7 +1960,7 @@
             "pin_none": "未设 PIN"
         },
         "paused": {
-            "body": "您在PlayGuard中时，家长控制处于暂停状态：在这里花的时间不会计入孩子的游玩时间。一旦离开PlayGuard（HOME菜单、睡眠模式）或将其关闭，以及显示孩子画面期间，家长控制会自动恢复。\n\n现在恢复后，将保持开启，直到再次输入PIN码。",
+            "body": "你在PlayGuard中时，家长控制处于暂停状态：在这里花的时间不会计入孩子的游玩时间。一旦离开PlayGuard（HOME菜单、睡眠模式）或将其关闭，以及显示孩子画面期间，家长控制会自动恢复。\n\n现在恢复后，将保持开启，直到再次输入PIN码。",
             "relock": "立即恢复"
         },
         "week": {
@@ -2087,7 +2087,7 @@
     },
     "kit": {
         "about": {
-            "support_body": "{0} 免费、开源且无广告。如果它对您的家庭有帮助，可以支持它的开发：用手机扫描二维码。"
+            "support_body": "{0} 免费、开源且无广告。如果它对你的家庭有帮助，可以支持它的开发：用手机扫描二维码。"
         },
         "dev": {
             "clear_cache_body": "删除缓存（{2}）？\n\n游戏的名称和图标、游玩记录的最新数据以及开发构建列表。{0} 会在需要时从主机重新读取：下次启动时，游玩记录标签页会稍慢一些。",
