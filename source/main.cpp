@@ -472,6 +472,7 @@ void shut_down()
     lingering::drain(std::chrono::milliseconds(500));
     pt_log_flow::stop();
     frame_stats_flow::stop();
+    aurore_hooks_flow::stop();
     led_flow::shutdown();   // every light out, the restart one stays
     keep_awake::set_always(false);
     app::shutdown();

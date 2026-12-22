@@ -1000,9 +1000,19 @@ elif os.path.exists(config_file):
             json.dump(seeded, open(config_file, "w"))
     except ValueError:
         pass   # a damaged file on purpose: left as it is
+# How the app itself ended (check_exit): dbus-run-session goes at the first
+# SIGTERM without waiting for it, so a shell around the app alone writes its
+# status down. The shell outlives the SIGTERM (a trap, which the app does not
+# inherit); 128 + N is the signal N.
+exit_status_file = os.path.join(OUT, "exit_status")
+if os.path.exists(exit_status_file):
+    os.remove(exit_status_file)
+RECORD = ["sh", "-c", 'trap : TERM; "$@"; echo $? > "$0.part"; mv "$0.part" "$0"', exit_status_file]
+wrapper = cmd[:cmd.index("--") + 1] if "--" in cmd else []
 # A session of its own: finish() stops the app with its wrappers (stopping
 # only dbus-run-session would leave PlayGuard running).
-proc = subprocess.Popen(cmd, cwd=run_dir, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+proc = subprocess.Popen(wrapper + RECORD + cmd[len(wrapper):], cwd=run_dir, env=env, stdout=log,
+                        stderr=subprocess.STDOUT, start_new_session=True)
 
 
 def alive():
@@ -1216,6 +1226,29 @@ def fail(msg):
     sys.exit(1)
 
 
+EXIT_WAIT_S = 20   # the app's own waits at the end are 4 s at most; a sanitizer build is slower
+
+
+def check_exit():
+    """The app, stopped or gone by itself, must have ended its run (main
+    returned 0): a crash while its memory is freed comes after the last line
+    of its journal and leaves every screen right."""
+    end = time.time() + EXIT_WAIT_S
+    while not os.path.exists(exit_status_file) and time.time() < end:
+        time.sleep(0.1)
+    if not os.path.exists(exit_status_file):
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        fail(f"the app was still running {EXIT_WAIT_S} s after it was asked to stop")
+    status = int(open(exit_status_file).read())
+    if status > 128:
+        fail(f"the app crashed as it closed (signal {status - 128})")
+    if status:
+        fail(f"the app closed with an error (exit status {status})")
+
+
 if ROLLBACK:
     # No window: PlayGuard ends at once, the previous build in place.
     try:
@@ -1223,6 +1256,7 @@ if ROLLBACK:
     except subprocess.TimeoutExpired:
         proc.kill()
         fail("still running: the previous build was not offered at start-up")
+    check_exit()
     log.flush()
     text = open(os.path.join(OUT, "app.log"), errors="replace").read()
     if "Its last start did not finish" not in text or "Go back to 1.0.0 (0abc123)" not in text:
@@ -1438,15 +1472,13 @@ def check_journal_cost():
 
 
 def finish(check=None):
-    """Stops the app, then runs `check` (on its complete log)."""
-    import signal
+    """Stops the app, which must close cleanly, then runs `check` (on its
+    complete log)."""
     try:
         os.killpg(proc.pid, signal.SIGTERM)
-        proc.wait(5)
-    except subprocess.TimeoutExpired:
-        os.killpg(proc.pid, signal.SIGKILL)
     except ProcessLookupError:
-        pass
+        pass   # it closed by itself (a hand-over to another homebrew)
+    check_exit()
     if check:
         check()
     check_freezes()

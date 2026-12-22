@@ -69,7 +69,7 @@ struct Config : kit_settings::Settings
     bool pin_ask_again = true;
     // PIN › Pause parental controls while I'm in PlayGuard: the PIN, once
     // entered, unlocks them until PlayGuard is left (action/session_pause).
-    // Off by default: entering the PIN changes nothing on the console.
+    // On by default; off, entering the PIN changes nothing on the console.
     bool pin_pauses = true;
     // First steps opens by itself at start-up while no PIN is set, unless
     // its "Show at start-up" switch was turned off.
