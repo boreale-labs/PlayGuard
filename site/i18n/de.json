@@ -58,7 +58,7 @@
  "tour_day_b3": "Verwerfen oder speichern, vorher wird nichts geschrieben",
  "tour_activity_k": "Aktivität",
  "tour_activity_h": "Wer **was** spielte, und wie lange",
- "tour_activity_p": "Pro Spiel und pro Konto, diese Woche gegen die letzte.",
+ "tour_activity_p": "Pro Spiel und pro Konto, diese Woche gegen die letzte, bis zur einzelnen Sitzung.",
  "tour_activity_b1": "Jedes Spiel mit eigener Seite",
  "tour_activity_b2": "Jedes Konto einzeln oder alle zusammen",
  "tour_activity_b3": "Export auf die SD-Karte: CSV, JSON, XLSX oder PDF",

@@ -12,6 +12,7 @@
 #include "action/play_data.hpp"
 #include "action/rating_flow.hpp"
 #include "action/rating_logic.hpp"
+#include "activity/game_sessions_activity.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_summary.hpp"
 #include "util/perf.hpp"
@@ -20,9 +21,9 @@
 using namespace aurore::literals;
 
 GameActivity::GameActivity(GameStat shown, std::shared_ptr<const PlayStats> play_stats, std::vector<unsigned char> cover,
-                           bool all_accounts, std::shared_ptr<const activity_history::History> archive)
+                           play_data::Key whose, std::shared_ptr<const activity_history::History> archive)
     : game(shown), stats(std::move(play_stats)), history(std::move(archive)), icon_bytes(std::move(cover)),
-      every_account(all_accounts)
+      account(std::move(whose)), every_account(account.empty())
 {
 }
 
@@ -54,6 +55,12 @@ void GameActivity::onContentAvailable()
     launches->setDetailText(g.totals_ok ? std::to_string(g.launches) : na);
     first->setDetailText(g.totals_ok && g.first_played ? ui::time_text(g.first_played) : "—");
     last->setDetailText(g.totals_ok && g.last_played ? ui::time_text(g.last_played) : "—");
+    sessions->setDetailText(ui::opens());
+    sessions->registerClickAction([this](aurore::View*) {
+        klog::debug("game", "tap: sessions");
+        aurore::Application::pushActivity(new GameSessionsActivity(this->game.app_id, play_data::game_name(this->game), this->account));
+        return true;
+    });
     // Its age rating by the console's organisation (the last game check), and
     // whether the level in force blocks it.
     std::string rated;

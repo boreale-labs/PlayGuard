@@ -452,6 +452,15 @@
             "prompt": "In PlayGuard angezeigter Name",
             "restore": "Ursprünglichen Namen wiederherstellen",
             "note": "Nur PlayGuard zeigt diesen Namen. Das HOME-Menü, die Daten der Konsole und Fernzugriff behalten den ursprünglichen."
+        },
+        "sessions": {
+            "title": "Sitzungen",
+            "by_weekday": "Nach Wochentag",
+            "weekday_legend": "Die gespielte Zeit je Wochentag, alle Wochen zusammen",
+            "latest": "Letzte Sitzungen",
+            "loading": "Spielprotokoll der Konsole wird gelesen … {} %",
+            "none": "Keine Sitzung dieses Spiels im Protokoll der Konsole.",
+            "note": "Aus dem Spielprotokoll der Konsole, Beginn: {}. Die Konsole löscht mit der Zeit ihre ältesten Einträge, daher kann die Summe der Sitzungen unter der Gesamtzeit liegen. Eine Pause unter 5 Minuten bleibt Teil der Sitzung."
         }
     },
     "library": {

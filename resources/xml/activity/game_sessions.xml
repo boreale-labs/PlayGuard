@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- One game's sessions, from its screen in Activity: how many, the longest,
+     the time by day of the week and the newest ones. Read-only. Filled by
+     source/activity/game_sessions_activity.cpp. -->
+
+<aurore:AppletFrame
+    iconInterpolation="linear">
+
+    <ScrollView
+        title="@i18n/playguard/activity/sessions/title"
+        icon="@res/img/app_icon.png"
+        width="auto"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        grow="1.0">
+
+        <aurore:Box
+            width="auto"
+            height="auto"
+            axis="column"
+            alignItems="stretch"
+            paddingTop="@style/aurore/sidebar/padding_top"
+            paddingRight="@style/aurore/sidebar/padding_right"
+            paddingBottom="@style/aurore/sidebar/padding_bottom"
+            paddingLeft="@style/aurore/sidebar/padding_left">
+
+            <aurore:Label id="gss_title" text="" fontSize="28" marginBottom="16"/>
+            <aurore:Box id="gss_progress" axis="row" alignItems="center" marginTop="10" marginBottom="10">
+                <aurore:ProgressSpinner width="30" height="30" marginRight="14"/>
+                <aurore:Label id="gss_loading" text="" fontSize="20" grow="1.0" textColor="@theme/cadran/text3"/>
+            </aurore:Box>
+            <aurore:Label id="gss_status" text="" fontSize="20" marginTop="10" textColor="@theme/cadran/text3" visibility="gone"/>
+            <aurore:Box id="gss_figures" width="auto" height="auto" axis="column" alignItems="stretch" visibility="gone">
+                <aurore:DetailCell id="gss_sessions" focusable="false" title="@i18n/playguard/activity/hours/sessions"/>
+                <aurore:DetailCell id="gss_longest" focusable="false" title="@i18n/playguard/activity/hours/longest"/>
+                <aurore:Header title="@i18n/playguard/activity/sessions/by_weekday" marginTop="24" marginBottom="8"/>
+                <PlayDaysView id="gss_weekdays" width="auto" height="auto" marginTop="8" marginBottom="16"/>
+                <aurore:Header title="@i18n/playguard/activity/sessions/latest" marginTop="8" marginBottom="8"/>
+                <aurore:Box id="gss_latest" width="auto" height="auto" axis="column" alignItems="stretch"/>
+                <aurore:Label id="gss_note" text="" fontSize="20" marginTop="16" marginBottom="6" textColor="@theme/cadran/text3"/>
+            </aurore:Box>
+
+        </aurore:Box>
+
+    </ScrollView>
+
+</aurore:AppletFrame>

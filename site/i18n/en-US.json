@@ -58,7 +58,7 @@
  "tour_day_b3": "Discard or save, nothing written before",
  "tour_activity_k": "Activity",
  "tour_activity_h": "Who played **what**, and how long",
- "tour_activity_p": "Per game and per account, this week against the last.",
+ "tour_activity_p": "Per game and per account, this week against the last, down to each session.",
  "tour_activity_b1": "Every game with its own page",
  "tour_activity_b2": "Each account apart, or all together",
  "tour_activity_b3": "Exported to the SD card: CSV, JSON, XLSX or PDF",

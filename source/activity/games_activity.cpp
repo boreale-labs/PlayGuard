@@ -372,13 +372,13 @@ void GamesActivity::fill(Entry& e, const GameStat& g) const
     const GameStat copy = g;
     const std::shared_ptr<const PlayStats> stats = this->data;
     const std::shared_ptr<const activity_history::History> archive = this->history;
-    const bool every = this->account_index < 0;
-    e.view->registerClickAction([copy, stats, archive, every](aurore::View*) {
+    const play_data::Key whose = play_data::key_of(this->account());
+    e.view->registerClickAction([copy, stats, archive, whose](aurore::View*) {
         klog::debug("games", "tap: cell");
         // Its own screen: the seven days as bars, the figures, each account.
         std::vector<unsigned char> bytes;
         if (const auto b = game_icons::bytes(copy.app_id)) bytes = *b;
-        aurore::Application::pushActivity(new GameActivity(copy, stats, std::move(bytes), every, archive));
+        aurore::Application::pushActivity(new GameActivity(copy, stats, std::move(bytes), whose, archive));
         return true;
     });
 }

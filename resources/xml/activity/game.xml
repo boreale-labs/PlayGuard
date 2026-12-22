@@ -45,6 +45,7 @@
             <aurore:DetailCell id="ga_launches" focusable="false" title="@i18n/playguard/activity/launches"/>
             <aurore:DetailCell id="ga_first" focusable="false" title="@i18n/playguard/activity/first"/>
             <aurore:DetailCell id="ga_last" focusable="false" title="@i18n/playguard/activity/last"/>
+            <aurore:DetailCell id="ga_sessions" title="@i18n/playguard/activity/sessions/title"/>
             <aurore:DetailCell id="ga_rating" focusable="false" title="@i18n/playguard/activity/rating"/>
             <aurore:Header id="ga_months_header" title="@i18n/playguard/activity/section_months" marginTop="24" marginBottom="8" visibility="gone"/>
             <aurore:Box id="ga_months" width="auto" height="auto" axis="column" alignItems="stretch" visibility="gone"/>

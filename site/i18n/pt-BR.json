@@ -58,7 +58,7 @@
  "tour_day_b3": "Descartar ou salvar: nada é gravado antes",
  "tour_activity_k": "Atividade",
  "tour_activity_h": "Quem jogou **o quê**, e quanto tempo",
- "tour_activity_p": "Por jogo e por conta, esta semana comparada com a anterior.",
+ "tour_activity_p": "Por jogo e por conta, esta semana comparada com a anterior, até cada sessão.",
  "tour_activity_b1": "Cada jogo com sua própria página",
  "tour_activity_b2": "Cada conta separada, ou todas juntas",
  "tour_activity_b3": "Exportado para o cartão SD: CSV, JSON, XLSX ou PDF",

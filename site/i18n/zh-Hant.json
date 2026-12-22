@@ -58,7 +58,7 @@
  "tour_day_b3": "捨棄或儲存，在那之前不寫入任何內容",
  "tour_activity_k": "活動紀錄",
  "tour_activity_h": "誰玩了**什麼**、玩了多久",
- "tour_activity_p": "依遊戲、依帳號，本週與上週對照。",
+ "tour_activity_p": "依遊戲、依帳號，本週與上週對照，細到每次遊玩。",
  "tour_activity_b1": "每款遊戲都有自己的頁面",
  "tour_activity_b2": "每個帳號分開看，或全部一起看",
  "tour_activity_b3": "匯出到SD卡：CSV、JSON、XLSX或PDF",

@@ -58,7 +58,7 @@
  "tour_day_b3": "Annulla o salva, prima non si scrive nulla",
  "tour_activity_k": "Attività",
  "tour_activity_h": "Chi ha giocato **a cosa**, e quanto",
- "tour_activity_p": "Per gioco e per account, questa settimana contro la scorsa.",
+ "tour_activity_p": "Per gioco e per account, questa settimana contro la scorsa, fino alla singola sessione.",
  "tour_activity_b1": "Ogni gioco con la sua pagina",
  "tour_activity_b2": "Ogni account a parte, o tutti insieme",
  "tour_activity_b3": "Esportata sulla scheda SD: CSV, JSON, XLSX o PDF",

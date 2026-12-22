@@ -452,6 +452,15 @@
             "prompt": "Nome mostrado no PlayGuard",
             "restore": "Repor o nome original",
             "note": "Só o PlayGuard mostra este nome. O menu HOME, os dados da consola e o Acesso remoto mantêm o original."
+        },
+        "sessions": {
+            "title": "Sessões",
+            "by_weekday": "Por dia da semana",
+            "weekday_legend": "O tempo jogado em cada dia, todas as semanas juntas",
+            "latest": "Últimas sessões",
+            "loading": "A ler o registo de jogo da consola… {} %",
+            "none": "Nenhuma sessão deste jogo no registo da consola.",
+            "note": "Segundo o registo de jogo da consola, que começa aqui: {}. Com o tempo, a consola apaga as entradas mais antigas, por isso as sessões podem somar menos do que o tempo total. Uma pausa de menos de 5 minutos fica na sessão."
         }
     },
     "library": {

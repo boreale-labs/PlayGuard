@@ -58,7 +58,7 @@
  "tour_day_b3": "放弃或保存，之前不写入任何内容",
  "tour_activity_k": "游玩记录",
  "tour_activity_h": "谁玩了**什么**，玩了多久",
- "tour_activity_p": "按游戏、按用户，本周与上周对比。",
+ "tour_activity_p": "按游戏、按用户，本周与上周对比，细到每次游玩。",
  "tour_activity_b1": "每个游戏都有自己的页面",
  "tour_activity_b2": "每个用户单独看，或全部一起看",
  "tour_activity_b3": "导出到SD卡：CSV、JSON、XLSX或PDF",
