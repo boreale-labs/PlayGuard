@@ -57,7 +57,7 @@ class ReleasePage(unittest.TestCase):
             f.write(NOTES)
         with open(os.path.join(self.bin, "gh"), "w", encoding="utf-8") as f:
             f.write(GH)
-        os.chmod(os.path.join(self.bin, "gh"), 0o755)
+        os.chmod(os.path.join(self.bin, "gh"), 0o700)
 
     def release(self, tag, grey=None):
         os.makedirs(os.path.join(self.fake, tag))
