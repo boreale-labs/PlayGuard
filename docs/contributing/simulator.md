@@ -48,6 +48,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `PLAYGUARD_SIM_NO_PDM=1` | No activity log |
 | `PLAYGUARD_SIM_NO_PLAY=1` | Nothing played for weeks (the all-time totals stay): the Activity tab's empty state |
 | `PLAYGUARD_SIM_GAMES=200` | That many more games played this week (a large library) |
+| `PLAYGUARD_SIM_JOURNAL=1` | An older play log, for the archive to be filled from: a game and sphaira's forwarder played 198 to 200 days ago |
 | `PLAYGUARD_SIM_HOMEBREW=1` | Two homebrews played this week: sphaira's forwarder, and a forwarder deleted since whose name is gone (the remote link publishes neither); `2`: also an older forwarder of sphaira, played the week before (the Activity shows the two as one line) |
 | `PLAYGUARD_SIM_IDLE=1` | No game running |
 | `PLAYGUARD_SIM_SKIP=900` | The console's time that many seconds later, a game played all along (unless `IDLE`): the time left goes down by as much, to the limit and past it, and the Activity tab counts it on the first game (read at each call: the web page's time buttons move it while PlayGuard runs) |

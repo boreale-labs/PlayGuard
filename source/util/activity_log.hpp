@@ -130,9 +130,11 @@ struct MergeStats
 //     replaced (counted only when its figure or source changed);
 //   - in the archive, `source` is an import: the archive's row stays (the
 //     console's, or the first import's).
+// `fill`: the archive's row stays whatever `source` is (the console's journal,
+// util/play_journal, only gives the days the archive lacks).
 // `apply` false only counts (the preview). `incoming` is not changed; the
 // archive is sorted (sort_rows) when applied.
 MergeStats merge(std::vector<Row>* archive, const std::vector<Row>& incoming, const std::string& source,
-                 bool apply = true);
+                 bool apply = true, bool fill = false);
 
 }   // namespace activity_log

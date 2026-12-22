@@ -15,6 +15,7 @@
 #include "util/critical_section.hpp"
 #include "util/keep_awake.hpp"
 #include "action/play_data.hpp"
+#include "action/play_journal_flow.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_archive.hpp"
 #include "util/file_limit.hpp"
@@ -224,6 +225,7 @@ void list_batches()
                                      const activity_archive::Outcome out = activity_archive::remove_batch(archive_dir(), source, &removed);
                                      aurore::sync([out, removed]() {
                                          play_data::reload_history();
+                                         if (removed) play_journal_flow::read_again();   // the console's own days it stood in for
                                          if (out.refused) ui::error("playguard/activity/import_err"_i18n, out.error);
                                          else ui::notify(aurore::getStr("playguard/activity/import_removed", (int)removed));
                                      });

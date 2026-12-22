@@ -333,6 +333,9 @@ play_owners_SRC   := source/util/play_owners.cpp tests/play_owners/test.cpp
 game_names_SRC   := source/util/game_names.cpp source/util/homebrew_view.cpp tests/game_names/test.cpp
 game_covers_SRC   := $(KIT)/util/paths.cpp source/util/game_covers.cpp source/util/homebrew_view.cpp tests/game_covers/test.cpp
 activity_archive_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp tests/activity_archive/test.cpp
+play_journal_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp source/util/play_journal.cpp tests/play_journal/test.cpp
+play_journal_CSRC  := $(CALENDAR_C) $(PG)/util/playlog.c
+play_journal_CFLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(PG)/util -I$(KIT)/core -I$(KIT)
 activity_log_SRC   := $(KIT)/util/date.cpp source/util/activity_log.cpp tests/activity_log/test.cpp
 # PlayGuard's text helpers that only translate, over
 # Cadran's ui/tr.hpp stand-in for Aurore's getStr (the
