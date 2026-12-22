@@ -422,7 +422,7 @@ one date, one game and one account, the console's reading wins over an import;
 between two imports the first stays. A name with no title ID is matched to a
 game of that exact name; otherwise it stays apart.
 
-**The archive.** The console gives, day by day, only the last 7 days. So each
+**The archive.** Each
 time PlayGuard reads the play data it adds the six **complete** days before
 today to its own history, `sd:/config/playguard/nand/<system>/activity/<YYYY>.json`
 (one file per year and per system, in this format, `source` `PlayGuard`, each
@@ -430,8 +430,21 @@ row `console`): today is never kept, as it is not over, and a day is read again
 (and replaced) at each reading until it leaves the 7 days. A read of every
 account gives rows with no `account`; a read of one account gives rows with its
 nickname, so an account's rows and the every-account rows are different rows
-(an account renamed starts new ones). Nothing is kept for a day PlayGuard was
-not open on within the 7 days before. A file of a newer `schema`, or over the
+(an account renamed starts new ones).
+
+The older days come from the console's whole play log, only read, never
+written: once in full, then once a week from where that stopped, for every
+account at once. Only the days the archive **lacks** are added, as `console`
+rows: here a row already there stays, an import's included (taking an import out
+has the log read again in full). The console drops its oldest entries with time:
+when it already has, the first day it still names is left out, as it may be
+incomplete. `nand/<system>/play_journal.json` (`{"schema": 1, "through":
+"2026-12-21"}`) says up to which day the log was read; it is written only once
+every row is on the SD card, so a reading cut short, or a full card, loses
+nothing and is done again at the next start. Without that file the log is read
+in full again, which adds nothing twice.
+
+A file of a newer `schema`, or over the
 limits above, is never written over (the log says so); a damaged one is put
 aside as `<YYYY>.json.bad` and the year starts again. The rest of the file,
 unknown keys included, is kept as it is.

@@ -88,6 +88,7 @@ CONSOLE_ONLY = {
     "owned_log_nx.c": "sim_playstats.c",
     "pctl_dump.c": "sim_pctl.c",
     "pctl_ops.c": "sim_pctl.c",
+    "play_journal_nx.c": "sim_playstats.c",
     "playstats.c": "sim_playstats.c",
     "time_ops.c": "sim_time.c",
 }

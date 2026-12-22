@@ -835,6 +835,11 @@ if HOMEBREW_OWNER:
     owners_file = os.path.join(nand_dir, "homebrew_owners.json")
     if os.path.exists(owners_file):
         os.remove(owners_file)
+if ACTIVITY_IMPORT:
+    # An older play log, read into the archive at the start.
+    env["PLAYGUARD_SIM_JOURNAL"] = "1"
+    if os.path.exists(os.path.join(nand_dir, "play_journal.json")):
+        os.remove(os.path.join(nand_dir, "play_journal.json"))
 if GAME_NAMES:
     # sphaira's two forwarders among the games; no name chosen yet.
     env["PLAYGUARD_SIM_HOMEBREW"] = "2"
@@ -3415,6 +3420,21 @@ if ACTIVITY_IMPORT:
                     with open(os.path.join(root, n), encoding="utf-8") as f:
                         found += [r for r in json.load(f).get("rows", []) if r.get("source", "").startswith("import:")]
         return found
+    # The console's older play log (198 to 200 days ago) is in the archive,
+    # for every account and for Alice, sphaira's forwarder on no account.
+    def journal_rows():
+        found = []
+        for name in os.listdir(os.path.join(nand_dir, "activity")):
+            if name.endswith(".json"):
+                with open(os.path.join(nand_dir, "activity", name), encoding="utf-8") as f:
+                    found += json.load(f).get("rows", [])
+        days = [time.strftime("%Y-%m-%d", time.gmtime(int(env["PLAYGUARD_SIM_NOW"]) - d * 86400)) for d in range(196, 203)]
+        return sorted((r.get("account", ""), r["title_id"][:2], r["seconds"]) for r in found if r["date"] in days)
+    want = [("", "01", 3600)] * 3 + [("", "05", 3600)] + [("Alice", "01", 3600)] * 3
+    if journal_rows() != want:
+        fail("the older play log is not in the archive: " + repr(journal_rows()))
+    if not os.path.exists(os.path.join(nand_dir, "play_journal.json")):
+        fail("how far the play log was read was not noted")
     key("Down", steps("dashboard", "activity"))
     key("Right")               # Every account, the first chip
     key_to_end("Right")        # the row's last chip: Export
@@ -3444,6 +3464,8 @@ if ACTIVITY_IMPORT:
     shot("06_activity_batch_removed")
     if batch_rows():
         fail("the batch was not taken out of the archive")
+    if journal_rows() != want:     # the log read again in full: nothing twice
+        fail("the play log read again changed the archive: " + repr(journal_rows()))
     finish()
 if ACTIVITY_HISTORY:
     # Activity › This year and Whole history, from the made-up archive and the spreadsheet
