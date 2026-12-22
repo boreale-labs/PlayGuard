@@ -313,6 +313,7 @@ jobs:
           check "Web simulator's page logic (web/sim_logic.js)" node --test tests/web_page/*.test.js
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
           check "Release page (the image of the screens that changed)" python3 tools/test_release_page.py
+          check "Recovery sysmodule's manifest" python3 tools/test_rescue_manifest.py
           check "Python tools compile" python3 -m py_compile tools/*.py
           exit $status
       # A translation of the user guide whose English page changed since it
@@ -1067,7 +1068,7 @@ jobs:
             git submodule status
             cat toolchain.txt
           } > build-info.txt
-          sha256sum playguard.nro playguard.zip playguard-rescue.zip boreale-link.zip compat.json compat-1.json build-info.txt > SHA256SUMS.txt
+          sha256sum playguard.nro playguard.zip playguard-rescue.zip playguard-rescue.nsp playguard-rescue.json boreale-link.zip compat.json compat-1.json build-info.txt > SHA256SUMS.txt
           cat build-info.txt
           unzip -l playguard.zip
           unzip -l playguard-rescue.zip
@@ -1094,8 +1095,9 @@ jobs:
       # -nro is what Developer › Install another build downloads on the
       # console (library/boreale-kit/source/util/dev_builds.hpp: the raw .nro and the small text
       # files only, never the zip too); -rescue the recovery sysmodule, as the
-      # zip the release attaches (SD-card layout) and the raw .nsp; -agent the
-      # remote link's sysmodule, the same way; -sdcard the
+      # zip the release attaches (SD-card layout), the raw .nsp and its manifest
+      # (tools/rescue_manifest.py: the build, the format of its proof); -agent the
+      # remote link's sysmodule, the zip and the .nsp; -sdcard the
       # store zip, only on a release build (the release job attaches it; a
       # pull request's .nro is enough to try); -linker-map what makes the .nro big.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -1116,6 +1118,7 @@ jobs:
           path: |
             playguard-rescue.zip
             playguard-rescue.nsp
+            playguard-rescue.json
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: agent
@@ -1167,7 +1170,7 @@ jobs:
           MAP_URL: ${{ steps.map.outputs.artifact-url }}
         run: |
           set -- --artifact "playguard-$LABEL-nro|$NRO_URL|playguard.nro · compat.json · build-info.txt · SHA256SUMS.txt — what the console's *Install another build* downloads" \
-                 --artifact "playguard-$LABEL-rescue|$RESCUE_URL|playguard-rescue.zip (unzip at the SD-card root) · playguard-rescue.nsp" \
+                 --artifact "playguard-$LABEL-rescue|$RESCUE_URL|playguard-rescue.zip (unzip at the SD-card root) · playguard-rescue.nsp · playguard-rescue.json (its version, commit and proof format)" \
                  --artifact "playguard-$LABEL-agent|$AGENT_URL|boreale-link.zip (unzip at the SD-card root) · boreale-link.nsp"
           if [ -n "$SDCARD_URL" ]; then set -- "$@" --artifact "playguard-$LABEL-sdcard|$SDCARD_URL|playguard.zip (the store package: unzip at the SD-card root)"; fi
           set -- "$@" --artifact "playguard-$LABEL-hbas|$HBAS_URL|PlayGuard/ (the Homebrew App Store listing: pkgbuild.json and its images)"
@@ -1254,6 +1257,8 @@ jobs:
             dist/playguard.nro
             dist/playguard.zip
             dist/playguard-rescue.zip
+            dist/playguard-rescue.nsp
+            dist/playguard-rescue.json
             dist/boreale-link.zip
             dist/compat.json
             dist/compat-1.json
@@ -1268,6 +1273,7 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           gh release upload "$TAG" --clobber dist/playguard.nro dist/playguard.zip dist/playguard-rescue.zip \
+            dist/playguard-rescue.nsp dist/playguard-rescue.json \
             dist/boreale-link.zip dist/compat.json dist/compat-1.json dist/build-info.txt dist/SHA256SUMS.txt \
             dist/playguard-screens.zip
       # The release page laid out (tools/release_page.sh): "PlayGuard X.Y.Z",

@@ -83,6 +83,7 @@ HB_APPSTORE_SUBMISSION.md
 toolchain.txt
 /node_modules
 /out-rescue
+/playguard-rescue.json
 /out-agent
 /smoke-rescue
 /smoke-devbuild

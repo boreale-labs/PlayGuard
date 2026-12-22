@@ -37,4 +37,4 @@ Once listed, new GitHub releases are detected automatically and published after 
 
 1. Merge pull requests with a conventional-commit title (`feat: …`, `fix: …`; checked by `.github/workflows/pr-title.yml`).
 2. release-please keeps a `chore(main): release X.Y.Z` PR open with the next version, the `CHANGELOG.md` entry and the bumped `VERSION_*` lines of `CMakeLists.txt`.
-3. Merging that PR creates the `vX.Y.Z` tag and the GitHub release; `.github/workflows/release-please.yml` then builds and attaches `playguard.nro`, `playguard.zip`, `playguard-rescue.zip`, `compat.json`, `build-info.txt` and `SHA256SUMS.txt`.
+3. Merging that PR creates the `vX.Y.Z` tag and the GitHub release; `.github/workflows/release-please.yml` then builds and attaches `playguard.nro`, `playguard.zip`, `playguard-rescue.zip` (with its `.nsp` and `.json`), `compat.json`, `build-info.txt` and `SHA256SUMS.txt`.

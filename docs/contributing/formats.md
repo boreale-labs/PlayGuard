@@ -58,6 +58,7 @@ behind all meet files from another version. The rule:
 | Game and play-time caches (`cache/*.bin`) | `util/game_cache.cpp`, `util/play_cache.cpp` | magic + `VERSION` + structure size; the values the screens index with or add up are bounded on read | made again (a value out of range counts as damaged). Another version's layout (a rollback, an update) is told from damage (`game_cache::Status::Other`): said once in the journal at Info, not as a warning, and the file is replaced after the next check: the cache can be made again, so it is the one exception to "never written over" | — | `tests/game_cache/`, `tests/play_cache/` |
 | `play_timer/log.csv` | `util/pt_log.cpp` | its header | rotated | — | `tests/pt_log/` |
 | Recovery reports and proof | `sysmodule/rescue` → `core/rescue.c` | label `playguard-rescue/2` | an older proof read as none | — | `tests/rescue/` |
+| `playguard-rescue.json` (the recovery sysmodule's manifest) | `tools/rescue_manifest.py` → the app's update of the module (to come) | `schema` 1; `protocol` is the proof's format | read as no manifest | skipped | `tools/test_rescue_manifest.py` |
 | boreale.dev's `versions.json` (the site's menu of Boréale's sites) | `boreale-labs/boreale` → boreale-site's `read_versions()` (`library/boreale-site`) | `VERSIONS_SCHEMA` (1) | another schema or shape: no versions in the menu | — | boreale-site's `tests/` |
 
 A format that changes meaning: bump its constant, keep reading the previous
