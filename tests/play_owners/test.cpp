@@ -35,6 +35,21 @@ static void test_bad_input()
     CHECK(o.by_title.size() == 1 && play_owners::of(o, 0x0505A1B2C3D4F000ULL) == LEO);
 }
 
+// The day the published days count from: noted once, gone with the last homebrew given.
+static void test_since()
+{
+    play_owners::Owners o;
+    CHECK(!play_owners::note_since(o, "2026-10-08"));   // nothing given
+    CHECK(play_owners::set(o, SPHAIRA, ANA));
+    CHECK(!play_owners::note_since(o, ""));
+    CHECK(play_owners::note_since(o, "2026-10-08") && !play_owners::note_since(o, "2026-10-09"));
+    CHECK(play_owners::set(o, OTHER, LEO) && play_owners::set(o, SPHAIRA, ""));
+    play_owners::Owners again = play_owners::parse(play_owners::text(o));
+    CHECK(play_owners::since(again) == "2026-10-08");
+    CHECK(play_owners::set(again, OTHER, "") && play_owners::since(again).empty());
+    CHECK(play_owners::parse(play_owners::text(again)).document.count("since") == 0);
+}
+
 static void test_schema()
 {
     // Unknown keys stay, at the top and in an entry.
@@ -54,6 +69,7 @@ int main()
 {
     test_round_trip();
     test_bad_input();
+    test_since();
     test_schema();
     return CHECK_DONE("play_owners tests passed");
 }
