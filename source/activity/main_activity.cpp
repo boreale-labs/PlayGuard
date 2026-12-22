@@ -288,7 +288,7 @@ void MainActivity::onContentAvailable()
     // questions below keep the focus they take); the one another Boréale
     // homebrew's bell opened PlayGuard at, if any.
     // A hidden tab never starts the app, unless another homebrew's bell asked for it.
-    const std::string start_tab = app::open_route().empty() ? sidebar_logic::start_tab(config::get().start_tab, config::get().hidden_tabs)
+    const std::string start_tab = app::open_route().empty() ? sidebar_logic::start_tab(SIDEBAR, config::get().start_tab, config::get().hidden_tabs)
                                                             : app::open_route();
     int start = 0;
     for (const char* t : config::START_TABS) {

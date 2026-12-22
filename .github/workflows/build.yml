@@ -254,6 +254,8 @@ jobs:
         with:
           persist-credentials: false
           submodules: true   # nlohmann/json (bundled with Aurore) for the backup and export tests
+      - name: Aurore's nanovg (its sources, and the stb headers in it)
+        run: git -C library/aurore submodule update --init --depth 1 library/lib/extern/nanovg
       # A compiler error or warning becomes an annotation on the file's line
       # (.github/problem-matchers/gcc.json). Not for extern/ nor library/: Aurore's own
       # warnings are not PlayGuard's, and would bury its annotations.
@@ -357,6 +359,8 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
+      - name: Aurore's nanovg (its sources, and the stb headers in it)
+        run: git -C library/aurore submodule update --init --depth 1 library/lib/extern/nanovg
       - name: Compiler messages as annotations
         run: echo "::add-matcher::.github/problem-matchers/gcc.json"
       - name: Dependencies (clang's sanitizer runtime, gcovr, zlib headers)
@@ -464,9 +468,9 @@ jobs:
           ref: ${{ inputs.tag || github.ref }}
           submodules: true
       # Aurore builds SDL3 from its submodule (the desktop's window), GLFW
-      # for -DAURORE_WINDOW=GLFW
-      - name: Aurore's SDL3 and GLFW
-        run: git -C library/aurore submodule update --init --depth 1 library/lib/extern/SDL3 library/lib/extern/glfw
+      # for -DAURORE_WINDOW=GLFW, nanovg
+      - name: Aurore's SDL3, GLFW and nanovg
+        run: git -C library/aurore submodule update --init --depth 1 library/lib/extern/SDL3 library/lib/extern/glfw library/lib/extern/nanovg
       - name: Compiler messages as annotations
         run: echo "::add-matcher::.github/problem-matchers/gcc.json"
       # The packages below as downloaded by the last run (29 MB, 6 s to
@@ -935,6 +939,8 @@ jobs:
           persist-credentials: false
           ref: ${{ inputs.tag || github.ref }}
           submodules: true
+      - name: Aurore's nanovg (its sources, and the stb headers in it)
+        run: git -C library/aurore submodule update --init --depth 1 library/lib/extern/nanovg
       - name: ccache
         run: apt-get update -qq && apt-get install -y -qq --no-install-recommends ccache ca-certificates
       - name: Compiler messages as annotations

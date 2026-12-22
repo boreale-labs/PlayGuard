@@ -17,14 +17,14 @@
 #endif
 #define STBTT_STATIC
 #define STB_TRUETYPE_IMPLEMENTATION
-#include <aurore/extern/nanovg/stb_truetype.h>
+#include <stb_truetype.h>
 #define STB_IMAGE_STATIC
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_JPEG
 #define STBI_NO_STDIO
 #define STBI_NO_LINEAR
 #define STBI_NO_HDR
-#include <aurore/extern/nanovg/stb_image.h>
+#include <stb_image.h>
 // (Not popped: the declarations it leaves unused are warned of at the end
 // of this file.)
 

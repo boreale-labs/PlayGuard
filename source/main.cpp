@@ -65,6 +65,7 @@
 #include "bl_app.h"
 #include "bl_hosver.h"
 #include "kit_text.hpp"
+#include "core/gate.h"
 #include "core/gate_nx.h"
 #include "core/platform.h"
 #include "core/sim_env.h"
@@ -304,6 +305,9 @@ void show_first(aurore::Activity* first)
     aurore::Logger::info("start-up: first screen ready after {} ms", startup_elapsed_ms(StartupStep_Main, StartupStep_FirstScreen));
 }
 
+// A forwarder's opening screen (gate/) stays as long as the intro.
+static_assert(LoadingActivity::INTRO_US == GATE_WAIT_MS * 1000);
+
 // The first screen once the intro is over: checked once a frame.
 void after_intro(LoadingActivity* loading, aurore::Activity* first)
 {
@@ -378,7 +382,7 @@ void start(LoadingActivity* loading)
     mark_step(StartupStep_Probed, "probed");
     if (!probed) {
         aurore::Logger::error("pctl probe failed (0x{:08X}) — showing InitErrorActivity", app::pctl_init_result());
-        show_first(new InitErrorActivity());
+        show_first(new InitErrorActivity(app::pctl_init_result()));
         return;
     }
     loading->show(LoadingActivity::Step::Settings);
@@ -732,7 +736,7 @@ int main(int argc, char* argv[])
     // The loading screen first, with nothing slow before it, and drawn at once
     // (no fade: a frame at alpha 0 is a black one). The rest of the start-up
     // runs from the end of that first frame.
-    auto* loading = new LoadingActivity();
+    auto* loading = new LoadingActivity(LoadingActivity::Mode::Start, config::get().intro);
     perf::set_loading(true);   // ends in show_first
     aurore::Application::pushActivity(loading, aurore::TransitionAnimation::NONE);
     aurore::sync([loading]() { start(loading); });

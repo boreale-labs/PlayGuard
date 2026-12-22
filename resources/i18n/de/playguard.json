@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "Altersbeschränkungen direkt auf der Konsole",
-        "step_console": "Konsole wird geprüft…",
-        "step_settings": "Einstellungen werden gelesen…",
-        "step_screen": "PlayGuard wird geöffnet…",
-        "step_closing": "Jugendschutz wird aktiviert, zurück zum HOME-Menü…",
-        "skip": "Überspringen"
+        "tagline": "Altersbeschränkungen direkt auf der Konsole"
     },
     "tabs": {
         "dashboard": "Heute",
@@ -55,12 +50,6 @@
         "4": "Do",
         "5": "Fr",
         "6": "Sa"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "Der Dienst der Altersbeschränkungen konnte nicht geöffnet werden.",
-        "body": "Diese Homebrew-App funktioniert nur auf einer Konsole mit Custom Firmware (Atmosphère). Eine unveränderte Konsole kann den pctl-Dienst nicht öffnen.",
-        "firmware": "Firmware {} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "Firmware noch nicht unterstützt",
@@ -258,7 +247,7 @@
         "remove_confirm": "Entfernen",
         "gate": {
             "body": "Die Spielzeit wird gerade gezählt, daher werden die Altersbeschränkungen zuerst mit der gespeicherten Geheimzahl vorübergehend aufgehoben (Sie müssen sie nicht kennen).",
-            "confirm": "Aufheben und anwenden",
+            "confirm": "Aufheben & anwenden",
             "relock_manual": "Sie können sie direkt nach der Änderung wieder aktivieren.",
             "failed": "Altersbeschränkungen konnten nicht aufgehoben werden"
         },
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "die Geheimzahl wurde nicht eingegeben, daher wurde nichts geändert",
             "session_closed": "das System hat die Sitzung der Altersbeschränkungen beendet; versuchen Sie es erneut"
+        },
+        "init_error": {
+            "headline": "Der Dienst der Altersbeschränkungen konnte nicht geöffnet werden.",
+            "body": "Diese Homebrew-App funktioniert nur auf einer Konsole mit Custom Firmware (Atmosphère). Eine unveränderte Konsole kann den pctl-Dienst nicht öffnen."
+        },
+        "loading": {
+            "step_closing": "Jugendschutz wird aktiviert, zurück zum HOME-Menü…"
         },
         "upload": {
             "confirm_gist": "Ein geheimer Gist in Ihrem GitHub-Konto: Jeder mit dem Link kann ihn lesen, bis Sie ihn auf GitHub löschen. Er enthält nie die PIN oder die Seriennummer.",

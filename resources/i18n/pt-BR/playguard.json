@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "Controle dos pais direto no console",
-        "step_console": "Verificando o console…",
-        "step_settings": "Lendo as configurações…",
-        "step_screen": "Abrindo o PlayGuard…",
-        "step_closing": "Bloqueando o controle dos pais, voltando ao menu HOME…",
-        "skip": "Pular"
+        "tagline": "Controle dos pais direto no console"
     },
     "tabs": {
         "dashboard": "Hoje",
@@ -55,12 +50,6 @@
         "4": "Qui",
         "5": "Sex",
         "6": "Sáb"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "Não foi possível abrir o serviço de controle dos pais.",
-        "body": "Este homebrew só funciona em um console com firmware personalizado (Atmosphère). Um console original não consegue abrir o serviço pctl.",
-        "firmware": "Firmware {} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "Firmware ainda não compatível",
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "o PIN não foi digitado, então nada foi alterado",
             "session_closed": "o sistema encerrou a sessão do controle dos pais; tente novamente"
+        },
+        "init_error": {
+            "headline": "Não foi possível abrir o serviço de controle dos pais.",
+            "body": "Este homebrew só funciona em um console com firmware personalizado (Atmosphère). Um console original não consegue abrir o serviço pctl."
+        },
+        "loading": {
+            "step_closing": "Bloqueando o controle dos pais, voltando ao menu HOME…"
         },
         "upload": {
             "confirm_gist": "Um gist secreto na sua conta do GitHub: qualquer pessoa com o link pode lê-lo, até você apagá-lo no GitHub. Ele nunca contém o PIN nem o número de série.",

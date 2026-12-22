@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "본체에서 바로 쓰는 자녀 보호 기능",
-        "step_console": "본체 확인 중…",
-        "step_settings": "설정 읽는 중…",
-        "step_screen": "PlayGuard 여는 중…",
-        "step_closing": "자녀 보호 기능을 잠그고 HOME 메뉴로 돌아가는 중…",
-        "skip": "건너뛰기"
+        "tagline": "본체에서 바로 쓰는 자녀 보호 기능"
     },
     "tabs": {
         "dashboard": "오늘",
@@ -55,12 +50,6 @@
         "4": "목",
         "5": "금",
         "6": "토"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "자녀 보호 기능 서비스를 열 수 없습니다.",
-        "body": "이 홈브루는 커스텀 펌웨어(Atmosphère)를 실행하는 본체에서만 작동합니다. 개조하지 않은 본체에서는 pctl 서비스를 열 수 없습니다.",
-        "firmware": "펌웨어 {} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "아직 지원되지 않는 펌웨어",
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "PIN을 입력하지 않아 아무것도 변경하지 않았습니다",
             "session_closed": "시스템이 자녀 보호 기능 세션을 닫았습니다. 다시 시도하세요"
+        },
+        "init_error": {
+            "headline": "자녀 보호 기능 서비스를 열 수 없습니다.",
+            "body": "이 홈브루는 커스텀 펌웨어(Atmosphère)를 실행하는 본체에서만 작동합니다. 개조하지 않은 본체에서는 pctl 서비스를 열 수 없습니다."
+        },
+        "loading": {
+            "step_closing": "자녀 보호 기능을 잠그고 HOME 메뉴로 돌아가는 중…"
         },
         "upload": {
             "confirm_gist": "GitHub 계정의 비밀 Gist: GitHub에서 삭제할 때까지 링크가 있는 사람은 누구나 읽을 수 있습니다. PIN이나 일련번호는 포함되지 않습니다.",

@@ -1,12 +1,7 @@
 {
     "title": "PlayGuard",
     "loading": {
-        "tagline": "本体だけで使える、みまもり設定",
-        "step_console": "本体を確認しています…",
-        "step_settings": "設定を読み込んでいます…",
-        "step_screen": "PlayGuardを開いています…",
-        "step_closing": "みまもり設定をロックして、HOMEメニューに戻ります…",
-        "skip": "スキップ"
+        "tagline": "本体だけで使える、みまもり設定"
     },
     "tabs": {
         "dashboard": "今日",
@@ -55,12 +50,6 @@
         "4": "木",
         "5": "金",
         "6": "土"
-    },
-    "init_error": {
-        "title": "PlayGuard",
-        "headline": "みまもり設定サービスを開けませんでした。",
-        "body": "このHomebrewは、カスタムファームウェア（Atmosphère）で動作する本体でのみ使えます。改造していない本体ではpctlサービスを開けません。",
-        "firmware": "ファームウェア {} · Atmosphère {} · {}"
     },
     "fw_gate": {
         "title": "未対応のファームウェア",
@@ -2148,6 +2137,13 @@
         "error": {
             "not_confirmed": "暗証番号が入力されなかったため、何も変更していません",
             "session_closed": "本体がみまもり設定のセッションを閉じました。もう一度お試しください"
+        },
+        "init_error": {
+            "headline": "みまもり設定サービスを開けませんでした。",
+            "body": "このHomebrewは、カスタムファームウェア（Atmosphère）で動作する本体でのみ使えます。改造していない本体ではpctlサービスを開けません。"
+        },
+        "loading": {
+            "step_closing": "みまもり設定をロックして、HOMEメニューに戻ります…"
         },
         "upload": {
             "confirm_gist": "GitHub アカウントのシークレット Gist：GitHub で削除するまで、リンクを知っている人は誰でも閲覧できます。PIN やシリアル番号は含まれません。",
