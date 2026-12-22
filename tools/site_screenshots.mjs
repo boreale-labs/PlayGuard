@@ -28,7 +28,8 @@ const TOP = 'ArrowUp to the top';
 // its own, on its tab, the focus moved into the page (the open sidebar covers
 // the page's left side), then the keys to it. Never one tab after the other
 // down the sidebar: a press too many there and every screen that follows is
-// its neighbour (1.4.0's gallery).
+// its neighbour (1.4.0's gallery). params: the simulator's (web/params.json);
+// agent: the Boréale agent on its SD card (tools/readme_screenshots.py's agent()).
 const RUNS = [
   { tab: '', screens: [['dashboard', 'ArrowRight']] },
   // Its week, then Monday edited and raised by 15 minutes (the documentation's
@@ -44,6 +45,16 @@ const RUNS = [
   { tab: 'security', screens: [['security', 'ArrowRight']] },
   { tab: 'console', screens: [['console', 'ArrowRight']] },
   { tab: 'preferences', screens: [['preferences', 'ArrowRight']] },
+  // The tour's "new" scene (branding/tour.html), not in the gallery: the Weekly
+  // limit set to 10 h, Eye-care pauses every 45 min (a timer that only warns,
+  // the agent installed), Activity's Whole history. The last key of the
+  // first one changes nothing but the toast, once it goes: the wait for it.
+  { tab: 'play_timer', screens: [['week_budget', 'ArrowRight', TOP, ...Array(4).fill('ArrowDown'), 'Enter', 'Enter',
+    ...Array(4).fill('ArrowDown'), 'Enter', 'ArrowRight', 'Enter', 'ArrowUp']] },
+  { tab: 'play_timer', params: { alarm_only: '1' }, agent: true, screens: [['breaks', 'ArrowRight', TOP,
+    ...Array(9).fill('ArrowDown'), 'Enter', 'Enter', 'ArrowDown', 'ArrowDown', 'Enter']] },
+  { tab: 'activity', screens: [['activity_history', ...Array(6).fill('ArrowRight'), 'ArrowLeft', 'ArrowLeft', 'Enter',
+    TOP, ...Array(5).fill('ArrowDown'), 'Enter']] },
 ];
 const THEMES = (process.env.SITE_SCREENSHOT_THEMES || 'dark').split(',').filter(Boolean);
 const file = (name, theme) => `${name}${theme === 'dark' ? '-dark' : ''}.webp`;
@@ -105,11 +116,20 @@ const screen = (page) => page.evaluate(() => {
 });
 const differ = (a, b) => a.filter((v, i) => Math.abs(v - b[i]) > 16).length > 8;
 
-// The screen once it stopped moving: the same twice, 0.4 s apart (10 s at most).
+// `ms` and `frames` more frames of the page: on a machine that draws one a
+// second, a wait in milliseconds alone sees the same frame twice.
+const wait = (page, ms, frames) => page.evaluate(([ms, frames]) => new Promise((done) => {
+  const start = performance.now();
+  const next = () => (frames-- <= 0 && performance.now() - start >= ms ? done() : requestAnimationFrame(next));
+  requestAnimationFrame(next);
+}), [ms, frames]);
+
+// The screen once it stopped moving: the same twice, 0.4 s and a few frames
+// apart (25 times at most).
 async function still(page) {
   let last = await screen(page);
-  for (let waited = 0; waited < 10000; waited += 400) {
-    await sleep(400);
+  for (let i = 0; i < 25; i++) {
+    await wait(page, 400, 3);
     const now = await screen(page);
     if (!differ(now, last)) return now;
     last = now;
@@ -117,10 +137,19 @@ async function still(page) {
   return last;
 }
 
+// The console's button of a key (Aurore's ControllerButton, web/simulator.js),
+// down and up between two frames: exactly one press for PlayGuard. A key held
+// by Playwright lasts as long as a slow frame, which repeats it past 0.25 s.
+const BUTTONS = { ArrowUp: 3, ArrowRight: 4, ArrowDown: 5, ArrowLeft: 6, Enter: 13 };
+const press = (page, key) => page.evaluate((button) => {
+  window.Module._aurore_web_button(button, 1);
+  window.Module._aurore_web_button(button, 0);
+}, BUTTONS[key]);
+
 // One start of PlayGuard in `lang` and its screens. A browser of its own:
 // SwiftShader's WebGL can crash one (its GPU process), which then opens no
 // page; it takes nothing else along.
-async function run(lang, theme, { tab, screens }) {
+async function run(lang, theme, { tab, params = {}, agent, screens }) {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
     // WebGL 2 without a GPU; and no proxy for a page served from this machine.
@@ -132,7 +161,7 @@ async function run(lang, theme, { tab, screens }) {
     // The footer's clock follows the browser's: from the smoke test's 16:00 too.
     await page.clock.install({ time: new Date(NOW * 1000) });
     await page.clock.resume();
-    const query = new URLSearchParams({ lang, theme, still_focus: '1', now: String(NOW) });
+    const query = new URLSearchParams({ lang, theme, still_focus: '1', now: String(NOW), ...params });
     if (tab) query.set('tab', tab);
     if (version) query.set('version', `${version}:`);
     await page.goto(`${base}?${query}`);
@@ -147,19 +176,27 @@ async function run(lang, theme, { tab, screens }) {
       throw new Error(`${lang}/${theme}: PlayGuard did not start`);
     }
     await sleep(1000);
+    if (agent) {
+      await page.evaluate(() => {
+        const { FS } = window.Module;
+        const contents = '/playguard_data/sd/atmosphere/contents/4200000000504741';
+        FS.mkdirTree(`${contents}/flags`);
+        FS.writeFile(`${contents}/exefs.nsp`, `PFS0${'made-up agent'.repeat(64)}`);
+        FS.writeFile(`${contents}/version.txt`, 'version=9.9.9\n');
+      });
+    }
     await page.focus('#canvas');
     for (const [name, ...keys] of screens) {
-      // A busy machine can miss a press: each one must change the screen
-      // (above the footer, whose clock always does), else it is pressed
-      // again, after 8 s (pressed again too soon, the focus would go one
-      // further); and each
-      // waits for a still screen (an editor that opens a picker, Aurore's
-      // animations), or it could land in the middle.
+      // PlayGuard drops a press while a screen opens: each one waits for a
+      // still screen (an editor that opens a picker, Aurore's animations),
+      // then must change it (above the footer, whose clock always does), else
+      // it is pressed again, after 8 s (pressed again too soon, the focus
+      // would go one further).
       for (const key of keys) {
         if (key === TOP) {
           for (let last = await still(page), same = 0; same < 2;) {
-            await page.keyboard.press('ArrowUp');
-            await sleep(400);
+            await press(page, 'ArrowUp');
+            await wait(page, 400, 3);
             const now = await still(page);
             same = differ(now, last) ? 0 : same + 1;
             last = now;
@@ -169,9 +206,9 @@ async function run(lang, theme, { tab, screens }) {
         const before = await still(page);
         let changed = false;
         for (let attempt = 0; attempt < 3 && !changed; attempt++) {
-          await page.keyboard.press(key);
-          for (let waited = 0; waited < 8000 && !changed; waited += 250) {
-            await sleep(250);
+          await press(page, key);
+          for (let i = 0; i < 32 && !changed; i++) {
+            await wait(page, 250, 2);
             changed = differ(await screen(page), before);
           }
         }
