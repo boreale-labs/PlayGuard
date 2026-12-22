@@ -149,6 +149,9 @@ started with *Choose a user at launch* is counted by the console for the
 account picked, and never a second time. The console's play time and the limits
 do not change. The finished days count the homebrews from the day PlayGuard
 first publishes them this way; the days before stay as Home Assistant has them.
+A forwarder made again under the same name goes on counting for the same
+account, once PlayGuard has been opened; a homebrew given to an account deleted
+from the console since is nobody's again.
 The agent needs to be as recent as this PlayGuard: *Boréale › Components*
 updates it.
 

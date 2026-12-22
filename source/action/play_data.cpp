@@ -356,6 +356,7 @@ void fetch(const PlayAccount* account)
                 for (auto& [other, theirs] : s_entries)
                     if (!homebrews::owned(other).empty()) reload_history(other, theirs);
             notify();
+            if (key.empty()) homebrews::settle();   // a forwarder made again is known only now
             if (key.empty() && given != homebrews::given()) fetch(nullptr);   // given to another meanwhile
         });
     });

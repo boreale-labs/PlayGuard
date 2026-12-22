@@ -616,11 +616,13 @@ if SYNC:
     if os.path.exists(integration_json):
         os.remove(integration_json)
     # sphaira given to Alice before this version: counted in her time today and
-    # this week, not in the finished days Home Assistant already has.
+    # this week, not in the finished days Home Assistant already has. Another
+    # homebrew has an account deleted since: taken back.
     owners_json = os.path.join(nand_dir, "homebrew_owners.json")
     os.makedirs(nand_dir, exist_ok=True)
     with open(owners_json, "w", encoding="utf-8") as f:
-        json.dump({"schema": 1, "titles": {"050537E2542E2000": {"account": "%016X%016X" % (1, 1)}}}, f)
+        json.dump({"schema": 1, "titles": {"050537E2542E2000": {"account": "%016X%016X" % (1, 1)},
+                                           "0505DE1E7EDAC000": {"account": "%016X%016X" % (9, 9)}}}, f)
     icons_txt = os.path.join(nand_dir, "sync", "icons.txt")
     if os.path.exists(icons_txt):
         os.remove(icons_txt)   # a new broker: every icon sent to it
@@ -2201,6 +2203,9 @@ if SYNC:
             or in_week[alice][4] != (in_day[alice] + 20 * 60) // 60 or in_week[leo][4] != in_day[leo] // 60:
         fail(f"the time per account: week {in_week}, two days ago {in_day}")
     wait_for("the day the owners count from", lambda: json.load(open(owners_json, encoding="utf-8")).get("since") == "2026-10-08", 10)
+    owned = {t: e["account"] for t, e in json.load(open(owners_json, encoding="utf-8"))["titles"].items()}
+    if owned != {"050537E2542E2000": alice}:
+        fail(f"a deleted account still has a homebrew: {owned}")
     games_doc = doc(f"{MOD}/games")
     if games_doc.get("homebrew_min") != 340 or "forwarders" not in games_doc or not isinstance(games_doc.get("homebrews"), int):
         fail(f"the games document's homebrews: {json.dumps(games_doc)[:300]}")

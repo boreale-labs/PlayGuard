@@ -76,6 +76,28 @@ bool set(Owners& o, uint64_t title, const std::string& account)
     return true;
 }
 
+size_t keep_accounts(Owners& o, const std::set<std::string>& accounts)
+{
+    if (accounts.empty()) return 0;
+    std::vector<uint64_t> gone;
+    for (const auto& [title, account] : o.by_title)
+        if (!accounts.count(account)) gone.push_back(title);
+    for (const uint64_t title : gone) set(o, title, "");
+    return gone.size();
+}
+
+size_t give_alike(Owners& o, const std::vector<uint64_t>& same)
+{
+    std::string account;
+    for (const uint64_t title : same)
+        if (account = of(o, title); !account.empty()) break;
+    if (account.empty()) return 0;
+    size_t given = 0;
+    for (const uint64_t title : same)
+        if (of(o, title).empty() && set(o, title, account)) given++;
+    return given;
+}
+
 std::string since(const Owners& o)
 {
     const std::string date = json_util::string_at(o.document, "since");
