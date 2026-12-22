@@ -11,7 +11,7 @@
 
 #include "core/sysinfo.h"
 #include "util/klog.hpp"
-#include "util/log_privacy.hpp"
+#include "util/privacy.hpp"
 #include "util/number.hpp"
 #include "util/paths.hpp"
 
@@ -110,7 +110,7 @@ Found find(const std::string& root, bool device_id_valid, uint64_t device_id)
     for (const std::string& name : paths::list_files(root + "/" + rel, ".bin")) {
         if (!name.contains("PRODINFO")) continue;
         // Atmosphère names the backup after the serial number: never in a log.
-        const std::string shown = log_privacy::hide(rel + "/" + name);
+        const std::string shown = privacy::hide(rel + "/" + name);
         std::string data;
         std::string why;
         // paths::read_file (also tries a ".tmp"), then stdio: both must fail
@@ -144,7 +144,7 @@ Found find(const std::string& root, bool device_id_valid, uint64_t device_id)
         klog::debug("prodinfo", "{} PRODINFO backup(s) found, none matches this console", rel);
         found.source = Source::Others;
     } else if (serials.size() == 1) {
-        klog::debug("prodinfo", "one PRODINFO serial among the backups: {}", log_privacy::hide(single_file));
+        klog::debug("prodinfo", "one PRODINFO serial among the backups: {}", privacy::hide(single_file));
         found.source = Source::Single;
         found.serial = *serials.begin();
         found.file   = single_file;

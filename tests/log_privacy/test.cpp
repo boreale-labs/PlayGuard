@@ -6,8 +6,9 @@
 
 #include "util/log_privacy.hpp"
 #include "util/paths.hpp"
+#include "util/privacy.hpp"
 
-using log_privacy::hide;
+using privacy::hide;
 
 static std::string text_of(const std::string& path)
 {
@@ -42,7 +43,7 @@ int main()
     CHECK(hide("I tab activity: start account '00112233445566778899aabbccddeeff' -> choice 1") ==
           "I tab activity: start account '<id>' -> choice 1");
     CHECK(hide("gist created: gist.github.com/someone/00112233445566778899aabbccddeeff") ==
-          "gist created: gist.github.com/someone/<id>");
+          "gist created: gist.github.com/<id>");
 
     // What a report is for stays: codes, title ids, commits, dates.
     same("sync: the author id cannot be read (rc 0x0001088E)");

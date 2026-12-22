@@ -20,6 +20,7 @@
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/paths.hpp"
+#include "util/profile_privacy.hpp"
 #include "util/sync_files.hpp"
 
 namespace report_sections
@@ -83,6 +84,7 @@ std::string agent_files_section()
 
 void install()
 {
+    profile_privacy::install();
     diagnostic::add_header_line([]() { return "fw choice   : " + fw_gate::summary() + "\n"; });
     diagnostic::add_header_line([]() {
         SysInfo si;

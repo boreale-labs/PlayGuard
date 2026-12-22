@@ -9,6 +9,7 @@
 #include "ui/play_ui.hpp"
 #include "util/diagnostics.hpp"
 #include "util/klog.hpp"
+#include "util/outgoing.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/pt_block.hpp"
 
@@ -45,7 +46,7 @@ void save_reference(const pt_block::Block& now)
 void save_report(const pt_block::Reference& ref, const pt_block::Block& now)
 {
     std::string err;
-    const std::string path = diagnostic::save(pt_block::report(ref, now, ui::now_stamp()), &err);
+    const std::string path = diagnostic::save(outgoing::clean(pt_block::report(ref, now, ui::now_stamp())), &err);
     if (path.empty()) {
         klog::error("pt_block", "report not saved: {}", err);
         ui::error(kit_text::str("toast/diag_err"), err);
