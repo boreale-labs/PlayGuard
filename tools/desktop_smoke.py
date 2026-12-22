@@ -124,16 +124,22 @@ must hold the names and the originals, no other file has them, the lists show
 them, and the game goes back to its own name in one press.
 
 The "atlas_covers" scenario turns Activity › Game covers from Atlas on
-(PLAYGUARD_SIM_ATLAS, a folder it makes: the list, five pictures, one of them
-damaged): nothing is read before, each cover then takes its icon's place, a
-picture chosen earlier stays, the icons come back once it is off, and on
-again the covers come from the SD card, the folder emptied.
+(PLAYGUARD_SIM_ATLAS, a copy of web/samples/atlas with one cover damaged):
+nothing is read before the parent has read what is sent and agreed, each cover
+then takes its icon's place, a picture chosen earlier stays, the icons come
+back once it is off, and on again the covers come from the SD card, the
+folder gone.
 The "game_covers" scenario gives the game played most a picture of the SD
 card's icons folder (one too large refused first), then sphaira another:
 game_covers.json and the copies must follow, and the game goes back to its own
 icon in one press. Two games had a picture before the start, their files
 deleted since: one is shown by its copy, the other's copy is damaged and its
 icon stands in.
+
+The "game_sessions" scenario opens the sessions of the game played most from
+its screen in Activity (PLAYGUARD_SIM_JOURNAL=2: a long play log): every
+account's down to the last lines, then those of a homebrew played with no
+account, then Alice's alone, which name nobody.
 
 The "loading" scenario stops the start-up on the loading screen
 (PLAYGUARD_SIM_HOLD_LOADING), at its last step, for its screenshot. Every
@@ -193,7 +199,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -254,6 +260,7 @@ HOMEBREW_OWNER = SCENARIO == "homebrew_owner"
 GAME_NAMES = SCENARIO == "game_names"
 GAME_COVERS = SCENARIO == "game_covers"
 ATLAS_COVERS = SCENARIO == "atlas_covers"
+GAME_SESSIONS = SCENARIO == "game_sessions"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -893,30 +900,17 @@ if GAME_COVERS:
     with open(os.path.join(copies_dir, "0100A1B2C3D42000.jpg"), "w") as f:
         f.write("damaged\n")
 if ATLAS_COVERS:
-    # Atlas' answers: five games of the simulated console, one whose picture is damaged. Star Kart
-    # Racers' and the others' covers are portraits cut square, as wsrv.nl gives them.
+    # Atlas' answers: the web simulator's (web/samples/atlas), Pixel Quest Deluxe's cover damaged.
     atlas_dir = os.path.join(OUT, "atlas")
     atlas_cache = os.path.join(run_dir, "playguard_data", "cache", "atlas_covers")
     shutil.rmtree(atlas_dir, ignore_errors=True)
     shutil.rmtree(atlas_cache, ignore_errors=True)
-    os.makedirs(atlas_dir)
     for f in (atlas_cache + ".json", os.path.join(nand_dir, "game_covers.json"), config_file):
         if os.path.exists(f):
             os.remove(f)
-    def cover(name, title, sky, disc, ground):
-        subprocess.run(IM + ["convert", "-size", "256x256", f"gradient:{sky}", "-fill", disc, "-draw", "circle 176,86 176,46",
-                       "-fill", ground, "-draw", "polygon 0,256 0,190 70,120 130,196 190,140 256,210 256,256", "-fill", "white",
-                       "-gravity", "south", "-pointsize", "30", "-annotate", "+0+18", title, os.path.join(atlas_dir, name + ".jpg")], check=True)
-    cover("smokea1", "STAR KART", "#31105e-#ff7a59", "#ffe9a8", "#1c0b3a")
-    cover("smokea2", "ISLANDS", "#0b6fa4-#a8f0dc", "#fff3b0", "#1f7a4d")
-    cover("smokea3", "DRAGONS", "#3a0d12-#e2572b", "#ffcf5c", "#1a0709")
-    cover("smokea4", "PUZZLES", "#5b2a86-#f7a8d8", "#ffffff", "#36185a")
-    with open(os.path.join(atlas_dir, "smokea5.jpg"), "w") as f:
+    shutil.copytree(os.path.join(ROOT, "web", "samples", "atlas"), atlas_dir)
+    with open(os.path.join(atlas_dir, "pixelquest.jpg"), "w") as f:
         f.write("damaged\n")
-    atlas_games = {"0100A1B2C3D40000": "smokea1", "0100A1B2C3D41000": "smokea2", "0100A1B2C3D43000": "smokea3",
-                   "0100A1B2C3D44000": "smokea4", "0100A1B2C3D42000": "smokea5"}
-    json.dump({"schema": 1, "platform": "switch", "generated": "2026-12-22", "source": "smoke", "games": atlas_games},
-              open(os.path.join(atlas_dir, "covers.json"), "w"))
     env["PLAYGUARD_SIM_ATLAS"] = os.path.abspath(atlas_dir)
     # Island Builders has a picture chosen in an earlier run: it comes before the cover.
     os.makedirs(os.path.join(nand_dir, "covers"), exist_ok=True)
@@ -924,6 +918,13 @@ if ATLAS_COVERS:
               open(os.path.join(nand_dir, "game_covers.json"), "w"))
     subprocess.run(IM + ["convert", "-size", "256x256", "gradient:#143d2b-#9fd38a", "-fill", "#f2c14e", "-draw",
                    "polygon 40,220 128,70 216,220", os.path.join(nand_dir, "covers", "0100A1B2C3D41000.jpg")], check=True)
+if GAME_SESSIONS:
+    # Months of play in the console's log, sphaira's forwarders among the games, given to nobody.
+    env["PLAYGUARD_SIM_JOURNAL"] = "2"
+    env["PLAYGUARD_SIM_HOMEBREW"] = "2"
+    for f in ("play_journal.json", "homebrew_owners.json"):
+        if os.path.exists(os.path.join(nand_dir, f)):
+            os.remove(os.path.join(nand_dir, f))
 if LIBRARY:
     # A large library: All games builds its first covers, then the rest on
     # "Show every game".
@@ -3635,6 +3636,48 @@ if HOMEBREW_OWNER:
     if json.load(open(owners_file, encoding="utf-8")).get("titles"):
         fail("sphaira is still given to an account")
     finish()
+if GAME_SESSIONS:
+    # Activity › All games, a game's screen › Sessions: everyone's, then sphaira's, then Alice's.
+    time.sleep(3)
+    def sessions(name, right=0):
+        go_to("All games", "Up")
+        key("Return")
+        time.sleep(1)
+        if right:
+            key("Right", right)
+        key("Return")
+        time.sleep(1)
+        go_to("Sessions")
+        shot(name)
+        key("Return")
+        time.sleep(1)
+    key("Down", steps("dashboard", "activity"))
+    key("Right")               # Every account, the first chip
+    key("Return")
+    time.sleep(1)
+    key_to_end("Down")         # the last line: Account shown first
+    sessions("01_game")
+    shot("02_everyone")
+    key("Down", 8)
+    shot("03_everyone_latest")
+    key_to_end("Down")
+    shot("04_everyone_end")
+    key("Escape", 3)
+    time.sleep(1)
+    key_to_end("Down")
+    sessions("05_homebrew_game", 4)
+    shot("06_homebrew")
+    key("Escape", 3)
+    key("Up", 12)              # back to the accounts' chips
+    key("Right")               # Alice
+    key("Return")
+    time.sleep(2)
+    key_to_end("Down")
+    sessions("07_alice_game")
+    shot("08_alice")
+    key("Down", 8)
+    shot("09_alice_latest")
+    finish()
 if GAME_NAMES:
     # Activity › All games, a game's screen › Rename: the name typed over its own, seen there, in
     # the list and in the file; then back to its own; then sphaira, whose two forwarders share theirs.
@@ -3783,27 +3826,35 @@ if ATLAS_COVERS:
             time.sleep(0.3)
         if kept() != names:
             fail(f"covers kept: {kept()}, not {names}")
+    def is_on():
+        return bool(json.load(open(config_file)).get("atlas_covers"))
     key("Down", steps("dashboard", "activity"))
     key("Right")
     time.sleep(1)
     shot("01_icons")
-    key_to_end("Down")
-    go_to(ATLAS_LINE, "Up")
+    go_to(ATLAS_LINE, most=40)
     shot("02_off")
-    if kept() or os.path.exists(atlas_cache + ".json"):
-        fail("something of Atlas' was read with the setting off")
     key("Return")
-    wait_kept(["smokea1.jpg", "smokea3.jpg", "smokea4.jpg"])   # the damaged one is not kept, nor one a chosen picture stands for
-    time.sleep(2)
-    shot("03_on")
-    if not json.load(open(config_file)).get("atlas_covers"):
+    time.sleep(1)
+    shot("03_what_is_sent")
+    key("Escape")
+    time.sleep(1)
+    if is_on() or kept() or os.path.exists(atlas_cache + ".json"):
+        fail("something of Atlas' was read, or the setting turned on, without the parent's word")
+    key("Return")
+    time.sleep(1)
+    key("Right")               # Turn on
+    key("Return")
+    # The games shown so far, but the damaged one and the one a chosen picture stands for.
+    wait_kept(["puzzlegarden.jpg", "starkart.jpg"])
+    time.sleep(1)
+    shot("04_on")
+    if not is_on():
         fail("the setting was not saved")
-    key_to_end("Up")
-    shot("04_cards")
-    key_to_end("Down")
     go_to("All games", "Up")
     key("Return")
     time.sleep(2)
+    wait_kept(["puzzlegarden.jpg", "starkart.jpg"])   # the games shown, no other
     shot("05_all_games")
     key("Return")
     time.sleep(1)
@@ -3812,25 +3863,28 @@ if ATLAS_COVERS:
     key("Return")
     time.sleep(3)
     shot("07_pictures")        # its cover in the original icon's place
-    key("Escape")
-    time.sleep(1)
-    key("Escape")
-    time.sleep(1)
-    key("Escape")
-    time.sleep(1)
-    go_to(ATLAS_LINE)
-    key("Return")
-    time.sleep(2)
+    for _ in range(3):
+        key("Escape")
+        time.sleep(1)
     key_to_end("Up")
-    shot("08_icons_again")
+    shot("08_covers")
+    go_to(ATLAS_LINE, most=40)
+    key("Return")
+    time.sleep(1)
+    if is_on():
+        fail("the setting was not turned off")
+    key_to_end("Up")
+    shot("09_icons_again")
     # On again, nothing to be had from the network: the covers are the SD card's.
     shutil.rmtree(atlas_dir)
-    key_to_end("Down")
-    go_to(ATLAS_LINE, "Up")
+    go_to(ATLAS_LINE, most=40)
     key("Return")
-    time.sleep(2)
+    time.sleep(1)
+    key("Right")
+    key("Return")
+    time.sleep(1)
     key_to_end("Up")
-    shot("09_from_sd_card")
+    shot("10_from_sd_card")
     finish()
 if WEEK_BUDGET:
     # Play timer › Weekly limit: the screen with no budget, the picker, 10 h chosen (rules.json

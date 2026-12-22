@@ -159,14 +159,26 @@ ActivityTab::ActivityTab()
     // The games' covers from Atlas: the note says what is sent, before the switch is turned on.
     atlas_note->setSingleLine(false);
     ui::set_visible_all({ { atlas.getView(), game_icons::wanted() }, { atlas_note.getView(), game_icons::wanted() } });
-    atlas->init("playguard/activity/atlas/title"_i18n, config::get().atlas_covers, [this](bool on) {
+    const auto change_atlas = [this](bool on) {
         if (!pin_lock::confirm()) {
             klog::info("tab", "activity: covers from Atlas not changed, no PIN");
             atlas->setOn(!on, false);
             ui::refuse(pin_lock::refusal_text());
             return;
         }
+        atlas->setOn(on);
         atlas_cover_flow::set_on(on);
+    };
+    atlas->init("playguard/activity/atlas/title"_i18n, config::get().atlas_covers, [this, change_atlas](bool on) {
+        if (!on) {
+            change_atlas(false);
+            return;
+        }
+        // What is sent, and to whom, read before anything is: the note is below the line, maybe out of view.
+        atlas->setOn(false, false);
+        klog::debug("tab", "activity: covers from Atlas, what is sent shown first");
+        ui::confirm("playguard/activity/atlas/title"_i18n + "\n\n" + "playguard/activity/atlas/note"_i18n,
+                    "playguard/activity/atlas/turn_on"_i18n, [change_atlas]() { change_atlas(true); });
     });
     homebrews->registerClickAction([](aurore::View*) {
         klog::debug("tab", "activity: who plays the homebrews opened");
@@ -524,7 +536,7 @@ void ActivityTab::build_cards()
             if (!data || !g) return true;
             std::vector<unsigned char> bytes;
             if (const auto b = game_icons::bytes(g->app_id)) bytes = *b;
-            aurore::Application::pushActivity(new GameActivity(*g, data, std::move(bytes), shown_account() < 0, this->history));
+            aurore::Application::pushActivity(new GameActivity(*g, data, std::move(bytes), play_data::key_of(chosen_account()), this->history));
             return true;
         });
         this->cards.push_back(c);

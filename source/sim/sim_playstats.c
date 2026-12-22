@@ -8,6 +8,7 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include <stdatomic.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "core/calendar.h"
@@ -76,17 +77,16 @@ void playstats_fetch(PlayStats *out)
     playstats_fetch_for(out, NULL);
 }
 
-// When the made-up week was played: each day's games one after the other,
-// half from 16:30 and half from 19:00 on school days, from 10:00 and 15:00 at
-// the weekend, today's in one stretch ending before now; folded as the
-// console's log is (util/playlog.h).
-static void sim_hours(PlayStats *out)
+// When the made-up week was played, as the focus events of its games (2 per
+// stretch): each day's games one after the other, half from 16:30 and half
+// from 19:00 on school days, from 10:00 and 15:00 at the weekend, today's in
+// one stretch ending before now.
+enum { GAMES = 16, WEEK_EVENTS = 7 * GAMES * 2 };
+static size_t sim_week(const PlayStats *out, PlayLogEvent ev[WEEK_EVENTS])
 {
     const TimeRule *rule = time_console_rule();
     u64 starts[7];
     for (int k = 0; k < 7; k++) starts[k] = local_midnight(rule, out->now, k);
-    enum { GAMES = 16 };
-    PlayLogEvent ev[7 * GAMES * 2];
     size_t n = 0;
     for (int k = 6; k >= 0; k--) {
         const bool weekend = out->day_wday[k] == 0 || out->day_wday[k] == 6;
@@ -111,6 +111,16 @@ static void sim_hours(PlayStats *out)
             }
         }
     }
+    return n;
+}
+
+// Its hours, folded as the console's log is (util/playlog.h).
+static void sim_hours(PlayStats *out)
+{
+    u64 starts[7];
+    for (int k = 0; k < 7; k++) starts[k] = local_midnight(time_console_rule(), out->now, k);
+    PlayLogEvent ev[WEEK_EVENTS];
+    const size_t n = sim_week(out, ev);
     playlog_fold_hours(ev, n, out->now, starts, &out->hours);
     out->hours_ok = true;
 }
@@ -298,47 +308,83 @@ Result owned_log_read(const PlayAccount *account, const u64 *ids, size_t n_ids, 
     return 0;
 }
 
-// The older play log: none, or with PLAYGUARD_SIM_JOURNAL an hour of the first
-// game by the first account 200, 199 and 198 days ago, and an hour of
-// sphaira's forwarder, on no account, 199 days ago.
-#define SIM_JOURNAL_EVENTS (4 * 5)
+// The play log, whole: the week's play (sim_week), each stretch shared
+// between the accounts as the figures are, one after the other; before it,
+// with PLAYGUARD_SIM_JOURNAL, an hour of the first game by the first account
+// 200, 199 and 198 days ago, and an hour of sphaira's forwarder, on no
+// account, 199 days ago; with 2, 300 days of the first game too, by each
+// account in turn.
+#define SIM_LOG_MAX 4096
+static PlayLogEvent s_log[SIM_LOG_MAX];
+
+static void log_put(size_t *n, u64 app_id, uint8_t kind, u64 at, u64 account)
+{
+    if (*n < SIM_LOG_MAX) s_log[(*n)++] = (PlayLogEvent){ app_id, kind, at, 0, { account, account } };
+}
+
+// A game launched, played and closed, by the `account`-th account (0: none).
+static void log_run(size_t *n, u64 app_id, u64 at, u64 seconds, u64 account)
+{
+    log_put(n, 0, PlayLogEv_Launch, at, 0);
+    if (account) log_put(n, 0, PlayLogEv_AccountOpen, at, account);
+    log_put(n, app_id, PlayLogEv_Focus, at, 0);
+    log_put(n, app_id, PlayLogEv_Exit, at + seconds, 0);
+    if (account) log_put(n, 0, PlayLogEv_AccountClose, at + seconds, account);
+}
+
+static size_t sim_log(void)
+{
+    static const struct { int days_ago, hour; bool homebrew; } RUNS[] = {
+        { 200, 15, false }, { 199, 15, false }, { 199, 18, true }, { 198, 15, false }
+    };
+    const int older = (int)sim_env_int("PLAYGUARD_SIM_JOURNAL", 0, 0, 2);
+    const size_t accounts = sim_accounts();
+    size_t first = 0, n = 0;
+    while (first + 1 < SIM_GAME_COUNT && !SIM_GAMES[first].played) first++;
+    const u64 game = SIM_GAMES[first].id;
+    u64 now = 0;
+    time_local_now(&now, NULL);
+    const TimeRule *rule = time_console_rule();
+    for (int day = 306; older == 2 && day > 200; day--)
+        if (day % 3) log_run(&n, game, local_midnight(rule, now, day) + (u64)(9 + day % 11) * 3600, (u64)(12 + day * 7 % 95) * 60, accounts ? 1 + (u64)day % accounts : 0);
+    for (size_t r = 0; older && r < sizeof(RUNS) / sizeof(RUNS[0]); r++)
+        log_run(&n, RUNS[r].homebrew ? 0x050537E2542E2000ULL : game, local_midnight(rule, now, RUNS[r].days_ago) + (u64)RUNS[r].hour * 3600, 3600,
+                RUNS[r].homebrew ? 0 : 1);
+    for (int day = 197; older == 2 && day > 6; day--)
+        if (day % 3) log_run(&n, game, local_midnight(rule, now, day) + (u64)(9 + day % 11) * 3600, (u64)(12 + day * 7 % 95) * 60, accounts ? 1 + (u64)day % accounts : 0);
+
+    PlayStats *week = malloc(sizeof(*week));
+    if (!week) return n;
+    playstats_fetch(week);
+    PlayLogEvent ev[WEEK_EVENTS];
+    const size_t events = sim_week(week, ev);
+    free(week);
+    for (size_t i = 0; i + 1 < events; i += 2) {
+        const u64 seconds = ev[i + 1].ts_user - ev[i].ts_user;
+        const size_t shared = sim_is_homebrew(ev[i].app_id) ? 0 : accounts;
+        if (!shared) log_run(&n, ev[i].app_id, ev[i].ts_user, seconds, 0);
+        u64 at = ev[i].ts_user;
+        for (size_t k = 0; k < shared; k++) {
+            const u64 part = share_of(seconds, k, shared);
+            if (part) log_run(&n, ev[i].app_id, at, part, k + 1);
+            at += part;
+        }
+    }
+    return n;
+}
 
 Result play_journal_range(u64 since, int32_t *index, int32_t *end, bool *cut)
 {
     (void)since;   // the days already read are left out by the reader
-    *index = 0;
-    *end = sim_env_flag("PLAYGUARD_SIM_JOURNAL") ? SIM_JOURNAL_EVENTS : 0;
+    *index = *end = 0;
     *cut = false;
-    return sim_no_pdm() ? (Result)0x1A0C : 0;
+    if (sim_no_pdm()) return (Result)0x1A0C;
+    *end = (int32_t)sim_log();
+    return 0;
 }
 
 Result play_journal_read(int32_t *index, int32_t end, PlayLogEvent out[PLAY_JOURNAL_CHUNK], size_t *n)
 {
-    static const struct { int days_ago, hour; bool homebrew; } RUNS[SIM_JOURNAL_EVENTS / 5] = {
-        { 200, 15, false }, { 199, 15, false }, { 199, 18, true }, { 198, 15, false }
-    };
-    size_t first = 0;
-    while (first + 1 < SIM_GAME_COUNT && !SIM_GAMES[first].played) first++;
-    u64 now = 0;
-    time_local_now(&now, NULL);
-    *n = 0;
-    for (; *index < end; (*index)++) {
-        const int run = *index / 5, step = *index % 5;
-        const u64 id = RUNS[run].homebrew ? 0x050537E2542E2000ULL : SIM_GAMES[first].id;
-        const u64 at = local_midnight(time_console_rule(), now, RUNS[run].days_ago) + (u64)RUNS[run].hour * 3600;
-        PlayLogEvent *e = &out[*n];
-        *e = (PlayLogEvent){ 0, PlayLogEv_Launch, at, 0, { 0, 0 } };
-        if (step == 1 || step == 4) {   // the account, open while the game runs
-            if (RUNS[run].homebrew) continue;
-            e->kind = step == 1 ? PlayLogEv_AccountOpen : PlayLogEv_AccountClose;
-            e->uid[0] = e->uid[1] = 1;
-            if (step == 4) e->ts_user += 3600;
-        } else if (step) {
-            e->app_id = id;
-            e->kind = step == 2 ? PlayLogEv_Focus : PlayLogEv_Exit;
-            if (step == 3) e->ts_user += 3600;
-        }
-        (*n)++;
-    }
+    for (*n = 0; *index < end && *n < PLAY_JOURNAL_CHUNK; (*index)++) out[(*n)++] = s_log[*index];
     return 0;
 }

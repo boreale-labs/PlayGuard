@@ -464,7 +464,17 @@
         "atlas": {
             "title": "Carátulas de los juegos de Atlas (vía wsrv.nl)",
             "note": "La carátula de cada juego en lugar de su ícono, solo en PlayGuard. Desactivado, no se pide nada. Activado, PlayGuard lee la lista completa de carátulas de Atlas (en jsDelivr) y luego descarga cada carátula una sola vez de wsrv.nl, que ve tu dirección IP y la carátula pedida, es decir, el juego. No se envía ninguna cuenta, tiempo de juego ni identificador de la consola. Una imagen elegida por ti va primero. Datos de IGDB.com.",
+            "turn_on": "Activar",
             "own_note": "Su carátula de Atlas"
+        },
+        "sessions": {
+            "title": "Sesiones",
+            "by_weekday": "Por día de la semana",
+            "weekday_legend": "El tiempo jugado cada día, todas las semanas juntas",
+            "latest": "Últimas sesiones",
+            "loading": "Leyendo el registro de juego de la consola… {} %",
+            "none": "No hay ninguna sesión de este juego en el registro de la consola.",
+            "note": "Según el registro de juego de la consola, que empieza aquí: {}. La consola borra con el tiempo sus entradas más antiguas, así que las sesiones pueden sumar menos que el tiempo total. Una pausa de menos de 5 minutos sigue siendo la misma sesión."
         }
     },
     "library": {

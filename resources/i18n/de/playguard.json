@@ -464,7 +464,17 @@
         "atlas": {
             "title": "Spielecover von Atlas (über wsrv.nl)",
             "note": "Das Cover jedes Spiels anstelle seines Symbols, nur in PlayGuard. Aus: Es wird nichts angefragt. Ein: PlayGuard liest die ganze Coverliste von Atlas (bei jsDelivr) und lädt dann jedes Cover einmal von wsrv.nl herunter. Dieser Dienst sieht Ihre IP-Adresse und das angefragte Cover, also das Spiel. Kein Konto, keine Spielzeit und keine Konsolen-ID werden gesendet. Ein von Ihnen gewähltes Bild hat Vorrang. Daten von IGDB.com.",
+            "turn_on": "Einschalten",
             "own_note": "Sein Cover von Atlas"
+        },
+        "sessions": {
+            "title": "Sitzungen",
+            "by_weekday": "Nach Wochentag",
+            "weekday_legend": "Die gespielte Zeit je Wochentag, alle Wochen zusammen",
+            "latest": "Letzte Sitzungen",
+            "loading": "Spielprotokoll der Konsole wird gelesen … {} %",
+            "none": "Keine Sitzung dieses Spiels im Protokoll der Konsole.",
+            "note": "Aus dem Spielprotokoll der Konsole, Beginn: {}. Die Konsole löscht mit der Zeit ihre ältesten Einträge, daher kann die Summe der Sitzungen unter der Gesamtzeit liegen. Eine Pause unter 5 Minuten bleibt Teil der Sitzung."
         }
     },
     "library": {

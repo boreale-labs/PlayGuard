@@ -464,7 +464,17 @@
         "atlas": {
             "title": "Copertine dei giochi da Atlas (tramite wsrv.nl)",
             "note": "La copertina di ogni gioco al posto della sua icona, solo in PlayGuard. Disattivato, non viene chiesto nulla. Attivato, PlayGuard legge l'intero elenco delle copertine di Atlas (da jsDelivr), poi scarica ogni copertina una sola volta da wsrv.nl, che vede il tuo indirizzo IP e la copertina richiesta, quindi il gioco. Nessun account, tempo di gioco o ID della console viene inviato. Un'immagine scelta da te ha la precedenza. Dati di IGDB.com.",
+            "turn_on": "Attiva",
             "own_note": "La sua copertina da Atlas"
+        },
+        "sessions": {
+            "title": "Sessioni",
+            "by_weekday": "Per giorno della settimana",
+            "weekday_legend": "Il tempo giocato ogni giorno, tutte le settimane insieme",
+            "latest": "Ultime sessioni",
+            "loading": "Lettura del registro di gioco della console… {} %",
+            "none": "Nessuna sessione di questo gioco nel registro della console.",
+            "note": "Dal registro di gioco della console, che inizia qui: {}. Col tempo la console elimina le voci più vecchie, quindi le sessioni possono dare meno del tempo totale. Una pausa sotto i 5 minuti resta nella sessione."
         }
     },
     "library": {

@@ -153,6 +153,7 @@
   "sys_notes": {"label": "Versie-informatie (GitHub, switchbrew)", "options": {"": "Onbereikbaar", "sample": "Voorbeeldantwoorden", "offline": "Offline"}},
   "dev_builds": {"label": "Ontwikkelbuilds (GitHub-API)", "options": {"": "Onbereikbaar", "sample": "Voorbeeldantwoorden", "offline": "Offline"}},
   "dev_builds_delay": {"label": "Elk antwoord van GitHub vertraagd met (ms)"},
+  "atlas": {"label": "Gamecovers (Atlas, wsrv.nl)", "options": {"": "Onbereikbaar", "sample": "Voorbeeldantwoorden", "offline": "Offline"}},
   "github_login": {"label": "Aanmelden bij GitHub", "options": {"": "Onbereikbaar", "ok": "Goedgekeurd", "denied": "Geweigerd", "offline": "Offline"}},
   "paste": {"label": "Antwoord op 'Een rapport online versturen'"},
   "fail": {"label": "Laten mislukken", "options": {"unlock": "Ontgrendelen", "unverified": "Ontgrendelen niet bevestigd", "relock": "Opnieuw vergrendelen", "write": "Elke instelling wegschrijven", "timer": "Timer lezen", "clock": "Klok instellen", "pin": "Pincode lezen", "pin_entry": "Pincodescherm geannuleerd", "bedtime": "Bedtijd", "remove": "Een game verwijderen", "launch": "Startversie herstellen", "verify": "Integriteitscontrole", "forwarder": "Een forwarder installeren of verwijderen"}},

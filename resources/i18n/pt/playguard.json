@@ -464,7 +464,17 @@
         "atlas": {
             "title": "Capas dos jogos do Atlas (via wsrv.nl)",
             "note": "A capa de cada jogo em vez do seu ícone, apenas no PlayGuard. Desativado, nada é pedido. Ativado, o PlayGuard lê a lista completa de capas do Atlas (no jsDelivr) e depois transfere cada capa uma única vez do wsrv.nl, que vê o seu endereço IP e a capa pedida, ou seja, o jogo. Nenhuma conta, tempo de jogo ou identificador da consola é enviado. Uma imagem escolhida por si vem primeiro. Dados de IGDB.com.",
+            "turn_on": "Ativar",
             "own_note": "A sua capa do Atlas"
+        },
+        "sessions": {
+            "title": "Sessões",
+            "by_weekday": "Por dia da semana",
+            "weekday_legend": "O tempo jogado em cada dia, todas as semanas juntas",
+            "latest": "Últimas sessões",
+            "loading": "A ler o registo de jogo da consola… {} %",
+            "none": "Nenhuma sessão deste jogo no registo da consola.",
+            "note": "Segundo o registo de jogo da consola, que começa aqui: {}. Com o tempo, a consola apaga as entradas mais antigas, por isso as sessões podem somar menos do que o tempo total. Uma pausa de menos de 5 minutos fica na sessão."
         }
     },
     "library": {

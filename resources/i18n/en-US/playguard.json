@@ -464,7 +464,17 @@
         "atlas": {
             "title": "Game covers from Atlas (via wsrv.nl)",
             "note": "Each game's cover in place of its icon, in PlayGuard only. Off, nothing is asked. On, PlayGuard reads Atlas' whole list of covers (from jsDelivr), then downloads each cover once from wsrv.nl, which sees your IP address and the cover asked for, so the game. No account, play time or console ID is sent. A picture you chose comes first. Data from IGDB.com.",
+            "turn_on": "Turn on",
             "own_note": "Its cover from Atlas"
+        },
+        "sessions": {
+            "title": "Sessions",
+            "by_weekday": "By day of the week",
+            "weekday_legend": "The time played on each day, all weeks together",
+            "latest": "Latest sessions",
+            "loading": "Reading the console's play log… {} %",
+            "none": "No session of this game in the console's play log.",
+            "note": "From the console's play log, which starts on {}. The console drops its oldest entries with time, so the sessions can add up to less than the all-time figure. A break under 5 minutes stays in the session."
         }
     },
     "library": {
