@@ -423,20 +423,21 @@ if (PLATFORM_SWITCH)
         BYPRODUCTS ${GATE_NRO}
         COMMENT "Building the forwarders' PIN gate")
     # The .nro is not compressed: the catalogs (indented in the sources) go
-    # into its RomFS minified (tools/minify_catalogs.py, on the assembled
-    # copy). Without Python the build goes on with the readable ones.
+    # into its RomFS as <name>.json.z, which Aurore inflates
+    # (tools/pack_catalogs.py, on the assembled copy). Without Python the
+    # build goes on with the readable ones.
     find_program(PLAYGUARD_PYTHON NAMES python3 python)
     if (PLAYGUARD_PYTHON)
-        set(MINIFY_CATALOGS COMMAND ${PLAYGUARD_PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/tools/minify_catalogs.py ${MERGED_RESOURCES})
+        set(PACK_CATALOGS COMMAND ${PLAYGUARD_PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/tools/pack_catalogs.py ${MERGED_RESOURCES})
     else ()
-        message(WARNING "No Python: the catalogs go into the .nro's RomFS as they are (about 0.5 MB larger)")
-        set(MINIFY_CATALOGS)
+        message(WARNING "No Python: the catalogs go into the .nro's RomFS as they are (about 2.3 MB larger)")
+        set(PACK_CATALOGS)
     endif ()
     add_custom_target(${PROJECT_NAME}.nro ALL DEPENDS ${PROJECT_NAME} playguard_forwarder playguard_gate
         COMMAND ${NX_NACPTOOL_EXE} --create "PlayGuard" "${PROJECT_AUTHOR}"
                 "${APP_VERSION}" ${PROJECT_NAME}.nacp --titleid=${PROJECT_TITLEID}
         ${ASSEMBLE_RESOURCES}
-        ${MINIFY_CATALOGS}
+        ${PACK_CATALOGS}
         COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/forwarder
         COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.nso ${MERGED_RESOURCES}/forwarder/main
         COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.npdm ${MERGED_RESOURCES}/forwarder/main.npdm
