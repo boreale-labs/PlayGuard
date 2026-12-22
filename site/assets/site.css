@@ -97,6 +97,9 @@ pre code { background: none; border: 0; padding: 0; color: #d6deeb; }
 .video-sound[aria-pressed="true"] .off { display: none; }
 
 /* A title of the home page's install, in the columns. */
+/* A long word (« Compatibilidade », large text on a narrow phone) wraps
+   instead of widening the page. */
+h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
 .columns h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.025em; margin: 0 0 28px; }
 /* The page not found, under the sky. */
 .lost { padding: clamp(56px, 10vw, 120px) var(--edge-r) clamp(72px, 12vw, 140px) var(--edge-l); }

@@ -23,8 +23,8 @@ Busca *PlayGuard* en el Homebrew App Store o en el App Store de sphaira e instá
 Abre PlayGuard **sobre un juego** (mantén presionado R al iniciar un juego, con hbmenu, sphaira o el Homebrew App Store), con **el usuario de un adulto**:
 
 - sobre un juego, PlayGuard se ejecuta como aplicación, con toda su memoria; desde el Álbum se ejecuta como applet, con menos;
-- ese tiempo cuenta como tiempo de juego del niño, a menos que *Seguridad › Pausar el control parental mientras estoy en PlayGuard* esté activado (desactivado de forma predeterminada): entonces, una vez ingresado el PIN, PlayGuard pone en pausa el control parental mientras estás en él, y se reactiva al salir.
-- una vez ingresado el PIN, PlayGuard pone en pausa el control parental mientras estás en él, para que ese tiempo no se descuente del tiempo del niño; se reactiva al salir.
+- la consola cuenta el tiempo que se pasa en PlayGuard como tiempo de ese juego y se lo asigna al usuario elegido al iniciarlo: el de un adulto, no el de un niño;
+- ese tiempo cuenta como tiempo de juego del niño, a menos que *Seguridad › Pausar el control parental mientras estoy en PlayGuard* esté activado (activado de forma predeterminada): entonces, una vez ingresado el PIN, PlayGuard pone en pausa el control parental mientras estás en él, y se reactiva al salir.
 
 ## 3. Sigue *Primeros pasos*
 
