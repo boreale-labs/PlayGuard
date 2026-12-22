@@ -25,7 +25,7 @@ const char* const RANKS[] = {
     "console_lock_long", "backup", "update", "installed", "crash", "upload",
     // The console (CONSOLE below).
     "hbmenu_route", "games", "patches", "sd_space", "sd_", "data_", "rescue_old", "rescue_restart", "went_back",
-    "hbmenu_lifted", "hbmenu_removed", "forwarder_gone", "gate_refusals", "gate_paused", "gate_remake", "gate_climb", "compat", "sys_firmware", "sys_atmosphere", "sys_hekate", "ha_integration", "serial", "other_system",
+    "hbmenu_lifted", "hbmenu_removed", "forwarder_gone", "gate_refusals", "gate_paused", "gate_remake", "gate_climb", "compat", "sys_firmware", "sys_atmosphere", "sys_hekate", "ha_integration", "agent_gone", "serial", "other_system",
 };
 // The first of RANKS about the console: it and every one after it.
 const int CONSOLE = 20;
@@ -58,10 +58,10 @@ std::string tab_of(const std::string& id)
 {
     // The network clock is a screen reached from Play timer, the forwarders'
     // and the homebrew menu's entries are Security's, the Home Assistant
-    // integration's is Boréale's; Today says the changes seen outside and
+    // integration's and the agent's are Boréale's; Today says the changes seen outside and
     // the limits to put back.
     if (id == "clock" || id == "clock_off") return "play_timer";
-    if (id == "ha_integration") return "boreale";
+    if (id == "ha_integration" || id == "agent_gone") return "boreale";
     if (id == "hbmenu_route" || id == "hbmenu_lifted" || id == "hbmenu_removed" || id == "forwarder_gone" || id == "gate_remake" ||
         text::starts_with(id, "gate_"))
         return "security";

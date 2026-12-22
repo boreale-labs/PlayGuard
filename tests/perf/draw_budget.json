@@ -3,17 +3,17 @@
   "screens": {
     "today": {
       "keys": "Right",
-      "draw_calls": 226,
+      "draw_calls": 210,
       "triangles": 7999
     },
     "games": {
       "keys": "Down Down Right",
-      "draw_calls": 355,
+      "draw_calls": 341,
       "triangles": 12263
     },
     "console": {
       "keys": "Down Down Down Down Down Down Right",
-      "draw_calls": 210,
+      "draw_calls": 199,
       "triangles": 7008
     }
   }

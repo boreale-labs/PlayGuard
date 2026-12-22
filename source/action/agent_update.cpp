@@ -5,6 +5,7 @@
 #include <aurore.hpp>
 #include <format>
 #include <memory>
+#include <string_view>
 
 #include "action/agent_manage_flow.hpp"
 #include "action/bundled_modules.hpp"
@@ -38,6 +39,11 @@ const modules::Module& agent()
 void record(const char* what)
 {
     history_flow::record_event("module", "", aurore::getStr(std::string("playguard/modules/done/") + what, agent().title));
+    // Removed on purpose: the bell does not say it is gone (action/agent_watch).
+    if (std::string_view(what) == "removed" && !config::get().agent_seen.empty()) {
+        config::get().agent_seen.clear();
+        ui::save_config();
+    }
 }
 
 // Whether the new agent answers: pg:agent registered and PlayGuard's Hello accepted.

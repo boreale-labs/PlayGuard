@@ -476,6 +476,7 @@ static void test_preferences()
     config::get().support_reminder = false;
     config::get().seen_version = "1.2.0";
     config::get().agent_update_skipped = std::string(64, 'a');
+    config::get().agent_seen = "2026-12-15";
     CHECK(save_config());
     config::get() = config::Config{};
     config::load();
@@ -484,9 +485,10 @@ static void test_preferences()
     CHECK(config::get().logs_keep == 50 && config::get().logs_keep_days == 365 && config::get().logs_keep_mb == 20);
     CHECK(!config::get().support_reminder && config::get().seen_version == "1.2.0");
     CHECK(config::get().agent_update_skipped == std::string(64, 'a'));
-    write_config(R"({"agent_update_skipped": ")" + std::string(65, 'b') + R"("})");
+    CHECK(config::get().agent_seen == "2026-12-15");
+    write_config(R"({"agent_update_skipped": ")" + std::string(65, 'b') + R"(", "agent_seen": "yes"})");
     config::load();
-    CHECK(config::get().agent_update_skipped.empty());
+    CHECK(config::get().agent_update_skipped.empty() && config::get().agent_seen.empty());
     // The newest versions moved to the agent's latest.conf: the retired keys
     // are dropped by the next save, an unknown key is kept.
     write_config(R"({"sys_latest": "hekate=6.5.4", "sys_checked": "2026-11-01", "ha_latest": "0.2.0", "ha_checked": "2026-10-18", "from_newer": 1})");

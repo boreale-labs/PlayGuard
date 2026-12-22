@@ -1879,6 +1879,8 @@
         "sys_firmware_detail": "Esta consola tiene {}. Actualízala solo cuando Atmosphère (y hekate, si lo usas) sean compatibles con ese firmware; si no, Atmosphère dejará de iniciarse.",
         "ha_integration": "La integración PlayGuard {} está disponible",
         "ha_integration_detail": "Home Assistant tiene la versión {}.",
+        "agent_gone": "El agente Boréale ya no está en la tarjeta SD",
+        "agent_gone_detail": "Se vio allí por última vez el {} y no se eliminó desde PlayGuard. Sin él, el enlace remoto solo funciona mientras PlayGuard está abierto. Vuelve a instalarlo si lo usas.",
         "pin_weak": "El PIN es fácil de adivinar",
         "pin_weak_detail": "Como 0000 o 1234: es de los primeros que cualquiera prueba. Elige uno más difícil de encontrar.",
         "pin_lock_off": "PlayGuard se abre sin el PIN",
