@@ -4,7 +4,8 @@
 // seven days, one by one, so each read of the play data adds the six complete
 // days before today (today is never kept: it is not over). A later reading
 // of a day replaces the earlier one; the console wins over an import
-// (activity_log::merge). Imported rows will live in the same files.
+// (activity_log::merge). Imported rows live in the same files, and so do the
+// older days of the console's journal (util/play_journal).
 //
 // day_rows() is pure; record() and load_all() read and write the folder they
 // are given (the host tests use a temporary one). Called off the UI thread.
@@ -22,6 +23,9 @@
 
 namespace activity_archive
 {
+
+// A title ID as the archive writes it: 16 hex digits, lower case.
+std::string row_id(uint64_t id);
 
 // The complete days (1 to 6 days ago, as PlayStats.day_s) of `stats` as rows
 // of source `console`: one per game and day with any play, for `account` (its
@@ -58,9 +62,10 @@ std::string file_for(const std::string& dir, int year);
 // (day_rows, `source` CONSOLE) or an import's (`source` its batch, see
 // batch_source()). A file of a newer schema or too big is never written over;
 // an unreadable one is put aside (`.bad`) and started again. Unchanged files
-// are not rewritten. One call at a time (a lock).
+// are not rewritten. One call at a time (a lock). `fill`: only the rows the
+// archive has not are added, none is replaced.
 Outcome record(const std::string& dir, const std::vector<activity_log::Row>& rows,
-               const std::string& source = activity_log::CONSOLE);
+               const std::string& source = activity_log::CONSOLE, bool fill = false);
 
 // "import:<file>:<YYYY-MM-DD>": the source an import's rows carry (a `:` or a
 // control character in the file's name becomes `_`; cut to 64 bytes).

@@ -466,10 +466,10 @@ void sort_rows(std::vector<Row>* rows)
     });
 }
 
-MergeStats merge(std::vector<Row>* archive, const std::vector<Row>& incoming, const std::string& source, bool apply)
+MergeStats merge(std::vector<Row>* archive, const std::vector<Row>& incoming, const std::string& source, bool apply, bool fill)
 {
     MergeStats st;
-    const bool from_console = source == CONSOLE;
+    const bool from_console = source == CONSOLE && !fill;
 
     NameIndex idx;
     idx.add(*archive);

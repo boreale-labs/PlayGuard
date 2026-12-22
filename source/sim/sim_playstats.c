@@ -12,6 +12,7 @@
 
 #include "core/calendar.h"
 #include "../core/owned_log.h"
+#include "../core/play_journal.h"
 #include "../core/playstats.h"
 #include "core/sim_env.h"
 #include "../core/time_ops.h"
@@ -294,5 +295,50 @@ Result owned_log_read(const PlayAccount *account, const u64 *ids, size_t n_ids, 
     sim_hours(&mine);
     out->hours = mine.hours;
     out->prev_week_s = mine.prev_week_s;
+    return 0;
+}
+
+// The older play log: none, or with PLAYGUARD_SIM_JOURNAL an hour of the first
+// game by the first account 200, 199 and 198 days ago, and an hour of
+// sphaira's forwarder, on no account, 199 days ago.
+#define SIM_JOURNAL_EVENTS (4 * 5)
+
+Result play_journal_range(u64 since, int32_t *index, int32_t *end, bool *cut)
+{
+    (void)since;   // the days already read are left out by the reader
+    *index = 0;
+    *end = sim_env_flag("PLAYGUARD_SIM_JOURNAL") ? SIM_JOURNAL_EVENTS : 0;
+    *cut = false;
+    return sim_no_pdm() ? (Result)0x1A0C : 0;
+}
+
+Result play_journal_read(int32_t *index, int32_t end, PlayLogEvent out[PLAY_JOURNAL_CHUNK], size_t *n)
+{
+    static const struct { int days_ago, hour; bool homebrew; } RUNS[SIM_JOURNAL_EVENTS / 5] = {
+        { 200, 15, false }, { 199, 15, false }, { 199, 18, true }, { 198, 15, false }
+    };
+    size_t first = 0;
+    while (first + 1 < SIM_GAME_COUNT && !SIM_GAMES[first].played) first++;
+    u64 now = 0;
+    time_local_now(&now, NULL);
+    *n = 0;
+    for (; *index < end; (*index)++) {
+        const int run = *index / 5, step = *index % 5;
+        const u64 id = RUNS[run].homebrew ? 0x050537E2542E2000ULL : SIM_GAMES[first].id;
+        const u64 at = local_midnight(time_console_rule(), now, RUNS[run].days_ago) + (u64)RUNS[run].hour * 3600;
+        PlayLogEvent *e = &out[*n];
+        *e = (PlayLogEvent){ 0, PlayLogEv_Launch, at, 0, { 0, 0 } };
+        if (step == 1 || step == 4) {   // the account, open while the game runs
+            if (RUNS[run].homebrew) continue;
+            e->kind = step == 1 ? PlayLogEv_AccountOpen : PlayLogEv_AccountClose;
+            e->uid[0] = e->uid[1] = 1;
+            if (step == 4) e->ts_user += 3600;
+        } else if (step) {
+            e->app_id = id;
+            e->kind = step == 2 ? PlayLogEv_Focus : PlayLogEv_Exit;
+            if (step == 3) e->ts_user += 3600;
+        }
+        (*n)++;
+    }
     return 0;
 }

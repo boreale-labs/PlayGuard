@@ -19,14 +19,6 @@ namespace
 {
 std::mutex s_lock;
 
-std::string lower_id(uint64_t id)
-{
-    std::string s = title_id::text(id);
-    for (char& c : s)
-        if (c >= 'A' && c <= 'F') c = (char)(c - 'A' + 'a');
-    return s;
-}
-
 // "2026.json" -> 2026; 0 for any other name.
 int year_of(const std::string& name)
 {
@@ -47,6 +39,14 @@ void note(Outcome& out, const std::string& why)
 }
 }   // namespace
 
+std::string row_id(uint64_t id)
+{
+    std::string s = title_id::text(id);
+    for (char& c : s)
+        if (c >= 'A' && c <= 'F') c = (char)(c - 'A' + 'a');
+    return s;
+}
+
 bool recordable(const PlayStats& s)
 {
     return !R_FAILED(s.rc) && !R_FAILED(s.events_rc) && s.windows_ok && !s.approximate && s.now != 0;
@@ -63,7 +63,7 @@ std::vector<activity_log::Row> day_rows(const PlayStats& s, const date::Ymd& tod
             if (!g.day_s[k]) continue;
             activity_log::Row r;
             r.date     = date::format(date::civil_from_days(base - k));
-            r.title_id = lower_id(g.app_id);
+            r.title_id = row_id(g.app_id);
             r.name     = name_of ? name_of(g) : std::string();
             if (r.name.size() > activity_log::MAX_NAME) r.name.resize(activity_log::MAX_NAME);
             r.account = account.substr(0, activity_log::MAX_ACCOUNT);
@@ -82,7 +82,7 @@ std::string file_for(const std::string& dir, int year)
     return dir + "/" + name;
 }
 
-Outcome record(const std::string& dir, const std::vector<activity_log::Row>& rows, const std::string& source)
+Outcome record(const std::string& dir, const std::vector<activity_log::Row>& rows, const std::string& source, bool fill)
 {
     Outcome out;
     if (rows.empty()) return out;
@@ -125,7 +125,7 @@ Outcome record(const std::string& dir, const std::vector<activity_log::Row>& row
             }
         }
         if (doc.source.empty()) doc.source = "PlayGuard";
-        const activity_log::MergeStats st = activity_log::merge(&doc.rows, incoming, source);
+        const activity_log::MergeStats st = activity_log::merge(&doc.rows, incoming, source, true, fill);
         if (there && st.added == 0 && st.replaced == 0) {
             klog::verbose("archive", "{}: nothing new to add ({} rows offered)", path, incoming.size());
             continue;

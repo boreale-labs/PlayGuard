@@ -17,6 +17,7 @@
 #include "util/paths.hpp"
 #include "util/play_cache.hpp"
 #include "action/homebrews.hpp"
+#include "action/play_journal_flow.hpp"
 #include "action/title_names.hpp"
 #include "util/number.hpp"
 #include "util/system_titles.hpp"
@@ -316,6 +317,7 @@ void fetch(const PlayAccount* account)
             done.read_at = owned == homebrews::owned(key) ? std::chrono::steady_clock::now()
                                                           : std::chrono::steady_clock::time_point::min();
             archive_days(key, *data, done.nickname);
+            if (key.empty()) play_journal_flow::after_read(*data);   // the older days, when due
             // The accounts read before it know the homebrews only now.
             if (key.empty())
                 for (auto& [other, theirs] : s_entries)
