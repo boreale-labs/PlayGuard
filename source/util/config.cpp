@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <functional>
 
+#include "action/notice_logic.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
 
@@ -13,6 +14,8 @@
 
 #include "util/date.hpp"
 #include "util/json_util.hpp"
+#include "util/look_back.hpp"
+#include "util/look_extra.hpp"
 #include "util/app_paths.hpp"
 #include "util/paths.hpp"
 
@@ -33,6 +36,10 @@ static bool s_shared_newer = false, s_state_newer = false;
 Config& get() { return s_config; }
 Loaded loaded() { return s_loaded; }
 bool shared_newer() { return s_shared_newer; }
+
+// Set by keep_old_look(): the previous build runs next.
+static bool s_old_look = false;
+void keep_old_look() { s_old_look = true; }
 bool state_newer() { return s_state_newer; }
 
 namespace
@@ -201,18 +208,7 @@ void sanitize(Config& c)
     if (!is_date(c.summary_seen)) c.summary_seen.clear();
     if (c.screens_seen < 0) c.screens_seen = 0;
     if (!is_date(c.console_lock_since)) c.console_lock_since.clear();
-    {
-        std::vector<std::string> read;
-        for (const auto& s : c.notices_read)
-            if (!s.empty() && s.size() <= 96) read.push_back(s);
-        if (read.size() > 48) read.erase(read.begin(), read.end() - 48);
-        c.notices_read = read;
-        std::vector<std::string> acked;
-        for (const auto& s : c.notices_acked)
-            if (!s.empty() && s.size() <= 96) acked.push_back(s);
-        if (acked.size() > 16) acked.erase(acked.begin(), acked.end() - 16);
-        c.notices_acked = acked;
-    }
+    notice_logic::tidy(c.notices_read, c.notices_acked);
 
     std::vector<std::string> servers;
     for (const auto& s : c.custom_servers)
@@ -366,8 +362,7 @@ static void load_shared()
     read_string(j, "update_via", c.update_via);
     read_bool(j, "update_daily", c.update_daily);
     read_bool(j, "sphaira_entry", c.sphaira_entry);
-    read_bool(j, "festive", c.festive);
-    read_string(j, "appearance", c.appearance);
+    look_extra::read(j, c.look);   // Seasonal decor, Appearance
     read_bool(j, "controller_led", c.controller_led);
     read_bool(j, "haptics", c.haptics);
     read_bool(j, "keep_awake_always", c.keep_awake);
@@ -536,8 +531,8 @@ bool snapshot(Snapshot& snap)
     j["update_via"]      = s_config.update_via;
     j["update_daily"]    = s_config.update_daily;
     j["sphaira_entry"]   = s_config.sphaira_entry;
-    j["festive"]         = s_config.festive;
-    j["appearance"]      = s_config.appearance;
+    look_extra::write(j, s_config.look);
+    if (s_old_look) look_back::put(j);
     j["controller_led"]  = s_config.controller_led;
     j["haptics"]         = s_config.haptics;
     j["keep_awake_always"] = s_config.keep_awake;

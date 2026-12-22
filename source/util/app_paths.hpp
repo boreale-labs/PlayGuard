@@ -11,7 +11,6 @@ namespace paths
 // In logs_dir(): the developer tools' play-timer files.
 std::string play_timer_dir();
 std::string profiles_dir();
-std::string exports_dir();
 // In nand_dir(): the settings backups, and config's per-system part
 // (util/config.hpp).
 std::string backups_dir();

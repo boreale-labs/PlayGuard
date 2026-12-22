@@ -157,12 +157,14 @@ void observe_accounts()
     if (!added.empty()) aurore::Logger::info("watch: {} new user account(s)", added.size());
 }
 
-std::vector<std::string> new_account_lines()
+std::vector<std::string> new_account_lines(std::string* print)
 {
     observe_accounts();
     std::vector<std::string> out;
-    for (const auto& a : outside_change_logic::new_accounts(s_rec, account_ids(), ui::today_date()))
+    for (const auto& a : outside_change_logic::new_accounts(s_rec, account_ids(), ui::today_date())) {
         out.push_back(aurore::getStr("playguard/activity/account_new", a.second, nickname_of(a.first)));
+        if (print) *print += a.first + " " + a.second + ";";
+    }
     return out;
 }
 

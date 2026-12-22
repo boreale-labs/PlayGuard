@@ -9,15 +9,17 @@
 #include <string>
 #include <vector>
 
-#include <stb_image.h>
-
-#include "action/icon_logic.hpp"
+#include "util/icon_cache.hpp"
+#include "util/icon_decode.hpp"
 #include "util/paths.hpp"
 
 namespace game_icons
 {
 namespace
 {
+using icon_decode::Pixels;
+using Bytes = std::vector<unsigned char>;
+
 // Decoded icons kept for the run, at most this many: past it, a cell decodes
 // its own and frees it (about 80 KB of texture each). The Games screen's
 // window of icons (ICONS_BEHIND + ICONS_AHEAD) and one more row of covers, so
@@ -29,20 +31,13 @@ constexpr size_t TEXTURES_KEPT = ICONS_BEHIND + ICONS_AHEAD + ROW_MARGIN;
 // pushed out is read again from the console when its cell needs it.
 constexpr size_t ICON_BYTES_KEPT = 64;
 
-// An icon decoded and shrunk to ICON_PX, ready to become a texture.
-struct Pixels
-{
-    int w = 0, h = 0;
-    std::vector<unsigned char> rgba;
-};
-
 struct
 {
     bool checked = false;
     bool wanted = true;
-    icon_logic::Lru icons{ ICON_BYTES_KEPT };
+    icon_cache::Lru<Bytes, u64> icons{ ICON_BYTES_KEPT };
     std::map<u64, int> textures;   // decoded once, small (NVG images), for the run
-    icon_logic::LruCache<Pixels> pixels{ ICON_BYTES_KEPT };   // decoded off the UI thread, not a texture yet
+    icon_cache::Lru<Pixels, u64> pixels{ ICON_BYTES_KEPT };   // decoded off the UI thread, not a texture yet
     std::set<u64> no_icon;         // games known to have none (icons do not change)
     bool busy = false;
     std::set<u64> queued;          // asked while a read ran
@@ -50,35 +45,22 @@ struct
 } s;
 
 // An icon decoded and shrunk to ICON_PX at most (empty when it cannot be
-// decoded): what nvgCreateImageMem does, before it reaches the GPU. Plain
-// CPU work, done off the UI thread with the read (a 256 x 256 JPEG takes a
-// few ms on the console: 42 of them at once held a frame for 200 ms).
+// decoded), before it reaches the GPU. Plain CPU work, done off the UI thread
+// with the read (a 256 x 256 JPEG takes a few ms on the console: 42 of them
+// at once held a frame for 200 ms).
 Pixels decode(const unsigned char* bytes, size_t size)
 {
-    Pixels out;
-    int w = 0, h = 0, comp = 0;
-    unsigned char* rgba = stbi_load_from_memory(bytes, (int)size, &w, &h, &comp, 4);
-    if (!rgba) {
-        aurore::Logger::warning("icons: {} bytes cannot be decoded: {}", size, stbi_failure_reason());
-        return out;
-    }
-    const auto fit = icon_logic::fit(w, h, ICON_PX);
-    if (fit.first == w && fit.second == h) out.rgba.assign(rgba, rgba + (size_t)w * h * 4);
-    else out.rgba = icon_logic::shrink(rgba, w, h, fit.first, fit.second);
-    stbi_image_free(rgba);
-    if (!out.rgba.empty()) {
-        out.w = fit.first;
-        out.h = fit.second;
-        aurore::Logger::verbose("icons: decoded {}x{} -> {}x{} ({} bytes)", w, h, out.w, out.h, size);
-    }
+    Pixels out = icon_decode::decode(bytes, size, ICON_PX, ICON_PX);
+    if (out.empty()) aurore::Logger::warning("icons: {} bytes cannot be decoded", size);
+    else aurore::Logger::verbose("icons: {} bytes decoded to {}x{}", size, out.width, out.height);
     return out;
 }
 
 // The texture of decoded pixels (0 when there are none): UI thread only.
 int upload(const Pixels& p)
 {
-    if (p.rgba.empty()) return 0;
-    return nvgCreateImageRGBA(aurore::Application::getNVGContext(), p.w, p.h, 0, p.rgba.data());
+    if (p.empty()) return 0;
+    return nvgCreateImageRGBA(aurore::Application::getNVGContext(), p.width, p.height, 0, p.rgba.data());
 }
 
 void read_queued()
@@ -107,13 +89,12 @@ void read_queued()
             for (size_t i = 0; i < wanted->size(); i++) {
                 PlayIcon& icon = (*wanted)[i];
                 if (icon.jpeg && icon.size) {
-                    s.icons.put(icon.app_id, std::vector<unsigned char>(icon.jpeg, icon.jpeg + icon.size));
+                    s.icons.put(icon.app_id, std::make_shared<const Bytes>(icon.jpeg, icon.jpeg + icon.size));
                     // Kept until it becomes a texture; a bound for a list
                     // scrolled past before its icons are shown (the one
                     // asked for longest ago goes first).
-                    if (!(*decoded)[i].rgba.empty() && !s.textures.count(icon.app_id)) {
-                        s.pixels.put(icon.app_id, std::move((*decoded)[i]));   // the least recent goes
-                    }
+                    if (!(*decoded)[i].empty() && !s.textures.count(icon.app_id))
+                        s.pixels.put(icon.app_id, std::make_shared<const Pixels>(std::move((*decoded)[i])));   // the least recent goes
                 } else {
                     s.no_icon.insert(icon.app_id);
                     none++;
@@ -143,7 +124,7 @@ bool wanted()
     return s.wanted;
 }
 
-const std::vector<unsigned char>* bytes(u64 app_id)
+std::shared_ptr<const std::vector<unsigned char>> bytes(u64 app_id)
 {
     return s.icons.get(app_id);
 }
@@ -156,10 +137,10 @@ int texture(u64 app_id, bool& owned)
         s.icons.get(app_id);   // kept as recently used
         return tex->second;
     }
-    const std::vector<unsigned char>* b = s.icons.get(app_id);
+    const auto b = s.icons.get(app_id);
     if (!b || b->empty()) return 0;
     // Decoded with the read; else (its pixels dropped since) here.
-    const Pixels* ready = s.pixels.get(app_id);
+    const auto ready = s.pixels.get(app_id);
     const int t = ready ? upload(*ready) : upload(decode(b->data(), b->size()));
     if (t && s.textures.size() < TEXTURES_KEPT) {
         s.textures.emplace(app_id, t);
@@ -181,9 +162,9 @@ int placeholder()
     tried = true;
     std::string png;
     if (!paths::read_file(AURORE_ASSET("img/emoji/1f3ae.png"), png)) return 0;
-    int w = 0, h = 0, comp = 0;
-    unsigned char* rgba = stbi_load_from_memory((const unsigned char*)png.data(), (int)png.size(), &w, &h, &comp, 4);
-    if (!rgba) return 0;
+    const Pixels icon = icon_decode::decode((const uint8_t*)png.data(), png.size());
+    if (icon.empty()) return 0;
+    const int w = icon.width, h = icon.height;
     // Grey, at 40 %: a shape that waits, on the cover's own grey, in either
     // theme. With a clear border: drawn centred, the image's edge pixels are
     // stretched to the cover's edges.
@@ -192,12 +173,11 @@ int placeholder()
     std::vector<unsigned char> out((size_t)bw * bh * 4, 0);
     for (int y = 0; y < h; y++)
         for (int x = 0; x < w; x++) {
-            const unsigned char* p = rgba + ((size_t)y * w + x) * 4;
+            const unsigned char* p = icon.rgba.data() + ((size_t)y * w + x) * 4;
             unsigned char* q = out.data() + ((size_t)(y + BORDER) * bw + x + BORDER) * 4;
             q[0] = q[1] = q[2] = (unsigned char)((p[0] * 299 + p[1] * 587 + p[2] * 114) / 1000);
             q[3] = (unsigned char)(p[3] * 2 / 5);
         }
-    stbi_image_free(rgba);
     tex = nvgCreateImageRGBA(aurore::Application::getNVGContext(), bw, bh, 0, out.data());
     return tex;
 }

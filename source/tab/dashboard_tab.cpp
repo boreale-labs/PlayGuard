@@ -8,7 +8,7 @@
 
 #include "action/clock_flow.hpp"
 #include "action/console_actions.hpp"
-#include "action/notices.hpp"
+#include "action/notice_sources.hpp"
 #include "action/outside_watch.hpp"
 #include "action/play_data.hpp"
 #include "action/profile_flow.hpp"
@@ -322,8 +322,8 @@ void DashboardTab::refresh()
     {
         perf::Timed t("Overview: bell");
         // The same readings for the notification bell.
-        notices::note_timer_stalled(stalled);
-        notices::refresh_status(s, timer, si, network_rc, network_accurate);
+        notice_sources::note_timer_stalled(stalled);
+        notice_sources::refresh_status(s, timer, si, network_rc, network_accurate);
     }
 
     this->status = s;

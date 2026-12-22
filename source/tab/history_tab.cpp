@@ -7,7 +7,7 @@
 
 #include "action/backup_flow.hpp"
 #include "action/history_flow.hpp"
-#include "action/notice_logic.hpp"
+#include "action/notice_rules.hpp"
 #include "activity/history_activity.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -87,9 +87,9 @@ void HistoryTab::refresh()
     // The newest backup's day, with a warning once one is due (none yet, or
     // none for 30 days: the bell's "backup" entry), a check otherwise.
     const std::vector<std::string>& backups = backup_flow::names();
-    const bool due = notice_logic::backup_due(backups, ui::today_date());
+    const bool due = notice_rules::backup_due(backups, ui::today_date());
     ui::set_detail(last_backup, backups.empty() ? "playguard/backup/tile_none"_i18n
-                                                : notice_logic::backup_date(backups.front()));
+                                                : notice_rules::backup_date(backups.front()));
     ui::tile_tone(last_backup, due);
     klog::debug("tab", "history: {} backups, newest {}, backup due {}", backups.size(),
                 backups.empty() ? std::string("none") : backups.front(), due);

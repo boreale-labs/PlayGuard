@@ -10,6 +10,7 @@
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/util/text.hpp>
 
+#include "util/activity_archive.hpp"
 #include "action/activity_import.hpp"
 #include "action/export_flow.hpp"
 #include "action/game_icons.hpp"
@@ -21,6 +22,7 @@
 #include "util/activity_summary.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
+#include "util/paths.hpp"
 #include "util/perf.hpp"
 
 using namespace aurore::literals;
@@ -495,7 +497,7 @@ void ActivityTab::build_cards()
             klog::debug("tab", "activity: game card {} pressed (app {:016x}, data {})", i, g ? (unsigned long long)g->app_id : 0ULL, data != nullptr);
             if (!data || !g) return true;
             std::vector<unsigned char> bytes;
-            if (const auto* b = game_icons::bytes(g->app_id)) bytes = *b;
+            if (const auto b = game_icons::bytes(g->app_id)) bytes = *b;
             aurore::Application::pushActivity(new GameActivity(*g, data, std::move(bytes), shown_account() < 0, this->history));
             return true;
         });
@@ -762,7 +764,23 @@ void ActivityTab::export_journal()
     text.id       = "playguard/activity/columns/id"_i18n;
     text.account  = "playguard/activity/journal_account"_i18n;
     text.seconds  = "playguard/activity/journal_seconds"_i18n;
-    export_flow::choose_journal(text, "playguard/activity/journal_none"_i18n);
+    const std::string none = "playguard/activity/journal_none"_i18n;
+    export_flow::choose_made("export day-by-day log", "journal_daily", [text, none](table_export::Format format) {
+        export_flow::Made made;
+        std::vector<activity_log::Row> rows;
+        const activity_archive::Outcome read = activity_archive::load_all(paths::nand_dir() + "/activity", &rows);
+        klog::debug("export", "day-by-day log: {} row(s) read", rows.size());
+        if (rows.empty()) {
+            if (read.refused) made.error = read.error;
+            else made.nothing = none;
+        } else if (format == table_export::Format::Csv || format == table_export::Format::Json) {
+            // The archive's own columns, for a program that reads it.
+            made.content = activity_archive::journal_text(rows, format == table_export::Format::Json);
+        } else {
+            made.content = table_export::render(activity_archive::journal_table(rows, text), format);
+        }
+        return made;
+    });
 }
 
 void ActivityTab::export_stats(std::shared_ptr<const PlayStats> data, int p, const PlayAccount* account)

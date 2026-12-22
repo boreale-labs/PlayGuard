@@ -29,6 +29,7 @@ void dismiss();
 // the ones seen before: a new one goes in the change history.
 void observe_accounts();
 // The Activity tab's flag, one line per account seen as new; empty: none.
-std::vector<std::string> new_account_lines();
+// `print`, when asked: which accounts, seen since when, whatever the language.
+std::vector<std::string> new_account_lines(std::string* print = nullptr);
 
 }   // namespace outside_watch

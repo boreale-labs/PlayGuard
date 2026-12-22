@@ -377,7 +377,7 @@ void GamesActivity::fill(Entry& e, const GameStat& g) const
         klog::debug("games", "tap: cell");
         // Its own screen: the seven days as bars, the figures, each account.
         std::vector<unsigned char> bytes;
-        if (const auto* b = game_icons::bytes(copy.app_id)) bytes = *b;
+        if (const auto b = game_icons::bytes(copy.app_id)) bytes = *b;
         aurore::Application::pushActivity(new GameActivity(copy, stats, std::move(bytes), every, archive));
         return true;
     });

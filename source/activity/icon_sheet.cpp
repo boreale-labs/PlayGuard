@@ -12,14 +12,15 @@
 #include <aurore/cadran/view/cadran_icon.hpp>
 
 #include "action/forwarder_flow.hpp"
-#include "action/icon_logic.hpp"
 #include "core/album.h"
 #include "core/calendar.h"
+#include "core/game_control.h"
 #include "ui/play_text.hpp"
 #include "ui/play_ui.hpp"
 #include "util/date.hpp"
 #include "util/forwarder_icon.hpp"
 #include "util/forwarder_library.hpp"
+#include "util/icon_cache.hpp"
 #include "util/number.hpp"
 #include "util/paths.hpp"
 
@@ -653,8 +654,9 @@ class Sheet : public aurore::Box
                     continue;
                 }
                 if (!names.count(it->second)) {
-                    char name[0x201] = {};
-                    names[it->second] = album_game_name(it->second, name, sizeof(name)) ? name : "";
+                    char name[CORE_GAME_NAME_MAX] = {};
+                    core_game_control(it->second, name, sizeof(name), nullptr, 0, nullptr, nullptr);
+                    names[it->second] = name;
                 }
                 games->push_back({ names[it->second], false });
             }
@@ -694,7 +696,7 @@ class Sheet : public aurore::Box
         p.rgba = forwarder_icon::rgba_of(thumb.empty() ? jpeg : thumb, p.w, p.h);
         if (p.w > THUMB_W) {
             const int h = std::max(1, p.h * THUMB_W / p.w);
-            p.rgba = icon_logic::shrink(p.rgba.data(), p.w, p.h, THUMB_W, h);
+            p.rgba = icon_cache::shrink(p.rgba.data(), p.w, p.h, THUMB_W, h);
             p.w = p.rgba.empty() ? 0 : THUMB_W;
             p.h = p.rgba.empty() ? 0 : h;
         }

@@ -3,7 +3,6 @@
 
 #include <aurore.hpp>
 #include <aurore/core/cache_helper.hpp>
-#include <aurore/core/hook_types.hpp>
 #include <aurore/core/inspector.hpp>
 #include <aurore/core/profiler.hpp>
 #include <cstdint>
@@ -86,19 +85,6 @@ void draw_panel(const aurore::Inspector::PanelContext& ctx)
     }
 }
 }   // namespace
-
-void install()
-{
-    // The toasts, for the journal: a parent who says "it said something and
-    // went" has the words in the Journal. Not taken over: the toast is made.
-    // For the whole run, whichever way it ends: detached, so no token is left
-    // to unplug from a list already destroyed (a double free at exit).
-    aurore::hooks().notice_sink.subscribe([](const aurore::Notice& notice) -> std::optional<bool> {
-        klog::debug("toast", "{}", notice.text);
-        return std::nullopt;
-    }).detach();
-    klog::debug("hooks", "toasts go to the journal (notice_sink)");
-}
 
 void apply()
 {

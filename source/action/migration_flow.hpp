@@ -31,8 +31,8 @@ void clean_logs();
 // Going back to the previous build, which knows the steps up to `level` (-1:
 // not known): each step done above it undoes what it moved, when it can
 // (util/migrations.hpp undo_to), then every step runs again at the next start
-// of a later build. None of PlayGuard's steps has an undo yet: the next step
-// that moves something brings its own.
+// of a later build. And the look's settings of config.json as the builds before
+// look_extra read them (util/look_back).
 void going_back(int level, const migrations::Log& log);
 
 // The level (the highest step) a release knew, for those that did not write

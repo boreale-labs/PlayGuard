@@ -16,17 +16,14 @@
 
 #include "action/component_flow.hpp"
 #include "action/components_setup.hpp"
-#include "action/export_flow.hpp"
 #include "action/fw_gate.hpp"
 #include "action/ha_update_flow.hpp"
 #include "action/hbmenu_lock.hpp"
-#include "action/log_logic.hpp"
-#include "action/others_update.hpp"
 #include "action/pin_lock.hpp"
 #include "action/sys_update_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
 #include "action/frame_stats_flow.hpp"
-#include "action/notices.hpp"
+#include "action/notice_sources.hpp"
 #include "action/pt_log_flow.hpp"
 #include "action/shared_look.hpp"
 #include "action/sync_flow.hpp"
@@ -34,10 +31,8 @@
 #include "activity/firmware_gate_activity.hpp"
 #include "activity/lock_activity.hpp"
 #include "activity/main_activity.hpp"
-#include "activity/notices_activity.hpp"
 #include "tab/dev_tab.hpp"
 #include "util/sync_files.hpp"
-#include "util/table_export.hpp"
 #include "app.hpp"
 #include "core/sim_env.h"
 #include "core/sysinfo.h"
@@ -283,11 +278,10 @@ void install_screen_hooks()
 
     // What PlayGuard's own ui/ and view/ ask (ui/app_hooks.hpp).
     ui::app_hooks::Hooks& a = ui::app_hooks::get();
-    a.open_notices = []() { NoticesActivity::open(); };
     a.open_firmware_screen = []() { aurore::Application::pushActivity(new FirmwareGateActivity()); };
     // The hook is boreale-kit's name for "the screen of the developer switches".
     a.make_dev_tab = []() -> aurore::View* { return new DevTab(); };
-    a.note_write = [](const char* what, bool ok) { notices::note_write(what, ok); };
+    a.note_write = [](const char* what, bool ok) { notice_sources::note_write(what, ok); };
     a.lock_screen_up = []() {
         for (aurore::Activity* act : aurore::Application::getActivitiesStack())
             if (dynamic_cast<LockActivity*>(act)) return true;
@@ -307,7 +301,6 @@ void install_screen_hooks()
         ui::refuse(pin_lock::refusal_text());
         return false;
     };
-    a.update_checked = [](const update::Result& r) { others_update::check(r); };
     a.also_check = []() {
         sys_update_flow::check_now();   // Atmosphère, hekate, firmware: in the notification bell
         ha_update_flow::check_now();    // the Home Assistant integration, once known: there too
@@ -354,26 +347,6 @@ void install_screen_hooks()
     a.save_agent_ntp = [](const std::string& host, bool* changed, std::string* error) {
         return sync_files::save_agent_ntp(host, changed, error);
     };
-    a.export_log = [](const std::vector<log_logic::Line>& shown) {
-        table_export::Table t;
-        t.title    = "PlayGuard — " + "playguard/sync/log"_i18n;
-        t.subtitle = ui::now_stamp();
-        t.sheet    = "playguard/sync/log"_i18n;
-        t.columns  = {
-            { "when", "playguard/history/when"_i18n, false },
-            { "level", "kit/log/level"_i18n, false },
-            { "module", "kit/log/module"_i18n, false },
-            { "text", "playguard/history/columns/details"_i18n, false },
-        };
-        for (const log_logic::Line& l : shown)
-            t.rows.push_back({ l.time, log_logic::level_name(l.level), l.module, l.text });
-        export_flow::choose("export journal", "journal", [t]() { return t; });
-    };
-    a.notice_set = [](const std::string& id, const std::string& title, const std::string& text, const std::string& button,
-                      std::function<void()> action, bool action_needed) {
-        notices::set(id, action_needed ? notices::Level::Action : notices::Level::Info, title, text, button, std::move(action));
-    };
-    a.notice_clear = [](const std::string& id) { notices::clear(id); };
 #ifndef __SWITCH__
     // The simulated SD card's files first (PLAYGUARD_SIM_FORWARDERS puts the
     // patches forwarders need there).

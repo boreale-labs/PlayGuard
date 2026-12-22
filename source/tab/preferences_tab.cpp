@@ -13,7 +13,6 @@
 #include "action/notices.hpp"
 #include "action/sidebar_logic.hpp"
 #include "activity/main_activity.hpp"
-#include "action/sys_update_flow.hpp"
 #include "ui/play_ui.hpp"
 #include "kit_text.hpp"
 #include "util/config.hpp"
@@ -136,14 +135,12 @@ prefs_rows::Hooks prefs_hooks()
 }
 
 // A notification kind of the bell (action/notices): its switch, saved at once.
-aurore::BooleanCell* notice_toggle(aurore::Box* column, const char* id, const std::string& title, bool config::Config::*field,
-                                   std::function<void()> then = nullptr)
+aurore::BooleanCell* notice_toggle(aurore::Box* column, const char* id, const std::string& title, bool config::Config::*field)
 {
-    return toggle(column, id, title, config::get().*field, [field, then](bool on) {
+    return toggle(column, id, title, config::get().*field, [field](bool on) {
         config::get().*field = on;
         ui::save_config();
         notices::apply_preferences();
-        if (then) then();
     });
 }
 
@@ -227,12 +224,10 @@ PreferencesTab::PreferencesTab()
 
     // The notification bell's kinds of entries (action/notices).
     header(column, "playguard/prefs/section_notices"_i18n);
-    notices_system = notice_toggle(column, "pf_notices_system", "playguard/prefs/notices_system"_i18n, &config::Config::notices_system,
-                                   []() { sys_update_flow::refresh_entries(); });
+    notices_system = notice_toggle(column, "pf_notices_system", "playguard/prefs/notices_system"_i18n, &config::Config::notices_system);
     notices_summary = notice_toggle(column, "pf_notices_summary", "playguard/prefs/notices_summary"_i18n, &config::Config::notices_summary);
     notices_reminders = notice_toggle(column, "pf_notices_reminders", "playguard/prefs/notices_reminders"_i18n, &config::Config::notices_reminders);
-    notices_ack_remind = notice_toggle(column, "pf_notices_ack_remind", "playguard/prefs/notices_ack_remind"_i18n, &config::Config::notices_ack_remind);
-    notices_others = notice_toggle(column, "pf_notices_others", "playguard/prefs/notices_others"_i18n, &config::Config::notices_others);
+    rows.add_notices(column);   // the ignored ones said again, the other homebrews' (boreale-kit's)
 
     // Logs: what the journals record and how their files rotate (action/log_prefs_flow), and how
     // many reports are kept (the newest always stays).
@@ -269,7 +264,7 @@ PreferencesTab::PreferencesTab()
         { "pf_tab_play_timer", "timer" }, { "pf_tab_activity", "activity" }, { "pf_tab_restrictions", "shield" },
         { "pf_tab_security", "lock" }, { "pf_tab_history", "history" }, { "pf_tab_console", "chip" },
         { "pf_tab_boreale", "sparkle" }, { "pf_tab_about", "info" },
-        { "pf_notices_reminders", "bell" }, { "pf_notices_ack_remind", "alert" }, { "pf_notices_others", "list" },
+        { "pf_notices_reminders", "bell" },
         { "pf_log_open", "list" }, { "pf_log_level", "list" }, { "pf_log_max_kb", "save" }, { "pf_log_keep_files", "folder" },
         { "pf_logs_keep", "folder" }, { "pf_logs_days", "calendar" }, { "pf_logs_mb", "save" } };
     for (const auto& i : prefs_rows::ICONS) icons.emplace_back(i.id, i.icon);
@@ -291,8 +286,6 @@ void PreferencesTab::refresh()
     notices_system->setOn(cfg.notices_system, false);
     notices_summary->setOn(cfg.notices_summary, false);
     notices_reminders->setOn(cfg.notices_reminders, false);
-    notices_ack_remind->setOn(cfg.notices_ack_remind, false);
-    notices_others->setOn(cfg.notices_others, false);
     log_level->setDetailText(log_prefs_flow::level_label(log_prefs_flow::level_index()));
     log_max_kb->setDetailText(log_prefs_flow::size_text(cfg.log_max_kb));
     log_keep_files->setDetailText(std::to_string(cfg.log_keep_files));

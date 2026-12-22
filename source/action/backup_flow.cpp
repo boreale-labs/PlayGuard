@@ -13,7 +13,7 @@
 #include "action/forwarder_flow.hpp"
 #include "action/hbmenu_lock.hpp"
 #include "action/history_flow.hpp"
-#include "action/notices.hpp"
+#include "action/notice_sources.hpp"
 #include "action/partial_restore_flow.hpp"
 #include "action/pt_flow.hpp"
 #include "app.hpp"
@@ -261,7 +261,7 @@ backup_logic::Listing s_listing;   // the backups on the SD card
 std::string save_snapshot(std::string* error)
 {
     s_listing.forget();   // list again next time: one more file, fewer once pruned, or a failed save
-    notices::sd_written();
+    notice_sources::sd_written();
     const backup::Snapshot s = capture();
     if (s.empty()) {
         aurore::Logger::error("backup: the console's values cannot be read, nothing saved");

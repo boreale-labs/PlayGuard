@@ -227,7 +227,8 @@ std::vector<forwarders_logic::Refusals> at_start();
 // than the week before), else "".
 void        show_week();
 bool        has_week();
-std::string week_climb();
+// `print`, when asked: the two figures, whatever the language.
+std::string week_climb(std::string* print = nullptr);
 
 // Protected forwarders made before they carried their rules and their
 // gate's hash: their free hours are not honoured, a gate changed on the SD

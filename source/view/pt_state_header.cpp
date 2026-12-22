@@ -1,7 +1,7 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "view/pt_state_header.hpp"
 
-#include "action/notices.hpp"
+#include "action/notice_sources.hpp"
 #include "action/pt_logic.hpp"
 #include "action/timer_health.hpp"
 #include "ui/play_ui.hpp"
@@ -33,7 +33,7 @@ void PtStateHeader::show(const PtState& pt)
                                    : "playguard/play_timer/state/reached_alert_suspend"_i18n);
     ui::set_visible(alert, reached);
     const bool stalled = timer_health::observe(pt);
-    notices::note_timer_stalled(stalled);
+    notice_sources::note_timer_stalled(stalled);
     ui::set_visible(health, stalled);
 }
 

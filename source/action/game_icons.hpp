@@ -1,6 +1,6 @@
 // game_icons — the games' icons for the Games screen and a game's own screen:
 // read and decoded small off the main thread from the control data, their
-// bytes kept as an LRU (action/icon_logic.hpp), made textures once for the
+// bytes kept as an LRU (boreale-kit's util/icon_cache.hpp), made textures once for the
 // run (NVG images, up to a fixed number; past it, a cell gets its own and
 // frees it). None in applet mode (opened from the album: a few MB is too
 // much). UI thread only.
@@ -9,6 +9,7 @@
 
 #include <cstddef>
 #include <functional>
+#include <memory>
 #include <vector>
 
 #include "util/pctl_ops_c.hpp"
@@ -31,7 +32,7 @@ bool wanted();
 
 // The icon's bytes as the control data holds them (a game's screen shows them
 // larger), or nullptr when not read (or there is none).
-const std::vector<unsigned char>* bytes(u64 app_id);
+std::shared_ptr<const std::vector<unsigned char>> bytes(u64 app_id);
 
 // A texture of the icon: one kept for the run (`owned` false: never free it),
 // else a new one the caller owns (`owned` true); 0 when the icon is not read

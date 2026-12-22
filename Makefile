@@ -236,7 +236,8 @@ history_logic_SRC   := $(KIT)/util/date.cpp source/action/history_logic.cpp test
 self_test_logic_SRC   := source/action/self_test_logic.cpp tests/self_test_logic/test.cpp
 gate_tally_SRC   := $(KIT)/util/date.cpp source/util/gate_tally.cpp tests/gate_tally/test.cpp
 timer_health_logic_SRC   := source/action/timer_health_logic.cpp tests/timer_health_logic/test.cpp
-notice_logic_SRC   := $(KIT)/util/date.cpp source/action/notice_logic.cpp tests/notice_logic/test.cpp
+notice_rules_SRC   := $(KIT)/util/date.cpp $(KIT)/action/notice_logic.cpp source/action/notice_rules.cpp tests/notice_rules/test.cpp
+look_back_SRC      := $(KIT)/util/paths.cpp $(KIT)/util/look_extra.cpp source/util/look_back.cpp tests/look_back/test.cpp
 week_start_SRC   := source/util/week_start.cpp tests/week_start/test.cpp
 week_budget_logic_SRC   := $(KIT)/util/date.cpp source/util/week_start.cpp source/action/week_budget_logic.cpp source/util/rules_file.cpp tests/week_budget_logic/test.cpp
 rules_file_SRC   := source/util/rules_file.cpp tests/rules_file/test.cpp
@@ -287,7 +288,6 @@ sys_notes_sim_CSRC  := $(sys_notes_net_CSRC)
 sys_notes_sim_CFLAGS := $(sys_notes_net_CFLAGS)
 offline_clock_logic_SRC   := source/action/offline_clock_logic.cpp tests/offline_clock_logic/test.cpp
 clock_logic_SRC   := source/action/clock_logic.cpp tests/clock_logic/test.cpp
-icon_logic_SRC   := source/action/icon_logic.cpp tests/icon_logic/test.cpp
 games_logic_SRC   := source/action/games_logic.cpp tests/games_logic/test.cpp
 system_titles_SRC   := source/util/system_titles.cpp tests/system_titles/test.cpp
 titles_SRC   := source/util/titles.cpp tests/titles/test.cpp
@@ -299,9 +299,7 @@ sync_icons_logic_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-lin
 outside_change_logic_SRC   := $(KIT)/util/date.cpp source/action/outside_change_logic.cpp tests/outside_change_logic/test.cpp
 backup_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/backup.cpp source/util/forwarders.cpp tests/backup/test.cpp
 backup_logic_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/backup.cpp source/util/forwarders.cpp source/util/pt_block.cpp source/action/backup_logic.cpp tests/backup_logic/test.cpp
-table_export_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/zip_write.cpp source/util/table_export.cpp source/util/table_export_csv.cpp source/util/table_export_json.cpp source/util/table_export_xlsx.cpp source/util/table_export_pdf.cpp tests/table_export/test.cpp
-table_export_LIBS  := -lz
-config_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/date.cpp source/util/config.cpp tests/config/test.cpp
+config_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/date.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp source/util/look_back.cpp source/util/config.cpp tests/config/test.cpp
 profiles_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/profiles.cpp tests/profiles/test.cpp
 forwarders_SRC    := $(KIT)/util/paths.cpp source/util/nro.cpp source/util/forwarders.cpp source/util/forwarder_icon.cpp source/util/forwarder_library.cpp source/util/forwarder_gate.cpp $(KIT)/util/patches.cpp source/action/forwarders_logic.cpp tests/forwarders/test.cpp
 forwarders_FLAGS  := $(TEST_CXXFLAGS) -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
@@ -377,8 +375,8 @@ log_files_SRC   := $(KIT)/util/paths.cpp source/util/nand.cpp $(KIT)/util/log_fi
 modules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp tests/modules/test.cpp
 # The remote link's files on the SD card, with its C parts (built by $(CC):
 # g++ would build a .c as C++).
-sync_files_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/config.cpp source/util/profiles.cpp source/util/sync_files.cpp tests/sync_files/test.cpp
-sync_files_CSRC  := $(CALENDAR_C) library/boreale-link/source/bl_log.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c library/boreale-link/source/bl_agent_conf.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_console_id.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c
+sync_files_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp source/util/look_back.cpp source/util/config.cpp source/util/profiles.cpp source/util/sync_files.cpp tests/sync_files/test.cpp
+sync_files_CSRC  := $(CALENDAR_C) library/boreale-link/source/bl_log.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c library/boreale-link/source/bl_agent_conf.c library/boreale-link/source/bl_console_id.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c
 sync_files_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 
 # C: the remote link ($(PG)/sync/) and the agent sysmodule's core. sync_core

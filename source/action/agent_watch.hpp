@@ -1,7 +1,7 @@
 // agent_watch — the Boréale agent that was on the SD card and is not there any
 // more, though nobody removed it from PlayGuard: extracting Atmosphère's files
 // again can take it away, and the remote link then stops as soon as PlayGuard
-// closes, with nothing to say why. The bell tells it (action/notices_sources).
+// closes, with nothing to say why. The bell tells it (action/notice_sources).
 // config.json keeps the last day it was seen (agent_seen), forgotten when it is
 // removed from PlayGuard (action/components_setup). UI thread only.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).

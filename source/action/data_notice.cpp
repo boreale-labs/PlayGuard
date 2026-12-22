@@ -23,10 +23,11 @@ bool s_history = false;   // history.json put aside before at_start()
 bool s_started = false;   // at_start() ran: later news is shown at once
 
 // One entry of the notification bell per file: to do while it could not be
-// put aside (nothing is saved in it), else for information.
-void note(const char* id, bool stuck, const std::string& text)
+// put aside (nothing is saved in it), else for information, told again if it
+// happens on another day (`print`: when, or which files).
+void note(const char* id, bool stuck, const std::string& text, const std::string& print = ui::today_date())
 {
-    notices::set(id, stuck ? notices::Level::Action : notices::Level::Info, "playguard/notices/data"_i18n, text);
+    notices::set(id, stuck ? notices::Level::Action : notices::Level::Info, "playguard/notices/data"_i18n, text, "", nullptr, print);
 }
 }   // namespace
 
@@ -100,7 +101,8 @@ void at_start(const Scan& scanned)
     name(scanned.newer_history, "history.json");
     name(scanned.newer_forwarders, "forwarders.json");
     if (!newer.empty()) {
-        add("data_newer", false, aurore::getStr("playguard/data_notice/newer", newer));
+        note("data_newer", false, aurore::getStr("playguard/data_notice/newer", newer), newer);
+        found = true;
         aurore::Logger::warning("data: written by a newer PlayGuard, left as they are ({})", newer);
     }
 

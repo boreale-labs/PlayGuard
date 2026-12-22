@@ -17,7 +17,7 @@
 
 #include "action/data_notice.hpp"
 #include "action/history_logic.hpp"
-#include "action/notices.hpp"
+#include "action/notice_sources.hpp"
 #include "action/outside_watch.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_log_flow.hpp"
@@ -158,7 +158,7 @@ static void store(history::Entry e)
             while (n >= 0 && !s_count.compare_exchange_weak(n, std::min<long>(n + 1, (long)history::MAX_ENTRIES))) {
             }
         }
-        aurore::sync([saved, err]() { notices::note_write("history", saved, err); });
+        aurore::sync([saved, err]() { notice_sources::note_write("history", saved, err); });
         if (put_aside) aurore::sync([]() { data_notice::history_put_aside(); });
     });
     sync_flow::changed();   // the remote link publishes the new state

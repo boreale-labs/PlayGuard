@@ -103,12 +103,14 @@ std::string missing(const forwarders_logic::LockCheck& c)
 void tell_refusals(const std::vector<forwarders_logic::Refusals>& refusals)
 {
     if (refusals.empty()) return;
-    std::string detail;
-    for (const auto& r : refusals)
+    std::string detail, which;
+    for (const auto& r : refusals) {
         detail += (detail.empty() ? "" : "\n") + aurore::getStr("playguard/hbmenu/refusals_line", r.name,
                                                               cadran::kit::long_date(r.day), r.count);
+        which += std::format("{} {} {};", r.name, r.day, r.count);
+    }
     notices::set("gate_refusals", notices::Level::Info, "playguard/hbmenu/refusals"_i18n, detail,
-                 s_open ? "playguard/hbmenu/open"_i18n : "", s_open);
+                 s_open ? "playguard/hbmenu/open"_i18n : "", s_open, which);
 }
 
 }   // namespace detail
@@ -183,8 +185,10 @@ void take_report(const std::function<void()>& open)
     const std::string detail = r.reason == HblLockReason_Atmosphere
         ? aurore::getStr("playguard/hbmenu/lifted_atmosphere", r.from, r.to)
         : "playguard/hbmenu/lifted_rescue"_i18n;
+    // Told once a lift: the report is gone at the next start.
     notices::set("hbmenu_lifted", notices::Level::Info, "playguard/hbmenu/lifted"_i18n, detail,
-                 "playguard/hbmenu/open"_i18n, open);
+                 "playguard/hbmenu/open"_i18n, open,
+                 r.reason == HblLockReason_Atmosphere ? std::string(r.from) + ">" + r.to : "rescue " + ui::today_date());
 }
 
 }   // namespace
@@ -433,15 +437,15 @@ void at_start(std::function<void()> open)
         tell_refusals(forwarder_flow::at_start());
     }
     // Many more refused PINs this week than the week before: the bell, its week a press away.
-    std::string climb;
+    std::string climb, climb_print;
     {
         perf::Timed timed("hbmenu lock: week climb");
-        climb = forwarder_flow::week_climb();
+        climb = forwarder_flow::week_climb(&climb_print);
     }
     if (climb.empty()) notices::clear("gate_climb");
     else
         notices::set("gate_climb", notices::Level::Info, "playguard/forwarders/climb_title"_i18n, climb,
-                     "playguard/forwarders/week_cell"_i18n, []() { forwarder_flow::show_week(); });
+                     "playguard/forwarders/week_cell"_i18n, []() { forwarder_flow::show_week(); }, climb_print);
     // The config could not be read (a card error): neither locked nor lifted
     // is known, the lock's proof is kept and nothing is told.
     if (config_unreadable()) {
@@ -460,7 +464,7 @@ void at_start(std::function<void()> open)
         std::remove((state + ".tmp").c_str());
         history_flow::record_seen("hbmenu_lock_removed", "");
         notices::set("hbmenu_removed", notices::Level::Info, "playguard/hbmenu/removed"_i18n,
-                     "playguard/hbmenu/removed_detail"_i18n, "playguard/hbmenu/open"_i18n, open);
+                     "playguard/hbmenu/removed_detail"_i18n, "playguard/hbmenu/open"_i18n, open, ui::today_date());
     }
     // Nothing made here and nothing locked: the HOME menu is not read.
     if (!is_locked && forwarders::list().empty()) {
@@ -478,9 +482,11 @@ void at_start(std::function<void()> open)
     // Made here, no longer on the HOME menu (deleted in System Settings):
     // recorded once, told while it lasts.
     std::vector<std::string> gone;
+    std::string gone_ids;
     for (const auto& r : rows) {
         if (r.state != forwarders_logic::State::NotInstalled) continue;
         gone.push_back(r.name);
+        gone_ids += forwarders::hex_id(r.id) + " ";
         if (r.gone_seen) continue;
         forwarders::Made m;
         if (forwarders::find(r.id, &m)) {
@@ -491,20 +497,22 @@ void at_start(std::function<void()> open)
         history_flow::record_event("forwarder_gone", "", r.name + " (" + forwarders::hex_id(r.id) + ")");
     }
     // Paused after refused PINs, until a time still to come.
-    std::string paused;
+    std::string paused, paused_until;
     for (const auto& r : rows)
-        if (r.paused_until)
+        if (r.paused_until) {
             paused += (paused.empty() ? "" : "\n") +
                       aurore::getStr("playguard/forwarders/paused_line", r.name, forwarder_flow::until_label(r.paused_until));
+            paused_until += std::format("{} {};", forwarders::hex_id(r.id), r.paused_until);
+        }
     if (paused.empty()) notices::clear("gate_paused");
     else
         notices::set("gate_paused", notices::Level::Info, "playguard/forwarders/paused_title"_i18n, paused,
-                     "playguard/hbmenu/open"_i18n, open);
+                     "playguard/hbmenu/open"_i18n, open, paused_until);
     tell_to_make_again(rows);
     if (gone.empty()) notices::clear("forwarder_gone");
     else
         notices::set("forwarder_gone", notices::Level::Info, "playguard/hbmenu/gone"_i18n,
-                     aurore::getStr("playguard/hbmenu/gone_detail", joined(gone)), "playguard/hbmenu/open"_i18n, open);
+                     aurore::getStr("playguard/hbmenu/gone_detail", joined(gone)), "playguard/hbmenu/open"_i18n, open, gone_ids);
 
     if (!is_locked) {
         notices::clear("hbmenu_route");

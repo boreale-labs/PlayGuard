@@ -604,7 +604,7 @@ void ClockTab::clock_set()
 {
     clock_logic::clear_background();
     klog::debug("tab", "clock: background reading and bell entry cleared");
-    notices::clear("clock_off");
+    notices::resolved("clock_off");
 }
 
 void ClockTab::copy()

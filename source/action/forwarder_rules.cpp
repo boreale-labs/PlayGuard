@@ -365,10 +365,11 @@ bool has_week()
     return !gate_tally::week(read_tally(), ui::today_date()).empty();
 }
 
-std::string week_climb()
+std::string week_climb(std::string* print)
 {
     int now = 0, before = 0;
     gate_tally::refusals(read_tally(), ui::today_date(), &now, &before);
+    if (print) *print = std::format("{}>{}", before, now);
     return gate_tally::rising(now, before) ? aurore::getStr("playguard/forwarders/climb_detail", now, before) : "";
 }
 
