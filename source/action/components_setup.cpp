@@ -4,6 +4,7 @@
 #include <aurore.hpp>
 #include <functional>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "action/agent_manage_flow.hpp"
@@ -15,6 +16,7 @@
 #include "action/sync_flow.hpp"
 #include "ui/play_ui.hpp"
 #include "util/agent_client.hpp"
+#include "util/config.hpp"
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
 
@@ -72,7 +74,14 @@ void install_agent_hooks()
     // The agent that was asked to leave is back already (the flow resumed it);
     // PlayGuard's own session again, or its own link when the agent is gone.
     h.link_back = []() { sync_flow::reload(); };
-    h.record = [](const char* what) { record(modules::get(modules::Id::Agent).title, what); };
+    h.record = [](const char* what) {
+        record(modules::get(modules::Id::Agent).title, what);
+        // Removed on purpose: the bell does not say it is gone (action/agent_watch).
+        if (std::string_view(what) == "removed" && !config::get().agent_seen.empty()) {
+            config::get().agent_seen.clear();
+            ui::save_config();
+        }
+    };
     h.leave = [](std::function<void()> then) { sync_flow::agent_stopping(std::move(then)); };
     h.answers = answers;
     h.allowed = allowed;

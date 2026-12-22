@@ -223,6 +223,9 @@ log_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp $(KIT)/util
 profile_privacy_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp source/util/profiles.cpp source/util/profile_privacy.cpp tests/profile_privacy/test.cpp
 profile_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
 profile_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
+time_server_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp $(KIT)/util/ntp_servers.cpp source/util/time_server_privacy.cpp tests/time_server_privacy/test.cpp
+time_server_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
+time_server_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
 prodinfo_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp $(KIT)/util/privacy.cpp source/util/prodinfo.cpp tests/prodinfo/test.cpp
 pt_logic_SRC   := source/action/pt_logic.cpp source/util/week_start.cpp $(KIT)/util/date.cpp tests/pt_logic/test.cpp
 pin_lock_logic_SRC   := source/action/pin_lock_logic.cpp tests/pin_lock_logic/test.cpp
@@ -270,6 +273,8 @@ sys_notes_CFLAGS := $(CALENDAR_CFLAGS) -Ilibrary/boreale-link/source
 rules_store_SRC   := $(KIT)/util/paths.cpp source/util/rules_file.cpp source/util/rules_store.cpp tests/rules_store/test.cpp
 nintendo_dns_SRC   := $(KIT)/util/paths.cpp source/util/dns_hosts.cpp source/action/nintendo_dns.cpp tests/nintendo_dns/test.cpp
 nintendo_dns_FLAGS := -Itests/nintendo_dns/stub $(TEST_CXXFLAGS)
+agent_watch_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp source/action/agent_watch.cpp tests/agent_watch/test.cpp
+agent_watch_FLAGS := -Itests/nintendo_dns/stub $(TEST_CXXFLAGS)
 ntp_client_SRC   := source/util/ntp_client.cpp source/util/lingering.cpp $(KIT)/sim/sim_net.cpp $(KIT)/sim/sim_env.cpp $(KIT)/util/paths.cpp tests/ntp_client/test.cpp
 ntp_client_CSRC  := library/boreale-link/source/bl_ntp.c library/boreale-link/source/bl_trace.c library/boreale-link/source/bl_net.c
 sys_notes_net_SRC   := $(KIT)/util/date.cpp $(C)/util/safe_text.cpp $(C)/util/markdown.cpp $(KIT)/util/update.cpp source/util/sys_updates.cpp source/util/sys_notes.cpp source/util/sys_notes_net.cpp tests/sys_notes_net/test.cpp

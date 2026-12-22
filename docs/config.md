@@ -153,6 +153,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `notices_ack_remind` | boolean | an ignored entry is counted again 30 days after it was ignored (*Preferences › Notifications*); off, it stays ignored | `true` |
 | `summary_seen` | string | `"YYYY-MM-DD"` the weekly summary was last read; it comes back 7 days later; anything else is cleared | `""` |
 | `screens_seen` | integer | the layout of the tabs the parent was told about, by Today's "Settings have moved" card: `0` never (a `config.json` from before it), else the layout's number (currently `1`); a first run starts at the current one; a negative or non-integer value reads as `0` | `0` |
+| `agent_seen` | string | `"YYYY-MM-DD"` the Boréale agent was last seen on the SD card, written once a day while it is there, cleared when it is removed from PlayGuard: gone without that, the bell says so; anything else is cleared | `""` |
 | `crash_seen` | string | the newest crash file (`logs/crashes/`) the notification bell told about; at most 64 characters | `""` |
 
 ## Developer
@@ -313,6 +314,7 @@ line; the order does not matter when it reads them:
   "support_reminder": true,
   "support_reminded": "",
   "seen_version": "",
+  "agent_seen": "",
   "crash_seen": "",
   "notices_system": true,
   "notices_summary": true,

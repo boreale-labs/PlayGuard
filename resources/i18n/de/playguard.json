@@ -1836,6 +1836,8 @@
         "sys_firmware_detail": "Diese Konsole läuft mit {}. Aktualisieren Sie sie erst, wenn Atmosphère (und hekate, falls genutzt) diese Firmware unterstützen, sonst startet Atmosphère nicht mehr.",
         "ha_integration": "PlayGuard-Integration {} ist verfügbar",
         "ha_integration_detail": "Home Assistant hat Version {}.",
+        "agent_gone": "Der Boréale-Agent ist nicht mehr auf der SD-Karte",
+        "agent_gone_detail": "Er wurde dort zuletzt am {} gesehen und nicht über PlayGuard entfernt. Ohne ihn funktioniert die Fernverbindung nur, solange PlayGuard geöffnet ist. Installieren Sie ihn erneut, wenn Sie ihn nutzen.",
         "pin_weak": "Die PIN ist leicht zu erraten",
         "pin_weak_detail": "Wie 0000 oder 1234: Sie gehört zu den ersten, die jemand ausprobiert. Wählen Sie eine, die schwerer zu finden ist.",
         "pin_lock_off": "PlayGuard öffnet sich ohne PIN",

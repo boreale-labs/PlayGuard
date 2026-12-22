@@ -196,6 +196,7 @@ void sanitize(Config& c)
         c.update_snooze_version.clear(), c.update_snooze_until.clear();
     if (!is_date(c.support_reminded)) c.support_reminded.clear();
     if (c.seen_version.size() > 32) c.seen_version.clear();
+    if (!is_date(c.agent_seen)) c.agent_seen.clear();
     if (c.crash_seen.size() > 64) c.crash_seen.clear();
     if (!is_date(c.summary_seen)) c.summary_seen.clear();
     if (c.screens_seen < 0) c.screens_seen = 0;
@@ -401,6 +402,7 @@ static void load_shared()
     read_bool(j, "support_reminder", c.support_reminder);
     read_string(j, "support_reminded", c.support_reminded);
     read_string(j, "seen_version", c.seen_version);
+    read_string(j, "agent_seen", c.agent_seen);
     read_string(j, "crash_seen", c.crash_seen);
     read_bool(j, "notices_system", c.notices_system);
     read_bool(j, "notices_summary", c.notices_summary);
@@ -576,6 +578,7 @@ bool snapshot(Snapshot& snap)
     // 1.4.0's "Later" to the offer of its own agent, which the Components screen
     // replaced. To go after April 2027.
     j.erase("agent_update_skipped");
+    j["agent_seen"]      = s_config.agent_seen;
     j["crash_seen"]      = s_config.crash_seen;
     j["notices_system"]    = s_config.notices_system;
     j["notices_summary"]   = s_config.notices_summary;

@@ -13,8 +13,10 @@
 #include <map>
 #include <sys/statvfs.h>
 #include <aurore/cadran/util/text.hpp>
+#include "action/agent_watch.hpp"
 #include "action/backup_flow.hpp"
 #include "action/clock_flow.hpp"
+#include "action/component_flow.hpp"
 #include "action/console_actions.hpp"
 #include "action/nintendo_dns.hpp"
 #include "action/outside_watch.hpp"
@@ -162,6 +164,24 @@ void note_system(const SysInfo& si)
            []() { open_tab(ui::tab::console); });
 }
 
+// The agent that was on the SD card and is not any more, though it was not
+// removed here: Atmosphère's files extracted again, another tool.
+void note_agent()
+{
+    if (component_flow::busy()) return;   // its file is being replaced
+    auto& cfg = config::get();
+    const agent_watch::Reading r = agent_watch::read(cfg.agent_seen, ui::today_date());
+    if (r.seen != cfg.agent_seen) {
+        cfg.agent_seen = r.seen;   // once a day while it is there
+        ui::save_config();
+    }
+    // The day in the text: marked as read, it is told again if the agent
+    // comes back and goes another time.
+    toggle(r.gone, "agent_gone", Level::Info, "playguard/notices/agent_gone"_i18n,
+           aurore::getStr("playguard/notices/agent_gone_detail", r.seen), open_label("boreale"),
+           []() { open_tab(ui::tab::boreale, "bh_components"); });
+}
+
 // The SD card: the settings backups, its free space.
 void note_storage()
 {
@@ -242,6 +262,7 @@ void refresh_status(const PctlStatus& s, const PtState& pt, const SysInfo& si, R
     note_security(s, writable);
     note_timer(pt, accuracy_rc, accurate, writable);
     note_system(si);
+    note_agent();
     note_storage();
     note_play_data(pt);
 

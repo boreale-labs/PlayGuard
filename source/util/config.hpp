@@ -75,6 +75,11 @@ struct Config : kit_settings::Settings
     // its "Show at start-up" switch was turned off.
     bool onboarding_at_start = true;
 
+    // The last day ("YYYY-MM-DD") the agent was seen on the SD card, "" never
+    // or removed from PlayGuard: gone without that, the bell says so
+    // (action/agent_watch).
+    std::string agent_seen;
+
     // The newest crash file (logs/crashes/) the notification bell told about:
     // a newer one means PlayGuard closed unexpectedly since.
     std::string crash_seen;

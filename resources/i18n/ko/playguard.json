@@ -1836,6 +1836,8 @@
         "sys_firmware_detail": "이 본체는 {}입니다. Atmosphère(사용한다면 hekate도)가 그 펌웨어를 지원한 뒤에 업데이트하세요. 그렇지 않으면 Atmosphère가 더 이상 시작되지 않습니다.",
         "ha_integration": "PlayGuard 통합 구성요소 {}을(를) 사용할 수 있습니다",
         "ha_integration_detail": "Home Assistant에 설치된 버전은 {}입니다.",
+        "agent_gone": "Boréale 에이전트가 더 이상 SD 카드에 없습니다",
+        "agent_gone_detail": "마지막으로 확인된 날짜는 {}이며, PlayGuard에서 제거한 것이 아닙니다. 에이전트가 없으면 원격 연결은 PlayGuard가 열려 있는 동안에만 작동합니다. 사용 중이라면 다시 설치하세요.",
         "pin_weak": "PIN을 쉽게 추측할 수 있습니다",
         "pin_weak_detail": "0000이나 1234처럼 누구나 먼저 시도하는 번호입니다. 찾기 어려운 번호로 바꾸세요.",
         "pin_lock_off": "PlayGuard가 PIN 없이 열립니다",

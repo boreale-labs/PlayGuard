@@ -1836,6 +1836,8 @@
         "sys_firmware_detail": "この本体は {} です。Atmosphère（使っていれば hekate も）がそのファームウェアに対応してから更新してください。対応前に更新すると Atmosphère が起動しなくなります。",
         "ha_integration": "PlayGuard 統合 {} が公開されています",
         "ha_integration_detail": "Home Assistant に入っているバージョンは {} です。",
+        "agent_gone": "Boréale エージェントが SD カードにありません",
+        "agent_gone_detail": "最後に確認されたのは {} で、PlayGuard から削除されたものではありません。エージェントがないと、リモート接続は PlayGuard を開いている間しか動作しません。使用している場合は、もう一度インストールしてください。",
         "pin_weak": "暗証番号が推測されやすいです",
         "pin_weak_detail": "0000 や 1234 のように、真っ先に試される番号です。推測されにくい番号にしてください。",
         "pin_lock_off": "PlayGuard が暗証番号なしで開きます",
