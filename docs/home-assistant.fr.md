@@ -39,8 +39,8 @@ Mosquitto de Home Assistant est le plus simple.
    l'écran est partagé avec les autres homebrews Boréale, qui lisent les
    mêmes réglages.
 2. **Adresse du broker** : l'adresse IP ou le nom de la machine du broker
-   (celle de Home Assistant, pour l'application). **Port** : 1883 (8883 pour
-   TLS : activez aussi *Connexion sécurisée (TLS)*).
+   (celle de Home Assistant, pour l'application). **Port** : 1883, ou 8883 pour
+   TLS (saisir 8883 active *Connexion sécurisée (TLS)*).
 3. **Utilisateur** et **Mot de passe** : l'utilisateur du broker créé plus
    haut. Un broker qui accepte les clients anonymes : *Utilisateur › Se
    connecter sans nom d'utilisateur*.
@@ -334,7 +334,7 @@ la page de l'appareil.
   clair. Aucun de ces fichiers n'est jamais dans un rapport de diagnostic ni
   dans un envoi en ligne ; la section *Remote link* du
   rapport ne contient que les interrupteurs et les compteurs.
-- **TLS** : port 8883 et *Connexion sécurisée (TLS)*. La console vérifie le
+- **TLS** : saisir le port 8883 active *Connexion sécurisée (TLS)*. La console vérifie le
   certificat du broker avec son propre magasin de certificats ; pour une
   autorité de certification privée, copiez son fichier PEM sur la carte SD et
   ajoutez `ca_file=/config/playguard/sync/ca.pem` dans `link.conf`. TLS n'a

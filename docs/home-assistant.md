@@ -36,8 +36,8 @@ Assistant is the easy path.
    screen is shared with the other Boréale homebrews, which read the same
    settings.
 2. **Broker address**: the IP address or name of the machine running the
-   broker (Home Assistant's, for the app). **Port**: 1883 (8883 for TLS:
-   turn *Secure connection (TLS)* on too).
+   broker (Home Assistant's, for the app). **Port**: 1883, or 8883 for TLS
+   (entering 8883 turns *Secure connection (TLS)* on).
 3. **User** and **Password**: the broker user created above. A broker
    that accepts anonymous clients: *User › Connect without a user name*.
 4. **Console name**: the device's name in Home Assistant (*Living room*,
@@ -313,7 +313,7 @@ Entity ids depend on the console's name; check them on the device's page.
   PlayGuard's own in `sd:/config/playguard/sync.conf`, in plain text. Neither
   file is ever in a diagnostic report or an online upload; the report's *Remote link* section only has the switches and the
   counters.
-- **TLS**: port 8883 and *Secure connection (TLS)*. The console checks the
+- **TLS**: entering port 8883 turns *Secure connection (TLS)* on. The console checks the
   broker's certificate against its own certificate store; for a private
   certificate authority, put its PEM file on the SD card and set
   `ca_file=/config/playguard/sync/ca.pem` in `link.conf`. TLS has not been
