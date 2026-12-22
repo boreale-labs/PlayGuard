@@ -61,12 +61,13 @@ static void test_tabs()
     // Each entry where it is fixed: the console's on the Console tab, the
     // network clock and the alarm on the Play timer, the PIN's, the
     // forwarders' and the homebrew menu's on Security, the Home Assistant
-    // integration's on Boréale.
+    // integration's and the agent's on Boréale.
     // Unlocked on none: the header's pill and the bell say it already.
     for (const char* id : { "games", "sd_space", "data_history", "rescue_old" }) CHECK(tab_of(id) == "console");
     for (const char* id : { "pin_missing", "pin_weak", "pin_lock_off", "hbmenu_route", "forwarder_gone", "gate_remake", "gate_paused" })
         CHECK(tab_of(id) == "security");
-    CHECK(tab_of("ha_integration") == "boreale");
+    CHECK(tab_of("ha_integration") == "boreale" && tab_of("agent_gone") == "boreale");
+    CHECK(group_of("agent_gone") == Group::Console);
     CHECK(tab_of("unlocked") == "");
     for (const char* id : { "alarm_off", "not_counting", "console_lock_long", "clock", "clock_off" }) CHECK(tab_of(id) == "play_timer");
     CHECK(tab_of("outside") == "dashboard" && tab_of("extra_restore") == "dashboard");

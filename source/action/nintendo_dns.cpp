@@ -2,6 +2,8 @@
 #include "action/nintendo_dns.hpp"
 
 #include <aurore.hpp>
+#include <map>
+#include <mutex>
 
 #include "util/dns_hosts.hpp"
 #include "util/paths.hpp"
@@ -46,12 +48,27 @@ const dns_hosts::Seen& seen()
     }();
     return state;
 }
+
+// A setting the owner chose, asked every few seconds by Today: said once a
+// run for each server, then in Verbose with how many times it was asked.
+void log_redirected(const char* host)
+{
+    static std::mutex m;
+    static std::map<std::string, int> asked;
+    int times = 0;
+    {
+        const std::lock_guard<std::mutex> lock(m);
+        times = ++asked[host];
+    }
+    if (times == 1) aurore::Logger::info("dns: {} is redirected by {}", host, seen().file);
+    else aurore::Logger::verbose("dns: {} is redirected (asked {} times)", host, times);
+}
 }   // namespace
 
 bool redirected(const char* host)
 {
     const bool hit = !seen().mitm_off && !seen().file.empty() && dns_hosts::redirects(seen().text, host);
-    if (hit) aurore::Logger::warning("dns: {} is redirected by {}", host, seen().file);
+    if (hit) log_redirected(host);
     return hit;
 }
 

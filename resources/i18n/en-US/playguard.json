@@ -1879,6 +1879,8 @@
         "sys_firmware_detail": "This console runs {}. Update it only once Atmosphère (and hekate, if you use it) support that firmware, or Atmosphère will no longer start.",
         "ha_integration": "PlayGuard integration {} is available",
         "ha_integration_detail": "Home Assistant has {}.",
+        "agent_gone": "The Boréale agent is no longer on the SD card",
+        "agent_gone_detail": "It was last seen there on {} and was not removed from PlayGuard. Without it, the remote link works only while PlayGuard is open. Install it again if you use it.",
         "pin_weak": "The PIN is easy to guess",
         "pin_weak_detail": "Like 0000 or 1234: it is among the first anyone tries. Choose one that is harder to find.",
         "pin_lock_off": "PlayGuard opens without the PIN",
