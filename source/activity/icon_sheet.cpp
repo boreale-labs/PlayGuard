@@ -154,7 +154,7 @@ class Sheet : public aurore::Box
         auto* panel = new aurore::Box(aurore::Axis::COLUMN);
         panel->setWidth(PANEL_W);
         panel->setHeight(PANEL_H);
-        panel->setCornerRadius(cadran::PICKER_CORNER);
+        panel->setCornerRadius(kit::corner(cadran::PICKER_CORNER));
         panel->setThemeColor("backgroundColor", "cadran/surf");
         panel->setThemeColor("borderColor", "cadran/line");
         panel->setBorderThickness(1);

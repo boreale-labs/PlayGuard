@@ -80,7 +80,7 @@ void GamesActivity::onContentAvailable()
     head->setLineBottom(0);
     head->setMargins(16, 60, 0, 60);
     head->setPadding(18, 24, 18, 24);
-    head->setCornerRadius(cadran::kit::RADIUS_CARD);
+    head->setCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_CARD));
     head->setThemeColor("backgroundColor", "cadran/surf");
     head->setThemeColor("borderColor", "cadran/line");
     head->setBorderThickness(1);
@@ -101,6 +101,13 @@ void GamesActivity::onContentAvailable()
             return;
         }
         this->rebuild();
+    });
+    // The letters typed on a keyboard go to the game, in the list as in the grid.
+    list->set_rows([this]() {
+        std::vector<TypedBox::Row> out;
+        for (size_t i = 0; i < this->entries.size() && i < this->rows.size(); i++)
+            out.push_back({ this->entries[i].view, play_data::game_name(*this->rows[i]) });
+        return out;
     });
     ui::set_visible(progress.getView(), false);
     this->rebuild();

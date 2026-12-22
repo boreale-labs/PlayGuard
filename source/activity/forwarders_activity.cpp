@@ -357,8 +357,8 @@ void ForwardersActivity::show_lock()
         summary->clearViews();
         // A on it: what to do about what it says (fixes).
         aurore::Box* card = cadran::kit::card(true, false);
-        card->setCornerRadius(22);
-        card->setHighlightCornerRadius(22);
+        card->setCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_TOP));
+        card->setHighlightCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_TOP));
         card->setPadding(22, 26, 22, 26);
         card->registerClickAction([this](aurore::View*) {
             klog::debug("forwarders", "tap: card");

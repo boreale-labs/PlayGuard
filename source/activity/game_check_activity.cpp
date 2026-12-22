@@ -108,6 +108,16 @@ void GameCheckActivity::onContentAvailable()
     // A section per way out, under its title and what to do; each hidden
     // while it has no game.
     for (GameCategory category : GROUPS) this->build_group(category);
+    // The letters typed on a keyboard go to the game, through every section.
+    list->set_rows([this]() {
+        std::vector<TypedBox::Row> out;
+        for (GameCategory category : GROUPS) {
+            const Group& group = this->groups[category];
+            const std::vector<aurore::View*>& views = this->grid ? group.tiles : group.list->getChildren();
+            for (size_t i = 0; i < group.games.size() && i < views.size(); i++) out.push_back({ views[i], group.games[i].name });
+        }
+        return out;
+    });
     // Ⓧ: every game checked again, whatever the cache says.
     this->getContentView()->registerAction("playguard/games/check_again"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
         this->refresh(true, 0);

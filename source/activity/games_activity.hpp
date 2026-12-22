@@ -20,6 +20,7 @@
 #include "util/pctl_ops_c.hpp"
 #include "view/game_cell.hpp"
 #include "view/game_tile.hpp"
+#include "view/typed_box.hpp"
 
 class GamesActivity : public aurore::Activity
 {
@@ -99,7 +100,7 @@ class GamesActivity : public aurore::Activity
     AURORE_BIND(aurore::DetailCell, check_cell,     "gs_check");
     AURORE_BIND(aurore::Box,        content,        "gs_content");
     AURORE_BIND(aurore::Box,        progress,       "gs_progress");
-    AURORE_BIND(aurore::Box,        list,           "gs_list");
+    AURORE_BIND(TypedBox,           list,           "gs_list");
     AURORE_BIND(aurore::Label,      capped,         "gs_capped");
     AURORE_BIND(aurore::Label,      status,         "gs_status");
 };

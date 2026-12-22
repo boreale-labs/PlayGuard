@@ -15,7 +15,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md). The host tests themsel
   - `startchildunlocked` — the same with parental controls unlocked temporarily: the child screen offers to lock them again as it opens.
   - `loading` — the loading screen, the start-up held at its last step.
   - `startgate` — the start with forwarders made and a gate slow to work out (`PLAYGUARD_SIM_GATE_MS=600`): the main screen does not freeze for it. No screenshot.
-  - `library` — a large library in *Activity › All games* (its first 50 covers, then *Show every game*, then the list).
+  - `library` — a large library in *Activity › All games* (its first 50 covers, then *Show every game*, then the list; the letters typed going to a game, in both).
   - `devbuild` — signing in to a simulated GitHub and installing a pull request's build in place out of its artifact.
   - `update` — a newer release found at start-up by *Check for updates every day*, postponed, shown again by *About › Check for updates*, then installed in place.
   - `rollback` — a build installed in place whose start never reached its first screen: the start-up offers the build before it, A with the PIN screen left takes nothing back, then A with the PIN takes it back.
