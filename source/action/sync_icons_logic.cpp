@@ -63,6 +63,35 @@ std::string target_of(const std::string& host, uint16_t port, const std::string&
     return out;
 }
 
+std::vector<std::string> old_bases(const std::string& prefix, const std::string& legacy, const std::string& id,
+                                   const std::string& former)
+{
+    std::vector<std::string> out;
+    const auto add = [&](const std::string& p, const std::string& i) {
+        const std::string base = p + "/" + i;
+        if (p.empty() || i.empty() || base == prefix + "/" + id) return;
+        if (std::find(out.begin(), out.end(), base) == out.end()) out.push_back(base);
+    };
+    add(prefix, former);
+    add(legacy, former);
+    add(legacy, id);
+    return out;
+}
+
+std::vector<std::string> former_topics(const std::string& base, bool flat, const std::vector<std::string>& orders,
+                                       const std::vector<std::string>& dates)
+{
+    const std::string module = flat ? base + "/" : base + "/playguard/";
+    std::vector<std::string> out;
+    for (const char* doc : { "state", "activity", "week", "names", "games", "report" }) out.push_back(module + doc);
+    for (const std::string& o : orders) out.push_back(module + o + "/set");
+    for (const std::string& d : dates) out.push_back(module + "activity/" + d);
+    out.push_back(base + "/system");
+    if (!flat)
+        for (const char* doc : { "capabilities", "notices", "integration" }) out.push_back(base + "/" + doc);
+    return out;
+}
+
 Plan plan(const std::vector<uint64_t>& want, const Sent& sent, const std::string& target,
           const std::string& old_target)
 {
@@ -106,6 +135,7 @@ std::string text(const Sent& sent)
 {
     std::string out = "# Written by PlayGuard: the game icons it published (docs/sync-protocol.md).\n";
     out += "target=" + sent.target + "\n";
+    if (!sent.former.empty()) out += "former=" + sent.former + "\n";
     for (const auto& s : sent.icons) out += title_id::text(s.first) + "=" + std::to_string(s.second) + "\n";
     return out;
 }
@@ -125,6 +155,8 @@ Sent parse(const std::string& text)
         uint64_t id = 0;
         if (key == "target") {
             out.target = value;
+        } else if (key == "former") {
+            out.former = value;
         } else if (parse_id(key, &id) && value.size() <= 9) {
             if (const auto n = number::parse<uint32_t>(value)) out.icons[id] = *n;
         }

@@ -40,12 +40,28 @@ struct Sent
 {
     std::string target;                   // target_of() of the broker and topics they went to
     std::map<uint64_t, uint32_t> icons;   // app id -> bytes published (0: it has none to publish)
+    std::string former;                   // target_of() of the former id's tree, once its documents were cleared
 };
 
 // Which broker and which topics: the icons published to another one (another
 // host, port, topic prefix or console id) are sent again. A hash, so the
 // file does not name the broker.
 std::string target_of(const std::string& host, uint16_t port, const std::string& base);
+
+// The trees the icons may have been published to before `base`
+// (<prefix>/<id>), on the same broker: under the console's `former` id ("" none), and
+// under the prefix from before Boréale's (`legacy`), with either id.
+std::vector<std::string> old_bases(const std::string& prefix, const std::string& legacy, const std::string& id,
+                                   const std::string& former);
+
+// What the console left retained under its former id, for one of those trees:
+// its documents, PlayGuard's, the orders (`orders`, the entities that take one)
+// and the finished days (`dates`). `flat`: the tree from before Boréale's, with
+// no module level. Not `availability`, "offline" there: a Home Assistant
+// entry that has not followed the console yet reads it. Not the icons
+// (icons.txt says which), nor another homebrew's topics.
+std::vector<std::string> former_topics(const std::string& base, bool flat, const std::vector<std::string>& orders,
+                                       const std::vector<std::string>& dates);
 
 struct Plan
 {
@@ -70,7 +86,8 @@ void record(Sent& sent, const std::string& target, uint64_t app_id, uint32_t byt
 // went to `target`: those are on the broker too. True when one was added.
 bool merge(Sent& sent, const Sent& agent, const std::string& target);
 
-// icons.txt: "target=<hash>", then one "0100000000010000=<bytes>" line per icon sent.
+// icons.txt: "target=<hash>", "former=<hash>" when a former id's tree was
+// cleared, then one "0100000000010000=<bytes>" line per icon sent.
 std::string text(const Sent& sent);
 // What the file says; lines it does not understand are ignored.
 Sent parse(const std::string& text);

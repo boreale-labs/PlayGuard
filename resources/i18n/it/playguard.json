@@ -1598,7 +1598,7 @@
         "none": "Non impostato",
         "section_console": "Questa console",
         "id": "ID della console",
-        "id_body": "L'ID della console sul broker: {}. I suoi topic iniziano con {}. È casuale, creato una sola volta, e non è mai il numero di serie.",
+        "id_body": "L'ID della console sul broker: {}. I suoi topic iniziano con {}. Lo crea la console stessa e non è mai il numero di serie.",
         "policy": "Comandi ricevuti",
         "policies": {
             "ask": "Chiedi sulla console",

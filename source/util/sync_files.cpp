@@ -432,6 +432,17 @@ const char* apply_console_id(SyncConf& c, const uint8_t* author)
     return bl_console_id_source_name(id.source);
 }
 
+bool follow_agent_id(SyncConf& c, const char* device)
+{
+    char own[SYNC_ID_LEN + 1], id[SYNC_ID_LEN + 1];
+    sync_conf_device_id(&c, own);
+    if (!sync_conf_id_valid(device) || !std::strcmp(own, device)) return false;
+    sync_conf_id_to_device(device, c.emummc, id);   // the emuMMC's digit, flipped back
+    std::memcpy(c.console_id, id, sizeof(id));
+    c.former_console_id[0] = '\0';
+    return true;
+}
+
 SyncRecords records_from(const config::Config& c)
 {
     SyncRecords r;

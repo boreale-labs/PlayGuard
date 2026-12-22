@@ -571,6 +571,54 @@ static void test_console_id()
     CHECK(!std::strcmp(sync_files::apply_console_id(c, author), "nand") && !std::strcmp(c.console_id, derived) && !c.former_console_id[0]);
 }
 
+// What PlayGuard publishes under and what the agent does: the same device id in
+// every case, and link.conf never rewritten with it.
+static void test_same_id_as_agent()
+{
+    uint8_t author[16];
+    for (int i = 0; i < 16; i++) author[i] = (uint8_t)(0x40 + i);
+    char nand[BL_CONSOLE_ID_LEN + 1], device[SYNC_ID_LEN + 1];
+    CHECK(bl_console_id_derive(author, nand));
+
+    const SyncConf before = sync_files::load();
+    for (const bool emummc : { false, true })
+        for (const char* stored : { "0badc0de", (const char*)nand, "" }) {
+            for (const bool app_reads : { true, false })
+                for (const bool agent_reads : { true, false }) {
+                    SyncConf app = before, agent = before;
+                    std::snprintf(app.console_id, sizeof(app.console_id), "%s", stored);
+                    app.emummc = emummc;
+                    agent = app;
+                    sync_files::apply_console_id(app, app_reads ? author : nullptr);
+                    sync_files::apply_console_id(agent, agent_reads ? author : nullptr);
+                    sync_conf_device_id(&agent, device);   // what the agent's Hello says
+                    char own[SYNC_ID_LEN + 1];
+                    sync_conf_device_id(&app, own);
+                    const bool differ = device[0] && std::strcmp(own, device);
+                    CHECK(sync_files::follow_agent_id(app, device) == differ);
+                    if (device[0]) {
+                        sync_conf_device_id(&app, own);
+                        CHECK(!std::strcmp(own, device));
+                    }
+                    if (!differ && app_reads && !std::strcmp(stored, "0badc0de"))
+                        CHECK(!std::strcmp(app.former_console_id, "0badc0de"));
+                    if (differ) CHECK(!app.former_console_id[0]);
+                }
+        }
+
+    // An agent whose link was off said no id, or something that is not one.
+    SyncConf c = before;
+    std::snprintf(c.console_id, sizeof(c.console_id), "%s", "0badc0de");
+    sync_files::apply_console_id(c, author);
+    CHECK(!sync_files::follow_agent_id(c, "") && !sync_files::follow_agent_id(c, "nonsense"));
+    CHECK(!std::strcmp(c.console_id, nand) && !std::strcmp(c.former_console_id, "0badc0de"));
+
+    // An agent from before the NAND's id holds the link: its id, on this system.
+    c.emummc = true;
+    CHECK(sync_files::follow_agent_id(c, "8badc0de"));
+    CHECK(!std::strcmp(c.console_id, "0badc0de") && !c.former_console_id[0]);
+}
+
 int main()
 {
     char dir[] = "/tmp/playguard_sync_files_XXXXXX";
@@ -580,6 +628,7 @@ int main()
 
     test_conf();
     test_console_id();
+    test_same_id_as_agent();
     test_link();
     test_unreadable();
     test_agent();

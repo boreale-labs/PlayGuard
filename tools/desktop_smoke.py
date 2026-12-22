@@ -124,7 +124,10 @@ mosquitto-clients) and sets the remote link up in an earlier version's
 sync.conf (schema 1) and the broker's settings in config/boreale/link.conf:
 PlayGuard must come online on Boréale's tree, publish
 the capabilities, clear what the earlier version left retained under
-playguard/<id> and its discovery, save sync.conf as schema 3, publish the
+playguard/<id> and its discovery, go by the id the console makes from its NAND
+(PLAYGUARD_SIM_AUTHOR) for its documents and icons, say link.conf's as the
+former one without rewriting it and clear what it left under that one
+(sync-311: the NAND not read, the stored id stays), save sync.conf as schema 3, publish the
 Home Assistant discovery, the state, today's
 activity and the names, carry out a limit order (event, retained order
 cleared, new state, change history), refuse one out of range, publish the
@@ -473,6 +476,24 @@ if CADRAN:
         os.makedirs(os.path.dirname(os.path.join(other_dir, rel)), exist_ok=True)
         open(os.path.join(other_dir, rel), "w").write(text)
 SYNC_ID = "5a0c3e11"
+# A made-up author id (set:sys) from which the console makes SYNC_ID, and the
+# made-up id link.conf held before.
+SIM_AUTHOR = "1140404040404040b3af720d00000000"
+FORMER_ID = "0badc0de"
+FORMER_TREE = tuple(f"boreale/{FORMER_ID}/{t}" for t in (
+    "system", "capabilities", "notices", "playguard/state", "playguard/week", "playguard/activity/2026-10-05",
+    "playguard/limit_mon/set", "icon/0100A1B2C3D4A000", "icon/0100FFFFFFFF0000")) + (f"playguard/{FORMER_ID}/state",)
+FORMER_KEPT = (f"boreale/{FORMER_ID}/availability", f"boreale/{FORMER_ID}/playshelf/state")
+
+
+def icons_target(port, console_id):
+    """icons.txt's target line for the test broker (sync_icons_target: FNV-1a)."""
+    h = 2166136261
+    for b in f"127.0.0.1:{port}/boreale/{console_id}".encode():
+        h = (h ^ b) * 16777619 & 0xffffffff
+    return f"{h:08x}"
+
+
 mqtt_port = 0
 mqtt_broker = None
 if SYNC:
@@ -516,6 +537,15 @@ if SYNC:
     for topic in OLD_TREE:
         subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-p", str(mqtt_port), "-t", topic, "-m", "{}", "-r"],
                        check=True)
+    if not MQTT311:
+        # A console whose NAND gives its id while link.conf still holds the one
+        # drawn at random by 1.4.0, which left its documents, an order and two
+        # icons (icons.txt says so) under it. sync-311 is the console whose
+        # NAND cannot be read: the stored id stays.
+        env["PLAYGUARD_SIM_AUTHOR"] = SIM_AUTHOR
+        for topic in FORMER_TREE + FORMER_KEPT:
+            subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-p", str(mqtt_port), "-t", topic, "-m",
+                            "offline" if topic.endswith("/availability") else "{}", "-r"], check=True)
     # The Home Assistant integration's newer release and its changelog (the
     # daily check runs once the integration says which version it is).
     ha_changelog = os.path.join(OUT, "ha_changelog.md")
@@ -541,12 +571,16 @@ if SYNC:
     icons_txt = os.path.join(nand_dir, "sync", "icons.txt")
     if os.path.exists(icons_txt):
         os.remove(icons_txt)   # a new broker: every icon sent to it
+    if not MQTT311:
+        os.makedirs(os.path.dirname(icons_txt), exist_ok=True)
+        open(icons_txt, "w").write("target=" + icons_target(mqtt_port, FORMER_ID) + "\n"
+                                   + "".join(f"{t.rsplit('/', 1)[1]}=2\n" for t in FORMER_TREE if "/icon/" in t))
     os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
     # An earlier version's file (schema 1, the old default prefix): the
     # link moves to Boréale's tree and clears the old one.
     write_link_conf(
         "enabled=1\nhost=127.0.0.1\n"
-        f"port={mqtt_port}\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n"
+        f"port={mqtt_port}\nallow_anonymous=1\nconsole_id={SYNC_ID if MQTT311 else FORMER_ID}\nconsole_name=Smoke\n"
         f"mqtt_version={'3.1.1' if MQTT311 else 'auto'}\n")
     open(sync_conf, "w").write(
         "schema=1\n"
@@ -1996,6 +2030,25 @@ if SYNC:
     if any(t.endswith(h) for t in icons() for h in homebrew_ids):
         fail("a homebrew's icon on the broker")
     wait_for("icons.txt", lambda: os.path.exists(icons_txt) and first.rsplit("/", 1)[1] in open(icons_txt).read(), 10)
+
+    # One id for the whole console: the documents, the icons and the system
+    # document agree, the former one is said and link.conf keeps it.
+    identity = system.get("identity", {})
+    want_identity = ("stored", None) if MQTT311 else ("nand", FORMER_ID)
+    if (identity.get("id_source"), identity.get("former_id")) != want_identity:
+        fail(f"the system document's identity: {identity}, not {want_identity}")
+    if f"\nconsole_id={SYNC_ID if MQTT311 else FORMER_ID}\n" not in open(link_conf).read():
+        fail("link.conf's console id was rewritten")
+    if not MQTT311:
+        for topic in FORMER_TREE:
+            wait_for(f"{topic} cleared", lambda topic=topic: mqtt_get(topic, 1) is None, 20)
+        for topic in FORMER_KEPT:
+            if mqtt_get(topic, 1) is None:
+                fail(f"{topic} was cleared: Home Assistant's entry or another homebrew's")
+        if f"pg-{FORMER_ID}-" in open(os.path.join(OUT, "mosquitto.log"), errors="replace").read():
+            fail("PlayGuard connected under the former id")
+        wait_for("icons.txt under the new id", lambda: f"target={icons_target(mqtt_port, SYNC_ID)}\n" in open(icons_txt).read()
+                 and f"former={icons_target(mqtt_port, FORMER_ID)}\n" in open(icons_txt).read(), 10)
 
     events = watch(f"{MOD}/event", "events.txt")
     discoveries = watch(f"homeassistant/device/boreale_{SYNC_ID}/config", "discoveries.txt")

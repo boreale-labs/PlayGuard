@@ -1598,7 +1598,7 @@
         "none": "Not set",
         "section_console": "This console",
         "id": "Console id",
-        "id_body": "The console's id on the broker: {}. Its topics start with {}. It is random, made once, and never the serial number.",
+        "id_body": "The console's id on the broker: {}. Its topics start with {}. The console makes it itself, and it is never the serial number.",
         "policy": "Orders received",
         "policies": {
             "ask": "Ask on the console",

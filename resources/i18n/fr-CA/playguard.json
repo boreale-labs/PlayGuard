@@ -1598,7 +1598,7 @@
         "none": "Non défini",
         "section_console": "Cette console",
         "id": "Identifiant de la console",
-        "id_body": "L'identifiant de la console sur le broker : {}. Ses topics commencent par {}. Il est aléatoire, créé une fois, et n'est jamais le numéro de série.",
+        "id_body": "L'identifiant de la console sur le broker : {}. Ses topics commencent par {}. La console le crée elle-même, et ce n'est jamais le numéro de série.",
         "policy": "Ordres reçus",
         "policies": {
             "ask": "Demander sur la console",

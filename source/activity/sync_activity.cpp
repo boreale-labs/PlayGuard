@@ -180,9 +180,7 @@ void SyncActivity::onContentAvailable()
             ha_update_flow::open();
             return true;
         }
-        char device[SYNC_ID_LEN + 1];
-        sync_conf_device_id(&this->conf, device);
-        ha_links::show(device);
+        ha_links::show(sync_flow::device_id());
         return true;
     });
 
@@ -234,10 +232,9 @@ void SyncActivity::onContentAvailable()
 
     id->registerClickAction([this](aurore::View*) {
         klog::debug("sync", "tap: id");
-        // This system's (an emuMMC is a device of its own: sync_conf_device_id).
-        char device[SYNC_ID_LEN + 1];
-        sync_conf_device_id(&conf, device);
-        if (!device[0]) return true;
+        // This system's (an emuMMC is a device of its own), as it is on the broker.
+        const std::string device = sync_flow::device_id();
+        if (device.empty()) return true;
         ui::info(aurore::getStr("playguard/sync/id_body", device, std::format("{}/{}", conf.topic_prefix, device)));
         return true;
     });
@@ -340,9 +337,8 @@ void SyncActivity::refresh()
     agent_note->setText(sync_files::agent_written_by_newer() ? "playguard/sync/agent_newer"_i18n
                                                             : "playguard/sync/agent_note"_i18n);
     published->setDetailText(PublishedActivity::summary(conf));
-    char device[SYNC_ID_LEN + 1];
-    sync_conf_device_id(&conf, device);
-    id->setDetailText(device[0] ? std::string(device) : "playguard/sync/none"_i18n);
+    const std::string device = sync_flow::device_id();
+    id->setDetailText(!device.empty() ? device : "playguard/sync/none"_i18n);
     note->setText("playguard/sync/note"_i18n);
     this->refresh_status();
 }

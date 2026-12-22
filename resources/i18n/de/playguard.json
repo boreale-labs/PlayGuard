@@ -1598,7 +1598,7 @@
         "none": "Nicht festgelegt",
         "section_console": "Diese Konsole",
         "id": "Konsolen-ID",
-        "id_body": "Die ID der Konsole beim Broker: {}. Die Topics der Konsole beginnen mit {}. Die ID ist zufällig, wird einmal erzeugt und ist nie die Seriennummer.",
+        "id_body": "Die ID der Konsole beim Broker: {}. Die Topics der Konsole beginnen mit {}. Die Konsole erzeugt die ID selbst; sie ist nie die Seriennummer.",
         "policy": "Empfangene Befehle",
         "policies": {
             "ask": "Auf der Konsole fragen",
