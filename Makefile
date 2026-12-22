@@ -519,6 +519,7 @@ fuzz:
 check: test
 	python3 tools/check_resources.py .
 	python3 tools/check_sources.py --allow-unreleased-pins .
+	python3 tools/check_smoke_shards.py .
 	python3 tools/test_pins_repin.py
 	python3 tools/test_minify_catalogs.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync

@@ -3030,11 +3030,11 @@ if HIDDENTABS:
     key("Down", 3)             # Security, Console, Preferences
     key("Right")
     shot("03_preferences")
-    key("Down", 14)            # past the app's lines to Tabs in the sidebar
+    go_to("History")           # past the app's lines, in Tabs in the sidebar
     shot("04_tabs_section")
     key("Return")              # History shown again: it joins the sidebar at once
     shot("05_history_shown")
-    key("Down")                # Console: hidden, and its group's separator with it (Boréale is hidden too)
+    go_to("Console")           # hidden, and its group's separator with it (Boréale is hidden too)
     key("Return")
     shot("06_console_hidden")
     def check_sidebar_log():
@@ -3338,7 +3338,9 @@ if ACTIVITY_HISTORY:
 if WEEK_BUDGET:
     # Play timer › Weekly limit: the screen with no budget, the picker, 10 h chosen (rules.json
     # holds the budget, the week the parent set and the first day), then the week on Play timer
-    # (the nominal one, not the week the budget lowered), then the budget switched off again.
+    # (the nominal one, not the week the budget lowered), then the budget switched off again:
+    # at once, the PIN entered for the first change pauses parental controls until PlayGuard is
+    # left (action/session_pause), so there is no unlock left to confirm.
     time.sleep(3)
     def rules_json():
         for root, _, names in os.walk(os.path.join(run_dir, "playguard_data", "nand")):
@@ -3371,17 +3373,19 @@ if WEEK_BUDGET:
         fail("rules.json does not hold the 10 h budget: " + repr(rules))
     key("Escape")              # back to Play timer
     time.sleep(1)
+    if not logged("session pause: parental controls paused"):
+        fail("the PIN entered for the budget did not pause parental controls")
     shot("06_play_timer_week")
     key("Return")              # Weekly limit again
     key("Return")              # the picker
     key("Up", 4)               # Off
     key("Return")
-    time.sleep(2)
-    shot("07_week_budget_remove_confirm")   # the nominal week put back
-    key("Right")
-    key("Return")
     time.sleep(3)
-    shot("08_week_budget_removed")
+    shot("07_week_budget_removed")   # the nominal week put back
+    written = sum("week budget: limits written, result 0x00000000" in l
+                  for l in open(os.path.join(OUT, "app.log"), errors="replace"))
+    if written != 2:
+        fail("the limits were not written twice: the budget's week, then the nominal one")
     rules = rules_json()
     if rules and (rules.get("week_budget_min") or rules.get("active")):
         fail("rules.json still holds the budget: " + repr(rules))

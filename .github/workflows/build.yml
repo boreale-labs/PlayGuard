@@ -308,6 +308,7 @@ jobs:
           check "Resources (i18n keys, translations, XML layouts)" python3 tools/check_resources.py .
           check "Remote link documents (Home Assistant discovery, state)" python3 tools/check_sync_json.py build/host-tests/sync
           check "Sources (include layers, the desktop's and the host tests' core files)" python3 tools/check_sources.py --allow-unreleased-pins .
+          check "Smoke shards (every scenario in one)" python3 tools/check_smoke_shards.py .
           check "Web simulator's settings (every PLAYGUARD_SIM_* variable)" python3 tools/check_web_params.py .
           check "Web simulator's page logic (web/sim_logic.js)" node --test tests/web_page/*.test.js
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
@@ -560,18 +561,21 @@ jobs:
           # workflow's run of 2026-10-22): cadran 156, smoke 151, games 146,
           # gate 111, hbmenu 104, homebrew 102, devbuild 80, forwarders 64,
           # outside 59, cadranlarge 34, update 25, errors 25, sysnotes 24,
-          # library 18, rescue 15, bedtime 9, the others 8 or less. Each
-          # scenario starts the program anew: any of them can go to any shard.
+          # library 18, rescue 15, bedtime 9, the others 8 or less; and on a
+          # PC, activity_import 40, activity_history 35, week_budget 35,
+          # hiddentabs 15, agentlatest 14, latestkept 10. Each scenario starts
+          # the program anew: any of them can go to any shard, but each has to
+          # be in one (tools/check_smoke_shards.py).
           # 13 shards with the languages: about 20 jobs for the run, half the
           # 40 a Pro account runs at once.
           - shard: default
-            scenarios: smoke forged
+            scenarios: smoke forged activity_history
           - shard: games
             scenarios: games bedtime breaks
           - shard: cadran
             scenarios: cadran lock startchild startchildunlocked loading
           - shard: states
-            scenarios: gate cadranlarge alarm cadranstates
+            scenarios: gate cadranlarge alarm cadranstates hiddentabs agentlatest latestkept
           - shard: hbmenu
             scenarios: hbmenu outside moved
           - shard: homebrew
@@ -579,7 +583,7 @@ jobs:
           - shard: developer
             scenarios: devbuild forwarders
           - shard: system
-            scenarios: update errors sysnotes rollback
+            scenarios: update errors sysnotes rollback activity_import week_budget
           # The remote link against a real broker (Mosquitto, MQTT 5.0 and
           # 3.1.1), a simulated agent sysmodule, and the optional modules.
           - shard: link
