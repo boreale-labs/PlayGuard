@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 a287e9835737 -->
+<!-- translated from docs/compatibility.md, sha256 a18aae8673fb -->
 # 호환성
 
 지원하는 펌웨어, Atmosphère, 런처, emuMMC와 sysMMC, 그리고 PlayGuard와 대체 sysmodule의 비교를 설명합니다. 처음으로 돌아가기: [README](../../README.md).

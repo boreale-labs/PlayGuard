@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 a287e9835737 -->
+<!-- translated from docs/compatibility.md, sha256 a18aae8673fb -->
 # 対応状況
 
 対応するファームウェア、Atmosphère、ランチャー、emuMMC と sysMMC、そして置き換え型の sysmodule との比較について説明します。トップページは [README](../../README.md)。
