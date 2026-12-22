@@ -4,13 +4,15 @@
 // (util/play_owners, a file of PlayGuard's), and the screens then count it
 // there (play_data::shown, util/homebrew_view), whatever it was called or
 // however often its forwarder was made again. Nothing is written to the
-// console, and the limits, the week's budget, the archive and Remote access
-// keep the console's own figures. UI thread only.
+// console, and the limits, the week's budget and the archive keep the console's
+// own figures; Remote access adds it to the account's time (util/account_time).
+// UI thread only.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -33,6 +35,14 @@ play_data::Key owner(uint64_t id, const std::string& name = "");
 std::set<uint64_t> owned(const play_data::Key& account);
 // The same for the dated archive (activity_history::build), on any thread.
 activity_history::Homebrews for_history(const play_data::Key& account);
+// homebrew_owners.json as it is now, for Remote access's time per account
+// (util/account_time), "" when nobody was given one. The first call with a
+// homebrew given notes `today` ("YYYY-MM-DD") as the day it counts from there.
+std::string owners_text(const std::string& today);
+// That day (play_owners::since).
+std::string published_since();
+// Every title given and its account, to tell a change.
+const std::map<uint64_t, play_data::Key>& given();
 // Raised by every give() and every new name (action/game_rename): what play_data::shown() made before is out of date.
 unsigned version();
 

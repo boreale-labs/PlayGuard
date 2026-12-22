@@ -497,13 +497,17 @@ title in front, as the state's (`kind`; `app_id` a homebrew's too).
 `activity/<date>` is the same document with `"final": true` and no
 `now_playing`. PlayGuard publishes the six finished days its play-log window
 holds, once per run, and clears the days 15 to 30 days old. `per_account`
-(`[{ "uid": "<32 hex>", "s": …, "min": … }]`) is filled by PlayGuard only when
-it read every account's data in the last 15 minutes (the Activity tab's
-account filter), else `null`. The agent fills it from the play log: the
-accounts opened in a game over the last 7 days, each with the time a game had
-the focus while it was open (local play: each account the whole time); an
-account that did not play then is left out, and the agent does not open the
-account service. Application ids are 16 uppercase hex characters, as the
+(`[{ "uid": "<32 hex>", "s": …, "min": … }]`) is worked out from the play log
+by the same code in PlayGuard and in the agent, so both publish the same time:
+the accounts opened in a game over the last 7 days, each with the time a game
+had the focus while it was open (local play: each account the whole time); an
+account that did not play then is left out; `null` when the log could not be
+read. The homebrews given to an account (`nand/<system>/homebrew_owners.json`)
+are added to its time, but for a launch in which the console opened an account,
+which it counts already. `total_s` and `homebrew_s` do not change with it. In
+the finished days PlayGuard publishes, they are added from the day the file
+notes as `since` (the first PlayGuard counted them), never before: those days
+are published already. `week`'s `accounts` has them on all its days. Application ids are 16 uppercase hex characters, as the
 console prints them. PlayGuard's own time over a game is excluded, as in the
 Activity tab. The HOME menu and the system applets (the Album, the eShop, the
 Mii editor, the web browser…) are never counted: the play log keeps only

@@ -141,6 +141,17 @@ The play log's figures (time per game today, the last 7 days, the finished
 days) are also on the broker (`boreale/<id>/playguard/activity`, `…/week`,
 `…/activity/<date>`), for your own templates or the integration below.
 
+**Homebrews and accounts.** The console opens no user account in a forwarder,
+so its own figures give a homebrew's time to nobody. One you gave to an account
+(*Activity › Who plays the homebrews*) counts in that account's play time,
+today and this week, whether PlayGuard or the agent publishes it. A homebrew
+started with *Choose a user at launch* is counted by the console for the
+account picked, and never a second time. The console's play time and the limits
+do not change. The finished days count the homebrews from the day PlayGuard
+first publishes them this way; the days before stay as Home Assistant has them.
+The agent needs to be as recent as this PlayGuard: *Boréale › Components*
+updates it.
+
 ## The PlayGuard integration (optional)
 
 The [PlayGuard integration](https://github.com/boreale-labs/boreale-ha), a custom
