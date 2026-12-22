@@ -247,7 +247,7 @@
         "remove_confirm": "Entfernen",
         "gate": {
             "body": "Die Spielzeit wird gerade gezählt, daher werden die Altersbeschränkungen zuerst mit der gespeicherten Geheimzahl vorübergehend aufgehoben (Sie müssen sie nicht kennen).",
-            "confirm": "Aufheben und anwenden",
+            "confirm": "Aufheben & anwenden",
             "relock_manual": "Sie können sie direkt nach der Änderung wieder aktivieren.",
             "failed": "Altersbeschränkungen konnten nicht aufgehoben werden"
         },

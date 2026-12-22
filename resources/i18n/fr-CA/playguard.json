@@ -247,7 +247,7 @@
         "remove_confirm": "Supprimer",
         "gate": {
             "body": "Le décompte du temps de jeu est en cours : le contrôle parental est d'abord déverrouillé temporairement, avec le NIP enregistré (inutile de vous en souvenir).",
-            "confirm": "Déverrouiller et appliquer",
+            "confirm": "Appliquer",
             "relock_manual": "Vous pourrez le reverrouiller juste après la modification.",
             "failed": "Impossible de déverrouiller le contrôle parental"
         },
