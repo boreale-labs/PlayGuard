@@ -263,26 +263,33 @@ with the state. Every unknown value is `null`.
 
 ```json
 {"schema": 1, "ts": 1790990000,
- "versions": {"firmware": "23.0.1", "atmosphere": "1.12.0", "hekate": "6.5.4", "app": "1.2.0", "agent": "1.2.0"},
+ "versions": {"firmware": "23.0.1", "atmosphere": "1.12.0", "hekate": "6.5.4", "app": "1.2.0", "agent": "0.4.0",
+              "agent_build": "0.4.0+2bd4996", "agent_source": "boreale-link", "agent_channel": "release"},
  "hardware": {"model": "oled", "nickname": "Switch de Léa", "region": "eur", "system": "emummc",
               "prodinfo_blanked": true, "serial": null},
  "storage": {"sd": {"free_mb": 21344, "total_mb": 59640}, "nand": {"free_mb": 18470, "total_mb": 26592}},
  "power": {"battery_pct": 87, "charging": true, "charger": "official", "docked": false, "temperature_c": 41},
  "network": {"type": "wifi", "ip": "192.168.1.20", "wifi_bars": 3, "ssid": "Maison"},
  "latest": {"checked": 1792000000, "firmware": "23.0.1", "atmosphere": "1.12.0", "hekate": "6.5.4",
-            "syspatch": "1.6.3.0", "integration": "0.9.0"},
+            "syspatch": "1.6.3.0", "integration": "0.9.0", "agent": "0.4.0"},
  "clock": {"checked": 1792003600, "network_drift_s": -2, "user_drift_s": 0, "server": "pool.ntp.org"},
  "boot_ts": 1790971980}
 ```
 
+- `versions.agent_build`, `agent_source` and `agent_channel` (keys added to
+  schema 1): the agent's full build, whose numbers its version follows
+  (`boreale-link`, or the app that built it before: `playguard`) and where the
+  build comes from (`release`, `main`, `pr` or `commit`). `latest.agent`, its
+  newest release, compares with `versions.agent` only when `agent_source` is
+  `boreale-link`.
 - `latest` and `clock` (only in the agent's document, and only once its
   checks ran: they are on by default, `check_versions` and `check_clock` in
   `sd:/config/boreale/agent.conf` (PlayGuard's *Remote access › Boréale agent*
   writes them, and `ntp_server`; a file that says 0 stays off); absent otherwise; a key added to schema 1):
   what the agent found out of the network, every 12 h and every 2 h.
   `latest` follows `publish_hardware`: `checked` (POSIX) and the newest
-  `firmware` (Nintendo's, from switchbrew), `atmosphere`, `hekate`, `syspatch`
-  and `integration` (this integration's own newest release), each `null`
+  `firmware` (Nintendo's, from switchbrew), `atmosphere`, `hekate`, `syspatch`,
+  `integration` (this integration's own newest release) and `agent`, each `null`
   when it could not be read. `clock` follows `publish_console`: `checked`,
   and how far the console's network and user clocks are from `server`, in
   seconds, to the second (positive: the console is ahead); `null` before the
@@ -745,7 +752,7 @@ release's `CHANGELOG.md`) and the QR code that opens it in the Marketplace.
 | `config/playguard/nand/<system>/sync/agent_events.log` | the agent | One line per order the agent carried out itself, tab-separated: time (POSIX), entity, payload, applied (0/1), reason, change kind (`SyncChange`), number of values, source (`remote`, `remote_extra`…), values before (comma-separated), values after, the console lock afterwards (-1 unchanged, 0, 1). PlayGuard imports them into `history.json`, with the agent's time, when it opens a session, and removes the file. A line with more fields than PlayGuard knows is read for the ones it knows; one it cannot read is kept in `agent_events.log.rejected` (for a later version), and the file is not removed until it is. |
 | `config/playguard/nand/<system>/sync/agent_watchdog.log` | the agent | One line each time its loop has not turned for a minute, and when it turns again: the local date and time, how long, and where it stopped (and whether its socket was shut down to free it). Started again past 16 KiB. PlayGuard's report shows the last 6 lines. |
 | `config/playguard/logs/reports/report_<date>_<time>.txt` | the agent | A report asked for by `export_report` while PlayGuard is closed (clocks and parental controls, as PlayGuard's report has them). Named as PlayGuard's reports, so *About › Help & diagnostics* lists, sends and prunes it with them. |
-| `atmosphere/contents/<tid>/{exefs.nsp, flags/boot2.flag, toolbox.json, version.txt}` | *Boréale › Optional modules*, or the user | The installed module (`4200000000505247` recovery, `4200000000504741` agent). |
+| `atmosphere/contents/<tid>/{exefs.nsp, flags/boot2.flag, toolbox.json, version.txt}` | *Boréale › Components*, or the user | The installed module (`4200000000505247` recovery, `4200000000504741` agent). |
 
 `<system>` is `sysmmc`, `emummc` or `unknown`, as for the rest of PlayGuard's
 per-system files (`util/nand.hpp`; the agent names it the same way,
@@ -825,7 +832,7 @@ documents, the log, an order and the status travel in mapped buffers.
 PlayGuard looks for the service when the link is on, at start-up and every
 5 s after (Atmosphère's `sm` answers whether a service is registered without
 waiting for it), so the agent can be started or stopped while PlayGuard runs
-(*Boréale › Optional modules* does it, and hands the link over at once). With
+(*Boréale › Components* does it, and hands the link over at once). With
 the agent there, PlayGuard opens no broker session of its own; when the
 agent goes away, PlayGuard's own session takes over. Once its session opens,
 PlayGuard adopts the agent's records (`GetRecords`) when `agent_state.txt` is

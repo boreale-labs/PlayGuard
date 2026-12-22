@@ -19,9 +19,9 @@ Conoces el PIN, pero la app para celular del dueño anterior sigue vinculada (la
 
 ### El temporizador de juego lo bloquea todo (límite de 0 minutos) y se olvidó el PIN
 
-En ese caso, PlayGuard ni siquiera puede iniciarse. Instala **de antemano** el sysmodule de recuperación opcional (*Boréale › Módulos opcionales*, o `playguard-rescue.zip` a mano); si quedas bloqueado, coloca un archivo vacío `config/playguard/RESCUE` en la tarjeta SD y enciende la consola: el módulo la desbloquea para que PlayGuard pueda abrirse. Consulta [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (en inglés).
+En ese caso, PlayGuard ni siquiera puede iniciarse. Instala **de antemano** el sysmodule de recuperación opcional (*Boréale › Componentes*, o `playguard-rescue.zip` a mano); si quedas bloqueado, coloca un archivo vacío `config/playguard/RESCUE` en la tarjeta SD y enciende la consola: el módulo la desbloquea para que PlayGuard pueda abrirse. Consulta [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (en inglés).
 
-El módulo debe ir a la par de la versión de PlayGuard: con cada actualización de PlayGuard, vuelve a extraer el `playguard-rescue.zip` de esa versión (o usa *Actualizar* en *El sysmodule de recuperación no está actualizado*, en la campana de notificaciones) y luego reinicia la consola. Un módulo más antiguo deja un informe que PlayGuard no puede verificar: la pantalla de recuperación entonces no ofrece nada, indica que el módulo es más antiguo, y volver a usar `RESCUE` da el mismo resultado hasta que se actualice.
+El módulo debe ir a la par de la versión de PlayGuard: con cada actualización de PlayGuard, vuelve a extraer el `playguard-rescue.zip` de esa versión (o usa *Actualizar* en *Boréale › Componentes*) y luego reinicia la consola. Un módulo más antiguo deja un informe que PlayGuard no puede verificar: la pantalla de recuperación entonces no ofrece nada, indica que el módulo es más antiguo, y volver a usar `RESCUE` da el mismo resultado hasta que se actualice.
 
 ### Menú homebrew bloqueado
 

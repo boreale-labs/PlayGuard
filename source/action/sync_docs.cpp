@@ -283,7 +283,7 @@ std::string system_doc(const SysInfo& si, uint64_t ts, const SyncConf& conf, con
     char former_device[SYNC_ID_LEN + 1];
     sync_conf_id_to_device(conf.former_console_id, conf.emummc, former_device);
     SyncSystem s{ ts, &si, &live, &sd, &nand, hekate.c_str(), version.c_str(), nullptr,
-                  serial.empty() ? nullptr : serial.c_str(), &conf, nullptr, nullptr, nullptr, id_source, former_device };
+                  serial.empty() ? nullptr : serial.c_str(), &conf, nullptr, nullptr, nullptr, id_source, former_device, nullptr, nullptr };   // no agent, no source
     return doc_buffer::build_sized("system doc", 4096, DOC_LIMIT, [&](char* out, size_t cap) { return sync_system_build(&s, out, cap); });
 }
 

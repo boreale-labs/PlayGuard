@@ -2,8 +2,7 @@
 // the temporary unlock, the homebrew menu), then the PIN (set / show),
 // protecting PlayGuard and the homebrew menu (a line to Console ›
 // Forwarders), temporary unlock, the companion phone app link, delete
-// everything; last, Locked out? (the recovery sysmodule, in Console ›
-// Optional modules). "Block all games" is in Play timer.
+// everything. "Block all games" is in Play timer.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -24,8 +23,7 @@ class SecurityTab : public TabBase
   private:
     cadran::List list;
     // The homebrew menu's lock, read from the SD card when the tab appears
-    // (back from Console › Forwarders too), not at each 5 s refresh; the
-    // recovery module's line (Locked out?) too, after Optional modules.
+    // (back from Console › Forwarders too), not at each 5 s refresh.
     bool hbmenu_locked = false;
     AURORE_BIND(aurore::DetailCell, pin,            "sc_pin");
     AURORE_BIND(aurore::DetailCell, companion,      "sc_companion");
@@ -37,6 +35,4 @@ class SecurityTab : public TabBase
     AURORE_BIND(aurore::BooleanCell, auto_relock,   "sc_auto_relock");
     AURORE_BIND(aurore::Header,     danger_header,  "sc_danger_header");
     AURORE_BIND(aurore::DetailCell, del,            "sc_delete");
-    AURORE_BIND(aurore::DetailCell, rescue,         "sc_rescue");
-    AURORE_BIND(aurore::Label,      rescue_about,   "sc_rescue_about");
 };

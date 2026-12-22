@@ -343,10 +343,6 @@ O PIN no próprio PlayGuard:
 
 Duas confirmações, irreversível; um backup das configurações é salvo antes.
 
-### Sem acesso?
-
-No fim da aba, o módulo de recuperação opcional, para um PIN esquecido com um limite de 0 minutos. Ⓐ abre o módulo em *Boréale › Módulos opcionais*, que o instala.
-
 ## Histórico — o que o PlayGuard alterou, e os backups
 
 *[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
@@ -371,7 +367,7 @@ No fim da aba, o módulo de recuperação opcional, para um PIN esquecido com um
 
 *[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=console&utm_source=github&utm_medium=docs)*
 
-**No topo**, o que o console executa em blocos, em *Sistema* (o firmware, o Atmosphère, o hekate quando está no cartão SD e o sys-patch quando está instalado; Ⓐ abre as notas de versão dele), depois as ferramentas em blocos, em *Ferramentas* (*Relógio de rede*, *Jogos instalados* e *Forwarders*; as duas primeiras mostram o que precisa de atenção no canto; depois *Acesso remoto* e *Módulos opcionais*), depois as linhas do console, começando pela compatibilidade (só uma marca de seleção verde-azulada quando o PlayGuard foi verificado neste firmware, senão um alerta e o que está errado).
+**No topo**, o que o console executa em blocos, em *Sistema* (o firmware, o Atmosphère, o hekate quando está no cartão SD e o sys-patch quando está instalado; Ⓐ abre as notas de versão dele), depois as ferramentas em blocos, em *Ferramentas* (*Relógio de rede*, *Jogos instalados* e *Forwarders*; as duas primeiras mostram o que precisa de atenção no canto; depois *Acesso remoto* e *Componentes*), depois as linhas do console, começando pela compatibilidade (só uma marca de seleção verde-azulada quando o PlayGuard foi verificado neste firmware, senão um alerta e o que está errado).
 
 ### Relógio de rede
 
@@ -466,9 +462,9 @@ Em um console sem internet, *Usar o relógio do console* é oferecido na caixa d
 
 *Acesso remoto ›*, um bloco em *Ferramentas* — uma conexão opcional com um broker MQTT e o Home Assistant na sua rede local, desativada por padrão ([o guia do Home Assistant](../home-assistant.md), em inglês). O broker e a versão MQTT dele, o nome do console, o que fazer com as ordens (perguntar no console, executá-las, recusá-las), se elas podem alterar o tempo de jogo (desativado por padrão), a descoberta do Home Assistant, as informações do próprio console (modelo, versões, armazenamento, bateria, rede, jogos e o ícone de cada um; o número de série só com *Publicar o número de série*), QR codes que instalam a integração PlayGuard pelo Marketplace e adicionam o console (depois de instalada, a versão dela e a versão mais nova), o status em tempo real, *Sincronizar agora* e o log.
 
-### Módulos opcionais
+### Componentes
 
-*Módulos opcionais ›*, um bloco em *Ferramentas* — instalar, atualizar, iniciar com o console ou remover o módulo de recuperação e o agente da conexão remota, cada um na sua aba, a partir das cópias que o PlayGuard traz (sem precisar de computador). Cada alteração pede o PIN quando *Proteger o PlayGuard com o PIN* pede.
+A linha *Componentes* da aba *Boréale* mostra como estão os pequenos módulos que o PlayGuard pode instalar: o agente Boréale, que mantém a conexão com o broker quando o PlayGuard está fechado, e o módulo de recuperação. Ⓐ abre a lista. A página de cada um mostra a versão instalada, a oferecida (a cópia incluída no PlayGuard ou uma mais recente do GitHub) e se é compatível com este PlayGuard; se a mais recente precisar de um PlayGuard mais novo, é oferecida a que serve. Se um agente novo não responder em 10 segundos, o anterior volta; o módulo de recuperação só age depois de reiniciar o console.
 
 ### As linhas do console
 

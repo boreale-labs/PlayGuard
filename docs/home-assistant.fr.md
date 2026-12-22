@@ -61,14 +61,16 @@ L'**agent** est un petit module facultatif en arrière-plan (un sysmodule
 Atmosphère, [`sysmodule/agent`](https://github.com/boreale-labs/boreale-link/blob/main/agent/README.md)) qui tient le
 même lien quand PlayGuard est fermé, avec les mêmes réglages :
 
-1. PlayGuard › **Boréale › Modules facultatifs › Agent Boréale ›
+1. PlayGuard › **Boréale › Composants › Agent Boréale ›
    Installer** (PlayGuard le contient ; ou extrayez `boreale-link.zip` de
    la release à la racine de la carte SD). Il démarre aussitôt, puis à chaque
    démarrage.
 2. Rien d'autre à régler : il lit *Accès à distance*. Son **État** affiche
    alors *En ligne · par l'agent*.
-3. Après une mise à jour de PlayGuard, il propose de mettre l'agent à jour au
-   démarrage ; l'agent précédent est remis si le nouveau ne répond pas.
+3. Quand un agent plus récent existe (celui que contient une mise à jour de
+   PlayGuard, ou une version sur GitHub), *Boréale › Composants* le propose s'il
+   convient à ce PlayGuard, ou dit quel PlayGuard il demande ; l'agent
+   précédent est remis si le nouveau ne répond pas.
 
 Quand PlayGuard est ouvert, l'agent reste le seul client MQTT de la console
 (Home Assistant ne la voit jamais hors ligne) ; PlayGuard lui passe ce qu'il

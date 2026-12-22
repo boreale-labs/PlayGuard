@@ -1712,32 +1712,6 @@
         }
     },
     "modules": {
-        "status": "状态",
-        "install": "安装",
-        "update": "更新",
-        "at_boot": "开机时启动",
-        "remove": "移除",
-        "removed": "模块已移除。",
-        "error": "无法更改模块",
-        "meta_err": "模块已安装，但无法将其版本写入SD卡：可能会再次提示安装",
-        "locked_out": "被锁在外面？",
-        "state": {
-            "not_installed": "未安装",
-            "not_bundled": "此构建中没有",
-            "installed": "已安装，已是最新",
-            "update": "已安装，有可用更新"
-        },
-        "short": {
-            "installed": "已安装",
-            "update": "有可用更新"
-        },
-        "details": {
-            "where": "文件夹：{}",
-            "installed": "已安装：版本 {}（{}）",
-            "by_hand": "手动安装",
-            "bundled": "PlayGuard 附带：版本 {}（{}）",
-            "not_bundled": "这个 PlayGuard 构建没有附带此模块（电脑版构建，或未使用 devkitPro 制作的构建）。"
-        },
         "done": {
             "installed": "{}：已安装",
             "updated": "{}：已更新",
@@ -1750,21 +1724,14 @@
             "failed": "{}：更新失败"
         },
         "rescue": {
-            "title": "恢复模块（忘记PIN）",
-            "tab": "恢复模块",
+            "title": "恢复模块",
             "about": "如果 0 分钟的限制让一切都无法启动，而且忘记了 PIN，只要在 SD 卡的 config/playguard 中放一个名为 RESCUE 的空文件，这个模块就会在下次开机时解除主机的锁定。它不做别的事，并会立即停止。",
-            "install_body": "要安装恢复模块（版本 {}）吗？它在每次开机时运行，只有 SD 卡上有 RESCUE 文件时才会起作用。",
-            "update_body": "要将恢复模块更新到版本 {} 吗？",
-            "installed": "恢复模块已安装。下次开机时，如果有 RESCUE 文件，它就会起作用。",
-            "updated": "恢复模块已更新。",
             "remove_body": "要移除恢复模块吗？没有它，在限制为 0 分钟时忘记 PIN，就需要用电脑来解决。",
-            "short_title": "恢复模块"
+            "proof": "恢复证明",
+            "proof_format": "格式 {}"
         },
         "agent": {
-            "title": "Boréale 代理",
-            "other_protocol": "它使用协议 {}",
-            "offer_body": "SD 卡上的Boréale 代理不是这个 PlayGuard 附带的那个（版本 {}）。要现在更新吗？它会短暂停止；如果新版本没有响应，会恢复之前的版本。",
-            "offer_refused": "它使用较旧的协议：更新之前，远程连接无法使用。"
+            "other_protocol": "它使用协议 {}"
         }
     },
     "chart": {
@@ -1861,16 +1828,6 @@
         "games_one": "有 1 款已安装的游戏无法启动",
         "games": "有 {} 款已安装的游戏无法启动",
         "games_more": "{}，另有 {} 款",
-        "rescue_old": "恢复 sysmodule 不是最新版本",
-        "rescue_old_detail": "它来自 PlayGuard {}。请将 PlayGuard {} 的 playguard-rescue.zip 解压到 SD 卡根目录，然后重启主机。",
-        "rescue_unknown": "它安装于记录版本号之前。请将 PlayGuard {} 的 playguard-rescue.zip 解压到 SD 卡根目录，然后重启主机。",
-        "rescue_old_update": "它来自 PlayGuard {}。“更新”会安装 PlayGuard {} 附带的版本，从主机下次启动起生效。",
-        "rescue_unknown_update": "它安装于记录版本号之前。“更新”会安装 PlayGuard {} 附带的版本，从主机下次启动起生效。",
-        "rescue_update": "更新",
-        "rescue_update_failed": "无法更新恢复 sysmodule（{}）。请改为将 playguard-rescue.zip 解压到 SD 卡根目录。",
-        "rescue_updated": "恢复 sysmodule 已是最新版本，从主机下次启动起生效。",
-        "rescue_restart": "重启主机以使用更新后的恢复 sysmodule",
-        "rescue_restart_detail": "已更新，但在主机重启之前仍使用旧版本。",
         "sys_atmosphere": "Atmosphère {} 已发布",
         "sys_atmosphere_detail": "这台主机运行的是 Atmosphère {}。",
         "sys_hekate": "hekate {} 已发布",
@@ -2161,7 +2118,7 @@
         "summary": "每 {}，休息 {}",
         "blocked_suspend": "休息需要“仅提醒”（游玩计时 › 时间到时）：否则主机会在每次休息时停止游戏。",
         "blocked_alarm": "请开启““时间到”提醒”提示（游玩计时 › 高级）：关闭时主机不会显示提示。",
-        "blocked_agent": "休息由 Boréale 代理执行，但它尚未安装（Boréale › 可选模块）。没有它，就没有休息提醒。",
+        "blocked_agent": "休息由 Boréale 代理执行，但它尚未安装（Boréale › 组件）。没有它，就没有休息提醒。",
         "range": "连续游玩为 5 分钟至 4 小时，休息为 1 分钟至 1 小时，且短于游玩时间。",
         "no_week": "无法读取计时器的一周设置：暂时无法设置休息。",
         "newer": "休息保存在更新版 PlayGuard 写入的文件中：保持原样。",

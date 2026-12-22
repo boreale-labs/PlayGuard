@@ -7,8 +7,7 @@ Album and PlayGuard itself cannot start — so no homebrew can undo it. This
 module runs before any of that, from the SD card.
 
 It is **optional**, never part of the normal PlayGuard install: PlayGuard
-carries a copy and installs it from *Console › Optional modules* (or *Security &
-app › Locked out?*), and it is also its own download (`playguard-rescue.zip`).
+carries a copy and installs it from *Boréale › Components*, and it is also its own download (`playguard-rescue.zip`).
 Install it only if you want this safety net. PlayGuard works fully without it; it simply shows a recovery screen when
 the module leaves a report.
 
@@ -89,25 +88,24 @@ back) and restarting undoes it.
 
 ## How to use it
 
-1. Install the module once, **before** you need it: from PlayGuard (*Security &
-   app › Locked out? › Recovery module › Install*), or extract
+1. Install the module once, **before** you need it: from PlayGuard (*Boréale ›
+   Components › Recovery module › Install*), or extract
    `playguard-rescue.zip` to the SD-card root. Either way it lands in
    `atmosphere/contents/4200000000505247/` (`exefs.nsp`, `flags/boot2.flag`,
-   `toolbox.json`) and runs from the next boot. Its `playguard-rescue.txt` says
-   which PlayGuard it comes with and its revision (`tools/rescue_rev.cmake`, a
-   hash of its sources): while it is not the one the running PlayGuard ships
-   with, the notification bell says so, and its *Update* puts in the module
-   the `.nro` carries (`romfs:/sysmodules/rescue/exefs.nsp`, built with it)
-   and writes `playguard-rescue.txt`; it runs from the next boot. Until then
-   the bell says to restart the console: PlayGuard leaves `restart_pending`
-   next to the module, and the module removes it at boot.
+   `toolbox.json`) and runs from the next boot. Its `version.txt` says which
+   PlayGuard it comes with, its commit and its SHA-256: when the running
+   PlayGuard carries a newer one (`romfs:/sysmodules/rescue/exefs.nsp`, built
+   with it), or a release has one, the notification bell and *Boréale ›
+   Components* offer it. Until the console has restarted, both say so:
+   PlayGuard leaves `restart_pending` next to the module, with the version
+   that still runs, and the module removes it at boot.
 2. When you are locked out: put the SD card in a computer, create an empty file
    `config/playguard/RESCUE` (or `RESCUE.txt`; to delete everything instead,
    write `delete` on a line of its own), put the card back, turn the
    console on. Open PlayGuard and finish from the recovery screen. (PlayGuard
    must have been opened once since the module was installed: that leaves the
    challenge the module answers.)
-3. Remove it when you no longer need it (*Console › Optional modules ›
+3. Remove it when you no longer need it (*Boréale › Components ›
    Recovery module › Remove*, or delete
    `atmosphere/contents/4200000000505247`): while it is installed, anyone who
    can edit the SD card can use it.

@@ -1712,32 +1712,6 @@
         }
     },
     "modules": {
-        "status": "Toestand",
-        "install": "Installeren",
-        "update": "Bijwerken",
-        "at_boot": "Starten bij het opstarten",
-        "remove": "Verwijderen",
-        "removed": "Module verwijderd.",
-        "error": "De module kon niet worden gewijzigd",
-        "meta_err": "De module is geïnstalleerd, maar de versie kon niet op de SD-kaart worden geschreven: hij kan opnieuw worden aangeboden",
-        "locked_out": "Buitengesloten?",
-        "state": {
-            "not_installed": "Niet geïnstalleerd",
-            "not_bundled": "Niet in deze build",
-            "installed": "Geïnstalleerd, up-to-date",
-            "update": "Geïnstalleerd, er is een update beschikbaar"
-        },
-        "short": {
-            "installed": "Geïnstalleerd",
-            "update": "Update beschikbaar"
-        },
-        "details": {
-            "where": "Map: {}",
-            "installed": "Geïnstalleerd: versie {} ({})",
-            "by_hand": "handmatig geïnstalleerd",
-            "bundled": "Meegeleverd met PlayGuard: versie {} ({})",
-            "not_bundled": "Deze build van PlayGuard bevat geen kopie van deze module (een desktopbuild, of een build gemaakt zonder devkitPro)."
-        },
         "done": {
             "installed": "{}: geïnstalleerd",
             "updated": "{}: bijgewerkt",
@@ -1750,21 +1724,14 @@
             "failed": "{}: de update is mislukt"
         },
         "rescue": {
-            "title": "Herstelmodule (vergeten pincode)",
-            "tab": "Herstelmodule",
+            "title": "Herstelmodule",
             "about": "Als een limiet van 0 minuten alles tegenhoudt en de pincode vergeten is, laat een leeg bestand met de naam RESCUE in config/playguard op de SD-kaart deze module de console ontgrendelen bij de volgende keer opstarten. Verder doet hij niets, en hij stopt meteen.",
-            "install_body": "De herstelmodule (versie {}) installeren? Hij draait bij elke keer opstarten en doet alleen iets als er een RESCUE-bestand op de SD-kaart staat.",
-            "update_body": "De herstelmodule bijwerken naar versie {}?",
-            "installed": "Herstelmodule geïnstalleerd. Hij doet iets bij de volgende keer opstarten als er een RESCUE-bestand staat.",
-            "updated": "Herstelmodule bijgewerkt.",
             "remove_body": "De herstelmodule verwijderen? Zonder deze module is bij een vergeten pincode met een limiet van 0 minuten een computer nodig.",
-            "short_title": "Herstelmodule"
+            "proof": "Herstelbewijs",
+            "proof_format": "Formaat {}"
         },
         "agent": {
-            "title": "Boréale-agent",
-            "other_protocol": "hij spreekt protocol {}",
-            "offer_body": "De agent voor de verbinding op afstand op de SD-kaart is niet die van deze PlayGuard (versie {}). Nu bijwerken? Hij stopt even, en de vorige wordt teruggezet als de nieuwe niet antwoordt.",
-            "offer_refused": "Hij spreekt een ouder protocol: de verbinding op afstand werkt pas als hij is bijgewerkt."
+            "other_protocol": "hij spreekt protocol {}"
         }
     },
     "chart": {
@@ -1861,16 +1828,6 @@
         "games_one": "Eén geïnstalleerde game kan niet starten",
         "games": "{} geïnstalleerde games kunnen niet starten",
         "games_more": "{} en nog {}",
-        "rescue_old": "De herstel-sysmodule is verouderd",
-        "rescue_old_detail": "Hij hoort bij PlayGuard {}. Pak playguard-rescue.zip van PlayGuard {} uit in de hoofdmap van de SD-kaart en start de console opnieuw.",
-        "rescue_unknown": "Hij is geïnstalleerd voordat hij zijn versie vermeldde. Pak playguard-rescue.zip van PlayGuard {} uit in de hoofdmap van de SD-kaart en start de console opnieuw.",
-        "rescue_old_update": "Hij hoort bij PlayGuard {}. Bijwerken installeert die van PlayGuard {}; hij werkt vanaf de volgende start van de console.",
-        "rescue_unknown_update": "Hij is geïnstalleerd voordat hij zijn versie vermeldde. Bijwerken installeert die van PlayGuard {}; hij werkt vanaf de volgende start van de console.",
-        "rescue_update": "Bijwerken",
-        "rescue_update_failed": "De herstel-sysmodule kon niet worden bijgewerkt ({}). Pak in plaats daarvan playguard-rescue.zip uit in de hoofdmap van de SD-kaart.",
-        "rescue_updated": "De herstel-sysmodule is bijgewerkt. Hij werkt vanaf de volgende start van de console.",
-        "rescue_restart": "Start de console opnieuw om de bijgewerkte herstel-sysmodule te gebruiken",
-        "rescue_restart_detail": "Hij is bijgewerkt, maar de oude blijft in gebruik tot de console opnieuw start.",
         "sys_atmosphere": "Atmosphère {} is beschikbaar",
         "sys_atmosphere_detail": "Deze console draait Atmosphère {}.",
         "sys_hekate": "hekate {} is beschikbaar",
@@ -2161,7 +2118,7 @@
         "summary": "Elke {}, {} pauze",
         "blocked_suspend": "Pauzes vereisen “Alleen waarschuwen” (Speeltijd › Als de tijd om is): de console zou het spel bij elke pauze stoppen.",
         "blocked_alarm": "Zet het alarm “Alarm \"Tijd is om\"” aan (Speeltijd › Geavanceerd): zonder dat toont de console geen bericht.",
-        "blocked_agent": "De Boréale-agent past de pauzes toe en is niet geïnstalleerd (Boréale › Optionele modules). Zonder hem herinnert niets aan rusten.",
+        "blocked_agent": "De Boréale-agent past de pauzes toe en is niet geïnstalleerd (Boréale › Onderdelen). Zonder hem herinnert niets aan rusten.",
         "range": "Speeltijd achter elkaar is 5 min tot 4 u, een pauze 1 min tot 1 u en korter dan het spelen.",
         "no_week": "De week van de timer kon niet worden gelezen: de pauzes kunnen nog niet worden ingesteld.",
         "newer": "De pauzes staan in een bestand van een nieuwere PlayGuard: het blijft ongewijzigd.",

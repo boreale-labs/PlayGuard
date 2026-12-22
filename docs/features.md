@@ -98,7 +98,7 @@ The entries about the console rather than the parental controls come last, on on
 - installed games that cannot start (*Check the installed games*), game patches that need a look;
 - the SD card almost full (under 500 MB);
 - one of PlayGuard's own files that could not be put aside or written to the SD card;
-- the recovery sysmodule out of date (not the one this version ships with, or installed before it said its version; *Update* puts in the one this version carries), then the console to restart for it, until it has;
+- a component with something to do: a newer agent or recovery module to put in place, or the console to restart for the recovery module, until it has (*Open* shows it in *Boréale › Components*);
 - a build that did not finish starting and was gone back from (*Send a report*).
 
 Those for information: a build gone back from, a firmware not tested with this version, a newer Atmosphère, hekate or firmware (read from the agent's checks when it makes them (on by default, *Remote access › Boréale agent*), else checked by PlayGuard in the background at start-up when the last check is over a day old; the firmware's entry says to wait until Atmosphère supports it), a newer release of the Home Assistant integration (once it said which version Home Assistant runs: *What's new* shows what changed since and the QR code that opens it in the Marketplace), the serial number not blanked on emuMMC, the other system's own parental controls, one of PlayGuard's own files found damaged and put aside (a toast at start-up points to it). Also there: the Boréale agent gone from the SD card without having been removed from PlayGuard (extracting Atmosphère's files again can take it away), with the last day it was seen; Ⓐ opens the *Boréale* tab to install it again. If another homebrew or you removed it on purpose, mark it as read.
@@ -172,7 +172,7 @@ Today's play time starting over on the same day (a clock change does that), the 
 
 ### Settings have moved
 
-After an update that regrouped the screens, the first time Today opens a teal card says where four settings are now: the network clock (Play timer › Reliability), the forwarders (Security › Forwarders), the update settings (About › Updates), and remote access, optional modules and the Boréale homebrews (the Boréale tab). Ⓐ dismisses it for good; a first install never shows it.
+After an update that regrouped the screens, the first time Today opens a teal card says where four settings are now: the network clock (Play timer › Reliability), the forwarders (Security › Forwarders), the update settings (About › Updates), and remote access, the components and the Boréale homebrews (the Boréale tab). Ⓐ dismisses it for good; a first install never shows it.
 
 ### At the limit
 
@@ -240,7 +240,7 @@ In larger text, Today still fits on one screen: the line above the headline says
 *Play timer › Pauses* asks for a break after a stretch of play in a row (*Remind me after*: off, 30, 45, 60 or 90 min, or another duration from 5 min to 4 h), for a break that counts from a minimum length (*A pause lasts at least*: 5, 10 or 15 min, or another from 1 min to 1 h, always shorter than the stretch). A typical day: two hours in four blocks of 30 minutes, 5 minutes apart. In developer mode the lists add short values (2, 5 and 10 min for the stretch, 1 and 2 min for the pause) and *Other…* takes a stretch from 2 min, to try the pauses without waiting; the console holds its limits in whole minutes, so nothing under a minute.
 
 - **How it works.** The console has one limit per day and nothing can be drawn over a game, so the reminder is the console's own *time's up* message: the Boréale agent sets the day's limit to the end of the current block, then back once a pause was taken or the game went on past it (another reminder comes one stretch later). A pause is the play time not moving for at least the pause's length, whatever the reason: the HOME menu, sleep or the console turned off. Time in sleep does not count as play, so a rest in sleep costs nothing. The day's real limit, when it comes first, is the limit as usual.
-- **Needs *When the time is up › Warning only*,** or the console would stop the game at every reminder (the screen is greyed with that reason), and the *time's up* alarm on (*Play timer › Advanced*), or the console shows no message. The agent has to be installed (*Boréale › Optional modules*): PlayGuard does not run while the console is played.
+- **Needs *When the time is up › Warning only*,** or the console would stop the game at every reminder (the screen is greyed with that reason), and the *time's up* alarm on (*Play timer › Advanced*), or the console shows no message. The agent has to be installed (*Boréale › Components*): PlayGuard does not run while the console is played.
 - **The Nintendo Switch Parental Controls app sees the limit change** at each block: about one write per block, four for two hours in blocks of 30 minutes.
 - **Where it is kept:** in `rules.json` of the system's folder (`breaks`, [formats](contributing/formats.md)), read again every time, so a change made from Home Assistant (*Pause interval*, *Pause length*) is the one shown. The first time, the file is started from the console's current week as the week the parent set.
 
@@ -394,10 +394,6 @@ The PIN in PlayGuard itself:
 
 Two confirmations, irreversible; a backup of the settings is saved first.
 
-### Locked out?
-
-Last in the tab: the optional recovery module, for a forgotten PIN with a 0-minute limit. Ⓐ opens it in *Boréale › Optional modules*, which installs it.
-
 ### Forwarders
 
 *Forwarders ›*, a screen of its own, a tile under *Tools* (also *Security › Lock the homebrew menu*) — a homebrew on the HOME menu, with its icon and its name, started from there like a game (an NRO forwarder, as sphaira makes them).
@@ -507,19 +503,27 @@ A line at the end of the screen opens *All games* (every game played, all accoun
 - The console's **real serial number**, its middle masked, on a single line (amber with a warning icon on emuMMC when Atmosphère does not blank it, which Ⓐ explains first): when blanked, read from the PRODINFO backup Atmosphère keeps in `atmosphere/automatic_backups/` (the one of this console, by its device ID, when the SD card holds several). Ⓐ on its info icon shows it whole and where it comes from.
 - **Game patches** (sys-patch or sigpatch files, recommending sys-patch when only files are used: an info icon, or a warning one when something needs a look, which Ⓐ explains).
 
-## Boréale — the remote link, the optional modules, the other homebrews
+## Boréale — the remote link, the components, the other homebrews
 
 *[Try it in the simulator ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
 
-What PlayGuard shares with the other Boréale homebrews, in a tab of its own: *Remote access*, *Optional modules* and *Boréale homebrews*.
+What PlayGuard shares with the other Boréale homebrews, in a tab of its own: *Remote access*, *Components* and *Boréale homebrews*.
 
 ### Remote access
 
 *Remote access ›*, the first line of the *Boréale* tab: an optional link to an MQTT broker and Home Assistant on your local network, set up from the app and off by default ([the Home Assistant guide](home-assistant.md)). The broker's settings (its address, user and MQTT version, the console's name: the screen the other Boréale homebrews share), what to do with orders (ask on the console, carry them out, refuse them), whether they may change the play timer (on by default), Home Assistant's discovery, the console's own information (model, versions, storage, battery, network, games and every game's icon; the serial number only with *Publish the serial number*), QR codes that install the PlayGuard integration from the Marketplace and add the console (once installed, its version, and its newer release), the agent's own network checks (look for newer versions and compare the clock with a time server once a day, both on by default, and the time server, the same one as *Play timer › Network clock*: picking it in either place changes both), the live status, *Sync now* and the log (a screen of its own: filter, export).
 
-### Optional modules
+### Components
 
-The *Optional modules* section of the *Boréale* tab, a line for each module (its state on the right; Ⓐ opens its own screen): install, update, start at boot or remove the recovery module (its own screen, a list like the agent's) and the Boréale agent, shared by every Boréale homebrew: it keeps the connection to the broker up while PlayGuard is closed, receives orders and checks for updates (its own screen, the one the other Boréale apps show too: also start and stop it), from the copies PlayGuard carries (no computer needed). Every change asks for the PIN when *Protect PlayGuard with the PIN* does. A module that this version of PlayGuard does not carry and that is not installed has no line, and the section disappears when neither is there.
+The *Components* line of the *Boréale* tab says how the small modules PlayGuard can install are, in amber when one of them needs something. Ⓐ opens their list: the **Boréale agent**, shared by every Boréale homebrew, which keeps the connection to the broker up while PlayGuard is closed, receives orders and checks for updates; the **recovery module**, for a forgotten PIN with a 0-minute limit; and, in developer mode, Boréale's measuring tool. *Check now* looks for new versions, *Check every day* does it by itself.
+
+Each component has its page:
+
+- **what is installed and what is offered**: the copy PlayGuard carries (no computer and no connection needed), or a newer release from GitHub, checked against its checksum before it replaces anything;
+- **whether it goes with this PlayGuard**: *Compatible*, *Compatible, not tried yet*, or the version of PlayGuard it needs. When the latest one needs a newer PlayGuard, the one that fits is offered instead, and *Update PlayGuard* is on the same page. *Versions and compatibility* lists the known ones ([the whole matrix](https://github.com/boreale-labs/boreale-link/blob/main/docs/compatibility.md));
+- **going back to the previous version**, kept on the SD card after an update, starting or stopping the agent, removing.
+
+The agent is replaced on the spot: when the new one does not answer within 10 seconds, the one before is put back. The recovery module only acts when the console starts: *Restart needed* stays until it has been restarted. Every change asks for the PIN when *Protect PlayGuard with the PIN* does. An agent that comes from a development build shows its commit (*main 2bef168*), never a release's number.
 
 ### The Boréale homebrews
 
@@ -546,7 +550,7 @@ The *Homebrews* section of the *Boréale* tab lists the homebrews of the Boréal
   - **Keep the console awake (uses more battery)** (off by default): the console does not go to sleep by itself while PlayGuard is open. Long tasks (an update, a restore, an import) hold it awake on their own whatever this says, and let go when they end.
   - While a restore, a module update, a sigpatch clean-up or an import writes to the SD card, the HOME button is blocked and a close request waits for the end of the write, so the card is never left half written.
 - The messages it shows: the kinds of notifications (see [above](#how-entries-behave)).
-- A setting that shapes one feature sits with it: extra time in *Play timer*, turning parental controls back on in *Security*, the clock check in *Play timer › Network clock*. The change history and the backups have their tab, [History](#history--what-playguard-changed-and-the-backups); how it updates, *First steps* and *Help & diagnostics* are in *About*; the remote link, the optional modules and the other Boréale homebrews in *Boréale*.
+- A setting that shapes one feature sits with it: extra time in *Play timer*, turning parental controls back on in *Security*, the clock check in *Play timer › Network clock*. The change history and the backups have their tab, [History](#history--what-playguard-changed-and-the-backups); how it updates, *First steps* and *Help & diagnostics* are in *About*; the remote link, the components and the other Boréale homebrews in *Boréale*.
 
 ## About
 

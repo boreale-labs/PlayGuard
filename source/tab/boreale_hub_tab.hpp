@@ -1,6 +1,6 @@
 // BorealeHubTab — what PlayGuard shares with the other Boréale homebrews:
-// Remote access (the MQTT / Home Assistant link), the optional modules (the
-// Boréale agent, the recovery module) and the homebrews installed on the
+// Remote access (the MQTT / Home Assistant link), the components (boreale-kit's
+// screen: the Boréale agent, the recovery module) and the homebrews installed on the
 // console, listed: PlayGuard first, each with its version; Ⓐ on another one
 // closes PlayGuard and starts it (hbloader's next load), or says to open it
 // from the homebrew menu when it cannot be started from here (an applet, no
@@ -37,8 +37,6 @@ class BorealeHubTab : public TabBase
     aurore::DetailCell* homebrew_cell(const boreale_apps_logic::App& app);
     void refresh_homebrews();
     AURORE_BIND(aurore::DetailCell, remote,      "bh_remote");
-    AURORE_BIND(aurore::Header,     modules_header, "bh_modules_header");
-    AURORE_BIND(aurore::DetailCell, rescue,      "bh_rescue");
-    AURORE_BIND(aurore::DetailCell, agent,       "bh_agent");
+    AURORE_BIND(aurore::DetailCell, components,  "bh_components");
     AURORE_BIND(aurore::Box,        homebrews,   "bh_list");
 };

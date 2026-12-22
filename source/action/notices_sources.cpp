@@ -13,10 +13,10 @@
 #include <map>
 #include <sys/statvfs.h>
 #include <aurore/cadran/util/text.hpp>
-#include "action/agent_update.hpp"
 #include "action/agent_watch.hpp"
 #include "action/backup_flow.hpp"
 #include "action/clock_flow.hpp"
+#include "action/component_flow.hpp"
 #include "action/console_actions.hpp"
 #include "action/nintendo_dns.hpp"
 #include "action/outside_watch.hpp"
@@ -168,7 +168,7 @@ void note_system(const SysInfo& si)
 // removed here: Atmosphère's files extracted again, another tool.
 void note_agent()
 {
-    if (agent_update::running()) return;   // its file is being replaced
+    if (component_flow::busy()) return;   // its file is being replaced
     auto& cfg = config::get();
     const agent_watch::Reading r = agent_watch::read(cfg.agent_seen, ui::today_date());
     if (r.seen != cfg.agent_seen) {
@@ -179,7 +179,7 @@ void note_agent()
     // comes back and goes another time.
     toggle(r.gone, "agent_gone", Level::Info, "playguard/notices/agent_gone"_i18n,
            aurore::getStr("playguard/notices/agent_gone_detail", r.seen), open_label("boreale"),
-           []() { open_tab(ui::tab::boreale, "bh_agent"); });
+           []() { open_tab(ui::tab::boreale, "bh_components"); });
 }
 
 // The SD card: the settings backups, its free space.

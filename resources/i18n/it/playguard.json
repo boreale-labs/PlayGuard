@@ -1712,32 +1712,6 @@
         }
     },
     "modules": {
-        "status": "Stato",
-        "install": "Installa",
-        "update": "Aggiorna",
-        "at_boot": "Avvia all'accensione",
-        "remove": "Rimuovi",
-        "removed": "Modulo rimosso.",
-        "error": "Impossibile modificare il modulo",
-        "meta_err": "Il modulo è installato, ma non è stato possibile scriverne la versione sulla scheda SD: potrebbe essere proposto di nuovo",
-        "locked_out": "Bloccato?",
-        "state": {
-            "not_installed": "Non installato",
-            "not_bundled": "Non in questa build",
-            "installed": "Installato, aggiornato",
-            "update": "Installato, è disponibile un aggiornamento"
-        },
-        "short": {
-            "installed": "Installato",
-            "update": "Aggiornamento disponibile"
-        },
-        "details": {
-            "where": "Cartella: {}",
-            "installed": "Installato: versione {} ({})",
-            "by_hand": "installato a mano",
-            "bundled": "Contenuto in PlayGuard: versione {} ({})",
-            "not_bundled": "Questa build di PlayGuard non contiene una copia di questo modulo (una build per computer, o una creata senza devkitPro)."
-        },
         "done": {
             "installed": "{}: installato",
             "updated": "{}: aggiornato",
@@ -1750,21 +1724,14 @@
             "failed": "{}: l'aggiornamento non è riuscito"
         },
         "rescue": {
-            "title": "Modulo di ripristino (PIN dimenticato)",
-            "tab": "Modulo di ripristino",
+            "title": "Modulo di ripristino",
             "about": "Se un limite di 0 minuti impedisce di avviare qualsiasi cosa e il PIN è dimenticato, un file vuoto chiamato RESCUE in config/playguard sulla scheda SD fa sbloccare la console da questo modulo all'avvio successivo. Non fa nient'altro, e si ferma subito.",
-            "install_body": "Installare il modulo di ripristino (versione {})? Si avvia a ogni accensione e agisce solo quando sulla scheda SD c'è un file RESCUE.",
-            "update_body": "Aggiornare il modulo di ripristino alla versione {}?",
-            "installed": "Modulo di ripristino installato. Agisce al prossimo avvio se c'è un file RESCUE.",
-            "updated": "Modulo di ripristino aggiornato.",
             "remove_body": "Rimuovere il modulo di ripristino? Senza di esso, per risolvere un PIN dimenticato con un limite di 0 minuti serve un computer.",
-            "short_title": "Modulo di ripristino"
+            "proof": "Prova di recupero",
+            "proof_format": "Formato {}"
         },
         "agent": {
-            "title": "Agente Boréale",
-            "other_protocol": "usa il protocollo {}",
-            "offer_body": "L'agente Boréale sulla scheda SD non è quello contenuto in questo PlayGuard (versione {}). Aggiornarlo ora? Si ferma un istante, e il precedente viene rimesso se il nuovo non risponde.",
-            "offer_refused": "Usa un protocollo più vecchio: il collegamento remoto non funziona finché non viene aggiornato."
+            "other_protocol": "usa il protocollo {}"
         }
     },
     "chart": {
@@ -1861,16 +1828,6 @@
         "games_one": "Un gioco installato non può avviarsi",
         "games": "{} giochi installati non possono avviarsi",
         "games_more": "{} e altri {}",
-        "rescue_old": "Il sysmodule di ripristino non è aggiornato",
-        "rescue_old_detail": "Proviene da PlayGuard {}. Estrai playguard-rescue.zip di PlayGuard {} nella radice della scheda SD, poi riavvia la console.",
-        "rescue_unknown": "È stato installato prima che indicasse la sua versione. Estrai playguard-rescue.zip di PlayGuard {} nella radice della scheda SD, poi riavvia la console.",
-        "rescue_old_update": "Proviene da PlayGuard {}. Aggiorna installa quello di PlayGuard {}; funzionerà dal prossimo avvio della console.",
-        "rescue_unknown_update": "È stato installato prima che indicasse la sua versione. Aggiorna installa quello di PlayGuard {}; funzionerà dal prossimo avvio della console.",
-        "rescue_update": "Aggiorna",
-        "rescue_update_failed": "Impossibile aggiornare il sysmodule di recupero ({}). Estrai invece playguard-rescue.zip nella radice della scheda SD.",
-        "rescue_updated": "Il sysmodule di recupero è aggiornato. Funzionerà dal prossimo avvio della console.",
-        "rescue_restart": "Riavvia la console per usare il sysmodule di recupero aggiornato",
-        "rescue_restart_detail": "È stato aggiornato, ma quello vecchio resta in uso fino al riavvio della console.",
         "sys_atmosphere": "È disponibile Atmosphère {}",
         "sys_atmosphere_detail": "Questa console usa Atmosphère {}.",
         "sys_hekate": "È disponibile hekate {}",
@@ -2161,7 +2118,7 @@
         "summary": "Ogni {}, pausa di {}",
         "blocked_suspend": "Le pause richiedono «Solo avviso» (Timer › Quando il tempo è scaduto): la console fermerebbe il gioco a ogni pausa.",
         "blocked_alarm": "Attiva l’allarme «Avviso \"Tempo scaduto\"» (Timer › Avanzate): senza, la console non mostra alcun messaggio.",
-        "blocked_agent": "L’agente Boréale applica le pause e non è installato (Boréale › Moduli facoltativi). Senza, nulla ricorda di riposare.",
+        "blocked_agent": "L’agente Boréale applica le pause e non è installato (Boréale › Componenti). Senza, nulla ricorda di riposare.",
         "range": "Il gioco continuato va da 5 min a 4 h, una pausa da 1 min a 1 h, ed è più breve del gioco.",
         "no_week": "Non è stato possibile leggere la settimana del timer: le pause non possono ancora essere impostate.",
         "newer": "Le pause sono in un file scritto da un PlayGuard più recente: resta com’è.",

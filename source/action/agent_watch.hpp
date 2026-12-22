@@ -3,7 +3,7 @@
 // again can take it away, and the remote link then stops as soon as PlayGuard
 // closes, with nothing to say why. The bell tells it (action/notices_sources).
 // config.json keeps the last day it was seen (agent_seen), forgotten when it is
-// removed from PlayGuard (action/agent_update). UI thread only.
+// removed from PlayGuard (action/components_setup). UI thread only.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 

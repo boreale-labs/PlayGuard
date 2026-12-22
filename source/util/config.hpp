@@ -75,10 +75,6 @@ struct Config : kit_settings::Settings
     // its "Show at start-up" switch was turned off.
     bool onboarding_at_start = true;
 
-    // The agent sysmodule PlayGuard carries (its SHA-256) that the parent
-    // answered "Later" to at start-up: not offered again at start (Console ›
-    // Optional modules still offers it).
-    std::string agent_update_skipped;
     // The last day ("YYYY-MM-DD") the agent was seen on the SD card, "" never
     // or removed from PlayGuard: gone without that, the bell says so
     // (action/agent_watch).

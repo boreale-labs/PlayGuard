@@ -1,6 +1,7 @@
 // hbmenu_lock's check: what locking needs and leaves open, what Atmosphère
 // reads, the diagnostic's report.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/component_flow.hpp"
 #include "action/hbmenu_lock.hpp"
 
 #include <aurore.hpp>
@@ -212,7 +213,7 @@ bool lock_offered(const State& st)
 }
 bool update_offered(const State& st)
 {
-    return !lock_offered(st) && st.module == "outdated" && rescue::bundled() && !app::read_only();
+    return !lock_offered(st) && st.module == "outdated" && !app::read_only();
 }
 
 // The rescue module's line: whether it is installed and, when it is not
@@ -272,7 +273,7 @@ void show_check(std::function<void(bool)> done)
         dialog->addButton("playguard/hbmenu/lock"_i18n, [finish]() { aurore::sync([finish]() { lock(finish); }); });
     else if (update_offered(st))
         dialog->addButton("playguard/hbmenu/module_update"_i18n,
-                          [finish]() { aurore::sync([finish]() { rescue::update_now(finish); }); });
+                          []() { aurore::sync([]() { component_flow::install("rescue"); }); });
     dialog->setCancelable(true);
     cadran::style_dialog(dialog, cadran::Emphasis::NONE);
     if (aurore::View* ok = dialog->getView("aurore/dialog/button2")) dialog->setLastFocusedView(ok);

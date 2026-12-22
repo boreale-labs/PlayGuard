@@ -33,9 +33,10 @@ The latest release. Fixes are not backported.
   order PlayGuard declined being applied anyway, or the `pg:agent` service letting a
   process other than PlayGuard change what the agent publishes or does beyond what an
   order on the broker could.
-- **Optional modules** — PlayGuard installing, updating, starting or removing a sysmodule
+- **Components** — PlayGuard installing, updating, starting or removing a sysmodule
   without the PIN while *Protect PlayGuard with the PIN* is set to *Before a change*, or installing
-  anything but the copy it carries (checked against its SHA-256).
+  anything but the copy it carries or a build published by this repository or
+  boreale-link's (each checked against its SHA-256).
 - **The update check and releases** — anything that makes PlayGuard trust a `compat.json`
   or a download that did not come from this repository's releases, or, in developer mode
   (*Install another build*), from this repository's own CI builds of `main` and of pull

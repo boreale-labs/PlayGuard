@@ -14,6 +14,8 @@
 #include <aurore/cadran/ui/hooks.hpp>
 #include <aurore/cadran/ui/prefs.hpp>
 
+#include "action/component_flow.hpp"
+#include "action/components_setup.hpp"
 #include "action/export_flow.hpp"
 #include "action/fw_gate.hpp"
 #include "action/ha_update_flow.hpp"
@@ -313,6 +315,8 @@ void install_screen_hooks()
     a.also_at_start = []() {
         sys_update_flow::at_start();
         ha_update_flow::at_start();
+        components_setup::install();
+        component_flow::at_start();     // the agent, the recovery module: there too
     };
     a.report_files = []() -> std::function<ui::app_hooks::Hooks::ReportFiles()> {
         // The recorder's file only while it records: the developer is after it.

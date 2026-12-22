@@ -10,20 +10,20 @@ Pick one:
 - **Manual** — Download `playguard.zip` from the [latest release](https://github.com/boreale-labs/PlayGuard/releases/latest) and extract it to the **root** of the SD card. The app lands in `sd:/switch/playguard/`, its files in `sd:/config/playguard/`.
 - **sphaira › GitHub** — The release zip already contains the entry (`/config/sphaira/github/playguard.json`): after a first install, update from *GitHub* in sphaira. Installed another way (the Homebrew App Store leaves the entry out), PlayGuard writes it at start-up when sphaira is on the SD card, so sphaira offers each release as soon as it is on GitHub; *Preferences › Entry in sphaira's GitHub menu* (on by default) turns that off and removes it.
 
-The optional **recovery sysmodule** is installed from PlayGuard (*Boréale › Optional modules*, or *Security › Locked out?*), or by hand from its own download (`playguard-rescue.zip`): extract it to the root of the SD card too, then restart the console. It lands in `atmosphere/contents/4200000000505247/` and only acts when a `RESCUE` file asks it to — see [Locked out?](troubleshooting.md#locked-out).
+The optional **recovery sysmodule** is installed from PlayGuard (*Boréale › Components*), or by hand from its own download (`playguard-rescue.zip`): extract it to the root of the SD card too, then restart the console. It lands in `atmosphere/contents/4200000000505247/` and only acts when a `RESCUE` file asks it to — see [Locked out?](troubleshooting.md#locked-out).
 
 Then open PlayGuard **over a game**, with a parent's user ([why](compatibility.md#launchers)).
 
 ## Updating
 
 - **In PlayGuard:** *About › Update with* picks how — in PlayGuard itself (it downloads the release, checks it, replaces itself and restarts), sphaira, the Homebrew App Store or by hand. With *Check for updates every day* on, PlayGuard opens on the new release when there is one.
-- **The recovery sysmodule** follows PlayGuard's version: after each update, extract that release's `playguard-rescue.zip` again (or *Update* on the bell's *The recovery sysmodule is out of date*, or in *Boréale › Optional modules*), then restart the console.
+- **The recovery sysmodule** follows PlayGuard's version: after each update, extract that release's `playguard-rescue.zip` again (or *Update* in *Boréale › Components*), then restart the console.
 - **The remote link's agent**, when installed, is offered at the next start when PlayGuard carries a newer one ([Home Assistant](home-assistant.md#keep-the-link-up-when-playguard-is-closed)).
 - Settings, history, profiles and backups stay: they are in `sd:/config/playguard/`, not next to the app.
 
 ## Removing it
 
-Delete `sd:/switch/playguard/` (the app) and, to remove its files too, `sd:/config/playguard/`; with the optional sysmodules, also `sd:/atmosphere/contents/4200000000505247/` (recovery) and `sd:/atmosphere/contents/4200000000504741/` (the agent), or remove them first in *Boréale › Optional modules*. The limits, the PIN and the restrictions are the console's own: they **stay on the console**. To remove them as well, use *Security › Delete all parental controls* first.
+Delete `sd:/switch/playguard/` (the app) and, to remove its files too, `sd:/config/playguard/`; with the optional sysmodules, also `sd:/atmosphere/contents/4200000000505247/` (recovery) and `sd:/atmosphere/contents/4200000000504741/` (the agent), or remove them first in *Boréale › Components*. The limits, the PIN and the restrictions are the console's own: they **stay on the console**. To remove them as well, use *Security › Delete all parental controls* first.
 
 ## Files on the SD card
 

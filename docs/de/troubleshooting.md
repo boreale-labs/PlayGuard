@@ -19,9 +19,9 @@ Sie kennen die Geheimzahl, aber die Smart-Geräte-App des Vorbesitzers ist noch 
 
 ### Der Timer sperrt alles (Limit von 0 Minuten) und die Geheimzahl ist vergessen
 
-PlayGuard selbst kann dann nicht starten. Installieren Sie das optionale Wiederherstellungs-Sysmodul **vorher** (*Boréale › Optionale Module* oder `playguard-rescue.zip` von Hand); sind Sie ausgesperrt, legen Sie eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starten Sie die Konsole — es hebt die Sperre der Konsole auf, damit PlayGuard öffnen kann. Siehe [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (auf Englisch).
+PlayGuard selbst kann dann nicht starten. Installieren Sie das optionale Wiederherstellungs-Sysmodul **vorher** (*Boréale › Komponenten* oder `playguard-rescue.zip` von Hand); sind Sie ausgesperrt, legen Sie eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starten Sie die Konsole — es hebt die Sperre der Konsole auf, damit PlayGuard öffnen kann. Siehe [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (auf Englisch).
 
-Das Sysmodul muss der Version von PlayGuard folgen: Entpacken Sie bei jedem Update von PlayGuard die `playguard-rescue.zip` dieser Version erneut (oder *Aktualisieren* auf *Das Wiederherstellungs-Sysmodul ist veraltet* in der Benachrichtigungsglocke) und starten Sie die Konsole dann neu. Ein älteres Sysmodul hinterlässt einen Bericht, den PlayGuard nicht prüfen kann: Der Wiederherstellungsbildschirm bietet dann nichts an, sagt, dass das Sysmodul älter ist, und ein erneutes `RESCUE` ergibt dasselbe, bis es aktualisiert ist.
+Das Sysmodul muss der Version von PlayGuard folgen: Entpacken Sie bei jedem Update von PlayGuard die `playguard-rescue.zip` dieser Version erneut (oder *Aktualisieren* in *Boréale › Komponenten*) und starten Sie die Konsole dann neu. Ein älteres Sysmodul hinterlässt einen Bericht, den PlayGuard nicht prüfen kann: Der Wiederherstellungsbildschirm bietet dann nichts an, sagt, dass das Sysmodul älter ist, und ein erneutes `RESCUE` ergibt dasselbe, bis es aktualisiert ist.
 
 ### Homebrew-Menü gesperrt
 

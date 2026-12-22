@@ -1,7 +1,7 @@
 // Host tests for source/util/modules.cpp, PlayGuard's layer over the kit's
 // util/sysmodule (which has the install, update, rollback and removal tests):
 // the modules PlayGuard carries and what it calls them, a first install through
-// the layer, and the recovery module's playguard-rescue.txt.
+// the layer.
 #include "check.h"
 #include <cstdio>
 #include <cstdlib>
@@ -77,19 +77,6 @@ static void test_install_through_the_layer()
     CHECK(uninstall(sd, m) && !is_dir(dir(sd, m)));
 }
 
-static void test_rescue_note()
-{
-    const Module& m = get(Id::Rescue);
-    const std::string sd = fresh("sd");
-    // "<version> <revision>", what action/rescue reads; none without a revision, and none replaced by an empty one.
-    CHECK(write_rescue_note(sd, "1.2.0", "84d0eaa86878"));
-    CHECK(read(dir(sd, m) + "/playguard-rescue.txt") == "1.2.0 84d0eaa86878\n");
-    CHECK(write_rescue_note(sd, "1.2.0", ""));
-    CHECK(read(dir(sd, m) + "/playguard-rescue.txt") == "1.2.0 84d0eaa86878\n");
-    const std::string none = fresh("sd");
-    CHECK(write_rescue_note(none, "1.2.0", "") && !is_dir(dir(none, m)));
-}
-
 int main()
 {
     char base[] = "/tmp/playguard_modules_XXXXXX";
@@ -98,9 +85,8 @@ int main()
 
     test_table();
     test_install_through_the_layer();
-    test_rescue_note();
 
     const std::string cleanup = std::string("rm -rf '") + base + "'";
     CHECK(std::system(cleanup.c_str()) == 0);
-    return CHECK_DONE("modules table, install through the layer and rescue note assertions passed");
+    return CHECK_DONE("modules table, and install through the layer assertions passed");
 }

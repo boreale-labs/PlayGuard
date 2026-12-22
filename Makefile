@@ -69,7 +69,7 @@ SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/m
 RENDERER := $(if $(GL),-DAURORE_GRAPHICS=GL3,-DAURORE_GRAPHICS=DEKO3D)
 
 # The optional sysmodules first: the .nro carries them in its romfs, so
-# Console › Optional modules can install them (CMakeLists.txt, cmake/bundle_sysmodules.cmake).
+# Boréale › Components can install them (CMakeLists.txt, cmake/bundle_sysmodules.cmake).
 all: rescue agent
 	@cmake -B $(BUILD) -S . -DAURORE_PLATFORM=SWITCH $(RENDERER) $(CMAKE_ARGS)
 	@cmake --build $(BUILD) --target $(TARGET).nro -j $(JOBS)
@@ -92,9 +92,9 @@ dist: all
 # is a deliberate install, never part of the default one. The zip drops into
 # the SD-card root: Atmosphère runs 4200000000505247 at boot (the boot2.flag).
 RESCUE_TID := 4200000000505247
-# playguard-rescue.txt next to the module: the PlayGuard version it comes
-# with and its revision (tools/rescue_rev.cmake), which the app compares with
-# its own to tell a module out of date (action/rescue.hpp). Beside the zip,
+# version.txt next to the module, as the app writes it (boreale-kit's
+# util/sysmodule): the PlayGuard it comes with, which the Components screen
+# compares with the one it carries. Beside the zip,
 # playguard-rescue.json says which build the .nsp is and the format of the
 # proof it writes (tools/rescue_manifest.py).
 RESCUE_VERSION := $(shell sed -n 's/^set(VERSION_[A-Z]* "\([0-9]*\)").*/\1/p' CMakeLists.txt | paste -sd.)
@@ -118,38 +118,28 @@ dist-rescue: rescue
 	@printf '{\n  "name": "PlayGuard rescue",\n  "tid": "%s",\n  "requires_reboot": true\n}\n' $(RESCUE_TID) \
 		> out-rescue/atmosphere/contents/$(RESCUE_TID)/toolbox.json
 	@cp LICENSE out-rescue/atmosphere/contents/$(RESCUE_TID)/LICENSE.txt
-	@printf '%s %s\n' '$(RESCUE_VERSION)' "$$(cmake -DROOT=$(CURDIR) -P tools/rescue_rev.cmake)" > out-rescue/atmosphere/contents/$(RESCUE_TID)/playguard-rescue.txt
+	@printf 'version=%s\ncommit=%s\nsha256=%s\nsource=playguard\nchannel=release\n' '$(RESCUE_VERSION)' "$$(git rev-parse HEAD 2>/dev/null)" \
+		"$$(sha256sum sysmodule/rescue/out/playguard-rescue.nsp | cut -d' ' -f1)" > out-rescue/atmosphere/contents/$(RESCUE_TID)/version.txt
 	@cd out-rescue && $(ZIP_TREE) ../playguard-rescue.zip
 	@python3 tools/rescue_manifest.py sysmodule/rescue/out/playguard-rescue.nsp playguard-rescue.json --commit '$(PLAYGUARD_COMMIT)'
 
 # The optional remote-link agent (library/boreale-link/agent/, shared with the
-# other Boréale homebrews and built from here, where the kit is its sibling):
-# its own asset too. It starts at boot (boot2.flag) and can be started or
-# stopped without a reboot. Its version is PlayGuard's.
+# other Boréale homebrews): its own asset too. It starts at boot (boot2.flag) and
+# can be started or stopped without a reboot. It goes by boreale-link's version,
+# never PlayGuard's: the release's own file when the submodule is on a tag, else
+# compiled from its commit, and saying so (tools/carry_agent.py). A release of
+# PlayGuard (PLAYGUARD_RELEASE, CI's) carries a release of the agent, or fails.
 AGENT_TID := 4200000000504741
 AGENT_DIR := library/boreale-link/agent
-AGENT_VERSION ?= $(shell sed -n 's/^set(VERSION_\(MAJOR\|MINOR\|ALTER\) "\([0-9]*\)").*/\2/p' CMakeLists.txt | paste -sd.)
-# The agent's full build, what tells two builds of one version apart (the
-# agent publishes it as versions.agent_build): the app's own, with the same
-# rules as its version badge. A release: "1.4.0+<commit>"; any other build:
-# "<the release it leads to>-dev[.<pull request>]+<commit>". The environment is
-# CI's (PLAYGUARD_COMMIT, _PR, _RELEASE, _NEXT_VERSION: build.yml); without it,
-# the checkout's commit and the version of CMakeLists.txt.
-AGENT_COMMIT := $(shell c='$(PLAYGUARD_COMMIT)'; [ -n "$$c" ] || c=$$(git rev-parse HEAD 2>/dev/null); printf %s "$$c" | cut -c1-7)
-AGENT_LEADS_TO := $(if $(PLAYGUARD_NEXT_VERSION),$(PLAYGUARD_NEXT_VERSION),$(AGENT_VERSION))
-ifeq ($(PLAYGUARD_RELEASE),1)
-AGENT_BUILD ?= $(AGENT_VERSION)$(if $(AGENT_COMMIT),+$(AGENT_COMMIT))
-else
-AGENT_BUILD ?= $(AGENT_LEADS_TO)-dev$(if $(PLAYGUARD_PR),.$(PLAYGUARD_PR))$(if $(AGENT_COMMIT),+$(AGENT_COMMIT))
-endif
+AGENT_CARRIED := build-agent
 agent:
-	@$(MAKE) --no-print-directory -C $(AGENT_DIR) AGENT_VERSION=$(AGENT_VERSION) AGENT_BUILD=$(AGENT_BUILD)
+	@MAKE="$(MAKE)" CARRY_RELEASE_ONLY="$(PLAYGUARD_RELEASE)" python3 tools/carry_agent.py $(AGENT_CARRIED)
 
 dist-agent: agent
 	@echo making agent dist ...
 	@rm -rf out-agent/ boreale-link.zip
 	@mkdir -p out-agent/atmosphere/contents/$(AGENT_TID)/flags
-	@cp $(AGENT_DIR)/out/boreale-link.nsp out-agent/atmosphere/contents/$(AGENT_TID)/exefs.nsp
+	@cp $(AGENT_CARRIED)/exefs.nsp $(AGENT_CARRIED)/version.txt out-agent/atmosphere/contents/$(AGENT_TID)/
 	@touch out-agent/atmosphere/contents/$(AGENT_TID)/flags/boot2.flag
 	@printf '{\n  "name": "Boreale Link",\n  "tid": "%s",\n  "requires_reboot": false\n}\n' $(AGENT_TID) \
 		> out-agent/atmosphere/contents/$(AGENT_TID)/toolbox.json
@@ -537,12 +527,13 @@ check: test
 	python3 tools/test_pack_catalogs.py
 	python3 tools/test_release_page.py
 	python3 tools/test_rescue_manifest.py
+	python3 tools/test_carry_agent.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync
 	python3 tools/gen_compat.py . $(BUILD)/compat.json
 
 clean:
 	@echo clean ...
-	@rm -rf $(BUILD) $(DESKTOP) $(WEB) out out-rescue out-agent $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
+	@rm -rf $(BUILD) $(DESKTOP) $(WEB) out out-rescue out-agent $(AGENT_CARRIED) $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
 	@$(MAKE) --no-print-directory -C sysmodule/rescue clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C forwarder clean 2>/dev/null || true

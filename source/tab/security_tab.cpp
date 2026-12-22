@@ -13,7 +13,6 @@
 #include "action/session_pause.hpp"
 #include "activity/companion_activity.hpp"
 #include "activity/forwarders_activity.hpp"
-#include "activity/modules_activity.hpp"
 #include "activity/pin_activity.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -83,15 +82,9 @@ SecurityTab::SecurityTab()
         console_actions::delete_all("", this->refresher());
         return true;
     });
-    rescue_about->setSingleLine(false);
-    rescue->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "security: rescue module screen opened (shown: {})", this->rescue->detail->getFullText());
-        aurore::Application::pushActivity(new ModuleActivity(modules::Id::Rescue));
-        return true;
-    });
     this->list.tiles({ { "sc_pin", "key" }, { "sc_companion", "phone" }, { "sc_hbmenu", "home" } }, false);
     this->list.apply({ { "sc_hbmenu_lock", "home" }, { "sc_forwarders", "home" }, { "sc_unlock", "unlock" },
-                       { "sc_auto_relock", "refresh" }, { "sc_delete", "trash" }, { "sc_rescue", "tools" } });
+                       { "sc_auto_relock", "refresh" }, { "sc_delete", "trash" } });
     if (cadran::Card* danger = this->list.card_of("sc_delete"))
         danger->setAccent("cadran/coral_line");
 }
@@ -100,9 +93,6 @@ void SecurityTab::willAppear(bool resetState)
 {
     this->hbmenu_locked = hbmenu_lock::locked();
     klog::debug("tab", "security: homebrew menu locked {}", this->hbmenu_locked);
-    // Locked out? › Optional modules installs and removes the sysmodule while
-    // PlayGuard runs: its state read as the tab comes back.
-    rescue->setDetailText(ui::opens(ModulesActivity::summary(modules::Id::Rescue)));
     TabBase::willAppear(resetState);
 }
 

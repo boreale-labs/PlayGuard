@@ -11,9 +11,7 @@
 #include <aurore/cadran/ui/cadran_modal.hpp>
 #include <aurore/cadran/view/tab_badge.hpp>
 
-#include "action/agent_update.hpp"
 #include "action/sidebar_logic.hpp"
-#include "action/bundled_modules.hpp"
 #include "action/clock_check.hpp"
 #include "action/data_notice.hpp"
 #include "action/forwarder_flow.hpp"
@@ -32,7 +30,6 @@
 #include "activity/forwarders_activity.hpp"
 #include "activity/cadran_child_activity.hpp"
 #include "activity/loading_activity.hpp"
-#include "activity/modules_activity.hpp"
 #include "activity/notices_activity.hpp"
 #include "activity/onboarding_activity.hpp"
 #include "app.hpp"
@@ -378,7 +375,7 @@ void MainActivity::start_steps()
             aurore::sync([]() { aurore::Application::pushActivity(new OnboardingActivity()); });
     } });
     // Settings, history or a recovery report found damaged, a build gone back
-    // from, a crash since the last start, the recovery module's version, what
+    // from, a crash since the last start, the recovery module waiting for a restart, what
     // the other homebrews have to do: in the notification bell. The files are
     // read on a task of their own (a tenth of a second or more on a cold SD
     // card), the notices set after, on the main thread.
@@ -391,12 +388,12 @@ void MainActivity::start_steps()
             {
                 data_notice::Scan data;
                 notices::StartScan bell;
-                rescue::VersionScan rescue;
+                bool rescue_restart = false;
             };
             auto read = std::make_shared<Read>();
             read->data   = data_notice::scan();
             read->bell   = notices::scan_start(others_enabled, crash_seen);
-            read->rescue = rescue::scan_version();
+            read->rescue_restart = rescue::scan_restart();
             aurore::Logger::debug("start-up: data notices read in {:.1f} ms",
                                   std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
             if (ui::quitting()) return;
@@ -407,7 +404,7 @@ void MainActivity::start_steps()
                     rollback_flow::note_went_back();
                     notices::note_crash(read->bell);
                     notices::publish(read->bell);
-                    rescue::note_version(read->rescue);
+                    rescue::at_start(read->rescue_restart);
                 }
                 finish();
             });
@@ -434,7 +431,6 @@ void MainActivity::start_steps()
         // the monthly "Support PlayGuard" reminder. The agent sysmodule on the
         // SD card is not the one this PlayGuard carries: the offer to update it.
         support_flow::at_start(this);
-        agent_update::at_start(this, bundled_modules::dir());
     } });
     // What the bell shows, read now and every minute after that: Today reads
     // the same every 5 s while it is shown.

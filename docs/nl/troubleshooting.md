@@ -19,9 +19,9 @@ Je kent de pincode, maar de app op de telefoon van de vorige eigenaar is nog gek
 
 ### De speeltijdtimer blokkeert alles (limiet van 0 minuten) en de pincode is vergeten
 
-PlayGuard zelf kan dan niet starten. Installeer de optionele herstel-sysmodule **van tevoren** (*Boréale › Optionele modules*, of `playguard-rescue.zip` met de hand); als je buitengesloten bent, zet je een leeg bestand `config/playguard/RESCUE` op de SD-kaart en start je op — de module ontgrendelt de console zodat PlayGuard kan openen. Zie [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (in het Engels).
+PlayGuard zelf kan dan niet starten. Installeer de optionele herstel-sysmodule **van tevoren** (*Boréale › Onderdelen*, of `playguard-rescue.zip` met de hand); als je buitengesloten bent, zet je een leeg bestand `config/playguard/RESCUE` op de SD-kaart en start je op — de module ontgrendelt de console zodat PlayGuard kan openen. Zie [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (in het Engels).
 
-De module moet de versie van PlayGuard volgen: pak bij elke update van PlayGuard de `playguard-rescue.zip` van die release opnieuw uit (of *Bijwerken* bij *De herstel-sysmodule is verouderd* onder de meldingenbel), en start de console daarna opnieuw op. Een oudere module laat een rapport achter dat PlayGuard niet kan controleren: het herstelscherm biedt dan niets aan, zegt dat de module ouder is, en `RESCUE` opnieuw doen geeft hetzelfde tot de module is bijgewerkt.
+De module moet de versie van PlayGuard volgen: pak bij elke update van PlayGuard de `playguard-rescue.zip` van die release opnieuw uit (of *Bijwerken* in *Boréale › Onderdelen*), en start de console daarna opnieuw op. Een oudere module laat een rapport achter dat PlayGuard niet kan controleren: het herstelscherm biedt dan niets aan, zegt dat de module ouder is, en `RESCUE` opnieuw doen geeft hetzelfde tot de module is bijgewerkt.
 
 ### Homebrewmenu vergrendeld
 
