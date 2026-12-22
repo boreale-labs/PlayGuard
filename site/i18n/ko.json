@@ -58,7 +58,7 @@
  "tour_day_b3": "버리거나 저장하기 전엔 아무것도 쓰지 않음",
  "tour_activity_k": "플레이 기록",
  "tour_activity_h": "누가 **무엇을**, 얼마나 플레이했는지",
- "tour_activity_p": "게임별·사용자별로, 이번 주와 지난주를 비교.",
+ "tour_activity_p": "게임별·사용자별로, 이번 주와 지난주를 비교. 세션 하나하나까지.",
  "tour_activity_b1": "게임마다 전용 페이지, 이름과 이미지도 원하는 대로",
  "tour_activity_b2": "사용자별로 따로, 또는 모두 함께",
  "tour_activity_b3": "SD 카드로 내보내기: CSV, JSON, XLSX, PDF",

@@ -145,6 +145,25 @@ void PlayDaysView::show(const uint32_t day_s[7], const uint8_t day_wday[7], cons
     this->legend->setText(text);
 }
 
+void PlayDaysView::show_weekdays(const uint64_t weekday_s[7], int first)
+{
+    uint32_t day_s[7];
+    uint8_t  wday[7];
+    for (int k = 0; k < 7; k++) {   // [6] is the column on the left
+        wday[k]  = (uint8_t)((first + 6 - k) % 7);
+        day_s[k] = (uint32_t)std::min<uint64_t>(weekday_s[wday[k]], UINT32_MAX);
+    }
+    this->show(day_s, wday);
+    for (int col = 0; col < 7; col++) {
+        Column& c = this->cols[col];
+        c.bar->setAlpha(day_s[6 - col] ? 1.0f : 40 / 255.0f);
+        c.value->setThemeColor("textColor", "cadran/text");
+        c.day->setThemeColor("textColor", "cadran/text2");
+        c.mark->setAlpha(0.0f);
+    }
+    this->legend->setText("playguard/activity/sessions/weekday_legend"_i18n);
+}
+
 aurore::View* PlayDaysView::create()
 {
     return new PlayDaysView();

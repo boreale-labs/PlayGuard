@@ -23,6 +23,9 @@ const LANGUAGES = ['en-US', 'fr', 'fr-CA', 'de', 'es', 'es-419', 'it', 'nl', 'pt
 // A key pressed until it changes nothing more: Play timer opens with the focus
 // on its first line to do, further down than its top.
 const TOP = 'ArrowUp to the top';
+// No key: the time a toast stays on the screen. On a slow machine it can be
+// gone already.
+const TOAST_GONE = 'the toast gone';
 // The screens of the home page's gallery (build_site.py's SCREENSHOTS), as the
 // README's (tools/readme_screenshots.py, the same keys): each on a start of
 // its own, on its tab, the focus moved into the page (the open sidebar covers
@@ -47,13 +50,14 @@ const RUNS = [
   { tab: 'preferences', screens: [['preferences', 'ArrowRight']] },
   // The tour's "new" scene (branding/tour.html), not in the gallery: the Weekly
   // limit set to 10 h, Eye-care pauses every 45 min (a timer that only warns,
-  // the agent installed), Activity's Whole history. The last key of the
-  // first one changes nothing but the toast, once it goes: the wait for it.
-  { tab: 'play_timer', screens: [['week_budget', 'ArrowRight', TOP, ...Array(4).fill('ArrowDown'), 'Enter', 'Enter',
-    ...Array(4).fill('ArrowDown'), 'Enter', 'ArrowRight', 'Enter', 'ArrowUp']] },
-  { tab: 'play_timer', params: { alarm_only: '1' }, agent: true, screens: [['breaks', 'ArrowRight', TOP,
+  // the agent installed), Activity's Whole history. The first one
+  // ends with a toast over it. Without one of them the tours leave the scene
+  // out: not a reason to lose the hours of the others.
+  { tour: true, tab: 'play_timer', screens: [['week_budget', 'ArrowRight', TOP, ...Array(4).fill('ArrowDown'), 'Enter', 'Enter',
+    ...Array(4).fill('ArrowDown'), 'Enter', 'ArrowRight', 'Enter', TOAST_GONE]] },
+  { tour: true, tab: 'play_timer', params: { alarm_only: '1' }, agent: true, screens: [['breaks', 'ArrowRight', TOP,
     ...Array(9).fill('ArrowDown'), 'Enter', 'Enter', 'ArrowDown', 'ArrowDown', 'Enter']] },
-  { tab: 'activity', screens: [['activity_history', ...Array(6).fill('ArrowRight'), 'ArrowLeft', 'ArrowLeft', 'Enter',
+  { tour: true, tab: 'activity', screens: [['activity_history', ...Array(6).fill('ArrowRight'), 'ArrowLeft', 'ArrowLeft', 'Enter',
     TOP, ...Array(5).fill('ArrowDown'), 'Enter']] },
 ];
 const THEMES = (process.env.SITE_SCREENSHOT_THEMES || 'dark').split(',').filter(Boolean);
@@ -203,6 +207,10 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
           }
           continue;
         }
+        if (key === TOAST_GONE) {
+          await wait(page, 8000, 10);
+          continue;
+        }
         const before = await still(page);
         let changed = false;
         for (let attempt = 0; attempt < 3 && !changed; attempt++) {
@@ -229,9 +237,14 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
 async function runAgain(lang, theme, screens) {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await run(lang, theme, screens);
+      await run(lang, theme, screens);
+      return screens.screens.length;
     } catch (e) {
-      if (attempt === 3) throw e;
+      if (attempt === 3 && !screens.tour) throw e;
+      if (attempt === 3) {
+        console.warn(`::warning::${lang}: no ${screens.screens[0][0]} for the tour: ${String(e.message).split('\n')[0]}`);
+        return 0;
+      }
       console.warn(`${lang}/${theme}/${screens.screens[0][0]}: ${String(e.message).split('\n')[0]} (try ${attempt + 1})`);
     }
   }
@@ -247,8 +260,9 @@ try {
     for (let lang; (lang = queue.shift());) {
       for (const theme of THEMES) {
         for (const screens of RUNS) {
-          await runAgain(lang, theme, screens);
-          count += screens.screens.length;
+          // Awaited first: `count +=` would read count before the others add theirs.
+          const taken = await runAgain(lang, theme, screens);
+          count += taken;
         }
       }
       console.log(`${lang}: done`);

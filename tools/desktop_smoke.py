@@ -130,6 +130,11 @@ icon in one press. Two games had a picture before the start, their files
 deleted since: one is shown by its copy, the other's copy is damaged and its
 icon stands in.
 
+The "game_sessions" scenario opens the sessions of the game played most from
+its screen in Activity (PLAYGUARD_SIM_JOURNAL=2: a long play log): every
+account's down to the last lines, then those of a homebrew played with no
+account, then Alice's alone, which name nobody.
+
 The "loading" scenario stops the start-up on the loading screen
 (PLAYGUARD_SIM_HOLD_LOADING), at its last step, for its screenshot. Every
 other scenario waits for the first screen after it, at least 2 s later (the
@@ -188,7 +193,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -248,6 +253,7 @@ HOMEBREW = SCENARIO == "homebrew"
 HOMEBREW_OWNER = SCENARIO == "homebrew_owner"
 GAME_NAMES = SCENARIO == "game_names"
 GAME_COVERS = SCENARIO == "game_covers"
+GAME_SESSIONS = SCENARIO == "game_sessions"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -892,6 +898,13 @@ if GAME_COVERS:
                    "polygon 40,220 128,70 216,220", os.path.join(copies_dir, "0100A1B2C3D41000.jpg")], check=True)
     with open(os.path.join(copies_dir, "0100A1B2C3D42000.jpg"), "w") as f:
         f.write("damaged\n")
+if GAME_SESSIONS:
+    # Months of play in the console's log, sphaira's forwarders among the games, given to nobody.
+    env["PLAYGUARD_SIM_JOURNAL"] = "2"
+    env["PLAYGUARD_SIM_HOMEBREW"] = "2"
+    for f in ("play_journal.json", "homebrew_owners.json"):
+        if os.path.exists(os.path.join(nand_dir, f)):
+            os.remove(os.path.join(nand_dir, f))
 if LIBRARY:
     # A large library: All games builds its first covers, then the rest on
     # "Show every game".
@@ -3611,6 +3624,48 @@ if HOMEBREW_OWNER:
     shot("09_taken_back")
     if json.load(open(owners_file, encoding="utf-8")).get("titles"):
         fail("sphaira is still given to an account")
+    finish()
+if GAME_SESSIONS:
+    # Activity › All games, a game's screen › Sessions: everyone's, then sphaira's, then Alice's.
+    time.sleep(3)
+    def sessions(name, right=0):
+        go_to("All games", "Up")
+        key("Return")
+        time.sleep(1)
+        if right:
+            key("Right", right)
+        key("Return")
+        time.sleep(1)
+        go_to("Sessions")
+        shot(name)
+        key("Return")
+        time.sleep(1)
+    key("Down", steps("dashboard", "activity"))
+    key("Right")               # Every account, the first chip
+    key("Return")
+    time.sleep(1)
+    key_to_end("Down")         # the last line: Account shown first
+    sessions("01_game")
+    shot("02_everyone")
+    key("Down", 8)
+    shot("03_everyone_latest")
+    key_to_end("Down")
+    shot("04_everyone_end")
+    key("Escape", 3)
+    time.sleep(1)
+    key_to_end("Down")
+    sessions("05_homebrew_game", 4)
+    shot("06_homebrew")
+    key("Escape", 3)
+    key("Up", 12)              # back to the accounts' chips
+    key("Right")               # Alice
+    key("Return")
+    time.sleep(2)
+    key_to_end("Down")
+    sessions("07_alice_game")
+    shot("08_alice")
+    key("Down", 8)
+    shot("09_alice_latest")
     finish()
 if GAME_NAMES:
     # Activity › All games, a game's screen › Rename: the name typed over its own, seen there, in

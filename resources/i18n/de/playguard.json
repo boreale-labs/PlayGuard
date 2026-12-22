@@ -460,6 +460,15 @@
             "own_note": "Das der Konsole",
             "note": "Nur PlayGuard zeigt dieses Bild. Das HOME-Menü, die Forwarder und Fernzugriff behalten das Original-Symbol.",
             "save_err": "Das Bild konnte nicht auf der SD-Karte gespeichert werden."
+        },
+        "sessions": {
+            "title": "Sitzungen",
+            "by_weekday": "Nach Wochentag",
+            "weekday_legend": "Die gespielte Zeit je Wochentag, alle Wochen zusammen",
+            "latest": "Letzte Sitzungen",
+            "loading": "Spielprotokoll der Konsole wird gelesen … {} %",
+            "none": "Keine Sitzung dieses Spiels im Protokoll der Konsole.",
+            "note": "Aus dem Spielprotokoll der Konsole, Beginn: {}. Die Konsole löscht mit der Zeit ihre ältesten Einträge, daher kann die Summe der Sitzungen unter der Gesamtzeit liegen. Eine Pause unter 5 Minuten bleibt Teil der Sitzung."
         }
     },
     "library": {

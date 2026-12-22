@@ -22,6 +22,10 @@ class PlayDaysView : public aurore::Box
     void show(const uint32_t day_s[7], const uint8_t day_wday[7],
               const uint16_t limits[7] = nullptr);                            // one game
 
+    // Time by day of the week ([0] Sunday), from `first` on the left: no day
+    // is today's, none has a limit.
+    void show_weekdays(const uint64_t weekday_s[7], int first);
+
     static aurore::View* create();
 
   private:

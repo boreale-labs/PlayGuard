@@ -460,6 +460,15 @@
             "own_note": "Dat van de console",
             "note": "Alleen PlayGuard toont deze afbeelding. Het HOME-menu, de forwarders en Toegang op afstand houden het oorspronkelijke pictogram.",
             "save_err": "De afbeelding kon niet op de SD-kaart worden opgeslagen."
+        },
+        "sessions": {
+            "title": "Sessies",
+            "by_weekday": "Per dag van de week",
+            "weekday_legend": "De gespeelde tijd per dag, alle weken samen",
+            "latest": "Laatste sessies",
+            "loading": "Speellogboek van de console lezen… {} %",
+            "none": "Geen sessie van deze game in het logboek van de console.",
+            "note": "Uit het speellogboek van de console, dat hier begint: {}. De console wist na verloop van tijd de oudste regels, dus de sessies kunnen samen minder zijn dan de totale tijd. Een pauze van minder dan 5 minuten hoort bij de sessie."
         }
     },
     "library": {

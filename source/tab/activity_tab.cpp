@@ -510,7 +510,7 @@ void ActivityTab::build_cards()
             if (!data || !g) return true;
             std::vector<unsigned char> bytes;
             if (const auto b = game_icons::bytes(g->app_id)) bytes = *b;
-            aurore::Application::pushActivity(new GameActivity(*g, data, std::move(bytes), shown_account() < 0, this->history));
+            aurore::Application::pushActivity(new GameActivity(*g, data, std::move(bytes), play_data::key_of(chosen_account()), this->history));
             return true;
         });
         this->cards.push_back(c);

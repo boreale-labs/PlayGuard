@@ -460,6 +460,15 @@
             "own_note": "Celle de la console",
             "note": "PlayGuard est seul à afficher cette image. Le menu HOME, les forwarders et Accès à distance gardent l'icône d'origine.",
             "save_err": "L'image n'a pas pu être enregistrée sur la carte SD."
+        },
+        "sessions": {
+            "title": "Sessions",
+            "by_weekday": "Par jour de la semaine",
+            "weekday_legend": "Le temps joué chaque jour, toutes semaines confondues",
+            "latest": "Dernières sessions",
+            "loading": "Lecture du journal de jeu de la console… {} %",
+            "none": "Aucune session de ce jeu dans le journal de la console.",
+            "note": "D'après le journal de jeu de la console, qui commence ici : {}. La console efface ses entrées les plus anciennes avec le temps : le total des sessions peut être inférieur au temps depuis toujours. Une pause de moins de 5 minutes reste dans la session."
         }
     },
     "library": {
