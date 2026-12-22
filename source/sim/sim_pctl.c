@@ -159,10 +159,21 @@ Result pctl_relock(void)
     sim_end();
     return 0;
 }
+static pctl_pin_screen_fn g_pin_screen;
+void pctl_pin_screen_watch(pctl_pin_screen_fn fn) { g_pin_screen = fn; }
 // PLAYGUARD_SIM_FAIL=pin_entry: the PIN screen is cancelled.
+// PLAYGUARD_SIM_PIN_MS: how long it stays up (0, the default: answered at once).
 Result pctl_ask_pin(void)
 {
     if (!sim_state().console.pin_length) return NXM_RC_NO_PIN;
+    if (g_pin_screen) g_pin_screen();
+    const int ms = (int)sim_env_int("PLAYGUARD_SIM_PIN_MS", 0, 0, 60000);
+    if (ms > 0) {   // the app is without the screen meanwhile: no freeze (perf's watch)
+        const bool background = sim_env_flag("PLAYGUARD_SIM_BACKGROUND");
+        sim_env_set("PLAYGUARD_SIM_BACKGROUND", "1");
+        nanosleep(&(struct timespec){ ms / 1000, (long)(ms % 1000) * 1000000L }, NULL);
+        if (!background) sim_env_set("PLAYGUARD_SIM_BACKGROUND", NULL);
+    }
     return sim_fails("pin_entry") ? NXM_RC_CANCELLED : 0;
 }
 Result pctl_delete_parental_controls(void)

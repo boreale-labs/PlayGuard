@@ -10,7 +10,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md). The host tests themsel
   - `errors` — a failed unlock and an unsettable clock.
   - `rescue` — the recovery screen, then quitting while still unlocked.
   - `forged` — a rescue report the console does not confirm (no action, the lock screen first).
-  - `lock` — the lock screen of *Protect PlayGuard with the PIN › To open PlayGuard*.
+  - `lock` — the lock screen of *Protect PlayGuard with the PIN › To open PlayGuard*: the backdrop of the console's PIN screen while it is up (`PLAYGUARD_SIM_PIN_MS`), then *Today* once the PIN is entered.
   - `startchild` — *Preferences › Start on the child screen* with that PIN on: the child screen first, no PIN until Ⓐ opens PlayGuard.
   - `startchildunlocked` — the same with parental controls unlocked temporarily: the child screen offers to lock them again as it opens.
   - `loading` — the loading screen, the start-up held at its last step.

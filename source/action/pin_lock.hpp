@@ -63,10 +63,13 @@ void watch_focus(std::function<void()> lock);
 // The setting is "open": start on the lock screen.
 bool at_start();
 
+// Why the PIN is asked: the line on the backdrop the console's PIN screen
+// opens over (the kit's ui/pin_backdrop).
+enum class Reason { Open, Change, Reveal };
 // Asks for the PIN now. True when it was entered, or when no PIN is set.
 // Entered, it pauses parental controls while PlayGuard is open, when
 // pin_pauses asks for it (session_pause).
-bool ask();
+bool ask(Reason why = Reason::Change);
 // The PIN was entered in this run and still holds (as confirm() lets through).
 bool holds();
 // Asks for the PIN unless it still holds (entered since PlayGuard opened, or
