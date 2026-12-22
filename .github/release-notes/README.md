@@ -15,7 +15,7 @@ Once a release exists, the build's release job lays out its page
    folded;
 4. **🖼️ On screen**: the screens that look different from the previous
    release (its `playguard-screens.zip` against this one's,
-   `tools/visual_refs.py diff`), before and after on one image attached to
+   `library/boreale-kit/tools/visual_refs.py diff`), before and after on one image attached to
    the release. When that image cannot be made, the rest of the release still
    goes out and the job ends in error: re-run it, or run *release-page* with
    "apply";

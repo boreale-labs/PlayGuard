@@ -759,7 +759,7 @@ int main(int argc, char* argv[])
     });
 
 #ifndef __SWITCH__
-    // Desktop measurement (PLAYGUARD_SIM_STATS=<file>, tools/perf_frames.sh):
+    // Desktop measurement (PLAYGUARD_SIM_STATS=<file>, library/boreale-kit/tools/perf_frames.sh):
     // one line per frame, "<time us> <frame us> <draw calls> <fill tris>
     // <stroke tris> <text tris>", the counters nanovg's own
     // (nvgDebugGetStats). The FPS limiter is turned off so the frame time is

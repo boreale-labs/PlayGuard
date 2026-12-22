@@ -35,22 +35,23 @@ way without naming it.
 One more when a suite needs it: `<name>_ARGS`, what the program is run with
 (`sync_core` writes its documents to `build/host-tests/sync/`).
 
-The suites check with `CHECK(expr)` from [`check.h`](check.h), not `assert()`:
+The suites check with `CHECK(expr)` from [`check.h`](../library/boreale-kit/tests/check.h), not `assert()`:
 the expression is always evaluated (also under `-DNDEBUG`), a failure prints
 file:line and the expression and the suite goes on, and `main()` ends with
 `return CHECK_DONE("... passed");`, non-zero when any check failed.
 `if (!CHECK(p)) return;` stops a test whose next line needs `p`; `REQUIRE(expr)`
 stops the program (a mock handed a bad pointer, a setup step everything needs).
 
-What the suites share, next to `check.h` (`-Itests`):
-[`temp_dir.hpp`](temp_dir.hpp), a fresh folder under `/tmp` removed with
+What the suites share, next to `check.h`, is boreale-kit's
+(`-Ilibrary/boreale-kit/tests`), the same for both apps:
+[`temp_dir.hpp`](../library/boreale-kit/tests/temp_dir.hpp), a fresh folder under `/tmp` removed with
 the object (`TempDir tmp("config", TempDir::Enter)` also makes it the
 working directory, so `paths::data_dir()`, `./playguard_data` on the host,
 lands in it, until `CHECK(tmp.remove())` or the end);
-[`fs.hpp`](fs.hpp), the files a suite sets up and looks at (`fs::write`
+[`fs.hpp`](../library/boreale-kit/tests/fs.hpp), the files a suite sets up and looks at (`fs::write`
 with its folders, `fs::exists`, `fs::read` and `fs::content_of` as the app
 reads a file, `.tmp` included); and
-[`fake_switch_base.h`](fake_switch_base.h), what every fake `<switch.h>` of
+[`fake_switch_base.h`](../library/boreale-kit/tests/fake_switch_base.h), what every fake `<switch.h>` of
 the C suites starts with (libnx's integer types, `Result` and its macros,
 the firmware version macros), each suite's own `switch.h` adding the
 services its code calls.
@@ -235,5 +236,5 @@ The `pctl_session` and `time_ops` suites started from anbingxi's
 fork (`diag/fw22-5-readonly`). Passing them does not prove how a real console
 behaves; `tools/desktop_smoke.py` exercises the UI, and hardware testing is
 still required for firmware-specific behaviour. `visual/` holds the reference
-screenshots CI compares the smoke test's screens with (`tools/visual_check.py`,
+screenshots CI compares the smoke test's screens with (`library/boreale-kit/tools/visual_check.py`,
 see `visual/README.md`).

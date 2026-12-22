@@ -192,8 +192,8 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   to fall back on, and the Latin font (Inter, Aurore's off the Switch) has no
   han, kana or hangul. The
   web build cuts the characters those four languages' catalogs use
-  (PlayGuard's and Aurore's, for the theme names) out of Noto Sans CJK
-  (SIL Open Font License; about 660 KiB, `tools/web_cjk_font.py`, which needs
+  (PlayGuard's, boreale-kit's and Aurore's, for the theme names) out of Noto Sans CJK
+  (SIL Open Font License; about 920 KiB, `library/boreale-kit/tools/web_cjk_font.py`, which needs
   fontTools) into `cjk.otf`, served next to the page rather than packaged:
   in those four languages the page fetches it before PlayGuard starts, into
   `/app/resources/font/cjk.otf`; in the others, once PlayGuard runs, and adds
@@ -208,7 +208,7 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   the variables, the steps' format), tested with Node (`node --test
   tests/web_page/*.test.js`, CI); `params.json`, the panel's entries;
   `i18n/<language>.json`, its texts, one catalog per language of the console
-  (`en-US.json` the reference). `tools/check_web_params.py` (CI)
+  (`en-US.json` the reference). `library/boreale-kit/tools/check_web_params.py` (CI)
   fails when a `PLAYGUARD_SIM_*` variable read in `source/` has no entry, an
   entry no longer matches a variable, a language of the console has no
   catalog, or English lacks a text; it warns about a text another catalog has
@@ -237,7 +237,7 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   published page's audience, below).
 - **The audience**: the published page (on the site, not a pull request's
   preview) gets Umami's tracker, the website's own copy
-  (`../assets/umami.js`, `tools/simulator_audience.py` in CI's `web`
+  (`../assets/umami.js`, `library/boreale-kit/tools/simulator_audience.py` in CI's `web`
   workflow), which counts each visit on the site's address alone, without
   cookie; its policy then lets the page send to `gateway.umami.is`. The
   sites menu links to the privacy and legal notice (boreale.dev's).
@@ -268,7 +268,7 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   the input (`playguard_web_busy()`, `source/sim/web_page.cpp`), not while a
   screen is still opening.
 - **The screens against main's** (CI, pull requests only): each screen is
-  compared with main's, published with its site, by `tools/visual_check.py`
+  compared with main's, published with its site, by `library/boreale-kit/tools/visual_check.py`
   (the footer clock masked); `shots/compare.json` lists the ones that
   changed and `shots/visual_diff/` shows them side by side. The pull
   request's comment says which: a report, not a gate.

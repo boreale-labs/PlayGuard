@@ -283,7 +283,7 @@ env.setdefault("PLAYGUARD_SIM_NTP", "offline")
 # aliases of `magick` that warn on every call; version 6 has no `magick`.
 IM = ["magick"] if shutil.which("magick") else []
 # One console time and time zone for every run, so the screenshots can be
-# compared with the reference ones (tools/visual_check.py): Thursday
+# compared with the reference ones (library/boreale-kit/tools/visual_check.py): Thursday
 # 8 October 2026, 16:00 UTC (20:00 for "bedtime"). Only the footer clock follows the host.
 env.setdefault("PLAYGUARD_SIM_NOW", "1791489600" if BEDTIME else "1791475200")
 env.setdefault("TZ", "UTC")
@@ -1211,7 +1211,7 @@ def key_to_end(name, most=50, hold=0.02):
     """Presses `name` until the screen stops changing (the end of the list:
     the focus and the scroll stay put), `most` times at most. A pixel counts
     as changed past 10 % (the focused tile's shade wavers by a few), as in
-    tools/visual_check.py; a screen that never settles gets all `most`
+    library/boreale-kit/tools/visual_check.py; a screen that never settles gets all `most`
     presses, as key() would."""
     before = screen("_before")
     for _ in range(most):
@@ -1535,7 +1535,7 @@ def finish(check=None):
 def contact_sheet():
     """Every screen of the run on one image, contact-sheet.png, each under its
     name: a whole scenario can be looked over at a glance (CI keeps it with
-    the screenshots). Not a screen: tools/visual_check.py only reads the
+    the screenshots). Not a screen: library/boreale-kit/tools/visual_check.py only reads the
     names of the references."""
     shots = sorted(p for p in glob.glob(os.path.join(OUT, "*.png")) if not p.endswith("contact-sheet.png"))
     if not shots:

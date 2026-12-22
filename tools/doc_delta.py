@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What changed in an English page of the user guide since a translation of
-it was stamped (tools/doc_stamp.py), to update the translation.
+it was stamped (library/boreale-site/tools/doc_stamp.py), to update the translation.
 
 For docs/<language>/<page>.md, reads its first line,
 `<!-- translated from docs/<page>.md, sha256 <12 hex> -->`, finds the version
@@ -82,7 +82,7 @@ def translations():
 
 def describe(path, state, english, commit, diff):
     if state == "no stamp":
-        return f"{path}: no stamp (tools/doc_stamp.py adds it)"
+        return f"{path}: no stamp (library/boreale-site/tools/doc_stamp.py adds it)"
     if state == "unknown version":
         return f"{path}: stamped from a version of {english} this clone's history does not have " \
                f"(a shallow clone? git fetch --unshallow)"

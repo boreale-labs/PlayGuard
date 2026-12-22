@@ -120,7 +120,7 @@ def folded(label: str, what: str, body: str) -> str:
 
 
 def screens_section(shown: dict, repo: str, tag: str) -> str:
-    """The "On screen" section from tools/visual_refs.py diff's JSON: the
+    """The "On screen" section from library/boreale-kit/tools/visual_refs.py diff's JSON: the
     screens changed, new and gone since the previous release, the
     before/after image attached to the release (its `sheet`), the zip."""
     changed, new, gone = shown.get("changed") or [], shown.get("new") or [], shown.get("gone") or []
@@ -341,7 +341,7 @@ def main() -> int:
     ap.add_argument("--compat", help="the release's compat.json, for the firmware line")
     ap.add_argument("--assets", help="gh release view --json assets, for the sizes")
     ap.add_argument("--compare", help="the API's compare of the previous tag, for the contributors")
-    ap.add_argument("--screens", help="tools/visual_refs.py diff's JSON: the screens that look different, their image")
+    ap.add_argument("--screens", help="library/boreale-kit/tools/visual_refs.py diff's JSON: the screens that look different, their image")
     ap.add_argument("--contributors", help="a JSON list of logins, the contributors when there is no compare")
     ap.add_argument("--run-url", default="", help="the run that built the release, for the build report")
     ap.add_argument("--raw", action="store_true", help="only print release-please's notes, out of a laid-out page")
