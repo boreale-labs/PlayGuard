@@ -335,6 +335,7 @@ account_time_CSRC  := $(PG)/util/playlog.c $(PG)/sync/sync_owners.c library/bore
 account_time_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG)/util -I$(PG) -Ilibrary/boreale-link/source -I$(PG)/core -I$(KIT)/core -I$(KIT)
 game_names_SRC   := source/util/game_names.cpp source/util/homebrew_view.cpp tests/game_names/test.cpp
 game_covers_SRC   := $(KIT)/util/paths.cpp source/util/game_covers.cpp source/util/homebrew_view.cpp tests/game_covers/test.cpp
+atlas_covers_SRC   := $(KIT)/util/paths.cpp $(KIT)/sim/sim_net.cpp $(KIT)/sim/sim_env.cpp source/util/atlas_covers.cpp source/util/atlas_covers_net.cpp tests/atlas_covers/test.cpp
 activity_archive_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp tests/activity_archive/test.cpp
 play_journal_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp source/util/play_journal.cpp tests/play_journal/test.cpp
 play_journal_CSRC  := $(CALENDAR_C) $(PG)/util/playlog.c
