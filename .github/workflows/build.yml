@@ -312,6 +312,7 @@ jobs:
           check "Web simulator's settings (every PLAYGUARD_SIM_* variable)" python3 tools/check_web_params.py .
           check "Web simulator's page logic (web/sim_logic.js)" node --test tests/web_page/*.test.js
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
+          check "Release page (the image of the screens that changed)" python3 tools/test_release_page.py
           check "Python tools compile" python3 -m py_compile tools/*.py
           exit $status
       # A translation of the user guide whose English page changed since it
@@ -1308,7 +1309,18 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           # Only to edit the release's discussion (tools/release_page.sh).
           permission-discussions: write
+      # The before/after image of the screens that changed is drawn with
+      # ImageMagick, which the runner's image does not have (1.4.0 went out
+      # without it), and the font of the screens' names. An install that fails
+      # leaves the rest of the page to be laid out; the job's last step says it.
+      - name: ImageMagick
+        continue-on-error: true
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update
+          sudo apt-get install -y -q --no-install-recommends imagemagick fonts-dejavu-core
       - name: Release page
+        id: page
         working-directory: current
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1333,3 +1345,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh workflow run pages.yml --ref main
+      # Last, so that nothing of the release waits on it: the release is
+      # whole but for that image. Re-running this job attaches it.
+      - name: The image of the screens that changed is there
+        if: steps.page.outputs.screens == 'missing'
+        run: |
+          echo "::error title=Release page::the image of the screens that changed is missing (see the Release page step); the rest of the release is out, re-run this job to attach it"
+          exit 1

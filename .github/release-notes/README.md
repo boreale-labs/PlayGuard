@@ -16,7 +16,9 @@ Once a release exists, the build's release job lays out its page
 4. **🖼️ On screen**: the screens that look different from the previous
    release (its `playguard-screens.zip` against this one's,
    `tools/visual_refs.py diff`), before and after on one image attached to
-   the release;
+   the release. When that image cannot be made, the rest of the release still
+   goes out and the job ends in error: re-run it, or run *release-page* with
+   "apply";
 5. **📦 Install**: three steps (new install, update, locked out) with the
    assets and their size, the firmware checked (from `compat.json`);
 6. **🔍 Build**: the build's report (the run page: the `.nro` size, the tests
