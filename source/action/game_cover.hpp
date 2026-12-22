@@ -37,6 +37,9 @@ Bytes read(const Source& source);
 
 // Raised by every change: an icon drawn before may be out of date.
 unsigned version();
+// An icon changed otherwise (its cover from Atlas): version() raised, the
+// screens told.
+void redraw();
 
 // `id` can take a picture: a game or a homebrew, on a console that shows
 // icons (not in applet mode, which spares the memory).

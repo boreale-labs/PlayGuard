@@ -12,10 +12,12 @@
 
 #include "util/activity_archive.hpp"
 #include "action/activity_import.hpp"
+#include "action/atlas_cover_flow.hpp"
 #include "action/export_flow.hpp"
 #include "action/game_icons.hpp"
 #include "action/homebrews.hpp"
 #include "action/outside_watch.hpp"
+#include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
 #include "activity/game_activity.hpp"
 #include "activity/games_activity.hpp"
@@ -101,7 +103,7 @@ void show_bars(const std::vector<aurore::View*>& bars, const T* values, float mo
 ActivityTab::ActivityTab()
     : TabBase("xml/tab/activity.xml"), list(this)
 {
-    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" }, { "ac_homebrews", "gamepad" } });
+    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" }, { "ac_homebrews", "gamepad" }, { "ac_atlas", "globe" } });
     this->build_cards();
     period_chip->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "activity: period picker opened (now {})", this->period);
@@ -153,6 +155,18 @@ ActivityTab::ActivityTab()
         // Every game of the period, as a list or as covers, on its own screen.
         aurore::Application::pushActivity(new GamesActivity(this->period, s_cache.account));
         return true;
+    });
+    // The games' covers from Atlas: the note says what is sent, before the switch is turned on.
+    atlas_note->setSingleLine(false);
+    ui::set_visible_all({ { atlas.getView(), game_icons::wanted() }, { atlas_note.getView(), game_icons::wanted() } });
+    atlas->init("playguard/activity/atlas/title"_i18n, config::get().atlas_covers, [this](bool on) {
+        if (!pin_lock::confirm()) {
+            klog::info("tab", "activity: covers from Atlas not changed, no PIN");
+            atlas->setOn(!on, false);
+            ui::refuse(pin_lock::refusal_text());
+            return;
+        }
+        atlas_cover_flow::set_on(on);
     });
     homebrews->registerClickAction([](aurore::View*) {
         klog::debug("tab", "activity: who plays the homebrews opened");

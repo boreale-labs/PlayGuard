@@ -460,6 +460,11 @@
             "own_note": "主機上的圖示",
             "note": "只有PlayGuard顯示此圖片。HOME選單、轉發器和遠端存取仍使用原始圖示。",
             "save_err": "無法將圖片儲存到 SD 卡。"
+        },
+        "atlas": {
+            "title": "來自 Atlas 的遊戲封面（經由 wsrv.nl）",
+            "note": "僅在 PlayGuard 中以每款遊戲的封面代替圖示。關閉時不會請求任何內容。開啟後，PlayGuard 會（從 jsDelivr）讀取 Atlas 的完整封面清單，然後從 wsrv.nl 下載每張封面，且只下載一次。wsrv.nl 會看到您的 IP 位址和所請求的封面，也就知道是哪款遊戲。不會傳送帳號、遊戲時間或主機 ID。您選擇的圖片優先。資料來自 IGDB.com。",
+            "own_note": "來自 Atlas 的封面"
         }
     },
     "library": {

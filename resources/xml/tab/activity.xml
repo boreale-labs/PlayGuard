@@ -97,6 +97,8 @@
             <aurore:DetailCell id="ac_games" title="@i18n/playguard/library/open"/>
             <aurore:DetailCell id="ac_homebrews" title="@i18n/playguard/activity/homebrew/title" visibility="gone"/>
             <aurore:DetailCell id="ac_account_default" title="@i18n/playguard/activity/account_default"/>
+            <aurore:BooleanCell id="ac_atlas"/>
+            <aurore:Label id="ac_atlas_note" text="@i18n/playguard/activity/atlas/note" fontSize="18" marginTop="8" marginBottom="12" textColor="@theme/cadran/text3"/>
             <aurore:Box id="ac_progress" axis="row" alignItems="center" marginTop="10" marginBottom="6" marginLeft="16" marginRight="16">
                 <aurore:ProgressSpinner width="30" height="30" marginRight="14"/>
                 <aurore:Label text="@i18n/playguard/activity/loading" fontSize="20" grow="1.0" textColor="@theme/cadran/text3"/>

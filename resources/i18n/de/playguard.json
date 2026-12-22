@@ -460,6 +460,11 @@
             "own_note": "Das der Konsole",
             "note": "Nur PlayGuard zeigt dieses Bild. Das HOME-Menü, die Forwarder und Fernzugriff behalten das Original-Symbol.",
             "save_err": "Das Bild konnte nicht auf der SD-Karte gespeichert werden."
+        },
+        "atlas": {
+            "title": "Spielecover von Atlas (über wsrv.nl)",
+            "note": "Das Cover jedes Spiels anstelle seines Symbols, nur in PlayGuard. Aus: Es wird nichts angefragt. Ein: PlayGuard liest die ganze Coverliste von Atlas (bei jsDelivr) und lädt dann jedes Cover einmal von wsrv.nl herunter. Dieser Dienst sieht Ihre IP-Adresse und das angefragte Cover, also das Spiel. Kein Konto, keine Spielzeit und keine Konsolen-ID werden gesendet. Ein von Ihnen gewähltes Bild hat Vorrang. Daten von IGDB.com.",
+            "own_note": "Sein Cover von Atlas"
         }
     },
     "library": {

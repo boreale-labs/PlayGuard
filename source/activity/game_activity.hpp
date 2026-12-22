@@ -56,7 +56,8 @@ class GameActivity : public aurore::Activity
     std::vector<AccountPlay> by_account;
     Result accounts_rc = 0;
     bool rename_ready = false;  // the lines that rename it have their actions
-    bool picture_ready = false; // those of its picture too
+    bool picture_ready = false; // those of its picture too, and
+    int  picture_listener = 0;  // its cover from Atlas followed (play_data::listen)
     bool owner_ready = false;   // the line asking who plays it is up
     int  listener = 0;          // play_data::listen(): who plays it changed
     std::shared_ptr<bool> alive = std::make_shared<bool>(true);   // guards the accounts' read

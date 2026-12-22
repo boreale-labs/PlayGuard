@@ -460,6 +460,11 @@
             "own_note": "Quella della console",
             "note": "Solo PlayGuard mostra questa immagine. Il menu HOME, i forwarder e Accesso remoto mantengono l'icona originale.",
             "save_err": "Non è stato possibile salvare l'immagine sulla scheda SD."
+        },
+        "atlas": {
+            "title": "Copertine dei giochi da Atlas (tramite wsrv.nl)",
+            "note": "La copertina di ogni gioco al posto della sua icona, solo in PlayGuard. Disattivato, non viene chiesto nulla. Attivato, PlayGuard legge l'intero elenco delle copertine di Atlas (da jsDelivr), poi scarica ogni copertina una sola volta da wsrv.nl, che vede il tuo indirizzo IP e la copertina richiesta, quindi il gioco. Nessun account, tempo di gioco o ID della console viene inviato. Un'immagine scelta da te ha la precedenza. Dati di IGDB.com.",
+            "own_note": "La sua copertina da Atlas"
         }
     },
     "library": {

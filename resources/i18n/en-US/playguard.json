@@ -460,6 +460,11 @@
             "own_note": "The one the console has",
             "note": "Only PlayGuard shows this picture. The HOME menu, the forwarders and Remote access keep the original icon.",
             "save_err": "The picture could not be saved to the SD card."
+        },
+        "atlas": {
+            "title": "Game covers from Atlas (via wsrv.nl)",
+            "note": "Each game's cover in place of its icon, in PlayGuard only. Off, nothing is asked. On, PlayGuard reads Atlas' whole list of covers (from jsDelivr), then downloads each cover once from wsrv.nl, which sees your IP address and the cover asked for, so the game. No account, play time or console ID is sent. A picture you chose comes first. Data from IGDB.com.",
+            "own_note": "Its cover from Atlas"
         }
     },
     "library": {

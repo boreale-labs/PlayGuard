@@ -460,6 +460,11 @@
             "own_note": "El que tiene la consola",
             "note": "Solo PlayGuard muestra esta imagen. El menú HOME, los forwarders y Acceso remoto conservan el ícono original.",
             "save_err": "No se pudo guardar la imagen en la tarjeta SD."
+        },
+        "atlas": {
+            "title": "Carátulas de los juegos de Atlas (vía wsrv.nl)",
+            "note": "La carátula de cada juego en lugar de su ícono, solo en PlayGuard. Desactivado, no se pide nada. Activado, PlayGuard lee la lista completa de carátulas de Atlas (en jsDelivr) y luego descarga cada carátula una sola vez de wsrv.nl, que ve tu dirección IP y la carátula pedida, es decir, el juego. No se envía ninguna cuenta, tiempo de juego ni identificador de la consola. Una imagen elegida por ti va primero. Datos de IGDB.com.",
+            "own_note": "Su carátula de Atlas"
         }
     },
     "library": {

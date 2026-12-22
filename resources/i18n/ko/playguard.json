@@ -460,6 +460,11 @@
             "own_note": "본체의 아이콘",
             "note": "이 이미지는 PlayGuard에만 표시됩니다. HOME 메뉴, 포워더, 원격 접속에는 원래 아이콘이 그대로 쓰입니다.",
             "save_err": "이미지를 SD 카드에 저장할 수 없습니다."
+        },
+        "atlas": {
+            "title": "Atlas의 게임 커버(wsrv.nl 경유)",
+            "note": "PlayGuard 안에서만 아이콘 대신 각 게임의 커버를 표시합니다. 꺼져 있으면 아무것도 요청하지 않습니다. 켜면 PlayGuard가 Atlas의 커버 목록 전체를 jsDelivr에서 읽은 뒤, 각 커버를 wsrv.nl에서 한 번만 다운로드합니다. wsrv.nl은 IP 주소와 요청한 커버, 즉 어떤 게임인지 알 수 있습니다. 계정, 플레이 시간, 본체 ID는 전송되지 않습니다. 직접 선택한 이미지가 우선합니다. 데이터 출처: IGDB.com",
+            "own_note": "Atlas의 커버"
         }
     },
     "library": {

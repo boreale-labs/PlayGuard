@@ -460,6 +460,11 @@
             "own_note": "Celle de la console",
             "note": "PlayGuard est seul à afficher cette image. Le menu HOME, les forwarders et Accès à distance gardent l'icône d'origine.",
             "save_err": "L'image n'a pas pu être enregistrée sur la carte SD."
+        },
+        "atlas": {
+            "title": "Jaquettes des jeux par Atlas (via wsrv.nl)",
+            "note": "La jaquette de chaque jeu à la place de son icône, dans PlayGuard seulement. Désactivé, rien n'est demandé. Activé, PlayGuard lit la liste entière des jaquettes d'Atlas (chez jsDelivr), puis télécharge chaque jaquette une seule fois chez wsrv.nl, qui voit votre adresse IP et la jaquette demandée, donc le jeu. Aucun compte, temps de jeu ni identifiant de console n'est envoyé. Une image que vous avez choisie passe en premier. Données d'IGDB.com.",
+            "own_note": "Sa jaquette fournie par Atlas"
         }
     },
     "library": {
