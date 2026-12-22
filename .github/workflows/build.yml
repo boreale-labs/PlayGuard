@@ -182,7 +182,7 @@ jobs:
           host=true desktop=true switch=true full=true
           docs='^(docs|site|branding|images|web)/|^(README(\.fr)?|ROADMAP|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY)\.md$|^LICENSE$'
           docs="$docs"'|^\.github/(ISSUE_TEMPLATE|DISCUSSION_TEMPLATE)/|^\.github/(CODEOWNERS|FUNDING\.yml|SUPPORT\.md|labels\.json|dependabot\.yml|pull_request_template\.md)$'
-          docs="$docs"'|^\.github/workflows/(web|pages|codeql|clang-tidy|labels|pr-title|release-page|release-please|toolchain-watch|workflows-lint)\.yml$|^\.clang-tidy$'
+          docs="$docs"'|^\.github/workflows/(web|pages|codeql|clang-tidy|labels|pr-title|release-gate|release-page|release-please|toolchain-watch|workflows-lint)\.yml$|^\.clang-tidy$'
           docs="$docs"'|^tools/(build_site|check_site_links|web_[a-z_]+)\.py$|^tools/(site_screenshots|site_social|render_tour|render_branding)\.mjs$'
           smoke='^tests/(visual|cut_text)/|^tools/(desktop_smoke|cut_text_check)\.py$'
           # needed <skip> [<but>]: true when a file is neither documentation
@@ -314,7 +314,6 @@ jobs:
           check "Web simulator's settings (every PLAYGUARD_SIM_* variable)" python3 library/boreale-kit/tools/check_web_params.py .
           check "Web simulator's page logic (web/sim_logic.js)" node --test tests/web_page/*.test.js
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
-          check "Release page (the image of the screens that changed)" python3 tools/test_release_page.py
           check "boreale.dev's capture of a release (its pull request)" python3 tools/test_boreale_shot.py
           check "Recovery sysmodule's manifest" python3 tools/test_rescue_manifest.py
           check "Agent carried in the .nro" python3 tools/test_carry_agent.py
@@ -1231,7 +1230,7 @@ jobs:
       # were built by this workflow from this commit.
       id-token: write
       attestations: write
-      # The release's discussion (tools/release_page.sh).
+      # The release's discussion (library/boreale-kit/tools/release_page.sh).
       discussions: write
       # The descriptions of the release's pull requests, for its summary.
       pull-requests: read
@@ -1306,14 +1305,14 @@ jobs:
             dist/playguard-rescue.nsp dist/playguard-rescue.json \
             dist/boreale-link.zip dist/compat.json dist/compat-1.json dist/build-info.txt dist/SHA256SUMS.txt \
             dist/playguard-screens.zip
-      # The release page laid out (tools/release_page.sh): "PlayGuard X.Y.Z",
+      # The release page laid out (library/boreale-kit/tools/release_page.sh): "PlayGuard X.Y.Z",
       # a summary, the figures, the commit list release-please wrote folded
       # (what users notice, what contributors do), the screens that changed,
       # the install section, this run's report, and a discussion. The summary is the hand-written one
       # (.github/release-notes/<version>.md, see its README), else, with the
       # OPENROUTER_API_KEY secret set, one written by a language model from
       # the notes and the descriptions of their pull requests
-      # (tools/summarize_release.py; the OPENROUTER_MODEL variable picks the
+      # (the kit's tools/summarize_release.py; the OPENROUTER_MODEL variable picks the
       # model). Read from the commit this run is for (main), not the tag: a
       # summary merged after the release pull request still counts when the
       # release is created later (a re-run of release-please after a failed
@@ -1326,11 +1325,9 @@ jobs:
             .github/release-notes
             .gitmodules
             resources/img/emoji
-            tools/release_notes.py
-            tools/release_page.sh
-            tools/summarize_release.py
+            source/app_id.h
           sparse-checkout-cone-mode: false
-      # The comparison of the two releases' screens is boreale-kit's (tools/visual_refs.py).
+      # The page's tools are boreale-kit's (tools/README.md, "The release page").
       - name: boreale-kit
         working-directory: current
         run: git submodule update --init --depth 1 library/boreale-kit
@@ -1342,11 +1339,9 @@ jobs:
         id: app-token
         continue-on-error: true
         with:
-          # The app's client ID (or, until RELEASE_APP_CLIENT_ID is set, its app ID:
-          # GitHub takes either as the JWT's issuer); "app-id" is deprecated.
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID || vars.RELEASE_APP_ID }}
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          # Only to edit the release's discussion (tools/release_page.sh).
+          # Only to edit the release's discussion (library/boreale-kit/tools/release_page.sh).
           permission-discussions: write
       # The before/after image of the screens that changed is drawn with
       # ImageMagick, which the runner's image does not have (1.4.0 went out
@@ -1369,7 +1364,7 @@ jobs:
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           RELEASE_DISCUSSION_CATEGORY: ${{ vars.RELEASE_DISCUSSION_CATEGORY }}
           DISCUSSION_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: tools/release_page.sh "$TAG" --apply
+        run: library/boreale-kit/tools/release_page.sh "$TAG" --apply
       - name: Release summary
         env:
           TAG: ${{ inputs.tag }}

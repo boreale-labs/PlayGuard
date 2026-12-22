@@ -1,7 +1,7 @@
 name: release-page
 
 # By hand (Actions › release-page › Run workflow): the page the release job
-# lays out (tools/release_page.sh: "PlayGuard X.Y.Z", a summary, the
+# lays out (library/boreale-kit/tools/release_page.sh: "PlayGuard X.Y.Z", a summary, the
 # figures, the commit list folded, the screens that changed, the install
 # section, the build report; with "apply", a discussion) for an existing
 # release. By default it only shows it on the run page, a way to try the
@@ -39,11 +39,9 @@ jobs:
             .github/release-notes
             .gitmodules
             resources/img/emoji
-            tools/release_notes.py
-            tools/release_page.sh
-            tools/summarize_release.py
+            source/app_id.h
           sparse-checkout-cone-mode: false
-      # The comparison of the two releases' screens is boreale-kit's (tools/visual_refs.py).
+      # The page's tools are boreale-kit's (tools/README.md, "The release page").
       - name: boreale-kit
         run: git submodule update --init --depth 1 library/boreale-kit
       # A token of the "PlayGuard Release" app, for the release's discussion:
@@ -54,11 +52,9 @@ jobs:
         id: app-token
         continue-on-error: true
         with:
-          # The app's client ID (or, until RELEASE_APP_CLIENT_ID is set, its app ID:
-          # GitHub takes either as the JWT's issuer); "app-id" is deprecated.
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID || vars.RELEASE_APP_ID }}
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          # Only to edit the release's discussion (tools/release_page.sh).
+          # Only to edit the release's discussion (library/boreale-kit/tools/release_page.sh).
           permission-discussions: write
       # The before/after image of the screens that changed is drawn with
       # ImageMagick, which the runner's image does not have (1.4.0 went out
@@ -83,7 +79,7 @@ jobs:
           DISCUSSION_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           [ -n "$TAG" ] || TAG=$(gh release view --json tagName --jq .tagName)
-          tools/release_page.sh "$TAG" $APPLY
+          library/boreale-kit/tools/release_page.sh "$TAG" $APPLY
       - name: The image of the screens that changed is there
         if: steps.page.outputs.screens == 'missing'
         run: |

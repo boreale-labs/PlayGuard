@@ -7,12 +7,8 @@ rules:
       - pages.yml
   github-app:
     ignore:
-      # The release token keeps the app's whole installation grant: release-please
-      # needs contents, pull requests, issues (the PR's label) and the tag ruleset
-      # bypass, and a permission-* list that misses one stops a release. To narrow
-      # at a release, with the first run watched.
-      - release-please.yml
-      # The same app, for the same pull request's branch: it pushes one commit there.
+      # The release app's whole grant, for the release pull request's branch: it
+      # pushes one commit there.
       - pins-repin.yml
   adhoc-packages:
     ignore:

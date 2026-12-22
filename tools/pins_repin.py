@@ -3,7 +3,7 @@
 
 A release pull request (release-please's branch) must follow releases of its
 libraries (every submodule .gitmodules lists: Aurore, boreale-kit,
-boreale-link, boreale-site): the `release-pins` job fails (once the pull
+boreale-link, boreale-site): the `release-gate` job fails (once the pull
 request is labelled `release-ready`) until each of library/* is a vX.Y.Z tag.
 main may follow a commit of a library, so the release pull request starts on
 one. This script, run by .github/workflows/pins-repin.yml, looks at each open

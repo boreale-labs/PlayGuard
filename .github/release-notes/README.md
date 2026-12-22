@@ -1,7 +1,8 @@
 # Release summaries
 
 Once a release exists, the build's release job lays out its page
-(`tools/release_page.sh`, `tools/release_notes.py`): the title
+(boreale-kit's `tools/release_page.sh`, shared with PlayShelf: its
+[README](https://github.com/boreale-labs/boreale-kit/blob/main/tools/README.md#the-release-page)): the title
 `PlayGuard X.Y.Z`, then under the heading `## X.Y.Z · <date>`
 
 1. a **download line** (`playguard.zip`, the app alone, how to install) and
@@ -19,8 +20,8 @@ Once a release exists, the build's release job lays out its page
    the release. When that image cannot be made, the rest of the release still
    goes out and the job ends in error: re-run it, or run *release-page* with
    "apply";
-5. **📦 Install**: three steps (new install, update, locked out) with the
-   assets and their size, the firmware checked (from `compat.json`);
+5. **📦 Install**: `install.md` from this folder, its `{fields}` filled in
+   (the assets and their size, the firmware checked, from `compat.json`);
 6. **🔍 Build**: the build's report (the run page: the `.nro` size, the tests
    and coverage, the smoke screenshots, the toolchain), the checksums and
    the attestation, the contributors.
@@ -72,8 +73,9 @@ release-please wrote and the descriptions of their pull requests (their
 commit title says what changed, the description what it is for), with the
 files here as examples of the form and the emoji of `resources/img/emoji/`
 as the icons it may use
-(`tools/summarize_release.py`). The `OPENROUTER_MODEL` variable picks the
-model (default `anthropic/claude-sonnet-5.5`). It is published without being
+(boreale-kit's `tools/summarize_release.py`; `about.md`, here, tells the model
+what PlayGuard is and who reads its notes: without it, no model is asked).
+The `OPENROUTER_MODEL` variable picks the model (default `anthropic/claude-sonnet-5.5`). It is published without being
 read first, so it ends with "Summary written automatically."; the run page
 shows it. It goes on the release page only: the app bundles a file from here,
 not this. No key, an error or an answer of the wrong shape (a link, an image, HTML or
