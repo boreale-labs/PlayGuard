@@ -11,6 +11,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <string>
 
 #include "util/pctl_ops_c.hpp"
@@ -26,6 +27,10 @@ unsigned version();
 
 // `id` can be renamed: a game or a homebrew, not a program of the console's.
 bool can_rename(uint64_t id);
+// A forwarder, PlayGuard's own included.
+bool is_homebrew(uint64_t id);
+// `game` and the titles shown with it, each with its own name ("" none known).
+std::map<uint64_t, std::string> titles_of(const GameStat& game);
 // What `game` is called without the chosen name: its own name, or its
 // titles' when homebrews of several names were made one ("a · b").
 std::string original(const GameStat& game);

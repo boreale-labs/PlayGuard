@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+#include "action/game_cover.hpp"
+#include "action/game_icons.hpp"
 #include "action/game_rename.hpp"
 #include "action/homebrews.hpp"
 #include "action/play_data.hpp"
@@ -35,8 +37,7 @@ void GameActivity::onContentAvailable()
     const GameStat& g = this->game;
 
     this->show_name();
-    if (!this->icon_bytes.empty()) icon->setImageFromMem(this->icon_bytes.data(), (int)this->icon_bytes.size());
-    else ui::set_visible(icon.getView(), false);
+    this->show_picture();
 
     const bool windows = this->stats && this->stats->windows_ok;
     ui::set_visible(days.getView(), windows);
@@ -154,6 +155,37 @@ void GameActivity::show_name()
         aurore::sync(ui::guarded(this->alive, [this]() {
             game_rename::restore(this->game, ui::guarded(this->alive, [this]() { this->show_name(); }));
         }));
+        return true;
+    });
+}
+
+void GameActivity::show_picture()
+{
+    const u64 id = this->game.app_id;
+    const bool offered = game_cover::can_choose(id), chosen = !game_cover::source(id).empty();
+    klog::debug("game", "picture shown: {} ({} bytes)", chosen ? "the one chosen" : "its own", this->icon_bytes.size());
+    if (!this->icon_bytes.empty()) icon->setImageFromMem(this->icon_bytes.data(), (int)this->icon_bytes.size());
+    ui::set_visible_all({ { icon.getView(), !this->icon_bytes.empty() }, { picture.getView(), offered },
+                          { picture_restore.getView(), offered && chosen }, { picture_note.getView(), offered && chosen } });
+    if (this->picture_ready) return;
+    this->picture_ready = true;
+    picture_note->setSingleLine(false);
+    picture->setDetailText(ui::opens(""));
+    // Once its new picture, or its own again, is read.
+    const auto shown = ui::guarded(this->alive, [this, id]() {
+        const auto bytes = game_icons::bytes(id);
+        this->icon_bytes = bytes ? *bytes : std::vector<unsigned char>();
+        this->show_picture();
+    });
+    picture->registerClickAction([this, shown](aurore::View*) {
+        klog::debug("game", "tap: change the picture");
+        game_cover::ask(this->game, shown);
+        return true;
+    });
+    picture_restore->registerClickAction([this, shown](aurore::View*) {
+        klog::debug("game", "tap: original picture");
+        // Next frame: the line whose action runs now goes away.
+        aurore::sync(ui::guarded(this->alive, [this, shown]() { game_cover::restore(this->game, shown); }));
         return true;
     });
 }

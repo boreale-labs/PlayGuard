@@ -525,12 +525,15 @@ void ForwardersActivity::build(uint64_t focus_id, aurore::View* keep)
 void ForwardersActivity::load_icons()
 {
     if (!game_icons::wanted()) return;
+    // As the HOME menu shows them: their own icon, whatever picture Activity
+    // has for them.
     std::vector<u64> ids;
     for (const auto& c : this->cells) {
         bool owned = false;
-        c.second->set_icon_game(c.first);
-        if (const int tex = game_icons::texture(c.first, owned)) c.second->set_icon_texture(tex, owned);
-        else if (!game_icons::known(c.first)) ids.push_back(c.first);
+        const u64 id = game_icons::own(c.first);
+        c.second->set_icon_game(id);
+        if (const int tex = game_icons::texture(id, owned)) c.second->set_icon_texture(tex, owned);
+        else if (!game_icons::known(id)) ids.push_back(id);
     }
     if (ids.empty()) return;
     std::weak_ptr<bool> weak = this->alive;
@@ -538,7 +541,7 @@ void ForwardersActivity::load_icons()
         if (weak.expired()) return;
         for (const auto& c : this->cells) {
             bool owned = false;
-            if (const int tex = game_icons::texture(c.first, owned)) c.second->set_icon_texture(tex, owned);
+            if (const int tex = game_icons::texture(game_icons::own(c.first), owned)) c.second->set_icon_texture(tex, owned);
         }
     });
 }

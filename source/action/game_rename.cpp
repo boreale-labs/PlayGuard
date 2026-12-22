@@ -45,24 +45,6 @@ game_names::Names& names()
     return s_names;
 }
 
-bool is_homebrew(uint64_t id)
-{
-    const SyncTitleKind kind = title_names::kind(id);
-    return kind == SyncTitle_Homebrew || kind == SyncTitle_PlayGuard;
-}
-
-// `id` and the titles shown with it, each with its own name ("" none known).
-std::map<uint64_t, std::string> titles_of(const GameStat& game)
-{
-    std::map<uint64_t, std::string> out;
-    for (const uint64_t id : homebrews::groups().members(game.app_id)) out[id] = "";
-    out[game.app_id] = play_data::known_name(game);
-    const auto all = play_data::latest("");
-    for (uint32_t i = 0; all && i < all->count; i++)
-        if (const auto it = out.find(all->games[i].app_id); it != out.end()) it->second = play_data::known_name(all->games[i]);
-    return out;
-}
-
 // The titles' own names, each once whatever its case and spaces.
 std::map<std::string, std::string> own_names(const std::map<uint64_t, std::string>& titles)
 {
@@ -120,6 +102,23 @@ bool change(const GameStat& game, const std::string& name)
     return true;
 }
 }   // namespace
+
+bool is_homebrew(uint64_t id)
+{
+    const SyncTitleKind kind = title_names::kind(id);
+    return kind == SyncTitle_Homebrew || kind == SyncTitle_PlayGuard;
+}
+
+std::map<uint64_t, std::string> titles_of(const GameStat& game)
+{
+    std::map<uint64_t, std::string> out;
+    for (const uint64_t id : homebrews::groups().members(game.app_id)) out[id] = "";
+    out[game.app_id] = play_data::known_name(game);
+    const auto all = play_data::latest("");
+    for (uint32_t i = 0; all && i < all->count; i++)
+        if (const auto it = out.find(all->games[i].app_id); it != out.end()) it->second = play_data::known_name(all->games[i]);
+    return out;
+}
 
 std::string chosen(uint64_t id, const std::string& own)
 {

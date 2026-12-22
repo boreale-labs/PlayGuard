@@ -729,6 +729,10 @@ static void test_guard()
         for (int i = 0; i < (int)ICON_FILES_MAX + 5; i++) many.push_back({ "icon" + std::to_string(100 + i) + ".png", 10 });
         const IconFiles g = usable_icon_files(many);
         CHECK(g.usable.size() == ICON_FILES_MAX && g.beyond == 5 && g.usable.front() == "icon100.png");
+        // Those of a game's name or title ID first, past the limit too.
+        many.push_back({ "Zed Racers.PNG", 10 });
+        const IconFiles h = usable_icon_files(many, { "0100000000010000", "zed racers", "" });
+        CHECK(h.usable.size() == ICON_FILES_MAX && h.beyond == 6 && h.usable[0] == "Zed Racers.PNG" && h.usable[1] == "icon100.png");
         CHECK(usable_icon_files({}).usable.empty() && usable_icon_files({}).skipped() == 0);
         CHECK(icon_file_title("sdmc:/config/playguard/icons/Holiday.PNG") == "Holiday");
         CHECK(icon_file_title("a.b.jpeg") == "a.b" && icon_file_title("/x/noext") == "noext" && icon_file_title("/x/p.jpg.png") == "p.jpg");

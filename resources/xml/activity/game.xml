@@ -2,7 +2,7 @@
 
 <!-- One game of the Activity tab: its icon and name, its last seven days as
      bars, the figures and the play time of each user account. Its name
-     can be changed for PlayGuard's screens, and a homebrew says who plays it:
+     and picture can be changed for PlayGuard's screens, and a homebrew says who plays it:
      choices of PlayGuard's own, the rest is read-only. Filled by
      source/activity/game_activity.cpp. -->
 
@@ -36,6 +36,9 @@
             <aurore:DetailCell id="ga_rename" title="@i18n/playguard/forwarders/action_rename"/>
             <aurore:DetailCell id="ga_restore" title="@i18n/playguard/activity/rename/restore" visibility="gone"/>
             <aurore:Label id="ga_rename_note" text="@i18n/playguard/activity/rename/note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
+            <aurore:DetailCell id="ga_picture" title="@i18n/playguard/activity/picture/change"/>
+            <aurore:DetailCell id="ga_picture_restore" title="@i18n/playguard/activity/picture/restore" visibility="gone"/>
+            <aurore:Label id="ga_picture_note" text="@i18n/playguard/activity/picture/note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
             <aurore:Header title="@i18n/playguard/activity/week" marginTop="24" marginBottom="8"/>
             <PlayDaysView id="ga_days" width="auto" height="auto" marginTop="8" marginBottom="16"/>
             <aurore:Header title="@i18n/playguard/activity/section_game_time" marginTop="8" marginBottom="8"/>

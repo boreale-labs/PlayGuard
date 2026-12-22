@@ -110,52 +110,41 @@ std::string day_word(const forwarders_logic::ShotTime& t, bool caption)
 class Sheet : public aurore::Box
 {
   public:
-    Sheet(const forwarders_logic::Row& forwarder, std::vector<std::string> shots, forwarder_flow::IconFilesFound files,
+    Sheet(Subject what, std::vector<std::string> shots, forwarder_flow::IconFilesFound files,
           std::function<void(const std::string&, int)> on_done)
-        : aurore::Box(aurore::Axis::COLUMN), row(forwarder), done(std::move(on_done)), dropped(std::move(files))
+        : aurore::Box(aurore::Axis::COLUMN), subject(std::move(what)), done(std::move(on_done)), dropped(std::move(files))
     {
-        // Its .nro's own first, then PlayGuard's library (the one its name
-        // suggests first), then the screenshots; the one in use focused.
+        // Its original first, then PlayGuard's library (the one its name
+        // suggests first), then the screenshots and the pictures of the SD
+        // card's icons folder; the one in use focused.
         this->choices.push_back(Choice{});
-        this->suggested = forwarder_library::suggest(forwarder.name, forwarder.nro);
-        const auto               ids = forwarder_library::ids();
-        std::vector<std::string> library(ids.begin(), ids.end());
-        const auto first = std::find(library.begin(), library.end(), this->suggested);
-        if (first != library.end()) std::rotate(library.begin(), first, first + 1);
-        for (const std::string& lib_id : library) {
-            Choice c;
-            c.lib = lib_id;
-            c.shot = forwarder_library::ref_of(lib_id);
-            if (forwarder.custom_icon && c.shot == forwarder.icon) this->focus = this->choices.size();
-            this->choices.push_back(std::move(c));
+        if (this->subject.library) {
+            const auto               ids = forwarder_library::ids();
+            std::vector<std::string> library(ids.begin(), ids.end());
+            const auto first = std::find(library.begin(), library.end(), this->subject.suggested);
+            if (first != library.end()) std::rotate(library.begin(), first, first + 1);
+            for (const std::string& lib_id : library) {
+                Choice c;
+                c.lib = lib_id;
+                c.shot = forwarder_library::ref_of(lib_id);
+                this->add(std::move(c));
+            }
+            this->end_part("playguard/forwarders/icon_library"_i18n);
         }
-        this->album_from = this->choices.size();
+        if (this->subject.pictures_first) this->add_pictures();
         const std::vector<bool> same = forwarders_logic::same_minute(shots);
         for (size_t i = 0; i < shots.size(); i++) {
             Choice c;
             c.shot = shots[i];
             c.seconds = same[i];
-            if (forwarder.custom_icon && c.shot == forwarder.icon) {
-                c.x = forwarder.icon_x;
-                this->focus = this->choices.size();
-            }
-            this->choices.push_back(std::move(c));
+            this->add(std::move(c));
         }
-        // Then the pictures of the SD card's icons folder.
-        this->files_from = this->choices.size();
-        for (const std::string& path : this->dropped.paths) {
-            Choice c;
-            c.shot = path;
-            c.file = true;
-            if (forwarder.custom_icon && c.shot == forwarder.icon) {
-                c.x = forwarder.icon_x;
-                this->focus = this->choices.size();
-            }
-            this->choices.push_back(std::move(c));
-        }
-        // In use: its .nro's own, a library icon, a screenshot or a picture
+        this->end_part("playguard/forwarders/icon_album"_i18n);
+        if (shots.empty()) this->parts.back().notes.push_back("playguard/forwarders/icon_none"_i18n);
+        if (!this->subject.pictures_first) this->add_pictures();
+        // In use: its original, a library icon, a screenshot or a picture
         // (none of these when it is older than the newest thirty, or gone).
-        this->in_use = !forwarder.custom_icon ? 0 : this->focus ? this->focus : this->choices.size();
+        this->in_use = !this->subject.chosen ? 0 : this->focus ? this->focus : this->choices.size();
 
         this->setId("cadran_sheet");
         this->setThemeColor("backgroundColor", "aurore/backdrop");
@@ -242,14 +231,52 @@ class Sheet : public aurore::Box
     }
 
   private:
-    const forwarders_logic::Row row;
+    // A part of the grid: its title, its choices, and what is said under them.
+    struct Part
+    {
+        std::string heading;
+        size_t from = 0, to = 0;
+        std::vector<std::string> notes;
+    };
+
+    void add(Choice c)
+    {
+        if (this->subject.chosen && c.shot == this->subject.picture) {
+            if (c.lib.empty()) c.x = this->subject.x;
+            this->focus = this->choices.size();
+        }
+        this->choices.push_back(std::move(c));
+    }
+
+    // The choices added since the last part, as one.
+    void end_part(const std::string& heading)
+    {
+        this->parts.push_back({ heading, this->parts.empty() ? 0 : this->parts.back().to, this->choices.size(), {} });
+    }
+
+    void add_pictures()
+    {
+        for (const std::string& path : this->dropped.paths) {
+            Choice c;
+            c.shot = path;
+            c.file = true;
+            this->add(std::move(c));
+        }
+        this->end_part("playguard/forwarders/icon_files"_i18n);
+        std::vector<std::string>& notes = this->parts.back().notes;
+        if (this->dropped.paths.empty())
+            notes.push_back(aurore::getStr("playguard/forwarders/icon_files_none", forwarder_flow::icon_files_folder()));
+        if (this->dropped.counted.skipped() > 0)
+            notes.push_back(aurore::getStr("playguard/forwarders/icon_files_skipped", this->dropped.counted.skipped(),
+                                           (int)(forwarders_logic::ICON_FILE_MAX_BYTES >> 20)));
+    }
+
+    const Subject subject;
     std::function<void(const std::string&, int)> done;
     std::vector<Choice> choices;
     size_t focus = 0, in_use = 0;
     forwarder_flow::IconFilesFound dropped;   // the icons folder's pictures, and what was left out
-    size_t album_from = 1;        // the first screenshot's place (after the library)
-    size_t files_from = 1;        // the first picture's place (after the album)
-    std::string suggested;        // the library icon its name suggests ("" none)
+    std::vector<Part> parts;
     Pixels shield;                // the badge drawn over the "after" of a protected one
     std::shared_ptr<bool> alive = std::make_shared<bool>(true);
 
@@ -272,10 +299,10 @@ class Sheet : public aurore::Box
         head->setThemeColor("lineColor", "cadran/line");
         head->setLineBottom(1);
         head->setShrink(0);
-        aurore::Label* name = kit::label("playguard/forwarders/icon_title"_i18n, 22, "cadran/text");
+        aurore::Label* name = kit::label(this->subject.title, 22, "cadran/text");
         name->setSingleLine(true);
         head->addView(name);
-        aurore::Label* sub = kit::label(this->row.name, kit::TEXT_META, "cadran/text2");
+        aurore::Label* sub = kit::label(this->subject.name, kit::TEXT_META, "cadran/text2");
         sub->setSingleLine(true);
         sub->setMarginTop(5);
         head->addView(sub);
@@ -290,8 +317,8 @@ class Sheet : public aurore::Box
         frame->setScrollingBehavior(aurore::ScrollingBehavior::CENTERED);
         auto* column = new aurore::Box(aurore::Axis::COLUMN);
         column->setPadding(GRID_PAD, GRID_PAD, GRID_PAD, GRID_PAD);
-        // Two parts, each its title then its lines of cells: its .nro's own
-        // and the library, then the album (or what to do when it is empty).
+        // Each part, its title then its lines of cells (the original icon in
+        // the first), or what to do when it is empty.
         std::vector<std::vector<size_t>> lines;
         auto part = [this, column, &lines](const std::string& heading, size_t from, size_t to) {
             auto* kicker = new aurore::Label();
@@ -313,21 +340,16 @@ class Sheet : public aurore::Box
                 lines.back().push_back(i);
             }
         };
-        part("playguard/forwarders/icon_library"_i18n, 0, this->album_from);
         auto note = [column](const std::string& text) {
             aurore::Label* l = kit::label(text, kit::TEXT_META, "cadran/text3");
             l->setMargins(8, 0, 0, CELL_PAD);
             l->setMaxWidth(COLUMNS * (TILE + 2 * CELL_PAD));
             column->addView(l);
         };
-        part("playguard/forwarders/icon_album"_i18n, this->album_from, this->files_from);
-        if (this->album_from == this->files_from) note("playguard/forwarders/icon_none"_i18n);
-        part("playguard/forwarders/icon_files"_i18n, this->files_from, this->choices.size());
-        if (this->files_from == this->choices.size())
-            note(aurore::getStr("playguard/forwarders/icon_files_none", forwarder_flow::icon_files_folder()));
-        if (this->dropped.counted.skipped() > 0)
-            note(aurore::getStr("playguard/forwarders/icon_files_skipped", this->dropped.counted.skipped(),
-                                (int)(forwarders_logic::ICON_FILE_MAX_BYTES >> 20)));
+        for (const Part& p : this->parts) {
+            part(p.heading, p.from, p.to);
+            for (const std::string& text : p.notes) note(text);
+        }
         // Up and down: the same column of the line above or below, else its
         // last cell.
         for (size_t l = 0; l < lines.size(); l++) {
@@ -345,13 +367,12 @@ class Sheet : public aurore::Box
         return frame;
     }
 
-    // X: from one part to the next (the library, the album, the pictures),
-    // to the first of it, and back round to the library.
+    // X: from one part to the next, to the first of it, and back round.
     void jump()
     {
-        std::vector<size_t> starts = { 0 };
-        if (this->album_from < this->files_from) starts.push_back(this->album_from);
-        if (this->files_from < this->choices.size()) starts.push_back(this->files_from);
+        std::vector<size_t> starts;
+        for (const Part& p : this->parts)
+            if (p.from < p.to) starts.push_back(p.from);
         size_t part = 0;
         for (size_t i = 0; i < starts.size(); i++)
             if (this->focus >= starts[i]) part = i;
@@ -503,10 +524,10 @@ class Sheet : public aurore::Box
         const Choice& c = this->choices[index];
         if (c.shot.empty()) {
             this->title->setText("playguard/forwarders/icon_own"_i18n);
-            this->when->setText("playguard/forwarders/icon_own_note"_i18n);
+            this->when->setText(this->subject.own_note);
         } else if (!c.lib.empty()) {
             this->title->setText(aurore::getStr("playguard/forwarders/icon_lib/" + c.lib));
-            this->when->setText(c.lib == this->suggested ? "playguard/forwarders/icon_suggested"_i18n
+            this->when->setText(c.lib == this->subject.suggested ? "playguard/forwarders/icon_suggested"_i18n
                                                          : "playguard/forwarders/icon_lib_note"_i18n);
         } else if (c.file) {
             // A picture dropped on the card: its name, then its size once read in full.
@@ -546,7 +567,7 @@ class Sheet : public aurore::Box
             return;
         }
         std::vector<uint8_t> rgba = forwarder_icon::square_rgba(p.rgba.data(), p.w, p.h, c.x, 256);
-        if (this->row.pin && !this->shield.rgba.empty())
+        if (this->subject.badge && !this->shield.rgba.empty())
             forwarder_icon::draw_over(rgba, 256, this->shield.rgba.data(), this->shield.w, this->shield.h);
         show_pixels(this->after, rgba, 256);
     }
@@ -557,8 +578,8 @@ class Sheet : public aurore::Box
         if (c.small.rgba.empty()) return;
         show_pixels(c.image, forwarder_icon::square_rgba(c.small.rgba.data(), c.small.w, c.small.h, c.x, TILE_PX), TILE_PX);
         // What the HOME menu shows now: the one in use, its square where it was.
-        if (index == this->in_use) {
-            const int x = c.shot.empty() || !c.lib.empty() ? forwarders::ICON_X_MIDDLE : this->row.icon_x;
+        if (index == this->in_use && !this->subject.now) {
+            const int x = c.shot.empty() || !c.lib.empty() ? forwarders::ICON_X_MIDDLE : this->subject.x;
             show_pixels(this->now, forwarder_icon::square_rgba(c.small.rgba.data(), c.small.w, c.small.h, x, TILE_PX), TILE_PX);
         }
     }
@@ -584,9 +605,9 @@ class Sheet : public aurore::Box
             ui::error("playguard/forwarders/icon_file_bad"_i18n);
             return;
         }
-        aurore::Logger::debug("Icon picker: {} chosen (square at {})", c.shot.empty() ? "the .nro's own" : c.shot, c.x);
-        const bool same = c.shot.empty() ? !this->row.custom_icon
-                                         : this->row.custom_icon && c.shot == this->row.icon && c.x == this->row.icon_x;
+        aurore::Logger::debug("Icon picker: {} chosen (square at {})", c.shot.empty() ? "the original" : c.shot, c.x);
+        const bool same = c.shot.empty() ? !this->subject.chosen
+                                         : this->subject.chosen && c.shot == this->subject.picture && c.x == this->subject.x;
         std::function<void()> then;
         if (!same) {
             const auto picked = this->done;
@@ -599,21 +620,25 @@ class Sheet : public aurore::Box
         ui::close_sheet(then);
     }
 
-    // Off the UI thread: the .nro's own icon, the library's and the badge,
+    // Off the UI thread: the original icon, the library's and the badge,
     // the games, then each screenshot's thumbnail, each shown as it comes.
     void load()
     {
         std::weak_ptr<bool> weak = this->alive;
-        std::vector<std::string> shots;
-        for (const Choice& c : this->choices) shots.push_back(c.lib.empty() ? c.shot : "");
-        const forwarders_logic::Row r = this->row;
-        const size_t album = this->album_from;
-        const size_t files = this->files_from;
+        std::vector<std::string> shots;   // "" for the original and the library's
+        std::vector<bool>        files;
         std::vector<std::string> library;
-        for (size_t i = 1; i < album; i++) library.push_back(this->choices[i].lib);
-        aurore::async([this, weak, shots, r, album, files, library]() {
-            Pixels own;
-            own.rgba = forwarder_icon::rgba_of(forwarder_flow::own_icon(r), own.w, own.h);
+        for (const Choice& c : this->choices) {
+            shots.push_back(c.lib.empty() ? c.shot : "");
+            files.push_back(c.file);
+            if (!c.lib.empty()) library.push_back(c.lib);   // right after the original
+        }
+        aurore::async([this, weak, shots, files, library, read_own = this->subject.own, read_now = this->subject.now]() {
+            Pixels own, shown;
+            own.rgba = forwarder_icon::rgba_of(read_own(), own.w, own.h);
+            if (read_now) shown.rgba = forwarder_icon::rgba_of(read_now(), shown.w, shown.h);
+            // Its copy gone or damaged: the original is what the screens show.
+            if (read_now && shown.rgba.empty()) shown = own;
             auto icons = std::make_shared<std::vector<Pixels>>();
             for (const std::string& lib_id : library) {
                 Pixels p;
@@ -624,11 +649,13 @@ class Sheet : public aurore::Box
             mark.rgba = forwarder_icon::rgba_of(asset_bytes(forwarder_library::BADGE), mark.w, mark.h);
             // The icons first, whatever caps:a and ns answer (or wait for) below:
             // a cell is never blank because the games are slow to name.
-            aurore::sync([this, weak, own, icons, mark]() {
+            aurore::sync([this, weak, own, shown, icons, mark]() {
                 if (weak.expired()) return;
                 this->shield = mark;
                 this->choices[0].small = own;
                 this->draw_cell(0);
+                if (!shown.rgba.empty())
+                    show_pixels(this->now, forwarder_icon::square_rgba(shown.rgba.data(), shown.w, shown.h, forwarders::ICON_X_MIDDLE, TILE_PX), TILE_PX);
                 for (size_t i = 0; i < icons->size() && i + 1 < this->choices.size(); i++) {
                     this->choices[i + 1].small = (*icons)[i];
                     this->draw_cell(i + 1);
@@ -644,7 +671,7 @@ class Sheet : public aurore::Box
             auto games = std::make_shared<std::vector<std::pair<std::string, bool>>>();
             for (size_t n = 0; n < shots.size(); n++) {
                 const std::string& s = shots[n];
-                const auto it = s.empty() || n >= files ? game_of.end() : game_of.find(forwarders_logic::shot_stamp(s));
+                const auto it = s.empty() || files[n] ? game_of.end() : game_of.find(forwarders_logic::shot_stamp(s));
                 if (it == game_of.end()) {
                     games->push_back({ "", false });
                     continue;
@@ -668,9 +695,10 @@ class Sheet : public aurore::Box
                 }
                 this->select(this->focus);
             });
-            for (size_t i = album; i < shots.size(); i++) {
+            for (size_t i = 0; i < shots.size(); i++) {
                 if (weak.expired()) return;
-                const bool file = i >= files;
+                if (shots[i].empty()) continue;
+                const bool file = files[i];
                 Pixels p = small_of(shots[i], !file);
                 if (file) aurore::Logger::debug("Icon picker: picture {} read as {}x{}", shots[i], p.w, p.h);
                 aurore::sync([this, weak, i, p, file]() {
@@ -734,13 +762,30 @@ class Sheet : public aurore::Box
 
 }   // namespace
 
+void open(Subject subject, std::vector<std::string> shots, const forwarder_flow::IconFilesFound& files,
+          std::function<void(const std::string& picture, int x)> done)
+{
+    aurore::Logger::debug("Icon picker: opened for {} ({} screenshots, {} pictures of the icons folder)", subject.name, shots.size(),
+                          files.paths.size());
+    aurore::Application::pushActivity(new aurore::Activity(new Sheet(std::move(subject), std::move(shots), files, std::move(done))),
+                                    aurore::TransitionAnimation::FADE);
+}
+
 void open(const forwarders_logic::Row& row, std::vector<std::string> shots, const forwarder_flow::IconFilesFound& files,
           std::function<void(const std::string& shot, int x)> done)
 {
-    aurore::Logger::debug("Icon picker: opened for {} ({} screenshots, {} pictures of the icons folder)", row.name, shots.size(),
-                          files.paths.size());
-    aurore::Application::pushActivity(new aurore::Activity(new Sheet(row, std::move(shots), files, std::move(done))),
-                                    aurore::TransitionAnimation::FADE);
+    Subject s;
+    s.name = row.name;
+    s.title = "playguard/forwarders/icon_title"_i18n;
+    s.own_note = "playguard/forwarders/icon_own_note"_i18n;
+    s.chosen = row.custom_icon;
+    s.picture = row.icon;
+    s.x = row.icon_x;
+    s.library = true;
+    s.suggested = forwarder_library::suggest(row.name, row.nro);
+    s.badge = row.pin;
+    s.own = [row]() { return forwarder_flow::own_icon(row); };
+    open(std::move(s), std::move(shots), files, std::move(done));
 }
 
 }   // namespace icon_sheet

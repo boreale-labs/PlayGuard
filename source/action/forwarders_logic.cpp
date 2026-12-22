@@ -450,7 +450,7 @@ bool picture_name(const std::string& name)
 
 }   // namespace
 
-IconFiles usable_icon_files(const std::vector<IconFile>& files)
+IconFiles usable_icon_files(const std::vector<IconFile>& files, const std::vector<std::string>& first)
 {
     IconFiles out;
     std::vector<std::string> names;
@@ -469,6 +469,10 @@ IconFiles usable_icon_files(const std::vector<IconFile>& files)
     std::sort(names.begin(), names.end(), [](const std::string& a, const std::string& b) {
         const std::string la = text::lower_ascii(a), lb = text::lower_ascii(b);
         return la != lb ? la < lb : a < b;
+    });
+    std::stable_partition(names.begin(), names.end(), [&first](const std::string& name) {
+        const std::string title = text::lower_ascii(icon_file_title(name));
+        return std::any_of(first.begin(), first.end(), [&title](const std::string& f) { return text::lower_ascii(f) == title; });
     });
     if (names.size() > ICON_FILES_MAX) {
         out.beyond = (int)(names.size() - ICON_FILES_MAX);

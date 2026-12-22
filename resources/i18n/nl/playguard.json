@@ -452,6 +452,14 @@
             "prompt": "Naam in PlayGuard",
             "restore": "Oorspronkelijke naam herstellen",
             "note": "Alleen PlayGuard toont deze naam. Het HOME-menu, de gegevens van de console en Toegang op afstand houden de oorspronkelijke."
+        },
+        "picture": {
+            "change": "Afbeelding wijzigen",
+            "restore": "Oorspronkelijk pictogram herstellen",
+            "title": "Afbeelding in PlayGuard",
+            "own_note": "Dat van de console",
+            "note": "Alleen PlayGuard toont deze afbeelding. Het HOME-menu, de forwarders en Toegang op afstand houden het oorspronkelijke pictogram.",
+            "save_err": "De afbeelding kon niet op de SD-kaart worden opgeslagen."
         }
     },
     "library": {
@@ -1087,7 +1095,7 @@
         "icon_file_note": "Een afbeelding van de SD-kaart",
         "icon_file_unreadable": "Onleesbaar",
         "icon_file_when": "{} × {} pixels",
-        "icon_file_bad": "Deze afbeelding kan niet worden gelezen: gebruik een JPEG of PNG van hoogstens 4096 pixels per zijde.",
+        "icon_file_bad": "Deze afbeelding kan niet worden gelezen: gebruik een JPEG of PNG van hoogstens 4096 pixels per zijde en 8 megapixels.",
         "icon_title": "Zijn pictogram in het HOME-menu",
         "icon_library": "PlayGuard-pictogrammen",
         "icon_album": "Album",

@@ -452,6 +452,14 @@
             "prompt": "Nome mostrado no PlayGuard",
             "restore": "Repor o nome original",
             "note": "Só o PlayGuard mostra este nome. O menu HOME, os dados da consola e o Acesso remoto mantêm o original."
+        },
+        "picture": {
+            "change": "Mudar a imagem",
+            "restore": "Repor o ícone original",
+            "title": "A sua imagem no PlayGuard",
+            "own_note": "O da consola",
+            "note": "Só o PlayGuard mostra esta imagem. O menu HOME, os forwarders e o Acesso remoto mantêm o ícone original.",
+            "save_err": "Não foi possível guardar a imagem no cartão SD."
         }
     },
     "library": {
@@ -1087,7 +1095,7 @@
         "icon_file_note": "Uma imagem do cartão SD",
         "icon_file_unreadable": "Ilegível",
         "icon_file_when": "{} × {} píxeis",
-        "icon_file_bad": "Não é possível ler esta imagem: use um JPEG ou PNG com no máximo 4096 píxeis de lado.",
+        "icon_file_bad": "Não é possível ler esta imagem: use um JPEG ou PNG com no máximo 4096 píxeis de lado e 8 megapíxeis.",
         "icon_title": "O seu ícone no menu HOME",
         "icon_library": "Ícones do PlayGuard",
         "icon_album": "Álbum",
