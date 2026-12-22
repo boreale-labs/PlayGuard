@@ -25,7 +25,7 @@ on:
       # Given by the release-screens job below: once the screenshots are
       # taken, boreale.dev's capture is made from them (the boreale-shot job).
       release:
-        description: "The release (v1.5.0) the screenshots are for: offers its capture to boreale.dev; empty otherwise"
+        description: "The release (v1.5.0) the screenshots are of, with `all`: taken from its simulator, its capture offered to boreale.dev; empty: main's"
         type: string
         default: ""
 
@@ -296,14 +296,32 @@ jobs:
       # of Playwright goes into the site.
       - name: The screenshots, preview images and tours in each language
         if: env.TAKE_SCREENS == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RELEASE: ${{ inputs.release }}
         run: |
+          # A release's are of the app as published: from the simulator
+          # attached to it (pages.yml), whatever main has since. Just after a
+          # release it may not be there yet: the one just built, then.
+          simulator=build-web/simulator
+          version=$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')
+          if [ -n "$RELEASE" ]; then
+            version=${RELEASE#v}
+            if gh release download "$RELEASE" -R "$REPO" -p playguard-simulator.zip -D "$RUNNER_TEMP/release"; then
+              unzip -q "$RUNNER_TEMP/release/playguard-simulator.zip" -d "$RUNNER_TEMP/release/simulator"
+              simulator="$RUNNER_TEMP/release/simulator"
+            else
+              echo "::warning::$RELEASE has no simulator attached: its screenshots are of the one built from main"
+            fi
+          fi
+          echo "The screenshots: $version, from $simulator" >> "$GITHUB_STEP_SUMMARY"
           npm install --no-save --no-package-lock --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION" \
             || { echo "::warning::playwright@$PLAYWRIGHT_VERSION is not on npm (PyPI has it): its minor's newest npm patch instead"; \
                  npm install --no-save --no-package-lock --no-audit --no-fund "playwright@~${PLAYWRIGHT_VERSION%.*}.0"; }
           npx playwright install chromium
           sudo apt-get install -y -q --no-install-recommends ffmpeg
-          version=$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')
-          SITE_SCREENSHOT_JOBS="$(nproc)" node tools/site_screenshots.mjs build-web/simulator shots "$version"
+          SITE_SCREENSHOT_JOBS="$(nproc)" node tools/site_screenshots.mjs "$simulator" shots "$version"
           node tools/site_social.mjs shots
           TOUR_JOBS="$(nproc)" node tools/render_tour.mjs shots
       # A screenshot of another screen than its name says goes unseen among
@@ -504,7 +522,7 @@ jobs:
   # from being published (pages.yml takes the runs that succeeded).
   boreale-shot:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && inputs.release != '' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.screens == 'all' && inputs.release != '' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-slim
     timeout-minutes: 5
     permissions:

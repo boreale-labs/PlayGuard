@@ -221,7 +221,9 @@ pages; no framework, nothing to install but that.
   repository's English screenshots (`images/screenshots/`, taken for the
   release) and main's in the other languages, then its `release-screens` job
   starts that `all` run, published once it ends; any other build takes main's
-  (its `site` artifact). The release's `all` run then starts *Actions ›
+  (its `site` artifact). The release's `all` run
+  (its `release` input; by hand too, to take a published release's again) takes
+  them from the simulator attached to the release, then starts *Actions ›
   boreale-shot* (`.github/workflows/boreale-shot.yml`, `tools/boreale_shot.py`):
   its English dashboard, 960×540, offered as a pull request on
   boreale-labs/boreale for PlayGuard's card on boreale.dev, which someone looks
