@@ -320,11 +320,11 @@ Il PIN in PlayGuard stesso:
 | *Prima di una modifica* (predefinita) | Tutti possono consultare, solo il genitore modifica |
 | *Per aprire PlayGuard* | Una schermata di blocco all'avvio |
 
-- Una volta inserito, il PIN vale fino alla chiusura di PlayGuard; *Richiedi di nuovo il PIN dopo 5 minuti* (disattivato per impostazione predefinita) lo richiede trascorso quel tempo, e riporta la schermata di blocco di *Per aprire PlayGuard* quando PlayGuard torna in primo piano dopo 5 min o più.
+- Una volta inserito, il PIN vale fino alla chiusura di PlayGuard; *Richiedi di nuovo il PIN dopo 5 minuti* (attivato per impostazione predefinita) lo richiede trascorso quel tempo, e riporta la schermata di blocco di *Per aprire PlayGuard* quando PlayGuard torna in primo piano dopo 5 min o più.
 - Controllato nel livello dei servizi, quindi nessuna modifica lo salta; bloccare di nuovo non lo chiede mai. *Mostra il PIN* lo chiede ogni volta, in ogni modalità e anche subito dopo averlo inserito, e un `config.json` mancante o danneggiato vale come *Prima di una modifica*.
 #### Il PIN mette in pausa il filtro famiglia mentre sei in PlayGuard
 
-- Solo con *Sicurezza › Metti in pausa il filtro famiglia mentre sono in PlayGuard* attivato (disattivato di predefinito: allora inserire il PIN lascia il filtro famiglia com'è, e il tempo passato in PlayGuard conta come tempo di gioco). Attivarlo chiede il PIN.
+- Solo con *Sicurezza › Metti in pausa il filtro famiglia mentre sono in PlayGuard* attivato (attivato per impostazione predefinita; se è disattivato, inserire il PIN lascia il filtro famiglia com'è, e il tempo passato in PlayGuard conta come tempo di gioco). Attivarlo chiede il PIN.
 - Una volta inserito il PIN (la schermata di blocco di *Per aprire PlayGuard*, la prima modifica con *Prima di una modifica*, il ritorno dalla schermata del bambino…), PlayGuard sblocca temporaneamente il filtro famiglia, così il tempo passato al suo interno non viene tolto dal tempo di gioco del bambino; *Aperto da un gioco* sparisce da Oggi.
 - La pillola dell'intestazione dice *Filtro famiglia in pausa*, in verde acqua; toccarla spiega cos'è, con *Riattiva ora* (poi non torna in pausa finché il PIN non viene inserito di nuovo). Oggi mostra la giornata com'è per il bambino, e la tessera di Sicurezza dice *Filtro famiglia in pausa*, senza avvisi.
 - Si riattiva da solo appena si esce da PlayGuard (menu HOME, standby) o lo si chiude, anche dal menu HOME (l'uscita lo aspetta), e mentre è aperta la schermata del bambino o la schermata di blocco. Tornati in PlayGuard con il PIN ancora valido, torna in pausa.
@@ -464,7 +464,7 @@ Su una console senza Internet, *Usa l'orologio della console* è proposto nella 
 
 ### Accesso remoto
 
-*Accesso remoto ›*, una tessera sotto *Strumenti*: un collegamento facoltativo con un broker MQTT e Home Assistant sulla tua rete locale, disattivato per impostazione predefinita ([la guida a Home Assistant](../home-assistant.md), in inglese). Il broker e la sua versione MQTT, il nome della console, cosa fare dei comandi (chiedere sulla console, eseguirli, rifiutarli), se possono cambiare il tempo di gioco (disattivato per impostazione predefinita), il rilevamento di Home Assistant, le informazioni della console stessa (modello, versioni, memoria, batteria, rete, giochi e l'icona di ciascuno; il numero di serie solo con *Pubblica il numero di serie*), i codici QR che installano l'integrazione PlayGuard dal Marketplace e aggiungono la console (una volta installata, la sua versione e la sua versione più recente), lo stato in tempo reale, *Sincronizza ora* e il registro.
+*Accesso remoto ›*, una tessera sotto *Strumenti*: un collegamento facoltativo con un broker MQTT e Home Assistant sulla tua rete locale, disattivato per impostazione predefinita ([la guida a Home Assistant](../home-assistant.md), in inglese). Il broker e la sua versione MQTT, il nome della console, cosa fare dei comandi (chiedere sulla console, eseguirli, rifiutarli), se possono cambiare il tempo di gioco (attivato per impostazione predefinita), il rilevamento di Home Assistant, le informazioni della console stessa (modello, versioni, memoria, batteria, rete, giochi e l'icona di ciascuno; il numero di serie solo con *Pubblica il numero di serie*), i codici QR che installano l'integrazione PlayGuard dal Marketplace e aggiungono la console (una volta installata, la sua versione e la sua versione più recente), lo stato in tempo reale, *Sincronizza ora* e il registro.
 
 ### Moduli facoltativi
 

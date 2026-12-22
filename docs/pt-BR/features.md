@@ -320,11 +320,11 @@ O PIN no próprio PlayGuard:
 | *Antes de alterar* (padrão) | Qualquer pessoa pode olhar, só o responsável muda algo |
 | *Para abrir o PlayGuard* | Uma tela de bloqueio na abertura |
 
-- Depois de digitado, o PIN vale até o PlayGuard fechar; *Pedir o PIN de novo após 5 minutos* (desativado por padrão) pede de novo depois desse tempo, e traz de volta a tela de bloqueio de *Para abrir o PlayGuard* quando o PlayGuard volta depois de 5 min ou mais fora de foco.
+- Depois de digitado, o PIN vale até o PlayGuard fechar; *Pedir o PIN de novo após 5 minutos* (ativado por padrão) pede de novo depois desse tempo, e traz de volta a tela de bloqueio de *Para abrir o PlayGuard* quando o PlayGuard volta depois de 5 min ou mais fora de foco.
 - Verificado na camada de serviço, então nenhuma mudança escapa; bloquear de novo nunca pede o PIN. *Mostrar o PIN* sempre o pede, em todos os modos e mesmo logo depois de ele ter sido digitado, e um `config.json` ausente ou danificado conta como *Antes de alterar*.
 #### O PIN pausa o controle parental enquanto você está no PlayGuard
 
-- Só com *Segurança › Pausar o controle dos pais enquanto estou no PlayGuard* ativado (desativado por padrão: aí digitar o PIN deixa o controle parental como está, e o tempo passado no PlayGuard conta como tempo de jogo). Ativar pede o PIN.
+- Só com *Segurança › Pausar o controle dos pais enquanto estou no PlayGuard* ativado (ativado por padrão; desativado, digitar o PIN deixa o controle parental como está, e o tempo passado no PlayGuard conta como tempo de jogo). Ativar pede o PIN.
 - Depois que o PIN é digitado (a tela de bloqueio de *Para abrir o PlayGuard*, a primeira alteração com *Antes de alterar*, a volta pela tela da criança…), o PlayGuard desbloqueia o controle parental temporariamente, para que o tempo passado nele não seja descontado do tempo de jogo da criança; *Aberto a partir de um jogo* sai de Hoje.
 - A etiqueta do cabeçalho diz *Controle dos pais em pausa*, em verde-azulado; um toque nela explica o que é isso, com *Reativar agora* (e aí não pausa de novo até o PIN ser digitado outra vez). Hoje mostra o dia como ele é para a criança, e o bloco de Segurança diz *Controle dos pais em pausa*, sem alerta.
 - Ele volta a ser ativado sozinho assim que o PlayGuard é deixado (menu HOME, modo de espera) ou fechado, pelo menu HOME também (o fechamento espera por isso), e enquanto a tela da criança ou a tela de bloqueio estiver aberta. De volta ao PlayGuard com o PIN ainda valendo, ele pausa de novo.
@@ -464,7 +464,7 @@ Em um console sem internet, *Usar o relógio do console* é oferecido na caixa d
 
 ### Acesso remoto
 
-*Acesso remoto ›*, um bloco em *Ferramentas* — uma conexão opcional com um broker MQTT e o Home Assistant na sua rede local, desativada por padrão ([o guia do Home Assistant](../home-assistant.md), em inglês). O broker e a versão MQTT dele, o nome do console, o que fazer com as ordens (perguntar no console, executá-las, recusá-las), se elas podem alterar o tempo de jogo (desativado por padrão), a descoberta do Home Assistant, as informações do próprio console (modelo, versões, armazenamento, bateria, rede, jogos e o ícone de cada um; o número de série só com *Publicar o número de série*), QR codes que instalam a integração PlayGuard pelo Marketplace e adicionam o console (depois de instalada, a versão dela e a versão mais nova), o status em tempo real, *Sincronizar agora* e o log.
+*Acesso remoto ›*, um bloco em *Ferramentas* — uma conexão opcional com um broker MQTT e o Home Assistant na sua rede local, desativada por padrão ([o guia do Home Assistant](../home-assistant.md), em inglês). O broker e a versão MQTT dele, o nome do console, o que fazer com as ordens (perguntar no console, executá-las, recusá-las), se elas podem alterar o tempo de jogo (ativado por padrão), a descoberta do Home Assistant, as informações do próprio console (modelo, versões, armazenamento, bateria, rede, jogos e o ícone de cada um; o número de série só com *Publicar o número de série*), QR codes que instalam a integração PlayGuard pelo Marketplace e adicionam o console (depois de instalada, a versão dela e a versão mais nova), o status em tempo real, *Sincronizar agora* e o log.
 
 ### Módulos opcionais
 

@@ -320,11 +320,11 @@ El PIN en el propio PlayGuard:
 | *Antes de un cambio* (predeterminado) | Cualquiera puede mirar, solo el padre o la madre cambia algo |
 | *Para abrir PlayGuard* | Una pantalla de bloqueo al iniciar |
 
-- Una vez introducido, el PIN vale hasta que se cierra PlayGuard; *Volver a pedir el PIN pasados 5 minutos* (desactivado de forma predeterminada) lo vuelve a pedir pasado ese tiempo, y hace que la pantalla de bloqueo de *Para abrir PlayGuard* vuelva a aparecer cuando PlayGuard regresa tras 5 min o más en segundo plano.
+- Una vez introducido, el PIN vale hasta que se cierra PlayGuard; *Volver a pedir el PIN pasados 5 minutos* (activado de forma predeterminada) lo vuelve a pedir pasado ese tiempo, y hace que la pantalla de bloqueo de *Para abrir PlayGuard* vuelva a aparecer cuando PlayGuard regresa tras 5 min o más en segundo plano.
 - Se comprueba en la capa de servicio, así que ningún cambio se lo salta; volver a bloquear nunca lo pide. *Mostrar el PIN* lo pide siempre, en todos los modos e incluso justo después de introducirlo, y un `config.json` que falta o está dañado cuenta como *Antes de un cambio*.
 #### El PIN pone en pausa el control parental mientras estás en PlayGuard
 
-- Solo con *Seguridad › Pausar el control parental mientras estoy en PlayGuard* activado (desactivado por defecto: entonces introducir el PIN deja el control parental como está, y el tiempo pasado en PlayGuard cuenta como tiempo de juego). Activarlo pide el PIN.
+- Solo con *Seguridad › Pausar el control parental mientras estoy en PlayGuard* activado (activado por defecto; desactivado, introducir el PIN deja el control parental como está, y el tiempo pasado en PlayGuard cuenta como tiempo de juego). Activarlo pide el PIN.
 - Una vez introducido el PIN (la pantalla de bloqueo de *Para abrir PlayGuard*, el primer cambio con *Antes de un cambio*, la vuelta desde la pantalla del niño…), PlayGuard desbloquea temporalmente el control parental, para que el tiempo que pasas en él no se descuente del tiempo de juego del niño; *Abierto desde un juego* desaparece de Hoy.
 - La píldora de la cabecera dice *Control parental en pausa*, en turquesa; al tocarla explica qué es, con *Reactivar ahora* (y entonces no vuelve a pausarse hasta que se introduzca de nuevo el PIN). Hoy muestra el día tal como es para el niño, y el mosaico de Seguridad dice *Control parental en pausa*, sin advertencia.
 - Se reactiva solo en cuanto se sale de PlayGuard (menú HOME, modo de reposo) o se cierra, también desde el menú HOME (la salida lo espera), y mientras está abierta la pantalla del niño o la pantalla de bloqueo. De vuelta en PlayGuard con el PIN todavía válido, vuelve a pausarse.
@@ -464,7 +464,7 @@ En una consola sin Internet, *Usar el reloj de la consola* se ofrece en el cuadr
 
 ### Acceso remoto
 
-*Acceso remoto ›*, un mosaico en *Herramientas*: un enlace opcional con un broker MQTT y Home Assistant en tu red local, desactivado de forma predeterminada ([la guía de Home Assistant](../home-assistant.md), en inglés). El broker y su versión de MQTT, el nombre de la consola, qué hacer con las órdenes (preguntar en la consola, ejecutarlas, rechazarlas), si pueden cambiar el temporizador de juego (desactivado de forma predeterminada), el descubrimiento de Home Assistant, la información propia de la consola (modelo, versiones, almacenamiento, batería, red, juegos y el icono de cada uno; el número de serie solo con *Publicar el número de serie*), códigos QR que instalan la integración PlayGuard desde el Marketplace y añaden la consola (una vez instalada, su versión y su versión más reciente), el estado en directo, *Sincronizar ahora* y el registro.
+*Acceso remoto ›*, un mosaico en *Herramientas*: un enlace opcional con un broker MQTT y Home Assistant en tu red local, desactivado de forma predeterminada ([la guía de Home Assistant](../home-assistant.md), en inglés). El broker y su versión de MQTT, el nombre de la consola, qué hacer con las órdenes (preguntar en la consola, ejecutarlas, rechazarlas), si pueden cambiar el temporizador de juego (activado de forma predeterminada), el descubrimiento de Home Assistant, la información propia de la consola (modelo, versiones, almacenamiento, batería, red, juegos y el icono de cada uno; el número de serie solo con *Publicar el número de serie*), códigos QR que instalan la integración PlayGuard desde el Marketplace y añaden la consola (una vez instalada, su versión y su versión más reciente), el estado en directo, *Sincronizar ahora* y el registro.
 
 ### Módulos opcionales
 
