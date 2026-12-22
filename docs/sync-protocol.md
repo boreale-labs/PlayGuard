@@ -34,7 +34,7 @@ tree goes under another prefix.
 |---|---|---|---|
 | `boreale/<id>/availability` | yes | console → | `online` or `offline`. Last will (`offline`), and `offline` published before a clean disconnect. |
 | `boreale/<id>/playguard/state` | yes | console → | The state snapshot (below). |
-| `boreale/<id>/system` | yes | console → | The console itself: versions, model, name, storage, power, network (below). With the state, every `poll_s`. |
+| `boreale/<id>/system` | yes | console → | The console itself: versions, model, name, storage, power, network (below). When it changes, else every 5 minutes, like the state. |
 | `boreale/<id>/notices` | yes | console → | Every Boréale homebrew's shared bell (below): what waits, runs or failed in each. With the state, when it changed, and at each connection. |
 | `boreale/<id>/playguard/games` | yes | console (app) → | The games installed and played, each with its play time in all, and the homebrews as counts only (below), published by PlayGuard after a read of the play log. |
 | `boreale/<id>/icon/<APP_ID>` | yes | console (app; agent: the game played) → | A game's icon: the raw JPEG of its control data, for every game installed or played (below). An empty retained message clears it. |
@@ -263,26 +263,33 @@ with the state. Every unknown value is `null`.
 
 ```json
 {"schema": 1, "ts": 1790990000,
- "versions": {"firmware": "23.0.1", "atmosphere": "1.12.0", "hekate": "6.5.4", "app": "1.2.0", "agent": "1.2.0"},
+ "versions": {"firmware": "23.0.1", "atmosphere": "1.12.0", "hekate": "6.5.4", "app": "1.2.0", "agent": "0.4.0",
+              "agent_build": "0.4.0+2bd4996", "agent_source": "boreale-link", "agent_channel": "release"},
  "hardware": {"model": "oled", "nickname": "Switch de Léa", "region": "eur", "system": "emummc",
               "prodinfo_blanked": true, "serial": null},
  "storage": {"sd": {"free_mb": 21344, "total_mb": 59640}, "nand": {"free_mb": 18470, "total_mb": 26592}},
  "power": {"battery_pct": 87, "charging": true, "charger": "official", "docked": false, "temperature_c": 41},
  "network": {"type": "wifi", "ip": "192.168.1.20", "wifi_bars": 3, "ssid": "Maison"},
  "latest": {"checked": 1792000000, "firmware": "23.0.1", "atmosphere": "1.12.0", "hekate": "6.5.4",
-            "syspatch": "1.6.3.0", "integration": "0.9.0"},
+            "syspatch": "1.6.3.0", "integration": "0.9.0", "agent": "0.4.0"},
  "clock": {"checked": 1792003600, "network_drift_s": -2, "user_drift_s": 0, "server": "pool.ntp.org"},
  "boot_ts": 1790971980}
 ```
 
+- `versions.agent_build`, `agent_source` and `agent_channel` (keys added to
+  schema 1): the agent's full build, whose numbers its version follows
+  (`boreale-link`, or the app that built it before: `playguard`) and where the
+  build comes from (`release`, `main`, `pr` or `commit`). `latest.agent`, its
+  newest release, compares with `versions.agent` only when `agent_source` is
+  `boreale-link`.
 - `latest` and `clock` (only in the agent's document, and only once its
   checks ran: they are on by default, `check_versions` and `check_clock` in
   `sd:/config/boreale/agent.conf` (PlayGuard's *Remote access › Boréale agent*
   writes them, and `ntp_server`; a file that says 0 stays off); absent otherwise; a key added to schema 1):
   what the agent found out of the network, every 12 h and every 2 h.
   `latest` follows `publish_hardware`: `checked` (POSIX) and the newest
-  `firmware` (Nintendo's, from switchbrew), `atmosphere`, `hekate`, `syspatch`
-  and `integration` (this integration's own newest release), each `null`
+  `firmware` (Nintendo's, from switchbrew), `atmosphere`, `hekate`, `syspatch`,
+  `integration` (this integration's own newest release) and `agent`, each `null`
   when it could not be read. `clock` follows `publish_console`: `checked`,
   and how far the console's network and user clocks are from `server`, in
   seconds, to the second (positive: the console is ahead); `null` before the
