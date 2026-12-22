@@ -25,7 +25,7 @@ struct Key
 };
 
 constexpr Key KEYS[] = {
-    // The loading screen's dial (view/loading_dial), drawn as the PIN gate
+    // The loading screen's dial (view/theme_dial), drawn as the PIN gate
     // draws it (core/gate_screen.c): its teal glow, the day's arc, the arc's
     // track, and the rings and minutes' lines, given at full strength (a
     // dark line, on a light background, drawn twice as strong as a light

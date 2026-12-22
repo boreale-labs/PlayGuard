@@ -94,7 +94,6 @@
 #include "util/startup.h"
 #include "util/sync_files.hpp"
 #include "view/cadran_week.hpp"
-#include "view/loading_dial.hpp"
 #include "view/loading_mark.hpp"
 #include "view/made_in_france.hpp"
 #include "view/notice_bell.hpp"
@@ -102,6 +101,7 @@
 #include "view/play_hours.hpp"
 #include "view/pt_ring.hpp"
 #include "view/pt_state_header.hpp"
+#include "view/theme_dial.hpp"
 
 using namespace aurore::literals;
 
@@ -442,7 +442,7 @@ void register_views()
     aurore::Application::registerXMLView("AboutTab",        AboutTab::create);
 
     aurore::Application::registerXMLView("LoadingMark",     LoadingMark::create);
-    aurore::Application::registerXMLView("LoadingDial",     LoadingDial::create);
+    aurore::Application::registerXMLView("LoadingDial",     ThemeDial::create);
     aurore::Application::registerXMLView("LoadingBar",      LoadingBar::create);
     aurore::Application::registerXMLView("CadranIcon",      CadranIcon::create);
     aurore::Application::registerXMLView("CadranDigits",    CadranDigits::create);
