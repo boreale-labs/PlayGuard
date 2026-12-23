@@ -6,7 +6,9 @@
 // X, editing or not, opens the day's picker (the quick values, a duration,
 // no limit). By touch: a day tapped is edited; on the day being edited, a tap
 // on its upper third adds 15 min, on its lower third takes them off (the
-// arrows are there), in between ends the edit. The caller keeps the pending
+// arrows are there), in between ends the edit. Laid on the shore of the
+// "horizon" landscape (Shape::ARCS, activity/shore_rules), each day is an arc
+// over it instead of a column: how far its light has gone is the limit. The caller keeps the pending
 // values and saves them.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
@@ -24,7 +26,11 @@
 class CadranWeekView : public aurore::Box
 {
   public:
-    CadranWeekView();
+    enum class Shape { COLUMNS, ARCS };
+    // The ground the arcs stand on, under the view's top.
+    static constexpr float ARCS_GROUND = 132;
+
+    explicit CadranWeekView(Shape shape = Shape::COLUMNS);
 
     // `days`: the limits as they will be; `live`: as the console has them (a
     // day that differs is drawn as unsaved). 0 = Sunday, laid out Monday first.
@@ -64,8 +70,10 @@ class CadranWeekView : public aurore::Box
 
   private:
     class Column;
+    class Arc;
     struct Col
     {
+        Arc*          arc   = nullptr;   // in place of the bar
         Column*       box   = nullptr;
         CadranIcon*   up    = nullptr;
         CadranDigits* value = nullptr;
@@ -79,6 +87,10 @@ class CadranWeekView : public aurore::Box
         aurore::Label*  bed_time = nullptr;
     };
     Col      cols[7];
+    const Shape shape;
+    aurore::View* make_bar(Col& c);
+    aurore::View* make_arc(Col& c, aurore::View* value);
+    float height() const;
     uint16_t days[7] = {};
     uint16_t live[7] = {};
     uint32_t played[7] = {};
@@ -108,6 +120,7 @@ class CadranWeekView : public aurore::Box
         aurore::Time since = 0;   // when it started (µs); 0: there already
         float      fill_share   = 0;   // the time played, as a share of the bar (0: none drawn)
         float      within_share = 0;   // of it, the part within the limit (a limit gone past)
+        float      played       = 0;   // an arc's: the time played, on the arcs' scale
     };
     BarMove bars[7];
     bool    bars_set = false;   // the first render laid the bars: later ones move them

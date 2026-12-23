@@ -19,18 +19,17 @@
 #include "action/pt_logic.hpp"
 #include "action/sidebar_logic.hpp"
 #include "activity/cadran_child_activity.hpp"
-#include "activity/home_tiles.hpp"
 #include "activity/message_place.hpp"
+#include "activity/shore_parts.hpp"
+#include "activity/shore_rules.hpp"
+#include "activity/shore_week.hpp"
 #include "activity/tab_screen_activity.hpp"
 #include "app.hpp"
-#include "tab/activity_tab.hpp"
 #include "tab/clock_tab.hpp"
-#include "tab/play_timer_tab.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/date.hpp"
 #include "util/klog.hpp"
-#include "view/title_state.hpp"
 
 using namespace aurore::literals;
 
@@ -43,17 +42,16 @@ namespace mosaic = cadran::mosaic;
 namespace scene  = horizon_scene;
 using cadran::horizon::ShoreLine;
 using cadran::horizon::Tone;
+using shore_parts::Actions;
+using shore_parts::OFF;
+using shore_parts::PILL;
+using shore_parts::StateRow;
 using Now = std::shared_ptr<const overview::Reading>;
 
 constexpr int   DAY         = 24 * 60;
 constexpr int   MORNING     = 6 * 60;     // where the line begins with no bedtime set
-constexpr float BAR         = 84;         // HorizonHome's
-constexpr float STATE_TOP   = 84, ACTIONS_TOP = 530, NEXT_TOP = 596;
-constexpr float PILL        = 40;         // a small one
+constexpr float ACTIONS_TOP = 530, NEXT_TOP = 596;
 constexpr float COVER       = 56;
-constexpr float TAB_SIDES   = scene::SIDES - 32;   // its cards, 32 from its edge, under the bar's ends
-constexpr float TAB_SCENE   = 0.16f;      // the landscape behind a tab, whose cards must read
-constexpr float OFF         = 0.45f;      // an action read-only mode refuses
 
 bool shown(const std::string& tab)
 {
@@ -68,16 +66,8 @@ std::string tab_name(const std::string& tab)
 // A cover on the line, a light ring around it; nullptr for a game without one.
 aurore::View* cover(uint64_t app_id)
 {
-    bool owned = false;
-    const int texture = game_icons::texture(app_id, owned);
-    if (!texture) return nullptr;
-    auto* image = new aurore::Image();
-    image->setWidth(aurore::dp(COVER));
-    image->setHeight(aurore::dp(COVER));
-    image->setCornerRadius(aurore::dp(12));
-    image->setScalingType(aurore::ImageScalingType::FIT);
-    image->innerSetImage(texture);
-    image->setFreeTexture(owned);
+    aurore::Image* image = shore_parts::cover(app_id, COVER, 12);
+    if (!image) return nullptr;
     auto* ring = new aurore::Box();
     ring->setCornerRadius(aurore::dp(14));
     ring->setPadding(aurore::dp(2));
@@ -85,129 +75,6 @@ aurore::View* cover(uint64_t app_id)
     ring->addView(image);
     return ring;
 }
-
-// Actions side by side. Where a language or the larger text needs more than the
-// width, first the icons go, then the row's name.
-class Actions : public aurore::Box
-{
-  public:
-    Actions() : aurore::Box(aurore::Axis::ROW)
-    {
-        this->setAlignItems(aurore::AlignItems::CENTER);
-        this->setGap(aurore::dp(GAP));
-    }
-
-    // `view` at the end, never narrower than it needs.
-    void add(aurore::View* view)
-    {
-        view->setShrink(0);
-        this->addView(view);
-    }
-
-    // Empty again.
-    void reset()
-    {
-        this->clearViews();
-        this->optional.clear();
-        this->asked = false;
-        this->alive = std::make_shared<bool>(true);
-    }
-
-    // Left out in this order, the first first.
-    void may_go(std::vector<aurore::View*> views)
-    {
-        if (!views.empty()) this->optional.push_back(std::move(views));
-    }
-
-    void onLayout() override
-    {
-        aurore::Box::onLayout();
-        if (this->optional.empty() || this->asked || !this->over()) return;
-        this->asked = true;
-        // Once its texts are measured: the first pass may be too wide
-        aurore::sync([this, guard = std::weak_ptr<bool>(this->alive)]() {
-            if (guard.expired()) return;
-            this->asked = false;
-            if (this->optional.empty() || !this->over()) return;
-            klog::debug("home", "today: the actions are too wide, one part left out of {}", this->optional.size());
-            for (aurore::View* view : this->optional.front()) view->setVisibility(aurore::Visibility::GONE);
-            this->optional.erase(this->optional.begin());
-        });
-    }
-
-  private:
-    bool over()
-    {
-        float wide = -aurore::dp(GAP);
-        for (aurore::View* view : this->getChildren())
-            if (view->getVisibility() == aurore::Visibility::VISIBLE) wide += view->getWidth() + view->getMarginRight() + aurore::dp(GAP);
-        return this->getWidth() > 0 && wide > this->getWidth() + 1;
-    }
-
-    static constexpr float GAP = 14;
-
-    std::vector<std::vector<aurore::View*>> optional;
-    bool                                    asked = false;
-    std::shared_ptr<bool>                   alive = std::make_shared<bool>(true);
-};
-
-// The parental controls' state: said quietly in order, a way in when it is not.
-class StateRow : public aurore::Box
-{
-  public:
-    explicit StateRow(Now what) : aurore::Box(aurore::Axis::ROW), now(std::move(what))
-    {
-        this->setJustifyContent(aurore::JustifyContent::FLEX_END);
-        this->setAlignItems(aurore::AlignItems::CENTER);
-        this->setHeight(aurore::dp(PILL));   // the same line of text either way
-    }
-
-    // The focus goes to `after` when what had it is gone.
-    void show(aurore::View* after)
-    {
-        const mosaic_home::Status state = home_tiles::status(*this->now);
-        const bool opens = ui::known_paused() || state.tone != Tone::ACCENT;
-        if (state == this->said && opens == this->pressable && !this->getChildren().empty()) return;
-        klog::debug("home", "parental controls now '{}'", state.text);
-        this->said      = state;
-        this->pressable = opens;
-        const bool had_focus = this->isChildFocused();
-        this->clearViews();
-        if (!state.text.empty()) {
-            auto* words = new mosaic::State(opens ? 18 : 20);   // the pill, clear of the largest figure
-            words->set(state.text, state.tone);
-            if (opens) {
-                aurore::Box* pill = mosaic::shortcut("", "", "", PILL);
-                pill->clearViews();
-                pill->setId("home/state");
-                pill->addView(words);
-                pill->registerClickAction([this](aurore::View*) {
-                    this->open();
-                    return true;
-                });
-                this->addView(pill);
-            } else this->addView(words);
-        }
-        if (had_focus && after && after->getDefaultFocus()) aurore::Application::giveFocus(after);
-    }
-
-    // One to know whatever the place: what is set there is not what applies now.
-    bool to_know() const { return ui::known_paused() || this->now->unlocked || app::read_only(); }
-
-  private:
-    void open()
-    {
-        klog::info("home", "the parental controls' state pressed ('{}')", this->said.text);
-        if (ui::known_paused()) TitleState::open(TitleState::Kind::PAUSED);
-        else if (this->now->unlocked) TitleState::open(TitleState::Kind::UNLOCKED);
-        else if (app::read_only()) TitleState::open(TitleState::Kind::READ_ONLY);
-        else ui::open_tab(ui::tab::security);
-    }
-
-    Now                 now;
-    mosaic_home::Status said;
-    bool                pressable = false;
-};
 
 // Today, laid out again each time the place is shown.
 class Today : public std::enable_shared_from_this<Today>
@@ -302,7 +169,7 @@ void Today::make(scene::Canvas& canvas)
 
     // First, for ↑ from the actions to reach it
     this->states = new StateRow(this->now);
-    canvas.put(this->states, STATE_TOP);
+    canvas.put(this->states, shore_parts::STATE_TOP);
     this->head = canvas.headline();
     canvas.house();
     this->line = canvas.shore_line();
@@ -560,41 +427,12 @@ void Today::show_actions()
     if (focused) aurore::Application::giveFocus(this->actions);
 }
 
-// A tab as it is over the sidebar, on the landscape kept faint
-template <class Tab>
-horizon_home::Place tab_place(const std::string& id, const Now& now, const std::function<void(bool)>& on_place)
-{
-    struct Views
-    {
-        StateRow* state = nullptr;
-        Tab*      tab   = nullptr;
-    };
-    const auto views = std::make_shared<Views>();
-    const auto show_state = [views]() {
-        views->state->show(views->tab);
-        ui::set_visible(views->state, views->state->to_know());
-    };
-    return { id, tab_name(id),
-             [views, show_state, now, on_place](scene::Canvas& canvas, scene::Scene& behind) {
-                 on_place(false);
-                 behind.setAlpha(TAB_SCENE);
-                 views->state = new StateRow(now);
-                 views->state->setMargins(aurore::dp(8), aurore::dp(scene::SIDES), 0, aurore::dp(scene::SIDES));
-                 canvas.addView(views->state);
-                 views->tab = new Tab();
-                 views->tab->start_at_top();
-                 views->tab->setGrow(1);
-                 views->tab->setMargins(0, aurore::dp(TAB_SIDES), 0, aurore::dp(TAB_SIDES));
-                 canvas.addView(views->tab);
-                 canvas.setLastFocusedView(views->tab);
-                 show_state();
-             },
-             show_state };   // the tab reads itself again
-}
 }   // namespace
 
-std::string place_of(int position)
+std::string place_of(int position, const std::string& row)
 {
+    // A line of the whole tab: not in the place
+    if (!row.empty() && !(position == ui::tab::play_timer && row == shore_rules::WEEK)) return "";
     switch (position) {
         case ui::tab::home:
         case ui::tab::dashboard: return TODAY;
@@ -606,23 +444,32 @@ std::string place_of(int position)
 
 horizon_home::HorizonHome* make(Now now, Hooks hooks)
 {
-    const auto today = std::make_shared<Today>(now, std::move(hooks.read_again));
+    const auto today_again = hooks.read_again;
+    const auto today       = std::make_shared<Today>(now, std::move(hooks.read_again));
     horizon_home::Setup setup;
     setup.places.push_back({ TODAY, tab_name("dashboard"),
-                             [today, read = std::move(hooks.read), on_place = hooks.on_place](scene::Canvas& canvas, scene::Scene& behind) {
+                             [today, read = std::move(hooks.read), on_place = hooks.on_place](scene::Canvas& canvas, scene::Scene&) {
                                  if (today->home) {   // back from another place, where it may have been changed
                                      read();
                                      on_place(true);
                                  }
-                                 behind.setAlpha(1);
                                  today->make(canvas);
                              },
                              [today]() { today->refresh(); } });
-    if (shown("activity")) setup.places.push_back(tab_place<ActivityTab>("activity", now, hooks.on_place));
-    if (shown("play_timer")) setup.places.push_back(tab_place<PlayTimerTab>("play_timer", now, hooks.on_place));
+    const auto away = [on_place = hooks.on_place]() { on_place(false); };
+    std::function<void(int)> on_day;
+    std::optional<shore_rules::Rules> rules;
+    if (shown("play_timer")) {
+        rules  = shore_rules::make(now, away, today_again);
+        on_day = [today, show = rules->on_day](int day) {
+            if (today->home && today->home->show_place("play_timer")) show(day);
+        };
+    }
+    if (shown("activity")) setup.places.push_back(shore_week::place(now, away, on_day));
+    if (rules) setup.places.push_back(std::move(rules->place));
     auto* home  = new horizon_home::HorizonHome(std::move(setup));
     today->home = home;
-    home->addView(new MessagePlace(*home, scene::SIDES, BAR), 1);   // over the landscape, before the bar
+    home->addView(new MessagePlace(*home, scene::SIDES, scene::BAR), 1);   // over the landscape, before the bar
     home->registerAction("playguard/home/all_settings"_i18n, aurore::BUTTON_START, [](aurore::View*) {
         open_all_tabs();
         return true;
@@ -663,8 +510,7 @@ void open_all_tabs()
         const int position = positions[(size_t)index];
         ui::close_sheet([position]() {
             klog::info("home", "all the tabs: {} chosen", position);
-            if (position == ui::tab::dashboard) TabScreenActivity::open(position);   // all of Today, not the place
-            else ui::open_tab(position);
+            TabScreenActivity::open(position);   // the whole tab, not its place
         });
     };
     mosaic::open_side_sheet("playguard/home/all_settings"_i18n, "", column);
