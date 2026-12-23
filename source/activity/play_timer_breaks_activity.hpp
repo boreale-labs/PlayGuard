@@ -27,7 +27,6 @@ class PlayTimerBreaksActivity : public aurore::Activity
     void pick_interval();
     void pick_pause();
 
-    AURORE_BIND(aurore::Label,      note,     "pb_note");
     AURORE_BIND(aurore::DetailCell, interval, "pb_interval");
     AURORE_BIND(aurore::DetailCell, pause,    "pb_pause");
     AURORE_BIND(aurore::Label,      state,    "pb_state");

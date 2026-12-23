@@ -13,6 +13,7 @@
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "util/perf.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -59,10 +60,15 @@ RestrictionsTab::RestrictionsTab()
     cadran::kit::set_kicker(static_cast<aurore::Label*>(this->getView("rs_kicker")), "playguard/restrictions/section_level"_i18n);
     this->list.apply({ { "rs_age", "calendar" }, { "rs_sns", "user" }, { "rs_comm", "phone" }, { "rs_vr", "eye" },
                        { "rs_org", "flag" }, { "rs_blocked", "list" } });
+    // What each setting does, on ZL or a touch on its mark (boreale-kit's).
+    setting_help::attach(age.getView(), "playguard/help/age");
+    setting_help::attach(comm.getView(), "playguard/help/communication");
+    setting_help::attach(org.getView(), "playguard/help/rating_org");
+    setting_help::attach(blocked.getView(), "playguard/help/blocked_games");
+    setting_help::attach(vr.getView(), "playguard/help/vr");
 
     custom_note->setSingleLine(false);
     note->setSingleLine(false);
-    blocked_note->setSingleLine(false);
 
     blocked->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "restrictions: blocked games list opened (age limit {})", this->age_now);
@@ -411,7 +417,6 @@ void RestrictionsTab::refresh()
                 this->age_now, n, of, counted);
     if (counted) blocked->setDetailText(ui::opens(aurore::getStr("playguard/restrictions/blocked_value", (int)n, (int)of)));
     ui::set_visible(blocked.getView(), counted);
-    ui::set_visible(blocked_note.getView(), counted);
     // Read-only: everything stays in sight, greyed; A says why nothing changes.
     const bool writable = !app::read_only();
     for (aurore::DetailCell* c : { (aurore::DetailCell*)age.getView(), (aurore::DetailCell*)sns.getView(),

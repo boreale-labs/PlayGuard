@@ -23,6 +23,7 @@
 #include "util/paths.hpp"
 #include "util/perf.hpp"
 #include "view/server_card.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -39,14 +40,12 @@ HistoryTab::HistoryTab()
 {
     // The bell's "no backup for 30 days" is fixed here.
     this->mark(backup_save.getView(), { "backup" });
-    backup_note->setSingleLine(false);
     changes->registerClickAction([](aurore::View*) {
         klog::debug("tab", "history: changes list opened ({} entries)", history_flow::count());
         aurore::Application::pushActivity(new HistoryActivity());
         return true;
     });
     // Saving a backup only writes to the SD card: also offered in read-only mode.
-    backup_note->setText(aurore::getStr("playguard/tools/backup_note", paths::backups_dir()));
     backup_save->registerClickAction([this](aurore::View*) {
         klog::info("tab", "history: backup save asked ({} kept, keep setting {})", backup_flow::names().size(),
                    config::get().backup_keep);
@@ -79,8 +78,6 @@ HistoryTab::HistoryTab()
         return true;
     });
 
-    full_note->setSingleLine(false);
-    full_note->setText(aurore::getStr("playguard/full_backup/note", paths::full_backups_dir()));
     full_save->registerClickAction([this](aurore::View*) {
         klog::info("tab", "history: full backup asked");
         full_backup_flow::save_now(this->refresher());
@@ -128,6 +125,9 @@ HistoryTab::HistoryTab()
                        { "hs_backup_keep", "folder" }, { "hs_full_save", "save" }, { "hs_full_restore", "restore" },
                        { "hs_server", "server" }, { "hs_server_backups", "lock" }, { "hs_server_messages", "bell" },
                        { "hs_server_sharing", "eye" } });
+    // What is in each file and where it goes, on ZL or a touch on its mark.
+    setting_help::attach(backup_save.getView(), "playguard/help/settings_backup", "", paths::backups_dir());
+    setting_help::attach(full_save.getView(), "playguard/help/full_backup", "", paths::full_backups_dir());
 }
 
 void HistoryTab::refresh()

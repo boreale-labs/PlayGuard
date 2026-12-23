@@ -84,6 +84,5 @@ class RestrictionsTab : public TabBase
     AURORE_BIND(aurore::BooleanCell, vr,            "rs_vr");
     AURORE_BIND(aurore::DetailCell,  org,           "rs_org");
     AURORE_BIND(aurore::DetailCell,  blocked,       "rs_blocked");
-    AURORE_BIND(aurore::Label,       blocked_note,  "rs_blocked_note");
     AURORE_BIND(aurore::Label,       note,          "rs_note");
 };
