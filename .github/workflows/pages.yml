@@ -131,7 +131,7 @@ jobs:
             echo "main: run $main" >> "$GITHUB_STEP_SUMMARY"
           fi
           # The simulator as the documentation: simulator/ is the latest
-          # release's (main's while no release has one), simulator/dev/ main's,
+          # release's (main's while none opens in Horizon), simulator/dev/ main's,
           # simulator/<tag>/ each release's (the job above), its header naming
           # the release; their list for the simulator's Version
           # (simulator/releases.json, the newest first). main's screenshots
@@ -155,9 +155,15 @@ jobs:
               releases=$(jq -c --arg tag "$tag" '. + [{tag: $tag}]' <<< "$releases")
               echo "simulator/$tag: its release's" >> "$GITHUB_STEP_SUMMARY"
             done
-            # simulator/ itself: the latest release's files, else main's.
+            # simulator/ itself: the latest release's files, else main's. A
+            # release without the look the page opens in (its params.json's
+            # "look", from 1.5.0) leaves main's there, its own in <tag>/.
             src=main-simulator
-            if [ -n "$latest" ]; then src="site/simulator/$latest"; fi
+            if [ -n "$latest" ] && jq -e '.params[]? | select(.name == "look")' "site/simulator/$latest/params.json" > /dev/null 2>&1; then
+              src="site/simulator/$latest"
+            else
+              latest=""
+            fi
             for f in "$src"/*; do
               if [ "$(basename "$f")" != shots ]; then cp -r "$f" site/simulator/; fi
             done

@@ -71,7 +71,7 @@ for (const job of splashOnly ? [] : jobs) {
   console.log(`${job.svg} -> ${job.out}`);
 }
 
-// The splash screens: the simulator's dark ground (web/simulator.css' --bg),
+// The splash screens: a dark ground,
 // the icon and the wordmark in the middle, as PlayGuard's loading screen.
 const sora = readFileSync(join(root, 'library/boreale-site/assets/fonts/sora.woff2')).toString('base64');
 const icon = readFileSync(join(root, 'branding/icon.svg'), 'utf8');

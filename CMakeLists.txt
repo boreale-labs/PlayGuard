@@ -485,8 +485,9 @@ endif ()
 
 # The web simulator's site, ready to serve (web/README.md): the page from
 # web/, PlayGuard and its packaged resources, in <build>/simulator/; from
-# boreale-site, the header's look and menus (boreale.css, boreale.js), their
-# fonts (fonts/) and the sites' marks (marks/).
+# boreale-site, the page's look and its sites' menu (simulator/), the header's
+# menus (boreale.css, boreale.js), their fonts (fonts/), the sites' marks
+# (marks/) and the landscape behind the screen (landscape/).
 if (PLAYGUARD_WEB)
     set(PLAYGUARD_SITE ${CMAKE_BINARY_DIR}/simulator)
     add_custom_target(${PROJECT_NAME}_simulator ALL DEPENDS ${PROJECT_NAME}
@@ -495,7 +496,7 @@ if (PLAYGUARD_WEB)
         COMMAND ${CMAKE_COMMAND} -E copy
                 ${CMAKE_CURRENT_SOURCE_DIR}/web/index.html ${CMAKE_CURRENT_SOURCE_DIR}/web/theme.js ${CMAKE_CURRENT_SOURCE_DIR}/web/sim_logic.js
                 ${CMAKE_CURRENT_SOURCE_DIR}/web/simulator.js
-                ${CMAKE_CURRENT_SOURCE_DIR}/web/simulator.css ${CMAKE_CURRENT_SOURCE_DIR}/web/params.json
+                ${CMAKE_CURRENT_SOURCE_DIR}/web/params.json
                 ${CMAKE_CURRENT_SOURCE_DIR}/web/sw.js ${CMAKE_CURRENT_SOURCE_DIR}/web/manifest.webmanifest ${PROJECT_ICON}
                 ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.js ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.wasm
                 ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.data
@@ -504,6 +505,8 @@ if (PLAYGUARD_WEB)
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/branding/mark.svg ${PLAYGUARD_SITE}/mark.svg
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/assets/marks ${PLAYGUARD_SITE}/marks
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/assets/fonts ${PLAYGUARD_SITE}/fonts
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/assets/landscape ${PLAYGUARD_SITE}/landscape
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/simulator ${PLAYGUARD_SITE}
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/assets/boreale.css
                 ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/assets/boreale.js ${PLAYGUARD_SITE}
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/images/apple-touch-icon.png ${PLAYGUARD_SITE}/apple-touch-icon.png

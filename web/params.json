@@ -5,6 +5,7 @@
   {"name": "lang", "config": "language", "group": "app", "type": "select", "options": ["en-US", "fr", "fr-CA", "de", "es", "es-419", "it", "nl", "pt", "pt-BR", "ru", "ja", "ko", "zh-Hans", "zh-Hant"], "panel": false},
   {"name": "theme", "config": "theme", "group": "app", "type": "select", "options": ["light", "dark"], "panel": false},
   {"name": "tab", "config": "start_tab", "group": "app", "type": "select", "options": ["", "play_timer", "activity", "restrictions", "security", "history", "console", "boreale", "preferences", "about"]},
+  {"name": "look", "config": "look_extra", "extra": "kit/appearance", "default": "horizon", "group": "app", "type": "select", "options": ["horizon", "mosaique", "boreale"]},
   {"name": "keep", "group": "app", "type": "bool", "sticky": true},
   {"name": "rec", "page": true, "group": "app", "type": "text"},
   {"name": "tour", "page": true, "group": "app", "type": "bool"},
@@ -94,6 +95,12 @@
   {"name": "keep_awake_fail", "group": "capture", "type": "bool", "panel": false},
   {"name": "home_block_fail", "group": "capture", "type": "bool", "panel": false},
   {"name": "restart_fail", "group": "capture", "type": "bool", "panel": false}
+ ],
+ "try": [
+  {"id": "more_time", "params": {"accurate": "1", "games_ok": "1", "unpaired": "1", "now": "@17:00", "rec": "w8.a"}},
+  {"id": "child", "params": {"accurate": "1", "games_ok": "1", "unpaired": "1", "now": "@17:00", "rec": "w4.right*5.a"}},
+  {"id": "limit", "params": {"accurate": "1", "games_ok": "1", "unpaired": "1", "now": "@17:00", "restricted": "1"}},
+  {"id": "tour", "params": {"accurate": "1", "games_ok": "1", "unpaired": "1", "now": "@17:00", "tour": "1"}}
  ],
  "presets": [
   {"id": "default", "params": {}},
