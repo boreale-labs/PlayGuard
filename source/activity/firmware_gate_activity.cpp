@@ -82,6 +82,7 @@ void FirmwareGateActivity::choose(fw_gate::Choice choice)
             // Writable now: what start-up skipped in read-only mode.
             pt_flow::relock_if_interrupted();
             pt_flow::offer_extra_time_restore();
+            pt_flow::keep_end_signalled();
         }
     });
 }

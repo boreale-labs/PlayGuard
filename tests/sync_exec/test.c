@@ -509,6 +509,33 @@ static void test_alarm_and_bedtime(void)
     run("play_timer_alarm", "ON", &out);
     CHECK(out.applied && !model.alarm_disabled);
 
+    // Only warning when the time is up: the alarm is all that says so. Not
+    // turned off, nothing unlocked nor written; turned on as ever.
+    reset();
+    CHECK(pt_set_suspends(model.block, false));
+    run("play_timer_alarm", "OFF", &out);
+    CHECK(!out.applied && out.reason == SyncReason_AlarmNeeded && !model.alarm_disabled && model.n_cmds == 0);
+    model.alarm_disabled = true;             // off already (an earlier version): an order repeating it changes nothing
+    run("play_timer_alarm", "OFF", &out);
+    CHECK(out.applied && !out.changed && model.n_cmds == 0);
+    run("play_timer_alarm", "ON", &out);
+    CHECK(out.applied && out.changed && !model.alarm_disabled);
+
+    // No limit and no bedtime: nothing to signal, and the next limit suspends.
+    reset();
+    memset(model.block, 0, sizeof(model.block));
+    model.enabled = false;
+    run("play_timer_alarm", "OFF", &out);
+    CHECK(out.applied && model.alarm_disabled);
+    run("limit_mon", "90", &out);
+    CHECK(out.applied && !pt_warns_only(model.block));
+
+    // The block not read: whether it only warns is unknown, so not turned off.
+    reset();
+    model.fail_command = 145601;
+    run("play_timer_alarm", "OFF", &out);
+    CHECK(!out.applied && out.reason == SyncReason_PctlError && !model.alarm_disabled);
+
     // Bedtime at 21:00 every day; the console reports it.
     reset();
     sync_records_clear(&rec);

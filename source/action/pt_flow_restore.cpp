@@ -101,33 +101,18 @@ static void put_back_by_itself(const pt_logic::ExtraRecord& rec, const PtState& 
     days[wd] = rec.base;
 
     pin_lock::Tightening no_pin;
-    const bool unlock = pt_logic::needs_unlock(pt);
-    if (unlock) {
-        // As in confirm_write: the record first, so that a stop before the
-        // lock below locks again at the next start.
-        if (!set_relock_pending(true)) {
-            config::get().relock_pending = false;   // not on the card: not in memory either
-            aurore::Logger::warning("extra time: not put back, the unlock could not be recorded");
-            if (asked) ui::error("playguard/play_timer/write_err"_i18n, NXM_RC_NOT_SAVED);
-            return;
-        }
-        const Result rc = pctl_unlock_restriction_temporarily();
-        if (R_FAILED(rc)) {
-            settle_failed_unlock();
-            aurore::Logger::warning("extra time: not put back, the unlock failed ({:#x})", (unsigned)rc);
-            if (asked) ui::error("playguard/play_timer/gate/failed"_i18n, rc);
-            return;
-        }
+    bool unlocked = false;
+    const Result opened = own_unlock(pt, &unlocked);
+    if (R_FAILED(opened)) {
+        aurore::Logger::warning("extra time: not put back, the unlock failed ({:#x})", (unsigned)opened);
+        if (asked)
+            ui::error(opened == NXM_RC_NOT_SAVED ? "playguard/play_timer/write_err"_i18n : "playguard/play_timer/gate/failed"_i18n,
+                      opened);
+        return;
     }
     const Result rc = write_days(days, source);
     if (R_SUCCEEDED(rc)) clear();
-    // The unlock was this function's own, never the user's: locked again
-    // whatever the "lock again automatically" preference says.
-    Result relock = 0;
-    if (unlock) {
-        relock = pctl_relock();
-        if (R_SUCCEEDED(relock)) set_relock_pending(false);
-    }
+    const Result relock = own_relock(unlocked);
     const std::string done =
         aurore::getStr("playguard/dashboard/extra_restored", ui::day_name_in_text(wd), ui::fmt_limit(rec.base));
     if (R_FAILED(relock)) {

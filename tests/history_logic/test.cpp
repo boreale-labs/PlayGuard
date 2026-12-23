@@ -24,28 +24,35 @@ static history::Entry entry(const char* kind, std::vector<int> before, std::vect
 static void test_action()
 {
     const history::Entry level = entry("level", { 1 }, { 3 });
-    CHECK(history_logic::undo_action(level, { 3 }, false, false) == Undo::Offer);
-    CHECK(history_logic::undo_action(level, { 1 }, false, false) == Undo::AlreadyBack);
+    CHECK(history_logic::undo_action(level, { 3 }, false, false, false) == Undo::Offer);
+    CHECK(history_logic::undo_action(level, { 1 }, false, false, false) == Undo::AlreadyBack);
     // The console's value unread: still offered.
-    CHECK(history_logic::undo_action(level, {}, false, false) == Undo::Offer);
+    CHECK(history_logic::undo_action(level, {}, false, false, false) == Undo::Offer);
     // Read-only: nothing to offer, but "already back" says more and comes first.
-    CHECK(history_logic::undo_action(level, { 3 }, true, false) == Undo::ReadOnly);
-    CHECK(history_logic::undo_action(level, {}, true, false) == Undo::ReadOnly);
-    CHECK(history_logic::undo_action(level, { 1 }, true, false) == Undo::AlreadyBack);
+    CHECK(history_logic::undo_action(level, { 3 }, true, false, false) == Undo::ReadOnly);
+    CHECK(history_logic::undo_action(level, {}, true, false, false) == Undo::ReadOnly);
+    CHECK(history_logic::undo_action(level, { 1 }, true, false, false) == Undo::AlreadyBack);
 
     // The alarm only in advanced mode; read-only is said first.
     const history::Entry alarm = entry("alarm", { 0 }, { 1 });
-    CHECK(history_logic::undo_action(alarm, { 1 }, false, false) == Undo::NeedsAdvanced);
-    CHECK(history_logic::undo_action(alarm, { 1 }, false, true) == Undo::Offer);
-    CHECK(history_logic::undo_action(alarm, { 1 }, true, false) == Undo::ReadOnly);
-    CHECK(history_logic::undo_action(alarm, { 0 }, false, false) == Undo::AlreadyBack);
+    CHECK(history_logic::undo_action(alarm, { 1 }, false, false, false) == Undo::NeedsAdvanced);
+    CHECK(history_logic::undo_action(alarm, { 1 }, false, true, false) == Undo::Offer);
+    CHECK(history_logic::undo_action(alarm, { 1 }, true, false, false) == Undo::ReadOnly);
+    CHECK(history_logic::undo_action(alarm, { 0 }, false, false, false) == Undo::AlreadyBack);
+
+    // While the console only warns when the time is up: never back off, back on as ever.
+    const history::Entry turned_on = entry("alarm", { 1 }, { 0 });
+    CHECK(history_logic::undo_action(turned_on, { 0 }, false, true, true) == Undo::AlarmStays);
+    CHECK(history_logic::undo_action(turned_on, { 0 }, false, false, true) == Undo::AlarmStays);
+    CHECK(history_logic::undo_action(turned_on, { 0 }, false, true, false) == Undo::Offer);
+    CHECK(history_logic::undo_action(alarm, { 1 }, false, true, true) == Undo::Offer);
 
     const history::Entry limits = entry("limits", std::vector<int>(7, 120), std::vector<int>(7, 60));
-    CHECK(history_logic::undo_action(limits, std::vector<int>(7, 60), false, false) == Undo::Offer);
-    CHECK(history_logic::undo_action(limits, std::vector<int>(7, 120), false, false) == Undo::AlreadyBack);
+    CHECK(history_logic::undo_action(limits, std::vector<int>(7, 60), false, false, false) == Undo::Offer);
+    CHECK(history_logic::undo_action(limits, std::vector<int>(7, 120), false, false, false) == Undo::AlreadyBack);
     std::vector<int> other(7, 120);
     other[3] = 90;                                         // one day differs: not back
-    CHECK(history_logic::undo_action(limits, other, false, false) == Undo::Offer);
+    CHECK(history_logic::undo_action(limits, other, false, false, false) == Undo::Offer);
 }
 
 static void test_changed_since()

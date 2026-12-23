@@ -400,6 +400,16 @@ bool alarm_off(const PtState& pt)
     return pt.fw_supported && pt.enabled_valid && pt.enabled && pt.alarm_disabled_valid && pt.alarm_disabled;
 }
 
+bool alarm_must_stay(const PtState& pt)
+{
+    return pt.fw_supported && pt.valid && pt_warns_only(pt.block);
+}
+
+bool silent_end(const PtState& pt)
+{
+    return alarm_must_stay(pt) && pt.alarm_disabled_valid && pt.alarm_disabled;
+}
+
 NextStop next_stop(int now, int left, const PtBedtime& bed)
 {
     const int start = bed.hour * 60 + bed.minute, end = bed.end_hour * 60 + bed.end_minute;

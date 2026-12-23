@@ -34,7 +34,8 @@ void install();
 // While one lives, the change check lets every change through without the
 // PIN, as it does locking again (read-only mode still refuses them). Only for
 // the few calls of a change that tightens a limit and that nobody chose
-// (pt_flow: extra time put back the next day), made at once on the UI thread,
+// (pt_flow: extra time put back the next day, the alarm turned back on when
+// nothing else says that the time is up), made at once on the UI thread,
 // where every change check runs: no question, no dialog, no wait in between.
 class Tightening
 {

@@ -100,8 +100,10 @@ std::vector<partial_restore::Item> items_of(const backup::Snapshot& s, size_t fo
     if (s.alarm_disabled.has_value()) {
         auto on_off = [](bool disabled) { return disabled ? "playguard/common/off"_i18n : "playguard/common/on"_i18n; };
         const bool advanced = config::get().advanced;
+        const bool stays = *s.alarm_disabled && pt_flow::alarm_must_stay(pt);   // it would turn it off
         add(backup_logic::item::ALARM, "playguard/play_timer/alarm"_i18n, pt.alarm_disabled_valid, on_off(pt.alarm_disabled),
-            on_off(*s.alarm_disabled), advanced, "playguard/backup/not_restored_advanced"_i18n);
+            on_off(*s.alarm_disabled), advanced && !stays,
+            stays ? "playguard/play_timer/alarm_stays_on"_i18n : "playguard/backup/not_restored_advanced"_i18n);
     }
     // The forwarders the backup made that are not on the HOME menu now.
     if (forwarders_missing > 0) {

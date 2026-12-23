@@ -384,7 +384,13 @@ void open(const history::Entry& e, std::function<void()> refresh)
     }
     const std::vector<int> now = current(e.kind);
     using history_logic::Undo;
-    switch (history_logic::undo_action(e, now, app::read_only(), config::get().advanced)) {
+    bool alarm_stays = false;
+    if (e.kind == "alarm") {
+        PtState pt;
+        pctl_play_timer_query(&pt);
+        alarm_stays = pt_flow::alarm_must_stay(pt);
+    }
+    switch (history_logic::undo_action(e, now, app::read_only(), config::get().advanced, alarm_stays)) {
     case Undo::AlreadyBack:
         ui::info(body + "\n\n" + "playguard/history/already_back"_i18n);
         return;
@@ -394,6 +400,9 @@ void open(const history::Entry& e, std::function<void()> refresh)
         return;
     case Undo::NeedsAdvanced:
         ui::info(body + "\n\n" + "playguard/history/needs_advanced"_i18n);
+        return;
+    case Undo::AlarmStays:
+        ui::info(body + "\n\n" + "playguard/play_timer/alarm_stays_on"_i18n);
         return;
     case Undo::Offer:
         break;

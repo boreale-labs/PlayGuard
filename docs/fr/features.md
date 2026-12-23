@@ -269,7 +269,7 @@ En texte plus grand, *Aujourd'hui* tient toujours sur un écran : la ligne au-de
 ### Réglages du temps en plus et Avancé
 
 - **Temps en plus :** les montants proposés (+15/+30/+1 h, +10/+20/+30 min…) et la remise d'office de la limite habituelle après *Arrêter le jeu pour aujourd'hui* (le temps en plus revient toujours sans rien demander). L'une comme l'autre se fait la prochaine fois que PlayGuard est ouvert, à partir du lendemain : tant qu'il n'est pas ouvert, la console garde la limite de ce jour-là.
-- **Avancé ›**, un écran à part : l'interrupteur des actions de débogage et, tant qu'il est activé, l'alarme « temps écoulé » et la pause / reprise du décompte. Le même interrupteur permet à une sauvegarde ou à l'historique de remettre l'alarme.
+- **Avancé ›**, un écran à part : l'interrupteur des actions de débogage et, tant qu'il est activé, l'alarme « temps écoulé » et la pause / reprise du décompte. Le même interrupteur permet à une sauvegarde ou à l'historique de remettre l'alarme. Avec *Quand le temps est écoulé › Avertir seulement*, cette alarme est la seule à signaler la fin du temps : elle n'a pas d'interrupteur et reste activée. PlayGuard l'active quand vous choisissez *Avertir seulement*, et de lui-même s'il la trouve désactivée (il le dit, et l'historique le garde).
 
 ### Limite de la semaine
 
