@@ -552,23 +552,47 @@ def home_links(lang, to_root):
     }
 
 
-def firmware(macro):
-    """A firmware version of library/boreale-link/modules/playguard/core/fw_policy.h ('21.0.0'), as tools/gen_compat.py reads it."""
-    with open(os.path.join(ROOT, "library", "boreale-link", "modules", "playguard", "core", "fw_policy.h"), encoding="utf-8") as f:
-        m = re.search(rf"#define {macro}\s+MAKEHOSVERSION\((\d+),\s*(\d+),\s*(\d+)\)", f.read())
+FW_POLICY = "modules/playguard/core/fw_policy.h"   # in library/boreale-link
+
+
+def fw_policy(tag=None):
+    """boreale-link's fw_policy.h: the one here, or the one the release `tag`
+    was built with (its submodule's commit, fetched when it is not here)."""
+    link = "library/boreale-link"
+    if not tag:
+        with open(os.path.join(ROOT, link, FW_POLICY), encoding="utf-8") as f:
+            return f.read()
+    commit = (git("rev-parse", f"{tag}:{link}") or "").strip()
+    text = commit and git("-C", link, "show", f"{commit}:{FW_POLICY}")
+    if commit and not text:
+        git("-C", link, "fetch", "--quiet", "--depth=1", "origin", commit)
+        text = git("-C", link, "show", f"{commit}:{FW_POLICY}")
+    if not text:   # never main's instead: it would promise what the release does not do
+        raise SystemExit(f"site: {tag}'s library/boreale-link/{FW_POLICY} not found")
+    return text
+
+
+def firmware(macro, tag=None):
+    """A firmware version of fw_policy.h ('21.0.0'), as tools/gen_compat.py reads it: main's, or the release `tag`'s."""
+    m = re.search(rf"#define {macro}\s+MAKEHOSVERSION\((\d+),\s*(\d+),\s*(\d+)\)", fw_policy(tag))
     if not m:
-        raise SystemExit(f"site: {macro} not found in library/boreale-link/modules/playguard/core/fw_policy.h")
+        raise SystemExit(f"site: {macro} not found in {tag or 'main'}'s library/boreale-link/{FW_POLICY}")
     return ".".join(m.groups())
 
 
 def compat_check(t):
     """The compatibility page's check: a firmware typed, what PlayGuard does
-    on it (site.js), from the app's own limits so that it never disagrees."""
-    low, high = firmware("PCTL_FW_MIN_PLAYTIMER"), firmware("PCTL_FW_TESTED_MAX")
+    on it (site.js), from the app's own limits so that it never disagrees:
+    the latest release's, which is what a console runs (main's in docs/dev/).
+    A firmware only main supports is said to come with the next version."""
+    tag = None if DOCSET.prefix == "docs/dev/" else LATEST_TAG
+    low, high = firmware("PCTL_FW_MIN_PLAYTIMER", tag), firmware("PCTL_FW_TESTED_MAX", tag)
+    coming = firmware("PCTL_FW_TESTED_MAX")
     def text(key):
-        return t(key).replace("{{min}}", low).replace("{{max}}", high)
+        return release_text(t, key).replace("{{min}}", low).replace("{{max}}", high)
+    soon = f' data-next="{coming}" data-coming="{text("compat_next")}"' if coming != high else ""
     return (f'<div class="compat-check" hidden data-min="{low}" data-max="{high}" data-full="{text("compat_full")}"'
-            f' data-no-timer="{text("compat_no_timer")}" data-newer="{text("compat_newer")}"'
+            f' data-no-timer="{text("compat_no_timer")}" data-newer="{text("compat_newer")}"{soon}'
             f' data-invalid="{text("compat_invalid")}">'
             f'<p><strong>{t("compat_check")}</strong></p>'
             f'<label for="compat-fw">{t("compat_field")}</label>'
@@ -774,10 +798,11 @@ def markdown_langs():
 
 
 def markdown_doc(page, lang, assets):
-    """docs/<page>.md as published next to its page, for AI assistants: its
-    links absolute, to the site's Markdown, images and pages, else to GitHub."""
+    """docs/<page>.md as published next to its page, of the same version
+    (DOCSET), for AI assistants: its links absolute, to the site's Markdown,
+    images and pages, else to GitHub."""
     source, _ = doc_source(page, lang)
-    with open(os.path.join(ROOT, source), encoding="utf-8") as f:
+    with open(os.path.join(DOCSET.root, source), encoding="utf-8") as f:
         text = back_to_readme(f.read())
     folder = os.path.dirname(source)
 
@@ -794,10 +819,13 @@ def markdown_doc(page, lang, assets):
         elif path in ("README.md", "README.fr.md"):
             url = f"{SITE_URL}{boreale.folder(lang)}{anchor}"
         elif path.startswith("images/"):
-            assets.add(path)
-            url = f"{SITE_URL}assets/{path}"
+            asset = DOCSET.asset(path)
+            if DOCSET.tag:
+                RELEASE_FILES[asset] = os.path.join(DOCSET.root, path)
+            assets.add(asset)
+            url = f"{SITE_URL}assets/{asset}"
         else:
-            url = f"{REPO_URL}/blob/main/{path}{anchor}"
+            url = f"{REPO_URL}/blob/{DOCSET.tag or 'main'}/{path}{anchor}"
         return f"{m.group(1)}{url}{m.group(3)}"
 
     return re.sub(r"(\]\()([^)\s]+)(\))", target, text)
@@ -1082,6 +1110,7 @@ def main():
             source = RELEASE_DOCS if release_serves(name, lang) else DEV_DOCS
             DOCSET = DocSet(source.root, list(DOCS), source.tag, "docs/")
             title, translated, description, content, body = doc_body(t, lang, doc_root, name, assets)
+            text = markdown_doc(name, lang, assets) if lang in md_langs else None
             DOCSET = DEV_DOCS
             index += search_entries(name, t(f"doc_{name}", escape=False), content)
             descriptions[name] = description
@@ -1093,8 +1122,7 @@ def main():
                        structured=doc_data(t, lang, name, shown, description, translated),
                        markdown_url=f"{SITE_URL}{boreale.folder(md_lang)}docs/{name}.md"))
             # The Markdown of each page, in the languages it is written in.
-            if lang in md_langs:
-                text = markdown_doc(name, lang, assets)
+            if text is not None:
                 write(out, f"{base}docs/{name}.md", text)
                 markdown.append(text)
             pages += 1

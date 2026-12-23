@@ -208,13 +208,15 @@
     const order = ([a, b, c]) => a * 10000 + b * 100 + c;
     const min = order(parse(check.dataset.min));
     const max = order(parse(check.dataset.max));
+    // The newest firmware the next version supports, when the release does not.
+    const next = check.dataset.next ? order(parse(check.dataset.next)) : max;
     field.addEventListener('input', () => {
       const v = parse(field.value);
       result.className = 'compat-result';
       if (!field.value.trim()) { result.textContent = ''; return; }
       if (!v.length) { result.textContent = check.dataset.invalid; return; }
       const n = order(v);
-      const [text, kind] = n > max ? [check.dataset.newer, 'warn'] : n < min ? [check.dataset.noTimer, 'warn'] : [check.dataset.full, 'ok'];
+      const [text, kind] = n > next ? [check.dataset.newer, 'warn'] : n > max ? [check.dataset.coming, 'warn'] : n < min ? [check.dataset.noTimer, 'warn'] : [check.dataset.full, 'ok'];
       result.textContent = text;
       result.classList.add(kind);
     });

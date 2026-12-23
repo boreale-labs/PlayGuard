@@ -81,7 +81,9 @@ The real app, against a simulated console, in your browser:
 > [!TIP]
 > Still linked to the companion app? Use *Security › Unlink the companion app*, or its next sync overwrites what you set.
 
-**Compatibility:** tested on firmware 22.0.0, 22.1.0, 22.5.0, 23.0.1 and 23.6.0 (Atmosphère 1.11–1.12); 23.0.0 and 21.x should work, untested; older firmware, everything but the play timer. Details: [compatibility](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme). **No Switch 2.**
+**Compatibility:** ![newest firmware the latest release supports](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Fboreale-labs%2FPlayGuard%2Freleases%2Flatest%2Fdownload%2Fcompat.json&query=%24.fw_tested_max&label=latest%20release%3A%20up%20to%20firmware&color=blue)
+
+Every feature from firmware 21.0.0 up to that one; older firmware, everything but the play timer; a newer one opens read-only until a release supports it. Tested versions, and a check for your console's firmware that also says whether the next version will support it: [compatibility](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme). **No Switch 2.**
 
 **Replacement HOME menu:** [SwitchU](https://github.com/PoloNX/SwitchU) honours PlayGuard's limits from its version 1.4.2 ([details](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme#replacement-home-menus)).
 

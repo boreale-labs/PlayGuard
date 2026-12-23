@@ -60,7 +60,9 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
 - **For a parent in a hurry**: *Locked out?* beside the home page's
   install; a check on the compatibility page (a firmware typed, what
   PlayGuard does on it, from `library/boreale-link/modules/playguard/core/fw_policy.h`'s limits as
-  `tools/gen_compat.py` reads them); a copy button on each block of code; a
+  `tools/gen_compat.py` reads them: the latest release's, out of the commit
+  its tag pins, and a firmware only main supports is said to come with the
+  next version); a copy button on each block of code; a
   page that prints as its text alone (its folded parts open); an icon for an
   iPhone's home screen (`images/apple-touch-icon.png`, from Boréale's brand kit).
 - **The documentation's search**: a box above its pages (`site.js`), over
@@ -78,7 +80,7 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   (schema.org JSON-LD: the application and the questions on the home page,
   each page of the documentation as an article), a preview image in each
   language (the site's title over the console's dashboard), each page of the
-  documentation in Markdown next to it (`docs/<page>.md`, in each language
+  documentation in Markdown next to it (`docs/<page>.md`, of the same version as the page, in each language
   `docs/` has a folder for; Canadian French reads French's), listed in [`llms.txt`](https://llmstxt.org) (`llms-full.txt`: the
   whole documentation in one file), and `robots.txt`, `favicon.ico` and
   `apple-touch-icon.png` when the site is at its domain's root (a custom
