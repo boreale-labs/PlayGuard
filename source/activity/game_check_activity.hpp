@@ -35,6 +35,7 @@
 #include "action/game_check_text.hpp"
 #include "action/game_verify_flow.hpp"
 #include "view/cover_strip.hpp"
+#include "view/typed_box.hpp"
 #include "util/game_cache.hpp"
 
 #include "util/pctl_ops_c.hpp"
@@ -173,7 +174,7 @@ class GameCheckActivity : public aurore::Activity
 
     AURORE_BIND(aurore::Label,  note,   "gc_note");
     AURORE_BIND(aurore::Label,  status, "gc_status");
-    AURORE_BIND(aurore::Box,    list,   "gc_list");
+    AURORE_BIND(TypedBox,       list,   "gc_list");
     AURORE_BIND(aurore::Label,  hint,   "gc_hint");
     AURORE_BIND(aurore::DetailCell, all_games, "gc_all_games");
 };

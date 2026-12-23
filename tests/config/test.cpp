@@ -305,7 +305,7 @@ static void test_preferences()
     CHECK(d.look.effects == "full");
     CHECK(d.support_reminder && d.support_reminded.empty() && d.seen_version.empty());
     CHECK(d.sphaira_entry && look_extra::festive(d.look));   // the seasonal decor is on until turned off
-    CHECK(look_extra::appearance(d.look) == "aurore");       // the app's own look until the user picks the system's
+    CHECK(look_extra::appearance(d.look) == "boreale");      // the app's own look until the user picks the system's
     write_config(R"({"support_reminder": false, "support_reminded": "2026-10-09", "seen_version": "1.1.0"})");
     config::load();
     CHECK(!config::get().support_reminder && config::get().support_reminded == "2026-10-09");

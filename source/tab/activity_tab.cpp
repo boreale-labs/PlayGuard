@@ -443,7 +443,7 @@ void ActivityTab::build_cards()
         c.icon = new WaitingImage();
         c.icon->setWidth(60);
         c.icon->setHeight(60);
-        c.icon->setCornerRadius(cadran::kit::RADIUS_ICON);
+        c.icon->setCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_ICON));
         c.icon->setThemeColor("backgroundColor", "cadran/surf2");
         c.icon->setMarginRight(16);
         c.icon->setScalingType(aurore::ImageScalingType::FIT);

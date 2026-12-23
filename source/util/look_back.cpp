@@ -24,7 +24,7 @@ size_t put(nlohmann::json& config)
     look.extra.erase("kit/appearance");
     look_extra::write(config, look);
     config["festive"]    = festive;
-    config["appearance"] = appearance;
+    config["appearance"] = appearance == "boreale" ? "aurore" : appearance;   // the name those builds know
     return moved;
 }
 

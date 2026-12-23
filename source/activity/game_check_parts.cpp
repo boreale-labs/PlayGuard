@@ -162,7 +162,7 @@ aurore::Box* details_view(const GameFacts& g, GameIssue issue, u32 current_hos, 
     auto block = [box](const std::string& title, const std::string& text) {
         auto* card = new aurore::Box(aurore::Axis::COLUMN);
         card->setThemeColor("backgroundColor", "cadran/surf2");
-        card->setCornerRadius(14);
+        card->setCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_ROW));
         card->setPadding(14, 18, 16, 18);
         card->setMarginTop(14);
         aurore::Label* t = kit::label(cadran::upper(title), 15, "cadran/text3");

@@ -80,7 +80,7 @@ void GamesActivity::onContentAvailable()
     head->setLineBottom(0);
     head->setMargins(16, 60, 0, 60);
     head->setPadding(18, 24, 18, 24);
-    head->setCornerRadius(cadran::kit::RADIUS_CARD);
+    head->setCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_CARD));
     head->setThemeColor("backgroundColor", "cadran/surf");
     head->setThemeColor("borderColor", "cadran/line");
     head->setBorderThickness(1);
@@ -101,6 +101,13 @@ void GamesActivity::onContentAvailable()
             return;
         }
         this->rebuild();
+    });
+    // The letters typed on a keyboard go to the game, in the list as in the grid.
+    list->set_rows([this]() {
+        std::vector<TypedBox::Row> out;
+        for (size_t i = 0; i < this->entries.size() && i < this->rows.size(); i++)
+            out.push_back({ this->entries[i].view, play_data::game_name(*this->rows[i]) });
+        return out;
     });
     ui::set_visible(progress.getView(), false);
     this->rebuild();
@@ -140,14 +147,6 @@ void GamesActivity::set_hints()
         this->pick_period();
         return true;
     });
-#if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-    // The desktop build: the keyboard has no Ⓨ, so the Y key (smoke test). Not in
-    // a browser, where the page presses Ⓨ itself for the Y key (web/README.md).
-    frame->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_Y), [this](aurore::View*) {
-        this->switch_view();
-        return true;
-    });
-#endif
     view_cell->setDetailText(aurore::getStr(std::format("playguard/library/views/{}", this->grid ? 1 : 0)));
     period_cell->setDetailText(period_label(this->period));
     period_caption->setText(period_label(this->period));

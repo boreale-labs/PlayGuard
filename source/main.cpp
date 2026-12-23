@@ -105,6 +105,7 @@
 #include "view/pt_ring.hpp"
 #include "view/pt_state_header.hpp"
 #include "view/theme_dial.hpp"
+#include "view/typed_box.hpp"
 
 using namespace aurore::literals;
 
@@ -432,6 +433,7 @@ void register_views()
 {
     aurore::Application::registerXMLView("ScrollView",      ScrollView::create);
     aurore::Application::registerXMLView("PtStateHeader",   PtStateHeader::create);
+    aurore::Application::registerXMLView("TypedBox",        TypedBox::create);
     aurore::Application::registerXMLView("PtRing",          PtRing::create);
     aurore::Application::registerXMLView("PlayDaysView",    PlayDaysView::create);
     aurore::Application::registerXMLView("PlayHoursView",   PlayHoursView::create);

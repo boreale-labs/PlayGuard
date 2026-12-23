@@ -2991,6 +2991,26 @@ if LIBRARY:
     shot("04_list")
     if listed()[-1] != f"{total} of {total} games (list)":
         fail("Y did not switch to the list: " + repr(listed()))
+    # The letters typed go to the game, however far it is ("Game 100", built with every game), in
+    # the list as in the covers.
+    def typed(text):
+        pause(KEY_BEFORE)
+        for letter in text:
+            _keys.press("space" if letter == " " else letter, 0.02)
+        pause(KEY_AFTER)
+    def on_row(row):
+        if not (focused() or "").startswith(row):
+            fail(f"the letters typed did not go to {row}: {focused()!r}")
+    typed("game 100")
+    on_row("Game 100")
+    shot("05_typed_list")
+    key("y")                   # back to the covers, on the same game
+    time.sleep(1.2)            # past the search under way (a second)
+    typed("game 05")
+    shot("06_typed_covers")
+    time.sleep(1.2)
+    key("y")                   # a cover has no words in the log: the list opens on its game
+    on_row("Game 050")
     finish()
 if MOVED:
     shot("01_moved")           # the teal card above the ring: the four settings, where they are now
