@@ -73,7 +73,17 @@
         "left_of": "restantes de {}",
         "free_played": "jugado hoy · sin límite",
         "left_today": "restantes hoy",
-        "all_settings": "Todos los ajustes"
+        "all_settings": "Todos los ajustes",
+        "week": "Semana",
+        "rules": "Reglas",
+        "week_total": "{} en 7 días",
+        "over_limit": "{} de más",
+        "nothing_that_day": "Ese día no se jugó",
+        "more_games": "+ {} juegos más",
+        "day_limit": "Límite de ese día",
+        "all_activity": "Toda la actividad",
+        "all_rules": "Todas las reglas",
+        "shared_limit": "Un límite para la consola, compartido por todos los jugadores"
     },
     "dashboard": {
         "pc_active": "Activo",
@@ -2109,7 +2119,14 @@
             "until_bed": "antes de dormir",
             "end": "Termina hacia las {}",
             "extra": "Tiempo extra",
-            "no_extra": "Ahora no cuenta ningún límite: no hay nada que ampliar."
+            "no_extra": "Ahora no cuenta ningún límite: no hay nada que ampliar.",
+            "left": "Te quedan",
+            "soon": "Casi se acaba",
+            "over": "Se acabó por hoy",
+            "tomorrow": "¡Hasta mañana!",
+            "bed_now": "Hora de dormir",
+            "good_night": "¡Buenas noches!",
+            "again": "Juegos de nuevo a las {}"
         },
         "dialog": {
             "unlock_short": "El control parental se desbloquea con el PIN guardado durante el cambio y luego se vuelve a bloquear."

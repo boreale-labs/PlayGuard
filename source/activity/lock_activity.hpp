@@ -13,7 +13,8 @@
 class LockActivity : public aurore::Activity
 {
   public:
-    CONTENT_FROM_XML_RES("activity/lock.xml");
+    // activity/lock.xml, or the house by the lake, its windows dark ("horizon").
+    aurore::View* createContentView() override;
 
     // `over`: pushed over the screens already open, which the PIN uncovers.
     explicit LockActivity(bool pushed_over = false) : over(pushed_over) {}
@@ -29,5 +30,5 @@ class LockActivity : public aurore::Activity
 
     void try_unlock();
 
-    AURORE_BIND(aurore::Button, enter, "lock_enter");
+    AURORE_BIND(aurore::View, enter, "lock_enter");
 };

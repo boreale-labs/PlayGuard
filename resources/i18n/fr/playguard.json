@@ -73,7 +73,17 @@
         "left_of": "restantes sur {}",
         "free_played": "joué aujourd'hui · pas de limite",
         "left_today": "restantes aujourd'hui",
-        "all_settings": "Tous les réglages"
+        "all_settings": "Tous les réglages",
+        "week": "Semaine",
+        "rules": "Règles",
+        "week_total": "{} en 7 jours",
+        "over_limit": "{} de trop",
+        "nothing_that_day": "Aucune partie ce jour-là",
+        "more_games": "+ {} autres jeux",
+        "day_limit": "Limite de ce jour",
+        "all_activity": "Toute l'activité",
+        "all_rules": "Toutes les règles",
+        "shared_limit": "Une limite pour la console, partagée par tous les joueurs"
     },
     "dashboard": {
         "pc_active": "Actif",
@@ -2109,7 +2119,14 @@
             "until_bed": "avant le coucher",
             "end": "Fin vers {}",
             "extra": "Temps en plus",
-            "no_extra": "Aucune limite ne compte en ce moment : rien à prolonger."
+            "no_extra": "Aucune limite ne compte en ce moment : rien à prolonger.",
+            "left": "Il te reste",
+            "soon": "Bientôt fini",
+            "over": "C'est fini pour aujourd'hui",
+            "tomorrow": "À demain !",
+            "bed_now": "C'est l'heure du coucher",
+            "good_night": "Bonne nuit !",
+            "again": "Jeux à nouveau à {}"
         },
         "dialog": {
             "unlock_short": "Le contrôle parental est déverrouillé avec le code PIN enregistré le temps de la modification, puis reverrouillé."

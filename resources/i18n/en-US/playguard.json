@@ -73,7 +73,17 @@
         "left_of": "left of {}",
         "free_played": "played today · no limit",
         "left_today": "left today",
-        "all_settings": "All settings"
+        "all_settings": "All settings",
+        "week": "Week",
+        "rules": "Rules",
+        "week_total": "{} in 7 days",
+        "over_limit": "{} over",
+        "nothing_that_day": "Nothing played that day",
+        "more_games": "+ {} more games",
+        "day_limit": "This day's limit",
+        "all_activity": "All activity",
+        "all_rules": "All the rules",
+        "shared_limit": "One limit for the console, shared by all players"
     },
     "dashboard": {
         "pc_active": "Active",
@@ -2109,7 +2119,14 @@
             "until_bed": "until bedtime",
             "end": "Ends around {}",
             "extra": "Extra time",
-            "no_extra": "No limit counts right now: there is nothing to add to."
+            "no_extra": "No limit counts right now: there is nothing to add to.",
+            "left": "You have left",
+            "soon": "Almost over",
+            "over": "That's it for today",
+            "tomorrow": "See you tomorrow!",
+            "bed_now": "Time for bed",
+            "good_night": "Good night!",
+            "again": "Games again at {}"
         },
         "dialog": {
             "unlock_short": "Parental controls are unlocked with the stored PIN for the change, then locked again."

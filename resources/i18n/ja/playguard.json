@@ -73,7 +73,17 @@
         "left_of": "残り（全 {}）",
         "free_played": "今日のプレイ・制限なし",
         "left_today": "今日の残り時間",
-        "all_settings": "すべての設定"
+        "all_settings": "すべての設定",
+        "week": "1週間",
+        "rules": "ルール",
+        "week_total": "7日間で{}",
+        "over_limit": "{}超過",
+        "nothing_that_day": "この日は遊んでいません",
+        "more_games": "ほか{}本",
+        "day_limit": "この日の制限",
+        "all_activity": "すべての記録",
+        "all_rules": "すべてのルール",
+        "shared_limit": "制限は本体に1つで、全員で共有します"
     },
     "dashboard": {
         "pc_active": "有効",
@@ -2109,7 +2119,14 @@
             "until_bed": "就寝時間まで",
             "end": "{}ごろ終了",
             "extra": "時間を追加",
-            "no_extra": "今は制限がかかっていないため、追加するものはありません。"
+            "no_extra": "今は制限がかかっていないため、追加するものはありません。",
+            "left": "のこり",
+            "soon": "もうすぐおわり",
+            "over": "きょうはおしまい",
+            "tomorrow": "またあした！",
+            "bed_now": "ねる時間だよ",
+            "good_night": "おやすみ！",
+            "again": "{}からまた遊べるよ"
         },
         "dialog": {
             "unlock_short": "変更のあいだ、保存済みの暗証番号でみまもり設定を一時解除し、すぐに元に戻します。"

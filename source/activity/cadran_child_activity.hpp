@@ -21,10 +21,13 @@
 #include "util/pctl_ops_c.hpp"
 #include "view/pt_ring.hpp"
 
+class ChildShore;
+
 class CadranChildActivity : public aurore::Activity
 {
   public:
-    CONTENT_FROM_XML_RES("activity/cadran_child.xml");
+    // activity/cadran_child.xml, or the shore of the "horizon" appearance (view/child_shore).
+    aurore::View* createContentView() override;
 
     void onContentAvailable() override;
 
@@ -34,6 +37,8 @@ class CadranChildActivity : public aurore::Activity
     ui::Alive alive = ui::make_alive();   // callbacks that outlive the screen (the extra-time dialogs) check it
     bool was_counting = false;   // the last refresh saw the timer counting (the time up after it: one breath)
 
+    ChildShore* shore = nullptr;   // null with the ring
+    void dress_ring();
     void refresh();
 
     AURORE_BIND(PtRing,       ring,     "child_ring");

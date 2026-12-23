@@ -1,9 +1,9 @@
 // home_shore — PlayGuard's main screen under the "horizon" appearance: a
 // landscape whose shore is the line of the day (boreale-kit's
 // view/horizon_home). Today says the play left, when the games were played and
-// when play stops, with extra time under it; the Activity and Play timer tabs
-// are the places beside it. All the other tabs are a press of + away, each on
-// a screen of its own (activity/tab_screen_activity).
+// when play stops, with extra time under it; the week (activity/shore_week) and
+// the rules (activity/shore_rules) are the places beside it. Every tab is a press
+// of + away, on a screen of its own (activity/tab_screen_activity).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -19,8 +19,9 @@ namespace home_shore
 
 constexpr const char* TODAY = "today";
 
-// The place of a tab (ui::tab): "" when it has none, or is hidden in Preferences.
-std::string place_of(int position);
+// The place of a tab (ui::tab), opened on the line `row`: "" when it has none, when that line
+// is only in the whole tab, or when the tab is hidden in Preferences.
+std::string place_of(int position, const std::string& row);
 
 struct Hooks
 {

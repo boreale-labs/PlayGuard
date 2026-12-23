@@ -102,6 +102,7 @@
 #include "view/cadran_week.hpp"
 #include "view/loading_mark.hpp"
 #include "view/made_in_france.hpp"
+#include "view/horizon_scene.hpp"
 #include "view/notice_bell.hpp"
 #include "view/play_days.hpp"
 #include "view/play_hours.hpp"
@@ -461,6 +462,7 @@ void register_views()
     aurore::Application::registerXMLView("CadranWeekView",  CadranWeekView::create);
 
     NoticeBell::install();   // the bell goes in the header's row at the right
+    horizon_scene::install_headers();
 }
 
 // After the main loop: the play timer locked again if asked, the tasks and

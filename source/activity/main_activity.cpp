@@ -574,8 +574,8 @@ void MainActivity::open_tab(int position, const std::string& row)
     if (this->has_home()) {
         aurore::sync([this, guard = std::weak_ptr<bool>(this->alive), position, row]() {
             if (guard.expired()) return;
-            // All of Today on its own screen when one of its lines is asked for
-            const std::string place = this->shore && ui::on_top(this) && (position != ui::tab::dashboard || row.empty()) ? home_shore::place_of(position) : "";
+            // The whole tab on its own screen when one of its lines is asked for
+            const std::string place = this->shore && ui::on_top(this) ? home_shore::place_of(position, row) : "";
             if (!place.empty()) this->open_place(place, row);
             else if (position != ui::tab::home) TabScreenActivity::open(position, row);
         });

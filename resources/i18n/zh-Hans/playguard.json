@@ -73,7 +73,17 @@
         "left_of": "剩余（共 {}）",
         "free_played": "今日已玩 · 无限制",
         "left_today": "今天剩余",
-        "all_settings": "所有设置"
+        "all_settings": "所有设置",
+        "week": "本周",
+        "rules": "规则",
+        "week_total": "7 天共 {}",
+        "over_limit": "超出 {}",
+        "nothing_that_day": "当天没有游玩",
+        "more_games": "另有 {} 款游戏",
+        "day_limit": "当天的限制",
+        "all_activity": "全部活动",
+        "all_rules": "全部规则",
+        "shared_limit": "主机只有一个限制，由所有玩家共用"
     },
     "dashboard": {
         "pc_active": "已启用",
@@ -2109,7 +2119,14 @@
             "until_bed": "距离就寝时间",
             "end": "约 {} 结束",
             "extra": "加时",
-            "no_extra": "现在没有生效的限制：无需加时。"
+            "no_extra": "现在没有生效的限制：无需加时。",
+            "left": "你还剩",
+            "soon": "快结束了",
+            "over": "今天到此为止",
+            "tomorrow": "明天见！",
+            "bed_now": "该睡觉了",
+            "good_night": "晚安！",
+            "again": "{} 可以再玩"
         },
         "dialog": {
             "unlock_short": "修改期间使用已保存的PIN码暂时解除家长控制，随后立即恢复。"

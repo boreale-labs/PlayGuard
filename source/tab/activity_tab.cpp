@@ -17,6 +17,7 @@
 #include "action/homebrews.hpp"
 #include "action/outside_watch.hpp"
 #include "action/play_data.hpp"
+#include "action/shown_account.hpp"
 #include "activity/game_activity.hpp"
 #include "activity/games_activity.hpp"
 #include "activity/homebrews_activity.hpp"
@@ -40,48 +41,14 @@ constexpr float  SPARK_MAX = 40.0f;
 // The accounts' avatars, in turn (no picture of theirs is read).
 const char* const AVATARS[] = { "cadran/avatar0", "cadran/avatar1", "cadran/avatar2", "cadran/avatar3" };
 
-// Shared by every ActivityTab (Aurore rebuilds the tab each time the
-// sidebar reaches it); the play data itself is play_data's. UI thread only.
-struct
-{
-    int account = -1;                   // index in play_data::accounts(), -1 every account
-    bool account_set = false;           // `account` taken from the config, once per run
-} s_cache;
-
-// The account the tab shows, or nullptr for every account.
-const PlayAccount* chosen_account()
-{
-    const auto& list = play_data::accounts();
-    return s_cache.account >= 0 && s_cache.account < (int)list.size() ? &list[s_cache.account] : nullptr;
-}
-
-std::string account_label(const PlayAccount* a)
-{
-    if (!a) return "playguard/activity/account_all"_i18n;
-    return a->nickname[0] ? std::string(a->nickname) : "?";
-}
-
-// Each account's play_data key, in play_data::accounts() order.
-std::vector<std::string> account_keys()
-{
-    std::vector<std::string> keys;
-    for (const auto& a : play_data::accounts()) keys.push_back(play_data::key_of(&a));
-    return keys;
-}
-
 // What Activity starts on (config's activity_account): the last one shown,
 // every account or one.
 std::string default_label(const std::string& setting)
 {
     if (setting == "last") return "playguard/activity/account_last"_i18n;
     const auto& list = play_data::accounts();
-    const int i = activity_summary::start_account(setting, "", account_keys());
-    return account_label(i >= 0 ? &list[i] : nullptr);
-}
-
-std::shared_ptr<const PlayStats> shown_stats()
-{
-    return play_data::shown(play_data::key_of(chosen_account()));
+    const int i = activity_summary::start_account(setting, "", shown_account::keys());
+    return shown_account::label(i >= 0 ? &list[i] : nullptr);
 }
 
 // Seven bars, oldest first, today last (teal); `values[k]`: k days ago.
@@ -135,9 +102,9 @@ ActivityTab::ActivityTab()
     account_default->registerClickAction([this](aurore::View*) {
         // The last one shown, every account, then each account.
         const auto& accounts = play_data::accounts();
-        const std::vector<std::string> keys = account_keys();
-        std::vector<std::string> labels = { "playguard/activity/account_last"_i18n, account_label(nullptr) };
-        for (const auto& a : accounts) labels.push_back(account_label(&a));
+        const std::vector<std::string> keys = shown_account::keys();
+        std::vector<std::string> labels = { "playguard/activity/account_last"_i18n, shown_account::label(nullptr) };
+        for (const auto& a : accounts) labels.push_back(shown_account::label(&a));
         const std::string& setting = config::get().activity_account;
         const int selected = setting == "last" ? 0 : activity_summary::start_account(setting, "", keys) + 2;
         ui::pick("playguard/activity/account_default"_i18n, labels, selected, [this, keys, selected](int index) {
@@ -149,9 +116,9 @@ ActivityTab::ActivityTab()
         return true;
     });
     games->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "activity: all games opened (period {}, account {})", this->period, s_cache.account);
+        klog::debug("tab", "activity: all games opened (period {}, account {})", this->period, shown_account::index());
         // Every game of the period, as a list or as covers, on its own screen.
-        aurore::Application::pushActivity(new GamesActivity(this->period, s_cache.account));
+        aurore::Application::pushActivity(new GamesActivity(this->period, shown_account::index()));
         return true;
     });
     homebrews->registerClickAction([](aurore::View*) {
@@ -170,13 +137,7 @@ ActivityTab::ActivityTab()
         this->rebuild();
     });
     // The account it starts on, once per run (the sidebar keeps the one chosen).
-    if (!s_cache.account_set) {
-        s_cache.account_set = true;
-        const auto& cfg = config::get();
-        s_cache.account = activity_summary::start_account(cfg.activity_account, cfg.activity_account_last, account_keys());
-        klog::debug("tab", "activity: starts on account {} (setting: {})", s_cache.account,
-                    cfg.activity_account == "last" ? "the last one" : cfg.activity_account.empty() ? "every account" : "one account");
-    }
+    shown_account::start();
     // No account to choose between on a console with one (or none listed).
     ui::set_visible(account_default.getView(), play_data::accounts().size() > 1);
     account_default->setDetailText(default_label(config::get().activity_account));
@@ -196,33 +157,25 @@ ActivityTab::~ActivityTab()
 
 void ActivityTab::show_account(int index)
 {
-    klog::info("tab", "activity: account shown {} -> {}", s_cache.account, index);
-    s_cache.account = index;
-    // The next run starts there, when Activity starts on the last one shown.
-    auto& cfg = config::get();
-    const std::string key = play_data::key_of(chosen_account());
-    if (cfg.activity_account_last != key) {
-        cfg.activity_account_last = key;
-        ui::save_config();
-    }
+    shown_account::choose(index);
     this->rebuild();
-    if (!play_data::fresh(play_data::key_of(chosen_account()), MAX_AGE)) this->fetch(false);
+    if (!play_data::fresh(shown_account::key(), MAX_AGE)) this->fetch(false);
 }
 
 int ActivityTab::shown_account()
 {
-    return chosen_account() ? s_cache.account : -1;
+    return shown_account::index();
 }
 
 std::shared_ptr<const PlayStats> ActivityTab::shown_data()
 {
-    return shown_stats();
+    return shown_account::stats();
 }
 
 void ActivityTab::refresh()
 {
     perf::Timed timed("Activity refresh");   // the diagnostic report's timings
-    klog::verbose("tab", "activity: refresh (period {}, account {}, stale {})", this->period, s_cache.account, this->stale);
+    klog::verbose("tab", "activity: refresh (period {}, account {}, stale {})", this->period, shown_account::index(), this->stale);
     this->list.sync();
     cadran::set_pill("");
     // The period, as All games may have changed it.
@@ -236,7 +189,7 @@ void ActivityTab::refresh()
         this->stale = false;
         aurore::sync(ui::guarded(this->alive, [this]() { this->rebuild(); }));
     }
-    if (play_data::fresh(play_data::key_of(chosen_account()), MAX_AGE)) return;
+    if (play_data::fresh(shown_account::key(), MAX_AGE)) return;
     this->fetch(false);
 }
 
@@ -245,23 +198,23 @@ void ActivityTab::fetch(bool shown)
     // A long log takes a few seconds. What is known stays on screen meanwhile
     // (the last read, this run's or the last run's), so a read of its own is
     // silent; Ⓧ, or nothing to show yet, gets the spinner.
-    const bool nothing = !shown_stats();
+    const bool nothing = !shown_account::stats();
     klog::debug("tab", "activity: read asked (spinner {}, nothing shown yet {})", shown, nothing);
     if (shown) this->spinner = true;
     if (shown || nothing) {
         ui::set_visible(progress.getView(), true);
         ui::set_visible(status, false);
     }
-    play_data::fetch(chosen_account());   // one read per account at a time
+    play_data::fetch(shown_account::get());   // one read per account at a time
 }
 
 void ActivityTab::rebuild()
 {
     perf::Timed timed("Activity rebuild");   // the diagnostic report's timings
-    const PlayAccount* who = chosen_account();
+    const PlayAccount* who = shown_account::get();
     const bool reading = play_data::busy(play_data::key_of(who));
     if (!reading) this->spinner = false;
-    const std::shared_ptr<const PlayStats> data = shown_stats();
+    const std::shared_ptr<const PlayStats> data = shown_account::stats();
     this->kept = data;   // the cards point into it
     // Who plays the homebrews: once one was played, on a console with accounts to choose from.
     const size_t given_to_none = homebrews::without_account();
@@ -510,7 +463,7 @@ void ActivityTab::build_cards()
             if (!data || !g) return true;
             std::vector<unsigned char> bytes;
             if (const auto b = game_icons::bytes(g->app_id)) bytes = *b;
-            aurore::Application::pushActivity(new GameActivity(*g, data, std::move(bytes), play_data::key_of(chosen_account()), this->history));
+            aurore::Application::pushActivity(new GameActivity(*g, data, std::move(bytes), shown_account::key(), this->history));
             return true;
         });
         this->cards.push_back(c);
@@ -751,11 +704,11 @@ void ActivityTab::show_icons()
 void ActivityTab::export_to_sd() const
 {
     // The figures on screen, or the day-by-day history kept on the SD card.
-    const std::shared_ptr<const PlayStats> data = shown_stats();
+    const std::shared_ptr<const PlayStats> data = shown_account::stats();
     klog::debug("tab", "activity: export chooser opened (data {})", data != nullptr);
     // The figures exported are the console's: the archive has its own export.
     const int p = this->period == Year || this->period == History ? (int)AllTime : this->period;
-    const PlayAccount* account = chosen_account();
+    const PlayAccount* account = shown_account::get();
     const std::vector<std::string> kinds = { "playguard/activity/export_figures"_i18n, "playguard/activity/export_daily"_i18n };
     ui::pick("playguard/activity/export_what"_i18n, kinds, 0, [data, p, account](int index) {
         klog::info("tab", "activity: export of the {} chosen (period {})", index == 0 ? "figures" : "daily archive", p);
@@ -802,7 +755,7 @@ void ActivityTab::export_stats(std::shared_ptr<const PlayStats> data, int p, con
         ui::notify("playguard/activity/export_not_ready"_i18n);
         return;
     }
-    const std::string who = account_label(account);
+    const std::string who = shown_account::label(account);
     export_flow::choose("export", "activity", [data, p, who]() {
         const PlayStats& s = *data;
         activity_summary::ExportText text;

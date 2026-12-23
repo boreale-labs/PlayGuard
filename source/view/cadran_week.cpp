@@ -2,6 +2,7 @@
 #include "view/cadran_week.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <format>
 
@@ -28,6 +29,15 @@ constexpr float BED_HEIGHT = 24.0f;   // the bedtimes' line, when shown
 constexpr float BAR_MAX    = 136.0f;
 constexpr float BAR_MIN    = 6.0f;
 constexpr int   STEP       = 15;
+// The arcs: a half circle over the ground, a light at the limit
+constexpr float ARC_RADIUS = 62.0f, ARC_LINE = 9.0f, ARC_LIGHT = 9.0f, ARC_TOP = 30.0f;
+constexpr float ARCS_HEIGHT = CadranWeekView::ARCS_GROUND + 58.0f;   // the day and what is under it
+constexpr int   ARCS_SCALE = 240;                                    // minutes, at least
+
+float dp(float size)
+{
+    return aurore::dp(size);
+}
 }   // namespace
 
 // A day: tells the view when it takes or loses the focus.
@@ -59,13 +69,107 @@ class CadranWeekView::Column : public aurore::Box
     int day;
 };
 
-CadranWeekView::CadranWeekView()
+// A day's limit on the way of its light: from the left, as far as the limit goes on the
+// week's scale; what was played over it, in amber past the limit.
+class CadranWeekView::Arc : public aurore::Box
+{
+  public:
+    Arc() : aurore::Box(aurore::Axis::COLUMN)
+    {
+        this->setWidth(dp((ARC_RADIUS + ARC_LIGHT) * 2));
+        this->setHeight(dp(ARCS_GROUND - ARC_TOP));
+        this->setAlignItems(aurore::AlignItems::CENTER);
+        this->setJustifyContent(aurore::JustifyContent::FLEX_END);
+    }
+
+    float limit = 0, played = 0;   // shares of the scale
+    bool  none = true, changed = false, faint = false;
+
+    void draw(NVGcontext* vg, float x, float y, float width, float height, aurore::Style style, aurore::FrameContext* ctx) override
+    {
+        const bool  light = aurore::Application::getThemeVariant() == aurore::ThemeVariant::LIGHT;
+        const float cx = x + width / 2, ground = y + height, r = dp(ARC_RADIUS);
+        const NVGcolor steel = light ? nvgRGB(255, 255, 255) : ctx->theme["cadran/text"];
+        const NVGcolor ink   = ctx->theme[this->changed ? "cadran/amber_fill" : "cadran/teal_fill"];
+        const auto stroke = [&](float from, float to, NVGcolor color, float shown) {
+            if (to <= from) return;
+            color.a = shown;
+            nvgBeginPath(vg);
+            nvgArc(vg, cx, ground, r, NVG_PI * (1 + from), NVG_PI * (1 + to), NVG_CW);
+            nvgStrokeColor(vg, this->a(color));
+            nvgStrokeWidth(vg, dp(ARC_LINE));
+            nvgStroke(vg);
+        };
+        nvgSave(vg);
+        nvgLineCap(vg, NVG_BUTT);
+        // No limit: the whole way open, faint
+        stroke(this->none ? 0 : this->limit, 1, steel, light ? 0.75f : 0.24f);
+        if (!this->none) {
+            const float within = std::min(this->played, this->limit);
+            stroke(0, within, ink, this->faint ? 0.72f : 1.0f);
+            stroke(within, this->limit, ink, 0.48f);
+            stroke(this->limit, std::min(1.0f, this->played), ctx->theme["cadran/amber_fill"], this->faint ? 0.6f : 1.0f);
+        }
+        nvgRestore(vg);
+        if (!this->none) {
+            const float turned = NVG_PI * (1 + this->limit);
+            nvgBeginPath(vg);
+            nvgCircle(vg, cx + r * std::cos(turned), ground + r * std::sin(turned), dp(ARC_LIGHT));
+            nvgFillColor(vg, this->a(steel));
+            nvgFill(vg);
+            nvgStrokeColor(vg, this->a(light ? ctx->theme["cadran/text"] : ctx->theme["aurore/background"]));
+            nvgStrokeWidth(vg, dp(2));
+            nvgStroke(vg);
+        }
+        aurore::Box::draw(vg, x, y, width, height, style, ctx);
+    }
+};
+
+float CadranWeekView::height() const
+{
+    return this->shape == Shape::ARCS ? dp(ARCS_HEIGHT) : COL_HEIGHT;
+}
+
+aurore::View* CadranWeekView::make_bar(Col& c)
+{
+    c.bar = new aurore::Box();
+    c.bar->setWidth(56);
+    c.bar->setHeight(BAR_MIN);
+    c.bar->setCornerRadius(12);
+    c.bar->setMarginBottom(8);
+    c.bar->setAxis(aurore::Axis::COLUMN);
+    c.bar->setJustifyContent(aurore::JustifyContent::FLEX_END);
+    c.bar->setAlignItems(aurore::AlignItems::STRETCH);
+    c.fill = new aurore::Box(aurore::Axis::COLUMN);
+    c.fill->setCornerRadius(12);
+    c.fill->setHeight(0);
+    c.fill->setJustifyContent(aurore::JustifyContent::FLEX_END);
+    c.fill->setAlignItems(aurore::AlignItems::STRETCH);
+    c.fill->setVisibility(aurore::Visibility::GONE);
+    c.within = new aurore::Box();
+    c.within->setCornerRadius(12);
+    c.within->setHeight(0);
+    c.within->setVisibility(aurore::Visibility::GONE);
+    c.fill->addView(c.within);
+    c.bar->addView(c.fill);
+    return c.bar;
+}
+
+aurore::View* CadranWeekView::make_arc(Col& c, aurore::View* value)
+{
+    c.arc = new Arc();
+    c.arc->addView(value);
+    return c.arc;
+}
+
+CadranWeekView::CadranWeekView(Shape what) : shape(what)
 {
     this->setAxis(aurore::Axis::ROW);
     this->setAlignItems(aurore::AlignItems::FLEX_END);
     this->setJustifyContent(aurore::JustifyContent::SPACE_BETWEEN);
-    this->setHeight(COL_HEIGHT);
+    this->setHeight(this->height());
     this->setFocusable(false);
+    const bool arcs = this->shape == Shape::ARCS;
 
     // The days from the week's first day (Preferences › The week starts on).
     this->first_day = ui::week_first();
@@ -75,10 +179,11 @@ CadranWeekView::CadranWeekView()
         c.box = new Column(this, d);
         c.box->setGrow(1.0f);
         c.box->setWidth(0);
-        c.box->setHeight(COL_HEIGHT);
+        c.box->setHeight(this->height());
         c.box->setAlignItems(aurore::AlignItems::CENTER);
-        c.box->setJustifyContent(aurore::JustifyContent::FLEX_END);
-        c.box->setPadding(10, 6, 8, 6);
+        c.box->setJustifyContent(arcs ? aurore::JustifyContent::FLEX_START : aurore::JustifyContent::FLEX_END);
+        if (arcs) c.box->setPadding(dp(4), 0, 0, 0);
+        else c.box->setPadding(10, 6, 8, 6);
         c.box->setCornerRadius(18);
         c.box->setFocusable(true);
         c.box->setHideHighlightBackground(true);
@@ -104,46 +209,33 @@ CadranWeekView::CadranWeekView()
         c.over->setVisibility(aurore::Visibility::GONE);
         value_row->addView(c.over);
         c.value = new CadranDigits();
-        c.value->setFontSize(20);
+        c.value->setFontSize(arcs ? dp(24) : 20);
         value_row->addView(c.value);
-        c.box->addView(value_row);
-        c.bar = new aurore::Box();
-        c.bar->setWidth(56);
-        c.bar->setHeight(BAR_MIN);
-        c.bar->setCornerRadius(12);
-        c.bar->setMarginBottom(8);
-        c.bar->setAxis(aurore::Axis::COLUMN);
-        c.bar->setJustifyContent(aurore::JustifyContent::FLEX_END);
-        c.bar->setAlignItems(aurore::AlignItems::STRETCH);
-        c.fill = new aurore::Box(aurore::Axis::COLUMN);
-        c.fill->setCornerRadius(12);
-        c.fill->setHeight(0);
-        c.fill->setJustifyContent(aurore::JustifyContent::FLEX_END);
-        c.fill->setAlignItems(aurore::AlignItems::STRETCH);
-        c.fill->setVisibility(aurore::Visibility::GONE);
-        c.within = new aurore::Box();
-        c.within->setCornerRadius(12);
-        c.within->setHeight(0);
-        c.within->setVisibility(aurore::Visibility::GONE);
-        c.fill->addView(c.within);
-        c.bar->addView(c.fill);
-        c.box->addView(c.bar);
+        if (!arcs) c.box->addView(value_row);
+        c.box->addView(arcs ? this->make_arc(c, value_row) : this->make_bar(c));
         c.day = new aurore::Label();
         c.day->setFontSize(16);
         c.day->setSingleLine(true);
-        c.day->setText(ui::day_short(d));
+        c.day->setText(arcs ? ui::day_name(d) : ui::day_short(d));
+        if (arcs) {
+            c.day->setFontSize(dp(19));
+            c.day->setMarginTop(dp(10));
+            c.day->setShrinkToFit(true);
+            c.day->setShrinkToFitMin(15);
+            c.day->setMaxWidthPercentage(94);
+        }
         c.box->addView(c.day);
         c.down = new CadranIcon();
         c.down->setIcon("caret-down");
         c.down->setWidth(22);
         c.down->setHeight(22);
         c.down->setThemeColor("color", "cadran/teal");
-        c.down->setMarginTop(4);
+        c.down->setMarginTop(arcs ? 0 : 4);
         c.box->addView(c.down);
         c.bed = new aurore::Box(aurore::Axis::ROW);
         c.bed->setAlignItems(aurore::AlignItems::CENTER);
         c.bed->setHeight(BED_HEIGHT - 4);
-        c.bed->setMarginTop(4);
+        c.bed->setMarginTop(arcs ? 0 : 4);
         c.bed->setVisibility(aurore::Visibility::GONE);
         CadranIcon* moon = new CadranIcon();
         moon->setIcon("moon");
@@ -296,13 +388,16 @@ void CadranWeekView::show_bedtimes(const std::string texts[7])
 {
     bool any = false;
     for (int d = 0; d < 7; d++) any = any || !texts[d].empty();
-    const float height = COL_HEIGHT + (any ? BED_HEIGHT : 0);
+    // The arcs have the room already, where the arrow is while a day is edited
+    const bool  arcs   = this->shape == Shape::ARCS;
+    const float height = this->height() + (any && !arcs ? BED_HEIGHT : 0);
     this->setHeight(height);
     for (int d = 0; d < 7; d++) {
         Col& c = this->cols[d];
         c.box->setHeight(height);
         c.bed_time->setText(texts[d]);
-        c.bed->setVisibility(any ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
+        const bool room = !arcs || !(this->edit && d == this->focused);
+        c.bed->setVisibility(any && room ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
     }
 }
 
@@ -338,9 +433,10 @@ void CadranWeekView::render()
     this->reorder();
     aurore::Theme theme = aurore::Application::getTheme();
     const int today = ui::today_weekday();
-    uint16_t top = 180;
+    const bool arcs = this->shape == Shape::ARCS;
+    int top = arcs ? ARCS_SCALE : 180;
     for (int d = 0; d < 7; d++)
-        if (this->days[d] != PT_DAY_NOLIMIT) top = std::max(top, this->days[d]);
+        if (this->days[d] != PT_DAY_NOLIMIT) top = std::max<int>(top, this->days[d]);
     float target[7];   // each bar's height asked
     for (int d = 0; d < 7; d++) {
         Col& c = this->cols[d];
@@ -357,6 +453,23 @@ void CadranWeekView::render()
         c.over->setVisibility(over ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
         const float bar = !this->valid || m == PT_DAY_NOLIMIT ? BAR_MIN : std::max(BAR_MIN, BAR_MAX * (float)m / (float)top);
         target[d] = bar;   // laid out below, on its way there
+        c.day->setThemeColor("textColor", d == today ? "cadran/teal" : arcs ? "cadran/text" : "cadran/text3");
+        // The day being edited on the soft teal, its arrows shown.
+        const bool editing = is_focused && this->edit;
+        c.box->setThemeColor("backgroundColor", editing ? "cadran/teal_soft" : is_focused && !arcs ? "cadran/surf2" : "cadran/none");
+        c.up->setVisibility(editing ? aurore::Visibility::VISIBLE : aurore::Visibility::INVISIBLE);
+        c.down->setVisibility(editing ? aurore::Visibility::VISIBLE : arcs ? aurore::Visibility::GONE : aurore::Visibility::INVISIBLE);
+        if (arcs) {
+            if (!c.bed_time->getFullText().empty()) c.bed->setVisibility(editing ? aurore::Visibility::GONE : aurore::Visibility::VISIBLE);
+            c.value->setThemeColor("textColor", changed ? "cadran/amber" : "cadran/text");
+            c.over->setVisibility(aurore::Visibility::GONE);
+            c.arc->none    = !this->valid || m == PT_DAY_NOLIMIT;
+            c.arc->changed = changed;
+            c.arc->faint   = last_week(d);
+            target[d]             = c.arc->none ? 0.0f : (float)m / (float)top;
+            this->bars[d].played  = this->played_ok ? (float)this->played[d] / (float)top : 0.0f;
+            continue;
+        }
         c.bar->setThemeColor("backgroundColor", is_focused ? "cadran/teal_fill" : d == today ? "cadran/bar_today" : "cadran/bar");
         c.bar->setThemeColor("borderColor", "cadran/amber_fill");
         c.bar->setBorderThickness(changed ? 2 : 0);
@@ -387,12 +500,6 @@ void CadranWeekView::render()
             c.within->setVisibility(over ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
         }
         c.fill->setVisibility(fills ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
-        c.day->setThemeColor("textColor", d == today ? "cadran/teal" : "cadran/text3");
-        // The day being edited on the soft teal, its arrows shown.
-        const bool editing = is_focused && this->edit;
-        c.box->setThemeColor("backgroundColor", editing ? "cadran/teal_soft" : is_focused ? "cadran/surf2" : "cadran/none");
-        c.up->setVisibility(editing ? aurore::Visibility::VISIBLE : aurore::Visibility::INVISIBLE);
-        c.down->setVisibility(editing ? aurore::Visibility::VISIBLE : aurore::Visibility::INVISIBLE);
     }
     // The bars whose height changed start moving: one after the other,
     // outward from the focused day, when several do (a copy); at once when
@@ -433,6 +540,11 @@ void CadranWeekView::layout_bars()
         BarMove& b = this->bars[d];
         const float h = this->bar_now(d);
         if (b.since && motion::progress(b.since, BAR_MOVE_US) >= 1.0f) b.since = 0;   // arrived
+        if (c.arc) {
+            c.arc->limit  = h;
+            c.arc->played = b.played;
+            continue;
+        }
         c.bar->setHeight(h);
         if (b.fill_share > 0.0f) c.fill->setHeight(std::max(6.0f, h * b.fill_share));
         c.within->setHeight(h * b.within_share);
@@ -444,7 +556,10 @@ void CadranWeekView::draw(NVGcontext* vg, float x, float y, float width, float h
 {
     bool on_the_move = false;
     for (const BarMove& b : this->bars) on_the_move = on_the_move || b.since != 0;
-    if (on_the_move) this->layout_bars();
+    if (on_the_move) {
+        this->layout_bars();
+        if (this->shape == Shape::ARCS) aurore::Application::requestRedraw();   // no height changes to ask for it
+    }
     aurore::Box::draw(vg, x, y, width, height, style, ctx);
 }
 

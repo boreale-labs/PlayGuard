@@ -73,7 +73,17 @@
         "left_of": "over van {}",
         "free_played": "vandaag gespeeld · geen limiet",
         "left_today": "over vandaag",
-        "all_settings": "Alle instellingen"
+        "all_settings": "Alle instellingen",
+        "week": "Week",
+        "rules": "Regels",
+        "week_total": "{} in 7 dagen",
+        "over_limit": "{} te veel",
+        "nothing_that_day": "Niet gespeeld die dag",
+        "more_games": "+ {} andere games",
+        "day_limit": "Limiet van die dag",
+        "all_activity": "Alle activiteit",
+        "all_rules": "Alle regels",
+        "shared_limit": "Eén limiet voor de console, gedeeld door alle spelers"
     },
     "dashboard": {
         "pc_active": "Actief",
@@ -2109,7 +2119,14 @@
             "until_bed": "tot bedtijd",
             "end": "Eindigt rond {}",
             "extra": "Extra tijd",
-            "no_extra": "Er telt nu geen limiet: er valt niets te verlengen."
+            "no_extra": "Er telt nu geen limiet: er valt niets te verlengen.",
+            "left": "Je hebt nog",
+            "soon": "Bijna voorbij",
+            "over": "Klaar voor vandaag",
+            "tomorrow": "Tot morgen!",
+            "bed_now": "Bedtijd",
+            "good_night": "Welterusten!",
+            "again": "Weer spelen om {}"
         },
         "dialog": {
             "unlock_short": "Ouderlijk toezicht wordt voor de wijziging ontgrendeld met de opgeslagen pincode en daarna weer vergrendeld."
