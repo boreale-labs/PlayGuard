@@ -18,8 +18,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // copied by its tools/sync_branding.py): branding/icon.svg and mark.svg,
 // icon.jpg (the NRO icon), the loading screen's wordmarks
 // (resources/img/wordmark*.png), images/apple-touch-icon.png, icon-192.png and
-// icon-512.png (maskable: the logo inside the middle 80 % Android may crop to),
-// and the README's .github/readme/banner.png.
+// icon-512.png (maskable: the logo inside the middle 80 % Android may crop to).
+// The README's banners (.github/readme/banner-dark.webp, banner-light.webp) come
+// from boreale-site's tools/readme_banner.py.
 const jobs = [
   { svg: 'branding/store-icon.svg', out: 'images/store/icon.png',   w: 256, h: 150, type: 'png' },
   { svg: 'branding/banner.svg',     out: 'images/store/banner.png', w: 848, h: 208, type: 'png' },
