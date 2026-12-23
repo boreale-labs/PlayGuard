@@ -38,6 +38,47 @@ static void write_config(const std::string& text)
     std::remove(paths::state_file().c_str());
 }
 
+/** The look: Horizon for a new install; an update keeps what it had, and is asked once. */
+static void test_first_look(const std::string& written_by_1_4_0)
+{
+    using look_extra::Ask;
+    // A new install that chose nothing yet is asked again at its next start.
+    std::remove(paths::config_file().c_str());
+    config::load();
+    CHECK(save_config());
+    config::load();
+    CHECK(look_extra::appearance(config::get().look) == "horizon" && look_extra::ask(config::get().look) == Ask::FIRST);
+    look_extra::set_asked(config::get().look);
+    CHECK(save_config());
+    config::load();
+    CHECK(look_extra::appearance(config::get().look) == "horizon" && look_extra::ask(config::get().look) == Ask::NO);
+
+    // The settings 1.4.0 wrote: its look and its colours, until the question is answered.
+    CHECK(!written_by_1_4_0.empty());
+    write_config(written_by_1_4_0);
+    config::load();
+    CHECK(config::loaded() == config::Loaded::Read && config::get().seen_version == "1.4.0");
+    CHECK(look_extra::appearance(config::get().look) == "boreale" && config::get().look.theme_file.empty());
+    CHECK(look_extra::ask(config::get().look) == Ask::UPGRADE);
+    CHECK(save_config());   // saved for another reason: still asked, nothing changed
+    config::load();
+    CHECK(look_extra::appearance(config::get().look) == "boreale" && config::get().look.theme_file.empty());
+    CHECK(look_extra::ask(config::get().look) == Ask::UPGRADE);
+    look_extra::set_asked(config::get().look);   // passed: the look kept, not asked again
+    CHECK(save_config());
+    config::load();
+    CHECK(look_extra::appearance(config::get().look) == "boreale" && config::get().look.theme_file.empty());
+    CHECK(look_extra::ask(config::get().look) == Ask::NO);
+
+    // A look chosen already (a test build of the next version): kept, not asked.
+    for (const char* look : { "boreale", "mosaique", "horizon", "native" }) {
+        write_config(std::string(R"({"theme_file": "@res/themes/aurora/theme.theme", "look_extra": {"schema": 1, "values": {"kit/appearance": ")") + look + "\"}}}");
+        config::load();
+        CHECK(look_extra::appearance(config::get().look) == look && look_extra::ask(config::get().look) == Ask::NO);
+        CHECK(config::get().look.theme_file == "@res/themes/aurora/theme.theme");
+    }
+}
+
 static void test_defaults()
 {
     std::remove(paths::config_file().c_str());
@@ -51,12 +92,15 @@ static void test_defaults()
 
     CHECK(config::loaded() == config::Loaded::Missing);   // a first run: nothing to tell
     CHECK(c.screens_seen == config::SCREENS_LAYOUT);       // nothing moved for it: no "settings have moved" card
+    CHECK(look_extra::appearance(c.look) == "horizon" && c.look.theme_file.empty());   // the look of a new install, its own colours
+    CHECK(look_extra::ask(c.look) == look_extra::Ask::FIRST);   // and the first start asks for one
     for (const char* bad : { "", "not json", "[1, 2]", "42", "{\"language\": " }) {
         write_config(bad);
         config::get().dev_mode = true;
         config::load();
         CHECK(!config::get().dev_mode && config::get().look.language == "system");
         CHECK(config::loaded() == config::Loaded::PutAside);
+        CHECK(look_extra::appearance(config::get().look) == "horizon" && look_extra::ask(config::get().look) == look_extra::Ask::FIRST);
     }
     std::remove(paths::config_file().c_str());
     std::remove((paths::config_file() + ".bad").c_str());
@@ -305,7 +349,7 @@ static void test_preferences()
     CHECK(d.look.effects == "full");
     CHECK(d.support_reminder && d.support_reminded.empty() && d.seen_version.empty());
     CHECK(d.sphaira_entry && look_extra::festive(d.look));   // the seasonal decor is on until turned off
-    CHECK(look_extra::appearance(d.look) == "boreale");      // the app's own look until the user picks the system's
+    CHECK(look_extra::appearance(d.look) == "boreale");      // a file that names no look is an older version's: it keeps its look
     write_config(R"({"support_reminder": false, "support_reminded": "2026-10-09", "seen_version": "1.1.0"})");
     config::load();
     CHECK(!config::get().support_reminder && config::get().support_reminded == "2026-10-09");
@@ -742,9 +786,12 @@ static void test_look()
 
 int main()
 {
+    std::ifstream fixture("tests/config/playguard-1.4.0.json");   // from the repo's root, before the temporary folder
+    const std::string written_by_1_4_0(std::istreambuf_iterator<char>(fixture), {});
     TempDir tmp("config", TempDir::Enter);   // paths::data_dir() is ./playguard_data on the host
 
     test_defaults();
+    test_first_look(written_by_1_4_0);
     test_damaged();
     test_fields();
     test_round_trip();

@@ -107,6 +107,7 @@
  },
  "params": {
   "tab": {"label": "Opent op", "options": {"": "Vandaag", "play_timer": "Speeltijdtimer", "activity": "Activiteit", "restrictions": "Beperkingen", "security": "Beveiliging", "history": "Geschiedenis", "console": "Console", "boreale": "Boréale", "preferences": "Voorkeuren", "about": "Info"}},
+  "look": {"label": "Uiterlijk", "options": {"": "Automatisch", "horizon": "Horizon", "boreale": "Boréale", "mosaique": "Mozaïek"}},
   "keep": {"label": "Staat bewaren tussen bezoeken", "help": "De gegevens van PlayGuard en de instellingen van de gesimuleerde console (pincode, limieten, klokken) blijven in deze browser; de console-instellingen van dit paneel tellen dan alleen bij de eerste start. Daarmee leeft de console door: de speeltijd van vandaag telt in echte tijd en blijft ook, en ‘Console herstarten’ beëindigt een tijdelijke ontgrendeling."},
   "not_set_up": {"label": "Nooit ingesteld (geen pincode)"},
   "unlocked": {"label": "Tijdelijk ontgrendeld"},

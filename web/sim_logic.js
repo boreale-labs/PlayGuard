@@ -119,8 +119,15 @@
   function startEnvironment(values, known, language, theme) {
     const env = { SDL_EMSCRIPTEN_KEYBOARD_ELEMENT: '#canvas' };
     const config = { language, theme, screens_seen: 1 };   // the simulator is never an update: no "settings have moved" card
+    // The look: the one asked for; Boréale for steps to replay without one, as
+    // they were noted over its sidebar; else the one a new install starts with,
+    // and its choice offered when that is what the console is (not_set_up).
+    const steps = values.get('rec') || isOn(values.get('tour'));
+    const look = values.get('look') || (steps ? 'boreale' : 'horizon');
+    const first = isOn(values.get('not_set_up')) && !values.get('look') && !steps;
+    config.look_extra = { schema: 1, values: { 'kit/appearance': look, 'kit/look_ask': first ? 'first' : 'done' } };
     for (const [name, value] of values) {
-      if (name === 'lang' || name === 'theme') continue;
+      if (name === 'lang' || name === 'theme' || name === 'look') continue;
       const p = known.get(name);
       if (p?.page) continue;
       if (p?.config) { if (value) config[p.config] = value; continue; }

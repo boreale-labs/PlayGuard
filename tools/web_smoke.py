@@ -65,7 +65,7 @@ os.makedirs(OUT, exist_ok=True)
 
 # The same moment for every screen (Thursday 8 October 2026, 15:00 in Paris),
 # the focus still, the header's badge on one build, the page in English.
-FIXED = "lang=en-US&theme=light&now=1791471600&still_focus=1&no_daily=1&version=1.0.0:1a2b3c4"
+FIXED = "lang=en-US&look=boreale&theme=light&now=1791471600&still_focus=1&no_daily=1&version=1.0.0:1a2b3c4"
 # What a start may take on a CI runner (software WebGL): the download, the
 # intro (0.8 s) and the start-up itself.
 START_S = 120

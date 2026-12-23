@@ -6,7 +6,10 @@ PlayGuard draws every screen in two choices of *Preferences*:
 - **Palette**: the colours. *Default* is PlayGuard's own (navy, or cool white
   in the light theme, with teal), then the palettes that come with it, then
   the theme files you add. The palette is also the last line of the theme
-  list (**−**, or the theme button in the header).
+  list (**−**, or the theme button in the header). The palette goes with the
+  look (*Preferences › Appearance*): choosing *Boréale* or *Mosaic* brings
+  *Landscape*, *Horizon* its own landscape (*Default*), and a palette you chose
+  with a look comes back with it.
 
 Both apply at once, on every screen, without starting PlayGuard again. A
 palette made for one theme only (the high-contrast ones, *Ocean*, *Sand*)

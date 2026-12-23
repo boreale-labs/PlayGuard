@@ -154,6 +154,12 @@ Dessous, ce qui arrêtera le jeu en premier :
 - Ce qui va bien et ce qui est seulement signalé se replient en une pastille après celles qui demandent le parent (*✓ 3 vérifications OK*) ; Ⓐ dessus les affiche, tant que l'onglet reste ouvert.
 - Sous les pastilles, le temps en plus encore à retirer (Ⓐ le retire) et l'alarme « temps écoulé » tant qu'elle est désactivée (Ⓐ la réactive).
 
+### L'apparence de départ
+
+Le premier lancement demande quelle apparence adopter : *Horizon* (proposée d'office), *Boréale* ou *Mosaïque*, chacune avec une image de son écran principal, dans le thème en place. Ⓐ prend celle qui est sélectionnée, puis *Premiers pas* s'ouvre ; Ⓑ remet le choix à plus tard, avec Horizon. L'apparence native de la Switch reste dans *Préférences › Apparence*, avec les trois autres.
+
+Après une mise à jour depuis une version qui ne le demandait pas (1.4.0 ou avant), le même écran vient une seule fois, après *Nouveautés* : l'apparence en place est signalée, *Horizon* est marquée comme nouvelle, et Ⓑ garde l'apparence et les couleurs telles qu'elles étaient. Quand plusieurs de ces écrans se suivent, une ligne en haut montre les étapes et celle où vous êtes.
+
 ### Premiers pas
 
 Tant que le code PIN et les limites de la semaine ne sont pas définis, une carte au-dessus des cartes liste les trois étapes (le code PIN, une limite quotidienne, l'horloge réseau), chacune cochée en sarcelle une fois faite ou cerclée d'orange, avec combien sont faites (*1 sur 3*) ; Ⓐ sur l'une la fait sur place.
@@ -556,9 +562,11 @@ La section *Homebrews* de l'onglet *Boréale* liste les homebrews de la famille 
   - **Ouvrir sur**, sous la barre latérale : l'onglet sur lequel PlayGuard s'ouvre (*Aujourd'hui* par défaut ; une valeur que cette version ne connaît pas retombe sur *Aujourd'hui*).
   - **Onglets de la barre latérale** : un interrupteur par onglet, sauf *Aujourd'hui* et *Préférences*, qui restent toujours. Désactivé, l'onglet quitte la barre latérale aussitôt (et le séparateur au-dessus quand c'était le dernier de son groupe) ; ses réglages et ses données sont gardés, et la cloche compte toujours ce qu'il contient. Un onglet masqué qu'ouvre une notification, un raccourci d'*Aujourd'hui* ou un autre homebrew Boréale s'affiche jusqu'au prochain démarrage ou au prochain changement de ces interrupteurs ; *Ouvrir sur* un onglet masqué ouvre *Aujourd'hui*. Réglage : `hidden_tabs` dans [config.md](../config.md).
   - **Décor de saison** (activé par défaut) : du 1er au 28 décembre, une guirlande de lumières en haut, des sapins en bas, de la neige et un traîneau par-dessus les écrans, et un message les 24, 25 et 26 décembre. Désactivé, les écrans restent sobres quel que soit le jour.
-  - **Apparence** : *Boréale* (par défaut) garde l'allure propre à PlayGuard ; *Native* l'habille de celle du système (Switch, Windows, macOS, GNOME), là où Aurore a un profil pour lui. Appliquée tout de suite. Réglage : `look_extra` dans [config.md](../config.md).
+  - **Apparence** : l'allure de PlayGuard, appliquée tout de suite. *Horizon* est celle d'une nouvelle installation ; une mise à jour garde l'apparence en place. Chaque apparence vient avec ses couleurs : *Horizon* a son propre paysage, *Boréale* et *Mosaïque* la palette *Paysage*, sauf si une autre palette avait été choisie avec cette apparence : elle revient avec elle. Réglages : `look_extra` et `theme_file` dans [config.md](../config.md).
+    - *Boréale* a une barre latérale avec tous les onglets.
     - *Mosaïque* met la journée, la semaine et les règles en grandes tuiles sur un paysage.
     - *Horizon* montre toute l'app sur un paysage, à l'aube avec le thème clair et de nuit avec le sombre. **L** et **R** passent entre trois lieux. *Aujourd'hui* : la journée le long de la rive, ce qui a été joué et l'heure de fin, le temps en plus montré avant d'être donné. *Semaine* : les sept derniers jours en barres, leur limite en pointillés, les jeux du jour choisi à côté. *Règles* : la limite de chaque jour en arc sur la rive, modifiée sur place au stick et enregistrée avec ＋. **＋** ouvre tous les onglets dans un volet. Sur l'écran de l'enfant, la lumière traverse le ciel à mesure que le temps passe ; à l'heure du coucher, la maison s'éteint sous la lune.
+    - *Native* l'habille de celle du système (Switch, Windows, macOS, GNOME), là où Aurore a un profil pour lui.
   - **Démarrer sur l'écran enfant** : PlayGuard s'ouvre sur l'écran enfant (*L'écran enfant*), désactivé par défaut ; le parent y entre avec Ⓐ et le code PIN.
   - **L'intro** au lancement : l'écran de chargement (son icône à l'anneau tournant, la barre, le cadran de Cadran à droite) pendant 0,8 seconde (activée par défaut ; Ⓐ *Passer* la termine, Ⓑ *Quitter* ferme PlayGuard, les deux dans les aides ; désactivée, PlayGuard s'ouvre dès qu'il est prêt).
   - Un **rappel mensuel pour soutenir PlayGuard** (sous le décor de saison ; activé par défaut, jamais le premier mois ni juste après une mise à jour ; *Ne plus afficher* sur le rappel ou cet interrupteur le désactive pour de bon, mises à jour comprises).

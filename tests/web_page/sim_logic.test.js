@@ -75,7 +75,15 @@ test('the variables and config.json PlayGuard starts with', () => {
   ]);
   const { env, config } = L.startEnvironment(values, known, 'fr', 'light');
   // The page's language and theme, not the URL's: the page already chose.
-  assert.deepEqual(config, { language: 'fr', theme: 'light', screens_seen: 1, start_tab: 'console' });
+  // Steps to replay without a look: noted over Boréale's sidebar.
+  const worn = (look, ask) => ({ schema: 1, values: { 'kit/appearance': look, 'kit/look_ask': ask } });
+  assert.deepEqual(config, { language: 'fr', theme: 'light', screens_seen: 1, start_tab: 'console', look_extra: worn('boreale', 'done') });
+  const lookOf = (...v) => L.startEnvironment(new Map(v), known, 'fr', 'light').config.look_extra;
+  assert.deepEqual(lookOf(), worn('horizon', 'done'));
+  assert.deepEqual(lookOf(['not_set_up', '1']), worn('horizon', 'first'));   // a first start: the choice of a look
+  assert.deepEqual(lookOf(['not_set_up', '1'], ['look', 'mosaique']), worn('mosaique', 'done'));
+  assert.deepEqual(lookOf(['tour', '1']), worn('boreale', 'done'));
+  assert.deepEqual(lookOf(['rec', 'down'], ['look', 'horizon']), worn('horizon', 'done'));
   assert.equal(env.PLAYGUARD_SIM_UNLOCKED, '1');
   assert.equal(env.PLAYGUARD_SIM_RESTRICTED, undefined);
   assert.equal(env.PLAYGUARD_SIM_FW, '20.5.0');

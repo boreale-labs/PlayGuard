@@ -953,9 +953,12 @@ function ready() {
   }
 }
 
+const startLook = () => startValues.get('look') || 'horizon';
+
 // The link: the settings PlayGuard started with, and the steps since.
 function stepsLink() {
   const values = new Map(startValues);
+  values.set('look', startLook());   // the one they were noted in
   const text = SimLogic.stepsText(steps);
   if (text) values.set('rec', text);
   return linkFor(values);
@@ -1200,13 +1203,19 @@ function setUpPanel() {
   $('record').hidden = typeof MediaRecorder === 'undefined' || !canvas.captureStream;
   $('record').addEventListener('click', record);
   $('steps-copy').addEventListener('click', copySteps);
-  $('tour').addEventListener('click', () => { if (running && !replaying) replay(TOUR, true); });
+  $('tour').addEventListener('click', () => { if (!running || replaying) return;
+    // It goes through the sidebar's tabs: the look that has one, started for it.
+    if (startLook() === 'boreale') { replay(TOUR, true); return; }
+    location.search = linkFor(new Map([...startValues, ['look', 'boreale'], ['tour', '1']])).split('?')[1] ?? '';
+  });
   $('report').addEventListener('click', report);
 }
 
 async function main() {
   current = readUrl();
   startValues = new Map([...current].filter(([n]) => n !== 'rec' && n !== 'tour'));
+  // Steps without a look are Boréale's (SimLogic.startEnvironment), and those noted after them too
+  if ((current.get('rec') || isOn(current.get('tour'))) && !startValues.get('look')) startValues.set('look', 'boreale');
   language = SimLogic.consoleLanguage(current.get('lang')) ?? browserLanguage();
   showTheme();
   try {

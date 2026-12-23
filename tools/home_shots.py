@@ -42,7 +42,7 @@ SHOTS = {
     "activity": ("activity", [], 1280, (98, 304, 576, 232)),
 }
 # A console in order: its clock set, its games sound, Nintendo's app unlinked.
-STATE = {"accurate": "1", "games_ok": "1", "unpaired": "1"}
+STATE = {"accurate": "1", "games_ok": "1", "unpaired": "1", "look": "boreale"}   # the look with a sidebar, whose screens these are
 PHONE_WIDTH = 760
 THEMES = ("light", "dark")
 JOBS = 4
@@ -84,7 +84,7 @@ def take_clip(capture_shots, clips, base, version, folder, language, theme):
             executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM") or None,
             args=["--no-proxy-server", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         page = browser.new_context(viewport={"width": 1400, "height": 900}, locale="en-US", timezone_id="UTC").new_page()
-        url = capture_shots.simulator_url("playguard", version, base, SHOTS[name][0], language, theme)
+        url = capture_shots.simulator_url("playguard", version, base, SHOTS[name][0], language, theme) + "&look=boreale"
         capture_shots.capture(page, "playguard", url)
         page.evaluate("(steps) => runSteps(steps)", STEPS[name])
         capture_shots.still(page, name)
@@ -109,7 +109,7 @@ def take(capture_shots, base, version, folder, language, theme, name):
         context.clock.set_fixed_time(datetime.fromtimestamp(capture_shots.NOW, timezone.utc))
         page = context.new_page()
         first = capture_shots.capture(page, "playguard", capture_shots.simulator_url(
-            "playguard", version, base, tab, language, theme))
+            "playguard", version, base, tab, language, theme) + "&look=boreale")
         # The page rounds the console's screen: its corners would show the page behind.
         page.evaluate("for (let e = document.getElementById('canvas'); e; e = e.parentElement) e.style.borderRadius = '0'")
         png = capture_shots.in_page(page, name, first)
