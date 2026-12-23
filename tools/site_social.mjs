@@ -42,10 +42,7 @@ for (const lang of only.length ? only : LANGUAGES) {
   const dashboard = [join(shots, lang, 'dashboard-dark.webp'), join(shots, lang, 'dashboard.webp')].find(existsSync);
   if (!dashboard) continue;
   const t = JSON.parse(readFileSync(join(root, 'site', 'i18n', `${lang}.json`), 'utf8'));
-  // The title's end in the aurora's gradient, as on the home page (hero_em).
-  let title = escape(t.hero_title);
-  const em = t.hero_em && escape(t.hero_em);
-  if (em && title.includes(em)) title = title.replace(em, `<em>${em}</em>`);
+  const title = escape(t.hero_title);
   // Boréale's look (boreale/branding/README.md): the night, an aurora, the
   // mark and the name, one image of the console.
   await page.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
@@ -68,7 +65,6 @@ body { position: relative; }
 .brand span::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 6px; border-radius: 3px;
   background: linear-gradient(90deg, #00ffcc, #33bbff 60%, #8a5cff); }
 h1 { font: 600 44px/1.15 Sora, "Noto Sans CJK JP", sans-serif; margin: 36px 0 18px; letter-spacing: -1px; text-wrap: balance; }
-h1 em { font-style: normal; background: linear-gradient(100deg, #00ffcc, #33bbff 55%, #8a5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 p { font: 500 21px/1.45 "JetBrains Mono", "Noto Sans CJK JP", monospace; color: #a9b6cc; margin: 0; }
 img.shot { position: absolute; left: 676px; top: 150px; width: 680px; border-radius: 14px; border: 1px solid rgb(232 238 247 / 0.14);
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8), 0 0 0 6px rgb(14 26 51 / 0.6), 0 0 90px -20px rgb(51 187 255 / 0.45); }
