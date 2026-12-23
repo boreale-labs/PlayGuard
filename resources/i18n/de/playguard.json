@@ -73,7 +73,17 @@
         "left_of": "übrig von {}",
         "free_played": "heute gespielt · kein Limit",
         "left_today": "heute noch übrig",
-        "all_settings": "Alle Einstellungen"
+        "all_settings": "Alle Einstellungen",
+        "week": "Woche",
+        "rules": "Regeln",
+        "week_total": "{} in 7 Tagen",
+        "over_limit": "{} zu viel",
+        "nothing_that_day": "An diesem Tag nicht gespielt",
+        "more_games": "+ {} weitere Spiele",
+        "day_limit": "Limit dieses Tages",
+        "all_activity": "Alle Aktivitäten",
+        "all_rules": "Alle Regeln",
+        "shared_limit": "Ein Limit für die Konsole, das alle Spieler teilen"
     },
     "dashboard": {
         "pc_active": "Aktiv",
@@ -2109,7 +2119,14 @@
             "until_bed": "bis zum Schlafen",
             "end": "Ende gegen {}",
             "extra": "Zusatzzeit",
-            "no_extra": "Gerade zählt kein Limit: Es gibt nichts zu verlängern."
+            "no_extra": "Gerade zählt kein Limit: Es gibt nichts zu verlängern.",
+            "left": "Du hast noch",
+            "soon": "Gleich vorbei",
+            "over": "Das war's für heute",
+            "tomorrow": "Bis morgen!",
+            "bed_now": "Zeit fürs Bett",
+            "good_night": "Gute Nacht!",
+            "again": "Spiele wieder ab {}"
         },
         "dialog": {
             "unlock_short": "Die Altersbeschränkungen werden für die Änderung mit der gespeicherten Geheimzahl aufgehoben und danach wieder aktiviert."

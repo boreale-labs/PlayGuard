@@ -73,7 +73,17 @@
         "left_of": "剩餘（共 {}）",
         "free_played": "今日已玩 · 無限制",
         "left_today": "今天剩餘",
-        "all_settings": "所有設定"
+        "all_settings": "所有設定",
+        "week": "本週",
+        "rules": "規則",
+        "week_total": "7 天共 {}",
+        "over_limit": "超出 {}",
+        "nothing_that_day": "當天沒有遊玩",
+        "more_games": "另有 {} 款遊戲",
+        "day_limit": "當天的限制",
+        "all_activity": "全部活動",
+        "all_rules": "全部規則",
+        "shared_limit": "主機只有一個限制，由所有玩家共用"
     },
     "dashboard": {
         "pc_active": "啟用中",
@@ -2109,7 +2119,14 @@
             "until_bed": "距離就寢時間",
             "end": "約 {} 結束",
             "extra": "加時",
-            "no_extra": "現在沒有生效的限制：無需加時。"
+            "no_extra": "現在沒有生效的限制：無需加時。",
+            "left": "你還剩",
+            "soon": "快結束了",
+            "over": "今天到此為止",
+            "tomorrow": "明天見！",
+            "bed_now": "該睡覺了",
+            "good_night": "晚安！",
+            "again": "{} 可以再玩"
         },
         "dialog": {
             "unlock_short": "修改期間使用已儲存的PIN碼暫時解除家長監護，隨後立即恢復。"

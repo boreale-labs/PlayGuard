@@ -73,7 +73,17 @@
         "left_of": "rimasti su {}",
         "free_played": "giocato oggi · nessun limite",
         "left_today": "rimasti oggi",
-        "all_settings": "Tutte le impostazioni"
+        "all_settings": "Tutte le impostazioni",
+        "week": "Settimana",
+        "rules": "Regole",
+        "week_total": "{} in 7 giorni",
+        "over_limit": "{} di troppo",
+        "nothing_that_day": "Nessuna partita quel giorno",
+        "more_games": "+ {} altri giochi",
+        "day_limit": "Limite di quel giorno",
+        "all_activity": "Tutta l'attività",
+        "all_rules": "Tutte le regole",
+        "shared_limit": "Un limite per la console, condiviso da tutti i giocatori"
     },
     "dashboard": {
         "pc_active": "Attivo",
@@ -2109,7 +2119,14 @@
             "until_bed": "prima di dormire",
             "end": "Finisce verso le {}",
             "extra": "Tempo extra",
-            "no_extra": "Al momento non conta nessun limite: non c'è niente da prolungare."
+            "no_extra": "Al momento non conta nessun limite: non c'è niente da prolungare.",
+            "left": "Ti restano",
+            "soon": "Quasi finito",
+            "over": "Per oggi è finita",
+            "tomorrow": "A domani!",
+            "bed_now": "È ora di dormire",
+            "good_night": "Buonanotte!",
+            "again": "Giochi di nuovo alle {}"
         },
         "dialog": {
             "unlock_short": "Il filtro famiglia viene sbloccato con il PIN salvato per la modifica, poi bloccato di nuovo."

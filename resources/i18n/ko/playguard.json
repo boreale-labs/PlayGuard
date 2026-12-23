@@ -73,7 +73,17 @@
         "left_of": "남음 (총 {})",
         "free_played": "오늘 플레이 · 제한 없음",
         "left_today": "오늘 남은 시간",
-        "all_settings": "모든 설정"
+        "all_settings": "모든 설정",
+        "week": "주간",
+        "rules": "규칙",
+        "week_total": "7일 동안 {}",
+        "over_limit": "{} 초과",
+        "nothing_that_day": "이날은 플레이하지 않음",
+        "more_games": "외 게임 {}개",
+        "day_limit": "이날의 제한",
+        "all_activity": "모든 활동",
+        "all_rules": "모든 규칙",
+        "shared_limit": "본체에 하나뿐인 제한을 모든 플레이어가 함께 씁니다"
     },
     "dashboard": {
         "pc_active": "사용 중",
@@ -2109,7 +2119,14 @@
             "until_bed": "취침 시간까지",
             "end": "{}쯤 종료",
             "extra": "시간 추가",
-            "no_extra": "지금은 적용 중인 제한이 없어 추가할 것이 없습니다."
+            "no_extra": "지금은 적용 중인 제한이 없어 추가할 것이 없습니다.",
+            "left": "남은 시간",
+            "soon": "곧 끝나요",
+            "over": "오늘은 여기까지",
+            "tomorrow": "내일 만나요!",
+            "bed_now": "잘 시간이에요",
+            "good_night": "잘 자요!",
+            "again": "{}부터 다시 놀 수 있어요"
         },
         "dialog": {
             "unlock_short": "변경하는 동안 저장된 PIN으로 자녀 보호 기능을 해제하고, 바로 다시 잠급니다."
