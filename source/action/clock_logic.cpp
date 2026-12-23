@@ -19,6 +19,11 @@ bool drifted(int64_t offset)
     return offset <= -DRIFT_INFO_S || offset >= DRIFT_INFO_S;
 }
 
+bool one_clock(bool automatic, uint64_t user, uint64_t network)
+{
+    return automatic && (user > network ? user - network : network - user) <= 1;
+}
+
 NetworkState network_state(bool known, bool accurate, std::optional<int64_t> offset)
 {
     if (!known) return NetworkState::Unknown;

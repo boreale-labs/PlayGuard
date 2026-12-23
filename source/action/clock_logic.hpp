@@ -73,6 +73,10 @@ enum class NetworkState
     Off,        // synced, yet away from the servers (drifted())
     Good,
 };
+// Whether the console and network clocks are one and the same to the user: the
+// console clock follows the network clock (`automatic`), and reads the same. The
+// two reads can fall on either side of a second.
+bool one_clock(bool automatic, uint64_t user, uint64_t network);
 NetworkState network_state(bool known, bool accurate, std::optional<int64_t> offset);
 
 // The last measurement made in the background (clock_check, at start-up): the
