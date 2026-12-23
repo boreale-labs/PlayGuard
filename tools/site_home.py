@@ -122,11 +122,15 @@ def planner(t):
 
 # ---- The page ------------------------------------------------------------
 
-def shot(t, base, name, key, frame="", lazy=True):
-    """A screen of the console in the visitor's theme, cut for a phone (home_shots.py)."""
+def shot(t, links, name, key, frame="", lazy=True):
+    """A screen of the console in the visitor's theme, cut for a phone, with the way to it in the simulator and, for one of
+    them, a clip of it in use (home_shots.py)."""
+    base = links["shots"]
+    clip = [f"{base}/{name}-{cut}.mp4" for cut in ("light", "dark", "phone-light", "phone-dark")] if name == home_shots.CLIP["screen"] else None
+    live = f"{links['simulator'].partition('?')[0]}?{home_shots.live(name, t.lang)}"
     return landscape.shot(f"{base}/{name}-light.webp", html.unescape(t(key)), *home_shots.size(name), dark=f"{base}/{name}-dark.webp",
                           phone=(f"{base}/{name}-phone-light.webp", f"{base}/{name}-phone-dark.webp", *home_shots.phone_size(name)),
-                          frame=frame, lazy=lazy)
+                          frame=frame, lazy=lazy, live=live, clip=clip, catalog={key: t(key) for key in ("shot_try", "shot_watch", "shot_stop")})
 
 
 def opening(t, links):
@@ -161,8 +165,8 @@ def body(t, links):
     # On a phone, the first two are one row to swipe through.
     benefits = "\n".join([
         '    <div class="swipe">',
-        benefit("week", "week_title", "week_text", shot(t, base, "week", "week_alt")),
-        benefit("activity", "activity_title", "activity_text", shot(t, base, "activity", "activity_alt"), flip=True),
+        benefit("week", "week_title", "week_text", shot(t, links, "week", "week_alt")),
+        benefit("activity", "activity_title", "activity_text", shot(t, links, "activity", "activity_alt"), flip=True),
         "    </div>",
         benefit("ha", "ha_title", "ha_text", ha, anchor="home-assistant",
                 more=f'<p class="aside">{t("ha_needs")}</p><p><a href="{links["ha"]}">{t("ha_link")}</a></p>'),
@@ -192,7 +196,7 @@ def body(t, links):
 
     <section class="section day-screen">
       <div class="section-head"><h2>{t('day_title')}</h2><p>{t('day_text')}</p></div>
-      {shot(t, base, "today", "day_alt", frame="console")}
+      {shot(t, links, "today", "day_alt", frame="console")}
       <p class="actions"><a class="button tour-open" href="{links['video']}">{t('tour_watch')}</a></p>
       <dialog class="tour" aria-label="{t('tour_watch')}">
         <video controls playsinline preload="none" width="1280" height="720"></video>

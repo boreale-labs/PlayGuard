@@ -25,7 +25,8 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   tour (`tagline`). Then, in this order: three facts, **Plan a school
   night** (a limit, a bedtime and extra time that move the end of play on
   the arc: `site.js`; without a script, one evening, still), the *Today*
-  screen (and the tour, over the page, fetched only when asked for), three
+  screen (with a clip of it, fifteen more minutes given; and, but on a
+  phone, the tour, over the page: both fetched only when asked for), three
   benefits with a screen each (the week, the activity, Home Assistant), the
   hard questions, answered in plain sight (`#faq-<question>`: getting around
   it, bans, a limit per child, a forgotten PIN), what is left as rows, the
@@ -172,7 +173,10 @@ pages; no framework, nothing to install but that.
 - **The home page's screens** are in the repository, `site/assets/shots/`, in
   each language and both themes: those of the published release, taken after
   it from its simulator with `tools/home_shots.py` (its head says how), which
-  also has the part of each a phone shows. The Home Assistant dashboard
+  also has the part of each a phone shows. The same script films *Today* in
+  use (`today*.mp4`, 7.5 s, silent), and holds the steps that open each
+  screen in the simulator ("Try this screen", under the picture): open the
+  three once after a release, which can move them. The Home Assistant dashboard
   beside them (`ha-*.webp`) is a real one: Home Assistant with
   [boreale-ha](https://github.com/boreale-labs/boreale-ha), its
   `tools/fake_agent.py --scenario playguard` as the console, tile and gauge
