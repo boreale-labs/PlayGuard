@@ -26,12 +26,12 @@ const TOP = 'ArrowUp to the top';
 // No key: the time a toast stays on the screen. On a slow machine it can be
 // gone already.
 const TOAST_GONE = 'the toast gone';
-// The screens of the home page's gallery (build_site.py's SCREENSHOTS), as the
+// The screens the documentation shows (build_site.py's LOCALIZED_SHOTS), as the
 // README's (tools/readme_screenshots.py, the same keys): each on a start of
 // its own, on its tab, the focus moved into the page (the open sidebar covers
 // the page's left side), then the keys to it. Never one tab after the other
 // down the sidebar: a press too many there and every screen that follows is
-// its neighbour (1.4.0's gallery). params: the simulator's (web/params.json);
+// its neighbour (1.4.0's screens). params: the simulator's (web/params.json);
 // agent: the Boréale agent on its SD card (tools/readme_screenshots.py's agent()).
 const RUNS = [
   { tab: '', screens: [['dashboard', 'ArrowRight']] },
@@ -48,7 +48,7 @@ const RUNS = [
   { tab: 'security', screens: [['security', 'ArrowRight']] },
   { tab: 'console', screens: [['console', 'ArrowRight']] },
   { tab: 'preferences', screens: [['preferences', 'ArrowRight']] },
-  // The tour's "new" scene (branding/tour.html), not in the gallery: the Weekly
+  // The tour's "new" scene (branding/tour.html), not in the documentation: the Weekly
   // limit set to 10 h, Eye-care pauses every 45 min (a timer that only warns,
   // the agent installed), Activity's Whole history. The first one
   // ends with a toast over it. Without one of them the tours leave the scene

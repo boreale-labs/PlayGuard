@@ -8,7 +8,7 @@ languages, English at the root and the others in /<language>/.
   in them is the app's own text for that key, in that language
   (resources/i18n/<language>/playguard.json), so a menu named on the site is
   named as on the console; `{{version}}` the latest release
-  (.release-please-manifest.json).
+  (.release-please-manifest.json), `{{number}}` the same without its "v".
 - The documentation is the Markdown of docs/: a language reads
   docs/<language>/ where it has the page (Canadian French reads docs/fr/),
   else the English one, with a note saying so. A translation starts with
@@ -29,7 +29,6 @@ languages, English at the root and the others in /<language>/.
 
 Usage: tools/build_site.py <out-dir> [repo-root]          (needs Python-Markdown)
 """
-import gzip
 import hashlib
 import html
 import json
@@ -49,7 +48,9 @@ import markdown
 # audience (Umami), the common texts and assets.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "library" / "boreale-site"))
 import boreale_site as boreale  # noqa: E402
-from boreale_site import LANGUAGES, OG_LOCALES  # noqa: E402
+from boreale_site import LANGUAGES, OG_LOCALES, landscape  # noqa: E402
+
+import site_home  # noqa: E402  (the home page, beside this file)
 
 REPO_URL = "https://github.com/boreale-labs/PlayGuard"
 # The site, its entry in boreale-site's sites.json, at its address (SITE_URL,
@@ -67,9 +68,6 @@ CATALOGS = {}  # each language's texts, the site's own and boreale-site's (main(
 NOINDEX = os.environ.get("SITE_NOINDEX") == "1"
 # The screenshots of tools/site_screenshots.mjs: <folder>/<language>/<screen>.webp.
 SCREENSHOT_DIR = os.environ.get("SITE_SCREENSHOTS", "")
-# The built simulator (CI's build-web/simulator), to say on its buttons how
-# much it downloads; none for a local build.
-SIMULATOR_DIR = os.environ.get("SITE_SIMULATOR", "")
 # The documentation's "Try it in the simulator" links (main's simulator, as
 # GitHub shows them): the site's own simulator on the site, in its language.
 SIMULATOR_URL = "https://guard.boreale.dev/simulator/"
@@ -85,47 +83,10 @@ DOC_FOLDERS = {"fr-CA": "fr"}
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; "
        f"font-src 'self'; connect-src 'self' {boreale.UMAMI_GATEWAY}; object-src 'none'; base-uri 'none'; "
        "form-action 'none'")
-SCREENSHOTS = ["dashboard", "play_timer", "per_day", "activity", "restrictions", "security", "console", "clock",
-               "preferences"]
-# The screenshots in each language: the gallery's, and the documentation's "A game".
-LOCALIZED_SHOTS = SCREENSHOTS + ["activity_game"]
-# The forwarders section's two screens (English only, the repository's).
-FORWARDER_SHOTS = ("images/screenshots/forwarders.png", "images/screenshots/forwarder_protection.png")
-FAQ = ["closed", "offline", "ban", "children", "sysmodule", "emummc", "switch2", "free"]
-FEATURES = ["timer", "activity", "restrictions", "console", "app", "history", "notices", "languages"]
-# The three the home page puts first, each with the screen it shows; the
-# others in a shorter list under them.
-FEATURED = {"timer": "play_timer", "restrictions": "restrictions", "console": "console"}
-# Each feature's icon: a line drawing on a 24px grid, in the text's colour.
-ICONS = {
-    "timer": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/>',
-    "activity": '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
-    "restrictions": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-    "console": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    "app": '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M3 3l18 18"/>',
-    "history": '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
-    "notices": '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
-    "languages": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>',
-}
-
-
-# The console's two sides around the tour (site.css's .device): a stick and
-# a cross on the left, the four buttons and a stick on the right; a
-# handheld of our own, no maker's.
-DEVICE_GRIPS = (
-    '<svg class="grip grip-l" viewBox="0 0 140 470" aria-hidden="true">'
-    '<path d="M86 44h20"/><circle class="stick" cx="70" cy="128" r="34"/><circle class="cap" cx="70" cy="128" r="22"/>'
-    '<circle cx="70" cy="262" r="12"/><circle cx="70" cy="330" r="12"/><circle cx="36" cy="296" r="12"/><circle cx="104" cy="296" r="12"/></svg>'
-    '<svg class="grip grip-r" viewBox="0 0 140 470" aria-hidden="true">'
-    '<path d="M34 44h20M44 34v20"/><circle cx="70" cy="92" r="12"/><circle cx="70" cy="160" r="12"/><circle cx="36" cy="126" r="12"/><circle cx="104" cy="126" r="12"/>'
-    '<circle class="stick" cx="70" cy="300" r="34"/><circle class="cap" cx="70" cy="300" r="22"/></svg>')
-
-
-def icon(name):
-    return (f'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
-
-SUN_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+# The console's screens tools/site_screenshots.mjs takes in each language,
+# which the documentation shows in the page's.
+LOCALIZED_SHOTS = ["dashboard", "play_timer", "per_day", "activity", "activity_game", "restrictions", "security", "console",
+                   "clock", "preferences"]
 
 ROOT = "."
 APP_TEXTS = {}
@@ -169,7 +130,7 @@ class Texts:
         value = self.own.get(key, self.english.get(key))
         if value is None:
             raise SystemExit(f"site: no text {key!r} in site/i18n/en-US.json")
-        value = value.replace("{{version}}", self.version)
+        value = value.replace("{{version}}", self.version).replace("{{number}}", self.version.lstrip("v"))
         value = re.sub(r"\{\{app:([^}]+)\}\}", lambda m: app_text(self.lang, m.group(1)), value)
         return html.escape(value) if escape else value
 
@@ -393,13 +354,6 @@ def tour_video(lang):
     return "images/video/playguard-tour-60.mp4"
 
 
-def gallery_image(t, lang, to_root, name):
-    """A screenshot of the gallery."""
-    # A sentence saying what the screen shows (its name is the caption).
-    alt = t(f"shot_{name}_alt")
-    return f'<img src="{to_root}assets/{screenshot(lang, name)}" alt="{alt}" width="1280" height="720" loading="lazy">'
-
-
 def back_to_readme(text):
     """Without the docs' "Back to the README." (GitHub's way back, not the
     site's): the sentence that ends with the link to the README, in any language."""
@@ -485,10 +439,10 @@ def json_ld(data):
 
 
 def page(t, lang, to_root, path, title, body, description=None, body_class="", full_title=None, structured=(),
-         markdown_url=None, indexed=True, hero=""):
+         markdown_url=None, indexed=True, hero="", home=False):
     """A whole page: `path` is its place under the language's folder ('' or 'docs/x/').
-    The header stands on the sky (site.css), with the home page's `hero`
-    under it and its aurora behind both (site.js)."""
+    The header stands on the sky with the `hero` under it: the `home` page's
+    and its scene, else the page's name (boreale-site's landscape)."""
     code, folder, _, html_lang = next(l for l in LANGUAGES if l[0] == lang)
     description = description or t("meta_description")
     head = []
@@ -503,30 +457,16 @@ def page(t, lang, to_root, path, title, body, description=None, body_class="", f
         head.append(f'  <link rel="alternate" type="text/markdown" href="{markdown_url}">')
     if NOINDEX or not indexed:
         head.append('  <meta name="robots" content="noindex">')
-    # The aurora behind the home page's hero, and the page not found's.
-    aurora = bool(hero)
-    home = f"{to_root}{boreale.folder(lang)}"
-    # A page of the documentation: once the header is scrolled away, a slim
-    # bar at the top with the way home, the page's name, the search and the
-    # light reading (site.js).
-    doc_bar = ""
-    if '<div class="doc">' in body:
-        doc_bar = (f'  <div class="doc-bar" hidden><div class="doc-bar-inner">'
-                   f'<a class="doc-bar-home" href="{home}" aria-label="PlayGuard"><img src="{to_root}assets/marks/playguard.svg" alt="" width="24" height="24"><span>PlayGuard</span></a>'
-                   f'<span class="doc-bar-title">{html.escape(title)}</span>'
-                   f'<button class="doc-bar-search" type="button" aria-label="{t("search_placeholder")}">'
-                   f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
-                   f'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>'
-                   f'{reading_toggle(t)}</div></div>\n')
+    top = f"{to_root}{boreale.folder(lang)}"
+    hero = hero or f'    <section class="hero hero-inner"><h1>{html.escape(title)}</h1></section>\n'
     full_title = full_title or ("PlayGuard" if not title else f"{title} · PlayGuard")
     head_extra = "\n".join(head)
-    nav_links = [("nav_features", f"{home}#features"), ("nav_install", f"{home}#install"),
-                 ("nav_docs", f"{home}docs/getting-started/")]
-    brand = f'<img src="{to_root}assets/marks/playguard.svg" alt="" width="34" height="34"><span>Play<b>Guard</b></span>'
-    footer = PLAYGUARD.footer(
-        lang, t, to_root,
-        columns=[(t("docs_title"), [(t(f"doc_{p}"), f"{home}docs/{p}/") for p, s in DOCS if s == "guide"]),
-                 ("PlayGuard", [("GitHub", REPO_URL), (t("footer_changelog"), f"{home}changelog/"),
+    nav_links = [("nav_features", f"{top}#features"), ("nav_ha", f"{top}#home-assistant"), ("nav_install", f"{top}#install"),
+                 ("nav_docs", f"{top}docs/getting-started/")]
+    footer = landscape.footer(
+        PLAYGUARD, lang, t, to_root,
+        columns=[(t("docs_title"), [(t(f"doc_{p}"), f"{top}docs/{p}/") for p, s in DOCS if s == "guide"]),
+                 ("PlayGuard", [("GitHub", REPO_URL), (t("footer_changelog"), f"{top}changelog/"),
                                 (t("releases_feed"), f"{SITE_URL}releases.atom"),
                                 (t("report_bug"), f"{REPO_URL}/issues/new/choose")])],
         about=[t("footer_license")], fine=t("footer_nintendo"))
@@ -534,7 +474,8 @@ def page(t, lang, to_root, path, title, body, description=None, body_class="", f
     # The English home page, the site's root: a first visit goes on to the
     # browser's language from there, a returning one to the language chosen
     # (boreale-site's lang.js).
-    first_visit = " data-first-visit" if lang == "en-US" and body_class == "home" else ""
+    first_visit = " data-first-visit" if lang == "en-US" and home else ""
+    current = "nav_docs" if path.startswith("docs/") else None
     return f"""<!doctype html>
 <html lang="{html_lang}" data-lang="{code}"{first_visit}>
 <head>
@@ -555,7 +496,7 @@ def page(t, lang, to_root, path, title, body, description=None, body_class="", f
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="PlayGuard">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b1424">
+  {landscape.theme(to_root if home else None)}
   <link rel="icon" href="{to_root}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{to_root}assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="PlayGuard">
@@ -567,199 +508,54 @@ def page(t, lang, to_root, path, title, body, description=None, body_class="", f
 {"".join(json_ld(d) for d in structured)}
   <link rel="preload" href="{to_root}assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{to_root}assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="{to_root}assets/reading.js"></script>
+  <script src="{to_root}assets/moved.js"></script>
   <script src="{to_root}assets/lang.js"></script>
   <link rel="stylesheet" href="{to_root}assets/boreale.css">
-  <link rel="stylesheet" href="{to_root}assets/chrome.css">
+  <link rel="stylesheet" href="{to_root}assets/landscape.css">
   <link rel="stylesheet" href="{to_root}assets/site.css">
   <script src="{to_root}assets/chrome.js" defer></script>
 {umami}</head>
 <body class="{body_class}">
   {PLAYGUARD.skip(t)}
-{doc_bar}  {PLAYGUARD.sky(home=aurora, veils=body_class != 'not-found-page')}
-  {PLAYGUARD.header(lang, t, to_root, path, links=nav_links, cta=("nav_simulator", f"{to_root}simulator/?lang={code}"),
-                    github=REPO_URL, label="PlayGuard", latest=VERSIONS, home=home, brand=brand)}
+  {landscape.sky() if home else PLAYGUARD.sky()}
+  {landscape.header(PLAYGUARD, lang, t, to_root, path, links=nav_links, cta=("nav_simulator", f"{to_root}simulator/?lang={code}"),
+                    github=REPO_URL, current=current, label="PlayGuard", latest=VERSIONS, home=top)}
 {hero}  </div>
   <main id="main">
 {body}
   </main>
   {footer}
-  <dialog class="lightbox" aria-label="{t('screens_title')}">
-    <figure><img alt=""><figcaption></figcaption></figure>
-    <button type="button" class="lightbox-close" aria-label="{t('close')}"></button>
-    <button type="button" class="lightbox-prev" aria-label="{t('previous')}"></button>
-    <button type="button" class="lightbox-next" aria-label="{t('next')}"></button>
-  </dialog>
-  <a class="to-top" href="#main" aria-label="{t('back_to_top')}" hidden></a>
-  <script src="{to_root}assets/boreale.js"></script>
+{lightbox(t) if 'class="shots"' in body else ""}  <script src="{to_root}assets/boreale.js"></script>
   <script src="{to_root}assets/site.js"></script>
 </body>
 </html>
 """
 
 
-def hero_title(t):
-    """The home page's title, its end in the aurora's gradient (site.css):
-    `hero_em`, the words of `hero_title` to colour, where the catalog has them."""
-    title, em = t("hero_title"), t("hero_em")
-    if em and em in title:
-        return title.replace(em, f"<em>{em}</em>", 1)
-    return title
-
-
-def home_body(t, lang, to_root):
-    """The home page: its hero (under the header, on the sky), and the rest."""
-    code = lang
-    def feature(key, shot=None):
-        # A featured one shows the top of its screen, fading into the card.
-        glimpse = (f'<img class="card-shot" src="{to_root}assets/{screenshot(lang, shot)}" alt="" width="1280" height="720" loading="lazy">'
-                   if shot else "")
-        return (f'      <li class="card{" card-featured" if shot else ""}">{icon(key)}'
-                f'<h3>{t(f"f_{key}_title")}</h3><p>{t(f"f_{key}_text")}</p>{glimpse}</li>')
-    featured = "\n".join(feature(k, FEATURED[k]) for k in FEATURES if k in FEATURED)
-    others = "\n".join(feature(k) for k in FEATURES if k not in FEATURED)
-    version, date, _ = changelog_releases()[0]
-    weight = simulator_size()
-    size = f' <span class="size" data-bytes="{weight}"></span>' if weight else ""
-    shots = "\n".join(
-        f'      <figure><a href="{to_root}assets/{screenshot(lang, s)}">{gallery_image(t, lang, to_root, s)}</a>'
-        f'<figcaption>{t(f"shot_{s}")}</figcaption></figure>'
-        for s in SCREENSHOTS)
-    faq = "\n".join(
-        f'      <details id="faq-{q}"><summary>{t(f"faq_{q}_q")}</summary><p>{t(f"faq_{q}_a")}</p></details>'
-        for q in FAQ)
-    docs = docs_list(t, lang, to_root, None)
-    home = f"{to_root}{boreale.folder(lang)}"
-    return f"""    <section class="hero">
-      <div class="hero-text">
-        <p class="pill-eyebrow"><a href="{home}changelog/#v{version}">v{version}
-          · <time class="release-date" datetime="{date}">{date}</time></a></p>
-        <p class="eyebrow">{t('hero_eyebrow')}</p>
-        <h1>{hero_title(t)}</h1>
-        <p class="sub">{t('hero_sub')}</p>
-        <p>{t('hero_text')}</p>
-        <div class="actions">
-          <a class="button primary" href="#install">{t('install_cta')}</a>
-          <a class="button" href="{to_root}simulator/?lang={code}">{t('try')}{size}</a>
-        </div>
-        <p class="source"><a href="{REPO_URL}/releases/latest">{t('download')}</a></p>
-        <p class="source"><a href="{home}docs/troubleshooting/#{locked_out_anchor(lang)}">{t('locked_out_link')}</a></p>
-      </div>
-      <!-- The tour on a console's screen: a handheld drawn by site.css
-           (.device), leaning towards the text on a wide screen. -->
-      <div class="device">
-      {DEVICE_GRIPS}
-      <div class="hero-video">
-        <video src="{to_root}assets/{tour_video(lang)}" muted loop playsinline preload="none"
-               poster="{to_root}assets/{screenshot(lang, 'dashboard')}" aria-label="{t('tour_title')}"></video>
-        <button class="video-toggle" type="button" hidden aria-label="{t('video_play')}" data-play="{t('video_play')}" data-pause="{t('video_pause')}"></button>
-        <button class="video-sound" type="button" hidden aria-pressed="false" aria-label="{t('video_sound_on')}" data-on="{t('video_sound_on')}" data-off="{t('video_sound_off')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6M22 9l-6 6"/></svg></button>
-      </div>
-      </div>
-    </section>
-""", f"""    <aside class="callout warning wide"><p><strong>{t('cfw_title')}</strong> {t('cfw_text')}</p></aside>
-
-    <section id="features" class="section">
-      <p class="eyebrow">{t('features_eyebrow')}</p>
-      <h2>{t('features_title')}</h2>
-      <ul class="cards">
-{featured}
-      </ul>
-      <h3 class="more-title">{t('features_more')}</h3>
-      <ul class="cards cards-small">
-{others}
-      </ul>
-    </section>
-
-    <section id="forwarders" class="section">
-      <p class="eyebrow">{t('fwd_eyebrow')}</p>
-      <h2>{t('fwd_title')}</h2>
-      <p class="lead">{t('fwd_lead')}</p>
-      <div class="fwd">
-        <ol class="fwd-points">
-          <li><h3>{t('fwd_what_h')}</h3><p>{t('fwd_what_p')}</p></li>
-          <li><h3>{t('fwd_why_h')}</h3><p>{t('fwd_why_p')}</p></li>
-          <li><h3>{t('fwd_how_h')}</h3><p>{t('fwd_how_p')}</p></li>
-        </ol>
-        <div class="fwd-shots">
-          <a href="{to_root}assets/{FORWARDER_SHOTS[0]}"><img src="{to_root}assets/{FORWARDER_SHOTS[0]}" alt="{t('fwd_shot_list')}" width="1280" height="720" loading="lazy"></a>
-          <a href="{to_root}assets/{FORWARDER_SHOTS[1]}"><img src="{to_root}assets/{FORWARDER_SHOTS[1]}" alt="{t('fwd_shot_protect')}" width="1280" height="720" loading="lazy"></a>
-        </div>
-      </div>
-      <p><a href="{home}docs/features/{section_anchor('features', lang, 'forwarders')}">{t('fwd_link')}</a></p>
-    </section>
-
-    <section id="screens" class="section">
-      <p class="eyebrow">{t('screens_eyebrow')}</p>
-      <h2>{t('screens_title')}</h2>
-      <div class="gallery">
-{shots}
-      </div>
-    </section>
-
-    <section id="simulator" class="section band">
-      <div>
-        <p class="eyebrow">{t('simulator_eyebrow')}</p>
-        <h2>{t('simulator_title')}</h2>
-        <p>{t('simulator_text')}</p>
-      </div>
-      <a class="button primary" href="{to_root}simulator/?lang={code}">{t('simulator_button')}{size}</a>
-    </section>
-
-    <section id="install" class="section columns">
-      <div>
-        <p class="eyebrow">{t('install_eyebrow')}</p>
-        <h2>{t('install_title')}</h2>
-        <!-- One way or the other: tabs (site.js), else both under their names. -->
-        <div class="tabs">
-          <div class="tab-panel" id="install-store">
-            <h3 class="tab-title">{t('tab_store')}</h3>
-            <ol class="steps">
-              <li>{t('install_1')}</li>
-              <li>{t('install_3')}</li>
-            </ol>
-          </div>
-          <div class="tab-panel" id="install-manual">
-            <h3 class="tab-title">{t('tab_manual')}</h3>
-            <ol class="steps">
-              <li>{t('install_2')} <a href="{REPO_URL}/releases/latest">{t('download')}</a></li>
-              <li>{t('install_3')}</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow">{t('start_eyebrow')}</p>
-        <h2>{t('start_title')}</h2>
-        <ol class="steps">
-          <li>{t('start_1')}</li>
-          <li>{t('start_2')}</li>
-          <li>{t('start_3')}</li>
-        </ol>
-        <p>{t('locked_out')} <a href="{home}docs/troubleshooting/#{locked_out_anchor(lang)}">{t('locked_out_link')}</a></p>
-      </div>
-    </section>
-
-    <section id="compatibility" class="section">
-      <p class="eyebrow">{t('compat_eyebrow')}</p>
-      <h2>{t('compat_title')}</h2>
-      <p>{t('compat_text')} <a href="{home}docs/compatibility/">{t('compat_link')}</a></p>
-    </section>
-
-    <section id="faq" class="section">
-      <p class="eyebrow">{t('faq_eyebrow')}</p>
-      <h2>{t('faq_title')}</h2>
-      <div class="faq">
-{faq}
-      </div>
-    </section>
-
-    <section id="docs" class="section">
-      <p class="eyebrow">{t('docs_eyebrow')}</p>
-      <h2>{t('docs_title')}</h2>
-{docs}
-    </section>
+def lightbox(t):
+    """The documentation's screenshots, larger (site.js)."""
+    return f"""  <dialog class="lightbox" aria-label="{t('screens_title')}">
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button type="button" class="lightbox-close" aria-label="{t('close')}"></button>
+    <button type="button" class="lightbox-prev" aria-label="{t('previous')}"></button>
+    <button type="button" class="lightbox-next" aria-label="{t('next')}"></button>
+  </dialog>
 """
+
+
+def home_links(lang, to_root):
+    """Where the home page leads (site_home.py)."""
+    top = f"{to_root}{boreale.folder(lang)}"
+    return {
+        "simulator": f"{to_root}simulator/?lang={lang}",
+        "shots": f"{to_root}assets/shots/{boreale.folder(lang)}".rstrip("/"),
+        "video": f"{to_root}assets/{tour_video(lang)}",
+        "zip": f"{REPO_URL}/releases/latest",
+        "ha": f"https://ha.boreale.dev/{boreale.folder(lang)}",
+        "forwarders": f"{top}docs/features/{section_anchor('features', lang, 'forwarders')}",
+        "compatibility": f"{top}docs/compatibility/",
+        "locked_out": f"{top}docs/troubleshooting/#{locked_out_anchor(lang)}",
+    }
 
 
 def firmware(macro):
@@ -786,21 +582,6 @@ def compat_check(t):
             f'<p class="compat-result" aria-live="polite"></p></div>\n')
 
 
-def simulator_size():
-    """What a first visit to the simulator downloads, compressed as GitHub
-    Pages sends it (bytes; 0 without a built simulator): PlayGuard, its data
-    and its script. The CJK font, for Japanese, Korean and Chinese only, is not
-    counted."""
-    total = 0
-    for name in ("playguard.wasm", "playguard.data", "playguard.js"):
-        path = os.path.join(SIMULATOR_DIR, name)
-        if not SIMULATOR_DIR or not os.path.isfile(path):
-            return 0
-        with open(path, "rb") as f:
-            total += len(gzip.compress(f.read(), 6))
-    return total
-
-
 def locked_out_anchor(lang):
     # The anchor of "Locked out?", the first section of the troubleshooting
     # page the language reads.
@@ -812,16 +593,9 @@ def locked_out_anchor(lang):
     return ""
 
 
-def reading_toggle(t):
-    """The documentation on a light ground or on the night (site.js, kept as
-    pg-reading; reading.js sets it before the first paint)."""
-    return (f'<button class="reading-toggle" type="button" aria-pressed="false" aria-label="{t("reading_light")}">{SUN_ICON}'
-            f'<span>{t("reading_light")}</span></button>')
-
-
 def docs_search(t, lang, to_root):
     """The documentation's search box: site.js shows it, and searches docs/search.json."""
-    return (f'      <div class="doc-search" hidden><input type="search" placeholder="{t("search_placeholder")}"'
+    return (f'      <div class="doc-search" hidden><input type="search" placeholder="{t("search_short")}"'
             f' aria-label="{t("search_placeholder")}" aria-controls="doc-results" autocomplete="off"'
             f' autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"'
             f' data-index="{to_root}{boreale.folder(lang)}docs/search.json" data-none="{t("search_none")}">'
@@ -845,7 +619,7 @@ def other_entries(t):
     their addresses from the language's folder (site.js opens a question or
     an older release a link leads to)."""
     entries = [{"p": t("faq_title", escape=False), "h": t(f"faq_{q}_q", escape=False), "u": f"#faq-{q}",
-                "t": t(f"faq_{q}_a", escape=False)} for q in FAQ]
+                "t": t(f"faq_{q}_a", escape=False)} for q in site_home.FAQ]
     entries += [{"p": t("footer_changelog", escape=False), "h": version, "u": f"changelog/#v{version}",
                  "t": plain(body)[:3000]} for version, _, body in changelog_releases()]
     return entries
@@ -976,13 +750,11 @@ def doc_body(t, lang, to_root, page_name, assets):
         description = description[:177].rsplit(" ", 1)[0] + "…"
     return title, translated, description, body, f"""    <div class="doc">
       <nav class="doc-nav" aria-label="{t('docs_title')}">
-        {reading_toggle(t)}
 {versions}
 {docs_search(t, lang, to_root) if DOCSET.prefix == "docs/" else ""}
 {docs_list(t, lang, to_root, page_name)}
       </nav>
       <article class="prose" data-copy="{t('copy')}" data-copied="{t('copied')}">
-        <h1>{html.escape(title)}</h1>
 {note}{shown}
         <nav class="pager" aria-label="{t('docs_title')}">{pager}</nav>
         <p class="edit"><a href="{REPO_URL}/blob/{DOCSET.tag or 'main'}/{source}">{t('doc_on_github')}</a></p>
@@ -1055,8 +827,9 @@ def software(t, lang, version, url):
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "image": f"{SITE_URL}assets/{social_image(lang)}",
-        "screenshot": [f"{SITE_URL}assets/{screenshot(lang, s)}" for s in SCREENSHOTS],
-        "featureList": [t(f"f_{key}_title", escape=False) for key in FEATURES],
+        "screenshot": [f"{SITE_URL}assets/shots/{boreale.folder(lang)}{name}-dark.webp" for name in site_home.home_shots.SHOTS],
+        "featureList": [t(key, escape=False) for key in ("week_title", "level_title", "activity_title", "ha_title",
+                                                         *(f"more_{key}" for key in site_home.MORE))],
         "inLanguage": [hl for _, _, _, hl in LANGUAGES],
         "author": {"@type": "Person", "name": "JigSawFr", "url": "https://github.com/JigSawFr"},
         "sameAs": [REPO_URL],
@@ -1073,7 +846,7 @@ def home_data(t, lang, version):
         {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": html_lang,
          "mainEntity": [{"@type": "Question", "name": t(f"faq_{q}_q", escape=False),
                          "acceptedAnswer": {"@type": "Answer", "text": t(f"faq_{q}_a", escape=False)}}
-                        for q in FAQ]},
+                        for q in site_home.FAQ]},
     ]
 
 
@@ -1100,7 +873,7 @@ def llms_txt(t, version, descriptions, full_docs=None):
     lines = [
         "# PlayGuard", "",
         f"> {p('meta_description')}", "",
-        p("hero_text"), "",
+        f"{p('hero_lede')} {p('hero_sub')} {p('fact_quiet_text')}", "",
         f"- {p('cfw_title')} {p('cfw_text')}",
         f"- {p('compat_text')}",
         f"- Latest release: {version} — {REPO_URL}/releases/latest (`playguard.zip`, to extract at the root of the SD card;"
@@ -1116,7 +889,7 @@ def llms_txt(t, version, descriptions, full_docs=None):
     lines += [f"- [{p(f'doc_{name}')}]({SITE_URL}{boreale.folder(t.lang)}docs/{name}.md): {descriptions[name]}"
               for name, _ in DOCS]
     lines += ["", f"## {p('faq_title')}", ""]
-    for q in FAQ:
+    for q in site_home.FAQ:
         lines += [f"### {p(f'faq_{q}_q')}", "", p(f"faq_{q}_a"), ""]
     lines += ["## Optional", "",
               f"- [Changelog]({SITE_URL}changelog/): every release's changes (Atom feed: {SITE_URL}releases.atom)",
@@ -1197,13 +970,12 @@ def changelog_body(t, lang):
              f'        <input id="since-version" type="text" inputmode="decimal" autocomplete="off" autocorrect="off"'
              f' spellcheck="false" enterkeyhint="done" placeholder="1.0.0">\n'
              f'        <p class="since-result" aria-live="polite"></p>\n      </div>\n')
-    return f"""    <section class="section narrow">
-      <article class="prose">
-        <h1>{t('footer_changelog')}</h1>
+    return f"""    <div class="doc doc-alone">
+      <article class="prose log">
 {note}{since}{chr(10).join(parts)}
         <p class="edit"><a href="{SITE_URL}releases.atom">Atom</a> · <a href="{REPO_URL}/blob/main/CHANGELOG.md">CHANGELOG.md</a></p>
       </article>
-    </section>
+    </div>
 """
 
 
@@ -1303,10 +1075,9 @@ def main():
         t = Texts(lang, version)
         base = f"{folder}/" if folder else ""
         to_root = "../" if folder else ""
-        assets.update(screenshot(lang, s) for s in SCREENSHOTS)
-        assets.update((social_image(lang), tour_video(lang), *FORWARDER_SHOTS))
-        hero, body = home_body(t, lang, to_root)
-        write(out, f"{base}index.html", page(t, lang, to_root, "", "", body, body_class="home", hero=hero,
+        assets.update((social_image(lang), tour_video(lang)))
+        links = home_links(lang, to_root)
+        write(out, f"{base}index.html", page(t, lang, to_root, "", "", site_home.body(t, links), home=True, hero=site_home.opening(t, links),
                                              full_title=f"PlayGuard — {t('hero_title', escape=False)}",
                                              structured=home_data(t, lang, version)))
         descriptions, markdown, index = {}, [], []
@@ -1381,11 +1152,11 @@ def main():
     for lang, folder, _, html_lang in LANGUAGES:
         tl = Texts(lang, version)
         blocks.append(f'      <div class="not-found" data-lang="{folder or lang}" lang="{html_lang}"{" hidden" if lang != "en-US" else ""}>'
-                      f'<h1>{tl("not_found_title")}</h1><p>{tl("not_found_text")}</p>'
-                      f'<p><a class="button primary" href="{base_url}{f"{folder}/" if folder else ""}">{tl("home")}</a></p></div>')
+                      f'<h1>{tl("not_found_title")}</h1><p class="lede">{tl("not_found_text")}</p>'
+                      f'<p class="actions"><a class="button primary" href="{base_url}{f"{folder}/" if folder else ""}">{tl("home")}</a></p></div>')
     # Under the sky, as the home page's hero.
     write(out, "404.html", page(t, "en-US", base_url, "", t("not_found_title"), "",
-                                hero='    <section class="lost">\n' + "\n".join(blocks) + "\n    </section>\n",
+                                hero='    <section class="hero hero-inner lost">\n' + "\n".join(blocks) + "\n    </section>\n",
                                 body_class="not-found-page", indexed=False))
     # The site's own files, then what the pages use from the repository and
     # the screenshots of tools/site_screenshots.mjs.

@@ -9,18 +9,25 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   language when the site has it; the header's language menu changes it (and
   is remembered). Japanese, Korean and Chinese lines break where their
   readers expect (`site.css`: between phrases, between words, no punctuation
-  opening a line). One dark look, Boréale's (the night, the aurora:
-  [boreale/branding](https://github.com/boreale-labs/boreale/tree/main/branding)),
-  as [Aurore's site](https://aurore.boreale.dev/) and
-  [boreale.dev](https://boreale.dev/); the web simulator keeps its own theme.
-- **The page chrome** (the skip link, the sky, the header and the footer,
-  with the buttons, sections and cards of the home page) is boreale-site's
-  v4: `Site.skip()`, `Site.sky()`, `Site.header()` and `Site.footer()`
-  write it, `chrome.css` and `chrome.js` style and move it (the aurora, the
-  header's row of links on a phone, the cards' glow, the reveal), and
-  `check.pages(..., chrome=True)` keeps it. `site.css` and `site.js` keep
-  what is PlayGuard's own: the hero and its console, the documentation, the
-  gallery, the FAQ, the featured and small cards.
+  opening a line).
+- **The look is boreale-site's landscape** (its
+  [docs/design.md](https://github.com/boreale-labs/boreale-site/blob/main/docs/design.md)):
+  `landscape.header()`, `landscape.footer()`, `landscape.css` and
+  `chrome.js`, a night in the dark theme and a dawn in the light one, the
+  visitor's system deciding. `site.css` and `site.js` keep what is
+  PlayGuard's own: its scene's arc, the evening to plan, the tour and the
+  documentation. The web simulator keeps its own theme.
+- **The home page** is `tools/site_home.py`. Its place is a house on the
+  shore with the day's play time as an arc over it, which the lake closes
+  into the ring of the *Today* screen: 1 h 20 min of 2 h, as in the
+  screenshot under it. Then, in this order: three facts, the *Today* screen
+  (and the tour, over the page, fetched only when asked for), **Plan an
+  evening** (a limit, a bedtime and extra time that move the end of play on
+  the arc: `site.js`; without a script, one evening, still), four benefits
+  with a screen each (the week, the restrictions, the activity, Home
+  Assistant), what is left as rows, the install, the questions
+  (`#faq-<question>`, opened by a link to them) and the way back to both
+  buttons. It says only what the published release does.
 - **The header**: the mark and name open the menu of Boréale's sites
   (boreale-site's `Site.switcher()` and `sites.json`, a popover placed by its
   `boreale.js`, styled by its `boreale.css`; the marks boreale-site's, the
@@ -30,63 +37,32 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   languages, each with its flag (boreale-site's `Site.languages()`, a
   popover too). The language chosen there is kept by boreale-site's
   `lang.js` (`boreale-lang`: the folder, `en-US` for English), loaded in
-  each page's `<head>` after `reading.js`: an English page goes to the
+  each page's `<head>` after `moved.js`: an English page goes to the
   language chosen, at the same place, the root (`data-first-visit`) to the
   browser's on a first visit, nothing chosen; the menu opens the page at
   the same place (`#…`) in the language chosen; the page not found is one
   `404.html` holding every language (`.not-found[data-lang]`), shown in the
   address' language, else the one chosen, else the browser's. A choice
-  kept before as `pg-site-lang` moves to `boreale-lang` once (`reading.js`,
-  until 2027-01-31). The footer's Boréale column
-  (`Site.footer()`, read from `sites.json`): the other sites and the privacy
-  and legal notice in the page's language.
-  The page not found
-  stands under the aurora, as the home page's hero.
-- **Reading the documentation**: once the header is scrolled away, a slim
-  bar at the top (the way home, the page's name, the search, the light
-  reading); *Light reading* puts the documentation's pages on a light
-  ground (kept as `pg-reading`, `reading.js` setting it before the first
-  paint); the search's field shows its key, `/`.
-- **The home page's showcase** (site.css's and site.js's "showcase"
-  blocks, the same on the four sites): the tour on a console of our own
-  (`.device`, its sides `DEVICE_GRIPS`), leaning towards the text on a
-  wide screen; the night going on down the page (veils of aurora, faint
-  stars, a horizon over the footer); the features on tiles, their edge lit
-  under the pointer, the three first showing their screen; the sections
-  rising into view once; on a wide screen, the screens' gallery as one
-  large over a strip of the others; the steps joined by a line; a short cross-fade from one page to
-  the next where the browser can. Without script, or with less motion
-  asked, everything stays in place.
-- **The forwarders section** (`#forwarders` on the home page, `fwd_*` keys in the 15 catalogs): what a forwarder is, why it helps, how it works, beside two of the repository's English screens (`FORWARDER_SHOTS`, not localized), and a link to the guide's *Forwarders*.
-- **The screenshots in each language**: the console's screens as the
-  simulator shows them in that language (below), English where there are
-  none (a local build); the console's dark ones, as the site is.
+  kept before as `pg-site-lang` moves to `boreale-lang` once (`moved.js`,
+  until 2027-01-31). The footer ends with the other sites
+  (`sites.json`) and the privacy and legal notice in the page's language.
+- **The screenshots of the documentation, in each language**: the console's
+  screens as the simulator shows them in that language (below), English where
+  there are none (a local build), in its dark theme. A table of screenshots
+  under their names becomes captioned figures (`screenshot_table()`), one per
+  row on a phone, which open larger over the page (`site.js`: swipe or the
+  arrows, down or Esc to close).
 - **On a phone** (an iPhone in Safari or Edge, the same WebKit): no field
   under 16px (iOS zooms into one), 44px to touch, the page beside the notch
   in landscape (`viewport-fit=cover`, `env(safe-area-inset-*)`), each page's
   sections folded under its first paragraph, and nothing wider than the
-  screen (a long `code` breaks). The header goes on two rows up to 1080px,
-  where its links no longer fit beside the menus in every language.
-- **The home page**: install first (the download under it, with the
-  release's date), the three main features then the others, the questions
-  each with its own address (`#faq-<question>`, opened by a link to it). The
-  screenshots open
-  larger over the page (`site.js`: swipe or the arrows, down or Esc to
-  close), the documentation's too: its tables of screenshots under their
-  names become captioned figures (`screenshot_table()`), one per row on a
-  phone. Each section of the documentation has a link to share it, each
-  page the previous and next ones; the changelog folds the older releases.
-- **For a parent in a hurry**: *Locked out?* under the home page's
-  buttons; a check on the compatibility page (a firmware typed, what
+  screen (a long `code` breaks). The home page's screens are cut for it.
+- **For a parent in a hurry**: *Locked out?* beside the home page's
+  install; a check on the compatibility page (a firmware typed, what
   PlayGuard does on it, from `library/boreale-link/modules/playguard/core/fw_policy.h`'s limits as
   `tools/gen_compat.py` reads them); a copy button on each block of code; a
   page that prints as its text alone (its folded parts open); an icon for an
   iPhone's home screen (`images/apple-touch-icon.png`, from Boréale's brand kit).
-- **The home page's install**: two tabs (`site.js`, both under their names
-  without it), the app store or by hand; the release's date links to its notes.
-  The buttons to the simulator say what it downloads (`SITE_SIMULATOR`, the
-  built simulator: its files compressed as GitHub Pages sends them; nothing for
-  a local build without it).
 - **The documentation's search**: a box above its pages (`site.js`), over
   `docs/search.json`, each section of the language's pages, the home page's
   questions and each release of the changelog; every word typed
@@ -166,7 +142,8 @@ pages; no framework, nothing to install but that.
   app's own text for that key in that language
   (`resources/i18n/<language>/playguard.json`), so a menu the site names is
   named as on the console, and follows the app when it changes;
-  `{{version}}` is the latest release (`.release-please-manifest.json`).
+  `{{version}}` is the latest release (`.release-please-manifest.json`),
+  `{{number}}` the same without its "v".
 - **The documentation is `docs/`**, converted from its Markdown at each
   build (without its "Back to the README", GitHub's way back): each language
   reads `docs/<language>/` where it has the page (Canadian French reads
@@ -181,12 +158,20 @@ pages; no framework, nothing to install but that.
   their dark ones), links between the docs and to the README become the
   site's pages, and any other file of the repository links to GitHub. A
   change to `docs/` is a change to the site.
-- `site/assets/` — `site.css` (the site's look, over boreale-site's
-  `boreale.css`), `site.js` (the tour, the gallery, the
-  documentation's search; on a phone, the gallery's dots, the way back to
-  the top; the home page's aurora is boreale-site's `chrome.js`, still when
-  less motion is asked) and `reading.js` (the light reading before the first
-  paint; the old language key's move).
+- `site/assets/` — `site.css` (over boreale-site's `landscape.css`),
+  `site.js` (the evening, the tour, the documentation's search and
+  screenshots), `moved.js` (what the site kept in the browser before, moved
+  or removed once, until 2027-01-31) and `shots/` (the home page's screens).
+- **The home page's screens** are in the repository, `site/assets/shots/`, in
+  each language and both themes: those of the published release, taken after
+  it from its simulator with `tools/home_shots.py` (its head says how), which
+  also has the part of each a phone shows. The Home Assistant dashboard
+  beside them (`ha-*.webp`) is a real one: Home Assistant with
+  [boreale-ha](https://github.com/boreale-labs/boreale-ha), its
+  `tools/fake_agent.py --scenario playguard` as the console, tile and gauge
+  cards of the console's entities, the interface in each language; 540 px
+  wide at twice the density, its phone's cut without the first and last rows.
+  It changes only when the integration's entities do.
 - **What Boréale's sites share** is
   [boreale-site](https://github.com/boreale-labs/boreale-site), the submodule
   `library/boreale-site` (`git submodule update --init`): the languages, the
@@ -194,8 +179,8 @@ pages; no framework, nothing to install but that.
   not repeat: the build stops if it does), the links out and their UTM
   tags, the audience, the checks every site passes, and the assets copied
   into `assets/` at the build (`boreale.copy_assets()`): `boreale.css`
-  (Boréale's colours and fonts, the two menus), `chrome.css` and `chrome.js`
-  (the page chrome, above), `boreale.js` (where the menus open), `lang.js` (the language chosen, the header, above), the
+  (Boréale's colours and fonts, the two menus), `landscape.css`, its pictures and `chrome.js`
+  (the look, above), `boreale.js` (where the menus open), `lang.js` (the language chosen, the header, above), the
   sites' marks, Umami's tracker and the fonts (Sora for the
   headings, Figtree for the text, JetBrains Mono for code and labels, their
   Latin letters; SIL Open Font License, `fonts/OFL-*.txt`; the language
@@ -207,12 +192,11 @@ pages; no framework, nothing to install but that.
   no tracker on a preview.
 - **The screenshots**: `tools/site_screenshots.mjs <simulator> <out-dir>
   [version]` (Node and Playwright) runs the web simulator in a headless
-  Chromium and saves each screen of the home page's gallery, and the three of
+  Chromium and saves each screen the documentation shows, and the three of
   the tour's "new" scene (`branding/tour.html`), in each language,
   `<out-dir>/<language>/<screen>.webp`, on the desktop smoke test's console
   (8 October 2026, 16:00 UTC; the focus without its glow). `SITE_SCREENSHOTS=<out-dir>`
-  tells `build_site.py` to use them, on the home page and in the
-  documentation. Each is on a start of its own, on its tab, the focus in the
+  tells `build_site.py` to use them in the documentation. Each is on a start of its own, on its tab, the focus in the
   page (the sidebar, open, covers its left side), with the keys of
   `tools/readme_screenshots.py`; CI warns when one is not the
   screen of its name in `images/screenshots/`. Taking them, with the tours,
@@ -229,7 +213,7 @@ pages; no framework, nothing to install but that.
   its English dashboard, 960×540, offered as a pull request on
   boreale-labs/boreale for PlayGuard's card on boreale.dev, which someone looks
   at and merges; by hand it is a dry run unless told otherwise. A change to the screenshots'
-  script, or to a screen between releases, shows once taken by hand. A new screen in the gallery is a name in both files: its
+  script, or to a screen between releases, shows once taken by hand. A new screen is a name in both files: its
   tab, and the keys that lead to it from there.
 - **The preview images**: `tools/site_social.mjs <out-dir>` (Node and
   Playwright) writes `<out-dir>/<language>/social.png` (1280×640) from the
@@ -274,8 +258,7 @@ pages; no framework, nothing to install but that.
   needing something else (a script inline, a file from another site) is
   blocked: put it in `site/assets/`. The pages also use
   `branding/` (the mark, the icon), `images/screenshots/` and the tour's
-  minute-long cut (`images/video/playguard-tour-60.mp4`), muted until its sound button
-  (site.js) turns its music on.
+  minute-long cut (`images/video/playguard-tour-60.mp4`).
 
 To look at it locally: `git submodule update --init library/boreale-site`
 (once), `python3 tools/build_site.py /tmp/site` then
