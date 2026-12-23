@@ -2,118 +2,128 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset=".github/readme/banner-light.webp">
-  <img src=".github/readme/banner-dark.webp" alt="PlayGuard: let the console say stop" width="100%">
+  <img src=".github/readme/banner-dark.webp" alt="PlayGuard: parental controls for the Nintendo Switch, on the console" width="760">
 </picture>
-
-### PlayGuard — Nintendo Switch parental controls, right on the console
-
-A limit for each day, a bedtime and a PIN, set on your modded Switch.<br>
-No phone, no Nintendo account, no internet.
-
-[![latest release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fboreale-labs%2FPlayGuard%2Fmain%2F.release-please-manifest.json&query=%24%5B%27.%27%5D&prefix=v&label=release&color=blue)](https://github.com/boreale-labs/PlayGuard/releases/latest)
-[![downloads](https://img.shields.io/github/downloads/boreale-labs/PlayGuard/total)](https://github.com/boreale-labs/PlayGuard/releases)
-[![license: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
-
-[**Download**](https://github.com/boreale-labs/PlayGuard/releases/latest) ·
-[**Try&nbsp;it&nbsp;in&nbsp;your&nbsp;browser**](https://guard.boreale.dev/simulator/?utm_source=github&utm_medium=readme) ·
-[**Documentation**](https://guard.boreale.dev/?utm_source=github&utm_medium=readme) ·
-[**Locked&nbsp;out?**](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#locked-out)
 
 </div>
 
-## Fifteen more minutes?
+# PlayGuard
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset=".github/readme/today-light.webp">
-  <img src=".github/readme/today-dark.webp" alt="Today: 40 minutes left out of 2 hours, extra time in one press, Stop for today, and the bedtime at 21:00" width="100%">
-</picture>
+A homebrew app that sets the Nintendo Switch's own parental controls from the console: play-time limits, bedtime, age rating, PIN. It covers what Nintendo's phone app does, without the phone, a Nintendo account or an internet connection.
 
-*Today* says how much time is left and when it ends. Add 15 minutes, half an hour or an hour in one press, or stop play for today. When the time is up, the console itself says so, then suspends the game or only warns: you choose.
+PlayGuard writes the settings of the system's `pctl` service. The console enforces them, so nothing has to stay running.
 
-## A limit for each day
+[![latest release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fboreale-labs%2FPlayGuard%2Fmain%2F.release-please-manifest.json&query=%24%5B%27.%27%5D&prefix=v&label=release&color=blue)](https://github.com/boreale-labs/PlayGuard/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/boreale-labs/PlayGuard/total)](https://github.com/boreale-labs/PlayGuard/releases)
+[![build](https://github.com/boreale-labs/PlayGuard/actions/workflows/build.yml/badge.svg)](https://github.com/boreale-labs/PlayGuard/actions/workflows/build.yml)
+[![license: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset=".github/readme/rules-light.webp">
-  <img src=".github/readme/rules-dark.webp" alt="Rules: 2 hours on weekdays, 3 hours at the weekend, and the bedtime" width="100%">
-</picture>
+[Download](https://github.com/boreale-labs/PlayGuard/releases/latest) · [Documentation](https://guard.boreale.dev/?utm_source=github&utm_medium=readme) · [Simulator in the browser](https://guard.boreale.dev/simulator/?utm_source=github&utm_medium=readme) · [Locked out?](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#locked-out)
 
-Two hours on school days, three at the weekend, a bedtime for the evening, and a budget for the whole week if you want one. The limit is the console's own: it counts even while PlayGuard is closed.
+## Requirements
 
-## Know what they play
+- A Nintendo Switch running **Atmosphère**. The Switch 2 is not supported.
+- Firmware 21.0.0 or newer for every feature; older ones get everything but the play timer. ![newest firmware the latest release supports](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Fboreale-labs%2FPlayGuard%2Freleases%2Flatest%2Fdownload%2Fcompat.json&query=%24.fw_tested_max&label=latest%20release%3A%20up%20to%20firmware&color=blue)
+- On a firmware newer than that, PlayGuard opens read-only until a release supports it ([compatibility](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme)).
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset=".github/readme/week-light.webp">
-  <img src=".github/readme/week-dark.webp" alt="The week: 9 hours 50 in seven days, a bar for each day, the games and the accounts" width="100%">
-</picture>
-
-Play time by day, by game and by account, on the console and nowhere else.
-
-## Let them see for themselves
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset=".github/readme/child-light.webp">
-  <img src=".github/readme/child-dark.webp" alt="Child view: You have left 40 minutes, play ends around 16:40, bedtime at 21:00" width="100%">
-</picture>
-
-*Child view* shows only the time left and when play ends, large enough to read from across the room. Your PIN brings your screens back.
-
-<sub>The pictures show the look of the next version, already in the browser version. The current release does all this in its own look.</sub>
-
-## And also
-
-- **Right for their age.** The console's age rating and restrictions, with a PIN to go past them.
-- **Homebrew behind the PIN.** PlayGuard and other homebrew on the HOME menu, each one protected if you choose.
-- **Every change can be undone.** A history of what was changed, and backups.
-- **Games that will start.** The installed games checked, and repaired when they can be.
-- **Say yes without getting up.** With [Home Assistant](docs/home-assistant.md) (optional, off by default, in early preview), give extra time or change the limits from your phone, over your own network.
-- **In the console's 15 languages**, light or dark, with [theme files of your own](docs/themes.md).
-
-Everything it does: [features](https://guard.boreale.dev/docs/features/?utm_source=github&utm_medium=readme).
-
-## Try it first
-
-The real app, against a simulated console, in your browser:
-
-[Unlocked for now](https://guard.boreale.dev/simulator/?unlocked=1&utm_source=github&utm_medium=readme) · [Time's up](https://guard.boreale.dev/simulator/?restricted=1&utm_source=github&utm_medium=readme) · [First start, no PIN](https://guard.boreale.dev/simulator/?not_set_up=1&utm_source=github&utm_medium=readme) · [On the TV, larger text](https://guard.boreale.dev/simulator/?docked=1&utm_source=github&utm_medium=readme)
+> [!WARNING]
+> PlayGuard uses the restricted `pctl` service, some of it through `*ForDebug` commands. Use it at your own risk.
 
 ## Install
 
-> [!WARNING]
-> **You need a console running Atmosphère** (custom firmware). PlayGuard uses the restricted `pctl` service, some of it through `*ForDebug` commands: **use it at your own risk**. No Switch 2.
+1. Install *PlayGuard* from the Homebrew App Store or sphaira's App Store, or extract `playguard.zip` from the [latest release](https://github.com/boreale-labs/PlayGuard/releases/latest) to the root of the SD card.
+2. Open the homebrew menu over a game (hold **R** while starting it, not in applet mode), with a parent's user, and start PlayGuard. *First steps* sets the PIN, a limit and the clock.
 
-1. On the console, search for *PlayGuard* in the **Homebrew App Store** or in **sphaira**'s App Store, and install it.
-   By hand instead: extract `playguard.zip` from the [**latest release**](https://github.com/boreale-labs/PlayGuard/releases/latest) to the **root of the SD card**.
-2. Hold **R** while starting a game with a **parent's user**, open PlayGuard from the homebrew menu and follow *First steps*: a PIN, a limit, the clock.
+If the console is still linked to Nintendo's [phone app](https://apps.apple.com/app/id1190074407), use *Security › Unlink the companion app*: its next sync would overwrite the settings.
 
-> [!TIP]
-> Still linked to Nintendo's [Parental Controls](https://apps.apple.com/app/id1190074407) phone app? Use *Security › Unlink the companion app*, or its next sync overwrites what you set.
+## Features
 
-**Firmware:** ![newest firmware the latest release supports](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Fboreale-labs%2FPlayGuard%2Freleases%2Flatest%2Fdownload%2Fcompat.json&query=%24.fw_tested_max&label=latest%20release%3A%20up%20to%20firmware&color=blue)
+- **Play timer**: a limit for every day or per day of the week, a weekly budget, extra time, *Stop for today*, *Block all games*. When the time is up, the console suspends the game or only warns.
+- **Bedtime and breaks**: one bedtime or one per day, periodic pauses.
+- **Restrictions**: age rating, communication, PIN, temporary unlock.
+- **Activity**: play time per day, game and account, with export, kept on the SD card.
+- **Forwarders**: PlayGuard and other homebrew on the HOME menu, behind the PIN if wanted.
+- **History and backups**: each change is logged and can be undone; settings are saved to one file.
+- **Console tools**: NTP clock check, integrity check and repair of installed games, journal, diagnostic report.
+- **Remote link** (optional, off by default): MQTT over the local network, with Home Assistant discovery. [Guide](docs/home-assistant.md)
+- 15 languages, light and dark, [theme files](docs/themes.md).
 
-- From 21.0.0 up to that one, every feature. On an older one, everything but the play timer.
-- On a newer one, PlayGuard opens read-only until a release supports it. [Check your console's firmware](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme).
-- With a replacement HOME menu, [SwitchU](https://github.com/PoloNX/SwitchU) honours the limits from its version 1.4.2 ([details](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme#replacement-home-menus)).
+[Full list](https://guard.boreale.dev/docs/features/?utm_source=github&utm_medium=readme)
 
-## Good to know
+## Screenshots
 
-- **Can my child get around it?** Not without the PIN, but changing the console's clock starts the day's count again, and a second system (emuMMC) has settings of its own. A teenager with a computer and the SD card will manage it. [If a child played past the limit](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#the-child-played-past-the-limit).
-- **One limit per child?** No: the console has a single play timer, the same for every user.
-- **Does anything run in the background?** Not PlayGuard: it sets the console's own controls and can be closed. Two [modules](sysmodule/README.md) are optional.
-- **Forgot the PIN?** [Here is the way back in](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#locked-out).
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/today-light.webp">
+  <img src=".github/readme/today-dark.webp" alt="Today: 40 minutes left out of 2 hours, extra time, stop for today, bedtime at 21:00" width="100%">
+</picture>
 
-## Documentation
+<table>
+<tr>
+<td width="33%">
 
-**[guard.boreale.dev](https://guard.boreale.dev/?utm_source=github&utm_medium=readme)**, in the console's 15 languages:
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/rules-light.webp">
+  <img src=".github/readme/rules-dark.webp" alt="Rules: 2 hours on weekdays, 3 hours at the weekend, bedtime" width="100%">
+</picture>
 
-- [Getting started](https://guard.boreale.dev/docs/getting-started/?utm_source=github&utm_medium=readme)
-- [Install, update, remove](https://guard.boreale.dev/docs/install/?utm_source=github&utm_medium=readme)
-- [Troubleshooting](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme) · [Locked out?](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#locked-out)
+</td>
+<td width="33%">
 
-The Markdown sources live in [`docs/`](docs/), with the reference pages: [`config.json`](docs/config.md) · [themes](docs/themes.md) · [how parental controls work](docs/parental-controls.md) · [companion app](docs/companion-app.md) · [optional sysmodules](sysmodule/README.md).
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/week-light.webp">
+  <img src=".github/readme/week-dark.webp" alt="The week: play time per day, per game and per account" width="100%">
+</picture>
+
+</td>
+<td width="33%">
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/child-light.webp">
+  <img src=".github/readme/child-dark.webp" alt="Child view: the time left and when play ends" width="100%">
+</picture>
+
+</td>
+</tr>
+</table>
+
+<sub>From left to right: rules, activity, child view. These show the Horizon look of the next version (`main`, and the simulator); 1.x releases up to now have the previous look.</sub>
+
+## Known limits
+
+- The console has a single play timer, shared by every user: there is no limit per child.
+- Changing the console's clock starts the day's count again, and an emuMMC has parental controls of its own.
+- Someone with a computer and the SD card can get around it. [What to check](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#the-child-played-past-the-limit)
+- A replacement HOME menu has to support the limits itself: [SwitchU](https://github.com/PoloNX/SwitchU) does from 1.4.2 ([details](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme#replacement-home-menus)).
+
+## Build
+
+```sh
+git clone --recursive https://github.com/boreale-labs/PlayGuard && cd PlayGuard
+make test        # host tests: gcc, g++, zlib headers
+make desktop     # the UI against a simulated console: X11, Wayland and D-Bus dev packages
+make web         # the same simulator for a browser: Emscripten
+make             # playguard.nro: devkitPro's switch-dev
+make dist        # playguard.zip, laid out for the SD card
+```
+
+[Every target and what it needs](docs/contributing/build.md) · [simulator variables](docs/contributing/simulator.md) · [tests and CI](docs/contributing/tests.md)
+
+The simulator also runs online: [Unlocked for now](https://guard.boreale.dev/simulator/?unlocked=1&utm_source=github&utm_medium=readme) · [Time's up](https://guard.boreale.dev/simulator/?restricted=1&utm_source=github&utm_medium=readme) · [First start, no PIN](https://guard.boreale.dev/simulator/?not_set_up=1&utm_source=github&utm_medium=readme) · [On the TV, larger text](https://guard.boreale.dev/simulator/?docked=1&utm_source=github&utm_medium=readme)
+
+## How it is built
+
+| Path | |
+|---|---|
+| `source/core/` | C layer over libnx: `pctl`, play data, installed games |
+| `source/util/`, `source/action/` | configuration, history, backups, the flows behind the screens (no UI) |
+| `source/activity/`, `source/tab/`, `source/view/`, `source/ui/` | screens, in C++ and XML |
+| `source/sim/` | the simulated console of the desktop and web builds |
+| `sysmodule/` | the optional recovery sysmodule ([README](sysmodule/README.md)) |
+| `library/` | submodules: [Aurore](https://github.com/boreale-labs/Aurore) (UI), [boreale-kit](https://github.com/boreale-labs/boreale-kit) (shared screens), [boreale-link](https://github.com/boreale-labs/boreale-link) (MQTT, TLS, agent), [lantern-sdk](https://github.com/boreale-labs/lantern-sdk) |
+
+[Code layout](docs/contributing/layout.md) · [how the Switch's parental controls work](docs/parental-controls.md) (services, commands, play-timer block) · [`config.json`](docs/config.md) · [companion app](docs/companion-app.md) · [remote link protocol](docs/sync-protocol.md)
 
 ## Contributing
-
-[![build](https://github.com/boreale-labs/PlayGuard/actions/workflows/build.yml/badge.svg)](https://github.com/boreale-labs/PlayGuard/actions/workflows/build.yml)
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
