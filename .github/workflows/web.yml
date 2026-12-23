@@ -290,12 +290,11 @@ jobs:
           } | tee -a "$GITHUB_ENV"
       # The website's screenshots, each screen in each language, in the site's
       # dark theme (tools/site_screenshots.mjs), from the simulator just built in
-      # the Chromium the step above installed; the preview image of each
-      # language (tools/site_social.mjs) and the home page's tour in each
+      # the Chromium the step above installed; the home page's tour in each
       # language but English (tools/render_tour.mjs) made from them. For a
       # release, or by hand (above); otherwise main's, as published. Nothing
       # of Playwright goes into the site.
-      - name: The screenshots, preview images and tours in each language
+      - name: The screenshots and tours in each language
         if: env.TAKE_SCREENS == '1'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -323,7 +322,6 @@ jobs:
           npx playwright install chromium
           sudo apt-get install -y -q --no-install-recommends ffmpeg
           SITE_SCREENSHOT_JOBS="$(nproc)" node tools/site_screenshots.mjs "$simulator" shots "$version"
-          node tools/site_social.mjs shots
           TOUR_JOBS="$(nproc)" node tools/render_tour.mjs shots
       # A screenshot of another screen than its name says goes unseen among
       # 150 (1.4.0's gallery): each language's against the repository's of
@@ -352,7 +350,7 @@ jobs:
             done
             echo "$line"
           done
-      - name: Main's screenshots, preview images and tours
+      - name: Main's screenshots and tours
         if: env.TAKE_SCREENS != '1'
         env:
           RELEASE: ${{ steps.what.outputs.release }}
@@ -370,9 +368,7 @@ jobs:
             SITE_SCREENSHOTS_FROM="$MAIN_SITE" node tools/site_screenshots.mjs build-web/simulator shots
             for lang in fr fr-CA de es es-419 it nl pt pt-BR ru ja ko zh-Hans zh-Hant; do
               [ -d "shots/$lang" ] || continue
-              for f in tour.mp4 social.png; do
-                curl -sfL -o "shots/$lang/$f" "${MAIN_SITE}assets/images/screenshots/$lang/$f" || rm -f "shots/$lang/$f"
-              done
+              curl -sfL -o "shots/$lang/tour.mp4" "${MAIN_SITE}assets/images/screenshots/$lang/tour.mp4" || rm -f "shots/$lang/tour.mp4"
             done
           fi
           # A release: its English pages show the repository's screenshots
@@ -482,7 +478,7 @@ jobs:
     permissions:
       contents: read
       pages: read   # asked by the reusable workflow
-    uses: boreale-labs/boreale-site/.github/workflows/site.yml@137becf8d257d5d3acaa49fe1028b1cc147a20c5 # main, 2026-12-23
+    uses: boreale-labs/boreale-site/.github/workflows/site.yml@8b5d8af6aa1278b75678acb7b256bd0bbd644a57 # main, 2026-12-23
     with:
       library_only: true
       download_artifact: site

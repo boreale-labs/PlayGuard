@@ -19,7 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // icon.jpg (the NRO icon), the loading screen's wordmarks
 // (resources/img/wordmark*.png), images/apple-touch-icon.png, icon-192.png and
 // icon-512.png (maskable: the logo inside the middle 80 % Android may crop to),
-// images/social-preview.png and the README's .github/readme/banner.png.
+// and the README's .github/readme/banner.png.
 const jobs = [
   { svg: 'branding/store-icon.svg', out: 'images/store/icon.png',   w: 256, h: 150, type: 'png' },
   { svg: 'branding/banner.svg',     out: 'images/store/banner.png', w: 848, h: 208, type: 'png' },
