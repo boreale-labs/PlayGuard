@@ -39,6 +39,10 @@ class ClockTab : public TabBase
     aurore::Label*  network_state = nullptr;
     aurore::Label*  network_drift = nullptr;   // how far from the time servers, when measured
     aurore::Rectangle* network_dot = nullptr;
+    aurore::Box*    console_card = nullptr;
+    aurore::Box*    server_card = nullptr;     // the time servers' time, while a measurement holds
+    CadranDigits* server_time = nullptr;
+    aurore::Label*  server_from = nullptr;
     bool busy = false;
     bool autosync_off = false;   // "Synchronise Clock via Internet" read as off
     bool offline = false;        // the last measurement: no server answered
@@ -74,6 +78,10 @@ class ClockTab : public TabBase
     // when not measured), amber when `drifted`.
     void show_clocks(const std::string& user_text, const std::string& network_text,
                      clock_logic::NetworkState network_is, const std::string& drift, bool drifted);
+
+    // The time servers' time on the right (`text`, "" with no measurement: no
+    // card) and which ones say so.
+    void show_server(const std::string& text, const std::string& from);
 
     AURORE_BIND(aurore::DetailCell, autosync, "ck_auto");
     AURORE_BIND(aurore::DetailCell, zone,     "ck_zone");

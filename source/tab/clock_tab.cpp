@@ -121,7 +121,7 @@ ClockTab::ClockTab()
         this->refresh();
         return true;
     });
-    // Both clocks large, side by side.
+    // Both clocks large, side by side, and the time servers' once measured.
     if (aurore::Box* column = this->list.content()) {
         auto* row = new aurore::Box(aurore::Axis::ROW);
         row->setAlignItems(aurore::AlignItems::STRETCH);
@@ -137,6 +137,7 @@ ClockTab::ClockTab()
         this->user_date = kit::label("", 15.5f, "cadran/text2");
         this->user_date->setMarginTop(4);
         console->addView(this->user_date);
+        this->console_card = console;
         row->addView(console);
 
         this->network_card = kit::top_card(true);
@@ -159,11 +160,24 @@ ClockTab::ClockTab()
         state->addView(this->network_state);
         this->network_card->addView(state);
         this->network_drift = kit::label("", 15.5f, "cadran/text2");
-        this->network_drift->setSingleLine(true);
         this->network_drift->setMarginTop(5);
         this->network_card->addView(this->network_drift);
         ui::set_visible(this->network_drift, false);
         row->addView(this->network_card);
+
+        this->server_card = kit::top_card(true);
+        this->server_card->setMarginLeft(12);
+        this->server_card->addView(kit::kicker("server", "playguard/clock/section_server"_i18n));
+        this->server_time = new CadranDigits();
+        this->server_time->setFontSize(46);
+        this->server_time->setMarginTop(10);
+        this->server_card->addView(this->server_time);
+        this->server_from = kit::label("", 15.5f, "cadran/text2");
+        this->server_from->setSingleLine(true);
+        this->server_from->setMarginTop(4);
+        this->server_card->addView(this->server_from);
+        ui::set_visible(this->server_card, false);
+        row->addView(this->server_card);
 
         // Under the section's title.
         const auto& lines = column->getChildren();
@@ -200,18 +214,22 @@ void ClockTab::refresh()
     // Said with what it was compared to: the two clocks above agree with each
     // other, so a gap alone reads as one between them.
     std::optional<int64_t> offset;
-    std::string drift;
+    std::string drift, from;
     if (this->last.ok && this->last.offset_known) {
         offset = this->last.offset;
         drift = aurore::getStr("playguard/clock/drift_servers", clock_flow::offset_text(*offset));
+        from = aurore::getStr("playguard/clock/dialog_asked", (int)this->answered(this->last), (int)this->last.lines.size());
     } else if (const auto kept = clock_logic::background((int64_t)std::time(nullptr))) {
         offset = kept->offset;
         drift = aurore::getStr("playguard/clock/drift_server", clock_flow::offset_text(*offset), kept->server);
+        from = kept->server;
     }
     this->show_clocks(R_SUCCEEDED(s.user_rc) ? ui::time_text(s.user_time + ticked) : na,
                       R_SUCCEEDED(s.network_rc) ? ui::time_text(s.network_time + ticked) : na,
                       clock_logic::network_state(R_SUCCEEDED(s.accuracy_rc), s.accuracy, offset), drift,
                       offset && clock_logic::drifted(*offset));
+    // The network clock as it ticks, put right by the gap: the three tick together.
+    this->show_server(offset && R_SUCCEEDED(s.network_rc) ? ui::time_text((uint64_t)((int64_t)(s.network_time + ticked) + *offset)) : std::string(), from);
     ui::set_detail(autosync, ui::bool_text(R_SUCCEEDED(s.automatic_rc), s.automatic,
                                            "playguard/common/on"_i18n, "playguard/common/off"_i18n));
     this->autosync_off = R_SUCCEEDED(s.automatic_rc) && !s.automatic;
@@ -292,6 +310,19 @@ void ClockTab::show_clocks(const std::string& user_text, const std::string& netw
     this->network_time->setThemeColor("textColor", bad ? "cadran/amber" : "cadran/text");
     this->network_card->setThemeColor("backgroundColor", bad ? "cadran/amber_surf" : "cadran/surf");
     this->network_card->setThemeColor("borderColor", bad ? "cadran/amber_line" : "cadran/line");
+}
+
+void ClockTab::show_server(const std::string& text, const std::string& from)
+{
+    if (!this->server_card) return;
+    const bool shown = !text.empty();
+    if (shown) {
+        this->server_time->setText(split_time(text).second);
+        this->server_from->setText(from);
+    }
+    // With three cards, the network clock keeps the room its longer lines need.
+    this->network_card->setGrow(shown ? 1.75f : 1.0f);
+    ui::set_visible(this->server_card, shown);
 }
 
 void ClockTab::choose_region()
