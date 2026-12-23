@@ -119,22 +119,43 @@
   function startEnvironment(values, known, language, theme) {
     const env = { SDL_EMSCRIPTEN_KEYBOARD_ELEMENT: '#canvas' };
     const config = { language, theme, screens_seen: 1 };   // the simulator is never an update: no "settings have moved" card
-    // The look: the one asked for; Boréale for steps to replay without one, as
-    // they were noted over its sidebar; else the one a new install starts with,
-    // and its choice offered when that is what the console is (not_set_up).
-    const steps = values.get('rec') || isOn(values.get('tour'));
-    const look = values.get('look') || (steps ? 'boreale' : 'horizon');
-    const first = isOn(values.get('not_set_up')) && !values.get('look') && !steps;
-    config.look_extra = { schema: 1, values: { 'kit/appearance': look, 'kit/look_ask': first ? 'first' : 'done' } };
     for (const [name, value] of values) {
-      if (name === 'lang' || name === 'theme' || name === 'look') continue;
+      if (name === 'lang' || name === 'theme') continue;
       const p = known.get(name);
       if (p?.page) continue;
-      if (p?.config) { if (value) config[p.config] = value; continue; }
+      if (p?.config) { if (value) setConfig(config, p, value); continue; }
       const v = envValue(p, value);
       if (v !== '') env[envName(name)] = v;
     }
+    // What the page starts with where the URL says nothing (`default`).
+    for (const p of known.values()) if (p.config && p.default && !values.get(p.name)) setConfig(config, p, p.default);
+    // A console never set up asks for the look first, as a new install does;
+    // not when the URL already names one, nor before steps to replay.
+    if (isOn(values.get('not_set_up')) && !values.get('look') && !values.get('rec') && !isOn(values.get('tour')))
+      config.look_extra.values['kit/look_ask'] = 'first';
     return { env, config };
+  }
+
+  // A setting in config.json: its own key, or one of look_extra's (`extra`),
+  // which the app keeps with the schema it reads.
+  function setConfig(config, p, value) {
+    if (!p.extra) { config[p.config] = value; return; }
+    const section = config[p.config] ?? { schema: 1, values: {} };
+    config[p.config] = { ...section, values: { ...section.values, [p.extra]: value } };
+  }
+
+  // The kept config.json with what the page starts with over it: a default
+  // only where nothing is kept, one of look_extra's among those kept.
+  function mergeConfig(kept, config, values, known) {
+    const out = { ...kept, ...config };
+    for (const p of known.values()) {
+      if (!p.extra || !config[p.config]) continue;
+      const before = kept[p.config];
+      const chosen = values.get(p.name);
+      if (before?.schema > 1 || (!chosen && before?.values?.[p.extra])) out[p.config] = before;
+      else out[p.config] = { ...before, schema: 1, values: { ...before?.values, ...config[p.config].values } };
+    }
+    return out;
   }
 
   // `+1 h 5 min` for a time moved on by that many seconds; '' for none.
@@ -239,7 +260,7 @@
 
   const SimLogic = {
     LANGUAGES, FLAGS, flag, FALSY, STEP_BUTTONS, isOn, consoleLanguage, firstConsoleLanguage, readQuery, toQuery, changedNames,
-    envValue, envName, KEPT_SCHEMA, KEPT_FILE, keptState, startEnvironment, skipText, durationText, consoleLine, parseSteps, stepValue, stepsText, ownSite, linkOutAttributes,
+    envValue, envName, KEPT_SCHEMA, KEPT_FILE, keptState, startEnvironment, mergeConfig, skipText, durationText, consoleLine, parseSteps, stepValue, stepsText, ownSite, linkOutAttributes,
   };
   if (typeof module === 'object' && module.exports) module.exports = SimLogic;
   else root.SimLogic = SimLogic;

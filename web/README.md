@@ -6,29 +6,24 @@ against a simulated console, to click through a change, try a state or show
 a screen without a build on the console. Its games are the desktop
 simulator's made-up ones, with their key art for icons and in the album
 ([docs/contributing/simulator.md](../docs/contributing/simulator.md)).
-In the website's look, over boreale-site's `boreale.css` and `boreale.js`
-(copied by CMake with its `fonts/`, the sites' marks into `marks/`, and
-`branding/mark.svg`): its colours, its header in Boréale's night whatever the
-theme (the name opening the menu of Boréale's sites, the links to the
-website, the website's language menu, the theme's menu, a short face of them
-on a phone) and Sora for the name. The two menus and where they open are
-boreale-site's; `simulator.css` keeps the page's own: its light and dark
-themes on `:root`, its header, the language button as tall as the theme's
-select beside it, and the privacy and legal notice under the sites
-(`.sites-legal`). The language menu is the website's (boreale-site's
-`Site.languages()`): a button with the page's flag and language (its flag
-and code on a phone, its flag alone under 380px), and under it the 15
-languages in a popover, each with its flag, the page's marked (Esc or a click
-elsewhere closes it, the focus back on the button; ↓ on the button opens it
-at the language in use, the arrows, Home and End move through it). Its links
-are the simulator's own (`simulator.js`' `setUpLanguages()`: this page with
-the same settings in the language, `lang=`), not boreale-site's `lang.js`,
-which the page does not load. The menu of Boréale's sites is a copy of
-`Site.switcher()` in `index.html`, its texts (`sites_*`) in `web/i18n/`:
-the page has no loader for boreale-site's catalogs, so a site added to
-`sites.json` is added here too. The flags are boreale-site's
-`fonts/twemoji-flags.woff2` (Twemoji's 15, CC-BY 4.0,
-`fonts/LICENSE-twemoji-flags.txt`), so Windows shows them too.
+It opens in Horizon, PlayGuard's new look, over the drawn landscape of the
+website: the console on the lake, what to try first under it, the settings
+out of the way until asked for.
+
+The page's look is boreale-site's, shared with Pulka's simulator and Aurore's
+demo and copied by CMake: `simulator/simulator.css` (both themes, a phone
+held either way), `simulator/sites.js` with `sites.json` (the menu of
+Boréale's sites and the words these pages share, in the 15 languages:
+nothing to add here when a site is), `boreale.css` and `boreale.js`, the
+`fonts/`, the sites' `marks/` and the `landscape/`; `branding/mark.svg` is
+PlayGuard's. The language menu lists the 15 languages, each with its flag,
+the page's marked (Esc or a click elsewhere closes it, the focus back on the
+button; ↓ on the button opens it at the language in use, the arrows, Home and
+End move through it). Its links are the simulator's own (`simulator.js`'
+`setUpLanguages()`: this page with the same settings in the language,
+`lang=`), not boreale-site's `lang.js`, which the page does not load. The
+flags are boreale-site's `fonts/twemoji-flags.woff2` (Twemoji's 15, CC-BY
+4.0, `fonts/LICENSE-twemoji-flags.txt`), so Windows shows them too.
 
 - **main**: [guard.boreale.dev/simulator/](https://guard.boreale.dev/simulator/?utm_source=github&utm_medium=docs), on PlayGuard's
   website ([`site/README.md`](../site/README.md)).
@@ -47,19 +42,30 @@ the page has no loader for boreale-site's catalogs, so a site added to
   `console`, …), written into the simulated `config.json` before PlayGuard
   starts. A variable the panel does not know (one a newer build reads) still
   reaches PlayGuard.
+- **The look** (`look=`: `horizon`, `mosaique`, `boreale`) is Horizon unless
+  the URL or the panel says otherwise: `params.json`'s `default`, written into
+  the simulated `config.json` as PlayGuard keeps it (`look_extra`). With
+  *Keep the state*, the look chosen in PlayGuard stays. A console never set
+  up (`not_set_up=1`) asks for its look first, as a new install does, unless
+  the URL names one or replays steps (`rec`, `tour`).
+- **What to try first**, under the screen: `params.json`'s `try`, each a set
+  of variables and the steps that open it (`rec`), with its two texts in
+  `i18n/` (`try_<id>`, `try_<id>_text`): fifteen more minutes given, the
+  child's screen, the time up, the tour.
 - **The language** is the browser's, if the console has it (`fr-CA` for a
   Canadian browser, `es-419` for a Mexican one, `zh-Hant` for Taiwan…; else
   English), unless the URL says `lang=` (`fr`, `de`, `zh-Hans`, …) or the
   header's language menu picks another (each language a link to the page
   with the same settings in it, which reloads it). The page is in the 15 languages of the
   console, and PlayGuard always starts in the page's.
-- **The theme** is *Dark* by default, as PlayGuard on a console. The
-  header chooses *Auto* (the browser's) or *Light* instead (kept for the next
-  visits, and put in the URL so a copied link shows it), and `theme=auto` /
-  `theme=light` / `theme=dark` in the URL wins over both. PlayGuard starts with the page's theme. It reads it
+- **The theme** is *Auto* by default, the browser's. The header's menu
+  chooses *Light* or *Dark* instead (kept for the next visits, and put in the
+  URL so a copied link shows it), and `theme=auto` / `theme=light` /
+  `theme=dark` in the URL wins over both. PlayGuard starts with the page's theme. It reads it
   only at start-up: when the system's changes while it runs, under *Auto*, the
   page follows at once and offers to restart PlayGuard with it.
-- **The side panel** shows the variables and changes them; **Apply** reloads
+- **The side panel**, closed until **Settings** opens it (kept for the next
+  visits), shows the variables and changes them; **Apply** reloads
   the page with the new URL, so PlayGuard starts again from a fresh state, and
   **Copy link** gives a link that opens that state. **Presets** set common
   states in one go (keeping the language, theme, first tab and *Keep the
@@ -102,8 +108,8 @@ the page has no loader for boreale-site's catalogs, so a site added to
   L, R, Shift+L (ZL), Shift+R (ZR), + or P, − or M, Backspace (Ⓑ). A click is
   a touch. **Pad** shows an on-screen controller (shown by default on a touch
   screen): right under the screen on a phone in portrait, on either side of it
-  in landscape, as on a Switch. On a phone, the tools under it (Screenshot, Steps
-  link, Tour…) are behind **Tools**. With the browser's data saver on, the page
+  in landscape, as on a Switch. The tools (Screenshot, Record, Steps
+  link…) are behind **Tools**. With the browser's data saver on, the page
   waits for a touch before downloading PlayGuard (a few megabytes), unless its
   service worker already keeps it. On a phone, **Copy link** and **Steps link** open the
   system's share sheet (Messages, mail…) where there is one. A gamepad works through the browser. On a
@@ -129,7 +135,8 @@ the page has no loader for boreale-site's catalogs, so a site added to
   phone: its screen is kept on (Wake Lock).
 - **Version** (Settings, at the top, when a release has its own): main's
   simulator (`simulator/dev/`) or a release's (`simulator/<tag>/`;
-  `simulator/` itself is the latest release's, its `build.json` naming it),
+  `simulator/` itself is the latest release's, its `build.json` naming it,
+  or main's while no release opens in Horizon, before 1.5.0),
   opened with the same settings (`releases.json`, laid out by `pages.yml`);
   from `dev/` or a release's folder, the site is two folders up.
 - **Screenshot** saves the screen as it is (1280×720); **Record** saves a
@@ -145,8 +152,9 @@ the page has no loader for boreale-site's catalogs, so a site added to
   1280×720), `s:name=value` (a live setting) or `say:key` (a line of the
   tour); `runSteps()` plays them for the smoke test. With *Keep the state*,
   a link replays from the kept state of whoever opens it.
-- **Tour** (`tour=1`): steps through the tabs, then an hour of play, a line
-  above the screen for each, in the page's language.
+- **Tour** (`tour=1`): steps through the look's places (`simulator.js`'
+  `TOUR_PLACES`; Boréale's tabs with `look=boreale`), then an hour of play, a
+  line above the screen for each, in the page's language.
 - **Report a problem** opens GitHub's bug form with its *How to reproduce*
   filled in: the steps link, the build, the browser and the end of the log
   (as much as a URL takes).
@@ -204,7 +212,7 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   `/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc` (Debian and
   Ubuntu's `fonts-noto-cjk`), or `-DPLAYGUARD_WEB_CJK_FONT=<file>`; without
   one, the build goes on with a warning and those languages show boxes.
-- The page: `index.html`, `simulator.js`, `simulator.css`; `sim_logic.js`,
+- The page: `index.html`, `simulator.js`; `sim_logic.js`,
   what of it touches neither the page nor PlayGuard (the languages, the URL,
   the variables, the steps' format), tested with Node (`node --test
   tests/web_page/*.test.js`, CI); `params.json`, the panel's entries;

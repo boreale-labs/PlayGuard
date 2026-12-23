@@ -8,12 +8,15 @@ simulator, in the console's 15 languages and in both themes:
 
 English's folder is site/assets/shots/ itself, as its pages are at the site's
 root. The screens and their phone's cut are SHOTS below; build_site.py reads
-their sizes there. The simulator is the published release's: the home page
-shows what a console gets today. After a release (docs/contributing/releases.md):
+their sizes there. The screens are in Horizon, the look the simulator opens in
+(web/params.json, `look`), which main has and 1.4.0 has not: until 1.5.0 they
+come from main's simulator, and the page says that the look comes with the
+next version (site_home.py's new_look). After a release that has it
+(docs/contributing/releases.md):
 
-    gh release download v1.4.0 -p playguard-simulator.zip && unzip -d /tmp/simulator playguard-simulator.zip
+    gh release download v1.5.0 -p playguard-simulator.zip && unzip -d /tmp/simulator playguard-simulator.zip
     python3 web/serve.py /tmp/simulator 8000 &
-    python3 tools/home_shots.py http://127.0.0.1:8000/ 1.4.0 [--clips] [language...]
+    python3 tools/home_shots.py http://127.0.0.1:8000/ 1.5.0 [--clips] [language...]
 
 --clips: the clips alone. The screens' addresses in the simulator (live()) are
 to be opened once too: a release can move what their steps go through.
@@ -32,27 +35,26 @@ from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "assets" / "shots"
-# name: (the tab it opens on, the keys to it once the focus is in the page,
+# name: (the tab it opens on, the keys pressed there (capture_shots.py has
+#        pressed Right: back on the first button),
 #        the picture's width, the phone's cut: x, y, width, height of the
 #        app's 1280x720 screen).
-# The phone's cuts stop between two cards, in every language.
+# The phone's cuts keep the title and what is under it, in every language.
 SHOTS = {
-    "today": ("", [], 1600, (98, 85, 606, 270)),
-    "week": ("play_timer", ["ArrowUp"] * 8, 1280, (596, 190, 632, 268)),
-    "activity": ("activity", [], 1280, (98, 304, 576, 232)),
+    "today": ("", ["ArrowLeft"], 1600, (40, 110, 900, 530)),
+    "week": ("play_timer", ["ArrowLeft"], 1280, (40, 100, 900, 425)),
+    "activity": ("activity", ["ArrowLeft"], 1280, (40, 90, 795, 425)),
 }
 # A console in order: its clock set, its games sound, Nintendo's app unlinked.
-STATE = {"accurate": "1", "games_ok": "1", "unpaired": "1", "look": "boreale"}   # the look with a sidebar, whose screens these are
+STATE = {"accurate": "1", "games_ok": "1", "unpaired": "1"}
 PHONE_WIDTH = 760
 THEMES = ("light", "dark")
 JOBS = 4
-# The steps from the simulator's start to each screen, for whoever tries it (web/README.md, `rec=`).
-STEPS = {"today": "right", "week": "right.up*8", "activity": "right"}
 # Fifteen more minutes, on Today: the seconds it lasts, the buttons pressed and when, and what a phone sees of it, in the
-# proportions of its picture: the ring, the question, the ring again.
-RING, QUESTION = (98, 85, 606, 271), (270, 170, 740, 331)
+# proportions of its picture: the time left, the question, the time left again.
+DAY, QUESTION = (40, 110, 900, 530), (260, 165, 760, 448)
 CLIP = {"screen": "today", "seconds": 7.5, "steps": [(1, "a"), (3.2, "right"), (3.9, "a")],
-        "phone": [(0, RING), (1.1, QUESTION), (4.1, RING)]}
+        "phone": [(0, DAY), (1.1, QUESTION), (4.1, DAY)]}
 # Drawn by the processor in real time: more at once would lose frames.
 CLIP_JOBS = 2
 
@@ -72,7 +74,7 @@ def phone_size(name):
 def live(name, language):
     """The simulator's query that opens it on the screen, the console in order as in the picture."""
     tab = SHOTS[name][0]
-    return urlencode({"lang": language, **({"tab": tab} if tab else {}), **STATE, "rec": STEPS[name]}, safe="*")
+    return urlencode({"lang": language, **({"tab": tab} if tab else {}), **STATE})
 
 
 def take_clip(capture_shots, clips, base, version, folder, language, theme):
@@ -84,9 +86,8 @@ def take_clip(capture_shots, clips, base, version, folder, language, theme):
             executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM") or None,
             args=["--no-proxy-server", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         page = browser.new_context(viewport={"width": 1400, "height": 900}, locale="en-US", timezone_id="UTC").new_page()
-        url = capture_shots.simulator_url("playguard", version, base, SHOTS[name][0], language, theme) + "&look=boreale"
+        url = capture_shots.simulator_url("playguard", version, base, SHOTS[name][0], language, theme)
         capture_shots.capture(page, "playguard", url)
-        page.evaluate("(steps) => runSteps(steps)", STEPS[name])
         capture_shots.still(page, name)
         frames = clips.record(page, CLIP["seconds"], CLIP["steps"])
         browser.close()
@@ -109,7 +110,7 @@ def take(capture_shots, base, version, folder, language, theme, name):
         context.clock.set_fixed_time(datetime.fromtimestamp(capture_shots.NOW, timezone.utc))
         page = context.new_page()
         first = capture_shots.capture(page, "playguard", capture_shots.simulator_url(
-            "playguard", version, base, tab, language, theme) + "&look=boreale")
+            "playguard", version, base, tab, language, theme))
         # The page rounds the console's screen: its corners would show the page behind.
         page.evaluate("for (let e = document.getElementById('canvas'); e; e = e.parentElement) e.style.borderRadius = '0'")
         png = capture_shots.in_page(page, name, first)

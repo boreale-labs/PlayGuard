@@ -165,7 +165,8 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
     // The footer's clock follows the browser's: from the smoke test's 16:00 too.
     await page.clock.install({ time: new Date(NOW * 1000) });
     await page.clock.resume();
-    const query = new URLSearchParams({ lang, theme, still_focus: '1', look: 'boreale', now: String(NOW), ...params });
+    // The documentation shows Boréale's look: its sidebar is what the keys below follow.
+    const query = new URLSearchParams({ look: 'boreale', lang, theme, still_focus: '1', now: String(NOW), ...params });
     if (tab) query.set('tab', tab);
     if (version) query.set('version', `${version}:`);
     await page.goto(`${base}?${query}`);
