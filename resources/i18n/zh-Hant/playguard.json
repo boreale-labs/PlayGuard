@@ -1939,8 +1939,7 @@
         },
         "server_messages": "{} 上有未讀訊息",
         "server_messages_again": "重新登入 {} 以查看訊息",
-        "server_messages_again_detail": "此主機尚無權在伺服器上讀寫訊息。即使不重新登入，其他功能也照常使用。",
-        "server_backup": "加密備份未傳送"
+        "server_messages_again_detail": "此主機尚無權在伺服器上讀寫訊息。即使不重新登入，其他功能也照常使用。"
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "正在詢問伺服器能為 PlayGuard 做什麼…",
         "note_backups": "傳送前先在此主機上加密：伺服器無法讀取。你同意後，PlayGuard 每天最多傳送一份，且僅在內容有變更時傳送。其中絕不包含 PIN 碼、你的伺服器及其存取權限。",
         "note_messages": "管理此伺服器的人可以在這裡傳訊息給你，你也可以回覆。",
+        "note_sharing": "由你選擇本機告訴伺服器什麼。同意之前需要輸入 PIN，停止時不需要。",
         "note_nothing": "此伺服器目前沒有可供 PlayGuard 使用的功能。",
         "note_silent": "伺服器目前沒有回應。",
         "note_signed_out": "伺服器不再接受此主機的存取權限。請重新登入以繼續。",
         "find": "在此網路中尋找",
-        "finding": "正在此網路中尋找 Lantern 伺服器…",
-        "find_none": "此網路中沒有 Lantern 伺服器回應。它是否已開啟，並與主機位於同一網路？你也可以輸入它的位址。",
-        "found_title": "此網路中的伺服器",
         "type": "輸入位址",
-        "address_header": "伺服器位址（https://…）",
-        "https_only": "這不是 https:// 位址。PlayGuard 只透過安全連線與伺服器通訊。",
         "sign_in_again": "重新登入",
         "forget": "中斷此伺服器的連線",
-        "forget_ask": "中斷與 {} 的連線？\n\nPlayGuard 不再向它傳送任何內容。它已有的備份會保留在那裡：要刪除它們，請先開啟「加密備份」。",
+        "forget_ask": "中斷與 {} 的連線？\n\nPlayGuard 不再向它傳送任何內容。本機的存取權會在那裡撤銷，已分享的內容會被刪除；不含姓名的總計可能會保留。它已有的備份會保留在那裡：要刪除它們，請先開啟「加密備份」。",
         "save_failed": "無法儲存伺服器",
         "what": "活動紀錄、限制和設定"
     }

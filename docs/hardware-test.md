@@ -72,6 +72,8 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ A console signed in before its server kept the backups of apps is told to sign in again; with the server off, PlayGuard starts and closes as fast as before.
 - ☐ With a server that has messages: *History › Messages* appears (a console signed in before is told to sign in again, and the server's list then shows it once, with PlayGuard and its version). A message sent from the server's page shows as a banner on *Today* within five minutes, in the bell, and is read, answered and removed from its screen.
 - ☐ *Message settings › Shown at most as › Full screen*: a message asked for on the whole screen opens once as PlayGuard starts, image and buttons included; with the PIN asked to open PlayGuard or a start on the child screen, never before the parent is in; with PlayGuard opened over a game, never.
+- ☐ With a server that asks what a console may share: the question comes once after the sign-in, or as PlayGuard starts; *No thanks* and leaving it need no PIN, *Turn it all on* does. The server's page then shows the console's version and model, Atmosphère and the minutes by week, the same as *Activity* shows for a whole week, and nothing of the homebrews.
+- ☐ *History › Sharing with the server*: one thing turned off leaves the server's page, then all of it, without the PIN. Nothing is sent with PlayGuard opened over a game. *Disconnect this server* takes the console off the server's list; with the server off, PlayGuard disconnects all the same and says that the access is still there.
 
 ## Afterwards
 

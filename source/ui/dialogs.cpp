@@ -12,6 +12,8 @@
 #include <aurore/cadran/view/cadran_icon.hpp>
 
 #include "action/pt_logic.hpp"
+#include "core/platform.h"
+#include "core/sysinfo.h"
 #include "ui/play_text.hpp"
 
 using namespace aurore::literals;
@@ -96,6 +98,13 @@ void stick_minutes(const std::string& header, uint16_t initial, std::function<vo
 
 namespace ui
 {
+
+bool game_behind()
+{
+    SysInfo sys = {};
+    sysinfo_get(&sys);
+    return sys.applet_mode && platform_game_open(nullptr);
+}
 
 void pop_screen(aurore::Activity* screen)
 {

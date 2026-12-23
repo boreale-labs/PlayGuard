@@ -23,13 +23,12 @@
 #include "action/notices.hpp"
 #include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
+#include "action/server_sharing_flow.hpp"
 #include "activity/game_activity.hpp"
 #include "activity/message_settings_activity.hpp"
 #include "activity/server_messages_activity.hpp"
 #include "activity/tab_screen_activity.hpp"
 #include "app.hpp"
-#include "core/platform.h"
-#include "core/sysinfo.h"
 #include "kit_text.hpp"
 #include "lantern_kit/platform.hpp"
 #include "lantern_kit/sign_in_attempt.hpp"
@@ -216,6 +215,7 @@ message_view::Host host_of(const Server& server)
         });
     };
     h.settings = [server]() { open_settings(server); };
+    h.stop_targeting = []() { server_sharing_flow::open(); };
     return h;
 }
 
@@ -242,13 +242,6 @@ bool free_to_show()
     return std::ranges::none_of(PARENTAL, [&](const char* s) { return screen == s; });
 }
 
-bool playing()
-{
-    SysInfo sys = {};
-    sysinfo_get(&sys);
-    return sys.applet_mode && platform_game_open(nullptr);
-}
-
 message_flow::Source source_of(const Server& server)
 {
     return { known(server), host_of(server), s_state.messages, []() { open(nullptr); } };
@@ -261,7 +254,7 @@ void show(bool opening)
     if (!server || s_state.messages.empty()) return;
     if (!free_to_show()) return klog::debug("messages", "held back: another screen, or one of the parental controls");
     if (s_shown_at && Clock::now() - *s_shown_at < SHOW_EVERY) return;
-    if (playing()) return klog::debug("messages", "held back: a game is open");
+    if (ui::game_behind()) return klog::debug("messages", "held back: a game is open");
     s_waiting  = false;
     s_shown_at = Clock::now();
     message_flow::show({ source_of(*server) }, opening);

@@ -221,7 +221,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -291,6 +291,7 @@ GAME_SESSIONS = SCENARIO == "game_sessions"
 FULL_BACKUP = SCENARIO == "full_backup"
 SERVER_BACKUP = SCENARIO == "server_backup"
 SERVER_MESSAGES = SCENARIO == "server_messages"
+SERVER_SHARING = SCENARIO == "server_sharing"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -935,6 +936,16 @@ if SERVER_MESSAGES:
     settings_file = os.path.join(data_dir, "sd", "config", "boreale", "messages.json")
     shutil.rmtree(shelf_dir, ignore_errors=True)
     for path in [settings_file, config_file] + [os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json")]:
+        if os.path.exists(path):
+            os.remove(path)
+if SERVER_SHARING:
+    # A Lantern server that asks what the console may share; nothing of an earlier run.
+    env["PLAYGUARD_SIM_LANTERN"] = "messages-sharing"
+    data_dir = os.path.join(run_dir, "playguard_data")
+    shelf_dir = os.path.join(data_dir, "sim_lantern")
+    shutil.rmtree(shelf_dir, ignore_errors=True)
+    for path in [config_file, os.path.join(data_dir, "sd", "config", "boreale", "console_ids.json"), os.path.join(nand_dir, "play_journal.json")] + [
+            os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
         if os.path.exists(path):
             os.remove(path)
 if GAME_NAMES:
@@ -3939,9 +3950,10 @@ if SERVER_BACKUP:
     time.sleep(3)
     shot("20_nothing_to_change")
     key("Return")
-    # As the next start finds them, put back once this run is over.
+    # As the next start finds them, put back once this run is over; with the server's own list of accesses, from
+    # which disconnecting takes this one.
     signed = {}
-    for name in ("servers.json", "lantern.json", "backups.json"):
+    for name in ("servers.json", "lantern.json", "backups.json", "sim_lantern/state.json"):
         with open(os.path.join(data_dir, name), "rb") as f:
             signed[name] = f.read()
     key("Down", 2)             # Stop the backups
@@ -3960,6 +3972,7 @@ if SERVER_BACKUP:
     go_to("Lantern server", "Up")
     key("Return")
     time.sleep(1)
+    before_leaving = kept()
     go_to("Disconnect this server")
     shot("23_server")
     key("Return")
@@ -3971,6 +3984,10 @@ if SERVER_BACKUP:
     shot("25_disconnected")
     if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
         fail("the server is still there once disconnected")
+    if kept() != before_leaving:
+        fail("disconnecting changed the backups on the server: " + repr(kept()))
+    if json.load(open(os.path.join(shelf_dir, "state.json"), encoding="utf-8")).get("devices"):
+        fail("disconnecting did not withdraw the console's access")
     def next_starts():
         """The backup of the day: sent at the next start once a day has gone by and something changed, then
         refused by a server that takes no new ones, which the bell says."""
@@ -4029,6 +4046,14 @@ if SERVER_MESSAGES:
     key("Return")
     time.sleep(6)
     shot("03_signed_in_again")
+    if shelf().get("views"):
+        fail("the account agreed to say what was seen without being asked")
+    key("Right")               # the only thing this server asks to know: no, thanks
+    key("Down")
+    key("Return")
+    time.sleep(1.5)
+    if "answered: []" not in journal_text() or shelf().get("views"):
+        fail("the no to what the server asks was not kept, or was sent as a yes")
     accesses = shelf()
     if [d["token"] for d in accesses["devices"]] != ["sim-token-2"] or accesses["withdrawn"] != ["sim-token-1-before"]:
         fail("signing in again left the old access on the server: " + repr(accesses))
@@ -4061,6 +4086,14 @@ if SERVER_MESSAGES:
     shot("09_settings")
     if shelf().get("seen"):
         fail("a message was said seen before the account agreed to it")
+    # Off then on again: the settings file the next starts read is there even when the sharing question, opened
+    # first, held the announcement back.
+    go_to("Counted on the bell")
+    for _ in range(2):
+        key("Return")
+        time.sleep(0.5)
+    if not os.path.exists(settings_file):
+        fail("a changed message setting was not kept")
     go_to("Say that I saw its messages")
     key("Return")
     time.sleep(1)
@@ -4122,6 +4155,113 @@ if SERVER_MESSAGES:
             fail("a message came over the child screen")
         start("28_no_messages", {"start_tab": "history"}, mode="open", then=after("29_no_row", "Right", *["Down"] * 12))
     finish(next_starts)
+if SERVER_SHARING:
+    # What a server asks of the console: asked once after the sign-in, nothing sent before; all of it accepted,
+    # what then leaves; the setting, one thing stopped, then everything; and the server disconnected, there too.
+    time.sleep(3)
+    def told():
+        """What the server knows of this console, {} when nothing."""
+        with open(os.path.join(shelf_dir, "state.json"), encoding="utf-8") as f:
+            return json.load(f).get("telemetry", {})
+    def wait_told(what, test):
+        for _ in range(40):
+            if test(told()):
+                return told()
+            time.sleep(0.5)
+        fail(f"{what}: the server has {told()!r}")
+    def connect(question, accepted):
+        """Signs in from the line of the server, then accepts all it asks for; what it was then told."""
+        key("Return")
+        key("Return")          # Find on this network
+        time.sleep(1.5)
+        key("Return")
+        for _ in range(100):   # approved by itself, and its screen closes
+            if journal_text().count("sharing asked: [") >= (2 if question.startswith("12") else 1):
+                break
+            time.sleep(0.25)
+        time.sleep(3)
+        shot(question)
+        if told():
+            fail("something was shared before anybody agreed")
+        key("Up")              # Turn it all on (the focus is on Choose)
+        key("Return")
+        kept = wait_told("the document after the yes", lambda t: "document" in t)
+        shot(accepted)
+        return kept
+    key("Down", steps("dashboard", "history"))
+    key("Right")
+    go_to("Lantern server")
+    kept = connect("01_question", "02_accepted")
+    document = kept["document"]
+    if sorted(document) != sorted(["schema", "consent", "uses", "history_days", "rankings_accounts", "app", "system", "play"]):
+        fail("not the sections PlayGuard says it sends: " + repr(sorted(document)))
+    if document["app"].get("name") != "PlayGuard" or set(document["system"]) - {"model", "version", "custom", "modules"}:
+        fail("the system says more than its version, its model, Atmosphère and the agent: " + repr(document["system"]))
+    if not document["play"]["titles"] or any(set(t) != {"title_id", "weeks"} for t in document["play"]["titles"]):
+        fail("the minutes by week are not there, or say more than the game and the week: " + repr(document["play"]))
+    go_to("Sharing with the server")
+    shot("03_history")
+    key("Return")
+    time.sleep(2)
+    shot("04_setting")
+    go_to("The time played", most=30)
+    key("Return")
+    shot("05_time_played_off")
+    key("Right")               # Save
+    shot("06_before_save")
+    key("Return")
+    time.sleep(1)
+    shot("07_stop_asked")
+    key("Right")
+    key("Return")
+    wait_told("the time played stopped", lambda t: "play" not in t["document"])
+    time.sleep(1.5)
+    shot("08_stopped")
+    key("Right")
+    key("Down", 3)             # Stop and erase it all
+    key("Return")
+    time.sleep(1)
+    key("Right")
+    key("Return")
+    wait_told("everything stopped", lambda t: "document" not in t)
+    time.sleep(1.5)
+    shot("09_all_stopped")
+
+    def goodbye(up):
+        """Disconnects the server: its access and what was shared go there too, or what the person is told
+        when it does not answer."""
+        if up:
+            key("Escape")      # the setting
+            time.sleep(1)
+            go_to("Lantern server", direction="Up")
+        key("Return")
+        go_to("Disconnect this server", most=4)
+        key("Return")
+        time.sleep(1)
+        shot("10_disconnect" if up else "14_disconnect_down")
+        key("Right")
+        key("Return")
+        for _ in range(60):
+            if not json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+                break
+            time.sleep(0.5)
+        time.sleep(1)
+        shot("11_disconnected" if up else "15_disconnected_down")
+    goodbye(True)
+    with open(os.path.join(shelf_dir, "state.json"), encoding="utf-8") as f:
+        kept = json.load(f)
+    if kept["devices"] or kept["withdrawn"] != ["sim-token-1"] or "telemetry" in kept:
+        fail("the server still has this console: " + repr(kept))
+    if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+        fail("the server is still in servers.json")
+    # Shared again, then disconnected while the server does not answer.
+    connect("12_question_again", "13_accepted_again")
+    with open(os.path.join(shelf_dir, "down"), "w"):
+        pass
+    goodbye(False)
+    if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+        fail("the server that does not answer is still in servers.json")
+    finish()
 if ACTIVITY_HISTORY:
     # Activity › This year and Whole history, from the made-up archive and the spreadsheet
     # imported (old-console.csv): the periods, the total with "including … imported", and a

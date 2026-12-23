@@ -1939,8 +1939,7 @@
         },
         "server_messages": "Ongelezen berichten op {}",
         "server_messages_again": "Meld je opnieuw aan bij {} om de berichten te lezen",
-        "server_messages_again_detail": "Deze console mag nog geen berichten lezen of schrijven op de server. Al het andere werkt zoals voorheen, ook als je het niet doet.",
-        "server_backup": "De versleutelde back-up is niet verstuurd"
+        "server_messages_again_detail": "Deze console mag nog geen berichten lezen of schrijven op de server. Al het andere werkt zoals voorheen, ook als je het niet doet."
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "De server wordt gevraagd wat hij voor PlayGuard kan doen…",
         "note_backups": "Versleuteld op deze console voordat hij vertrekt: de server kan hem niet lezen. Als je akkoord gaat, verstuurt PlayGuard er hooguit één per dag, als er iets veranderd is. Nooit erin: de pincode, je servers en hun toegang.",
         "note_messages": "Wie deze server beheert, kan je hier schrijven, en je kunt antwoorden.",
+        "note_sharing": "U kiest wat deze console aan de server vertelt. De pincode wordt gevraagd vóór een ja, nooit om te stoppen.",
         "note_nothing": "Deze server heeft op dit moment niets voor PlayGuard.",
         "note_silent": "De server antwoordt op dit moment niet.",
         "note_signed_out": "De server accepteert de toegang van deze console niet meer. Meld je opnieuw aan om door te gaan.",
         "find": "Zoeken op dit netwerk",
-        "finding": "Lantern-servers zoeken op dit netwerk…",
-        "find_none": "Geen enkele Lantern-server heeft op dit netwerk geantwoord. Staat hij aan, en op hetzelfde netwerk als de console? Je kunt ook zijn adres invoeren.",
-        "found_title": "Servers op dit netwerk",
         "type": "Zijn adres invoeren",
-        "address_header": "Het adres van de server (https://…)",
-        "https_only": "Dit is geen https://-adres. PlayGuard praat alleen via een beveiligde verbinding met een server.",
         "sign_in_again": "Opnieuw aanmelden",
         "forget": "Deze server loskoppelen",
-        "forget_ask": "{} loskoppelen?\n\nPlayGuard stuurt er niets meer naartoe. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",
+        "forget_ask": "{} loskoppelen?\n\nPlayGuard stuurt er niets meer naartoe. De toegang van deze console wordt daar ingetrokken en wat ze deelde, wordt gewist; totalen zonder namen kunnen blijven. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",
         "save_failed": "De server kon niet worden opgeslagen",
         "what": "speelgeschiedenis, limieten en instellingen"
     }

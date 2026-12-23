@@ -1,7 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/server_backup_flow.hpp"
 
-#include <atomic>
 #include <aurore.hpp>
 #include <memory>
 #include <optional>
@@ -14,7 +13,6 @@
 #include "action/notice_sources.hpp"
 #include "action/notices.hpp"
 #include "action/pin_lock.hpp"
-#include "kit_text.hpp"
 #include "lantern_kit/backup_choice.hpp"
 #include "lantern_kit/platform.hpp"
 #include "ui/play_ui.hpp"
@@ -26,7 +24,6 @@
 #endif
 
 using namespace aurore::literals;
-using app_backup::Sent;
 
 namespace server_backup_flow
 {
@@ -35,9 +32,6 @@ namespace
 {
 // Part of what each backup is encrypted with: never changed.
 constexpr const char* HOMEBREW = "dev.boreale.playguard";
-constexpr const char* NOTICE = "server_backup";
-
-std::atomic<bool> s_sending = false;   // the backup of the day is on its way
 
 app_backup_flow::App app_of(std::function<void()> refresh)
 {
@@ -60,30 +54,6 @@ app_backup_flow::App app_of(std::function<void()> refresh)
     };
     return app;
 }
-
-// What to tell of a backup of the day that did not go: "" for what the next
-// start may mend by itself.
-std::string problem_of(Sent how)
-{
-    switch (how) {
-        case Sent::TOO_LARGE:   return kit_text::str("backup/too_large");
-        case Sent::FULL:        return kit_text::str("backup/full");
-        case Sent::CLOSED:      return kit_text::str("backup/closed");
-        case Sent::SIGNED_OUT:  return kit_text::str("account/closed");
-        case Sent::NOT_ALLOWED: return kit_text::str("account/not_allowed");
-        default:                return "";
-    }
-}
-
-void tell(Sent how)
-{
-    const std::string problem = problem_of(how);
-    if (how == Sent::OK) notices::resolved(NOTICE);
-    if (problem.empty()) return;
-    notices::set(NOTICE, notices::Level::Action, "playguard/notices/server_backup"_i18n, problem,
-                 notices::open_label("playguard/tabs/history"_i18n), []() { notice_sources::open_tab(ui::tab::history, "hs_server_backups"); },
-                 app_backup::name(how));
-}
 }   // namespace
 
 void install()
@@ -101,21 +71,10 @@ void start()
         klog::verbose("backup", "of the day: no server agreed to");
         return;
     }
-    s_sending = true;
-    ui::in_background("Backup of the day", [server = *server, app = app_of(nullptr)]() {
-        const std::optional<Sent> sent = app_backup_flow::send_if_due(server, app);
-        s_sending = false;
-        if (!sent) return;
-        klog::info("backup", "of the day: {}", app_backup::name(*sent));
-        if (ui::quitting()) return;
-        aurore::sync([how = *sent]() {
-            tell(how);
-            if (how == Sent::OK) ui::refresh_shown_tab();
-        });
-    });
+    app_backup_flow::start_daily(*server, app_of(nullptr),
+                                 { notices::open_label("playguard/tabs/history"_i18n), []() { notice_sources::open_tab(ui::tab::history, "hs_server_backups"); } },
+                                 []() { ui::refresh_shown_tab(); });
 }
-
-bool sending() { return s_sending; }
 
 bool shown()
 {
@@ -141,7 +100,7 @@ void open(std::function<void()> refresh)
         klog::info("backup", "encrypted backups refused: no PIN");
         return ui::refuse(pin_lock::refusal_text());
     }
-    notices::clear(NOTICE);   // its screen says how they stand
+    notices::clear(app_backup_flow::NOTICE);   // its screen says how they stand
     app_backup_flow::open(*server, app_of(std::move(refresh)));
 }
 

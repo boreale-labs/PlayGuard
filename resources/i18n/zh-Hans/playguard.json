@@ -1939,8 +1939,7 @@
         },
         "server_messages": "{} 上有未读消息",
         "server_messages_again": "重新登录 {} 以查看消息",
-        "server_messages_again_detail": "此主机尚无权在服务器上读写消息。即使不重新登录，其他功能也照常使用。",
-        "server_backup": "加密备份未发送"
+        "server_messages_again_detail": "此主机尚无权在服务器上读写消息。即使不重新登录，其他功能也照常使用。"
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "正在询问服务器能为 PlayGuard 做什么…",
         "note_backups": "发送前先在此主机上加密：服务器无法读取。你同意后，PlayGuard 每天最多发送一份，且仅在内容有变化时发送。其中绝不包含 PIN 码、你的服务器及其访问权限。",
         "note_messages": "管理此服务器的人可以在这里给你留言，你也可以回复。",
+        "note_sharing": "由你选择本机告诉服务器什么。同意之前需要输入 PIN，停止时不需要。",
         "note_nothing": "此服务器目前没有可供 PlayGuard 使用的功能。",
         "note_silent": "服务器目前没有响应。",
         "note_signed_out": "服务器不再接受此主机的访问权限。请重新登录以继续。",
         "find": "在此网络中查找",
-        "finding": "正在此网络中查找 Lantern 服务器…",
-        "find_none": "此网络中没有 Lantern 服务器响应。它是否已开启，并与主机处于同一网络？你也可以输入它的地址。",
-        "found_title": "此网络中的服务器",
         "type": "输入地址",
-        "address_header": "服务器地址（https://…）",
-        "https_only": "这不是 https:// 地址。PlayGuard 只通过安全连接与服务器通信。",
         "sign_in_again": "重新登录",
         "forget": "断开此服务器",
-        "forget_ask": "断开 {}？\n\nPlayGuard 不再向它发送任何内容。它已有的备份会保留在那里：要删除它们，请先打开“加密备份”。",
+        "forget_ask": "断开 {}？\n\nPlayGuard 不再向它发送任何内容。本机的访问权限会在那里撤销，已共享的内容会被删除；不含姓名的总计可能会保留。它已有的备份会保留在那里：要删除它们，请先打开“加密备份”。",
         "save_failed": "无法保存服务器",
         "what": "游玩记录、限制和设置"
     }

@@ -13,6 +13,7 @@
 #include "action/pin_lock.hpp"
 #include "action/server_backup_flow.hpp"
 #include "action/server_messages_flow.hpp"
+#include "action/server_sharing_flow.hpp"
 #include "activity/history_activity.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -115,10 +116,18 @@ HistoryTab::HistoryTab()
         return true;
     });
 
+    // No PIN here: it is asked before a yes, not to look nor to stop.
+    server_sharing->registerClickAction([](aurore::View*) {
+        klog::info("tab", "history: what is shared with the server asked");
+        server_sharing_flow::open();
+        return true;
+    });
+
     this->list.tiles({ { "hs_changes", "history" }, { "hs_last_backup", "save" } }, false);
     this->list.apply({ { "hs_backup_save", "save" }, { "hs_backup_restore", "restore" },
                        { "hs_backup_keep", "folder" }, { "hs_full_save", "save" }, { "hs_full_restore", "restore" },
-                       { "hs_server", "server" }, { "hs_server_backups", "lock" }, { "hs_server_messages", "bell" } });
+                       { "hs_server", "server" }, { "hs_server_backups", "lock" }, { "hs_server_messages", "bell" },
+                       { "hs_server_sharing", "eye" } });
 }
 
 void HistoryTab::refresh()
@@ -166,9 +175,12 @@ void HistoryTab::show_server()
     const bool messages = !signed_out && server_messages_flow::shown();
     ui::set_visible(server_messages, messages);
     server_messages->setDetailText(server_messages_flow::detail());
+    const bool sharing = !signed_out && seen.sharing != sharing::Offer::NONE;
+    ui::set_visible(server_sharing, sharing);
     server_note->setText(!mine ? "playguard/server/connect_why"_i18n
                          : offered ? "playguard/server/note_backups"_i18n
                          : messages ? "playguard/server/note_messages"_i18n
+                         : sharing ? "playguard/server/note_sharing"_i18n
                          : seen.answer == Answer::READ ? "playguard/server/note_nothing"_i18n
                          : seen.answer == Answer::SILENT ? "playguard/server/note_silent"_i18n
                          : signed_out ? "playguard/server/note_signed_out"_i18n

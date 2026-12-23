@@ -27,6 +27,10 @@ inline void tile_tone(aurore::DetailCell* cell, bool warn)
 }
 
 
+// PlayGuard is open over a game (the Album in its place): nothing goes over the
+// network by itself then, nor comes up.
+bool game_behind();
+
 // Reads the stored PIN (pctl_get_pin) and shows it in large digits, or a
 // dialog with the error. The app's copies are wiped as soon as the label
 // holds the text. True when it was shown; `on_close` then runs once it is

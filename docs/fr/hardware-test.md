@@ -1,4 +1,4 @@
-<!-- translated from docs/hardware-test.md, sha256 27338f096e32 -->
+<!-- translated from docs/hardware-test.md, sha256 fb6c1943d734 -->
 # Tester sur une console : forwarders et menu homebrew
 
 Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME de la console, son écran du code PIN, Atmosphère qui lit `override_config.ini`, le sysmodule de récupération au démarrage. À dérouler sur une console après une modification de *Sécurité › Forwarders* (les fichiers `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), en notant dans la pull request ce qui a été vérifié, et sur quels firmware et Atmosphère.
@@ -73,6 +73,8 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ Une console connectée avant que son serveur garde les sauvegardes des applications est invitée à se reconnecter ; serveur éteint, PlayGuard démarre et se ferme aussi vite qu'avant.
 - ☐ Avec un serveur qui a des messages : *Historique › Messages* apparaît (une console connectée avant est invitée à se reconnecter, et la liste du serveur la montre alors une seule fois, avec PlayGuard et sa version). Un message envoyé depuis la page du serveur s'affiche en bandeau sur *Aujourd'hui* en moins de cinq minutes, dans la cloche, et se lit, se répond et se retire depuis son écran.
 - ☐ *Réglages des messages › Affichage, au plus › Plein écran* : un message demandé en plein écran s'ouvre une seule fois au démarrage de PlayGuard, avec son image et ses boutons ; avec le code PIN demandé à l'ouverture ou un démarrage sur l'écran enfant, jamais avant que le parent soit entré ; PlayGuard ouvert par-dessus un jeu, jamais.
+- ☐ Avec un serveur qui demande ce qu'une console peut partager : la question vient une seule fois après la connexion, ou au démarrage de PlayGuard ; *Non merci* et la quitter ne demandent pas le code PIN, *Tout activer* oui. La page du serveur montre alors la version et le modèle de la console, Atmosphère et les minutes par semaine, les mêmes que l'*Activité* pour une semaine entière, et rien des homebrews.
+- ☐ *Historique › Partage avec le serveur* : une chose éteinte disparaît de la page du serveur, puis tout, sans code PIN. Rien ne part avec PlayGuard ouvert par-dessus un jeu. *Déconnecter ce serveur* retire la console de la liste du serveur ; serveur éteint, PlayGuard se déconnecte quand même et dit que l'accès y est encore.
 
 ## Ensuite
 

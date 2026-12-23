@@ -1939,8 +1939,7 @@
         },
         "server_messages": "Ungelesene Nachrichten auf {}",
         "server_messages_again": "Melden Sie sich erneut bei {} an, um die Nachrichten zu lesen",
-        "server_messages_again_detail": "Diese Konsole darf auf dem Server noch keine Nachrichten lesen oder schreiben. Alles andere funktioniert wie bisher, auch wenn Sie es nicht tun.",
-        "server_backup": "Die verschlüsselte Sicherung wurde nicht gesendet"
+        "server_messages_again_detail": "Diese Konsole darf auf dem Server noch keine Nachrichten lesen oder schreiben. Alles andere funktioniert wie bisher, auch wenn Sie es nicht tun."
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "PlayGuard fragt den Server, was er für PlayGuard tun kann…",
         "note_backups": "Wird auf dieser Konsole verschlüsselt, bevor sie gesendet wird: Der Server kann sie nicht lesen. Nach Ihrer Zustimmung sendet PlayGuard höchstens eine pro Tag, wenn sich etwas geändert hat. Nie enthalten: die PIN, Ihre Server und deren Zugänge.",
         "note_messages": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten.",
+        "note_sharing": "Sie entscheiden, was diese Konsole dem Server mitteilt. Die PIN wird vor einem Ja verlangt, nie zum Beenden.",
         "note_nothing": "Dieser Server bietet PlayGuard derzeit nichts an.",
         "note_silent": "Der Server antwortet derzeit nicht.",
         "note_signed_out": "Der Server akzeptiert den Zugang dieser Konsole nicht mehr. Melden Sie sich neu an, um fortzufahren.",
         "find": "In diesem Netzwerk suchen",
-        "finding": "Suche nach Lantern-Servern in diesem Netzwerk…",
-        "find_none": "Kein Lantern-Server hat in diesem Netzwerk geantwortet. Ist er eingeschaltet und im selben Netzwerk wie die Konsole? Sie können auch seine Adresse eingeben.",
-        "found_title": "Server in diesem Netzwerk",
         "type": "Adresse eingeben",
-        "address_header": "Die Adresse des Servers (https://…)",
-        "https_only": "Das ist keine https://-Adresse. PlayGuard spricht nur über eine sichere Verbindung mit einem Server.",
         "sign_in_again": "Neu anmelden",
         "forget": "Diesen Server trennen",
-        "forget_ask": "{} trennen?\n\nPlayGuard sendet ihm nichts mehr. Die Sicherungen, die er schon hat, bleiben dort: Um sie zu löschen, öffnen Sie zuerst Verschlüsselte Sicherungen.",
+        "forget_ask": "{} trennen?\n\nPlayGuard sendet ihm nichts mehr. Der Zugang dieser Konsole wird dort entzogen, und was sie geteilt hat, wird gelöscht; Summen ohne Namen können bleiben. Die Sicherungen, die er schon hat, bleiben dort: Um sie zu löschen, öffnen Sie zuerst Verschlüsselte Sicherungen.",
         "save_failed": "Der Server konnte nicht gespeichert werden",
         "what": "Spielverlauf, Limits und Einstellungen"
     }
