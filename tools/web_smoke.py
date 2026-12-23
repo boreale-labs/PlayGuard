@@ -469,18 +469,49 @@ def horizon(new_page):
     if not page.is_visible("#panel"):
         fail("horizon: the settings' button opens nothing")
     tries = page.evaluate("[...document.querySelectorAll('#try a')].map((a) => a.href)")
-    if len(tries) != 4:
+    if len(tries) != len(TRIES):
         fail(f"horizon: {len(tries)} scenes to try")
-    for link in tries:
-        query = link.split("?", 1)[1]
-        name = "tour" if "tour=1" in query else "limit" if "restricted=1" in query else "child" if "right" in query else "more_time"
-        page = new_page()
-        if not open_page(page, f"{query}&still_focus=1&no_daily=1", f"horizon ({name})"):
-            continue
-        if name != "limit" and not wait_logged(page, "steps: done", 90):
-            fail(f"horizon: {name} did not play to its end")
-        shot(page, f"horizon_{name}")
-    print("ok   horizon and what to try first")
+    print("ok   horizon")
+
+
+# What to try first, each scene from its link, a scenario each: played one
+# after the other in one, a slow runner did not have the time for them all.
+TRIES = ("more_time", "child", "limit", "tour")
+
+
+def try_scene(new_page, at):
+    what = f"horizon ({TRIES[at]})"
+    page = new_page(service_workers="block")   # it reloads the page (web/sw.js)
+    page.goto(BASE, timeout=START_S * 1000)
+    page.wait_for_function(f"document.querySelectorAll('#try a').length === {len(TRIES)}", timeout=START_S * 1000)
+    query = page.evaluate("(at) => document.querySelectorAll('#try a')[at].href", at).split("?", 1)[1]
+    page = new_page()
+    if not open_page(page, f"{query}&still_focus=1&no_daily=1", what):
+        return
+    if TRIES[at] != "limit" and not wait_logged(page, "steps: done", 90):
+        fail(f"{what} did not play to its end")
+    shot(page, f"horizon_{TRIES[at]}")
+    print(f"ok   {what}")
+
+
+@scenario
+def horizon_more_time(new_page):
+    try_scene(new_page, 0)
+
+
+@scenario
+def horizon_child(new_page):
+    try_scene(new_page, 1)
+
+
+@scenario
+def horizon_limit(new_page):
+    try_scene(new_page, 2)
+
+
+@scenario
+def horizon_tour(new_page):
+    try_scene(new_page, 3)
 
 
 # Opened late in the evening: the demo still starts in the afternoon, with
@@ -631,7 +662,7 @@ if CHILD:
 
 # The longest first, so that they do not end the run alone. WEB_SMOKE_ONLY:
 # some of them, by name (unlock_error,tour).
-SCENARIOS.sort(key=lambda fn: fn not in (horizon, tour, tabs))
+SCENARIOS.sort(key=lambda fn: fn not in (horizon_tour, tour, tabs))
 if os.environ.get("WEB_SMOKE_ONLY"):
     SCENARIOS = [fn for fn in SCENARIOS if fn.__name__ in os.environ["WEB_SMOKE_ONLY"].split(",")]
 jobs = max(1, int(os.environ.get("WEB_SMOKE_JOBS") or os.cpu_count() or 2))
