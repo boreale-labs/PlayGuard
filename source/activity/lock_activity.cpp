@@ -1,13 +1,63 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "activity/lock_activity.hpp"
 
+#include <aurore/cadran/ui/cadran_kit.hpp>
+#include <aurore/cadran/ui/horizon.hpp>
+
 #include "action/pin_lock.hpp"
 #include "activity/main_activity.hpp"
 #include "activity/rescue_activity.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
+#include "view/horizon_scene.hpp"
 
 using namespace aurore::literals;
+
+namespace
+{
+constexpr float WORDS_TOP = 158, BUTTON_TOP = 520, HOUSE = 1.0f, HOUSE_AXIS = 190;
+
+// Everyone is asleep: the house in the middle of the shore, what is locked over it.
+aurore::View* make_shore()
+{
+    namespace scene = horizon_scene;
+    using cadran::mosaic::Landscape;
+    auto* screen = new scene::Screen();
+    scene::Canvas& canvas = screen->canvas();
+    auto* house = new scene::House(HOUSE);
+    house->set_lit(0);
+    house->setPositionTop(Landscape::down(scene::SHORE) - aurore::dp(scene::BAR) - house->tall());
+    house->setPositionLeft(aurore::dp(640 - HOUSE_AXIS * HOUSE));
+    canvas.addView(house);
+
+    auto* words = new aurore::Box(aurore::Axis::COLUMN);
+    words->setAlignItems(aurore::AlignItems::CENTER);
+    CadranIcon* lock = cadran::kit::icon("lock", 34, "cadran/text");
+    lock->setMarginBottom(aurore::dp(14));
+    words->addView(lock);
+    aurore::Label* title = scene::words("playguard/pin_lock/locked_title"_i18n, 44, "cadran/text", true);
+    aurore::Label* body  = scene::words("playguard/pin_lock/locked_body"_i18n, 22);
+    for (aurore::Label* label : { title, body }) {
+        label->setMaxHeight(aurore::View::AUTO);
+        label->setMaxWidthPercentage(100);
+        words->addView(label);
+    }
+    body->setMarginTop(aurore::dp(10));
+    canvas.put(words, WORDS_TOP);
+
+    aurore::Box* row = canvas.row(BUTTON_TOP);
+    row->setJustifyContent(aurore::JustifyContent::CENTER);
+    aurore::Box* enter = scene::button("lock_enter", "lock", "playguard/pin_lock/enter"_i18n, nullptr);
+    enter->setId("lock_enter");
+    row->addView(enter);
+    return screen;
+}
+}   // namespace
+
+aurore::View* LockActivity::createContentView()
+{
+    return cadran::horizon::wanted() ? make_shore() : aurore::View::createFromXMLResource("activity/lock.xml");
+}
 
 void LockActivity::onContentAvailable()
 {
