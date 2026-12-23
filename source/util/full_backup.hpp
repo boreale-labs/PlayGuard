@@ -81,9 +81,11 @@ struct Console
 // The file, for `console` as it is now. `controls`: backup::to_json, "" when
 // they could not be read. `shared`: config.json's text (config::snapshot).
 // `before`: the state kept before a restore. "" with a reason when it cannot
-// be made.
+// be made. `print`: a hash of what it holds, the same as long as nothing
+// changed, whenever it is made (the encrypted backup of the day is sent only
+// when it differs: action/server_backup_flow).
 std::string make(const std::tm& now, const std::string& version, const Console& console, const std::string& controls,
-                 const std::string& shared, bool before, std::string* error);
+                 const std::string& shared, bool before, std::string* error, std::string* print = nullptr);
 
 // Writes it whole in paths::full_backups_dir(), then reads it back. Its path,
 // or "" and the reason.

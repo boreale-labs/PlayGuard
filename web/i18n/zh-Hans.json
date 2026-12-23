@@ -154,6 +154,7 @@
   "dev_builds": {"label": "开发版本（GitHub API）", "options": {"": "无法访问", "sample": "示例响应", "offline": "离线"}},
   "dev_builds_delay": {"label": "GitHub 每次响应延迟（毫秒）"},
   "atlas": {"label": "游戏封面（Atlas、wsrv.nl）", "options": {"": "无法访问", "sample": "示例响应", "offline": "离线"}},
+  "lantern": {"label": "Lantern 服务器", "options": {"": "接受备份", "closed": "不接受新备份", "off": "不提供备份", "old": "需要重新登录", "down": "无响应"}},
   "github_login": {"label": "登录 GitHub", "options": {"": "无法访问", "ok": "已批准", "denied": "已拒绝", "offline": "离线"}},
   "paste": {"label": "“在线发送报告”的响应"},
   "fail": {"label": "让以下操作失败", "options": {"unlock": "解除", "unverified": "解除未确认", "relock": "重新锁定", "write": "所有设置写入", "timer": "读取计时器", "clock": "设置时钟", "pin": "读取 PIN", "pin_entry": "取消 PIN 画面", "bedtime": "就寝时间", "remove": "删除游戏", "launch": "重置启动版本", "verify": "完整性检查", "forwarder": "安装或移除转发器"}},

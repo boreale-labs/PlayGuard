@@ -170,7 +170,7 @@
  "f_app_title": "App do celular",
  "f_app_text": "Desvinculá-lo, mesmo em um console usado.",
  "f_history_title": "Histórico e backups",
- "f_history_text": "Cada alteração é registrada e pode ser desfeita. Um backup completo cabe em um arquivo.",
+ "f_history_text": "Cada alteração é registrada e pode ser desfeita. Um backup completo cabe em um arquivo. Ele também pode ir, criptografado, para um servidor seu.",
  "f_notices_title": "Notificações",
  "f_notices_text": "Um sino reúne o que precisa da sua atenção — um alarme desligado, um relógio atrasado, mudanças feitas em outro lugar — com a solução a um toque.",
  "f_languages_title": "Todos os idiomas do console",

@@ -55,6 +55,7 @@
 #include "action/rescue.hpp"
 #include "action/rollback_flow.hpp"
 #include "action/rollback_hooks.hpp"
+#include "action/server_backup_flow.hpp"
 #include "action/session_pause.hpp"
 #include "action/sync_flow.hpp"
 #include "activity/init_error_activity.hpp"
@@ -301,6 +302,7 @@ void show_first(aurore::Activity* first)
     aurore::Application::setRedrawOnDemand(config::get().redraw_on_demand);
     aurore::Logger::debug("start-up: redraw on demand {}", config::get().redraw_on_demand ? "on" : "off");
     crypto_flow::apply();       // Help & diagnostics › Developer › Encryption: which AES and SHA-256 the sealed secrets run on
+    server_backup_flow::start();    // History › Encrypted backups: the one of the day, once agreed to
     log_prune_flow::run();  // the reports and crashes past the limits of About › Help & diagnostics
     migration_flow::clean_logs();   // after the prune: only what is kept is read
     mark_step(StartupStep_FirstScreen, "firstscreen");
@@ -649,6 +651,7 @@ int main(int argc, char* argv[])
     install_screen_hooks();
     // What PlayGuard adds to the diagnostic report (util/diagnostics.hpp).
     report_sections::install();
+    server_backup_flow::install();
     // Under logs/ but not logs: the block reference and its interrupted
     // write (util/pt_block.hpp), which "Delete the log files" leaves.
     data_cleanup::keep_log("play_timer/block.json");

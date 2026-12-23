@@ -154,6 +154,7 @@
   "dev_builds": {"label": "Entwicklungs-Builds (GitHub-API)", "options": {"": "Nicht erreichbar", "sample": "Beispielantworten", "offline": "Offline"}},
   "dev_builds_delay": {"label": "Jede Antwort von GitHub verzögert um (ms)"},
   "atlas": {"label": "Spielecover (Atlas, wsrv.nl)", "options": {"": "Nicht erreichbar", "sample": "Beispielantworten", "offline": "Offline"}},
+  "lantern": {"label": "Lantern-Server", "options": {"": "Nimmt Sicherungen an", "closed": "Keine neuen Sicherungen", "off": "Bietet keine Sicherungen an", "old": "Verlangt neue Anmeldung", "down": "Antwortet nicht"}},
   "github_login": {"label": "GitHub-Anmeldung", "options": {"": "Nicht erreichbar", "ok": "Bestätigt", "denied": "Abgelehnt", "offline": "Offline"}},
   "paste": {"label": "Antwort auf „Bericht online senden“"},
   "fail": {"label": "Fehlschlagen lassen", "options": {"unlock": "Entsperren", "unverified": "Entsperren nicht bestätigt", "relock": "Erneutes Sperren", "write": "Jedes Schreiben einer Einstellung", "timer": "Lesen des Timers", "clock": "Stellen der Uhr", "pin": "Lesen der Geheimzahl", "pin_entry": "Geheimzahl-Bildschirm abgebrochen", "bedtime": "Schlafenszeit", "remove": "Löschen eines Spiels", "launch": "Zurücksetzen der Startversion", "verify": "Integritätsprüfung", "forwarder": "Installieren oder Entfernen eines Forwarders"}},

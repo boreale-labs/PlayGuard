@@ -16,12 +16,14 @@
 #include "action/sync_flow.hpp"
 #include "core/sysinfo.h"
 #include "core/sysmodule_nx.h"
+#include "lantern_kit/servers.hpp"
 #include "util/agent_client.hpp"
 #include "util/diagnostics.hpp"
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/paths.hpp"
 #include "util/profile_privacy.hpp"
+#include "util/server_address.hpp"
 #include "util/time_server_privacy.hpp"
 #include "util/sync_files.hpp"
 
@@ -89,6 +91,7 @@ void install()
 {
     profile_privacy::install();
     time_server_privacy::install();
+    server_address::install(lantern_kit::servers_file());
     diagnostic::add_header_line([]() { return "fw choice   : " + fw_gate::summary() + "\n"; });
     diagnostic::add_header_line([]() {
         SysInfo si;

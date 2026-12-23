@@ -1,4 +1,4 @@
-<!-- translated from docs/hardware-test.md, sha256 f8ef7afd65cc -->
+<!-- translated from docs/hardware-test.md, sha256 8736048152a3 -->
 # Tester sur une console : forwarders et menu homebrew
 
 Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME de la console, son écran du code PIN, Atmosphère qui lit `override_config.ini`, le sysmodule de récupération au démarrage. À dérouler sur une console après une modification de *Sécurité › Forwarders* (les fichiers `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), en notant dans la pull request ce qui a été vérifié, et sur quels firmware et Atmosphère.
@@ -68,6 +68,9 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ *Historique › Sauvegarde complète › Tout sauvegarder dans un fichier* : un `.zip` dans `config/playguard/full_backups/`, qui s'ouvre sur un ordinateur et ne contient ni le code PIN ni un jeton.
 - ☐ Ce fichier restauré sur la même console : rien à changer. Avec `config/playguard/nand/` renommé avant (comme après une carte SD perdue), les comptes des homebrews, les noms, les images et l'historique de jeu reviennent, et *Depuis toujours* correspond aux chiffres de la console.
 - ☐ Ce fichier restauré sur une autre console : PlayGuard demande quel compte est lequel, demande le code PIN, et *Activité › Importer* retire l'historique de jeu d'un geste.
+- ☐ *Historique › Serveur Lantern*, avec un serveur qui garde les sauvegardes des applications : trouvé sur le réseau (ou son adresse saisie), la connexion approuvée depuis un téléphone, *Sauvegardes chiffrées* apparaît ; la phrase de récupération écrite et vérifiée, la sauvegarde envoyée, et visible sur la page du serveur sans rien de lisible dedans.
+- ☐ Cette sauvegarde chiffrée restaurée sur la même console, puis sur une autre avec la phrase saisie. Le lendemain, PlayGuard démarré après avoir joué en envoie une de plus tout seul ; si rien n'a changé, aucune.
+- ☐ Une console connectée avant que son serveur garde les sauvegardes des applications est invitée à se reconnecter ; serveur éteint, PlayGuard démarre et se ferme aussi vite qu'avant.
 
 ## Ensuite
 

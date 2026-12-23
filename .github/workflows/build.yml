@@ -586,7 +586,7 @@ jobs:
           - shard: hbmenu
             scenarios: hbmenu outside moved full_backup
           - shard: homebrew
-            scenarios: homebrew library rescue cadranunlocked game_covers
+            scenarios: homebrew library rescue cadranunlocked game_covers server_backup
           - shard: developer
             scenarios: devbuild forwarders game_names atlas_covers
           - shard: system
@@ -1062,7 +1062,7 @@ jobs:
           if-no-files-found: ignore
       - name: Toolchain
         run: |
-          dkp-pacman -Q devkitA64 libnx deko3d switch-tools switch-curl > toolchain.txt
+          dkp-pacman -Q devkitA64 libnx deko3d switch-tools switch-curl switch-mbedtls > toolchain.txt
           cat toolchain.txt
           # libnx 4.11.0 and 4.11.1 break recursive mutexes (newlib's stdio
           # and malloc locks), fixed in 4.12.0; before 4.10.0 the thread-local

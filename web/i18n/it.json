@@ -154,6 +154,7 @@
   "dev_builds": {"label": "Build di sviluppo (API di GitHub)", "options": {"": "Irraggiungibile", "sample": "Risposte di esempio", "offline": "Offline"}},
   "dev_builds_delay": {"label": "Ogni risposta di GitHub ritardata di (ms)"},
   "atlas": {"label": "Copertine dei giochi (Atlas, wsrv.nl)", "options": {"": "Irraggiungibile", "sample": "Risposte di esempio", "offline": "Offline"}},
+  "lantern": {"label": "Server Lantern", "options": {"": "Accetta i backup", "closed": "Nessun nuovo backup", "off": "Non offre i backup", "old": "Chiede un nuovo accesso", "down": "Non risponde"}},
   "github_login": {"label": "Accesso a GitHub", "options": {"": "Irraggiungibile", "ok": "Approvato", "denied": "Rifiutato", "offline": "Offline"}},
   "paste": {"label": "Risposta a «Invia un rapporto online»"},
   "fail": {"label": "Far fallire", "options": {"unlock": "Sblocco", "unverified": "Sblocco non confermato", "relock": "Nuovo blocco", "write": "Ogni scrittura di impostazioni", "timer": "Lettura del timer", "clock": "Impostazione dell'orologio", "pin": "Lettura del PIN", "pin_entry": "Schermata del PIN annullata", "bedtime": "Ora di andare a letto", "remove": "Rimozione di un gioco", "launch": "Ripristino della versione di avvio", "verify": "Verifica dell'integrità", "forwarder": "Installazione o rimozione di un forwarder"}},

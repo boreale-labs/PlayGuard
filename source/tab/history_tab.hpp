@@ -1,6 +1,7 @@
 // HistoryTab — what PlayGuard changed and the settings backups: how many
 // changes are recorded and the last backup as tiles, then the change
-// history and the backups' actions (in Preferences before).
+// history and the backups' actions (in Preferences before): the settings', the
+// full one, and the encrypted one a Lantern server keeps.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -28,4 +29,9 @@ class HistoryTab : public TabBase
     AURORE_BIND(aurore::DetailCell, full_save,      "hs_full_save");
     AURORE_BIND(aurore::DetailCell, full_restore,   "hs_full_restore");
     AURORE_BIND(aurore::Label,      full_note,      "hs_full_note");
+    AURORE_BIND(aurore::DetailCell, server,         "hs_server");
+    AURORE_BIND(aurore::DetailCell, server_backups, "hs_server_backups");
+    AURORE_BIND(aurore::Label,      server_note,    "hs_server_note");
+
+    void show_server();
 };

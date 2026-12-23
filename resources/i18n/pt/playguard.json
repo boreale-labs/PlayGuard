@@ -1929,8 +1929,10 @@
             "patches": "A verificar",
             "sd_space": "Quase cheio",
             "backup": "Cópia pendente",
-            "console_lock_long": "Bloqueados há algum tempo"
-        }
+            "console_lock_long": "Bloqueados há algum tempo",
+            "server_backup": "Cópia não enviada"
+        },
+        "server_backup": "A cópia encriptada não foi enviada"
     },
     "cadran": {
         "today": {
@@ -2165,6 +2167,12 @@
         "upload": {
             "confirm_gist": "Um gist secreto na sua conta GitHub: qualquer pessoa com a ligação pode lê-lo, até que o apague no GitHub. Nunca contém o PIN nem o número de série.",
             "done": "Relatório enviado\n\nPara comunicar um erro, digitalize o código da direita. Se alguém já o está a ajudar, dê-lhe o da esquerda.\n\nA ligação fica nas notificações. Para eliminar o relatório, inicie sessão em gist.github.com."
+        },
+        "backup": {
+            "restore_text": "Contém: {2}. O {0} mostra primeiro o que mudaria aqui e depois escolhe o que repor.",
+            "restore_yes": "Continuar",
+            "restored": "Cópia aberta: escolha o que repor.",
+            "restoring": "A abrir a cópia…"
         }
     },
     "breaks": {
@@ -2181,5 +2189,30 @@
         "no_week": "Não foi possível ler a semana do temporizador: as pausas ainda não podem ser configuradas.",
         "newer": "As pausas estão num ficheiro escrito por um PlayGuard mais recente: fica como está.",
         "write_err": "Não foi possível guardar as pausas no cartão SD."
+    },
+    "server": {
+        "section": "No seu próprio servidor",
+        "title": "Servidor Lantern",
+        "backups": "Cópias encriptadas",
+        "not_connected": "Não ligado",
+        "signed_out": "Inicie sessão de novo",
+        "connect_why": "Ligue o PlayGuard ao seu próprio servidor Lantern. O que esse servidor pode fazer pelo PlayGuard aparece aqui.",
+        "note_asking": "A perguntar ao servidor o que pode fazer pelo PlayGuard…",
+        "note_backups": "Encriptada nesta consola antes de sair: o servidor não a consegue ler. Depois de aceitar, o PlayGuard envia no máximo uma por dia, quando algo mudou. Nunca inclui o PIN, os seus servidores nem os respetivos acessos.",
+        "note_nothing": "De momento, este servidor não tem nada para o PlayGuard.",
+        "note_silent": "De momento, o servidor não responde.",
+        "note_signed_out": "O servidor já não aceita o acesso desta consola. Inicie sessão de novo para continuar.",
+        "find": "Procurar nesta rede",
+        "finding": "A procurar servidores Lantern nesta rede…",
+        "find_none": "Nenhum servidor Lantern respondeu nesta rede. Está ligado e na mesma rede que a consola? Também pode introduzir o endereço.",
+        "found_title": "Servidores nesta rede",
+        "type": "Introduzir o endereço",
+        "address_header": "O endereço do servidor (https://…)",
+        "https_only": "Este não é um endereço https://. O PlayGuard só fala com um servidor através de uma ligação segura.",
+        "sign_in_again": "Iniciar sessão de novo",
+        "forget": "Desligar este servidor",
+        "forget_ask": "Desligar {}?\n\nO PlayGuard não lhe envia mais nada. As cópias que já tem ficam lá: para as apagar, abra primeiro Cópias encriptadas.",
+        "save_failed": "Não foi possível guardar o servidor",
+        "what": "histórico de jogo, limites e definições"
     }
 }

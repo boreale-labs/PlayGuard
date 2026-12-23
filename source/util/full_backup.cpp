@@ -24,6 +24,7 @@
 #include "util/play_owners.hpp"
 #include "util/profiles.hpp"
 #include "util/rules_file.hpp"
+#include "util/sha256.hpp"
 #include "util/title_id.hpp"
 
 namespace full_backup
@@ -452,6 +453,23 @@ void restore_rules(const std::string& text, const std::string& dir, const Choice
     p.changes++;
 }
 
+// What tells two backups apart but for their dates: each entry's name and
+// content, the parental controls without the time they were read at.
+std::string print_of(const backup_pack::Pack& pack)
+{
+    Sha256 sum;
+    const auto add = [&sum](const std::string& part) { sum.update(std::to_string(part.size()) + ":" + part); };
+    for (const auto& [name, content] : pack.files) {
+        add(name);
+        nlohmann::json j;
+        if (name == "controls.json" && json_util::parse(content, &j) && j.is_object()) {
+            j.erase("created");
+            add(dump(j));
+        } else add(content);
+    }
+    return sum.hex();
+}
+
 // The backup's systems.
 std::set<std::string> systems_of(const backup_pack::Pack& pack)
 {
@@ -465,7 +483,7 @@ std::set<std::string> systems_of(const backup_pack::Pack& pack)
 }   // namespace
 
 std::string make(const std::tm& now, const std::string& version, const Console& console, const std::string& controls,
-                 const std::string& shared, bool before, std::string* error)
+                 const std::string& shared, bool before, std::string* error, std::string* print)
 {
     char created[32];
     std::strftime(created, sizeof created, "%Y-%m-%d %H:%M", &now);
@@ -487,6 +505,7 @@ std::string make(const std::tm& now, const std::string& version, const Console& 
     }
     for (const std::string& system : paths::list_dirs(paths::data_dir() + "/nand"))
         if (system_ok(system) && !take_system(pack, system, error)) return "";
+    if (print) *print = print_of(pack);
     const std::string bytes = backup_pack::write(now, pack);
     if (bytes.empty() && error) *error = "too much to keep in one file";
     klog::info("backup", "full backup made: {} files, {} bytes", pack.files.size(), bytes.size());
