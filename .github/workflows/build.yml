@@ -183,7 +183,7 @@ jobs:
           docs='^(docs|site|branding|images|web)/|^(README(\.fr)?|ROADMAP|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY)\.md$|^LICENSE$'
           docs="$docs"'|^\.github/(ISSUE_TEMPLATE|DISCUSSION_TEMPLATE)/|^\.github/(CODEOWNERS|FUNDING\.yml|SUPPORT\.md|labels\.json|dependabot\.yml|pull_request_template\.md)$'
           docs="$docs"'|^\.github/workflows/(web|pages|codeql|clang-tidy|labels|pr-title|release-gate|release-page|release-please|toolchain-watch|workflows-lint)\.yml$|^\.clang-tidy$'
-          docs="$docs"'|^tools/(build_site|check_site_links|web_[a-z_]+)\.py$|^tools/(site_screenshots|site_social|render_tour|render_branding)\.mjs$'
+          docs="$docs"'|^tools/(build_site|site_home|home_shots|check_site_links|web_[a-z_]+)\.py$|^tools/(site_screenshots|site_social|render_tour|render_branding)\.mjs$'
           smoke='^tests/(visual|cut_text)/|^tools/(desktop_smoke|cut_text_check)\.py$'
           # needed <skip> [<but>]: true when a file is neither documentation
           # nor <skip>, or matches <but>.

@@ -1,72 +1,73 @@
-// PlayGuard's website (site/README.md): the home page's tour, the gallery,
-// the documentation's search, tabs and light reading. The aurora, the
-// header's row of links, the cards' glow and the reveal are boreale-site's
-// chrome.js; the language chosen in the header's menu is its lang.js.
+// PlayGuard's website (site/README.md): the home page's evening and tour, the
+// documentation's search and screenshots. The header is boreale-site's
+// chrome.js; the language chosen in its menu, its lang.js.
 'use strict';
 
 (function () {
-  // The home page's tour: it plays by itself unless the visitor asked for
-  // less motion or less data, or is on a phone; the button plays or pauses it.
-  const video = document.querySelector('.hero-video video');
-  const toggle = document.querySelector('.video-toggle');
-  if (video && toggle) {
-    const label = () => {
-      toggle.classList.toggle('playing', !video.paused);
-      toggle.setAttribute('aria-label', video.paused ? toggle.dataset.play : toggle.dataset.pause);
+  // "Plan an evening": the limit, the extra time and the bedtime move the
+  // end of play on its arc (site_home.py draws the evening it starts with).
+  const plan = document.querySelector('.plan');
+  if (plan) {
+    const from = Number(plan.dataset.from);
+    const span = Number(plan.dataset.to) - from;
+    const start = Number(plan.dataset.start);
+    const limit = plan.querySelector('#plan-limit');
+    const bed = plan.querySelector('#plan-bed');
+    const lang = document.documentElement.lang;
+    const clock = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+    const time = (minutes) => clock.format(new Date(minutes * 60000));
+    const unit = (n, name) => new Intl.NumberFormat(lang, { style: 'unit', unit: name, unitDisplay: 'short' }).format(n);
+    const length = (minutes) => [minutes >= 60 && unit(Math.floor(minutes / 60), 'hour'), minutes % 60 && unit(minutes % 60, 'minute')]
+      .filter(Boolean).join(' ');
+    const turn = (mark, minutes) => mark.setAttribute('transform',
+      mark.getAttribute('transform').replace(/^rotate\([^ ]+/, `rotate(${((minutes - from) / span) * 180}`));
+    const text = (selector, value) => {
+      for (const e of plan.querySelectorAll(selector)) if (e.textContent !== value) e.textContent = value;
     };
-    video.addEventListener('play', label);
-    video.addEventListener('pause', label);
-    toggle.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
-    toggle.hidden = false;
-    label();
-    // Its music: muted until asked for, the button there only while it plays.
-    const sound = document.querySelector('.video-sound');
-    if (sound) {
-      const shown = () => {
-        sound.hidden = video.paused;
-        sound.setAttribute('aria-pressed', String(!video.muted));
-        sound.setAttribute('aria-label', video.muted ? sound.dataset.on : sound.dataset.off);
-      };
-      ['play', 'pause', 'volumechange'].forEach((e) => video.addEventListener(e, shown));
-      sound.addEventListener('click', () => { video.muted = !video.muted; if (!video.muted && video.paused) video.play().catch(() => {}); });
-      shown();
+    const show = () => {
+      const played = Number(limit.value) + Number(plan.elements.extra.value);
+      const bedtime = Number(bed.value);
+      const end = Math.min(start + played, bedtime);
+      plan.querySelector('.plan-play').setAttribute('stroke-dasharray', `${end - start} ${span * 2}`);
+      turn(plan.querySelector('.plan-now'), end);
+      turn(plan.querySelector('.plan-bed'), bedtime);
+      plan.classList.toggle('by-bed', bedtime < start + played);
+      text('.plan-time', time(end));
+      text('.plan-why', bedtime < start + played ? plan.dataset.byBed : plan.dataset.byLimit);
+      for (const [field, value] of [[limit, length(Number(limit.value))], [bed, time(bedtime)]]) {
+        field.parentElement.querySelector('output').textContent = value;
+        field.setAttribute('aria-valuetext', value);
+        field.style.setProperty('--at', `${((field.value - field.min) / (field.max - field.min)) * 100}%`);
+      }
+    };
+    for (const hour of plan.querySelectorAll('.plan-hours text')) {
+      hour.textContent = new Intl.DateTimeFormat(lang, { hour: 'numeric', timeZone: 'UTC' }).format(new Date(hour.dataset.minutes * 60000));
     }
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData
-      || matchMedia('(max-width: 860px)').matches;
-    if (!still) video.play().catch(() => {});
+    for (const field of plan.querySelectorAll('input')) field.disabled = false;
+    // "+1 h", as PlayGuard writes it.
+    for (const extra of plan.elements.extra) {
+      if (extra.value !== '0') extra.nextElementSibling.textContent = `+${length(Number(extra.value))}`;
+    }
+    plan.addEventListener('input', show);
+    plan.addEventListener('submit', (e) => e.preventDefault());
+    show();
   }
 
-  // The way back to the top, far down any page.
-  const toTop = document.querySelector('.to-top');
-  let ticking = false;
-  const scrolled = () => {
-    ticking = false;
-    toTop.hidden = scrollY < innerHeight * 2;
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(scrolled); } }, { passive: true });
-
-  // The gallery on a phone, a row to scroll: a dot for each screen, the one
-  // in view lit.
-  const gallery = document.querySelector('.gallery');
-  if (gallery && 'IntersectionObserver' in window) {
-    const figures = [...gallery.querySelectorAll(':scope > figure:not(.gallery-stage)')];
-    const dots = document.createElement('div');
-    dots.className = 'gallery-dots';
-    dots.setAttribute('aria-hidden', 'true');
-    dots.append(...figures.map(() => document.createElement('span')));
-    gallery.after(dots);
-    const sync = () => { dots.hidden = gallery.scrollWidth <= gallery.clientWidth; };
-    addEventListener('resize', sync);
-    sync();
-    const seen = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          for (const d of dots.children) d.classList.remove('on');
-          dots.children[figures.indexOf(e.target)].classList.add('on');
-        }
-      }
-    }, { root: gallery, threshold: 0.6 });
-    for (const f of figures) seen.observe(f);
+  // The tour over the page, fetched only then; without this script, its link
+  // opens the video.
+  const tour = document.querySelector('.tour');
+  if (tour && typeof tour.showModal === 'function') {
+    const video = tour.querySelector('video');
+    document.querySelector('.tour-open').addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (!video.src) video.src = e.currentTarget.href;
+      tour.showModal();
+      video.play().catch(() => {});
+    });
+    tour.querySelector('.tour-close').addEventListener('click', () => tour.close());
+    tour.addEventListener('click', (e) => { if (e.target === tour) tour.close(); });
+    tour.addEventListener('close', () => video.pause());
   }
 
   // A table wider than its column scrolls on its own: reachable with the
@@ -81,55 +82,6 @@
   if (tables.length) {
     addEventListener('resize', scrollable);
     scrollable();
-  }
-
-  // What the simulator downloads, on its buttons: "· 4 MB" in the page's
-  // language (build_site.py's simulator_size()).
-  for (const size of document.querySelectorAll('.size[data-bytes]')) {
-    try {
-      const mb = Math.max(1, Math.round(Number(size.dataset.bytes) / 1e6));
-      size.textContent = `· ${new Intl.NumberFormat(document.documentElement.lang, { style: 'unit', unit: 'megabyte' }).format(mb)}`;
-    } catch { /* no size then */ }
-  }
-
-  // Tabs: the panels' names become buttons, one panel shown at a time;
-  // without this script, every panel under its name.
-  for (const tabs of document.querySelectorAll('.tabs')) {
-    const panels = [...tabs.querySelectorAll(':scope > .tab-panel')];
-    const list = document.createElement('div');
-    list.className = 'tab-list';
-    list.setAttribute('role', 'tablist');
-    const buttons = panels.map((panel, i) => {
-      const title = panel.querySelector('.tab-title');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.id = `${panel.id}-tab`;
-      button.textContent = title.textContent;
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-controls', panel.id);
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', button.id);
-      title.hidden = true;
-      button.addEventListener('click', () => select(i, false));
-      return button;
-    });
-    const select = (n, focus) => {
-      buttons.forEach((b, i) => {
-        b.setAttribute('aria-selected', String(i === n));
-        b.tabIndex = i === n ? 0 : -1;
-        panels[i].hidden = i !== n;
-      });
-      if (focus) buttons[n].focus();
-    };
-    // The arrows from one tab to the next, as for any tab list.
-    list.addEventListener('keydown', (e) => {
-      const i = buttons.indexOf(document.activeElement);
-      if (e.key === 'ArrowRight') select((i + 1) % buttons.length, true);
-      if (e.key === 'ArrowLeft') select((i - 1 + buttons.length) % buttons.length, true);
-    });
-    list.append(...buttons);
-    tabs.prepend(list);
-    select(0, false);
   }
 
   // Dates (a release's) as the page's language writes them.
@@ -162,7 +114,7 @@
   addEventListener('hashchange', reveal);
   reveal();
 
-  // A screenshot larger (the gallery's, the documentation's): the others of
+  // A screenshot larger (the documentation's): the others of
   // its row with the arrows or a swipe, down or Esc to close.
   const box = document.querySelector('.lightbox');
   if (box && typeof box.showModal === 'function') {
@@ -174,8 +126,7 @@
     let at = 0;
     const show = () => {
       const figure = group[at];
-      // The screenshot shown (a page could have more than one image).
-      const img = [...figure.querySelectorAll('img')].find((i) => getComputedStyle(i).display !== 'none');
+      const img = figure.querySelector('img');
       big.src = img.currentSrc || img.src;
       big.alt = img.alt;
       caption.textContent = figure.querySelector('figcaption')?.textContent || '';
@@ -184,16 +135,14 @@
     };
     const step = (by) => { if (group[at + by]) { at += by; show(); } };
     const open = (figure) => {
-      // The gallery's large screen is the one chosen in its strip.
-      if (figure.classList.contains('gallery-stage')) figure = figure.parentElement.querySelector(':scope > figure.on');
-      group = [...figure.parentElement.children].filter((f) => f.tagName === 'FIGURE' && !f.classList.contains('gallery-stage'));
+      group = [...figure.parentElement.children].filter((f) => f.tagName === 'FIGURE');
       at = group.indexOf(figure);
       show();
       box.showModal();
     };
     document.addEventListener('click', (e) => {
-      const figure = e.target.closest('.gallery figure, .shots figure');
-      if (!figure || !e.target.closest('a, img') || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const figure = e.target.closest('.shots figure');
+      if (!figure || !e.target.closest('img') || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       open(figure);
     });
@@ -407,81 +356,4 @@
     });
     search.hidden = false;
   }
-})();
-
-// The documentation: once the header is scrolled away, a slim bar at the top
-// (the way home, the page's name, the search, the light reading); and the
-// light reading itself, kept as pg-reading (reading.js sets it before the
-// first paint).
-(function () {
-  const root = document.documentElement;
-  const toggles = [...document.querySelectorAll('.reading-toggle')];
-  const shown = () => toggles.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.reading === 'light')));
-  for (const b of toggles) {
-    b.addEventListener('click', () => {
-      const light = root.dataset.reading !== 'light';
-      if (light) root.dataset.reading = 'light'; else delete root.dataset.reading;
-      try { localStorage.setItem('pg-reading', light ? 'light' : 'night'); } catch { /* storage refused */ }
-      shown();
-    });
-  }
-  shown();
-
-  const bar = document.querySelector('.doc-bar');
-  const sky = document.querySelector('.sky');
-  if (!bar || !sky || !('IntersectionObserver' in window)) return;
-  bar.hidden = false;
-  new IntersectionObserver((entries) => {
-    bar.classList.toggle('on', !entries[entries.length - 1].isIntersecting);
-  }).observe(sky);
-  bar.querySelector('.doc-bar-search').addEventListener('click', () => {
-    const input = document.querySelector('.doc-search input');
-    if (!input) return;
-    window.scrollTo({ top: 0 });
-    input.focus();
-  });
-})();
-
-// The showcase (site.css's block of the same name): the screens on a wide
-// screen, the one chosen large over a strip of the others.
-(function () {
-  const gallery = document.querySelector('.gallery');
-  if (!gallery) return;
-  const figures = [...gallery.querySelectorAll(':scope > figure')];
-  if (figures.length < 2) return;
-  const stage = document.createElement('figure');
-  stage.className = 'gallery-stage';
-  const link = document.createElement('a');
-  const img = document.createElement('img');
-  img.width = 1280;
-  img.height = 720;
-  link.append(img);
-  const caption = document.createElement('figcaption');
-  const name = document.createElement('strong');
-  const what = document.createElement('span');
-  caption.append(name, what);
-  stage.append(link, caption);
-  const choose = (figure) => {
-    const shot = figure.querySelector('img');
-    for (const f of figures) f.classList.toggle('on', f === figure);
-    link.href = figure.querySelector('a').href;
-    img.src = shot.currentSrc || shot.src;
-    img.alt = shot.alt;
-    name.textContent = figure.querySelector('figcaption')?.textContent || '';
-    what.textContent = shot.alt;
-  };
-  choose(figures[0]);
-  gallery.style.setProperty('--count', figures.length);
-  gallery.prepend(stage);
-  gallery.classList.add('staged');
-  const wide = matchMedia('(min-width: 861px)');
-  // On a wide screen, a screen of the strip comes up large; elsewhere (the
-  // row of a phone) it opens full screen, as before.
-  gallery.addEventListener('click', (e) => {
-    const figure = e.target.closest('figure');
-    if (!wide.matches || !figure || figure === stage || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    e.stopPropagation();
-    choose(figure);
-  });
 })();

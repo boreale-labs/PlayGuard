@@ -117,7 +117,7 @@ jobs:
           fi
           [ "$FORCE" = true ] && changed=all
           simulator='^(source|resources|web|extern|library)/|^(CMakeLists\.txt|Makefile|\.release-please-manifest\.json|\.github/workflows/web\.yml)$|^tools/web_'
-          site='^(site|docs|images|branding)/|^resources/i18n/|^library/boreale-site$|^tools/(build_site|check_site_links)\.py$|^CHANGELOG\.md$|^\.github/workflows/web\.yml$'
+          site='^(site|docs|images|branding)/|^resources/i18n/|^library/boreale-site$|^tools/(build_site|site_home|home_shots|check_site_links)\.py$|^CHANGELOG\.md$|^\.github/workflows/web\.yml$'
           build=0; screens=0; layout=0; release=0
           if [[ "$changed" == all* ]] || grep -qE "$simulator" <<< "$changed"; then build=1; fi
           if [[ "$changed" == all* ]] || grep -qE "$site" <<< "$changed"; then layout=1; fi
@@ -422,8 +422,7 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           # SITE_URL, SITE_BASE, SITE_NOINDEX: the site's address (above).
-          # SITE_SIMULATOR: what it downloads, said on its buttons.
-          export SITE_SCREENSHOTS=shots SITE_SIMULATOR=build-web/simulator
+          export SITE_SCREENSHOTS=shots
           python3 tools/build_site.py out .
           # Every link of the site to the site, and every #anchor (a heading
           # renamed, a translation's anchors), must lead somewhere.
@@ -483,13 +482,14 @@ jobs:
     permissions:
       contents: read
       pages: read   # asked by the reusable workflow
-    uses: boreale-labs/boreale-site/.github/workflows/site.yml@cc706c1da4118d9b23fbca64fc1c94a59406b3f6 # v1.3.0
+    uses: boreale-labs/boreale-site/.github/workflows/site.yml@137becf8d257d5d3acaa49fe1028b1cc147a20c5 # main, 2026-12-23
     with:
       library_only: true
       download_artifact: site
       download_path: out
       directory: out
-      layout_timeout_minutes: 5
+      browsers: '["chromium", "firefox", "webkit"]'
+      layout_timeout_minutes: 15
       skip: '["simulator"]'
       skip_page: '["404.html", "[!f]*/docs/dev/*", "[!f]*/docs/v[0-9]*", "fr-*/docs/dev/*", "fr-*/docs/v[0-9]*"]'
       axe_english: true
