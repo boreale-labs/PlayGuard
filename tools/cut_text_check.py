@@ -131,6 +131,27 @@ def walk_tabs(lang, size, log):
     time.sleep(TAB_WAIT_S + 0.5)    # its entrance, then a sample
 
 
+def walk_shore():
+    """The places of the "horizon" main screen, then its child screen."""
+    press("r")                      # the week
+    time.sleep(TAB_WAIT_S)
+    press("Left")                   # yesterday, over its limit
+    time.sleep(TAB_WAIT_S)
+    press("r")                      # the rules
+    time.sleep(TAB_WAIT_S)
+    press("Return")                 # a day edited: the keys, then what is not saved
+    press("Up")
+    time.sleep(TAB_WAIT_S)
+    press("Return")
+    press("l")                      # back to Today
+    press("l")
+    time.sleep(TAB_WAIT_S)
+    for _ in range(5):
+        press("Right")              # Show the child
+    press("Return")
+    time.sleep(TAB_WAIT_S + 0.5)
+
+
 def run(out, lang, size, look=None):
     """The cuts of one language at one size: (lang, size, screen, text); with
     `look`, those of that appearance's main screen alone."""
@@ -175,6 +196,8 @@ def run(out, lang, size, look=None):
         time.sleep(TAB_WAIT_S)
         if look:
             time.sleep(TAB_WAIT_S)      # its pictures, then a sample
+            if look == "horizon":
+                walk_shore()
         else:
             walk_tabs(lang, size, log)
     finally:

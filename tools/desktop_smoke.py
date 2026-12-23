@@ -3472,20 +3472,44 @@ if HORIZON:
     key("Return")              # A: the parent again
     key("Down")                # the clock alert
     shot("04_clock_alert")
-    key("r")                   # R: Activity
-    shot("05_activity")
-    key("r")                   # Play timer
-    shot("06_play_timer")
+    key("r")                   # R: the week, on today's bar
+    shot("05_week")
+    key("Left")                # yesterday, over its limit
+    shot("06_yesterday")
+    key("Return")              # A: into that day, on its first game
+    shot("07_day_games")
+    key("Left")
+    key("Down")                # the accounts: every one of them first
+    key("Right")
+    key("Return")              # Alice's week, no limit over it
+    shot("08_account")
+    key("Left")
+    key("Return")              # everyone again
+    key("r")                   # the rules
+    shot("09_rules")
+    key("Return")              # A: Sunday edited with the stick
+    key("Up", 2)               # + 30 min
+    shot("10_rules_edit")
+    key("Return")              # done with Sunday
+    key("Down")                # Discard, Save
+    key("Right")
+    shot("11_rules_changed")
+    key("l")                   # the week, and back: the change is still there
+    key("r")
+    shot("12_rules_kept")
+    key("p")                   # +: saved, controls being paused already
+    wait_until("the week written", lambda: logged("week: written"))
+    shot("13_rules_saved")
     key("Escape")              # B: Today
-    shot("07_back")
+    shot("14_back")
     key("p")                # every tab in a sheet
-    shot("08_all_tabs")
+    shot("15_all_tabs")
     key("Down", 8)             # Preferences
     key("Return")
     go_to("Activity")          # in Tabs in the sidebar, past the app's lines
     key("Return")              # hidden
     key("Escape")
-    shot("09_activity_hidden") # its place gone
+    shot("16_activity_hidden") # its place gone
     key("p")
     key("Down", 7)             # Preferences, a line less above it
     key("Return")
@@ -3494,8 +3518,8 @@ if HORIZON:
     key("Up", 2)               # its choices: Boréale above Mosaic and Horizon
     key("Return")
     time.sleep(1)              # every screen made again
-    shot("10_sidebar")
-    for needle in ("horizon: 3 places, 'today' first", "place 'activity'", "place 'play_timer'", "horizon: 2 places, 'today' first"):
+    shot("17_sidebar")
+    for needle in ("horizon: 3 places, 'today' first", "place 'activity'", "place 'play_timer'", "-> [210 120 120 120 120 120 180]", "week: written", "horizon: 2 places, 'today' first"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
     finish()
