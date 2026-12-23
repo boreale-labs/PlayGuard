@@ -572,6 +572,8 @@
         "on_time": "准确",
         "ahead": "快 {}",
         "behind": "慢 {}",
+        "drift_server": "{}（以{}为准）",
+        "drift_servers": "{}（以时间服务器为准）",
         "days": "{} 天",
         "last_result": "上次测量：{}（{}/{} 台服务器）",
         "dialog_kicker": "网络时钟",

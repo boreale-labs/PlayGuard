@@ -572,6 +572,8 @@
         "on_time": "Pünktlich",
         "ahead": "{} vor",
         "behind": "{} nach",
+        "drift_server": "{} im Vergleich zu {}",
+        "drift_servers": "{} im Vergleich zu den Zeitservern",
         "days": "{} Tage",
         "last_result": "Letzte Messung: {} ({} von {} Servern).",
         "dialog_kicker": "Netzwerkuhr",

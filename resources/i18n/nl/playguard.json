@@ -572,6 +572,8 @@
         "on_time": "Op tijd",
         "ahead": "{} voor",
         "behind": "{} achter",
+        "drift_server": "{} vergeleken met {}",
+        "drift_servers": "{} vergeleken met de tijdservers",
         "days": "{} dagen",
         "last_result": "Laatste meting: {} ({} van {} servers).",
         "dialog_kicker": "Netwerkklok",

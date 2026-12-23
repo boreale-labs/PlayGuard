@@ -572,6 +572,8 @@
         "on_time": "정확함",
         "ahead": "{} 빠름",
         "behind": "{} 느림",
+        "drift_server": "{} ({} 기준)",
+        "drift_servers": "{} (시간 서버 기준)",
         "days": "{}일",
         "last_result": "마지막 측정: {} (서버 {}/{}대)",
         "dialog_kicker": "네트워크 시계",

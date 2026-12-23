@@ -12,6 +12,20 @@ Drift classify_drift(int64_t off)
     return off >= DRIFT_INFO_S ? Drift::Info : Drift::None;
 }
 
+bool drift_over(int64_t off) { return off < DRIFT_INFO_S - 1; }
+
+bool drifted(int64_t offset)
+{
+    return offset <= -DRIFT_INFO_S || offset >= DRIFT_INFO_S;
+}
+
+NetworkState network_state(bool known, bool accurate, std::optional<int64_t> offset)
+{
+    if (!known) return NetworkState::Unknown;
+    if (!accurate) return NetworkState::Unsynced;
+    return offset && drifted(*offset) ? NetworkState::Off : NetworkState::Good;
+}
+
 static std::optional<Background> kept;
 
 void note_background(int64_t offset, const std::string& server, int64_t now) { kept = Background{ offset, server, now }; }

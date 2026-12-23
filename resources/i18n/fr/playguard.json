@@ -572,6 +572,8 @@
         "on_time": "À l'heure",
         "ahead": "{} d'avance",
         "behind": "{} de retard",
+        "drift_server": "{} par rapport à {}",
+        "drift_servers": "{} par rapport aux serveurs de temps",
         "days": "{} jours",
         "last_result": "Dernière mesure : {} ({} serveurs sur {}).",
         "dialog_kicker": "Horloge réseau",
