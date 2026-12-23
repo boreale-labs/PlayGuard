@@ -572,6 +572,8 @@
         "on_time": "En hora",
         "ahead": "{} adelantado",
         "behind": "{} atrasado",
+        "drift_server": "{} respecto a {}",
+        "drift_servers": "{} respecto a los servidores de hora",
         "days": "{} días",
         "last_result": "Última medición: {} ({} de {} servidores).",
         "dialog_kicker": "Reloj de red",

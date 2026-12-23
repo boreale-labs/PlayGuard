@@ -131,7 +131,7 @@ void Place::make(scene::Canvas& canvas)
     canvas.addView(made);
     this->edit.read(this->now->pt);
 
-    this->states = new StateRow(this->now);
+    this->states = new StateRow(this->now, true);
     this->body->put(this->states, shore_parts::STATE_TOP);
     this->head = this->body->headline(scene::Headline::Kind::NAME);
     this->head->set_room(HEAD_ROOM);

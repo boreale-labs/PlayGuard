@@ -56,6 +56,24 @@ constexpr int64_t DRIFT_INFO_S   = 5;
 constexpr int64_t DRIFT_IMPACT_S = 60;
 
 Drift classify_drift(int64_t off);
+// Whether a drift told earlier is over. Both clocks are read in whole seconds,
+// so the same gap reads a second more or less from one check to the next: a
+// second under what is told, nothing is told nor taken back.
+bool drift_over(int64_t off);
+// Whether a signed offset is worth telling (classify_drift above None).
+bool drifted(int64_t offset);
+
+// What the Network clock screen says of the network clock. Two different
+// things: whether the console counts it as synced (its accuracy flag), and how
+// far it is from a time server (`offset`, as Summary::offset, when measured).
+enum class NetworkState
+{
+    Unknown,    // the console does not say
+    Unsynced,   // the console does not count it as synced, however close it is
+    Off,        // synced, yet away from the servers (drifted())
+    Good,
+};
+NetworkState network_state(bool known, bool accurate, std::optional<int64_t> offset);
 
 // The last measurement made in the background (clock_check, at start-up): the
 // Network clock screen shows it until its own measurement or a newer one

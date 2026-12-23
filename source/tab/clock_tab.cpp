@@ -5,6 +5,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <ctime>
+#include <optional>
 #include <vector>
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
@@ -157,6 +158,11 @@ ClockTab::ClockTab()
         this->network_state = kit::label("", 15.5f, "cadran/teal");
         state->addView(this->network_state);
         this->network_card->addView(state);
+        this->network_drift = kit::label("", 15.5f, "cadran/text2");
+        this->network_drift->setSingleLine(true);
+        this->network_drift->setMarginTop(5);
+        this->network_card->addView(this->network_drift);
+        ui::set_visible(this->network_drift, false);
         row->addView(this->network_card);
 
         // Under the section's title.
@@ -191,19 +197,21 @@ void ClockTab::refresh()
     // The screen's own fresh measurement, else the one made in the background
     // (start-up check, shared through clock_logic): the bell's entry and this
     // screen must tell the same.
-    bool drift_known = this->last.ok && this->last.offset_known;
-    int64_t drift_offset = drift_known ? this->last.offset : 0;
-    if (!drift_known) {
-        if (const auto kept = clock_logic::background((int64_t)std::time(nullptr))) {
-            drift_known = true;
-            drift_offset = kept->offset;
-        }
+    // Said with what it was compared to: the two clocks above agree with each
+    // other, so a gap alone reads as one between them.
+    std::optional<int64_t> offset;
+    std::string drift;
+    if (this->last.ok && this->last.offset_known) {
+        offset = this->last.offset;
+        drift = aurore::getStr("playguard/clock/drift_servers", clock_flow::offset_text(*offset));
+    } else if (const auto kept = clock_logic::background((int64_t)std::time(nullptr))) {
+        offset = kept->offset;
+        drift = aurore::getStr("playguard/clock/drift_server", clock_flow::offset_text(*offset), kept->server);
     }
     this->show_clocks(R_SUCCEEDED(s.user_rc) ? ui::time_text(s.user_time + ticked) : na,
                       R_SUCCEEDED(s.network_rc) ? ui::time_text(s.network_time + ticked) : na,
-                      R_SUCCEEDED(s.accuracy_rc), s.accuracy,
-                      drift_known ? clock_flow::offset_text(drift_offset) : std::string(),
-                      drift_known && (drift_offset < -1 || drift_offset > 1));
+                      clock_logic::network_state(R_SUCCEEDED(s.accuracy_rc), s.accuracy, offset), drift,
+                      offset && clock_logic::drifted(*offset));
     ui::set_detail(autosync, ui::bool_text(R_SUCCEEDED(s.automatic_rc), s.automatic,
                                            "playguard/common/on"_i18n, "playguard/common/off"_i18n));
     this->autosync_off = R_SUCCEEDED(s.automatic_rc) && !s.automatic;
@@ -255,8 +263,8 @@ void ClockTab::set_server(const std::string& host, const std::string& reg)
     this->refresh();
 }
 
-void ClockTab::show_clocks(const std::string& user_text, const std::string& network_text, bool known, bool accurate,
-                           const std::string& drift, bool drifted)
+void ClockTab::show_clocks(const std::string& user_text, const std::string& network_text,
+                           clock_logic::NetworkState network_is, const std::string& drift, bool drifted)
 {
     namespace kit = cadran::kit;
     if (!this->user_time) return;
@@ -266,15 +274,20 @@ void ClockTab::show_clocks(const std::string& user_text, const std::string& netw
     this->user_date->setText(user.first.empty() ? "" : kit::long_date(user.first));
     this->network_time->setText(network.second);
 
-    // A fresh measurement shows its drift here too: the two clocks above are the
-    // console's own and agree with each other even when both are off.
-    const bool bad = known && (!accurate || drifted);
-    std::string state = !known ? "cadran/common/unavailable"_i18n
-                        : bad  ? "playguard/cadran/clock/inaccurate"_i18n : "playguard/cadran/clock/accurate"_i18n;
-    if (!drift.empty()) state += " · " + drift;
+    using clock_logic::NetworkState;
+    const bool known = network_is != NetworkState::Unknown;
+    const bool bad = network_is == NetworkState::Unsynced || network_is == NetworkState::Off;
+    std::string state = !known                                ? "cadran/common/unavailable"_i18n
+                        : network_is == NetworkState::Unsynced ? "playguard/cadran/clock/inaccurate"_i18n
+                        : network_is == NetworkState::Off      ? "playguard/dashboard/clock_bad"_i18n
+                                                              : "playguard/cadran/clock/accurate"_i18n;
     if (known && !network.first.empty() && network.first != user.first) state += " · " + kit::long_date(network.first);
     this->network_state->setText(state);
     this->network_state->setThemeColor("textColor", !known ? "cadran/text3" : bad ? "cadran/amber" : "cadran/teal");
+    // The gap on a line of its own, amber only when it matters: a few seconds do not.
+    ui::set_text(this->network_drift, drift);
+    this->network_drift->setThemeColor("textColor", drifted ? "cadran/amber" : "cadran/text2");
+    ui::set_visible(this->network_drift, !drift.empty());
     this->network_dot->setThemeColor("color", !known ? "cadran/text3" : bad ? "cadran/amber_fill" : "cadran/teal_fill");
     this->network_time->setThemeColor("textColor", bad ? "cadran/amber" : "cadran/text");
     this->network_card->setThemeColor("backgroundColor", bad ? "cadran/amber_surf" : "cadran/surf");
@@ -403,9 +416,12 @@ size_t ClockTab::answered(const clock_flow::Measurement& m)
 void ClockTab::show_measurement(const clock_flow::Measurement& m, const std::string& warn)
 {
     namespace kit = cadran::kit;
-    // Within a second: nothing to set (the servers answer to the second).
-    const bool on_time = m.ok && m.offset_known && m.offset >= -1 && m.offset <= 1;
-    klog::debug("tab", "clock: result dialog (ok {}, on time {}, warning {})", m.ok, on_time, !warn.empty());
+    // A few seconds change nothing to a limit or a bedtime (clock_logic, as at start-up).
+    const bool on_time = m.ok && m.offset_known && !clock_logic::drifted(m.offset);
+    // Setting it starts today's play time over: only pushed when it is off, or
+    // when the console does not count the clock as synced.
+    const bool nothing_to_set = on_time && (R_FAILED(this->snap.accuracy_rc) || this->snap.accuracy);
+    klog::debug("tab", "clock: result dialog (ok {}, on time {}, nothing to set {}, warning {})", m.ok, on_time, nothing_to_set, !warn.empty());
     const char* tone = !m.ok ? "cadran/amber" : on_time ? "cadran/teal" : m.offset_known ? "cadran/amber" : "cadran/text2";
 
     auto* body = new aurore::Box(aurore::Axis::COLUMN);
@@ -546,11 +562,11 @@ void ClockTab::show_measurement(const clock_flow::Measurement& m, const std::str
     auto* dialog = ui::box_dialog(body);
     if (can_set) {
         // On time: closing is the answer, setting stays offered.
-        dialog->addButton(on_time ? "hints/ok"_i18n : "hints/cancel"_i18n, []() {});
-        dialog->addButton(on_time ? "playguard/clock/dialog_set_anyway"_i18n : "playguard/clock/apply_confirm"_i18n,
+        dialog->addButton(nothing_to_set ? "hints/ok"_i18n : "hints/cancel"_i18n, []() {});
+        dialog->addButton(nothing_to_set ? "playguard/clock/dialog_set_anyway"_i18n : "playguard/clock/apply_confirm"_i18n,
                           [apply = ui::guarded(this->alive, [this]() { this->apply(); })]() { aurore::sync(apply); });
         dialog->setCancelable(true);
-        cadran::style_dialog(dialog, on_time ? cadran::Emphasis::NONE : cadran::Emphasis::PRIMARY);
+        cadran::style_dialog(dialog, nothing_to_set ? cadran::Emphasis::NONE : cadran::Emphasis::PRIMARY);
     } else if (!m.ok && this->offline && !app::read_only()) {
         dialog->addButton("hints/cancel"_i18n, []() {});
         dialog->addButton("playguard/clock/guided_copy"_i18n,

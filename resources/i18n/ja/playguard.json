@@ -572,6 +572,8 @@
         "on_time": "正確",
         "ahead": "{}進んでいます",
         "behind": "{}遅れています",
+        "drift_server": "{}（{}との比較）",
+        "drift_servers": "{}（タイムサーバーとの比較）",
         "days": "{}日",
         "last_result": "前回の測定：{}（{}/{}台のサーバー）",
         "dialog_kicker": "ネットワーク時計",

@@ -1180,7 +1180,7 @@ if AGENTLATEST:
     os.makedirs(agent_dir, exist_ok=True)
     open(os.path.join(agent_dir, "latest.conf"), "w").write(
         f"schema=1\nchecked={int(time.time())}\natmosphere=1.12.2\nhekate=6.5.5\nfirmware=23.0.1\nsyspatch=1.6.3.0\n"
-        "integration=0.9.0\nclock_checked=0\nclock_network=0\nclock_user=0\nclock_server=\n")
+        f"integration=0.9.0\nclock_checked={int(time.time())}\nclock_network=4\nclock_user=4\nclock_server=pool.example.org\n")
 if LATESTKEPT:
     # The last check's versions kept on the SD card a moment ago (cache/
     # sys_latest.json), the network cut: Console must show
@@ -3549,12 +3549,24 @@ if HORIZON:
     key("p")
     key("Down", 7)             # Preferences, a line less above it
     key("Return")
+    go_to("Palette", "Right", most=4)  # Landscape: the shore keeps its own picture over the palette's
+    key("Return")
+    key("Down")                # under Default
+    key("Return")
+    time.sleep(1)
+    key("Escape")
+    if logged("the theme has its own behind the screens"):
+        fail("the shore left its picture to the palette's")
+    shot("17_landscape_palette")
+    key("p")
+    key("Down", 7)
+    key("Return")
     go_to("Appearance")
     key("Return")
     key("Up", 2)               # its choices: Boréale above Mosaic and Horizon
     key("Return")
     time.sleep(1)              # every screen made again
-    shot("17_sidebar")
+    shot("18_sidebar")
     for needle in ("horizon: 3 places, 'today' first", "place 'activity'", "place 'play_timer'", "-> [210 120 120 120 120 120 180]", "week: written", "horizon: 2 places, 'today' first"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
@@ -3837,6 +3849,17 @@ if AGENTLATEST:
     shot("01_tools_console")   # the tiles, from latest.conf: Atmosphère 1.12.2, hekate 6.5.5, firmware 23.0.1
     if logged("system update check"):
         fail("PlayGuard checked for updates itself with the agent's reading less than a day old")
+    # The clocks the agent compared: 4 s ahead, which the bell does not tell and
+    # the Network clock screen says, with the server it is against.
+    if not logged("check: 4 s off", wait=10):
+        fail("the agent's clock reading was not taken at start-up")
+    key("Left")
+    key("Up", steps("play_timer", "console"))
+    key("Right")
+    go_to("Network clock", most=40)   # Play timer › Reliability
+    key("Return")
+    time.sleep(1)              # the screen's own entrance over
+    shot("02_clock_gap")
     finish()
 if LATESTKEPT:
     time.sleep(3)

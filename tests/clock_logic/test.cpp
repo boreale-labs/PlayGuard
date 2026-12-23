@@ -48,6 +48,29 @@ static void test_drift()
     CHECK(classify_drift(59) == Drift::Info);
     CHECK(classify_drift(60) == Drift::Impact);
     CHECK(classify_drift(86400) == Drift::Impact);
+    // A gap of 4.5 s reads 4 or 5: told at 5, and not taken back at 4.
+    CHECK(drift_over(0) && drift_over(3));
+    CHECK(!drift_over(4) && !drift_over(5) && !drift_over(86400));
+}
+
+static void test_network_state()
+{
+    // The console's own word first: never synced, however close the servers are.
+    CHECK(network_state(false, false, std::nullopt) == NetworkState::Unknown);
+    CHECK(network_state(false, true, 90) == NetworkState::Unknown);
+    CHECK(network_state(true, false, std::nullopt) == NetworkState::Unsynced);
+    CHECK(network_state(true, false, -4) == NetworkState::Unsynced);
+    CHECK(network_state(true, false, 90) == NetworkState::Unsynced);
+    // Synced: off only from what the start-up check tells, either way.
+    CHECK(network_state(true, true, std::nullopt) == NetworkState::Good);
+    CHECK(network_state(true, true, -4) == NetworkState::Good);
+    CHECK(network_state(true, true, 4) == NetworkState::Good);
+    CHECK(network_state(true, true, -5) == NetworkState::Off);
+    CHECK(network_state(true, true, 5) == NetworkState::Off);
+
+    CHECK(!drifted(-4) && !drifted(0) && !drifted(4));
+    CHECK(drifted(-5) && drifted(5));
+    CHECK(drifted(INT64_MIN) && drifted(INT64_MAX));
 }
 
 static void test_none()
@@ -122,6 +145,7 @@ int main()
 {
     test_estimate();
     test_drift();
+    test_network_state();
     test_none();
     test_median();
     test_no_overflow();
