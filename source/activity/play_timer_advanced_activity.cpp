@@ -8,13 +8,13 @@
 #include "util/config.hpp"
 #include "util/diagnostics.hpp"
 #include "util/klog.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
 void PlayTimerAdvancedActivity::onContentAvailable()
 {
     klog::debug("play_timer_advanced", "PlayTimerAdvancedActivity: opened");
-    note->setSingleLine(false);
 
     // Only PlayGuard's own setting: also changed in read-only mode.
     show->init("playguard/tools/advanced"_i18n, config::get().advanced, [this](bool on) {
@@ -22,6 +22,8 @@ void PlayTimerAdvancedActivity::onContentAvailable()
         ui::save_config();
         this->refresh();
     });
+
+    setting_help::attach(show.getView(), "playguard/help/advanced");
 
     ui::guard_switch(alarm);
     alarm->init("playguard/play_timer/alarm"_i18n, true, [this](bool on) {

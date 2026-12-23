@@ -30,6 +30,7 @@ As capturas de tela mostram o tema escuro, o padrão do PlayGuard (em inglês).
 | Ⓨ | Notificações, em qualquer aba |
 | **−** | Idioma e tema, em qualquer aba (no rodapé, são os primeiros a sair quando os botões da própria tela precisam do espaço) |
 | **+** | Salva os limites por dia (e a semana editada em *Tempo de jogo*) |
+| **ZL** | *Ajuda* sobre uma configuração com um **?** ao lado do nome |
 | **ZR** | *Desfazer*, por alguns segundos depois que uma mudança é salva |
 
 O app é organizado em abas, como as Configurações do console; cada uma tem sua seção abaixo.
@@ -57,6 +58,7 @@ O visual do PlayGuard se chama Cadran: uma barra de ícones para as abas, uma pa
 - **Efeitos visuais** (*Preferências*): *Automático: completos na TV* mantém o halo de fundo e todos os movimentos do visual enquanto o console está na base: as telas e suas linhas subindo para o lugar, o anel se desenhando e deslizando até um novo valor, a pulsação do anel da tela da criança nos últimos minutos, as pequenas respostas a um toque nos botões. Na mão (modo portátil ou semiportátil, carregando ou não) deixa todos eles de fora, e colocar o console de volta na base traz os efeitos de volta. *Sempre completos*, o padrão, mantém os efeitos na mão também. *Menos movimento* deixa de fora todo movimento decorativo, na base também, e mantém o halo: para quem se cansa com movimento.
 - **Barra lateral** (*Preferências*): *Automático: aberta ao escolher uma aba*, o padrão, mantém a barra lateral recolhida nos ícones enquanto uma aba está com o foco, para a aba ter o espaço; de volta à barra (Ⓑ ou ← a partir de uma aba, ou um toque em um ícone), ela se abre por cima da aba com os nomes, e se recolhe de novo assim que você entra em uma aba (→, Ⓐ ou um toque na aba). A aba mantém a largura nos dois casos: nada se mexe embaixo dela. *Sempre aberta* mantém os nomes ao lado dos ícones, como antes; *Só ícones* mantém só os ícones, com as abas mais largas. Recolhida, o selo âmbar de uma aba fica no canto do ícone dela.
 - **Registros** (*Preferências*): *Abrir o registro do app* abre o registro como um terminal (o do agente ou o do app: horário, nível, módulo, texto; rolar, filtrar por nível, módulo ou busca, exportar). *Nível registrado* é Erro, Aviso, Info, Depuração ou Detalhado (Depuração e Detalhado só enquanto o modo de desenvolvedor está ativado): Erro e Aviso dizem o que falhou ou foi recusado, Info cada mudança feita em uma configuração, um perfil, um backup ou um forwarder, Depuração as decisões (quais jogos foram verificados, qual arquivo foi mantido ou posto de lado), Detalhado cada leitura e gravação; *Tamanho de um arquivo de registro* e *Arquivos anteriores mantidos* definem a rotação dos arquivos de registro do app e do agente. *Relatórios mantidos ›* define quantos relatórios salvos, arquivos de falha, logs de sessão e links de relatórios enviados online são mantidos, por quantidade, idade ou tamanho.
+- **Ajuda sobre uma configuração:** um **?** ao lado do nome de uma configuração indica que há mais para ler. **ZL** (*Ajuda* no rodapé) ou um toque na marca abre a ajuda: o que a configuração faz, o que muda na prática, uma dica e o que é bom saber. Abri-la não muda nada; ZL, Ⓑ ou *OK* fecha. As configurações cujo nome já diz tudo não têm ajuda.
 - **Desfazer:** depois que uma mudança é salva, **ZR** *Desfazer* fica no rodapé por alguns segundos: ele abre essa mudança no histórico de alterações, para restaurar o valor anterior. Um histórico de alterações vazio avisa isso em um cartão.
 
 ## Notificações — o que precisa de você, em qualquer aba
@@ -234,7 +236,7 @@ Com o texto maior, *Hoje* continua cabendo em uma só tela: a linha acima do tí
 
 - **Mesmo limite todos os dias:** uma lista rápida ou uma duração exata (*Inserir uma duração…*: ↑/↓ de 15 em 15 min, de hora em hora quando mantidos pressionados, Ⓛ/Ⓡ de 5 em 5 min).
 - **Dias úteis e fim de semana ›:** o editor, pedindo o limite de segunda a sexta e depois o do fim de semana.
-- **Tempo extra ou encerrar o jogo hoje ›** abre *Hoje*, onde estão os dois. Uma nota abaixo dele diz o que o console faz no limite. Enquanto o controle parental estiver desbloqueado temporariamente, o tempo de jogo *talvez* não seja contado: isso ainda está em aberto ([docs, em inglês](../parental-controls.md#still-open)).
+- **Tempo extra ou encerrar o jogo hoje ›** abre *Hoje*, onde estão os dois. O que o console faz no limite está na ajuda de *Quando o tempo acabar*. Enquanto o controle parental estiver desbloqueado temporariamente, o tempo de jogo *talvez* não seja contado: isso ainda está em aberto ([docs, em inglês](../parental-controls.md#still-open)).
 - Cada confirmação lista os dias que mudam, antes → depois.
 
 ### Pausas para descansar os olhos

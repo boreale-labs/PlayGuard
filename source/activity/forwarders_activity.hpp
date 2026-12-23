@@ -75,17 +75,14 @@ class ForwardersActivity : public aurore::Activity
     // After a change: the list again, the focus on `id` when it is there.
     std::function<void(bool)> then_rebuild(uint64_t id = 0);
 
-    AURORE_BIND(aurore::Label,      note,      "fw_note");
     AURORE_BIND(aurore::Label,      warning,   "fw_patches");
     AURORE_BIND(aurore::Box,        summary,   "fw_summary");
     AURORE_BIND(aurore::Box,        list,      "fw_list");
     AURORE_BIND(aurore::Label,      empty,     "fw_empty");
     AURORE_BIND(aurore::DetailCell, self_cell, "fw_self");
     AURORE_BIND(aurore::DetailCell, other,     "fw_other");
-    AURORE_BIND(aurore::Label,      game_note, "fw_game_note");
     AURORE_BIND(aurore::Header,     lock_header, "fw_lock_header");
     AURORE_BIND(aurore::DetailCell, lock_cell, "fw_lock");
-    AURORE_BIND(aurore::Label,      lock_note, "fw_lock_note");
     AURORE_BIND(aurore::DetailCell, reinstall, "fw_reinstall");
     AURORE_BIND(aurore::DetailCell, protect_all, "fw_protect_all");
     AURORE_BIND(aurore::DetailCell, lock_check, "fw_lock_check");

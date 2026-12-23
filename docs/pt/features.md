@@ -30,6 +30,7 @@ As capturas de ecrã mostram o tema escuro, o predefinido do PlayGuard (em ingl�
 | Ⓨ | Notificações, a partir de qualquer separador |
 | **−** | Idioma e tema, a partir de qualquer separador (no rodapé, omitidos primeiro quando os botões do próprio ecrã precisam do espaço) |
 | **+** | Guarda os limites por dia (e a semana editada em *Tempo de jogo*) |
+| **ZL** | *Ajuda* sobre uma definição com um **?** junto ao nome |
 | **ZR** | *Anular*, durante alguns segundos depois de guardada uma alteração |
 
 A aplicação está organizada em separadores, como as Definições da consola; cada um tem a sua secção abaixo.
@@ -57,6 +58,7 @@ O aspeto do PlayGuard chama-se Cadran: uma barra de ícones para os separadores,
 - **Efeitos visuais** (*Preferências*): *Automático: completos na TV* mantém o halo de fundo e todos os movimentos do visual enquanto a consola está na base: os ecrãs e as suas linhas a subir para o lugar, o anel a desenhar-se e a deslizar até um novo valor, a pulsação do anel do ecrã da criança nos últimos minutos, as pequenas respostas a um toque num botão. Na mão (modo portátil ou de mesa, a carregar ou não) deixa-os todos de fora, e voltar a pôr a consola na base trá-los de volta. *Sempre completos*, a predefinição, mantém-nos também na mão. *Menos movimento* deixa de fora todos os movimentos decorativos, também na base, e mantém o halo: para quem se cansa com o movimento.
 - **Barra lateral** (*Preferências*): *Automático: aberta ao escolher um separador*, a predefinição, mantém a barra lateral recolhida nos seus ícones enquanto um separador tem o foco, para que o separador tenha o espaço; de volta à barra (Ⓑ ou ← a partir de um separador, ou um toque num ícone), abre-se por cima do separador com os nomes, e volta a recolher-se assim que se entra num separador (→, Ⓐ ou um toque no separador). O separador mantém a sua largura em ambos os casos: nada se mexe por baixo. *Sempre aberta* mantém os nomes ao lado dos ícones, como antes; *Só ícones* mantém apenas os ícones, com os separadores mais largos. Recolhida, o distintivo âmbar de um separador fica no canto do seu ícone.
 - **Registos** (*Preferências*): *Abrir o registo da app* abre o registo como um terminal (o do agente ou o da app: hora, nível, módulo, texto; percorrer, filtrar por nível, módulo ou pesquisa, exportar). *Nível registado* é Erro, Aviso, Info, Depuração ou Detalhado (Depuração e Detalhado só enquanto o modo de programador está ativo): Erro e Aviso dizem o que falhou ou foi recusado, Info cada alteração feita a uma definição, um perfil, uma cópia de segurança ou um forwarder, Depuração as decisões (que jogos foram verificados, que ficheiro foi mantido ou posto de lado), Detalhado cada leitura e escrita; *Tamanho de um ficheiro de registo* e *Ficheiros anteriores guardados* definem a rotação dos ficheiros de registo da app e do agente. *Relatórios mantidos* define quantos relatórios guardados, ficheiros de falha, registos de sessão e ligações de relatórios enviados online são mantidos, por número, idade ou tamanho.
+- **Ajuda sobre uma definição:** um **?** junto ao nome de uma definição indica que há mais para ler. **ZL** (*Ajuda* no rodapé) ou um toque na marca abre-a: o que a definição faz, o que muda na prática, um conselho e o que é bom saber. Abri-la não altera nada; ZL, Ⓑ ou *OK* fecha-a. As definições cujo nome diz tudo não a têm.
 - **Anular:** depois de guardada uma alteração, **ZR** *Anular* fica no rodapé durante alguns segundos: abre essa alteração no histórico de alterações, para repor o valor anterior. Um histórico de alterações vazio di-lo num cartão.
 
 ## Notificações — o que precisa de si, a partir de qualquer separador
@@ -234,7 +236,7 @@ Com o texto maior, *Hoje* continua a caber num só ecrã: a linha por cima do t�
 
 - **Mesmo limite todos os dias:** uma lista rápida ou uma duração exata (*Introduzir uma duração…*: ↑/↓ de 15 em 15 min, de hora em hora quando mantidos premidos, Ⓛ/Ⓡ de 5 em 5 min).
 - **Dias úteis e fim de semana ›:** o editor, que pede o limite de segunda a sexta e depois o do fim de semana.
-- **Tempo extra ou terminar o jogo hoje ›** abre *Hoje*, onde estão ambos. Uma nota por baixo diz o que a consola faz no limite. Enquanto o controlo parental está desbloqueado temporariamente, o tempo de jogo *pode* não ser contado: a questão continua em aberto ([documentação, em inglês](../parental-controls.md#still-open)).
+- **Tempo extra ou terminar o jogo hoje ›** abre *Hoje*, onde estão ambos. O que a consola faz no limite está na ajuda de *Quando o tempo acabar*. Enquanto o controlo parental está desbloqueado temporariamente, o tempo de jogo *pode* não ser contado: a questão continua em aberto ([documentação, em inglês](../parental-controls.md#still-open)).
 - Cada confirmação lista os dias que mudam, antes → depois.
 
 ### Pausas para descansar a vista

@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 09b255b1fd3c -->
+<!-- translated from docs/features.md, sha256 e11a2f2d5f18 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -30,6 +30,7 @@ Les captures montrent le thème sombre, celui par défaut (en anglais).
 | Ⓨ | Notifications, depuis n'importe quel onglet |
 | **−** | Langue et thème, depuis n'importe quel onglet (dans le pied de page, laissé de côté en premier quand les touches d'un écran ont besoin de la place) |
 | **+** | Enregistre les limites par jour (et la semaine modifiée dans *Temps de jeu*) |
+| **ZL** | *Aide* sur un réglage qui porte un **?** à côté de son nom |
 | **ZR** | *Annuler*, pendant quelques secondes après l'enregistrement d'une modification |
 
 L'application est organisée en onglets, comme les paramètres de la console ; chacun a sa section ci-dessous.
@@ -57,6 +58,7 @@ L'apparence de PlayGuard s'appelle Cadran : une barre d'icônes pour les onglets
 - **Effets visuels** (*Préférences*) : *Automatique : complets sur la TV* garde le halo de fond et chaque mouvement de l'interface tant que la console est sur son dock : les écrans et leurs lignes qui prennent place, l'anneau qui se trace et glisse vers une nouvelle valeur, le battement de l'anneau de l'écran enfant dans ses dernières minutes, les petites réponses à une pression. En main (en portable ou sur son pied, chargée ou non), il les retire tous, et remettre la console sur le dock les fait revenir. *Toujours complets*, par défaut, les garde aussi en main. *Mouvements réduits* retire chaque mouvement décoratif, sur le dock aussi, et garde le halo : pour qui le mouvement fatigue.
 - **Barre latérale** (*Préférences*) : *Automatique : ouverte pour choisir un onglet*, par défaut, garde la barre latérale sur ses icônes tant qu'un onglet a le focus, pour lui laisser la place ; revenu sur la barre (Ⓑ ou ← depuis un onglet, ou un toucher sur une icône), elle s'ouvre par-dessus l'onglet avec les noms, et se replie dès qu'on entre dans un onglet (→, Ⓐ ou un toucher sur l'onglet). L'onglet garde sa largeur dans les deux cas : rien ne bouge dessous. *Toujours ouverte* garde les noms à côté des icônes, comme avant ; *Icônes seules* ne garde que les icônes, les onglets plus larges. Repliée, la pastille ambre d'un onglet se place sur le coin de son icône.
 - **Journaux** (*Préférences*) : *Ouvrir le journal de l'app* ouvre le journal comme un terminal (celui de l'agent ou de l'app : heure, niveau, module, texte ; défilement, filtre par niveau, module ou recherche, export). *Niveau enregistré* va d'Erreur à Verbeux (Debug et Verbeux seulement quand le mode développeur est actif) : Erreur et Avertissement disent ce qui a échoué ou été refusé, Info chaque changement d'un réglage, d'un profil, d'une sauvegarde ou d'un forwarder, Debug les décisions (quels jeux ont été vérifiés, quel fichier a été gardé ou mis de côté), Verbeux chaque lecture et écriture ; *Taille d'un fichier* et *Fichiers conservés* règlent la rotation des journaux de l'app et de l'agent. *Rapports conservés ›* règle combien de rapports enregistrés, de fichiers de plantage, de journaux de session et de liens de rapports envoyés en ligne sont gardés, par nombre, âge ou taille.
+- **Aide sur un réglage :** un **?** à côté du nom d'un réglage dit qu'il y a une explication. **ZL** (*Aide* dans le pied de page) ou un toucher sur la marque l'ouvre : ce que fait le réglage, ce qu'il change en pratique, un conseil et ce qu'il est bon de savoir. L'ouvrir ne modifie rien ; ZL, Ⓑ ou *OK* la ferme. Les réglages dont le nom suffit n'en ont pas.
 - **Annuler :** après l'enregistrement d'une modification, **ZR** *Annuler* reste quelques secondes dans le pied de page : il ouvre cette modification dans l'historique, pour remettre la valeur précédente. Un historique vide le dit dans une carte.
 
 ## Notifications — ce qui demande votre attention, depuis n'importe quel onglet
@@ -240,7 +242,7 @@ En texte plus grand, *Aujourd'hui* tient toujours sur un écran : la ligne au-de
 
 - **Même limite tous les jours :** liste rapide ou durée exacte (*Saisir une durée…* : ↑/↓ par 15 min, par heure une fois maintenus, Ⓛ/Ⓡ par 5 min).
 - **Semaine et week-end › :** l'éditeur, qui demande la limite du lundi au vendredi puis celle du week-end.
-- **Temps en plus ou arrêter le jeu aujourd'hui ›** ouvre *Aujourd'hui*, où sont les deux. Une note en dessous dit ce que fait la console à la limite. Pendant un déverrouillage temporaire du contrôle parental, le temps de jeu n'est *peut-être* pas décompté : la question reste ouverte ([docs, en anglais](../parental-controls.md#still-open)).
+- **Temps en plus ou arrêter le jeu aujourd'hui ›** ouvre *Aujourd'hui*, où sont les deux. Ce que fait la console à la limite est dans l'aide de *Quand le temps est écoulé*. Pendant un déverrouillage temporaire du contrôle parental, le temps de jeu n'est *peut-être* pas décompté : la question reste ouverte ([docs, en anglais](../parental-controls.md#still-open)).
 - Chaque confirmation liste les jours qui changent, avant → après.
 
 ### Pauses pour les yeux

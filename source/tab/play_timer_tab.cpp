@@ -31,6 +31,7 @@
 #include "util/klog.hpp"
 #include "util/perf.hpp"
 #include "util/profiles.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -64,6 +65,14 @@ PlayTimerTab::PlayTimerTab()
     this->list.apply({ { "pt_split", "calendar" }, { "pt_week_budget", "timer" }, { "pt_today", "today" }, { "pt_console_lock", "gamepad" }, { "pt_clock", "globe" },
                        { "pt_bedtime_reset", "moon" }, { "pt_breaks", "eye" }, { "pt_extra_amounts", "plus" },
                        { "pt_extra_auto", "refresh" }, { "pt_advanced", "settings" }, { "pt_remove", "trash" } });
+    // What each setting does, on ZL or a touch on its mark (boreale-kit's).
+    setting_help::attach(time_up_chip.getView(), "playguard/help/time_up", "playguard/play_timer/time_up_title"_i18n);
+    setting_help::attach(bed_chip.getView(), "playguard/help/bedtime", "playguard/play_timer/section_bedtime"_i18n);
+    setting_help::attach(bedtime_reset.getView(), "playguard/help/bedtime");
+    setting_help::attach(week_budget.getView(), "playguard/help/week_budget");
+    setting_help::attach(console_lock_cell.getView(), "playguard/help/console_lock");
+    setting_help::attach(breaks_cell.getView(), "playguard/help/breaks");
+    setting_help::attach(extra_auto.getView(), "playguard/help/extra_auto");
     // Removing the limit: last, apart, in coral (as Security's "Delete all").
     if (cadran::Card* danger = this->list.card_of("pt_remove"))
         danger->setAccent("cadran/coral_line");
@@ -139,8 +148,6 @@ PlayTimerTab::PlayTimerTab()
     });
 
     fw_note->setSingleLine(false);
-    bedtime_note->setSingleLine(false);
-    limit_note->setSingleLine(false);
     // The "time's up" alarm is a switch of Advanced.
     this->mark(advanced.getView(), { "alarm_off" });
     this->enable_auto_refresh(5000);
@@ -260,9 +267,8 @@ void PlayTimerTab::refresh()
 
     ui::set_visible(fw_note.getView(), !fw_ok);
     for (aurore::View* v : { (aurore::View*)limit_header.getView(), (aurore::View*)split.getView(), (aurore::View*)week_budget.getView(),
-                           (aurore::View*)today.getView(), (aurore::View*)limit_note.getView(),
-                           (aurore::View*)lock_header.getView(), (aurore::View*)console_lock_cell.getView(),
-                           (aurore::View*)console_lock_note.getView() })
+                           (aurore::View*)today.getView(),
+                           (aurore::View*)lock_header.getView(), (aurore::View*)console_lock_cell.getView() })
         ui::set_visible(v, fw_ok);
     // When the time is up: only with something set (pt_configured), the
     // only time the choice means anything.
@@ -276,9 +282,8 @@ void PlayTimerTab::refresh()
     const bool locked = console_lock::active();
     ui::set_detail(console_lock_cell, locked ? "playguard/common/on"_i18n : "playguard/common/off"_i18n);
     console_lock_cell->detail->setThemeColor("textColor", locked ? "cadran/amber" : "cadran/text2");
-    ui::set_text(console_lock_note, locked ? "playguard/console_lock/note_on"_i18n : "playguard/console_lock/note_off"_i18n);
-    for (aurore::View* v : { (aurore::View*)bedtime_header.getView(), (aurore::View*)bedtime_reset.getView(),
-                           (aurore::View*)bedtime_note.getView() })
+    ui::set_visible(console_lock_note.getView(), fw_ok && locked);   // what is in force; the rest is in its help
+    for (aurore::View* v : { (aurore::View*)bedtime_header.getView(), (aurore::View*)bedtime_reset.getView() })
         ui::set_visible(v, fw_ok);
     // The pauses are a setting of the agent's rules.json: the line shows what is set.
     const break_logic::Settings pauses = breaks_flow::load();
