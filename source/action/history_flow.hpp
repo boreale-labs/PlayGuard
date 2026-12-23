@@ -15,6 +15,11 @@
 #include "util/pctl_ops_c.hpp"
 #include "util/table_export.hpp"
 
+namespace aurore
+{
+class View;
+}
+
 namespace history_flow
 {
 
