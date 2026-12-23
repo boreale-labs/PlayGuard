@@ -572,6 +572,8 @@
         "on_time": "準確",
         "ahead": "快 {}",
         "behind": "慢 {}",
+        "drift_server": "{}（與{}比對）",
+        "drift_servers": "{}（與時間伺服器比對）",
         "days": "{} 天",
         "last_result": "上次測量：{}（{}/{} 台伺服器）",
         "dialog_kicker": "網路時鐘",

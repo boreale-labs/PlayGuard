@@ -572,6 +572,8 @@
         "on_time": "On time",
         "ahead": "{} ahead",
         "behind": "{} behind",
+        "drift_server": "{} compared with {}",
+        "drift_servers": "{} compared with the time servers",
         "days": "{} days",
         "last_result": "Last measurement: {} ({} of {} servers).",
         "dialog_kicker": "Network clock",

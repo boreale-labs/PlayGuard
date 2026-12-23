@@ -14,6 +14,7 @@
 #include "util/agent_latest.hpp"
 #include "action/ntp_pick_flow.hpp"
 #include "util/config.hpp"
+#include "util/klog.hpp"
 #include "util/ntp_client.hpp"
 #include "util/ntp_servers.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -24,7 +25,7 @@ namespace clock_check
 {
 
 // The bell's entry (and the toast when it matters) for how far off the network
-// clock is from `server`'s; the entry cleared when it is not off.
+// clock is from `server`'s; the entry cleared once it is not off.
 // `signed_off` is the server's time minus the network clock (clock_logic's
 // convention), kept for the Network clock screen.
 static void report(long long signed_off, const std::string& server)
@@ -33,7 +34,11 @@ static void report(long long signed_off, const std::string& server)
     const long long off = std::llabs(signed_off);
     const clock_logic::Drift drift = clock_logic::classify_drift(off);
     if (drift == clock_logic::Drift::None) {
-        notices::resolved("clock_off");   // read as right: told again if it drifts later
+        // Read as right: told again if it drifts later. Just under what is told,
+        // an entry stays as it is (drift_over), or it came and went at each check.
+        const bool over = clock_logic::drift_over(off);
+        klog::info("clock", "check: {} s off, {}", off, over ? "nothing to tell" : "too close to tell, the entry left as it is");
+        if (over) notices::resolved("clock_off");
         return;
     }
     const std::string text = aurore::getStr("playguard/clock/start_off", ui::fmt_duration((uint64_t)off), server);
