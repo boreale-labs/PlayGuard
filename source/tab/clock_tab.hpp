@@ -77,7 +77,7 @@ class ClockTab : public TabBase
 
     AURORE_BIND(aurore::DetailCell, autosync, "ck_auto");
     AURORE_BIND(aurore::DetailCell, zone,     "ck_zone");
-    AURORE_BIND(aurore::Label,      why,      "ck_why");
+    AURORE_BIND(aurore::Label,      dns_note, "ck_dns_note");
     AURORE_BIND(aurore::DetailCell, region,   "ck_region");
     AURORE_BIND(aurore::DetailCell, server_cell, "ck_server");
     AURORE_BIND(aurore::DetailCell, custom,   "ck_custom");

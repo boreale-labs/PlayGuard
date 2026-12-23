@@ -230,7 +230,6 @@
         "section_reliability": "Zuverlässigkeit",
         "section_bedtime": "Gute-Nacht-Alarm",
         "bedtime_reset": "Spielen wieder erlaubt ab",
-        "bedtime_note": "Für jeden Tag oder nach Wochentag. Zur Schlafenszeit zeigt die Konsole den Alarm an und unterbricht womöglich auch die Software (siehe „Wenn die Zeit um ist“), bis das Spielen wieder erlaubt ist. PlayGuard prüft, ob die Konsole die neue Uhrzeit meldet, und stellt sonst die vorherigen Einstellungen wieder her.",
         "bedtime_title": "Gute-Nacht-Alarm, jeden Tag",
         "bedtime_end_title": "Spielen wieder erlaubt ab (jeden Tag)",
         "bedtime_summary": "{}, Spielen wieder erlaubt ab {}",
@@ -244,7 +243,6 @@
         "bedtime_end_needs_alarm": "Schalten Sie zuerst den Gute-Nacht-Alarm ein.",
         "section_advanced": "Erweitert",
         "section_extra": "Zusatzzeit",
-        "advanced_note": "Zeigt die Aktionen unten an und erlaubt Sicherungen und dem Verlauf, auch diesen Alarm zurückzusetzen. Sie nutzen die Debug-Befehle der Konsole.",
         "alarm": "Alarm „Zeit ist um“",
         "alarm_on_body": "Alarm „Zeit ist um“ wieder einschalten?\n\nWenn die Spielzeitbegrenzung erreicht ist, zeigt die Konsole den Alarm wieder an, wie standardmäßig vorgesehen.",
         "alarm_on_confirm": "Einschalten",
@@ -304,7 +302,6 @@
         "removed": "Spielzeitlimit entfernt.",
         "remove_err": "Spielzeitlimit konnte nicht entfernt werden",
         "not_counting": "Die Konsole zählt die Spielzeit gerade nicht. Mögliche Ursachen: Die Uhr wurde zurückgestellt (sie zählt später wieder), die Netzwerkuhr wurde nie gestellt (Spielzeit › Netzwerkuhr), oder ein Limit wurde gerade geschrieben (starten Sie ein Spiel für eine Minute und prüfen Sie dann erneut).",
-        "limit_note": "Beim Limit zeigt die Konsole „Zeit ist um“ an und unterbricht dann das Spiel oder warnt nur, je nach „Wenn die Zeit um ist“.",
         "unsaved": "Nicht gespeicherter Fortschritt kann verloren gehen: Lassen Sie das Kind zuerst speichern.",
         "profile_already": "Das Profil „{}“ ist bereits aktiv.",
         "bedtime_by_day": "Pro Tag",
@@ -318,7 +315,6 @@
     },
     "week_budget": {
         "title": "Wochenlimit",
-        "intro": "Ein Spielzeit-Budget für die ganze Woche, zusätzlich zum Limit jedes Tages: zum Beispiel höchstens 1 Std. pro Tag und 5 Std. in der Woche. Die Tage lassen sich frei wählen; keines der beiden Limits wird überschritten.",
         "budget": "Spielzeit der Woche",
         "pick": "Wochenlimit",
         "status_off": "Kein Wochenlimit: Jeder Tag behält sein eigenes Limit.",
@@ -326,7 +322,6 @@
         "left": "Noch {} diese Woche",
         "none_left": "Keine Spielzeit mehr diese Woche (bis {})",
         "lowered_day": "{}: {} statt {} (durch das Wochenlimit gedeckelt)",
-        "note": "Die Konsole speichert nur ein Limit pro Tag. Der Hintergrund-Agent senkt das Limit des Tages, damit das Budget der Woche eingehalten wird, und PlayGuard zeigt es hier an; ohne den Agenten bleiben die jetzt eingestellten Limits unverändert. Heute gewährte Zusatzzeit zählt in der Woche mit. Bei „Nur warnen“ warnt das Wochenlimit nur, wie das Tageslimit. Die App Nintendo Switch Altersbeschränkung sieht, dass sich das Limit des Tages ändert.",
         "apply": "Wochenlimit anwenden",
         "remove": "Wochenlimit entfernen",
         "apply_week": "Woche speichern",
@@ -549,7 +544,6 @@
         "blocked_title": "{} stuft sie über {} ein",
         "blocked_none": "{}: Kein installiertes Spiel ist über {} eingestuft.",
         "blocked_no_age": "Diese Stufe beschränkt Spiele nicht nach Alter.",
-        "blocked_note": "Aus der letzten Prüfung der installierten Spiele. Ein Spiel, das die Alterseinstufungsorganisation nicht einstuft, wird nicht gezählt, ebenso wenig die in der App festgelegten Ausnahmen.",
         "section_level_settings": "Einstellungen dieser Kategorie",
         "to_custom": "Die Kategorie wird „Nutzerdefiniert“, ausgehend von den Einstellungen von „{}“ mit dieser Änderung:"
     },
@@ -557,7 +551,6 @@
         "section_now": "Uhren",
         "auto": "Uhr mithilfe des Internets synchronisieren",
         "zone": "Zeitzone",
-        "why": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
         "section_server": "Zeitserver",
         "custom": "Servernamen eingeben…",
         "custom_header": "Name oder IP-Adresse des NTP-Servers",
@@ -699,7 +692,6 @@
     "console_lock": {
         "section": "Alle Spiele sperren",
         "title": "Alle Spiele sperren",
-        "note_off": "Setzt das Limit jedes Tages auf 0, sodass zum Starten eines Spiels die Geheimzahl nötig ist – eine einfache Sperre, ohne Altersfreigaben oder Kommunikationsbeschränkungen einzuschalten. Sie verhindert das Starten von Spielen, nicht das HOME-Menü oder die Systemeinstellungen. Erfordert eine Geheimzahl auf der Konsole.",
         "note_on": "Das Limit jedes Tages ist 0: Zum Spielen wird die Geheimzahl benötigt. Beim Ausschalten werden die vorherigen Limits wiederhergestellt.",
         "needs_pin": "Legen Sie zuerst eine Geheimzahl für die Altersbeschränkungen fest: Ohne sie verhindert nichts das Starten eines Spiels.",
         "on_body": "Alle Spiele sperren? Das Spielzeitlimit jedes Tages wird auf 0 gesetzt, sodass zum Starten eines Spiels die Geheimzahl nötig ist. Die aktuellen Limits werden gespeichert und beim Ausschalten wiederhergestellt.",
@@ -756,7 +748,6 @@
         "backup_keep_all": "Alle",
         "backup_keep_n": "Die {} neuesten",
         "backup_count": "{} auf der SD-Karte",
-        "backup_note": "Speichert die Einschränkungskategorie, die nutzerdefinierten Einstellungen, den VR-Modus und die täglichen Spielzeitlimits auf der SD-Karte; die Geheimzahl wird nicht gespeichert. Ordner: {}",
         "logs_keep": "Aufbewahrte Berichte",
         "logs_keep_all": "Alle",
         "logs_keep_n": "Die {} neuesten",
@@ -764,7 +755,6 @@
         "logs_days_never": "Nie",
         "logs_days_n": "{} Tagen",
         "logs_keep_mb": "Speicherplatz für Berichte",
-        "logs_note": "Gilt für die Diagnoseberichte, die Absturzdateien, die Sitzungsprotokolle und die Links der online gesendeten Berichte in {}, jeweils für sich, beim Start und wenn sich eine Grenze ändert. Der neueste bleibt immer erhalten.",
         "start_tab": "Start-Tab",
         "advanced": "Erweiterte Spielzeit-Aktionen anzeigen",
         "section_console": "Konsole",
@@ -1009,7 +999,6 @@
     },
     "forwarders": {
         "open": "Forwarder",
-        "intro": "Ein Forwarder legt eine Homebrew-App mit ihrem Symbol und Namen ins HOME-Menü: Sie startet dann von dort wie ein Spiel. Ihre .nro bleibt, wo sie auf der SD-Karte ist.",
         "patches_missing": "Die Konsole startet einen Forwarder nur mit Signatur-Patches (sys-patch), und auf dieser SD-Karte wurden keine gefunden: siehe Konsole › Spiel-Patches.",
         "patches_unknown": "Die Konsole startet einen Forwarder nur mit Signatur-Patches. sys-patch ist installiert, aber sein Protokoll sagt nicht, dass es diesen Start gepatcht hat: siehe Konsole › Spiel-Patches.",
         "no_loader": "Dieser Build von PlayGuard enthält das Programm der Forwarder nicht: Installieren Sie eine veröffentlichte Version, um einen hinzuzufügen.",
@@ -1017,7 +1006,6 @@
         "none": "Noch kein Forwarder im HOME-Menü.",
         "section_add": "Zum HOME-Menü hinzufügen",
         "other": "Andere Homebrew-App",
-        "game_note": "Über ihr Symbol gestartet, läuft eine Homebrew-App wie ein Spiel: Die Spielzeit zählt sie mit und unterbricht sie wie jedes Spiel, sobald die Zeit abgelaufen ist. PlayGuard bleibt über das Homebrew-Menü erreichbar.",
         "state_ready": "Im HOME-Menü",
         "state_nro_missing": "Ihre .nro fehlt",
         "state_not_installed": "Nicht mehr im HOME-Menü",
@@ -1092,7 +1080,7 @@
         "preview_note": "So, wie das HOME-Menü es zeigen wird",
         "no_menu": "Kein Homebrew-Menü auf der SD-Karte: legen Sie zuerst sphaira (oder hbmenu) in /switch ab und versuchen Sie es erneut.",
         "put_back": "{} ist wieder da",
-        "help": "Hilfe",
+        "help": "Anleitung",
         "help_body": "Was dieser Bildschirm macht, in der Anleitung:",
         "fix_delete": "{} löschen",
         "fix_protect": "{} mit der Geheimzahl schützen",
@@ -1255,7 +1243,6 @@
     "hbmenu": {
         "section": "Homebrew-Menü",
         "cell": "Homebrew-Menü sperren",
-        "note": "Gesperrt öffnen weder das Album noch ein mit gedrückter R-Taste gestartetes Spiel das Homebrew-Menü: Jede Homebrew-App startet über ihren Forwarder im HOME-Menü, der nach der Geheimzahl fragen kann. Nötig sind der Forwarder von PlayGuard und ein mit der Geheimzahl geschütztes Menü (sphaira oder hbmenu): Ihr Weg zu jeder Homebrew-App.",
         "state_locked": "Gesperrt",
         "state_open": "Offen",
         "need_pin": "eine Geheimzahl auf der Konsole (Sicherheit › Geheimzahl festlegen oder ändern)",
@@ -1411,7 +1398,6 @@
         "section": "Vollständige Sicherung",
         "save": "Alles in einer Datei sichern",
         "restore": "Aus einer Datei wiederherstellen…",
-        "note": "Eine Datei, die Sie auch anderswo aufbewahren können: die Einstellungen von PlayGuard, die Altersbeschränkungen, der Spielverlauf jedes Kontos, die Homebrews und wer sie spielt, die gewählten Namen und Bilder, die Profile. Nicht enthalten: die Geheimzahl, die Server sowie die Tokens von Home Assistant und Lantern. Ordner: {}",
         "saving": "Alles wird gesichert…",
         "saved": "Alles gesichert: {}",
         "save_err": "Die vollständige Sicherung ist fehlgeschlagen",
@@ -1725,9 +1711,7 @@
         "agent_versions": "Nach neuen Versionen suchen (Atmosphère, hekate, Firmware …)",
         "agent_clock": "Die Uhr einmal täglich mit einem Zeitserver vergleichen",
         "agent_ntp": "Zeitserver",
-        "agent_note": "Der Agent führt diese Prüfungen selbst durch, auch wenn PlayGuard geschlossen ist, und liest diese Datei neu, sobald sie sich ändert. Beide sind standardmäßig aktiv. Die Uhr wird nur verglichen, nie gestellt.",
         "agent_newer": "agent.conf wurde von einer neueren Version geschrieben: unverändert angezeigt, hier nicht geändert.",
-        "note": "Ein Befehl wird wie eine hier vorgenommene Änderung ausgeführt: Der Schreibschutzmodus, das Aufheben für die Spielzeit und der Änderungsverlauf gelten. Das Löschen der Altersbeschränkungen, das Trennen der Smart-Geräte-App und alles zur Geheimzahl sind über die Verbindung nie möglich. Das Passwort wird im Klartext auf der SD-Karte gespeichert.",
         "no_random": "Die Konsole hat keine Zufallszahl für die ID geliefert. Versuchen Sie es erneut.",
         "save_err": "Einstellungen konnten nicht gespeichert werden",
         "state_off": "Aus",
@@ -2206,7 +2190,6 @@
     },
     "breaks": {
         "title": "Augenpausen",
-        "note": "Nach dieser Spielzeit am Stück zeigt die Konsole ihre Meldung „Zeit abgelaufen“, als Erinnerung an eine Pause. Das Spiel läuft weiter. Eine Pause ist eine Zeit ohne Spiel, mindestens so lang wie die Dauer unten: das HOME-Menü, der Ruhemodus und die ausgeschaltete Konsole zählen.",
         "interval": "Erinnern nach",
         "pause": "Eine Pause dauert mindestens",
         "other": "Andere…",
@@ -2240,5 +2223,111 @@
         "forget_ask": "{} trennen?\n\nPlayGuard sendet ihm nichts mehr. Der Zugang dieser Konsole wird dort entzogen, und was sie geteilt hat, wird gelöscht; Summen ohne Namen können bleiben. Die Sicherungen, die er schon hat, bleiben dort: Um sie zu löschen, öffnen Sie zuerst Verschlüsselte Sicherungen.",
         "save_failed": "Der Server konnte nicht gespeichert werden",
         "what": "Spielverlauf, Limits und Einstellungen"
+    },
+    "help": {
+        "advanced": {
+            "what": "Zeigt die Aktionen unten an und erlaubt Sicherungen und dem Verlauf, auch diesen Alarm zurückzusetzen. Sie nutzen die Debug-Befehle der Konsole."
+        },
+        "age": {
+            "what": "Software mit einer Einstufung über diesem Alter fragt vor dem Start nach der Geheimzahl.",
+            "practice": "Es gilt das Alter, das die unter „Alterseinstufungssystem“ gewählte Stelle dem Spiel gegeben hat. Bei einer vorgegebenen Kategorie wechselt eine Änderung zu „Nutzerdefiniert“."
+        },
+        "agent_checks": {
+            "what": "Der Agent führt diese Prüfungen selbst durch, auch wenn PlayGuard geschlossen ist, und liest diese Datei neu, sobald sie sich ändert. Beide sind standardmäßig aktiv. Die Uhr wird nur verglichen, nie gestellt."
+        },
+        "auto_relock": {
+            "what": "Für manche Änderungen müssen die Altersbeschränkungen kurz aufgehoben werden. PlayGuard hebt sie auf, nimmt die Änderung vor und aktiviert sie sofort wieder.",
+            "practice": "Deaktiviert fragt PlayGuard nach jeder dieser Änderungen, ob sie wieder aktiviert werden sollen. Bis dahin kann ohne Limit gespielt werden.",
+            "advice": "Aktiviert lassen, außer bei mehreren Änderungen hintereinander."
+        },
+        "bedtime": {
+            "what": "Für jeden Tag oder nach Wochentag. Zur Schlafenszeit zeigt die Konsole den Alarm an und unterbricht womöglich auch die Software (siehe „Wenn die Zeit um ist“), bis das Spielen wieder erlaubt ist. PlayGuard prüft, ob die Konsole die neue Uhrzeit meldet, und stellt sonst die vorherigen Einstellungen wieder her."
+        },
+        "blocked_games": {
+            "what": "Aus der letzten Prüfung der installierten Spiele. Ein Spiel, das die Alterseinstufungsorganisation nicht einstuft, wird nicht gezählt, ebenso wenig die in der App festgelegten Ausnahmen."
+        },
+        "breaks": {
+            "what": "Nach der gewählten Spielzeit am Stück zeigt die Konsole ihre Meldung „Zeit abgelaufen“, als Erinnerung an eine Pause. Das Spiel läuft weiter. Eine Pause ist eine Zeit ohne Spiel, mindestens so lang wie die eingestellte Dauer: das HOME-Menü, der Ruhemodus und die ausgeschaltete Konsole zählen.",
+            "advice": "Zum Beispiel zwei Stunden am Tag in vier Blöcken von 30 Minuten mit je 5 Minuten dazwischen.",
+            "limits": "Braucht „Nur warnen“ bei abgelaufener Zeit, den eingeschalteten Alarm „Zeit ist um“ und den Boréale-Agenten. Die App Nintendo Switch-Altersbeschränkungen sieht, dass sich das Limit bei jedem Block ändert."
+        },
+        "communication": {
+            "what": "Beschränkt Nachrichten, Spitznamen und Bilder, die in Spielen mit anderen ausgetauscht werden. Jedes Spiel setzt es auf seine Weise um."
+        },
+        "console_lock": {
+            "what": "Setzt das Limit jedes Tages auf 0, sodass zum Starten eines Spiels die Geheimzahl nötig ist – eine einfache Sperre, ohne Altersfreigaben oder Kommunikationsbeschränkungen einzuschalten. Sie verhindert das Starten von Spielen, nicht das HOME-Menü oder die Systemeinstellungen. Erfordert eine Geheimzahl auf der Konsole."
+        },
+        "discovery": {
+            "what": "Die Konsole meldet sich selbst bei Home Assistant, das ihr Gerät und ihre Entitäten ohne weiteres Zutun anlegt.",
+            "advice": "Aktiviert lassen. Nur ausschalten, wenn du die Entitäten in Home Assistant selbst anlegst."
+        },
+        "extra_auto": {
+            "what": "Ein Spielstopp setzt das Limit des Tages auf 0. Ist dies aktiviert, stellt PlayGuard das übliche Limit von selbst wieder her; sonst fragt es zuerst.",
+            "limits": "Das geschieht beim nächsten Öffnen von PlayGuard, ab dem nächsten Tag. Bis dahin behält die Konsole das Limit dieses Tages. Nach zusätzlicher Zeit kommt das übliche Limit immer ohne Frage zurück."
+        },
+        "forwarder": {
+            "what": "Ein Forwarder legt eine Homebrew-App mit ihrem Symbol und Namen ins HOME-Menü: Sie startet dann von dort wie ein Spiel. Ihre .nro bleibt, wo sie auf der SD-Karte ist.",
+            "practice": "Über ihr Symbol gestartet, läuft eine Homebrew-App wie ein Spiel: Die Spielzeit zählt sie mit und unterbricht sie wie jedes Spiel, sobald die Zeit abgelaufen ist. PlayGuard bleibt über das Homebrew-Menü erreichbar."
+        },
+        "full_backup": {
+            "what": "Eine Datei, die Sie auch anderswo aufbewahren können: die Einstellungen von PlayGuard, die Altersbeschränkungen, der Spielverlauf jedes Kontos, die Homebrews und wer sie spielt, die gewählten Namen und Bilder, die Profile. Nicht enthalten: die Geheimzahl, die Server sowie die Tokens von Home Assistant und Lantern. Ordner: {}"
+        },
+        "homebrew_menu": {
+            "what": "Gesperrt öffnen weder das Album noch ein mit gedrückter R-Taste gestartetes Spiel das Homebrew-Menü: Jede Homebrew-App startet über ihren Forwarder im HOME-Menü, der nach der Geheimzahl fragen kann. Nötig sind der Forwarder von PlayGuard und ein mit der Geheimzahl geschütztes Menü (sphaira oder hbmenu): Ihr Weg zu jeder Homebrew-App."
+        },
+        "opening_screen": {
+            "what": "Das Bild, das ein geschütztes Homebrew beim Start aus dem HOME-Menü zeigt, direkt vor der Eingabe der Geheimzahl.",
+            "practice": "Es ändert nur, wie lange das Bild bleibt, nicht den Schutz. A oder B überspringt es. Ausgeschaltet erscheint die Eingabe sofort."
+        },
+        "orders": {
+            "what": "Was die Konsole mit einem Befehl von Home Assistant macht: ein neues Limit, zusätzliche Zeit, eine Beschränkung…",
+            "practice": "„Auf der Konsole fragen“: Der Befehl wartet, bis ihn jemand an der Konsole annimmt. „Sofort ausführen“: keine Frage, keine Geheimzahl. „Ablehnen (nur veröffentlichen)“: Home Assistant schaut nur zu.",
+            "limits": "Ein Befehl wird wie eine hier vorgenommene Änderung ausgeführt: Der Schreibschutzmodus, das Aufheben für die Spielzeit und der Änderungsverlauf gelten. Das Löschen der Altersbeschränkungen, das Trennen der Smart-Geräte-App und alles zur Geheimzahl sind über die Verbindung nie möglich. Das Passwort wird im Klartext auf der SD-Karte gespeichert."
+        },
+        "pin_pauses": {
+            "what": "Nach Eingabe der Geheimzahl pausieren die Altersbeschränkungen, solange du in PlayGuard bist. So zählt deine Zeit hier nicht als Spielzeit des Kindes.",
+            "practice": "Sie gelten wieder, sobald du PlayGuard verlässt (HOME-Menü, Ruhemodus, Schließen) und solange der Kinder- oder der Sperrbildschirm zu sehen ist.",
+            "limits": "Nicht, wenn PlayGuard aus dem Album geöffnet wurde, und nicht im Schreibschutzmodus."
+        },
+        "rating_org": {
+            "what": "Die Stelle, deren Einstufungen die Konsole mit dem gewählten Alter vergleicht. Dasselbe Spiel kann je nach Stelle ein anderes Alter haben.",
+            "advice": "Die des eigenen Landes wählen: Die Liste sagt, wo welche gilt."
+        },
+        "refused_pins": {
+            "what": "Nach mehreren Ablehnungen in Folge fragt ein geschütztes Homebrew eine Weile nicht mehr nach der Geheimzahl, damit sie nicht durch Probieren gefunden wird.",
+            "practice": "Das Schließen des Eingabebildschirms zählt als Ablehnung. Die Benachrichtigungen sagen, welches Homebrew pausiert, und mit der Geheimzahl lässt sich die Pause aufheben."
+        },
+        "reports": {
+            "what": "Gilt für die Diagnoseberichte, die Absturzdateien, die Sitzungsprotokolle und die Links der online gesendeten Berichte in {}, jeweils für sich, beim Start und wenn sich eine Grenze ändert. Der neueste bleibt immer erhalten."
+        },
+        "settings_backup": {
+            "what": "Speichert die Einschränkungskategorie, die nutzerdefinierten Einstellungen, den VR-Modus und die täglichen Spielzeitlimits auf der SD-Karte; die Geheimzahl wird nicht gespeichert. Ordner: {}"
+        },
+        "start_child": {
+            "what": "PlayGuard öffnet den Bildschirm des Kindes: die heute verbleibende Zeit und nichts, was sich ändern lässt.",
+            "practice": "A öffnet die Bildschirme der Eltern, sobald die Geheimzahl eingegeben ist. Die Prüfungen beim Start warten so lange."
+        },
+        "time_up": {
+            "what": "Was die Konsole tut, sobald das Tageslimit oder die Schlafenszeit erreicht ist.",
+            "practice": "„Software unterbrechen“ hält das Spiel an Ort und Stelle an: Nicht gespeicherter Fortschritt kann verloren gehen. „Nur warnen“ zeigt die Meldung, und das Spiel läuft weiter.",
+            "advice": "„Software unterbrechen“ für ein Limit, das gilt. „Nur warnen“ für ein Kind, das von selbst aufhört, und für die Augenpausen, die es brauchen."
+        },
+        "vr": {
+            "what": "Die 3D-Ansicht, die manche Spiele mit einer vor die Augen gehaltenen Brille bieten.",
+            "advice": "Nintendo rät bei Kindern bis 6 Jahren vom VR-Modus ab."
+        },
+        "week_budget": {
+            "what": "Ein Spielzeit-Budget für die ganze Woche, zusätzlich zum Limit jedes Tages: zum Beispiel höchstens 1 Std. pro Tag und 5 Std. in der Woche. Die Tage lassen sich frei wählen; keines der beiden Limits wird überschritten.",
+            "limits": "Die Konsole speichert nur ein Limit pro Tag. Der Hintergrund-Agent senkt das Limit des Tages, damit das Budget der Woche eingehalten wird, und PlayGuard zeigt es hier an; ohne den Agenten bleiben die jetzt eingestellten Limits unverändert. Heute gewährte Zusatzzeit zählt in der Woche mit. Bei „Nur warnen“ warnt das Wochenlimit nur, wie das Tageslimit. Die App Nintendo Switch Altersbeschränkung sieht, dass sich das Limit des Tages ändert."
+        },
+        "clock_measure": {
+            "what": "Fragt den gewählten Server und zwei weitere nach der Uhrzeit und zeigt, wie weit die Netzwerkuhr abweicht. Dabei wird nichts geändert: Gestellt wird die Uhr erst danach und nach Rückfrage.",
+            "practice": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
+            "limits": "Das Ändern der Uhrzeit setzt die heutige Spielzeit zurück: Das ganze Tageslimit steht wieder zur Verfügung."
+        },
+        "clock_start": {
+            "what": "Beim Öffnen vergleicht PlayGuard die Netzwerkuhr mit einem Zeitserver. Es gibt nur Bescheid: Die Uhr wird nie von selbst gestellt.",
+            "practice": "Ab 5 Sekunden Abweichung erscheint ein Eintrag in den Benachrichtigungen, ab einer Minute auch eine Meldung beim Start. Ohne Internet wird nichts gemeldet."
+        }
     }
 }

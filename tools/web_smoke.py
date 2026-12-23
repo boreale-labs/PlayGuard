@@ -20,6 +20,7 @@ when what the page does while PlayGuard runs does not work:
   link to the bug form;
 - the CJK font: waited for in Japanese, added after the start in English;
 - keep=1: the data folder is still there after a reload;
+- the look the page opens in, what to try first, the settings' panel;
 - the console's line under the screen: the game and its time left, the
   limit passed and the game suspended; with keep=1, Restart the console
   locks it again;
@@ -64,8 +65,10 @@ SITE, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 
 # The same moment for every screen (Thursday 8 October 2026, 15:00 in Paris),
-# the focus still, the header's badge on one build, the page in English.
-FIXED = "lang=en-US&theme=light&now=1791471600&still_focus=1&no_daily=1&version=1.0.0:1a2b3c4"
+# the focus still, the header's badge on one build, the page in English, in
+# Boréale's look, whose tabs the steps go through; the look the page opens in
+# has its own scenario (horizon).
+FIXED = "lang=en-US&theme=light&look=boreale&now=1791471600&still_focus=1&no_daily=1&version=1.0.0:1a2b3c4"
 # What a start may take on a CI runner (software WebGL): the download, the
 # intro (0.8 s) and the start-up itself.
 START_S = 120
@@ -342,7 +345,8 @@ def live(new_page):
             fail(f"time: the URL does not say skip=3600 ({page.url})")
         else:
             print("ok   time moved on without a restart")
-        # A live setting from the panel (its group folded until then).
+        # A live setting from the panel (closed, its group folded until then).
+        page.click("#panel-toggle")
         page.evaluate("document.querySelector('[data-group=games]').open = true")
         page.check("[data-name=idle]")
         page.click("#apply")
@@ -446,6 +450,39 @@ def tour(new_page):
             print("ok   tour")
 
 
+# The page as a visitor opens it, in the look it starts with (Horizon,
+# web/params.json's `look`): what to try first (its addresses in the page's
+# row), each played to its end, and the settings' panel, closed until asked.
+@scenario
+def horizon(new_page):
+    page = new_page()
+    fixed = FIXED.replace("&look=boreale", "")
+    if not open_page(page, fixed, "horizon"):
+        return
+    shot(page, "horizon")
+    look = page.evaluate("JSON.parse(Module.FS.readFile('/playguard_data/config.json', { encoding: 'utf8' })).look_extra?.values?.['kit/appearance']")
+    if look != "horizon":
+        fail(f"horizon: PlayGuard started in {look}")
+    if page.is_visible("#panel"):
+        fail("horizon: the settings open before being asked for")
+    page.click("#panel-toggle")
+    if not page.is_visible("#panel"):
+        fail("horizon: the settings' button opens nothing")
+    tries = page.evaluate("[...document.querySelectorAll('#try a')].map((a) => a.href)")
+    if len(tries) != 4:
+        fail(f"horizon: {len(tries)} scenes to try")
+    for link in tries:
+        query = link.split("?", 1)[1]
+        name = "tour" if "tour=1" in query else "limit" if "restricted=1" in query else "child" if "right" in query else "more_time"
+        page = new_page()
+        if not open_page(page, f"{query}&still_focus=1&no_daily=1", f"horizon ({name})"):
+            continue
+        if name != "limit" and not wait_logged(page, "steps: done", 90):
+            fail(f"horizon: {name} did not play to its end")
+        shot(page, f"horizon_{name}")
+    print("ok   horizon and what to try first")
+
+
 # The CJK font waited for in Japanese.
 @scenario
 def japanese(new_page):
@@ -481,7 +518,7 @@ def keep(new_page):
 
 
 # On a phone: the page laid out for a finger, in portrait and in landscape
-# (web/simulator.css), the pad shown by default on a touch screen.
+# (boreale-site's simulator.css), the pad shown by default on a touch screen.
 LAYOUT = """() => {
   const box = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
   const small = [...document.querySelectorAll('input, select, textarea')]
@@ -569,7 +606,7 @@ if CHILD:
 
 # The longest first, so that they do not end the run alone. WEB_SMOKE_ONLY:
 # some of them, by name (unlock_error,tour).
-SCENARIOS.sort(key=lambda fn: fn not in (tour, tabs))
+SCENARIOS.sort(key=lambda fn: fn not in (horizon, tour, tabs))
 if os.environ.get("WEB_SMOKE_ONLY"):
     SCENARIOS = [fn for fn in SCENARIOS if fn.__name__ in os.environ["WEB_SMOKE_ONLY"].split(",")]
 jobs = max(1, int(os.environ.get("WEB_SMOKE_JOBS") or os.cpu_count() or 2))

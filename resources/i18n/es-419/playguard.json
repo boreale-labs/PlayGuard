@@ -230,7 +230,6 @@
         "section_reliability": "Fiabilidad",
         "section_bedtime": "Hora de dormir",
         "bedtime_reset": "Se puede volver a jugar a las",
-        "bedtime_note": "Todos los días, o por día de la semana. A la hora de dormir, la consola muestra la alarma, y puede que también suspenda el programa (ver “Cuando se acabe el tiempo”), hasta que se pueda volver a jugar. PlayGuard verifica que la consola indique la nueva hora y, si no, restablece la configuración anterior.",
         "bedtime_title": "Alarma de hora de dormir, todos los días",
         "bedtime_end_title": "Se puede volver a jugar a las (todos los días)",
         "bedtime_summary": "{}, se puede volver a jugar a las {}",
@@ -244,7 +243,6 @@
         "bedtime_end_needs_alarm": "Activa primero la alarma de hora de dormir.",
         "section_advanced": "Avanzado",
         "section_extra": "Tiempo extra",
-        "advanced_note": "Muestra las acciones de abajo y permite que los respaldos y el historial también restablezcan esta alarma. Usan los comandos de depuración de la consola.",
         "alarm": "Alarma de “Se acabó el tiempo”",
         "alarm_on_body": "¿Volver a activar la alarma de “Se acabó el tiempo”?\n\nCuando se alcance el límite de tiempo de juego, la consola volverá a mostrar la alarma, como lo hace de manera predeterminada.",
         "alarm_on_confirm": "Activar",
@@ -304,7 +302,6 @@
         "removed": "Límite de tiempo de juego quitado.",
         "remove_err": "No se pudo quitar el límite de tiempo de juego",
         "not_counting": "La consola no está contando el tiempo de juego en este momento. Causas probables: el reloj se atrasó (volverá a contar más tarde), el reloj de red nunca se ajustó (Tiempo de juego › Reloj de red) o se acaba de escribir un límite (inicia un juego un minuto y vuelve a revisar).",
-        "limit_note": "Al llegar al límite, la consola muestra “Se acabó el tiempo” y luego suspende el juego o solo avisa, según “Cuando se acabe el tiempo”.",
         "unsaved": "Se puede perder el progreso no guardado: deja que el niño guarde antes.",
         "profile_already": "El perfil «{}» ya está aplicado.",
         "bedtime_by_day": "Por día",
@@ -318,7 +315,6 @@
     },
     "week_budget": {
         "title": "Límite semanal",
-        "intro": "Un presupuesto de tiempo de juego para toda la semana, además del límite de cada día: por ejemplo, como máximo 1 h al día y 5 h a la semana. Los días se eligen libremente; no se supera ninguno de los dos límites.",
         "budget": "Tiempo de juego de la semana",
         "pick": "Límite semanal",
         "status_off": "Sin límite semanal: cada día mantiene su propio límite.",
@@ -326,7 +322,6 @@
         "left": "Quedan {} esta semana",
         "none_left": "No queda más tiempo de juego esta semana (hasta {})",
         "lowered_day": "{}: {} en lugar de {} (limitado por el límite semanal)",
-        "note": "La consola solo guarda un límite por día. El agente en segundo plano baja el límite del día para que se cumpla el presupuesto de la semana, y PlayGuard lo muestra aquí; sin el agente, los límites establecidos ahora se quedan como están. El tiempo extra concedido hoy cuenta en la semana. Con «Solo avisar», el límite semanal solo avisa, igual que el del día. La app Control parental de Nintendo Switch ve cambiar el límite del día.",
         "apply": "Aplicar el límite semanal",
         "remove": "Quitar el límite semanal",
         "apply_week": "Guardar la semana",
@@ -549,7 +544,6 @@
         "blocked_title": "{} los clasifica por encima de {}",
         "blocked_none": "{}: ningún juego instalado está clasificado por encima de {}.",
         "blocked_no_age": "Este nivel no restringe los juegos por edad.",
-        "blocked_note": "Según la última verificación de los juegos instalados. No se cuenta un juego que el organismo de clasificación no clasifique, ni las excepciones configuradas en la aplicación móvil.",
         "section_level_settings": "Ajustes de este nivel",
         "to_custom": "El nivel de restricción pasará a “Personalizado”, a partir de la configuración de “{}” con este cambio:"
     },
@@ -557,7 +551,6 @@
         "section_now": "Relojes",
         "auto": "Sincronizar el reloj por Internet",
         "zone": "Zona horaria",
-        "why": "El temporizador de juego depende del reloj de red. Si es impreciso (una consola que nunca llega a los servidores de Nintendo), ajústalo aquí con un servidor de hora público.",
         "section_server": "Servidor de hora",
         "custom": "Ingresar un nombre de servidor…",
         "custom_header": "Nombre o dirección IP del servidor NTP",
@@ -699,7 +692,6 @@
     "console_lock": {
         "section": "Bloquear todos los juegos",
         "title": "Bloquear todos los juegos",
-        "note_off": "Pone en 0 el límite de cada día, así que se necesita el PIN para iniciar un juego: un bloqueo sencillo, sin activar las restricciones por edad ni de comunicación. Bloquea el inicio de juegos, no el menú HOME ni la configuración de la consola. Requiere un PIN en la consola.",
         "note_on": "El límite de cada día es 0: se necesita el PIN para jugar. Al desactivarlo se restauran los límites anteriores.",
         "needs_pin": "Define primero un PIN de control parental: sin él, nada impide iniciar un juego.",
         "on_body": "¿Bloquear todos los juegos? El límite de tiempo de juego de cada día pasa a 0, así que se necesitará el PIN para iniciar un juego. Los límites actuales se guardan y se restauran cuando lo desactives.",
@@ -756,7 +748,6 @@
         "backup_keep_all": "Todos",
         "backup_keep_n": "Los {} más recientes",
         "backup_count": "{} en la tarjeta SD",
-        "backup_note": "Guarda el nivel de restricción, los ajustes personalizados, el modo RV y los límites diarios de tiempo de juego en la tarjeta SD; el PIN no se guarda. Carpeta: {}",
         "logs_keep": "Reportes conservados",
         "logs_keep_all": "Todos",
         "logs_keep_n": "Los {} más recientes",
@@ -764,7 +755,6 @@
         "logs_days_never": "Nunca",
         "logs_days_n": "{} días",
         "logs_keep_mb": "Espacio para reportes",
-        "logs_note": "Se aplica a los reportes de diagnóstico, a los archivos de fallo, a los registros de sesión y a los enlaces de los reportes enviados en línea en {}, cada uno por separado, al iniciar y al cambiar un límite. El más reciente siempre se conserva.",
         "start_tab": "Abrir en",
         "advanced": "Mostrar acciones avanzadas del temporizador",
         "section_console": "Consola",
@@ -1009,7 +999,6 @@
     },
     "forwarders": {
         "open": "Forwarders",
-        "intro": "Un forwarder coloca un homebrew en el menú HOME, con su ícono y su nombre: desde ahí se abre como un juego. Su .nro se queda donde está en la tarjeta SD.",
         "patches_missing": "La consola solo abre un forwarder con parches de firma (sys-patch), y no se encontró ninguno en esta tarjeta SD: consulta Consola › Parches de juegos.",
         "patches_unknown": "La consola solo abre un forwarder con parches de firma. sys-patch está instalado, pero su registro no dice que haya aplicado los parches en este arranque: consulta Consola › Parches de juegos.",
         "no_loader": "Esta compilación de PlayGuard no incluye el programa de los forwarders: instala una versión publicada para agregar uno.",
@@ -1017,7 +1006,6 @@
         "none": "Todavía no hay ningún forwarder en el menú HOME.",
         "section_add": "Agregar al menú HOME",
         "other": "Otro homebrew",
-        "game_note": "Abierto desde su ícono, un homebrew funciona como un juego: el tiempo de juego lo cuenta y lo suspende como cualquier juego cuando se acaba el tiempo. PlayGuard sigue a mano en el menú de homebrew.",
         "state_ready": "En el menú HOME",
         "state_nro_missing": "Su .nro ya no está",
         "state_not_installed": "Ya no está en el menú HOME",
@@ -1092,7 +1080,7 @@
         "preview_note": "Tal como lo mostrará el menú HOME",
         "no_menu": "No hay ningún menú homebrew en la tarjeta SD: pon primero sphaira (o hbmenu) en /switch y vuelve a intentarlo.",
         "put_back": "{} volvió",
-        "help": "Ayuda",
+        "help": "Guía",
         "help_body": "Lo que hace esta pantalla, en la guía:",
         "fix_delete": "Eliminar {}",
         "fix_protect": "Proteger {} con el PIN",
@@ -1255,7 +1243,6 @@
     "hbmenu": {
         "section": "Menú homebrew",
         "cell": "Bloquear el menú homebrew",
-        "note": "Bloqueado, ni el álbum ni un juego iniciado manteniendo R abren el menú homebrew: cada homebrew se inicia desde su forwarder en el menú HOME, que puede pedir el PIN. Hacen falta el forwarder de PlayGuard y un menú protegido con el PIN (sphaira o hbmenu): tu acceso a todos los homebrew.",
         "state_locked": "Bloqueado",
         "state_open": "Abierto",
         "need_pin": "un PIN del control parental en la consola (Seguridad › Definir o cambiar el PIN)",
@@ -1411,7 +1398,6 @@
         "section": "Respaldo completo",
         "save": "Guardar todo en un archivo",
         "restore": "Restaurar desde un archivo…",
-        "note": "Un solo archivo, para guardarlo también en otro sitio: la configuración de PlayGuard, el control parental, el historial de juego de cada cuenta, los homebrews y quién los juega, los nombres y las imágenes elegidos, los perfiles. No incluye el PIN, los servidores ni los tokens de Home Assistant y Lantern. Carpeta: {}",
         "saving": "Guardando todo…",
         "saved": "Todo guardado: {}",
         "save_err": "No se pudo hacer el respaldo completo",
@@ -1725,9 +1711,7 @@
         "agent_versions": "Buscar versiones nuevas (Atmosphère, hekate, firmware…)",
         "agent_clock": "Comparar el reloj con un servidor de hora una vez al día",
         "agent_ntp": "Servidor de hora",
-        "agent_note": "El agente hace estas comprobaciones por sí mismo, incluso con PlayGuard cerrado, y vuelve a leer este archivo cuando cambia. Ambas están activas por defecto. El reloj solo se compara, nunca se ajusta.",
         "agent_newer": "agent.conf lo escribió una versión más reciente: se muestra tal cual, sin cambios aquí.",
-        "note": "Una orden se ejecuta como un cambio hecho aquí: se aplican el modo de solo lectura, el desbloqueo del temporizador y el historial de cambios. A través del enlace nunca se puede eliminar el control parental, desvincular la app para celular ni tocar el PIN. La contraseña se guarda en la tarjeta SD como texto sin cifrar.",
         "no_random": "La consola no dio ningún número aleatorio para el identificador. Vuelve a intentarlo.",
         "save_err": "No se pudo guardar la configuración",
         "state_off": "Desactivado",
@@ -2206,7 +2190,6 @@
     },
     "breaks": {
         "title": "Pausas para los ojos",
-        "note": "Tras este tiempo de juego seguido, la consola muestra su mensaje de fin de tiempo, como recordatorio para descansar. El juego continúa. Una pausa es un rato sin jugar al menos tan largo como la duración de abajo: el menú HOME, la suspensión y la consola apagada cuentan.",
         "interval": "Recordarme tras",
         "pause": "Una pausa dura al menos",
         "other": "Otro…",
@@ -2240,5 +2223,111 @@
         "forget_ask": "¿Desconectar {}?\n\nPlayGuard ya no le envía nada. El acceso de esta consola se retira allí, y lo que compartía se borra; pueden quedar totales sin nombres. Los respaldos que ya tiene se quedan allí: para borrarlos, abre antes Respaldos cifrados.",
         "save_failed": "No se pudo guardar el servidor",
         "what": "historial de juego, límites y configuración"
+    },
+    "help": {
+        "advanced": {
+            "what": "Muestra las acciones de abajo y permite que los respaldos y el historial también restablezcan esta alarma. Usan los comandos de depuración de la consola."
+        },
+        "age": {
+            "what": "Un programa clasificado por encima de esta edad pide el PIN antes de iniciarse.",
+            "practice": "La edad es la que da a cada juego el organismo elegido en “Sistema de clasificación”. Con un nivel predefinido, cambiarla convierte el nivel en “Personalizado”."
+        },
+        "agent_checks": {
+            "what": "El agente hace estas comprobaciones por sí mismo, incluso con PlayGuard cerrado, y vuelve a leer este archivo cuando cambia. Ambas están activas por defecto. El reloj solo se compara, nunca se ajusta."
+        },
+        "auto_relock": {
+            "what": "Algunos cambios exigen desbloquear un momento el control parental. PlayGuard lo desbloquea, hace el cambio y lo reactiva de inmediato.",
+            "practice": "Desactivado, PlayGuard pregunta después de cada uno de estos cambios si hay que reactivarlo. Hasta entonces, se puede jugar sin límite.",
+            "advice": "Mantenlo activado, salvo para hacer varios cambios seguidos."
+        },
+        "bedtime": {
+            "what": "Todos los días, o por día de la semana. A la hora de dormir, la consola muestra la alarma, y puede que también suspenda el programa (ver “Cuando se acabe el tiempo”), hasta que se pueda volver a jugar. PlayGuard verifica que la consola indique la nueva hora y, si no, restablece la configuración anterior."
+        },
+        "blocked_games": {
+            "what": "Según la última verificación de los juegos instalados. No se cuenta un juego que el organismo de clasificación no clasifique, ni las excepciones configuradas en la aplicación móvil."
+        },
+        "breaks": {
+            "what": "Tras el tiempo de juego seguido que elijas, la consola muestra su mensaje de fin de tiempo, como recordatorio para descansar. El juego continúa. Una pausa es un rato sin jugar al menos tan largo como la duración elegida: el menú HOME, la suspensión y la consola apagada cuentan.",
+            "advice": "Por ejemplo, dos horas al día en cuatro bloques de 30 minutos, con 5 minutos entre ellos.",
+            "limits": "Necesita “Solo avisar” cuando se acaba el tiempo, la alarma de fin de tiempo activada y el agente Boréale. La app Control parental de Nintendo Switch ve cambiar el límite en cada bloque."
+        },
+        "communication": {
+            "what": "Limita los mensajes, apodos e imágenes que se intercambian con otros jugadores en los juegos que lo ofrecen. Cada juego lo aplica a su manera."
+        },
+        "console_lock": {
+            "what": "Pone en 0 el límite de cada día, así que se necesita el PIN para iniciar un juego: un bloqueo sencillo, sin activar las restricciones por edad ni de comunicación. Bloquea el inicio de juegos, no el menú HOME ni la configuración de la consola. Requiere un PIN en la consola."
+        },
+        "discovery": {
+            "what": "La consola se presenta a Home Assistant, que crea su dispositivo y sus entidades sin que haya que escribir nada.",
+            "advice": "Mantenlo activado. Desactívalo solo si declaras tú las entidades en Home Assistant."
+        },
+        "extra_auto": {
+            "what": "“No jugar más hoy” pone el límite del día en 0. Con esta configuración, PlayGuard restablece solo el límite habitual; sin él, pregunta antes.",
+            "limits": "Se hace la próxima vez que se abre PlayGuard, a partir del día siguiente. Hasta entonces, la consola mantiene el límite de ese día. Tras el tiempo extra, el límite habitual vuelve siempre sin preguntar."
+        },
+        "forwarder": {
+            "what": "Un forwarder coloca un homebrew en el menú HOME, con su ícono y su nombre: desde ahí se abre como un juego. Su .nro se queda donde está en la tarjeta SD.",
+            "practice": "Abierto desde su ícono, un homebrew funciona como un juego: el tiempo de juego lo cuenta y lo suspende como cualquier juego cuando se acaba el tiempo. PlayGuard sigue a mano en el menú de homebrew."
+        },
+        "full_backup": {
+            "what": "Un solo archivo, para guardarlo también en otro sitio: la configuración de PlayGuard, el control parental, el historial de juego de cada cuenta, los homebrews y quién los juega, los nombres y las imágenes elegidos, los perfiles. No incluye el PIN, los servidores ni los tokens de Home Assistant y Lantern. Carpeta: {}"
+        },
+        "homebrew_menu": {
+            "what": "Bloqueado, ni el álbum ni un juego iniciado manteniendo R abren el menú homebrew: cada homebrew se inicia desde su forwarder en el menú HOME, que puede pedir el PIN. Hacen falta el forwarder de PlayGuard y un menú protegido con el PIN (sphaira o hbmenu): tu acceso a todos los homebrew."
+        },
+        "opening_screen": {
+            "what": "La imagen que muestra un homebrew protegido al iniciarse desde el menú HOME, justo antes de la pantalla del PIN.",
+            "practice": "Solo cambia cuánto dura la imagen, no la protección. A o B la omite. Desactivada, la pantalla del PIN aparece de inmediato."
+        },
+        "orders": {
+            "what": "Lo que hace la consola con una orden enviada por Home Assistant: un nuevo límite, tiempo extra, una restricción…",
+            "practice": "“Preguntar en la consola”: la orden espera a que alguien la acepte en la consola. “Ejecutarlas de inmediato”: sin pregunta ni PIN. “Rechazarlas (solo publicar)”: Home Assistant solo observa.",
+            "limits": "Una orden se ejecuta como un cambio hecho aquí: se aplican el modo de solo lectura, el desbloqueo del temporizador y el historial de cambios. A través del enlace nunca se puede eliminar el control parental, desvincular la app para celular ni tocar el PIN. La contraseña se guarda en la tarjeta SD como texto sin cifrar."
+        },
+        "pin_pauses": {
+            "what": "Una vez introducido el PIN, el control parental queda en pausa mientras estás en PlayGuard: tu tiempo aquí no cuenta como tiempo de juego del niño.",
+            "practice": "Vuelve en cuanto sales de PlayGuard (menú HOME, suspensión, cierre) y mientras se muestra la pantalla del niño o la de bloqueo.",
+            "limits": "No funciona si PlayGuard se abre desde el álbum ni en modo de solo lectura."
+        },
+        "rating_org": {
+            "what": "El organismo cuyas clasificaciones compara la consola con la edad elegida. Un mismo juego puede tener una edad distinta según el organismo.",
+            "advice": "Elige el de tu país: la lista indica dónde se aplica cada uno."
+        },
+        "refused_pins": {
+            "what": "Tras varios rechazos seguidos, un homebrew protegido deja de pedir el PIN durante un rato, para que no se pueda averiguar probando.",
+            "practice": "Cerrar la pantalla del PIN cuenta como un rechazo. Las notificaciones dicen qué homebrew está en pausa, y puedes levantarla con el PIN."
+        },
+        "reports": {
+            "what": "Se aplica a los reportes de diagnóstico, a los archivos de fallo, a los registros de sesión y a los enlaces de los reportes enviados en línea en {}, cada uno por separado, al iniciar y al cambiar un límite. El más reciente siempre se conserva."
+        },
+        "settings_backup": {
+            "what": "Guarda el nivel de restricción, los ajustes personalizados, el modo RV y los límites diarios de tiempo de juego en la tarjeta SD; el PIN no se guarda. Carpeta: {}"
+        },
+        "start_child": {
+            "what": "PlayGuard se abre en la pantalla del niño: el tiempo que queda hoy y nada que se pueda cambiar.",
+            "practice": "A abre las pantallas de los padres, una vez introducido el PIN. Las comprobaciones del inicio esperan a que entres."
+        },
+        "time_up": {
+            "what": "Lo que hace la consola al llegar al límite del día o a la hora de dormir.",
+            "practice": "“Suspender el programa” detiene el juego donde esté: se puede perder el progreso no guardado. “Solo avisar” muestra el mensaje y el juego continúa.",
+            "advice": "“Suspender el programa” para un límite que se cumpla. “Solo avisar” para un niño que para por sí mismo, y para las pausas para los ojos, que lo necesitan."
+        },
+        "vr": {
+            "what": "La vista en 3D que ofrecen algunos juegos con unos lentes sostenidos ante los ojos.",
+            "advice": "Nintendo desaconseja el modo RV a los niños de 6 años o menos."
+        },
+        "week_budget": {
+            "what": "Un presupuesto de tiempo de juego para toda la semana, además del límite de cada día: por ejemplo, como máximo 1 h al día y 5 h a la semana. Los días se eligen libremente; no se supera ninguno de los dos límites.",
+            "limits": "La consola solo guarda un límite por día. El agente en segundo plano baja el límite del día para que se cumpla el presupuesto de la semana, y PlayGuard lo muestra aquí; sin el agente, los límites establecidos ahora se quedan como están. El tiempo extra concedido hoy cuenta en la semana. Con «Solo avisar», el límite semanal solo avisa, igual que el del día. La app Control parental de Nintendo Switch ve cambiar el límite del día."
+        },
+        "clock_measure": {
+            "what": "Pide la hora al servidor elegido y a otros dos, y muestra cuánto se desvía el reloj de red. No cambia nada: el ajuste viene después y pide confirmación.",
+            "practice": "El temporizador de juego depende del reloj de red. Si es impreciso (una consola que nunca llega a los servidores de Nintendo), ajústalo aquí con un servidor de hora público.",
+            "limits": "Cambiar el reloj pone a cero el tiempo de juego de hoy: vuelve a estar disponible todo el límite diario."
+        },
+        "clock_start": {
+            "what": "Al abrirse, PlayGuard compara el reloj de red con un servidor de hora. Solo avisa: nunca ajusta el reloj por sí mismo.",
+            "practice": "A partir de 5 segundos de diferencia, una entrada en las notificaciones; a partir de un minuto, también un mensaje al iniciar. Sin Internet, no dice nada."
+        }
     }
 }

@@ -67,5 +67,4 @@ class SyncActivity : public aurore::Activity
     AURORE_BIND(aurore::BooleanCell, agent_clock, "sy_agent_clock");
     AURORE_BIND(aurore::DetailCell,  agent_ntp, "sy_agent_ntp");
     AURORE_BIND(aurore::Label,       agent_note, "sy_agent_note");
-    AURORE_BIND(aurore::Label,       note,      "sy_note");
 };

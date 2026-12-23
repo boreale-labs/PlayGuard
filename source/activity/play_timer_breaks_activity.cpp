@@ -11,6 +11,7 @@
 #include "util/modules.hpp"
 #include "util/paths.hpp"
 #include "util/klog.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -36,7 +37,6 @@ int index_of(const std::vector<int>& values, int value)
 void PlayTimerBreaksActivity::onContentAvailable()
 {
     klog::debug("play_timer_breaks", "PlayTimerBreaksActivity: opened");
-    note->setSingleLine(false);
     state->setSingleLine(false);
     interval->registerClickAction([this](aurore::View*) {
         klog::debug("play_timer_breaks", "tap: interval");
@@ -48,6 +48,8 @@ void PlayTimerBreaksActivity::onContentAvailable()
         if (!ui::refuse_read_only()) this->pick_pause();
         return true;
     });
+    setting_help::attach(interval.getView(), "playguard/help/breaks");
+    setting_help::attach(pause.getView(), "playguard/help/breaks", "playguard/breaks/title"_i18n);
     this->refresh();
 }
 

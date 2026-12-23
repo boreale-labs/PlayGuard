@@ -39,7 +39,6 @@
             <aurore:Header title="@i18n/playguard/restrictions/section_rating" marginTop="24" marginBottom="8"/>
             <aurore:DetailCell id="rs_org" title="@i18n/playguard/restrictions/org"/>
             <aurore:DetailCell id="rs_blocked" title="@i18n/playguard/restrictions/blocked"/>
-            <aurore:Label id="rs_blocked_note" text="@i18n/playguard/restrictions/blocked_note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
             <aurore:Header title="@i18n/playguard/restrictions/section_other" marginTop="24" marginBottom="8"/>
             <aurore:BooleanCell id="rs_vr"/>
             <aurore:Label id="rs_note" text="@i18n/playguard/restrictions/note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>

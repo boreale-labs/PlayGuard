@@ -84,6 +84,9 @@ unlocked: "Turn back on" first on Today, the header's pill saying so. The
 History, so Today opens): the sidebar without them and without the separator
 of Console's group left empty, the arrows skipping them, then Preferences ›
 Tabs in the sidebar. The
+"help" one opens the help of a setting on Play timer: the "?" after its
+name, the popup from ZL and from a touch on the mark (the line not pressed),
+closed by OK, B and ZL. The
 "mosaic" one wears the Mosaic appearance: the main screen in tiles, the keys
 and a touch opening tabs on screens of their own and B coming back to the
 tile left, a tab hidden in Preferences losing its place, then Boréale chosen
@@ -287,6 +290,7 @@ MOSAIC = SCENARIO == "mosaic"
 HORIZON = SCENARIO == "horizon"
 BEDTIME = SCENARIO == "bedtime"
 BREAKS = SCENARIO == "breaks"
+HELP = SCENARIO == "help"
 FORWARDERS = SCENARIO == "forwarders"
 HBMENU = SCENARIO == "hbmenu"
 HOMEBREW = SCENARIO == "homebrew"
@@ -1427,6 +1431,13 @@ def tap(x, y):
     """A touch at (x, y): the desktop build reads the left mouse button as one."""
     pause(KEY_BEFORE)
     subprocess.run(["xdotool", "mousemove", str(x), str(y), "mousedown", "1", "sleep", "0.05", "mouseup", "1"], env=env)
+    pause(KEY_AFTER)
+
+
+def zl():
+    """ZL: Shift+L on the desktop build's keyboard."""
+    pause(KEY_BEFORE)
+    subprocess.run(["xdotool", "keydown", "shift", "keydown", "l", "sleep", "0.05", "keyup", "l", "keyup", "shift"], env=env)
     pause(KEY_AFTER)
 
 
@@ -3593,6 +3604,34 @@ if BEDTIME:
     key("Return")
     time.sleep(1)              # the screen's own entrance over
     shot("02_child")           # the ring: 1 h until bedtime
+    finish()
+if HELP:
+    # The help of a setting: the "?" beside its name, ZL and a touch open it,
+    # OK, B and ZL close it, and nothing is changed on the way.
+    def helped(name, n=1):
+        wait_until(f"the help {name} opened {n} time(s)",
+                   lambda: sum(t.endswith(f"setting help opened: playguard/help/{name}") for t in journal_text().splitlines()) == n)
+    key("Down", steps("dashboard", "play_timer"))
+    key("Right")
+    shot("01_play_timer")
+    go_to("Block all games", "Up", most=40)   # the tab opens on the clock's line, in amber
+    shot("02_line")            # "?" after the name, Help in the hints
+    zl()
+    helped("console_lock")
+    shot("03_help")
+    zl()                       # the button that opened it closes it
+    tap(334, 445)              # the mark: its help, not what the line does
+    helped("console_lock", 2)
+    key("Escape")
+    shot("03b_touch")
+    if logged("console lock False -> True asked") or logged("console lock false -> true asked"):
+        fail("a touch on the mark pressed the line")
+    go_to("Eye-care pauses", most=40)
+    zl()
+    helped("breaks")
+    shot("04_parts")           # what it does, an advice, what it needs
+    key("Return")              # OK
+    shot("05_back")            # the line kept the focus
     finish()
 if BREAKS:
     rules_file = os.path.join(nand_dir, "rules.json")

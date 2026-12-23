@@ -30,6 +30,7 @@ De schermafbeeldingen tonen het donkere thema, de standaard van PlayGuard (in he
 | Ⓨ | Meldingen, vanuit elk tabblad |
 | **−** | Taal en thema, vanuit elk tabblad (in de voettekst, als eerste weggelaten wanneer de eigen knoppen van een scherm de ruimte nodig hebben) |
 | **+** | Slaat de limieten per dag op (en de week die in *Speeltijdtimer* is bewerkt) |
+| **ZL** | *Hulp* bij een instelling met een **?** naast de naam |
 | **ZR** | *Ongedaan maken*, een paar seconden nadat een wijziging is opgeslagen |
 
 De app is in tabbladen ingedeeld, zoals de systeeminstellingen; elk tabblad heeft hieronder een eigen sectie.
@@ -57,6 +58,7 @@ Het uiterlijk van PlayGuard heet Cadran: een smalle balk met iconen voor de tabb
 - **Visuele effecten** (*Voorkeuren*): *Automatisch: volledig op de tv* houdt de achtergrondgloed en elke beweging van het uiterlijk zolang de console in het dock staat: de schermen en hun regels die op hun plek schuiven, de ring die zichzelf tekent en naar een nieuwe waarde glijdt, het kloppen van de ring op het kinderscherm in de laatste minuten, de kleine reacties op een druk op een knop. In de hand (handheld of in tafelmodus, opladend of niet) laat het ze allemaal weg, en de console terug in het dock zetten brengt ze terug. *Altijd volledig*, de standaard, houdt ze ook in de hand. *Minder beweging* laat elke beweging die alleen voor de show is weg, ook in het dock, en houdt de gloed: voor wie beweging vermoeiend vindt.
 - **Zijbalk** (*Voorkeuren*): *Automatisch: open om een tabblad te kiezen*, de standaard, houdt de zijbalk ingeklapt tot zijn pictogrammen zolang een tabblad de focus heeft, zodat het tabblad de ruimte krijgt; terug op de zijbalk (Ⓑ of ← vanuit een tabblad, of een tik op een pictogram) klapt hij met de namen open over het tabblad heen, en klapt weer in zodra je een tabblad binnengaat (→, Ⓐ of een tik op het tabblad). Het tabblad houdt in beide gevallen zijn breedte: eronder verschuift niets. *Altijd open* houdt de namen naast de pictogrammen, zoals voorheen; *Alleen pictogrammen* houdt alleen de pictogrammen, met bredere tabbladen. Ingeklapt staat de oranje badge van een tabblad op de hoek van zijn pictogram.
 - **Logboek** (*Voorkeuren*): *Logboek van de app openen* opent het logboek als een terminal (dat van de agent of van de app: tijd, niveau, module, tekst; scrollen, filteren op niveau, module of zoekterm, exporteren). *Opgenomen niveau* is Fout, Waarschuwing, Info, Debug of Uitgebreid (Debug en Uitgebreid alleen zolang de ontwikkelaarsmodus aan staat): Fout en Waarschuwing zeggen wat mislukte of werd geweigerd, Info elke wijziging aan een instelling, een profiel, een back-up of een forwarder, Debug de beslissingen (welke games zijn gecontroleerd, welk bestand is bewaard of opzij gezet), Uitgebreid elke lees- en schrijfactie; *Grootte van een logbestand* en *Oudere bestanden bewaard* regelen de rotatie van de logbestanden van de app en de agent. *Bewaarde rapporten ›* stelt in hoeveel opgeslagen rapporten, crashbestanden, sessielogs en links van online verstuurde rapporten er bewaard blijven, op aantal, leeftijd of grootte.
+- **Hulp bij een instelling:** een **?** naast de naam van een instelling betekent dat er meer te lezen is. **ZL** (*Hulp* in de voettekst) of een tik op het teken opent die: wat de instelling doet, wat ze in de praktijk verandert, een advies en wat goed is om te weten. Openen verandert niets; ZL, Ⓑ of *OK* sluit de hulp. Instellingen waarvan de naam alles zegt, hebben er geen.
 - **Ongedaan maken:** nadat een wijziging is opgeslagen, blijft **ZR** *Ongedaan maken* een paar seconden in de voettekst staan: het opent die wijziging in de wijzigingsgeschiedenis, om de vorige waarde terug te zetten. Een lege wijzigingsgeschiedenis zegt dat in een kaart.
 
 ## Meldingen — wat je aandacht vraagt, vanuit elk tabblad
@@ -232,7 +234,7 @@ Met grotere tekst past *Vandaag* nog steeds op één scherm: de regel boven de k
 
 - **Elke dag dezelfde limiet:** een snelle lijst of een exacte duur (*Een duur invoeren…*: ↑/↓ per 15 min, per uur zodra je ze ingedrukt houdt, Ⓛ/Ⓡ per 5 min).
 - **Doordeweeks en weekend ›:** de editor, die eerst om maandag–vrijdag en daarna om het weekend vraagt.
-- **Extra tijd of vandaag niet meer spelen ›** opent *Vandaag*, waar ze allebei staan. Een opmerking eronder zegt wat de console bij de limiet doet. Zolang ouderlijk toezicht tijdelijk ontgrendeld is, wordt speeltijd *mogelijk* niet geteld: dat is nog een open vraag ([docs, in het Engels](../parental-controls.md#still-open)).
+- **Extra tijd of vandaag niet meer spelen ›** opent *Vandaag*, waar ze allebei staan. Wat de console bij de limiet doet, staat in de hulp van *Als de tijd om is*. Zolang ouderlijk toezicht tijdelijk ontgrendeld is, wordt speeltijd *mogelijk* niet geteld: dat is nog een open vraag ([docs, in het Engels](../parental-controls.md#still-open)).
 - Elke bevestiging toont de dagen die veranderen, voor → na.
 ### Pauzes voor de ogen
 

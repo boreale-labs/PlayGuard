@@ -117,7 +117,8 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   (`fetch-depth: 0`, `filter: blob:none`).
 - **The web simulator** in `/simulator/` ([`web/README.md`](../web/README.md)).
 - **The simulator, versioned as the documentation**: `/simulator/` is the
-  latest release's (main's while no release has one: from 1.3.0 on),
+  latest release's (main's while none opens in Horizon, the look of 1.5.0:
+  a release's `params.json` without `look` stays in its own folder),
   `/simulator/dev/` main's, `/simulator/<tag>/` each release's. `pages.yml`
   attaches the simulator web.yml built for a release's commit to the release
   (`playguard-simulator.zip`: an artifact lasts 30 days, a release's asset
@@ -171,8 +172,10 @@ pages; no framework, nothing to install but that.
   screenshots), `moved.js` (what the site kept in the browser before, moved
   or removed once, until 2027-01-31) and `shots/` (the home page's screens).
 - **The home page's screens** are in the repository, `site/assets/shots/`, in
-  each language and both themes: those of the published release, taken after
-  it from its simulator with `tools/home_shots.py` (its head says how), which
+  each language and both themes, in Horizon: from main's simulator until
+  1.5.0, with a line of the page that says so (`new_look`, gone by itself with
+  that version), then the published release's, taken after it
+  from its simulator with `tools/home_shots.py` (its head says how), which
   also has the part of each a phone shows. The same script films *Today* in
   use (`today*.mp4`, 7.5 s, silent), and holds the steps that open each
   screen in the simulator ("Try this screen", under the picture): open the

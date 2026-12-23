@@ -19,6 +19,7 @@
 #include "util/config.hpp"
 #include "util/klog.hpp"
 #include "util/perf.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -85,6 +86,9 @@ SecurityTab::SecurityTab()
     this->list.tiles({ { "sc_pin", "key" }, { "sc_companion", "phone" }, { "sc_hbmenu", "home" } }, false);
     this->list.apply({ { "sc_hbmenu_lock", "home" }, { "sc_forwarders", "home" }, { "sc_unlock", "unlock" },
                        { "sc_auto_relock", "refresh" }, { "sc_delete", "trash" } });
+    setting_help::attach(hbmenu_lock.getView(), "playguard/help/homebrew_menu");
+    setting_help::attach(forwarders.getView(), "playguard/help/forwarder");
+    setting_help::attach(auto_relock.getView(), "playguard/help/auto_relock");
     if (cadran::Card* danger = this->list.card_of("sc_delete"))
         danger->setAccent("cadran/coral_line");
 }

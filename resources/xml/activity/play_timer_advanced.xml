@@ -28,7 +28,6 @@
             paddingLeft="@style/aurore/sidebar/padding_left">
 
             <aurore:BooleanCell id="pa_show"/>
-            <aurore:Label id="pa_note" text="@i18n/playguard/play_timer/advanced_note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
             <aurore:BooleanCell id="pa_alarm" marginTop="16"/>
             <aurore:DetailCell id="pa_pause" title="@i18n/playguard/play_timer/pause"/>
             <aurore:DetailCell id="pa_resume" title="@i18n/playguard/play_timer/resume"/>
