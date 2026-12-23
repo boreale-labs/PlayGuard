@@ -47,7 +47,15 @@ u64 sim_skip_s(void)
 u64 sim_start_now(void)
 {
     const long long frozen = sim_env_int("PLAYGUARD_SIM_NOW", 0, 0, LLONG_MAX);
-    return frozen ? (u64)frozen : (u64)time(NULL);
+    if (frozen) return (u64)frozen;
+    const long long host = (long long)time(NULL);
+    const long long start = sim_env_int("PLAYGUARD_SIM_START", 0, 0, LLONG_MAX);
+    if (!start) return (u64)host;
+    // The host's time at the first reading, which the console's runs from.
+    static _Atomic long long first;
+    long long since = 0;
+    if (atomic_compare_exchange_strong(&first, &since, host)) since = host;
+    return (u64)(start + (host > since ? host - since : 0));
 }
 
 u64 sim_base_now(void)

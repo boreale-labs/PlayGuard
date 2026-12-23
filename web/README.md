@@ -78,7 +78,10 @@ flags are boreale-site's `fonts/twemoji-flags.woff2` (Twemoji's 15, CC-BY
   `source/sim/web_page.cpp`, kept by `core/sim_env.h` under a lock, the
   process environment left alone) and the URL follows. PlayGuard sees the
   new value at its next read (a screen's next refresh).
-- **The time**: the buttons under the screen move the console's time on by
+- **The time**: the console opens at 16:00 today, in the browser's time zone,
+  with time left to play whatever the visitor's hour, and its clock runs from
+  there (`start=`, `PLAYGUARD_SIM_START`); with *Keep the state* it has the
+  real time. The buttons under the screen move the console's time on by
   5 min, 15 min or 1 h (`skip=`, in seconds; **Now** goes back), live, with a
   game played all along: the time left goes down by as much, to the limit and
   past it, and past 21:00 the simulated bedtime begins.

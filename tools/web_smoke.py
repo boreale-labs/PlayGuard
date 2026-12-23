@@ -483,6 +483,31 @@ def horizon(new_page):
     print("ok   horizon and what to try first")
 
 
+# Opened late in the evening: the demo still starts in the afternoon, with
+# time left to play. The browser's time zone is the one where it is 22 h now.
+@scenario
+def evening(new_page):
+    west = (time.gmtime().tm_hour - 22) % 24
+    zone = f"Etc/GMT+{west}" if west <= 12 else f"Etc/GMT-{24 - west}"
+    page = new_page(timezone_id=zone)
+    if not open_page(page, "still_focus=1&no_daily=1", "evening"):
+        return
+    shot(page, "evening")
+    hour = page.evaluate("new Date().getHours()")
+    ask = "JSON.parse(Module.ccall('playguard_web_console', 'string', [], []))"
+    told = page.evaluate(ask)
+    start = page.evaluate("(s) => new Date(s * 1000).getHours()", told["now"])
+    time.sleep(2)
+    if hour not in (22, 23) or start != 16:
+        fail(f"evening: {hour} h in the browser, {start} h on the console")
+    elif page.evaluate(ask)["now"] <= told["now"]:
+        fail("evening: the console's clock stands still")
+    elif told["left"] <= 0 or told["restricted"]:
+        fail(f"evening: no time left to play ({told})")
+    else:
+        print("ok   evening")
+
+
 # The CJK font waited for in Japanese.
 @scenario
 def japanese(new_page):
