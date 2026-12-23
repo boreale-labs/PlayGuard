@@ -294,7 +294,7 @@ jobs:
       # language but English (tools/render_tour.mjs) made from them. For a
       # release, or by hand (above); otherwise main's, as published. Nothing
       # of Playwright goes into the site.
-      - name: The screenshots and tours in each language
+      - name: The screenshots, preview images and tours in each language
         if: env.TAKE_SCREENS == '1'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -350,7 +350,7 @@ jobs:
             done
             echo "$line"
           done
-      - name: Main's screenshots and tours
+      - name: Main's screenshots, preview images and tours
         if: env.TAKE_SCREENS != '1'
         env:
           RELEASE: ${{ steps.what.outputs.release }}
