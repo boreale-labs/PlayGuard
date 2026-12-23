@@ -156,15 +156,18 @@ def body(t, links):
 
     ha = landscape.shot(f"{base}/ha-light.webp", html.unescape(t("ha_alt")), *HA_SIZE, dark=f"{base}/ha-dark.webp",
                         phone=(f"{base}/ha-phone-light.webp", f"{base}/ha-phone-dark.webp", *HA_PHONE))
+    # On a phone, the first three are one row to swipe through.
     benefits = "\n".join([
+        '    <div class="swipe">',
         benefit("week", "week_title", "week_text", shot(t, base, "week", "week_alt")),
         benefit("level", "level_title", "level_text", shot(t, base, "level", "level_alt"), flip=True),
         benefit("activity", "activity_title", "activity_text", shot(t, base, "activity", "activity_alt")),
+        "    </div>",
         benefit("ha", "ha_title", "ha_text", ha, flip=True, anchor="home-assistant",
                 more=f'<p class="aside">{t("ha_needs")}</p><p><a href="{links["ha"]}">{t("ha_link")}</a></p>'),
     ])
     more = {"forwarders": f' <a href="{links["forwarders"]}">{t("fwd_link")}</a>'}
-    rows = landscape.rows([(t(f"more_{key}"), t(f"more_{key}_text") + more.get(key, "")) for key in MORE])
+    rows = landscape.rows([(t(f"more_{key}"), t(f"more_{key}_text") + more.get(key, "")) for key in MORE], phone="fold")
     questions = "\n".join(
         f'        <details id="faq-{q}"><summary>{t(f"faq_{q}_q")}</summary><p>{t(f"faq_{q}_a")}</p></details>' for q in FAQ)
     steps = landscape.steps([
