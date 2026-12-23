@@ -16,6 +16,7 @@
 #include <aurore/cadran/view/cadran_digits.hpp>
 
 #include "action/clock_flow.hpp"
+#include "action/clock_logic.hpp"
 #include "tab/tab_base.hpp"
 #include "util/pctl_ops_c.hpp"
 
@@ -36,6 +37,7 @@ class ClockTab : public TabBase
     CadranDigits* network_time = nullptr;
     aurore::Label*  user_date = nullptr;
     aurore::Label*  network_state = nullptr;
+    aurore::Label*  network_drift = nullptr;   // how far from the time servers, when measured
     aurore::Rectangle* network_dot = nullptr;
     bool busy = false;
     bool autosync_off = false;   // "Synchronise Clock via Internet" read as off
@@ -67,10 +69,11 @@ class ClockTab : public TabBase
     // The result under Measure: plain text, or, no server answering, an
     // amber card that says so first, the servers' lines under it.
     void show_result(const std::string& text, bool no_answer = false);
-    // Both clocks large, the network one amber while it is inaccurate
-    // (`known` false: not read).
-    void show_clocks(const std::string& user_text, const std::string& network_text, bool known, bool accurate,
-                     const std::string& drift, bool drifted);
+    // Both clocks large, the network one amber while it is inaccurate,
+    // and under its state how far it is from the time servers (`drift`, ""
+    // when not measured), amber when `drifted`.
+    void show_clocks(const std::string& user_text, const std::string& network_text,
+                     clock_logic::NetworkState network_is, const std::string& drift, bool drifted);
 
     AURORE_BIND(aurore::DetailCell, autosync, "ck_auto");
     AURORE_BIND(aurore::DetailCell, zone,     "ck_zone");
