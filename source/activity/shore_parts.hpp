@@ -56,7 +56,8 @@ class Actions : public aurore::Box
 class StateRow : public aurore::Box
 {
   public:
-    explicit StateRow(std::shared_ptr<const overview::Reading> now);
+    // `beside_words`: next to a headline as long as a sentence, so said shortly.
+    explicit StateRow(std::shared_ptr<const overview::Reading> now, bool beside_words = false);
 
     // The focus goes to `after` when what had it is gone.
     void show(aurore::View* after);
@@ -65,6 +66,7 @@ class StateRow : public aurore::Box
     void open();
 
     std::shared_ptr<const overview::Reading> now;
+    bool                                     brief;
     mosaic_home::Status                      said;
     bool                                     pressable = false;
 };

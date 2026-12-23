@@ -127,7 +127,7 @@ void Week::make(scene::Canvas& canvas)
             this->show();
         });
 
-    this->states = new StateRow(this->now);
+    this->states = new StateRow(this->now, true);
     canvas.put(this->states, shore_parts::STATE_TOP);
     this->head = canvas.headline(scene::Headline::Kind::NAME);
 

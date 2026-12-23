@@ -22,6 +22,7 @@ namespace shore_parts
 namespace
 {
 constexpr float GAP = 14;   // between two actions
+constexpr float BRIEF_ROOM    = 290;     // of the state, beside a headline
 constexpr float TILE_SMALLEST = 14.5f;   // of a tile's words, to its room
 }   // namespace
 
@@ -93,7 +94,8 @@ bool Actions::over()
 
 // ---- StateRow
 
-StateRow::StateRow(std::shared_ptr<const overview::Reading> what) : aurore::Box(aurore::Axis::ROW), now(std::move(what))
+StateRow::StateRow(std::shared_ptr<const overview::Reading> what, bool beside_words)
+    : aurore::Box(aurore::Axis::ROW), now(std::move(what)), brief(beside_words)
 {
     this->setJustifyContent(aurore::JustifyContent::FLEX_END);
     this->setAlignItems(aurore::AlignItems::CENTER);
@@ -102,7 +104,8 @@ StateRow::StateRow(std::shared_ptr<const overview::Reading> what) : aurore::Box(
 
 void StateRow::show(aurore::View* after)
 {
-    const mosaic_home::Status state = home_tiles::status(*this->now);
+    mosaic_home::Status state = home_tiles::status(*this->now);
+    if (this->brief && this->now->unlocked && !ui::known_paused()) state.text = aurore::getStr("playguard/cadran/pill/unlocked");
     const bool opens = ui::known_paused() || state.tone != Tone::ACCENT;
     if (state == this->said && opens == this->pressable && !this->getChildren().empty()) return;
     klog::debug("home", "parental controls now '{}'", state.text);
@@ -117,6 +120,7 @@ void StateRow::show(aurore::View* after)
             aurore::Box* pill = mosaic::shortcut("", "", "", PILL);
             pill->clearViews();
             pill->setId("home/state");
+            if (this->brief) pill->setMaxWidth(aurore::dp(BRIEF_ROOM));
             pill->addView(words);
             pill->registerClickAction([this](aurore::View*) {
                 this->open();

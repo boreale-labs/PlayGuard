@@ -3513,12 +3513,24 @@ if HORIZON:
     key("p")
     key("Down", 7)             # Preferences, a line less above it
     key("Return")
+    go_to("Palette", "Right", most=4)  # Landscape: the shore keeps its own picture over the palette's
+    key("Return")
+    key("Down")                # under Default
+    key("Return")
+    time.sleep(1)
+    key("Escape")
+    if logged("the theme has its own behind the screens"):
+        fail("the shore left its picture to the palette's")
+    shot("17_landscape_palette")
+    key("p")
+    key("Down", 7)
+    key("Return")
     go_to("Appearance")
     key("Return")
     key("Up", 2)               # its choices: Boréale above Mosaic and Horizon
     key("Return")
     time.sleep(1)              # every screen made again
-    shot("17_sidebar")
+    shot("18_sidebar")
     for needle in ("horizon: 3 places, 'today' first", "place 'activity'", "place 'play_timer'", "-> [210 120 120 120 120 120 180]", "week: written", "horizon: 2 places, 'today' first"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
