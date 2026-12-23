@@ -110,10 +110,6 @@ void CadranChildActivity::onContentAvailable()
         return true;
     };
     this->getContentView()->registerAction("playguard/cadran/child/extra"_i18n, aurore::BUTTON_Y, extra, true);
-#if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-    // The desktop build: the keyboard has no Ⓨ, so the Y key (as the main screen).
-    this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_Y), extra);
-#endif
 
     // Parental controls still unlocked temporarily: offered to turn them back
     // on now (after the first frame), not as the child leaves.

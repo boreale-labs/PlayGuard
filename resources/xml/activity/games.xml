@@ -84,7 +84,7 @@
                     <aurore:ProgressSpinner width="30" height="30" marginRight="14"/>
                     <aurore:Label text="@i18n/playguard/activity/loading" fontSize="20" grow="1.0" textColor="@theme/cadran/text3"/>
                 </aurore:Box>
-                <aurore:Box id="gs_list" width="auto" height="auto" axis="column" alignItems="stretch"/>
+                <TypedBox id="gs_list" width="auto" height="auto" axis="column" alignItems="stretch"/>
                 <aurore:Label id="gs_capped" text="" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
                 <aurore:Label id="gs_status" text="" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
 

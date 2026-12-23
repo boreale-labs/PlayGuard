@@ -461,12 +461,6 @@
             "note": "PlayGuard est seul à afficher cette image. Le menu HOME, les forwarders et Accès à distance gardent l'icône d'origine.",
             "save_err": "L'image n'a pas pu être enregistrée sur la carte SD."
         },
-        "atlas": {
-            "title": "Jaquettes des jeux par Atlas (via wsrv.nl)",
-            "note": "La jaquette de chaque jeu à la place de son icône, dans PlayGuard seulement. Désactivé, rien n'est demandé. Activé, PlayGuard lit la liste entière des jaquettes d'Atlas (chez jsDelivr), puis télécharge chaque jaquette une seule fois chez wsrv.nl, qui voit votre adresse IP et la jaquette demandée, donc le jeu. Aucun compte, temps de jeu ni identifiant de console n'est envoyé. Une image que vous avez choisie passe en premier. Données d'IGDB.com.",
-            "turn_on": "Activer",
-            "own_note": "Sa jaquette fournie par Atlas"
-        },
         "sessions": {
             "title": "Sessions",
             "by_weekday": "Par jour de la semaine",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "Cette image est illisible : prenez un JPEG ou un PNG de 4096 pixels de côté et 8 mégapixels au plus.",
         "icon_title": "Son icône sur le menu HOME",
         "icon_library": "Icônes PlayGuard",
+        "icon_atlas": "Jaquettes des jeux (Atlas)",
+        "icon_atlas_ask": "Voir les jaquettes",
+        "icon_atlas_go": "Afficher",
+        "icon_atlas_note": "Jaquette fournie par Atlas",
+        "icon_atlas_wait": "Lecture de la liste d'Atlas…",
+        "icon_atlas_hint": "Les jaquettes des jeux joués sur cette console. Ce qui est envoyé est affiché avant.",
+        "icon_atlas_none": "Atlas n'a aucune jaquette pour les jeux joués sur cette console.",
+        "icon_atlas_err": "Les jaquettes n'ont pas pu être téléchargées : vérifiez la connexion à Internet, puis réessayez.",
+        "icon_atlas_what": "PlayGuard lit la liste entière des jaquettes d'Atlas (chez jsDelivr), puis télécharge celles des jeux joués sur cette console ({} au plus), une seule fois chacune, chez wsrv.nl, qui voit votre adresse IP et les jaquettes demandées, donc les jeux. Aucun compte, temps de jeu ni identifiant de console n'est envoyé. Les icônes dans PlayGuard ne changent pas. Données d'IGDB.com.",
         "icon_album": "Album",
         "icon_lib_note": "De la bibliothèque PlayGuard",
         "icon_suggested": "Suggérée pour ce homebrew",

@@ -447,7 +447,7 @@ void ClockTab::show_measurement(const clock_flow::Measurement& m, const std::str
         auto* table = new aurore::Box(aurore::Axis::COLUMN);
         table->setAlignItems(aurore::AlignItems::STRETCH);
         table->setThemeColor("backgroundColor", "cadran/surf2");
-        table->setCornerRadius(kit::RADIUS_ROW);
+        table->setCornerRadius(kit::corner(kit::RADIUS_ROW));
         table->setPadding(6, 20, 6, 20);
         if (name.empty()) table->setMarginTop(20);
         body->addView(table);
@@ -520,7 +520,7 @@ void ClockTab::show_measurement(const clock_flow::Measurement& m, const std::str
         card->setThemeColor("backgroundColor", "cadran/amber_surf");
         card->setThemeColor("borderColor", "cadran/amber_line");
         card->setBorderThickness(1);
-        card->setCornerRadius(kit::RADIUS_ROW);
+        card->setCornerRadius(kit::corner(kit::RADIUS_ROW));
         card->setPadding(12, 18, 12, 16);
         card->setMarginTop(16);
         CadranIcon* icon = kit::icon("alert", 20, "cadran/amber");

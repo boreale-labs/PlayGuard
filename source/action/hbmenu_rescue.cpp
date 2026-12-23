@@ -125,7 +125,7 @@ void detail::rescue_sheet(bool locked)
     steps->setGrow(1.0f);
     steps->setWidth(0);
     steps->setThemeColor("backgroundColor", "cadran/surf2");
-    steps->setCornerRadius(14);
+    steps->setCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_ROW));
     steps->setPadding(16, 18, 16, 18);
     steps->addView(rescue_step("1", "playguard/hbmenu/rescue_pc_title"_i18n,
                                aurore::getStr("playguard/hbmenu/rescue_pc", HBL_LOCK_CONFIG_PATH)));

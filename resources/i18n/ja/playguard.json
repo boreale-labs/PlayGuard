@@ -461,12 +461,6 @@
             "note": "この画像はPlayGuardでのみ表示されます。HOMEメニュー、フォワーダー、リモートアクセスでは元のアイコンのままです。",
             "save_err": "画像をSDカードに保存できませんでした。"
         },
-        "atlas": {
-            "title": "Atlasのゲームカバー（wsrv.nl経由）",
-            "note": "PlayGuardの中だけで、アイコンの代わりに各ゲームのカバーを表示します。オフの間は何も要求しません。オンにすると、Atlasのカバー一覧全体を（jsDelivrから）読み込み、各カバーをwsrv.nlから1回だけダウンロードします。wsrv.nlには、IPアドレスと要求したカバー、つまりどのゲームかが伝わります。アカウント、プレイ時間、本体のIDは送信されません。自分で選んだ画像が優先されます。データ提供：IGDB.com",
-            "turn_on": "オンにする",
-            "own_note": "Atlasのカバー"
-        },
         "sessions": {
             "title": "セッション",
             "by_weekday": "曜日別",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "この画像は読み込めません：1辺4096ピクセル以下、800万画素以下の JPEG または PNG を使ってください。",
         "icon_title": "HOMEメニューのアイコン",
         "icon_library": "PlayGuardのアイコン",
+        "icon_atlas": "ゲームカバー（Atlas）",
+        "icon_atlas_ask": "カバーを表示",
+        "icon_atlas_go": "表示する",
+        "icon_atlas_note": "Atlasのカバー",
+        "icon_atlas_wait": "Atlasの一覧を読み込み中…",
+        "icon_atlas_hint": "この本体で遊んだゲームのカバーです。送信される内容を先に表示します。",
+        "icon_atlas_none": "この本体で遊んだゲームのカバーはAtlasにありません。",
+        "icon_atlas_err": "カバーをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。",
+        "icon_atlas_what": "PlayGuardはAtlasのカバー一覧全体を（jsDelivrから）読み込み、この本体で遊んだゲームのカバー（最大{}枚）をwsrv.nlからそれぞれ1回だけダウンロードします。wsrv.nlには、IPアドレスと要求したカバー、つまりどのゲームかが伝わります。アカウント、プレイ時間、本体のIDは送信されません。PlayGuard内のアイコンは変わりません。データ提供：IGDB.com",
         "icon_album": "アルバム",
         "icon_lib_note": "PlayGuardのライブラリから",
         "icon_suggested": "このHomebrewにおすすめ",

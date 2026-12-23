@@ -306,7 +306,7 @@ backup_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/back
 backup_logic_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/backup.cpp source/util/forwarders.cpp source/util/pt_block.cpp source/action/backup_logic.cpp tests/backup_logic/test.cpp
 config_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/date.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp source/util/look_back.cpp source/util/config.cpp tests/config/test.cpp
 carried_play_SRC   := $(KIT)/util/paths.cpp source/util/carried_play.cpp tests/carried_play/test.cpp
-full_backup_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/backup_pack.cpp $(KIT)/util/date.cpp $(KIT)/util/sha256.cpp $(KIT)/util/zip_write.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp \
+full_backup_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(KIT)/util/sha256.cpp $(KIT)/util/zip_write.cpp $(KIT)/util/backup_pack.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp \
                      $(addprefix source/util/,app_paths.cpp file_limit.cpp look_back.cpp config.cpp profiles.cpp rules_file.cpp activity_log.cpp activity_archive.cpp activity_history.cpp carried_play.cpp \
                        play_owners.cpp game_names.cpp game_covers.cpp homebrew_view.cpp full_backup.cpp) tests/full_backup/test.cpp
 full_backup_LIBS  := -lz

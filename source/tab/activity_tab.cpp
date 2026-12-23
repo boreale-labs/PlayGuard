@@ -12,12 +12,10 @@
 
 #include "util/activity_archive.hpp"
 #include "action/activity_import.hpp"
-#include "action/atlas_cover_flow.hpp"
 #include "action/export_flow.hpp"
 #include "action/game_icons.hpp"
 #include "action/homebrews.hpp"
 #include "action/outside_watch.hpp"
-#include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
 #include "activity/game_activity.hpp"
 #include "activity/games_activity.hpp"
@@ -103,7 +101,7 @@ void show_bars(const std::vector<aurore::View*>& bars, const T* values, float mo
 ActivityTab::ActivityTab()
     : TabBase("xml/tab/activity.xml"), list(this)
 {
-    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" }, { "ac_homebrews", "gamepad" }, { "ac_atlas", "globe" } });
+    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" }, { "ac_homebrews", "gamepad" } });
     this->build_cards();
     period_chip->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "activity: period picker opened (now {})", this->period);
@@ -155,30 +153,6 @@ ActivityTab::ActivityTab()
         // Every game of the period, as a list or as covers, on its own screen.
         aurore::Application::pushActivity(new GamesActivity(this->period, s_cache.account));
         return true;
-    });
-    // The games' covers from Atlas: the note says what is sent, before the switch is turned on.
-    atlas_note->setSingleLine(false);
-    ui::set_visible_all({ { atlas.getView(), game_icons::wanted() }, { atlas_note.getView(), game_icons::wanted() } });
-    const auto change_atlas = [this](bool on) {
-        if (!pin_lock::confirm()) {
-            klog::info("tab", "activity: covers from Atlas not changed, no PIN");
-            atlas->setOn(!on, false);
-            ui::refuse(pin_lock::refusal_text());
-            return;
-        }
-        atlas->setOn(on);
-        atlas_cover_flow::set_on(on);
-    };
-    atlas->init("playguard/activity/atlas/title"_i18n, config::get().atlas_covers, [this, change_atlas](bool on) {
-        if (!on) {
-            change_atlas(false);
-            return;
-        }
-        // What is sent, and to whom, read before anything is: the note is below the line, maybe out of view.
-        atlas->setOn(false, false);
-        klog::debug("tab", "activity: covers from Atlas, what is sent shown first");
-        ui::confirm("playguard/activity/atlas/title"_i18n + "\n\n" + "playguard/activity/atlas/note"_i18n,
-                    "playguard/activity/atlas/turn_on"_i18n, [change_atlas]() { change_atlas(true); });
     });
     homebrews->registerClickAction([](aurore::View*) {
         klog::debug("tab", "activity: who plays the homebrews opened");
@@ -293,7 +267,6 @@ void ActivityTab::rebuild()
     const size_t given_to_none = homebrews::without_account();
     ui::set_visible(homebrews.getView(), given_to_none > 0 || !homebrews::list().empty());
     homebrews->setDetailText(given_to_none ? ui::opens(aurore::getStr("playguard/activity/homebrew/without", (int)given_to_none)) : ui::opens());
-    atlas->setOn(config::get().atlas_covers, false);   // a restored backup may have changed it
     if (!data) {
         klog::verbose("tab", "activity: rebuild with nothing read yet (reading {})", reading);
         // Nothing read for this account yet: no figures, not the previous ones.
@@ -470,7 +443,7 @@ void ActivityTab::build_cards()
         c.icon = new WaitingImage();
         c.icon->setWidth(60);
         c.icon->setHeight(60);
-        c.icon->setCornerRadius(cadran::kit::RADIUS_ICON);
+        c.icon->setCornerRadius(cadran::kit::corner(cadran::kit::RADIUS_ICON));
         c.icon->setThemeColor("backgroundColor", "cadran/surf2");
         c.icon->setMarginRight(16);
         c.icon->setScalingType(aurore::ImageScalingType::FIT);

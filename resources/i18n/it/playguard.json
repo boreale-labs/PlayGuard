@@ -461,12 +461,6 @@
             "note": "Solo PlayGuard mostra questa immagine. Il menu HOME, i forwarder e Accesso remoto mantengono l'icona originale.",
             "save_err": "Non è stato possibile salvare l'immagine sulla scheda SD."
         },
-        "atlas": {
-            "title": "Copertine dei giochi da Atlas (tramite wsrv.nl)",
-            "note": "La copertina di ogni gioco al posto della sua icona, solo in PlayGuard. Disattivato, non viene chiesto nulla. Attivato, PlayGuard legge l'intero elenco delle copertine di Atlas (da jsDelivr), poi scarica ogni copertina una sola volta da wsrv.nl, che vede il tuo indirizzo IP e la copertina richiesta, quindi il gioco. Nessun account, tempo di gioco o ID della console viene inviato. Un'immagine scelta da te ha la precedenza. Dati di IGDB.com.",
-            "turn_on": "Attiva",
-            "own_note": "La sua copertina da Atlas"
-        },
         "sessions": {
             "title": "Sessioni",
             "by_weekday": "Per giorno della settimana",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "Questa immagine non si può leggere: usa un JPEG o PNG di al massimo 4096 pixel per lato e 8 megapixel.",
         "icon_title": "La sua icona nel menu HOME",
         "icon_library": "Icone di PlayGuard",
+        "icon_atlas": "Copertine dei giochi (Atlas)",
+        "icon_atlas_ask": "Vedi le copertine",
+        "icon_atlas_go": "Mostra",
+        "icon_atlas_note": "Copertina da Atlas",
+        "icon_atlas_wait": "Lettura dell'elenco di Atlas…",
+        "icon_atlas_hint": "Le copertine dei giochi giocati su questa console. Prima viene mostrato che cosa viene inviato.",
+        "icon_atlas_none": "Atlas non ha copertine per i giochi giocati su questa console.",
+        "icon_atlas_err": "Impossibile scaricare le copertine: controlla la connessione a Internet e riprova.",
+        "icon_atlas_what": "PlayGuard legge l'intero elenco delle copertine di Atlas (da jsDelivr), poi scarica quelle dei giochi giocati su questa console (al massimo {}), una sola volta ciascuna, da wsrv.nl, che vede il tuo indirizzo IP e le copertine richieste, quindi i giochi. Nessun account, tempo di gioco o ID della console viene inviato. Le icone in PlayGuard non cambiano. Dati di IGDB.com.",
         "icon_album": "Album",
         "icon_lib_note": "Dalla libreria di PlayGuard",
         "icon_suggested": "Suggerita per questo homebrew",

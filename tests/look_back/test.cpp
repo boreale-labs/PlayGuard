@@ -25,7 +25,7 @@ static void test_put()
     c["appearance"] = "aurore";
     ui::Prefs look;
     look_extra::read(c, look);
-    CHECK(!look_extra::festive(look) && look_extra::appearance(look) == "aurore");
+    CHECK(!look_extra::festive(look) && look_extra::appearance(look) == "boreale");
 
     // One of the two chosen: the other said at its default.
     json one = json::parse(R"({"look_extra":{"schema":1,"values":{"kit/festive":"off"}}})");

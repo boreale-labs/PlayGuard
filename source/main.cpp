@@ -33,7 +33,6 @@
 
 #include "action/crypto_flow.hpp"
 #include "action/appearance_flow.hpp"
-#include "action/atlas_cover_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
 #include "action/critical_section_flow.hpp"
 #include "action/frame_stats_flow.hpp"
@@ -107,6 +106,7 @@
 #include "view/pt_ring.hpp"
 #include "view/pt_state_header.hpp"
 #include "view/theme_dial.hpp"
+#include "view/typed_box.hpp"
 
 using namespace aurore::literals;
 
@@ -302,7 +302,6 @@ void show_first(aurore::Activity* first)
     aurore::Application::setRedrawOnDemand(config::get().redraw_on_demand);
     aurore::Logger::debug("start-up: redraw on demand {}", config::get().redraw_on_demand ? "on" : "off");
     crypto_flow::apply();       // Help & diagnostics › Developer › Encryption: which AES and SHA-256 the sealed secrets run on
-    atlas_cover_flow::start();  // Activity › Game covers from Atlas, when on
     server_backup_flow::start();    // History › Encrypted backups: the one of the day, once agreed to
     log_prune_flow::run();  // the reports and crashes past the limits of About › Help & diagnostics
     migration_flow::clean_logs();   // after the prune: only what is kept is read
@@ -436,6 +435,7 @@ void register_views()
 {
     aurore::Application::registerXMLView("ScrollView",      ScrollView::create);
     aurore::Application::registerXMLView("PtStateHeader",   PtStateHeader::create);
+    aurore::Application::registerXMLView("TypedBox",        TypedBox::create);
     aurore::Application::registerXMLView("PtRing",          PtRing::create);
     aurore::Application::registerXMLView("PlayDaysView",    PlayDaysView::create);
     aurore::Application::registerXMLView("PlayHoursView",   PlayHoursView::create);
