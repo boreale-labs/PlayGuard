@@ -70,6 +70,7 @@
     "home": {
         "clock": "Uhr",
         "to_check": "{} zu prüfen",
+        "left_of": "übrig von {}",
         "free_played": "heute gespielt · kein Limit"
     },
     "dashboard": {
