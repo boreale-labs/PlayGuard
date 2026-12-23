@@ -329,6 +329,7 @@ void Week::show_day()
                                       : limit < 0 ? ui::fmt_played((uint16_t)minutes)
                                                   : aurore::getStr("playguard/dashboard/gauge_known", ui::fmt_played((uint16_t)minutes), ui::fmt_played((uint16_t)limit)), 19);
     sum->setShrink(1);
+    sum->setShrinkToFitMin(14);
     sums->addView(sum);
     if (past) {
         aurore::Label* over = scene::words(" · " + aurore::getStr("playguard/home/over_limit", ui::fmt_played((uint16_t)(minutes - limit))), 19, "cadran/amber", true);
