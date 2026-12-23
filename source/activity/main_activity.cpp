@@ -211,8 +211,8 @@ aurore::View* MainActivity::createContentView()
 {
     if (!cadran::mosaic::wanted()) return aurore::View::createFromXMLResource("activity/main.xml");
     // Large tiles, in a box of their own: made again without the screen (remake_tiles)
-    this->now   = std::make_shared<overview::Reading>(overview::read());
-    this->tiles = home_tiles::make(this->now);
+    this->reading   = std::make_shared<overview::Reading>(overview::read());
+    this->tiles = home_tiles::make(this->reading);
     auto* root  = new aurore::Box(aurore::Axis::COLUMN);
     root->setAlignItems(aurore::AlignItems::STRETCH);
     root->addView(this->tiles);
@@ -238,7 +238,7 @@ void MainActivity::start_tiles()
 void MainActivity::read_tiles()
 {
     perf::Timed timed("Tiles refresh");
-    *this->now = overview::read();
+    *this->reading = overview::read();
     this->tiles->refresh();
 }
 
@@ -250,7 +250,7 @@ void MainActivity::remake_tiles()
     this->tiles_stale = false;
     auto* root = static_cast<aurore::Box*>(this->getContentView());
     auto* before = this->tiles;
-    this->tiles = home_tiles::make(this->now);
+    this->tiles = home_tiles::make(this->reading);
     root->addView(this->tiles);
     this->tiles->focus("preferences");
     root->removeView(before);

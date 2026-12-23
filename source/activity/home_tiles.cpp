@@ -41,6 +41,16 @@ bool larger_text()
     return aurore::Application::getTextScale() > 1.0f;
 }
 
+// A tile that says no more than its pill.
+Says pill_says(std::string text, Tone tone, std::string icon = "")
+{
+    Says says;
+    says.pill = std::move(text);
+    says.tone = tone;
+    says.icon = std::move(icon);
+    return says;
+}
+
 // What A does on Today: the first thing a parent comes for, on its own button there.
 struct Offer
 {
@@ -62,7 +72,7 @@ Says today_says(const overview::Reading& now)
 {
     using Ring = pt_logic::RingState;
     const Offer offer = today_offer(now);
-    Says says{ .pill = offer.text, .tone = Tone::WHITE, .icon = offer.icon };
+    Says says = pill_says(offer.text, Tone::WHITE, offer.icon);
     if (!now.pt.fw_supported) {
         says.note = "playguard/play_timer/fw_too_old_short"_i18n;
         return says;
@@ -147,8 +157,8 @@ std::string language_spoken()
 // A tile's pill: what its tab has to do, as the sidebar's badge counts it, else its state.
 Says state_or_to_do(const std::string& tab, std::string state, Tone tone = Tone::ACCENT)
 {
-    if (const int count = notices::tab_count(tab); count > 0) return { .pill = aurore::getStr("playguard/home/to_check", count), .tone = Tone::WARN };
-    return { .pill = std::move(state), .tone = tone };
+    if (const int count = notices::tab_count(tab); count > 0) return pill_says(aurore::getStr("playguard/home/to_check", count), Tone::WARN);
+    return pill_says(std::move(state), tone);
 }
 
 mosaic_home::Status status(const overview::Reading& now)
@@ -206,7 +216,7 @@ mosaic_home::MosaicHome* make(Now now)
                  .says = [now]() {
                      if (!now->status.pin_length_ok) return state_or_to_do("security", "");
                      return now->has_pin ? state_or_to_do("security", "playguard/cadran/pill/pin_set"_i18n)
-                                         : Says{ .pill = "playguard/cadran/pill/pin_none"_i18n, .tone = Tone::WARN };
+                                         : pill_says("playguard/cadran/pill/pin_none"_i18n, Tone::WARN);
                  },
                  .open = opens(ui::tab::security) });
     add(small, { .id = "console", .title = tab_name("console"),

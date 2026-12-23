@@ -65,7 +65,7 @@ void back_to(aurore::Activity* screen, std::function<void()> next)
 }
 }   // namespace
 
-TabScreenActivity::TabScreenActivity(int position) : aurore::Activity(make_frame(position)), position(position)
+TabScreenActivity::TabScreenActivity(int position) : aurore::Activity(make_frame(position)), tab(position)
 {
 }
 
@@ -78,7 +78,7 @@ TabScreenActivity::~TabScreenActivity()
 
 void TabScreenActivity::onContentAvailable()
 {
-    klog::debug("tab_screen", "'{}' opened on its own screen", id_of(this->position));
+    klog::debug("tab_screen", "'{}' opened on its own screen", id_of(this->tab));
     aurore::View* content = this->getContentView();
     aurore::setHintsOptionalOwner(content);
     this->notice_listener = NoticeBell::attach(content);
@@ -96,7 +96,7 @@ void TabScreenActivity::onContentAvailable()
 
 void TabScreenActivity::onResume()
 {
-    klog::verbose("tab_screen", "'{}' resumed", id_of(this->position));
+    klog::verbose("tab_screen", "'{}' resumed", id_of(this->tab));
     aurore::setHintsOptionalOwner(this->getContentView());
     ui::keep_focus(this);
 }
@@ -106,7 +106,7 @@ void TabScreenActivity::focus_row(const std::string& row)
     if (row.empty()) return;
     aurore::View* view = this->getView(row);
     if (view && view->getVisibility() == aurore::Visibility::VISIBLE) aurore::Application::giveFocus(view);
-    else klog::debug("tab_screen", "'{}': no row '{}' to focus", id_of(this->position), row);
+    else klog::debug("tab_screen", "'{}': no row '{}' to focus", id_of(this->tab), row);
 }
 
 void TabScreenActivity::open(int position, const std::string& row)
@@ -115,7 +115,7 @@ void TabScreenActivity::open(int position, const std::string& row)
     for (size_t i = stack.size(); i-- > 0;) {
         auto* screen = dynamic_cast<TabScreenActivity*>(stack[i]);
         if (!screen) break;
-        if (screen->position != position) continue;
+        if (screen->tab != position) continue;
         klog::debug("tab_screen", "'{}' is open already: back to it", id_of(position));
         back_to(screen, [screen, row]() { screen->focus_row(row); });
         return;

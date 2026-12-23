@@ -26,6 +26,6 @@ class TabScreenActivity : public aurore::Activity
   private:
     void focus_row(const std::string& row);
 
-    const int position;
+    const int tab;
     int       notice_listener = 0;
 };

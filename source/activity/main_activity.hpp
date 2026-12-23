@@ -75,7 +75,7 @@ class MainActivity : public aurore::Activity
   private:
     // The tiles, and what they say; null with the sidebar.
     mosaic_home::MosaicHome*           tiles = nullptr;
-    std::shared_ptr<overview::Reading> now;
+    std::shared_ptr<overview::Reading> reading;
     aurore::RepeatingTimer             tiles_timer;
     int                                play_listener = 0;
     bool                               tiles_stale   = false;   // tabs hidden or shown meanwhile
