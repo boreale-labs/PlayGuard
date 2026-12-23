@@ -2087,7 +2087,7 @@
         },
         "clock": {
             "console": "Console",
-            "network": "Réseau · utilisée pour le temps de jeu",
+            "network": "Réseau · pour le temps de jeu",
             "accurate": "précise",
             "inaccurate": "non synchronisée · à régler ci-dessous"
         },

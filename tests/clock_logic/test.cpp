@@ -73,6 +73,14 @@ static void test_network_state()
     CHECK(drifted(INT64_MIN) && drifted(INT64_MAX));
 }
 
+static void test_one_clock()
+{
+    CHECK(one_clock(true, NOW, NOW));
+    CHECK(one_clock(true, NOW, NOW + 1) && one_clock(true, NOW + 1, NOW));   // read a second apart
+    CHECK(!one_clock(true, NOW, NOW + 2) && !one_clock(true, NOW + 1411, NOW));
+    CHECK(!one_clock(false, NOW, NOW));   // equal for now: nothing keeps them so
+}
+
 static void test_none()
 {
     Summary s = summarize({}, REF, NOW);
@@ -146,6 +154,7 @@ int main()
     test_estimate();
     test_drift();
     test_network_state();
+    test_one_clock();
     test_none();
     test_median();
     test_no_overflow();
