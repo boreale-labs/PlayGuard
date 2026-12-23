@@ -223,19 +223,49 @@ void test_fill()
     CHECK(seconds_of(all, "2026-05-01", GAME, "Ana") == 1800 && seconds_of(all, "2025-05-01", GAME) == 1800);
 }
 
+// From which day the archive then misses none.
+void test_whole_from()
+{
+    const auto from = [](const Log& log, Reader::Setup s) {
+        Reader reader(std::move(s));
+        reader.feed(log.data(), log.size());
+        reader.finish({});
+        return reader.whole_from();
+    };
+    Log log;
+    play(log, GAME, start_of(TODAY - 30) + 10 * H, 1800, &ANA);
+    CHECK(from(log, setup()) == TODAY - 30);
+    CHECK(from(log, setup(0, true)) == TODAY - 29);    // older entries dropped
+    CHECK(from({}, setup()) == TODAY);                 // nothing played yet
+    CHECK(from(log, setup(TODAY - 35)) == TODAY - 35);   // asked from there: nothing was played before
+    CHECK(from(log, setup(TODAY - 35, true)) == TODAY - 29);
+    CHECK(from({}, setup(TODAY - 35)) == TODAY - 35);
+}
+
 void test_mark()
 {
     // Never read: all of it. Then a week's rest, then from the next day.
     play_journal::Mark mark = play_journal::parse("");
     CHECK(play_journal::first_day(mark, TODAY) == 0);
     mark.through = TODAY - 1;
+    CHECK(play_journal::first_day(mark, TODAY) == 0);   // noted before `from` was kept
+    CHECK(!play_journal::covered(mark, TODAY));
+    mark.from = TODAY - 40;
     CHECK(!play_journal::first_day(mark, TODAY) && !play_journal::first_day(mark, TODAY + 6));
     CHECK(play_journal::first_day(mark, TODAY + 7) == TODAY);
     CHECK(play_journal::first_day(mark, TODAY - 1) == 0);   // the clock was ahead
 
     const std::string text = play_journal::text(mark);
     CHECK(text.find("\"schema\": 1") != std::string::npos && text.find("\"2026-12-21\"") != std::string::npos);
-    CHECK(play_journal::parse(text).through == mark.through);
+    CHECK(play_journal::parse(text).through == mark.through && play_journal::parse(text).from == mark.from);
+
+    // What the archive misses nothing of: up to the day before, as long as
+    // the console's own days reach back to the last reading.
+    const auto days = play_journal::covered(mark, TODAY + 6);
+    CHECK(days && days->from == TODAY - 40 && days->through == TODAY + 5);
+    CHECK(!play_journal::covered(mark, TODAY + 7));   // a reading is due
+    mark.from = TODAY;
+    CHECK(!play_journal::covered(mark, TODAY) && play_journal::covered(mark, TODAY + 1));
 
     // No schema: 1. An unknown key is kept, a newer schema read as absent.
     mark = play_journal::parse(R"({"through":"2026-12-01","later":[1]})");
@@ -255,6 +285,7 @@ int main()
     test_days();
     test_same_as_the_week();
     test_fill();
+    test_whole_from();
     test_mark();
     return CHECK_DONE("play_journal tests passed");
 }

@@ -8,21 +8,17 @@
 
 #include <aurore/cadran/util/text.hpp>
 
+#include "action/app_backup_flow.hpp"
+#include "action/lantern_find_flow.hpp"
 #include "action/lantern_sign_in_flow.hpp"
-#include "action/server_backup_flow.hpp"
 #include "action/server_messages_flow.hpp"
-#include "lantern_kit/app_backups.hpp"
-#include "lantern_kit/backup_choice.hpp"
-#include "lantern_kit/discovery.hpp"
+#include "action/server_sharing_flow.hpp"
+#include "lantern_kit/backup_offer.hpp"
 #include "lantern_kit/platform.hpp"
-#include "lantern_kit/system.hpp"
+#include "lantern_kit/sign_in_attempt.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "util/server_address.hpp"
-
-#ifndef __SWITCH__
-#include "sim/sim_lantern.hpp"
-#endif
 
 using namespace aurore::literals;
 using lantern_kit::Server;
@@ -61,7 +57,9 @@ void sign_in(const Server& server, bool added, std::function<void()> changed)
         forget_seen();
         if (signed_in) server_messages_flow::forget();
         if (changed) changed();
-    }, server_backup_flow::sending);   // a backup on its way still goes with the access of before
+        // As it is now: its uid is new.
+        if (const auto fresh = signed_in ? current() : std::nullopt) server_sharing_flow::ask(*fresh);
+    }, app_backup_flow::sending);   // a backup on its way still goes with the access of before
 }
 
 void add(const std::string& name, const server_address::Address& address, std::function<void()> changed)
@@ -75,60 +73,24 @@ void add(const std::string& name, const server_address::Address& address, std::f
 
 void type_address(std::function<void()> changed)
 {
-    ui::prompt_text("playguard/server/address_header"_i18n, "https://", 512, [changed = std::move(changed)](const std::string& typed) {
-        const server_address::Address address = server_address::read(typed);
-        klog::debug("lantern", "address typed: {}", address.url.empty() ? "refused" : address.lan ? "home network" : "Internet");
-        if (address.url.empty()) return ui::error("playguard/server/https_only"_i18n);
-        add("", address, changed);
-    });
-}
-
-void pick_found(std::vector<lantern_kit::Found> found, std::function<void()> changed)
-{
-    if (found.empty()) return ui::info("playguard/server/find_none"_i18n);
-    std::vector<std::string> labels, details, icons;
-    for (const lantern_kit::Found& f : found) {
-        labels.push_back(f.name.empty() ? text::short_url(f.url) : f.name);
-        details.push_back(text::short_url(f.url));
-        icons.emplace_back("server");
-    }
-    ui::pick("playguard/server/found_title"_i18n, labels, 0, [found = std::move(found), changed = std::move(changed)](int i) {
-        const lantern_kit::Found& f = found[(size_t)i];
-        add(f.name, { f.url, true }, changed);
-    }, false, details, icons);
+    lantern_find_flow::type("", [changed = std::move(changed)](const server_address::Address& address) { add("", address, changed); });
 }
 
 void find(std::function<void()> changed)
 {
-    klog::info("lantern", "servers of the network asked for");
-    ui::notify("playguard/server/finding"_i18n);
-    ui::in_background("Lantern servers", [changed = std::move(changed)]() {
-        std::vector<lantern_kit::Found> found;
-#ifndef __SWITCH__
-        if (sim_lantern::available()) found = sim_lantern::found();
-        else
-#endif
-        if (auto socket = lantern_kit::BroadcastSocket::open())
-            found = lantern_kit::discover(*socket, lantern_kit::directed_broadcast().value_or(""));
-        klog::info("lantern", "{} server(s) on the network", found.size());
-        if (ui::quitting()) return;
-        aurore::sync([found = std::move(found), changed]() { pick_found(found, changed); });
-    });
+    lantern_find_flow::find([changed = std::move(changed)](const lantern_find_flow::Picked& server) { add(server.name, { server.url, true }, changed); });
 }
 
 void disconnect(const Server& server, std::function<void()> changed)
 {
     ui::confirm_danger(aurore::getStr("playguard/server/forget_ask", name_of(server)), "playguard/server/forget"_i18n,
                        [server, changed = std::move(changed)]() {
-                           std::string why;
-                           // The yes first: whatever fails next, nothing more is sent.
-                           if (!lantern_kit::save_choice({}, &why)) return ui::error("playguard/server/save_failed"_i18n, why);
-                           lantern_sign_in_flow::forget(server);
-                           if (!save({})) return;
-                           klog::info("lantern", "server disconnected");
-                           forget_seen();
-                           server_messages_flow::forget();
-                           if (changed) changed();
+                           lantern_sign_in_flow::leave(server, [changed](bool left) {
+                               if (left && save({})) klog::info("lantern", "server disconnected");
+                               forget_seen();
+                               server_messages_flow::forget();
+                               if (changed) changed();
+                           });
                        });
 }
 }   // namespace
@@ -182,17 +144,23 @@ void look(std::function<void()> changed)
     if (s_seen.answer == Answer::SILENT && now - s_asked_at < RETRY) return;
     const std::optional<Server> server = current();
     if (!server || server->uid.empty()) return;
-    s_seen     = { Answer::ASKING, app_backup::Offer::NONE };
+    // What there is to stop stays named meanwhile.
+    s_seen     = { Answer::ASKING, app_backup::Offer::NONE, s_seen.sharing };
     s_asked_at = now;
     ui::in_background("Lantern server", [server = *server, turn = s_turn, changed = std::move(changed)]() {
-        Seen got{ Answer::SILENT, app_backup::Offer::NONE };
+        Seen got{ Answer::SILENT };
         if (const lantern_kit::SignInWorld world = lantern_kit::make_world(); world.problem.empty()) {
             auto to = lantern_kit::connect(server, *world.env, *world.store);
-            if (to.status == lantern_kit::Status::Ok) got = { Answer::READ, lantern_kit::offer_of(*to.client) };
+            if (to.status == lantern_kit::Status::Ok) {
+                got.answer = Answer::READ;
+                got.offer  = lantern_kit::offer_of(*to.client);
+            }
             else if (to.status != lantern_kit::Status::Failed) got.answer = Answer::SIGNED_OUT;
         } else klog::warn("lantern", "no connection to a server: {}", world.problem);
-        klog::info("lantern", "server: {}, app backups {}",
-                   got.answer == Answer::READ ? "read" : got.answer == Answer::SILENT ? "no answer" : "signed out", app_backup::name(got.offer));
+        if (got.answer != Answer::SIGNED_OUT) got.sharing = server_sharing_flow::offer(server);
+        klog::info("lantern", "server: {}, app backups {}, sharing {}",
+                   got.answer == Answer::READ ? "read" : got.answer == Answer::SILENT ? "no answer" : "signed out", app_backup::name(got.offer),
+                   sharing::name(got.sharing));
         if (ui::quitting()) return;
         aurore::sync([got, turn, changed]() {
             if (turn != s_turn) return;

@@ -1939,8 +1939,7 @@
         },
         "server_messages": "Messages to read on {}",
         "server_messages_again": "Sign in to {} again to read its messages",
-        "server_messages_again_detail": "This console may not read or write messages on the server yet. Everything else works as before, even if you do not.",
-        "server_backup": "The encrypted backup was not sent"
+        "server_messages_again_detail": "This console may not read or write messages on the server yet. Everything else works as before, even if you do not."
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "Asking the server what it can do for PlayGuard…",
         "note_backups": "Encrypted on this console before it leaves: the server cannot read it. Once you agree, PlayGuard sends one a day at most, when something changed. Never in it: the PIN, your servers and their accesses.",
         "note_messages": "The people who run this server can write to you here, and you can answer.",
+        "note_sharing": "You choose what this console tells the server. The PIN is asked before a yes, never to stop.",
         "note_nothing": "This server has nothing for PlayGuard at the moment.",
         "note_silent": "The server does not answer at the moment.",
         "note_signed_out": "The server no longer takes this console's access. Sign in again to go on.",
         "find": "Find on this network",
-        "finding": "Looking for Lantern servers on this network…",
-        "find_none": "No Lantern server answered on this network. Is it on, and on the same network as the console? You can also enter its address.",
-        "found_title": "Servers on this network",
         "type": "Enter its address",
-        "address_header": "The server's address (https://…)",
-        "https_only": "This is not an https:// address. PlayGuard only talks to a server over a secure connection.",
         "sign_in_again": "Sign in again",
         "forget": "Disconnect this server",
-        "forget_ask": "Disconnect {}?\n\nPlayGuard sends it nothing more. The backups it already has stay there: to erase them, open Encrypted backups first.",
+        "forget_ask": "Disconnect {}?\n\nPlayGuard sends it nothing more. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",
         "save_failed": "The server could not be saved",
         "what": "play history, limits and settings"
     }

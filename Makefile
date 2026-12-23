@@ -227,9 +227,6 @@ log_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp $(KIT)/util
 profile_privacy_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp source/util/profiles.cpp source/util/profile_privacy.cpp tests/profile_privacy/test.cpp
 profile_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
 profile_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
-server_address_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp source/util/server_address.cpp tests/server_address/test.cpp
-server_address_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
-server_address_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
 time_server_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp $(KIT)/util/ntp_servers.cpp source/util/time_server_privacy.cpp tests/time_server_privacy/test.cpp
 time_server_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
 time_server_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
@@ -261,6 +258,13 @@ server_messages_SRC   := source/util/server_messages.cpp $(KIT)/lantern_kit/mess
 server_messages_FLAGS := $(TEST_CXXFLAGS) $(LANTERN_INC)
 server_messages_LIBS  := $(LANTERN_LIB) -lz
 $(TESTOUT)/server_messages: $(LANTERN_LIB)
+# What PlayGuard tells such a server of the console.
+console_telemetry_SRC   := source/util/console_telemetry.cpp source/util/activity_history.cpp source/util/activity_log.cpp $(KIT)/util/date.cpp $(KIT)/util/paths.cpp tests/console_telemetry/test.cpp
+console_telemetry_CSRC  := $(CALENDAR_C) $(KIT)/util/title_id.c
+console_telemetry_CFLAGS := -std=gnu11 -I$(KIT)/core -I$(KIT)
+console_telemetry_FLAGS := $(TEST_CXXFLAGS) $(LANTERN_INC)
+console_telemetry_LIBS  := $(LANTERN_LIB) -lz
+$(TESTOUT)/console_telemetry: $(LANTERN_LIB)
 seen_messages_SRC     := $(KIT)/util/paths.cpp source/util/seen_messages.cpp tests/seen_messages/test.cpp
 look_back_SRC      := $(KIT)/util/paths.cpp $(KIT)/util/look_extra.cpp source/util/look_back.cpp tests/look_back/test.cpp
 week_start_SRC   := source/util/week_start.cpp tests/week_start/test.cpp

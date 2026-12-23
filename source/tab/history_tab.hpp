@@ -2,7 +2,7 @@
 // changes are recorded and the last backup as tiles, then the change
 // history and the backups' actions (in Preferences before): the settings', the
 // full one, and the encrypted one a Lantern server keeps, with the messages of
-// the people who run that server.
+// the people who run that server and what this console shares with it.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -33,6 +33,7 @@ class HistoryTab : public TabBase
     AURORE_BIND(aurore::DetailCell, server,         "hs_server");
     AURORE_BIND(aurore::DetailCell, server_messages, "hs_server_messages");
     AURORE_BIND(aurore::DetailCell, server_backups, "hs_server_backups");
+    AURORE_BIND(aurore::DetailCell, server_sharing, "hs_server_sharing");
     AURORE_BIND(aurore::Label,      server_note,    "hs_server_note");
 
     void show_server();

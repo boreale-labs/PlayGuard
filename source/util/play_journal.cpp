@@ -33,6 +33,7 @@ Mark parse(const std::string& in)
     }
     int64_t day = 0;
     if (date::day_number(json_util::string_at(j, "through"), &day)) mark.through = day;
+    if (date::day_number(json_util::string_at(j, "from"), &day)) mark.from = day;
     mark.document = std::move(j);
     return mark;
 }
@@ -43,17 +44,25 @@ std::string text(const Mark& mark)
     j["schema"] = SCHEMA;
     if (mark.through) j["through"] = date::format(date::civil_from_days(*mark.through));
     else j.erase("through");
+    if (mark.from) j["from"] = date::format(date::civil_from_days(*mark.from));
+    else j.erase("from");
     return j.dump(2) + "\n";
 }
 
 std::optional<int64_t> first_day(const Mark& mark, int64_t today)
 {
-    if (!mark.through || *mark.through >= today) return 0;
+    if (!mark.through || !mark.from || *mark.through >= today) return 0;
     if (today - *mark.through <= WEEK) return std::nullopt;
     return *mark.through + 1;
 }
 
-Reader::Reader(Setup setup) : m(std::move(setup))
+std::optional<Days> covered(const Mark& mark, int64_t today)
+{
+    if (first_day(mark, today) || *mark.from >= today) return std::nullopt;
+    return Days{ *mark.from, today - 1 };
+}
+
+Reader::Reader(Setup setup) : m(std::move(setup)), m_all(m.first == 0), m_oldest(m.today)
 {
     m.first = std::max(m.first, date::days_from_civil({ activity_log::MIN_YEAR, 1, 1 }));
 }
@@ -82,11 +91,11 @@ void Reader::feed(const PlayLogEvent* events, size_t n)
 {
     for (size_t i = 0; i < n; i++) {
         if (!m_begun) {
-            m_begun = true;
+            m_begun  = true;
+            m_oldest = day_of(events[i].ts_user);
             if (m.cut) {
-                const int64_t day = day_of(events[i].ts_user);
                 klog::debug("journal", "the console dropped older entries: the first day it still has is left out");
-                m.first = std::max(m.first, day + 1);
+                m.first = std::max(m.first, m_oldest + 1);
             }
         }
         m_run.push_back(events[i]);
@@ -136,6 +145,11 @@ void Reader::add_days(const std::vector<PlayLogEvent>& events, const std::string
                 if (totals[i].day_s[k] && last - k >= m.first) m_seconds[{ last - k, totals[i].app_id, account }] += totals[i].day_s[k];
         done = last - 6;
     }
+}
+
+int64_t Reader::whole_from() const
+{
+    return m_all ? std::max(m.first, m_oldest) : m.first;
 }
 
 std::vector<activity_log::Row> Reader::finish(const std::function<std::string(uint64_t app_id)>& name_of)

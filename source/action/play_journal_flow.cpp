@@ -88,7 +88,10 @@ void keep(const std::shared_ptr<Job>& job, const std::vector<activity_log::Row>&
     }
     aurore::sync([job, added = out.added]() {
         play_journal::Mark& m = mark();
-        if (!s_again) m.through = job->today - 1;
+        if (!s_again) {
+            m.through = job->today - 1;
+            if (const int64_t whole = job->reader->whole_from(); !job->first || whole > job->first) m.from = whole;
+        }
         if (added) play_data::reload_history();
         if (m.newer || s_again) return ended(true);
         aurore::async([text = play_journal::text(m)]() {
@@ -184,6 +187,13 @@ void after_read(const PlayStats& stats)
     job->today = today;
     job->first = *first;
     aurore::async([job]() { begin(job); });
+}
+
+bool running() { return s_running; }
+
+std::optional<play_journal::Days> covered(int64_t today)
+{
+    return s_running ? std::nullopt : play_journal::covered(mark(), today);
 }
 
 void read_again()

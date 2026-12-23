@@ -1939,8 +1939,7 @@
         },
         "server_messages": "Messaggi da leggere su {}",
         "server_messages_again": "Accedi di nuovo a {} per leggere i messaggi",
-        "server_messages_again_detail": "Questa console non può ancora leggere né scrivere messaggi sul server. Tutto il resto funziona come prima, anche se non lo fai.",
-        "server_backup": "Il backup cifrato non è stato inviato"
+        "server_messages_again_detail": "Questa console non può ancora leggere né scrivere messaggi sul server. Tutto il resto funziona come prima, anche se non lo fai."
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "Chiedo al server che cosa può fare per PlayGuard…",
         "note_backups": "Cifrato su questa console prima di partire: il server non può leggerlo. Con il tuo consenso, PlayGuard ne invia al massimo uno al giorno, se qualcosa è cambiato. Mai inclusi: il PIN, i tuoi server e i loro accessi.",
         "note_messages": "Chi gestisce questo server può scriverti qui, e tu puoi rispondere.",
+        "note_sharing": "Scegli tu cosa questa console dice al server. Il PIN è chiesto prima di un sì, mai per smettere.",
         "note_nothing": "Al momento questo server non offre nulla a PlayGuard.",
         "note_silent": "Al momento il server non risponde.",
         "note_signed_out": "Il server non accetta più l'accesso di questa console. Accedi di nuovo per continuare.",
         "find": "Cerca su questa rete",
-        "finding": "Ricerca di server Lantern su questa rete…",
-        "find_none": "Nessun server Lantern ha risposto su questa rete. È acceso e sulla stessa rete della console? Puoi anche inserire il suo indirizzo.",
-        "found_title": "Server su questa rete",
         "type": "Inserisci il suo indirizzo",
-        "address_header": "L'indirizzo del server (https://…)",
-        "https_only": "Questo non è un indirizzo https://. PlayGuard parla con un server solo tramite una connessione sicura.",
         "sign_in_again": "Accedi di nuovo",
         "forget": "Scollega questo server",
-        "forget_ask": "Scollegare {}?\n\nPlayGuard non gli invia più nulla. I backup che ha già restano lì: per cancellarli, apri prima Backup cifrati.",
+        "forget_ask": "Scollegare {}?\n\nPlayGuard non gli invia più nulla. L'accesso di questa console viene revocato lì, e ciò che condivideva viene cancellato; possono restare totali senza nomi. I backup che ha già restano lì: per cancellarli, apri prima Backup cifrati.",
         "save_failed": "Impossibile salvare il server",
         "what": "cronologia di gioco, limiti e impostazioni"
     }

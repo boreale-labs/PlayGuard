@@ -1,5 +1,6 @@
 // lantern_server_flow — PlayGuard's Lantern server: found on the network or
-// typed, signed in to on the kit's screen, disconnected. One at a time, in the
+// typed, signed in to on the kit's screen, disconnected (it then withdraws
+// this console's access). One at a time, in the
 // kit's servers.json. And what that server offers this console, asked in the
 // background: a screen names only what is there.
 //
@@ -14,6 +15,7 @@
 
 #include "lantern_kit/servers.hpp"
 #include "util/app_backup.hpp"
+#include "util/sharing.hpp"
 
 namespace lantern_server_flow
 {
@@ -40,6 +42,9 @@ struct Seen
 {
     Answer            answer = Answer::NOT_ASKED;
     app_backup::Offer offer = app_backup::Offer::NONE;
+    // Whether there is something to share with it, or to stop: told without an
+    // answer too.
+    sharing::Offer    sharing = sharing::Offer::NONE;
 };
 // The last answer (UI thread).
 const Seen& seen();

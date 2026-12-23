@@ -1939,8 +1939,7 @@
         },
         "server_messages": "Mensajes por leer en {}",
         "server_messages_again": "Inicia sesión de nuevo en {} para leer sus mensajes",
-        "server_messages_again_detail": "Esta consola aún no puede leer ni escribir mensajes en el servidor. Todo lo demás funciona como antes, aunque no lo hagas.",
-        "server_backup": "El respaldo cifrado no se envió"
+        "server_messages_again_detail": "Esta consola aún no puede leer ni escribir mensajes en el servidor. Todo lo demás funciona como antes, aunque no lo hagas."
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "Preguntando al servidor qué puede hacer por PlayGuard…",
         "note_backups": "Se cifra en esta consola antes de salir: el servidor no puede leerlo. Cuando lo aceptas, PlayGuard envía uno al día como máximo, si algo cambió. Nunca incluye el PIN, tus servidores ni sus accesos.",
         "note_messages": "Quienes administran este servidor pueden escribirte aquí, y tú puedes responder.",
+        "note_sharing": "Tú eliges lo que esta consola le cuenta al servidor. Se pide el PIN antes de un sí, nunca para parar.",
         "note_nothing": "Este servidor no ofrece nada a PlayGuard por ahora.",
         "note_silent": "El servidor no responde por ahora.",
         "note_signed_out": "El servidor ya no acepta el acceso de esta consola. Vuelve a iniciar sesión para continuar.",
         "find": "Buscar en esta red",
-        "finding": "Buscando servidores Lantern en esta red…",
-        "find_none": "Ningún servidor Lantern respondió en esta red. ¿Está encendido y en la misma red que la consola? También puedes escribir su dirección.",
-        "found_title": "Servidores en esta red",
         "type": "Escribir su dirección",
-        "address_header": "La dirección del servidor (https://…)",
-        "https_only": "Esta no es una dirección https://. PlayGuard solo habla con un servidor por una conexión segura.",
         "sign_in_again": "Volver a iniciar sesión",
         "forget": "Desconectar este servidor",
-        "forget_ask": "¿Desconectar {}?\n\nPlayGuard ya no le envía nada. Los respaldos que ya tiene se quedan allí: para borrarlos, abre antes Respaldos cifrados.",
+        "forget_ask": "¿Desconectar {}?\n\nPlayGuard ya no le envía nada. El acceso de esta consola se retira allí, y lo que compartía se borra; pueden quedar totales sin nombres. Los respaldos que ya tiene se quedan allí: para borrarlos, abre antes Respaldos cifrados.",
         "save_failed": "No se pudo guardar el servidor",
         "what": "historial de juego, límites y configuración"
     }

@@ -17,6 +17,7 @@
 #include "core/sim_env.h"
 #include "lantern_kit/platform.hpp"
 #include "sim/sim_lantern_messages.hpp"
+#include "sim/sim_lantern_telemetry.hpp"
 #include "util/json_util.hpp"
 #include "util/paths.hpp"
 #include "util/sha256.hpp"
@@ -43,9 +44,11 @@ nlohmann::json s_pairing;   // what was said to get it: the console's name, the 
 // "" it takes backups; "closed" no new ones; "off" it does not offer them;
 // "old" its first sign-in gives no right to them, as before it had them;
 // "down" no answer; "messages" it has messages too, and "messages-old" as
-// "old". Read at each request.
+// "old"; "messages-sharing" it has messages and asks what the console may share.
+// Read at each request; "down" too while <data folder>/sim_lantern/down is there.
 std::string mode()
 {
+    if (paths::exists_or_pending(paths::data_dir() + "/sim_lantern/down")) return "down";
     const char* m = sim_env("PLAYGUARD_SIM_LANTERN");
 #ifdef __EMSCRIPTEN__
     return m ? m : "messages";
@@ -54,6 +57,7 @@ std::string mode()
 #endif
 }
 bool with_messages(const std::string& m) { return m.starts_with("messages"); }
+bool with_sharing(const std::string& m) { return m == "messages-sharing"; }
 
 std::string dir() { return paths::data_dir() + "/sim_lantern"; }
 
@@ -132,6 +136,12 @@ class Shelf final : public lantern::Transport
                                                       what.substr(0, what.find('?')), body_of(r));
             return said.status >= 400 ? refuse(h, said.status, "not_found") : answer(h, said.status, said.body, said.type);
         }
+        if (has("/v1/telemetry") && with_sharing(m)) {
+            const std::string what = path.substr(path.find("/v1/telemetry") + std::string_view("/v1/telemetry").size());
+            const auto        said = telemetry::handle(r.method == lantern::Method::put ? "PUT" : r.method == lantern::Method::delete_ ? "DELETE" : "GET",
+                                                       what.substr(0, what.find('?')), body_of(r));
+            return answer(h, said.status, said.body, said.status < 400 ? JSON : "application/problem+json");
+        }
         if (has("/v1/account")) {
             nlohmann::json views = nlohmann::json::object();
             if (with_messages(m)) {
@@ -181,6 +191,7 @@ class Shelf final : public lantern::Transport
     {
         nlohmann::json kept = messages::state();
         kept["withdrawn"].push_back(access);
+        telemetry::erase(&kept);
         if (kept.contains("devices"))
             std::erase_if(kept["devices"].get_ref<nlohmann::json::array_t&>(), [&](const nlohmann::json& d) { return d["token"] == access; });
         messages::keep(kept);
@@ -200,6 +211,11 @@ class Shelf final : public lantern::Transport
         if (signed_in && with_messages(m)) {
             doc["features"]["messages"] = 1;
             doc["limits"].update(messages::limits());
+        }
+        if (signed_in && with_sharing(m)) {
+            doc["features"]["telemetry"] = 1;
+            doc["telemetry"] = telemetry::offer();
+            doc["limits"].update(telemetry::limits());
         }
         return doc;
     }
@@ -299,7 +315,7 @@ bool available()
 
 void install()
 {
-    if (available()) lantern_kit::set_sim({ .transport = [](lantern::ServerTrust& trust) { return std::make_unique<Shelf>(trust); }, .store = nullptr });
+    if (available()) lantern_kit::set_sim({ .transport = [](lantern::ServerTrust& trust) { return std::make_unique<Shelf>(trust); }, .store = nullptr, .found = found });
 }
 
 std::vector<lantern_kit::Found> found()

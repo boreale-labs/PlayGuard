@@ -35,6 +35,10 @@ struct Mark
     // Day number (util/date) of the last day the log was read up to; none
     // when it never was.
     std::optional<int64_t> through;
+    // The first day from which the archive misses none up to `through`: a day
+    // without a row is then a day without play. None in a note made before it
+    // was kept: the whole log is read again.
+    std::optional<int64_t> from;
     // A file of a newer schema: read as absent, never written over.
     bool newer = false;
     // The file as read: the keys this version does not know are kept.
@@ -47,6 +51,16 @@ std::string text(const Mark& mark);
 // none while the last reading is less than a week old. A mark at or past
 // `today` was made with the clock ahead: all of it again.
 std::optional<int64_t> first_day(const Mark& mark, int64_t today);
+
+// Both ends counted.
+struct Days
+{
+    int64_t from = 0, through = 0;
+};
+// The days before `today` the archive misses nothing of, once this day's read
+// of the play data is in it (it gives the last six); none when that is not
+// known, or a reading of the log is due.
+std::optional<Days> covered(const Mark& mark, int64_t today);
 
 struct Account
 {
@@ -76,6 +90,10 @@ class Reader
     // After the last one: a row per day, game and account, and one with no
     // account per day and game (everyone), named by `name_of` ("" unknown).
     std::vector<activity_log::Row> finish(const std::function<std::string(uint64_t app_id)>& name_of);
+    // The first day finish() has all the play of: the one asked for, or a later
+    // one when the console dropped it; of the whole log, the day it begins
+    // (today when it is empty).
+    int64_t whole_from() const;
 
   private:
     void    fold_run();
@@ -85,6 +103,8 @@ class Reader
 
     Setup m;
     bool  m_begun = false;
+    bool  m_all = false;    // no first day was asked for
+    int64_t m_oldest = 0;   // the day of the first entry fed
     // One application's run: a launch closes the accounts and ends the play
     // of the one before, so each run stands alone, and only one is held.
     std::vector<PlayLogEvent> m_run;

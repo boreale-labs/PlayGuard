@@ -1939,8 +1939,7 @@
         },
         "server_messages": "Messages à lire sur {}",
         "server_messages_again": "Reconnectez-vous à {} pour lire ses messages",
-        "server_messages_again_detail": "Cette console n'a pas encore le droit de lire ni d'écrire des messages sur le serveur. Tout le reste marche comme avant, même si vous ne le faites pas.",
-        "server_backup": "La sauvegarde chiffrée n'a pas été envoyée"
+        "server_messages_again_detail": "Cette console n'a pas encore le droit de lire ni d'écrire des messages sur le serveur. Tout le reste marche comme avant, même si vous ne le faites pas."
     },
     "cadran": {
         "today": {
@@ -2208,19 +2207,15 @@
         "note_asking": "PlayGuard demande au serveur ce qu'il peut faire pour lui…",
         "note_backups": "Chiffrée sur cette console avant de partir : le serveur ne peut pas la lire. Une fois votre accord donné, PlayGuard en envoie une par jour au plus, quand quelque chose a changé. Jamais dedans : le code PIN, vos serveurs et leurs accès.",
         "note_messages": "Ceux qui gèrent ce serveur peuvent vous écrire ici, et vous pouvez leur répondre.",
+        "note_sharing": "Vous choisissez ce que cette console dit au serveur. Le code PIN est demandé avant un oui, jamais pour arrêter.",
         "note_nothing": "Ce serveur ne propose rien à PlayGuard pour le moment.",
         "note_silent": "Le serveur ne répond pas pour le moment.",
         "note_signed_out": "Le serveur n'accepte plus l'accès de cette console. Reconnectez-vous pour continuer.",
         "find": "Chercher sur ce réseau",
-        "finding": "Recherche de serveurs Lantern sur ce réseau…",
-        "find_none": "Aucun serveur Lantern n'a répondu sur ce réseau. Est-il allumé, et sur le même réseau que la console ? Vous pouvez aussi saisir son adresse.",
-        "found_title": "Serveurs sur ce réseau",
         "type": "Saisir son adresse",
-        "address_header": "L'adresse du serveur (https://…)",
-        "https_only": "Ce n'est pas une adresse https://. PlayGuard ne parle à un serveur que par une connexion sécurisée.",
         "sign_in_again": "Se reconnecter",
         "forget": "Déconnecter ce serveur",
-        "forget_ask": "Déconnecter {} ?\n\nPlayGuard ne lui envoie plus rien. Les sauvegardes qu'il a déjà y restent : pour les effacer, ouvrez d'abord Sauvegardes chiffrées.",
+        "forget_ask": "Déconnecter {} ?\n\nPlayGuard ne lui envoie plus rien. L'accès de cette console y est retiré, et ce qu'elle partageait est effacé ; des totaux sans nom peuvent rester. Les sauvegardes qu'il a déjà y restent : pour les effacer, ouvrez d'abord Sauvegardes chiffrées.",
         "save_failed": "Le serveur n'a pas pu être enregistré",
         "what": "historique de jeu, limites et réglages"
     }
