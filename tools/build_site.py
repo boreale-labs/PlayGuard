@@ -433,7 +433,7 @@ def json_ld(data):
 
 def home_title(t):
     """The home page's title, which the share image says too (boreale-site's tools/share_images.py)."""
-    return f"PlayGuard — {t('hero_title', escape=False)}"
+    return f"PlayGuard — {t('tagline', escape=False)}"
 
 
 def page(t, lang, to_root, path, title, body, description=None, body_class="", full_title=None, structured=(),
@@ -548,7 +548,9 @@ def home_links(lang, to_root):
         "ha": f"https://ha.boreale.dev/{boreale.folder(lang)}",
         "forwarders": f"{top}docs/features/{section_anchor('features', lang, 'forwarders')}",
         "compatibility": f"{top}docs/compatibility/",
+        "replacement": f"{top}docs/compatibility/{section_anchor('compatibility', lang, 'playguard-or-a-replacement-sysmodule')}",
         "locked_out": f"{top}docs/troubleshooting/#{locked_out_anchor(lang)}",
+        "firmware": (firmware("PCTL_FW_MIN_PLAYTIMER", LATEST_TAG), firmware("PCTL_FW_TESTED_MAX", LATEST_TAG)),
     }
 
 
@@ -850,7 +852,7 @@ def software(t, lang, version, url):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "image": f"{SITE_URL}assets/social/{lang}.jpg",
         "screenshot": [f"{SITE_URL}assets/shots/{boreale.folder(lang)}{name}-dark.webp" for name in site_home.home_shots.SHOTS],
-        "featureList": [t(key, escape=False) for key in ("week_title", "level_title", "activity_title", "ha_title",
+        "featureList": [t(key, escape=False) for key in ("week_title", "activity_title", "ha_title",
                                                          *(f"more_{key}" for key in site_home.MORE))],
         "inLanguage": [hl for _, _, _, hl in LANGUAGES],
         "author": {"@type": "Person", "name": "JigSawFr", "url": "https://github.com/JigSawFr"},

@@ -34,6 +34,13 @@
 .section-head p > a { display: inline-block; padding: 4px 0; }
 .day-screen > .section-head, #evening > .section-head { justify-items: center; text-align: center; }
 .day-screen > .actions { justify-content: center; margin-top: 28px; }
+/* The questions, answered in plain sight. */
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 44px) clamp(40px, 6vw, 88px); }
+.answers dt { font: 600 1.25rem/1.35 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.answers dd { margin-top: 8px; color: var(--muted); }
+:is(.facts, .rows) dt { text-wrap: balance; }
+@media (max-width: 600px) { #faq > .section-head p { display: none; } }
+@media (max-width: 760px) { .answers { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 
 /* The tour, over the page. */
 .tour { width: min(1280px, 100vw - 32px); max-width: none; margin: auto; padding: 0; border: 0; overflow: visible; background: none; }

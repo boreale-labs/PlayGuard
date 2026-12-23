@@ -35,7 +35,6 @@ SHOTS = {
     "today": ("", [], 1600, (98, 85, 606, 270)),
     "week": ("play_timer", ["ArrowUp"] * 8, 1280, (596, 190, 632, 268)),
     "activity": ("activity", [], 1280, (98, 304, 576, 232)),
-    "level": ("restrictions", ["ArrowRight"], 1280, (98, 118, 574, 246)),
 }
 # A console in order: its clock set, its games sound, Nintendo's app unlinked.
 STATE = {"accurate": "1", "games_ok": "1", "unpaired": "1"}
