@@ -1936,10 +1936,7 @@
             "backup": "Sauvegarde à faire",
             "console_lock_long": "Bloqués depuis longtemps",
             "server_backup": "Sauvegarde non envoyée"
-        },
-        "server_messages": "Messages à lire sur {}",
-        "server_messages_again": "Reconnectez-vous à {} pour lire ses messages",
-        "server_messages_again_detail": "Cette console n'a pas encore le droit de lire ni d'écrire des messages sur le serveur. Tout le reste marche comme avant, même si vous ne le faites pas."
+        }
     },
     "cadran": {
         "today": {

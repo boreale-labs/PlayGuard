@@ -1936,10 +1936,7 @@
             "backup": "Backup due",
             "console_lock_long": "Blocked for a while",
             "server_backup": "Not sent"
-        },
-        "server_messages": "Messages to read on {}",
-        "server_messages_again": "Sign in to {} again to read its messages",
-        "server_messages_again_detail": "This console may not read or write messages on the server yet. Everything else works as before, even if you do not."
+        }
     },
     "cadran": {
         "today": {

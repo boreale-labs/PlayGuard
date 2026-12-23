@@ -1936,10 +1936,7 @@
             "backup": "백업 필요",
             "console_lock_long": "오랫동안 차단됨",
             "server_backup": "백업 미전송"
-        },
-        "server_messages": "{}에 읽지 않은 메시지가 있습니다",
-        "server_messages_again": "{}의 메시지를 읽으려면 다시 로그인하세요",
-        "server_messages_again_detail": "이 콘솔에는 아직 서버의 메시지를 읽거나 쓸 권한이 없습니다. 다시 로그인하지 않아도 나머지는 전과 같이 작동합니다."
+        }
     },
     "cadran": {
         "today": {

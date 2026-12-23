@@ -252,12 +252,6 @@ $(LANTERN_LIB):
 	@test -f library/lantern-sdk/cpp/CMakeLists.txt || { echo "the Lantern SDK is missing: run git submodule update --init"; exit 1; }
 	cmake -S library/lantern-sdk/cpp -B $(LANTERN_HOST) -DCMAKE_BUILD_TYPE=Release -DLANTERN_BUILD_TESTS=OFF -DLANTERN_BUILD_EXAMPLES=OFF -DLANTERN_INSTALL=OFF -DLANTERN_CURL=OFF -DLANTERN_MBEDTLS=OFF > $(LANTERN_HOST).log 2>&1 || { cat $(LANTERN_HOST).log; exit 1; }
 	cmake --build $(LANTERN_HOST) --target lantern -j$(JOBS) > $(LANTERN_HOST).log 2>&1 || { tail -n 30 $(LANTERN_HOST).log; exit 1; }
-# A Lantern server's messages, over a scripted one (the connection to it and
-# what a message holds are the kit's, and its suites').
-server_messages_SRC   := source/util/server_messages.cpp $(KIT)/lantern_kit/message_parts.cpp $(KIT)/lantern_kit/session.cpp $(KIT)/lantern_kit/server.cpp $(KIT)/util/rich_message.cpp $(KIT)/util/date.cpp $(C)/util/safe_text.cpp tests/server_messages/test.cpp
-server_messages_FLAGS := $(TEST_CXXFLAGS) $(LANTERN_INC)
-server_messages_LIBS  := $(LANTERN_LIB) -lz
-$(TESTOUT)/server_messages: $(LANTERN_LIB)
 # What PlayGuard tells such a server of the console.
 console_telemetry_SRC   := source/util/console_telemetry.cpp source/util/activity_history.cpp source/util/activity_log.cpp $(KIT)/util/date.cpp $(KIT)/util/paths.cpp tests/console_telemetry/test.cpp
 console_telemetry_CSRC  := $(CALENDAR_C) $(KIT)/util/title_id.c
@@ -265,7 +259,6 @@ console_telemetry_CFLAGS := -std=gnu11 -I$(KIT)/core -I$(KIT)
 console_telemetry_FLAGS := $(TEST_CXXFLAGS) $(LANTERN_INC)
 console_telemetry_LIBS  := $(LANTERN_LIB) -lz
 $(TESTOUT)/console_telemetry: $(LANTERN_LIB)
-seen_messages_SRC     := $(KIT)/util/paths.cpp source/util/seen_messages.cpp tests/seen_messages/test.cpp
 look_back_SRC      := $(KIT)/util/paths.cpp $(KIT)/util/look_extra.cpp source/util/look_back.cpp tests/look_back/test.cpp
 week_start_SRC   := source/util/week_start.cpp tests/week_start/test.cpp
 week_budget_logic_SRC   := $(KIT)/util/date.cpp source/util/week_start.cpp source/action/week_budget_logic.cpp source/util/rules_file.cpp tests/week_budget_logic/test.cpp

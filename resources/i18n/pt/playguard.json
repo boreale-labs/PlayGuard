@@ -1936,10 +1936,7 @@
             "backup": "Cópia pendente",
             "console_lock_long": "Bloqueados há algum tempo",
             "server_backup": "Cópia não enviada"
-        },
-        "server_messages": "Mensagens por ler em {}",
-        "server_messages_again": "Inicie sessão de novo em {} para ler as mensagens",
-        "server_messages_again_detail": "Esta consola ainda não pode ler nem escrever mensagens no servidor. Tudo o resto funciona como antes, mesmo que não o faça."
+        }
     },
     "cadran": {
         "today": {
