@@ -31,7 +31,6 @@
 #include "util/klog.hpp"
 #include "util/perf.hpp"
 #include "util/profiles.hpp"
-#include "util/week_start.hpp"
 
 using namespace aurore::literals;
 
@@ -52,47 +51,6 @@ int extra_set_index(const std::vector<int>& amounts)
     return 0;
 }
 
-// "2 h", "1 h to 3 h", "no limit": the days `days` of `v`.
-std::string range(const uint16_t* v, std::initializer_list<int> days)
-{
-    uint16_t lo = PT_DAY_NOLIMIT, hi = 0;
-    bool none = false;
-    for (int d : days) {
-        if (v[d] == PT_DAY_NOLIMIT) {
-            none = true;
-            continue;
-        }
-        lo = std::min(lo, v[d]);
-        hi = std::max(hi, v[d]);
-    }
-    if (lo == PT_DAY_NOLIMIT) return "playguard/cadran/week/no_limit"_i18n;
-    if (lo == hi && !none) return ui::fmt_limit(lo);
-    return aurore::getStr("playguard/play_timer/profile_range", ui::fmt_limit(lo),
-                        none ? "playguard/cadran/week/no_limit"_i18n : ui::fmt_limit(hi));
-}
-
-// The week in a sentence: the same every day, or weekdays and weekend.
-std::string summary_of(const uint16_t* v)
-{
-    bool same = true;
-    for (int d = 1; d < 7; d++) same = same && v[d] == v[0];
-    if (same) return v[0] == PT_DAY_NOLIMIT ? "playguard/play_timer/perday/pick_no_limit"_i18n
-                                            : aurore::getStr("playguard/cadran/week/every_day", ui::fmt_limit(v[0]));
-    return aurore::getStr("playguard/cadran/week/summary", range(v, { 1, 2, 3, 4, 5 }), range(v, { 6, 0 }));
-}
-
-std::string limit_text(uint16_t minutes)
-{
-    return minutes == PT_DAY_NOLIMIT ? "—" : ui::fmt_limit(minutes);
-}
-
-// The seven limits in minutes (-1: none), Sunday first, for a journal line.
-std::string week_minutes(const uint16_t* v)
-{
-    std::string out;
-    for (int d = 0; d < 7; d++) out += (d ? " " : "") + std::to_string(v[d] == PT_DAY_NOLIMIT ? -1 : (int)v[d]);
-    return out;
-}
 }   // namespace
 
 PlayTimerTab::PlayTimerTab()
@@ -111,34 +69,14 @@ PlayTimerTab::PlayTimerTab()
         danger->setAccent("cadran/coral_line");
 
     // The week: edited here, saved together (+ or Save), as in the per-day editor.
-    week_editor->set_can_edit([this]() {
-        if (ui::refuse_read_only()) {
-            klog::info("tab", "play timer: edit refused (read-only)");
-            return false;
-        }
-        if (this->pt.valid) return true;
-        klog::warn("tab", "play timer: edit refused, the console's timer could not be read");
-        ui::notify("playguard/play_timer/perday/unavailable"_i18n);
-        return false;
-    });
+    week_editor->set_can_edit([this]() { return this->week.may_edit(); });
     week_editor->set_on_change([this](int day, uint16_t minutes) {
-        klog::debug("tab", "play timer: day {} edited {} -> {} min (65535 = none)", day, (int)this->pending[day], (int)minutes);
-        this->pending[day] = minutes;
+        this->week.set(day, minutes);
         this->rerender();
     });
-    week_editor->set_on_pick([this](int day) {
-        klog::debug("tab", "play timer: limit picker opened for day {} (now {})", day, (int)this->pending[day]);
-        pt_flow::pick_limit(aurore::getStr("playguard/play_timer/perday/pick_title", ui::day_name(day)), this->pending[day],
-                            [this, day](uint16_t minutes) {
-                                klog::debug("tab", "play timer: day {} picked {} -> {} min", day, (int)this->pending[day], (int)minutes);
-                                this->pending[day] = minutes;
-                                this->rerender();
-                            });
-    });
+    week_editor->set_on_pick([this](int day) { this->week.pick(day, [this]() { this->rerender(); }); });
     week_editor->set_on_copy([this](int day, bool weekend) {
-        klog::debug("tab", "play timer: day {} copied to the {} ({} min)", day, weekend ? "weekend" : "weekdays", (int)this->pending[day]);
-        for (int d = 0; d < 7; d++)
-            if ((d == 0 || d == 6) == weekend) this->pending[d] = this->pending[day];
+        this->week.copy(day, weekend);
         this->rerender();
     });
     week_editor->set_on_focus([this](int day) { this->show_played_key(day); });
@@ -157,12 +95,12 @@ PlayTimerTab::PlayTimerTab()
     }, true);
     save_button->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "play timer: Save pressed");
-        this->save();
+        this->week.save(this->refresher());
         return true;
     });
     discard_button->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "play timer: Discard pressed");
-        this->discard();
+        this->week.discard([this]() { this->rerender(); });
         return true;
     });
 
@@ -301,9 +239,7 @@ PlayTimerTab::PlayTimerTab()
 
 void PlayTimerTab::refresh()
 {
-    // The changes not saved yet stay over a new read, as in the per-day editor.
-    const bool keep = this->changes();
-    klog::verbose("tab", "play timer: refresh (unsaved changes kept {})", keep);
+    klog::verbose("tab", "play timer: refresh");
     perf::Timed timed("Play timer refresh");   // the diagnostic report's timings
     // The time of day, for every helper below (the state, the week chart,
     // the outside watch, the timer health), read once, as on Today.
@@ -319,7 +255,7 @@ void PlayTimerTab::refresh()
     const bool fw_ok    = this->pt.fw_supported;
     if (klog::enabled(session_log::DEBUG))   // the week is only formatted when the line is written
         klog::debug("tab", "play timer: console read (valid {}, firmware ok {}, enabled {}, limits {}, bedtime {})", this->pt.valid, fw_ok,
-                    this->pt.enabled, this->pt.valid ? week_minutes(this->pt.day_min) : std::string("n/a"), this->pt.bedtime_valid);
+                    this->pt.enabled, this->pt.valid ? week_words::minutes(this->pt.day_min) : std::string("n/a"), this->pt.bedtime_valid);
     const bool writable = fw_ok && !app::read_only();
 
     ui::set_visible(fw_note.getView(), !fw_ok);
@@ -373,18 +309,11 @@ void PlayTimerTab::refresh()
             ? date::hh_mm(this->pt.bedtime_reset_hour, this->pt.bedtime_reset_minute) : na);
     }
 
-    // While a weekly budget applies the console holds the week it lowered:
-    // the editor shows and saves the week the parent set (rules.json's).
+    this->week.read(this->pt);
     const week_budget_flow::Status budget = week_budget_flow::status(this->pt);
-    this->budget_on = budget.rules_on && budget.budget_min > 0;
-    klog::debug("tab", "play timer: weekly budget {} min (rules on {})", (int)budget.budget_min, budget.rules_on);
-    for (int d = 0; d < 7; d++)
-        this->base[d] = this->budget_on ? (budget.nominal[d] >= 1440 ? PT_DAY_NOLIMIT : budget.nominal[d]) : this->pt.day_min[d];
     ui::set_detail(week_budget, budget.budget_min > 0 ? ui::fmt_played(budget.budget_min) : "playguard/common/off"_i18n);
 
     this->list.sync();
-    if (this->pt.valid && !keep)
-        for (int d = 0; d < 7; d++) this->pending[d] = this->base[d];
     ui::set_visible(top.getView(), this->pt.fw_supported);
     if (!this->pt.fw_supported) cadran::set_pill("playguard/play_timer/fw_too_old_short"_i18n, "alert", cadran::Tone::WARN);
     else if (!this->pt.valid || !pt_configured(this->pt.block)) cadran::set_pill("playguard/cadran/pill/timer_none"_i18n, "timer");
@@ -393,64 +322,6 @@ void PlayTimerTab::refresh()
     this->rerender();
     if (this->play_listener < 0) this->play_listener = play_data::listen([this]() { this->show_played(); });
     this->show_played();
-}
-
-bool PlayTimerTab::changes() const
-{
-    if (!this->pt.valid) return false;
-    for (int d = 0; d < 7; d++)
-        if (this->pending[d] != this->base[d]) return true;
-    return false;
-}
-
-void PlayTimerTab::save()
-{
-    if (!this->pt.valid) {
-        klog::warn("tab", "play timer: save impossible, the console's timer could not be read");
-        ui::notify("playguard/play_timer/perday/unavailable"_i18n);
-        return;
-    }
-    if (!this->changes()) {
-        klog::debug("tab", "play timer: save with no change");
-        ui::notify("playguard/play_timer/perday/no_changes"_i18n);
-        return;
-    }
-    if (ui::refuse_read_only()) {
-        klog::info("tab", "play timer: save refused (read-only)");
-        return;
-    }
-    klog::info("tab", "play timer: week save asked [{}] -> [{}] (budget {})", week_minutes(this->base), week_minutes(this->pending), this->budget_on);
-    // As the per-day editor: no question unless the timer is counting down
-    // (then the one dialog explains the temporary unlock).
-    std::array<uint16_t, 7> snapshot;
-    for (int d = 0; d < 7; d++) snapshot[d] = this->pending[d];
-    // A weekly budget applies: the week is the nominal one, the console
-    // gets what the budget holds for it (action/week_budget_flow).
-    if (this->budget_on) {
-        week_budget_flow::save_week(this->pt, snapshot.data(), this->refresher());
-        return;
-    }
-    pt_flow::confirm_write("", "playguard/play_timer/confirm_set"_i18n, [this, snapshot](bool did_unlock) {
-        Result rc = pt_flow::write_days(snapshot.data(), "per_day");
-        if (R_FAILED(rc)) klog::error("tab", "play timer: week write failed, rc 0x{:x} (unlocked for it: {})", (unsigned)rc, did_unlock);
-        else klog::info("tab", "play timer: week written [{}] (unlocked for it: {})", week_minutes(snapshot.data()), did_unlock);
-        pt_flow::finish_write(rc, did_unlock, "playguard/play_timer/written_days"_i18n,
-                              "playguard/play_timer/write_err"_i18n, this->refresher());
-    }, snapshot.data(), false, "playguard/cadran/week/save_title"_i18n);
-}
-
-void PlayTimerTab::discard()
-{
-    if (!this->changes()) {
-        klog::debug("tab", "play timer: discard with nothing to discard");
-        ui::notify("playguard/play_timer/perday/nothing_to_discard"_i18n);
-        return;
-    }
-    ui::confirm("playguard/play_timer/perday/discard_body"_i18n, "playguard/play_timer/perday/discard_confirm"_i18n, [this]() {
-        klog::info("tab", "play timer: unsaved changes discarded [{}] -> [{}]", week_minutes(this->pending), week_minutes(this->base));
-        for (int d = 0; d < 7; d++) this->pending[d] = this->base[d];
-        this->rerender();
-    }, nullptr, true);
 }
 
 PlayTimerTab::~PlayTimerTab()
@@ -486,12 +357,12 @@ void PlayTimerTab::show_played_key(int day)
     // what the bars' fill is.
     // No day with a limit: nothing is filled, no key.
     bool limits = false;
-    for (int d = 0; d < 7; d++) limits = limits || this->pending[d] != PT_DAY_NOLIMIT;
+    for (int d = 0; d < 7; d++) limits = limits || this->week.pending()[d] != PT_DAY_NOLIMIT;
     ui::set_visible(played_key.getView(), this->played_ok && (limits || day >= 0));
     // A day played past its limit: its bar in coral, said by the key.
     bool over = false;
     for (int d = 0; d < 7; d++)
-        over = over || (this->pending[d] != PT_DAY_NOLIMIT && this->pending[d] > 0 && this->played_min[d] >= this->pending[d]);
+        over = over || (this->week.pending()[d] != PT_DAY_NOLIMIT && this->week.pending()[d] > 0 && this->played_min[d] >= this->week.pending()[d]);
     ui::set_visible(over_key.getView(), this->played_ok && over && day < 0);
     if (!this->played_ok) return;
     std::string text = "playguard/cadran/week/played_key"_i18n;
@@ -501,9 +372,9 @@ void PlayTimerTab::show_played_key(int day)
         const std::string name = CadranWeekView::last_week(day)
                                      ? aurore::getStr("playguard/cadran/week/last_week_day", ui::day_name(day))
                                      : ui::day_name(day);
-        text = this->pending[day] == PT_DAY_NOLIMIT
+        text = this->week.pending()[day] == PT_DAY_NOLIMIT
                    ? aurore::getStr("playguard/cadran/week/played_day_free", name, played)
-                   : aurore::getStr("playguard/cadran/week/played_day", name, played, ui::fmt_played(this->pending[day]));
+                   : aurore::getStr("playguard/cadran/week/played_day", name, played, ui::fmt_played(this->week.pending()[day]));
     }
     ui::set_text(played_text, text);
 }
@@ -512,36 +383,25 @@ void PlayTimerTab::rerender()
 {
     const PtState& timer = this->pt;
     cadran::kit::set_kicker(kicker, "playguard/play_timer/week_title"_i18n);
-    summary->setText(timer.valid ? summary_of(this->pending) : "cadran/common/unavailable"_i18n);
-    if (timer.valid) week_editor->show(this->pending, this->base);
+    summary->setText(timer.valid ? week_words::summary(this->week.pending()) : "cadran/common/unavailable"_i18n);
+    if (timer.valid) week_editor->show(this->week.pending(), this->week.saved());
 
     // The profile these limits are, else the one the console's are or how
     // many are saved.
-    const std::string profile = timer.valid ? profiles::match(this->pending) : "";
+    const std::string profile = timer.valid ? profiles::match(this->week.pending()) : "";
     const std::string current = timer.valid ? profiles::match(timer.day_min) : "";
     const size_t count = current.empty() ? profiles::count() : 0;
     const std::string saved = !current.empty() ? current
                               : count == 1 ? "playguard/play_timer/profiles_count_one"_i18n
                               : count ? aurore::getStr("playguard/play_timer/profiles_count", (int)count) : "";
     if (!profile.empty()) profile_name->setText(aurore::getStr("playguard/cadran/week/profile", profile));
-    else if (!saved.empty() && !this->changes()) profile_name->setText("playguard/play_timer/profiles"_i18n + " · " + saved);
+    else if (!saved.empty() && !this->week.changes()) profile_name->setText("playguard/play_timer/profiles"_i18n + " · " + saved);
     else profile_name->setText("playguard/play_timer/profiles"_i18n);
 
-    // The changes not saved yet: how many, the first one.
-    int changed = 0, first = -1;
-    for (int i = 0; i < 7; i++) {   // from the week's first day
-        const int d = week_start::day_at(i, ui::week_first());
-        if (timer.valid && this->pending[d] != this->base[d]) {
-            changed++;
-            if (first < 0) first = d;
-        }
-    }
+    const int changed = this->week.changed();
     klog::verbose("tab", "play timer: rerender, {} unsaved day(s), profile '{}'", changed, profile);
     if (changed) {
-        pending_text->setText((changed == 1 ? "playguard/play_timer/perday/unsaved_count_one"_i18n : aurore::getStr("playguard/play_timer/perday/unsaved_count", changed)) + " · " +
-                              aurore::getStr("playguard/cadran/week/first_change",
-                                           ui::day_short(first),
-                                           limit_text(this->base[first]), limit_text(this->pending[first])));
+        pending_text->setText(this->week.changes_text());
         pending_text->setThemeColor("textColor", "cadran/amber");
     } else {
         // A bonus planned raises its day for now: said, so that day's bar is
@@ -562,7 +422,7 @@ void PlayTimerTab::rerender()
     // + saves from anywhere on the tab while there is something to save.
     if (changed && !this->save_action) {
         this->save_action = this->registerAction("", aurore::BUTTON_START, [this](aurore::View*) {
-            this->save();
+            this->week.save(this->refresher());
             return true;
         });
     } else if (!changed && this->save_action) {

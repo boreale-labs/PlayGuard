@@ -14,6 +14,7 @@
 #include <aurore/cadran/view/cadran_digits.hpp>
 #include <aurore/cadran/view/cadran_icon.hpp>
 
+#include "action/week_edit.hpp"
 #include "tab/tab_base.hpp"
 #include "view/cadran_week.hpp"
 #include "view/pt_state_header.hpp"
@@ -31,21 +32,16 @@ class PlayTimerTab : public TabBase
   private:
     PtState pt = {};   // the state the last refresh read
     cadran::List list;
-    uint16_t     pending[7] = {};
-    uint16_t     base[7] = {};      // the week the editor compares with: the console's, or the nominal one while a weekly budget applies
-    bool         budget_on = false;
+    WeekEdit     week;              // its limits, the changes not saved yet
     aurore::ActionIdentifier save_action = 0;   // + while there is something to save
     int          play_listener = -1;            // play_data: the week's time played
     uint32_t     played_min[7] = {};            // its minutes, per weekday
     bool         played_ok = false;
 
     void remove_limit();
-    bool changes() const;
     void show_played();
     void show_played_key(int day);   // the focused day's figures, else the key
     void rerender();
-    void save();
-    void discard();
 
     AURORE_BIND(PtStateHeader,     state_header,    "pt_state_header");
     AURORE_BIND(aurore::Box,         top,             "pt_top");
