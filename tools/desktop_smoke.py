@@ -3950,9 +3950,10 @@ if SERVER_BACKUP:
     time.sleep(3)
     shot("20_nothing_to_change")
     key("Return")
-    # As the next start finds them, put back once this run is over.
+    # As the next start finds them, put back once this run is over; with the server's own list of accesses, from
+    # which disconnecting takes this one.
     signed = {}
-    for name in ("servers.json", "lantern.json", "backups.json"):
+    for name in ("servers.json", "lantern.json", "backups.json", "sim_lantern/state.json"):
         with open(os.path.join(data_dir, name), "rb") as f:
             signed[name] = f.read()
     key("Down", 2)             # Stop the backups
@@ -3971,6 +3972,7 @@ if SERVER_BACKUP:
     go_to("Lantern server", "Up")
     key("Return")
     time.sleep(1)
+    before_leaving = kept()
     go_to("Disconnect this server")
     shot("23_server")
     key("Return")
@@ -3982,6 +3984,10 @@ if SERVER_BACKUP:
     shot("25_disconnected")
     if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
         fail("the server is still there once disconnected")
+    if kept() != before_leaving:
+        fail("disconnecting changed the backups on the server: " + repr(kept()))
+    if json.load(open(os.path.join(shelf_dir, "state.json"), encoding="utf-8")).get("devices"):
+        fail("disconnecting did not withdraw the console's access")
     def next_starts():
         """The backup of the day: sent at the next start once a day has gone by and something changed, then
         refused by a server that takes no new ones, which the bell says."""
