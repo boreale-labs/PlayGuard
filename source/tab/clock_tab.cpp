@@ -121,7 +121,7 @@ ClockTab::ClockTab()
         this->refresh();
         return true;
     });
-    // Both clocks large, side by side, and the time servers' once measured.
+    // The console's time large and the time servers' beside it (show_server).
     if (aurore::Box* column = this->list.content()) {
         auto* row = new aurore::Box(aurore::Axis::ROW);
         row->setAlignItems(aurore::AlignItems::STRETCH);
@@ -141,7 +141,10 @@ ClockTab::ClockTab()
         row->addView(console);
 
         this->network_card = kit::top_card(true);
-        this->network_card->addView(kit::kicker("globe", "playguard/cadran/clock/network"_i18n));
+        this->network_head = kit::kicker("globe", "playguard/cadran/clock/network"_i18n);
+        this->network_card->addView(this->network_head);
+        this->single_head = kit::kicker("gamepad", "playguard/cadran/clock/console"_i18n);
+        this->network_card->addView(this->single_head);
         this->network_time = new CadranDigits();
         this->network_time->setFontSize(46);
         this->network_time->setMarginTop(10);
@@ -176,7 +179,6 @@ ClockTab::ClockTab()
         this->server_from->setSingleLine(true);
         this->server_from->setMarginTop(4);
         this->server_card->addView(this->server_from);
-        ui::set_visible(this->server_card, false);
         row->addView(this->server_card);
 
         // Under the section's title.
@@ -228,8 +230,11 @@ void ClockTab::refresh()
                       R_SUCCEEDED(s.network_rc) ? ui::time_text(s.network_time + ticked) : na,
                       clock_logic::network_state(R_SUCCEEDED(s.accuracy_rc), s.accuracy, offset), drift,
                       offset && clock_logic::drifted(*offset));
-    // The network clock as it ticks, put right by the gap: the three tick together.
-    this->show_server(offset && R_SUCCEEDED(s.network_rc) ? ui::time_text((uint64_t)((int64_t)(s.network_time + ticked) + *offset)) : std::string(), from);
+    // The network clock as it ticks, put right by the gap: they tick together.
+    const bool one = R_SUCCEEDED(s.user_rc) && R_SUCCEEDED(s.network_rc) && R_SUCCEEDED(s.automatic_rc) &&
+                     clock_logic::one_clock(s.automatic, s.user_time, s.network_time);
+    this->show_server(offset && R_SUCCEEDED(s.network_rc) ? ui::time_text((uint64_t)((int64_t)(s.network_time + ticked) + *offset)) : std::string(),
+                      from, one);
     ui::set_detail(autosync, ui::bool_text(R_SUCCEEDED(s.automatic_rc), s.automatic,
                                            "playguard/common/on"_i18n, "playguard/common/off"_i18n));
     this->autosync_off = R_SUCCEEDED(s.automatic_rc) && !s.automatic;
@@ -312,17 +317,23 @@ void ClockTab::show_clocks(const std::string& user_text, const std::string& netw
     this->network_card->setThemeColor("borderColor", bad ? "cadran/amber_line" : "cadran/line");
 }
 
-void ClockTab::show_server(const std::string& text, const std::string& from)
+void ClockTab::show_server(const std::string& text, const std::string& from, bool one)
 {
     if (!this->server_card) return;
-    const bool shown = !text.empty();
-    if (shown) {
-        this->server_time->setText(split_time(text).second);
-        this->server_from->setText(from);
-    }
+    const bool measured = !text.empty();
+    this->server_time->setText(measured ? split_time(text).second : "—");
+    this->server_time->setThemeColor("textColor", measured ? "cadran/text" : "cadran/text3");
+    this->server_from->setText(measured ? from : this->server);
+    // The console clock following the network clock is the same time twice: one card.
+    ui::set_visible(this->console_card, !one);
+    ui::set_visible(this->network_head, !one);
+    ui::set_visible(this->single_head, one);
+    if (one && !this->user_date->getFullText().empty())
+        cadran::kit::set_kicker(static_cast<aurore::Label*>(this->single_head->getChildren()[1]),
+                                "playguard/cadran/clock/console"_i18n + " · " + this->user_date->getFullText());
     // With three cards, the network clock keeps the room its longer lines need.
-    this->network_card->setGrow(shown ? 1.75f : 1.0f);
-    ui::set_visible(this->server_card, shown);
+    this->network_card->setGrow(measured && !one ? 1.75f : 1.0f);
+    ui::set_visible(this->server_card, measured || one);
 }
 
 void ClockTab::choose_region()

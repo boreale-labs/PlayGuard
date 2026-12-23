@@ -39,7 +39,9 @@ class ClockTab : public TabBase
     aurore::Label*  network_state = nullptr;
     aurore::Label*  network_drift = nullptr;   // how far from the time servers, when measured
     aurore::Rectangle* network_dot = nullptr;
-    aurore::Box*    console_card = nullptr;
+    aurore::Box*    console_card = nullptr;    // only when it is not the network clock's time
+    aurore::Box*    network_head = nullptr;    // the network card's title, "Network"
+    aurore::Box*    single_head = nullptr;     // or "Console" and the day, one card for both
     aurore::Box*    server_card = nullptr;     // the time servers' time, while a measurement holds
     CadranDigits* server_time = nullptr;
     aurore::Label*  server_from = nullptr;
@@ -79,9 +81,11 @@ class ClockTab : public TabBase
     void show_clocks(const std::string& user_text, const std::string& network_text,
                      clock_logic::NetworkState network_is, const std::string& drift, bool drifted);
 
-    // The time servers' time on the right (`text`, "" with no measurement: no
-    // card) and which ones say so.
-    void show_server(const std::string& text, const std::string& from);
+    // The time servers' time on the right (`text`, "" with no measurement) and
+    // which ones say so. `one` clock on the console: a card for it and one for
+    // the servers, there even before a measurement; else the console, network
+    // and, once measured, servers' cards.
+    void show_server(const std::string& text, const std::string& from, bool one);
 
     AURORE_BIND(aurore::DetailCell, autosync, "ck_auto");
     AURORE_BIND(aurore::DetailCell, zone,     "ck_zone");
