@@ -30,6 +30,7 @@ Le schermate mostrano il tema scuro, quello predefinito di PlayGuard (in inglese
 | Ⓨ | Notifiche, da qualsiasi scheda |
 | **−** | Lingua e tema, da qualsiasi scheda (nel piè di pagina, i primi a essere tolti quando i tasti propri di una schermata hanno bisogno di spazio) |
 | **+** | Salva i limiti per giorno (e la settimana modificata in *Tempo di gioco*) |
+| **ZL** | *Aiuto* su un'impostazione con un **?** accanto al nome |
 | **ZR** | *Annulla*, per qualche secondo dopo che una modifica è stata salvata |
 
 L'app è organizzata in schede, come le Impostazioni di sistema; ognuna ha la sua sezione qui sotto.
@@ -57,6 +58,7 @@ L'aspetto di PlayGuard si chiama Cadran: una barra di icone per le schede, una t
 - **Effetti visivi** (*Preferenze*): *Automatico: completi sulla TV* mantiene l'alone di sfondo e ogni movimento dell'interfaccia finché la console è nella base: le schermate e le loro righe che salgono al loro posto, l'anello che si disegna e scorre verso un nuovo valore, il battito dell'anello della schermata del bambino nei suoi ultimi minuti, le piccole risposte a una pressione. In mano (in modalità portatile o da tavolo, in carica o no) li toglie tutti, e rimettere la console nella base li fa tornare. *Sempre completi*, l'impostazione predefinita, li mantiene anche in mano. *Meno movimento* toglie ogni movimento decorativo, anche nella base, e mantiene l'alone: per chi si stanca con il movimento.
 - **Barra laterale** (*Preferenze*): *Automatico: aperta per scegliere una scheda*, l'impostazione predefinita, tiene la barra laterale ridotta alle sue icone finché una scheda ha il focus, così la scheda ha tutto lo spazio; tornando sulla barra (Ⓑ o ← da una scheda, o un tocco su un'icona), si apre sopra la scheda con i nomi, e si richiude appena si entra in una scheda (→, Ⓐ o un tocco sulla scheda). La scheda mantiene la sua larghezza in entrambi i casi: sotto non si sposta nulla. *Sempre aperta* tiene i nomi accanto alle icone, come prima; *Solo icone* tiene soltanto le icone, con le schede più larghe. A barra chiusa, il badge ambra di una scheda si sposta sull'angolo della sua icona.
 - **Registri** (*Preferenze*): *Apri il registro dell'app* apre il registro come un terminale (dell'agente o dell'app: ora, livello, modulo, testo; scorrere, filtrare per livello, modulo o ricerca, esportare). *Livello registrato* è Errore, Avviso, Info, Debug o Dettagliato (Debug e Dettagliato solo mentre la modalità sviluppatore è attiva): Errore e Avviso dicono cosa è fallito o è stato rifiutato, Info ogni modifica a un'impostazione, un profilo, un backup o un forwarder, Debug le decisioni (quali giochi sono stati controllati, quale file è stato tenuto o messo da parte), Dettagliato ogni lettura e scrittura; *Dimensione di un file di registro* e *File precedenti conservati* regolano la rotazione dei file di registro dell'app e dell'agente. *Rapporti da conservare ›* stabilisce quanti rapporti salvati, file di crash, registri di sessione e link dei rapporti inviati online vengono conservati, per numero, età o dimensione.
+- **Aiuto su un'impostazione:** un **?** accanto al nome di un'impostazione indica che c'è altro da leggere. **ZL** (*Aiuto* nel piè di pagina) o un tocco sul segno lo apre: cosa fa l'impostazione, cosa cambia in pratica, un consiglio e ciò che è bene sapere. Aprirlo non cambia nulla; ZL, Ⓑ o *OK* lo chiude. Le impostazioni il cui nome dice tutto non ne hanno.
 - **Annulla:** dopo che una modifica è stata salvata, **ZR** *Annulla* resta nel piè di pagina per qualche secondo: apre quella modifica nella cronologia delle modifiche, per rimettere il valore precedente. Una cronologia delle modifiche vuota lo dice in un riquadro.
 
 ## Notifiche — ciò che richiede la tua attenzione, da qualsiasi scheda
@@ -234,7 +236,7 @@ Con il testo più grande, Oggi sta ancora in una sola schermata: la riga sopra i
 
 - **Stesso limite ogni giorno:** un elenco rapido o una durata esatta (*Inserisci una durata…*: ↑/↓ di 15 min, di un'ora se tenuti premuti, Ⓛ/Ⓡ di 5 min).
 - **Settimana e weekend ›:** l'editor, che chiede il limite da lunedì a venerdì e poi quello del weekend.
-- **Tempo extra o basta giocare oggi ›** apre *Oggi*, dove si trovano entrambi. Una nota sotto dice cosa fa la console al limite. Mentre il filtro famiglia è sbloccato temporaneamente, il tempo di gioco *potrebbe* non essere contato: la questione è ancora aperta ([documentazione, in inglese](../parental-controls.md#still-open)).
+- **Tempo extra o basta giocare oggi ›** apre *Oggi*, dove si trovano entrambi. Cosa fa la console al limite è spiegato nell'aiuto di *Quando il tempo è scaduto*. Mentre il filtro famiglia è sbloccato temporaneamente, il tempo di gioco *potrebbe* non essere contato: la questione è ancora aperta ([documentazione, in inglese](../parental-controls.md#still-open)).
 - Ogni conferma elenca i giorni che cambiano, prima → dopo.
 
 ### Pause per gli occhi

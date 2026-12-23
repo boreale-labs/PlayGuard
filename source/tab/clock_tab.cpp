@@ -25,6 +25,7 @@
 #include "util/ntp_servers.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 using ntp_pick::host_icon;
@@ -56,9 +57,9 @@ ClockTab::ClockTab()
     : TabBase("xml/tab/clock.xml"), list(this, true)
 {
     namespace kit = cadran::kit;
-    why->setSingleLine(false);
+    dns_note->setSingleLine(false);
     // Nintendo's time server blocked here: the clock will not set itself.
-    if (nintendo_dns::time_blocked()) why->setText("playguard/clock/why"_i18n + "\n\n" + "playguard/clock/dns_note"_i18n);
+    ui::set_visible(dns_note.getView(), nintendo_dns::time_blocked());
     result->setSingleLine(false);
     result_title->setSingleLine(false);
     warning->setSingleLine(false);
@@ -68,6 +69,8 @@ ClockTab::ClockTab()
         config::get().clock_check = on;
         ui::save_config();
     });
+    setting_help::attach(measure_cell.getView(), "playguard/help/clock_measure");
+    setting_help::attach(check_at_start.getView(), "playguard/help/clock_start");
 
     this->server = ntp_pick::current_server();
     this->region_id = ntp::region_of(this->server);

@@ -26,10 +26,8 @@ class HistoryTab : public TabBase
     AURORE_BIND(aurore::DetailCell, backup_save,    "hs_backup_save");
     AURORE_BIND(aurore::DetailCell, backup_restore, "hs_backup_restore");
     AURORE_BIND(aurore::DetailCell, backup_keep,    "hs_backup_keep");
-    AURORE_BIND(aurore::Label,      backup_note,    "hs_backup_note");
     AURORE_BIND(aurore::DetailCell, full_save,      "hs_full_save");
     AURORE_BIND(aurore::DetailCell, full_restore,   "hs_full_restore");
-    AURORE_BIND(aurore::Label,      full_note,      "hs_full_note");
     AURORE_BIND(aurore::DetailCell, server,         "hs_server");
     AURORE_BIND(aurore::DetailCell, server_messages, "hs_server_messages");
     AURORE_BIND(aurore::DetailCell, server_backups, "hs_server_backups");

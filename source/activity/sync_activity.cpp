@@ -27,6 +27,7 @@
 
 #include "core/platform.h"
 #include "util/klog.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -85,7 +86,6 @@ void SyncActivity::onContentAvailable()
 {
     klog::debug("sync", "SyncActivity: opened");
     intro->setSingleLine(false);
-    note->setSingleLine(false);
     agent_note->setSingleLine(false);
     this->conf = sync_files::load();
     this->agent = sync_files::load_agent();
@@ -191,6 +191,11 @@ void SyncActivity::onContentAvailable()
         aurore::Application::pushActivity(new PublishedActivity());
         return true;
     });
+
+    // What each setting does, on ZL or a touch on its mark (boreale-kit's).
+    setting_help::attach(policy.getView(), "playguard/help/orders");
+    setting_help::attach(agent_versions.getView(), "playguard/help/agent_checks", "playguard/sync/section_agent"_i18n);
+    setting_help::attach(discovery.getView(), "playguard/help/discovery");
 
     status->registerClickAction([this](aurore::View*) {
         klog::debug("sync", "tap: status");
@@ -334,12 +339,10 @@ void SyncActivity::refresh()
     agent_versions->setOn(agent.check_versions, false);
     agent_clock->setOn(agent.check_clock, false);
     agent_ntp->setDetailText(ntp_pick::current_server());
-    agent_note->setText(sync_files::agent_written_by_newer() ? "playguard/sync/agent_newer"_i18n
-                                                            : "playguard/sync/agent_note"_i18n);
+    ui::set_visible(agent_note.getView(), sync_files::agent_written_by_newer());
     published->setDetailText(PublishedActivity::summary(conf));
     const std::string device = sync_flow::device_id();
     id->setDetailText(!device.empty() ? device : "playguard/sync/none"_i18n);
-    note->setText("playguard/sync/note"_i18n);
     this->refresh_status();
 }
 

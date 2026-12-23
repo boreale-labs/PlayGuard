@@ -18,6 +18,7 @@
 #include "util/config.hpp"
 #include "util/klog.hpp"
 #include "util/paths.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -199,6 +200,7 @@ PreferencesTab::PreferencesTab()
         config::get().start_child = on;
         ui::save_config();
     });
+    setting_help::attach(start_child, "playguard/help/start_child");
     // ... then the intro, the seasonal decor and the monthly support reminder (boreale-kit's).
     rows.add_reminders(column);
     rows.set_on_change(this->refresher());
@@ -247,14 +249,9 @@ PreferencesTab::PreferencesTab()
     logs_mb = detail(column, "pf_logs_mb", "playguard/tools/logs_keep_mb"_i18n, [this]() {
         pick_limit("playguard/tools/logs_keep_mb"_i18n, config::LOGS_KEEP_MB, config::get().logs_keep_mb, mb_text, this->refresher());
     });
-    auto* note = new aurore::Label();
-    note->setSingleLine(false);
-    note->setText("kit/log/note"_i18n + "\n\n" + aurore::getStr("playguard/tools/logs_note", paths::logs_dir()));
-    note->setFontSize(20);
-    note->setMarginTop(10);
-    note->setMarginBottom(6);
-    note->setThemeColor("textColor", "cadran/text3");
-    column->addView(note);
+    // Once for the journals, once for the reports: the first line of each.
+    setting_help::attach(log_level, "kit/setting_help/log", "kit/log/title"_i18n);
+    setting_help::attach(logs_keep, "playguard/help/reports", "", paths::logs_dir());
 
     std::vector<std::pair<const char*, const char*>> tiles;
     for (const auto& i : prefs_rows::TILES) tiles.emplace_back(i.id, i.icon);

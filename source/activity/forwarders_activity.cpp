@@ -29,6 +29,7 @@
 #include "util/perf.hpp"
 #include "view/game_cell.hpp"
 #include "util/klog.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 using forwarders_logic::Row;
@@ -122,10 +123,8 @@ aurore::Box* legend(const std::vector<std::string>& used)
 void ForwardersActivity::onContentAvailable()
 {
     klog::debug("forwarders", "ForwardersActivity: opened");
-    note->setSingleLine(false);
     warning->setSingleLine(false);
     cadran::kit::empty_around(empty, "home");
-    game_note->setSingleLine(false);
     self_cell->registerClickAction([this](aurore::View*) {
         klog::debug("forwarders", "tap: self_cell");
         if (const Row* own = forwarders_logic::self_row(this->list_rows)) {
@@ -146,7 +145,6 @@ void ForwardersActivity::onContentAvailable()
         return true;
     });
     ui::show_writable(other, !app::read_only());
-    lock_note->setSingleLine(false);
     lock_cell->registerClickAction([this](aurore::View*) {
         klog::debug("forwarders", "tap: lock_cell");
         std::weak_ptr<bool> weak = this->alive;
@@ -204,6 +202,12 @@ void ForwardersActivity::onContentAvailable()
     cadran::List(this->getContentView(), true)
         .apply({ { "fw_self", "home" }, { "fw_other", "plus" }, { "fw_reinstall", "refresh" }, { "fw_lock", "lock" },
                  { "fw_protect_all", "shield" }, { "fw_pause", "timer" }, { "fw_wait", "bolt" }, { "fw_week", "calendar" }, { "fw_lock_check", "eye" } });
+    // What each line does, on ZL or a touch on its mark (boreale-kit's).
+    setting_help::attach(self_cell.getView(), "playguard/help/forwarder", "playguard/forwarders/open"_i18n);
+    setting_help::attach(other.getView(), "playguard/help/forwarder", "playguard/forwarders/open"_i18n);
+    setting_help::attach(lock_cell.getView(), "playguard/help/homebrew_menu");
+    setting_help::attach(pause_cell.getView(), "playguard/help/refused_pins");
+    setting_help::attach(wait_cell.getView(), "playguard/help/opening_screen");
     // Without the forwarders' program (a build from elsewhere), nothing can
     // be added: said instead of the two lines.
     if (!forwarder_flow::loader_present()) {
@@ -213,7 +217,6 @@ void ForwardersActivity::onContentAvailable()
         ui::set_visible(other.getView(), false);
         ui::set_visible(lock_header.getView(), false);
         ui::set_visible(lock_cell.getView(), false);
-        ui::set_visible(lock_note.getView(), false);
         ui::set_visible(reinstall.getView(), false);
         ui::set_visible(protect_all.getView(), false);
         ui::set_visible(lock_check.getView(), false);

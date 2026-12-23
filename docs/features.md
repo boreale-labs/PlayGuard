@@ -29,6 +29,7 @@ The screenshots show the dark theme, PlayGuard's default.
 | Ⓨ | Notifications, from any tab |
 | **−** | Language and theme, from any tab (in the footer, left out first when a screen's own keys need the room) |
 | **+** | Saves per-day limits (and the week edited on *Play timer*) |
+| **ZL** | *Help* on a setting with a **?** beside its name |
 | **ZR** | *Undo*, for a few seconds after a change is saved |
 
 The app is organised in tabs, like System Settings; each has its section below.
@@ -56,6 +57,7 @@ PlayGuard's look is called Cadran: an icon rail for the tabs, a navy or cool-whi
 - **Visual effects** (*Preferences*): *Automatic: full on the TV* keeps the background glow and every movement of the look while the console is on its dock: the screens and their lines rising into place, the ring drawing itself and sweeping to a new value, the beat of the child screen's ring in its last minutes, the small answers to a press. In hand (handheld or on its stand, charging or not) it leaves all of them out, and docking the console brings them back. *Always full*, the default, keeps them in hand too. *Reduced motion* leaves out every movement for show, on the dock too, and keeps the glow: for whom motion tires.
 - **Sidebar** (*Preferences*): *Automatic: open to choose a tab*, the default, keeps the sidebar on its icons while a tab has the focus, so the tab has the room; back on the sidebar (Ⓑ or ← from a tab, or a touch on an icon), it opens over the tab with the names, and folds again once a tab is entered (→, Ⓐ or a touch on the tab). The tab keeps its width either way: nothing moves under it. *Always open* keeps the names beside the icons, as before; *Icons only* keeps the icons alone, the tabs wider. Folded, a tab's amber badge sits on its icon's corner.
 - **Logs** (*Preferences*): *Open the app's journal* shows the journal as a terminal (the agent's or the app's: time, level, module, text; scroll, filter by level, module or search, export). *Level recorded* is Error, Warning, Info, Debug or Verbose (Debug and Verbose only while developer mode is on): Error and Warning say what failed or was refused, Info each change made to a setting, a profile, a backup or a forwarder, Debug the decisions (which games were checked, which file was kept or put aside), Verbose each read and write; *Size of a file* and *Files kept* set the rotation of the app's and the agent's journal files. *Reports kept ›* sets how many saved reports, crash files, session logs and links of reports sent online are kept, by number, age or size.
+- **Help on a setting:** a **?** beside the name of a setting says that there is more to read. **ZL** (*Help* in the footer) or a touch on the mark opens it: what the setting does, what it changes in practice, an advice and what to know. Nothing is changed by opening it; ZL, Ⓑ or *OK* closes it. The settings whose name says it all have none.
 - **Undo:** after a change is saved, **ZR** *Undo* stays in the footer for a few seconds: it opens that change in the change history, to put the previous value back. An empty change history says so in a card.
 
 ## Notifications — what needs you, from any tab
@@ -233,7 +235,7 @@ In larger text, Today still fits on one screen: the line above the headline says
 
 - **Same limit every day:** a quick list or an exact duration (*Enter a duration…*: ↑/↓ by 15 min, by the hour once held, Ⓛ/Ⓡ by 5 min).
 - **Weekdays and weekend ›:** the editor, asking for Monday–Friday then for the weekend.
-- **Extra time or no more play today ›** opens *Today*, where both are. A note under it says what the console does at the limit. While parental controls are temporarily unlocked, play time *may* not be counted: that is still open ([docs](parental-controls.md#still-open)).
+- **Extra time or no more play today ›** opens *Today*, where both are. What the console does at the limit is in the help of *When the time is up*. While parental controls are temporarily unlocked, play time *may* not be counted: that is still open ([docs](parental-controls.md#still-open)).
 - Every confirmation lists the days that change, before → after.
 
 ### Eye-care pauses

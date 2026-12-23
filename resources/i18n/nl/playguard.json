@@ -230,7 +230,6 @@
         "section_reliability": "Betrouwbaarheid",
         "section_bedtime": "Bedtijd",
         "bedtime_reset": "Weer spelen vanaf",
-        "bedtime_note": "Voor elke dag, of per dag van de week. Op bedtijd toont de console het alarm, en onderbreekt hij misschien ook de software (zie \"Als de tijd om is\"), totdat er weer gespeeld mag worden. PlayGuard controleert of de console de nieuwe tijd meldt, en zet anders de vorige instellingen terug.",
         "bedtime_title": "Bedtijdalarm, elke dag",
         "bedtime_end_title": "Weer spelen vanaf (elke dag)",
         "bedtime_summary": "{}, weer spelen vanaf {}",
@@ -244,7 +243,6 @@
         "bedtime_end_needs_alarm": "Zet eerst het bedtijdalarm aan.",
         "section_advanced": "Geavanceerd",
         "section_extra": "Extra tijd",
-        "advanced_note": "Toont de acties hieronder en laat back-ups en de geschiedenis ook dit alarm terugzetten. Ze gebruiken de debugopdrachten van de console.",
         "alarm": "Alarm \"Tijd is om\"",
         "alarm_on_body": "Alarm \"Tijd is om\" weer inschakelen?\n\nAls de speeltijdlimiet is bereikt, toont de console het alarm weer, zoals standaard.",
         "alarm_on_confirm": "Inschakelen",
@@ -303,7 +301,6 @@
         "removed": "Speeltijdlimiet verwijderd.",
         "remove_err": "Kan de speeltijdlimiet niet verwijderen",
         "not_counting": "De console telt op dit moment geen speeltijd. Waarschijnlijke oorzaken: de klok is teruggezet (later telt hij weer), de netwerkklok is nooit ingesteld (Speeltijdtimer › Netwerkklok), of er is net een limiet geschreven (start een game voor een minuut en kijk dan opnieuw).",
-        "limit_note": "Bij de limiet toont de console \"Tijd is om\" en onderbreekt hij daarna de game of waarschuwt hij alleen, volgens \"Als de tijd om is\".",
         "unsaved": "Niet-opgeslagen voortgang kan verloren gaan: laat het kind eerst opslaan.",
         "profile_already": "Het profiel ‘{}’ is al toegepast.",
         "bedtime_by_day": "Per dag",
@@ -317,7 +314,6 @@
     },
     "week_budget": {
         "title": "Weeklimiet",
-        "intro": "Een speeltijdbudget voor de hele week, naast de limiet van elke dag: bijvoorbeeld hooguit 1 uur per dag en 5 uur in de week. De dagen zijn vrij te kiezen; geen van beide limieten wordt overschreden.",
         "budget": "Speeltijd van de week",
         "pick": "Weeklimiet",
         "status_off": "Geen weeklimiet: elke dag houdt zijn eigen limiet.",
@@ -325,7 +321,6 @@
         "left": "Nog {} deze week",
         "none_left": "Geen speeltijd meer deze week (tot {})",
         "lowered_day": "{}: {} in plaats van {} (begrensd door de weeklimiet)",
-        "note": "De console bewaart maar één limiet per dag. De achtergrondagent verlaagt de limiet van de dag zodat het budget van de week klopt, en PlayGuard toont dat hier; zonder de agent blijven de nu ingestelde limieten zoals ze zijn. Extra tijd die vandaag is gegeven telt mee in de week. Bij \"Alleen waarschuwen\" waarschuwt de weeklimiet alleen, net als die van de dag. De app Nintendo Switch Ouderlijk toezicht ziet de limiet van de dag veranderen.",
         "apply": "Weeklimiet toepassen",
         "remove": "Weeklimiet verwijderen",
         "apply_week": "Week opslaan",
@@ -548,7 +543,6 @@
         "blocked_title": "{} classificeert ze boven {}",
         "blocked_none": "{}: geen geïnstalleerde game is boven {} geclassificeerd.",
         "blocked_no_age": "Dit niveau beperkt games niet op leeftijd.",
-        "blocked_note": "Uit de laatste controle van de geïnstalleerde games. Een game die de classificatie-instantie niet classificeert, telt niet mee, en ook de uitzonderingen in de app niet.",
         "section_level_settings": "Instellingen van dit niveau",
         "to_custom": "Het beperkingsniveau wordt \"Aangepast\", uitgaande van de instellingen van \"{}\" met deze wijziging:"
     },
@@ -556,7 +550,6 @@
         "section_now": "Klokken",
         "auto": "Klok synchroniseren via internet",
         "zone": "Tijdzone",
-        "why": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
         "section_server": "Tijdserver",
         "custom": "Een servernaam invoeren…",
         "custom_header": "Naam of IP-adres van de NTP-server",
@@ -698,7 +691,6 @@
     "console_lock": {
         "section": "Alle games blokkeren",
         "title": "Alle games blokkeren",
-        "note_off": "Zet de limiet van elke dag op 0, zodat de pincode nodig is om een game te starten: een lichte vergrendeling, zonder leeftijds- of communicatiebeperkingen in te schakelen. Hiermee wordt het starten van games geblokkeerd, niet het HOME-menu of de systeeminstellingen. Vereist een pincode op de console.",
         "note_on": "De limiet van elke dag is 0: de pincode is nodig om te spelen. Uitschakelen zet de vorige limieten terug.",
         "needs_pin": "Stel eerst een pincode voor ouderlijk toezicht in: zonder pincode houdt niets het starten van een game tegen.",
         "on_body": "Alle games blokkeren? De speeltijdlimiet van elke dag wordt 0, zodat de pincode nodig is om een game te starten. De huidige limieten worden bewaard en komen terug als u dit uitschakelt.",
@@ -755,7 +747,6 @@
         "backup_keep_all": "Alle",
         "backup_keep_n": "De {} nieuwste",
         "backup_count": "{} op de SD-kaart",
-        "backup_note": "Slaat het beperkingsniveau, de aangepaste instellingen, de VR-modus en de dagelijkse speeltijdlimieten op de SD-kaart op; de pincode wordt niet opgeslagen. Map: {}",
         "logs_keep": "Bewaarde rapporten",
         "logs_keep_all": "Alle",
         "logs_keep_n": "De {} nieuwste",
@@ -763,7 +754,6 @@
         "logs_days_never": "Nooit",
         "logs_days_n": "{} dagen",
         "logs_keep_mb": "Ruimte voor rapporten",
-        "logs_note": "Geldt voor de diagnoserapporten, de crashbestanden, de sessielogs en de links van de online verstuurde rapporten in {}, elk apart, bij het starten en wanneer een limiet verandert. Het nieuwste blijft altijd staan.",
         "start_tab": "Starttabblad",
         "advanced": "Geavanceerde speeltijdacties tonen",
         "section_console": "Console",
@@ -1008,7 +998,6 @@
     },
     "forwarders": {
         "open": "Forwarders",
-        "intro": "Een forwarder zet een homebrew met zijn pictogram en naam in het HOME-menu: daarna start hij van daaruit als een game. Zijn .nro blijft waar hij op de SD-kaart staat.",
         "patches_missing": "De console start een forwarder alleen met handtekeningpatches (sys-patch), en op deze SD-kaart zijn er geen gevonden: zie Console › Gamepatches.",
         "patches_unknown": "De console start een forwarder alleen met handtekeningpatches. sys-patch is geïnstalleerd, maar het logboek zegt niet dat het deze opstart heeft gepatcht: zie Console › Gamepatches.",
         "no_loader": "Deze build van PlayGuard bevat het programma van de forwarders niet: installeer een uitgebrachte versie om er een toe te voegen.",
@@ -1016,7 +1005,6 @@
         "none": "Nog geen forwarder in het HOME-menu.",
         "section_add": "Toevoegen aan het HOME-menu",
         "other": "Andere homebrew",
-        "game_note": "Gestart via zijn pictogram draait een homebrew als een game: de speeltijdtimer telt hem mee en onderbreekt hem zoals elke game zodra de tijd om is. PlayGuard blijft bij de hand in het homebrewmenu.",
         "state_ready": "In het HOME-menu",
         "state_nro_missing": "Zijn .nro is weg",
         "state_not_installed": "Niet meer in het HOME-menu",
@@ -1091,7 +1079,7 @@
         "preview_note": "Zoals het HOME-menu het zal tonen",
         "no_menu": "Geen homebrewmenu op de SD-kaart: zet eerst sphaira (of hbmenu) in /switch en probeer het opnieuw.",
         "put_back": "{} is terug",
-        "help": "Hulp",
+        "help": "Handleiding",
         "help_body": "Wat dit scherm doet, in de handleiding:",
         "fix_delete": "{} verwijderen",
         "fix_protect": "{} beveiligen met de pincode",
@@ -1254,7 +1242,6 @@
     "hbmenu": {
         "section": "Homebrewmenu",
         "cell": "Homebrewmenu vergrendelen",
-        "note": "Vergrendeld openen het album en een game die met ingedrukte R start het homebrewmenu niet meer: elke homebrew start via zijn forwarder in het HOME-menu, die om de pincode kan vragen. Nodig zijn de forwarder van PlayGuard en een met de pincode beveiligd menu (sphaira of hbmenu): jouw weg naar elke homebrew.",
         "state_locked": "Vergrendeld",
         "state_open": "Open",
         "need_pin": "een pincode voor ouderlijk toezicht op de console (Beveiliging › Pincode instellen of wijzigen)",
@@ -1410,7 +1397,6 @@
         "section": "Volledige back-up",
         "save": "Alles in één bestand opslaan",
         "restore": "Terugzetten uit een bestand…",
-        "note": "Eén bestand, om ook ergens anders te bewaren: de instellingen van PlayGuard, het ouderlijk toezicht, de speelgeschiedenis van elk account, de homebrews en wie ze speelt, de gekozen namen en afbeeldingen, de profielen. Niet erin: de pincode, de servers en de tokens van Home Assistant en Lantern. Map: {}",
         "saving": "Alles wordt opgeslagen…",
         "saved": "Alles opgeslagen: {}",
         "save_err": "De volledige back-up is niet gelukt",
@@ -1723,9 +1709,7 @@
         "agent_versions": "Zoeken naar nieuwe versies (Atmosphère, hekate, firmware…)",
         "agent_clock": "De klok eenmaal per dag vergelijken met een tijdserver",
         "agent_ntp": "Tijdserver",
-        "agent_note": "De agent voert deze controles zelf uit, ook als PlayGuard gesloten is, en leest dit bestand opnieuw als het verandert. Beide staan standaard aan. De klok wordt alleen vergeleken, nooit ingesteld.",
         "agent_newer": "agent.conf is geschreven door een nieuwere versie: ongewijzigd getoond, hier niet aangepast.",
-        "note": "Een opdracht wordt uitgevoerd als een wijziging die hier is gemaakt: de alleen-lezenmodus, het ontgrendelen voor de speeltijdtimer en de wijzigingsgeschiedenis gelden. Ouderlijk toezicht wissen, de smartphone-app ontkoppelen en alles met de pincode zijn via de verbinding nooit mogelijk. Het wachtwoord wordt als platte tekst op de SD-kaart opgeslagen.",
         "no_random": "De console gaf geen willekeurig getal voor de id. Probeer het opnieuw.",
         "save_err": "De instellingen konden niet worden opgeslagen",
         "state_off": "Uit",
@@ -2203,7 +2187,6 @@
     },
     "breaks": {
         "title": "Oogpauzes",
-        "note": "Na zoveel speeltijd achter elkaar toont de console haar bericht dat de tijd om is, als herinnering om te rusten. Het spel gaat door. Een pauze is een tijd zonder spelen die minstens zo lang duurt als de duur hieronder: het HOME-menu, slaapstand en een uitgeschakelde console tellen mee.",
         "interval": "Herinner me na",
         "pause": "Een pauze duurt minstens",
         "other": "Anders…",
@@ -2237,5 +2220,111 @@
         "forget_ask": "{} loskoppelen?\n\nPlayGuard stuurt er niets meer naartoe. De toegang van deze console wordt daar ingetrokken en wat ze deelde, wordt gewist; totalen zonder namen kunnen blijven. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",
         "save_failed": "De server kon niet worden opgeslagen",
         "what": "speelgeschiedenis, limieten en instellingen"
+    },
+    "help": {
+        "advanced": {
+            "what": "Toont de acties hieronder en laat back-ups en de geschiedenis ook dit alarm terugzetten. Ze gebruiken de debugopdrachten van de console."
+        },
+        "age": {
+            "what": "Software met een hogere leeftijdsclassificatie vraagt om de pincode voordat die start.",
+            "practice": "Het is de leeftijd die de instantie onder \"Classificatie-instantie\" aan elk spel geeft. Bij een kant-en-klaar niveau maakt een wijziging het niveau \"Aangepast\"."
+        },
+        "agent_checks": {
+            "what": "De agent voert deze controles zelf uit, ook als PlayGuard gesloten is, en leest dit bestand opnieuw als het verandert. Beide staan standaard aan. De klok wordt alleen vergeleken, nooit ingesteld."
+        },
+        "auto_relock": {
+            "what": "Voor sommige wijzigingen moet het ouderlijk toezicht even worden ontgrendeld. PlayGuard ontgrendelt het, voert de wijziging door en schakelt het meteen weer in.",
+            "practice": "Uitgeschakeld vraagt PlayGuard na elk van deze wijzigingen of het weer aan moet. Tot dan kan er zonder limiet worden gespeeld.",
+            "advice": "Laat het aan, behalve als je meerdere wijzigingen achter elkaar doet."
+        },
+        "bedtime": {
+            "what": "Voor elke dag, of per dag van de week. Op bedtijd toont de console het alarm, en onderbreekt hij misschien ook de software (zie \"Als de tijd om is\"), totdat er weer gespeeld mag worden. PlayGuard controleert of de console de nieuwe tijd meldt, en zet anders de vorige instellingen terug."
+        },
+        "blocked_games": {
+            "what": "Uit de laatste controle van de geïnstalleerde games. Een game die de classificatie-instantie niet classificeert, telt niet mee, en ook de uitzonderingen in de app niet."
+        },
+        "breaks": {
+            "what": "Na de gekozen speeltijd achter elkaar toont de console haar bericht dat de tijd om is, als herinnering om te rusten. Het spel gaat door. Een pauze is een tijd zonder spelen die minstens zo lang duurt als de ingestelde duur: het HOME-menu, slaapstand en een uitgeschakelde console tellen mee.",
+            "advice": "Bijvoorbeeld twee uur per dag in vier blokken van 30 minuten, met 5 minuten ertussen.",
+            "limits": "Vereist \"Alleen waarschuwen\" als de tijd om is, het ingeschakelde alarm \"Tijd is om\" en de Boréale-agent. De app Nintendo Switch Ouderlijk toezicht ziet de limiet bij elk blok veranderen."
+        },
+        "communication": {
+            "what": "Beperkt de berichten, bijnamen en afbeeldingen die met andere spelers worden uitgewisseld in spellen die dat bieden. Elk spel past het op zijn eigen manier toe."
+        },
+        "console_lock": {
+            "what": "Zet de limiet van elke dag op 0, zodat de pincode nodig is om een game te starten: een lichte vergrendeling, zonder leeftijds- of communicatiebeperkingen in te schakelen. Hiermee wordt het starten van games geblokkeerd, niet het HOME-menu of de systeeminstellingen. Vereist een pincode op de console."
+        },
+        "discovery": {
+            "what": "De console meldt zichzelf bij Home Assistant, dat het apparaat en de entiteiten aanmaakt zonder dat je iets hoeft te schrijven.",
+            "advice": "Laat het aan. Zet het alleen uit als je de entiteiten zelf in Home Assistant opgeeft."
+        },
+        "extra_auto": {
+            "what": "\"Vandaag niet meer spelen\" zet de limiet van die dag op 0. Staat dit aan, dan zet PlayGuard de gewone limiet vanzelf terug; anders vraagt het eerst.",
+            "limits": "Dat gebeurt als PlayGuard weer wordt geopend, vanaf de volgende dag. Tot dan houdt de console de limiet van die dag. Na extra tijd komt de gewone limiet altijd zonder vraag terug."
+        },
+        "forwarder": {
+            "what": "Een forwarder zet een homebrew met zijn pictogram en naam in het HOME-menu: daarna start hij van daaruit als een game. Zijn .nro blijft waar hij op de SD-kaart staat.",
+            "practice": "Gestart via zijn pictogram draait een homebrew als een game: de speeltijdtimer telt hem mee en onderbreekt hem zoals elke game zodra de tijd om is. PlayGuard blijft bij de hand in het homebrewmenu."
+        },
+        "full_backup": {
+            "what": "Eén bestand, om ook ergens anders te bewaren: de instellingen van PlayGuard, het ouderlijk toezicht, de speelgeschiedenis van elk account, de homebrews en wie ze speelt, de gekozen namen en afbeeldingen, de profielen. Niet erin: de pincode, de servers en de tokens van Home Assistant en Lantern. Map: {}"
+        },
+        "homebrew_menu": {
+            "what": "Vergrendeld openen het album en een game die met ingedrukte R start het homebrewmenu niet meer: elke homebrew start via zijn forwarder in het HOME-menu, die om de pincode kan vragen. Nodig zijn de forwarder van PlayGuard en een met de pincode beveiligd menu (sphaira of hbmenu): jouw weg naar elke homebrew."
+        },
+        "opening_screen": {
+            "what": "Het beeld dat een beschermde homebrew toont bij het starten vanuit het HOME-menu, vlak voor het pincodescherm.",
+            "practice": "Alleen de duur van het beeld verandert, niet de bescherming. Met A of B sla je het over. Uitgeschakeld komt het pincodescherm meteen."
+        },
+        "orders": {
+            "what": "Wat de console doet met een opdracht van Home Assistant: een nieuwe limiet, extra tijd, een beperking…",
+            "practice": "\"Vragen op de console\": de opdracht wacht tot iemand die op de console accepteert. \"Meteen uitvoeren\": geen vraag en geen pincode. \"Weigeren (alleen publiceren)\": Home Assistant kijkt alleen mee.",
+            "limits": "Een opdracht wordt uitgevoerd als een wijziging die hier is gemaakt: de alleen-lezenmodus, het ontgrendelen voor de speeltijdtimer en de wijzigingsgeschiedenis gelden. Ouderlijk toezicht wissen, de smartphone-app ontkoppelen en alles met de pincode zijn via de verbinding nooit mogelijk. Het wachtwoord wordt als platte tekst op de SD-kaart opgeslagen."
+        },
+        "pin_pauses": {
+            "what": "Na het invoeren van de pincode is het ouderlijk toezicht gepauzeerd zolang je in PlayGuard bent. Zo telt jouw tijd hier niet als speeltijd van het kind.",
+            "practice": "Het gaat weer aan zodra je PlayGuard verlaat (HOME-menu, slaapstand, afsluiten) en zolang het kindscherm of het vergrendelscherm te zien is.",
+            "limits": "Niet als PlayGuard vanuit het album is geopend, en niet in de alleen-lezenmodus."
+        },
+        "rating_org": {
+            "what": "De instantie waarvan de console de classificaties vergelijkt met de gekozen leeftijd. Hetzelfde spel kan per instantie een andere leeftijd hebben.",
+            "advice": "Neem die van je eigen land: de lijst zegt waar elke instantie geldt."
+        },
+        "refused_pins": {
+            "what": "Na meerdere weigeringen achter elkaar vraagt een beschermde homebrew een tijdje niet meer om de pincode, zodat die niet door proberen te vinden is.",
+            "practice": "Het pincodescherm sluiten telt als een weigering. De meldingen zeggen welke homebrew gepauzeerd is, en met de pincode hef je de pauze op."
+        },
+        "reports": {
+            "what": "Geldt voor de diagnoserapporten, de crashbestanden, de sessielogs en de links van de online verstuurde rapporten in {}, elk apart, bij het starten en wanneer een limiet verandert. Het nieuwste blijft altijd staan."
+        },
+        "settings_backup": {
+            "what": "Slaat het beperkingsniveau, de aangepaste instellingen, de VR-modus en de dagelijkse speeltijdlimieten op de SD-kaart op; de pincode wordt niet opgeslagen. Map: {}"
+        },
+        "start_child": {
+            "what": "PlayGuard opent op het scherm van het kind: de tijd die vandaag over is, en niets om te wijzigen.",
+            "practice": "Met A open je de schermen van de ouder, na het invoeren van de pincode. De controles bij het starten wachten tot je binnen bent."
+        },
+        "time_up": {
+            "what": "Wat de console doet zodra de daglimiet of de bedtijd is bereikt.",
+            "practice": "\"Software onderbreken\" stopt het spel waar het is: niet-opgeslagen voortgang kan verloren gaan. \"Alleen waarschuwen\" toont het bericht en het spel gaat door.",
+            "advice": "\"Software onderbreken\" voor een limiet die echt geldt. \"Alleen waarschuwen\" voor een kind dat uit zichzelf stopt, en voor de oogpauzes, die dit nodig hebben."
+        },
+        "vr": {
+            "what": "De 3D-weergave die sommige spellen bieden met een bril die je voor je ogen houdt.",
+            "advice": "Nintendo raadt de VR-modus af voor kinderen van 6 jaar en jonger."
+        },
+        "week_budget": {
+            "what": "Een speeltijdbudget voor de hele week, naast de limiet van elke dag: bijvoorbeeld hooguit 1 uur per dag en 5 uur in de week. De dagen zijn vrij te kiezen; geen van beide limieten wordt overschreden.",
+            "limits": "De console bewaart maar één limiet per dag. De achtergrondagent verlaagt de limiet van de dag zodat het budget van de week klopt, en PlayGuard toont dat hier; zonder de agent blijven de nu ingestelde limieten zoals ze zijn. Extra tijd die vandaag is gegeven telt mee in de week. Bij \"Alleen waarschuwen\" waarschuwt de weeklimiet alleen, net als die van de dag. De app Nintendo Switch Ouderlijk toezicht ziet de limiet van de dag veranderen."
+        },
+        "clock_measure": {
+            "what": "Vraagt de gekozen server en twee andere hoe laat het is en toont hoeveel de netwerkklok afwijkt. Er wordt niets gewijzigd: de klok instellen komt daarna, na bevestiging.",
+            "practice": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
+            "limits": "De klok wijzigen zet de speeltijd van vandaag terug op nul: de hele daglimiet is weer beschikbaar."
+        },
+        "clock_start": {
+            "what": "Bij het openen vergelijkt PlayGuard de netwerkklok met een tijdserver. Het meldt alleen: de klok wordt nooit vanzelf ingesteld.",
+            "practice": "Vanaf 5 seconden verschil verschijnt er een melding in de lijst; vanaf een minuut ook een bericht bij het opstarten. Zonder internet wordt er niets gemeld."
+        }
     }
 }

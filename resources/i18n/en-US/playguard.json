@@ -230,7 +230,6 @@
         "section_reliability": "Reliability",
         "section_bedtime": "Bedtime",
         "bedtime_reset": "Play allowed again at",
-        "bedtime_note": "Every day, or by day of the week. At bedtime the console shows the alarm, and may also suspend the software (see \"When the time is up\"), until play is allowed again. PlayGuard checks that the console reports the new time, and puts the previous settings back if it does not.",
         "bedtime_title": "Bedtime alarm, every day",
         "bedtime_end_title": "Play allowed again at (every day)",
         "bedtime_summary": "{}, play allowed again at {}",
@@ -244,7 +243,6 @@
         "bedtime_end_needs_alarm": "Turn on the bedtime alarm first.",
         "section_advanced": "Advanced",
         "section_extra": "Extra time",
-        "advanced_note": "Shows the actions below, and lets backups and the history put this alarm back too. They use the console's debug commands.",
         "alarm": "\"Time's up\" alarm",
         "alarm_on_body": "Turn the \"Time's up\" alarm back on?\n\nWhen the play-time limit is reached, the console will show the alarm again, as it does by default.",
         "alarm_on_confirm": "Turn on",
@@ -303,7 +301,6 @@
         "removed": "Play-time limit removed.",
         "remove_err": "Could not remove the play-time limit",
         "not_counting": "The console is not counting play time right now. Likely causes: the clock was set back (it counts again later), the network clock was never set (Play timer › Network clock), or a limit was just written (start a game for a minute, then check).",
-        "limit_note": "At the limit the console shows \"Time's up\", then suspends the game or only warns, as set in \"When the time is up\".",
         "unsaved": "Unsaved progress may be lost: let the child save first.",
         "profile_already": "The profile \"{}\" is already in place.",
         "bedtime_by_day": "By day",
@@ -317,7 +314,6 @@
     },
     "week_budget": {
         "title": "Weekly limit",
-        "intro": "A budget of play time for the whole week, on top of each day's limit: for instance 1 h a day at most and 5 h in the week. The days can be chosen freely; neither limit is passed.",
         "budget": "Play time for the week",
         "pick": "Weekly limit",
         "status_off": "No weekly limit: each day keeps its own limit.",
@@ -325,7 +321,6 @@
         "left": "{} left this week",
         "none_left": "No more play time this week (until {})",
         "lowered_day": "{}: {} instead of {} (capped by the weekly limit)",
-        "note": "The console only keeps one limit per day. The background agent lowers the day's limit so that the week's budget holds, and PlayGuard shows it here; without the agent, the limits set now stay as they are. Extra time given today counts in the week. With \"warning only\" the weekly limit only warns, like the day's. The Nintendo Switch Parental Controls app sees the day's limit change.",
         "apply": "Apply the weekly limit",
         "remove": "Remove the weekly limit",
         "apply_week": "Save the week",
@@ -548,7 +543,6 @@
         "blocked_title": "{} rates them above {}",
         "blocked_none": "{}: no installed game is rated above {}.",
         "blocked_no_age": "This level does not restrict games by age.",
-        "blocked_note": "From the last check of the installed games. A game the rating organisation does not rate is not counted, nor the exceptions set in the companion app.",
         "section_level_settings": "This level's settings",
         "to_custom": "The restriction level will become \"Custom\", starting from the settings of \"{}\" with this change:"
     },
@@ -556,7 +550,6 @@
         "section_now": "Clocks",
         "auto": "Synchronize Clock via Internet",
         "zone": "Time zone",
-        "why": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
         "section_server": "Time server",
         "custom": "Enter a server name…",
         "custom_header": "NTP server name or IP address",
@@ -698,7 +691,6 @@
     "console_lock": {
         "section": "Block all games",
         "title": "Block all games",
-        "note_off": "Sets every day's limit to 0, so a PIN is needed to start a game — a light block without turning on age ratings or communication limits. It blocks starting games, not the HOME menu or System Settings. Needs a PIN on the console.",
         "note_on": "Every day's limit is 0: a PIN is needed to play. Turning this off puts the previous limits back.",
         "needs_pin": "Set a parental-control PIN first: without one, nothing stops a game from starting.",
         "on_body": "Block all games? Every day's play-time limit becomes 0, so the PIN is needed to start a game. The current limits are saved and come back when you turn this off.",
@@ -755,7 +747,6 @@
         "backup_keep_all": "All",
         "backup_keep_n": "The {} newest",
         "backup_count": "{} on the SD card",
-        "backup_note": "Saves the restriction level, the custom settings, VR mode and the daily play-time limits on the SD card; the PIN is not saved. Folder: {}",
         "logs_keep": "Reports kept",
         "logs_keep_all": "All",
         "logs_keep_n": "The {} newest",
@@ -763,7 +754,6 @@
         "logs_days_never": "Never",
         "logs_days_n": "{} days",
         "logs_keep_mb": "Space for reports",
-        "logs_note": "Applies to the diagnostic reports, the crash files, the session logs and the links of the reports sent online in {}, each on its own, at start-up and when a limit changes. The newest one always stays.",
         "start_tab": "Start on",
         "advanced": "Show advanced play-timer actions",
         "section_console": "Console",
@@ -1008,7 +998,6 @@
     },
     "forwarders": {
         "open": "Forwarders",
-        "intro": "A forwarder puts a homebrew on the HOME menu, with its icon and its name: it then starts from there like a game. Its .nro stays where it is on the SD card.",
         "patches_missing": "The console starts a forwarder only with signature patches (sys-patch), and none were found on this SD card: see Console › Game patches.",
         "patches_unknown": "The console starts a forwarder only with signature patches. sys-patch is installed, but its log does not say it patched this boot: see Console › Game patches.",
         "no_loader": "This build of PlayGuard does not carry the forwarders' program: install a release to add one.",
@@ -1016,7 +1005,6 @@
         "none": "No forwarder on the HOME menu yet.",
         "section_add": "Add to the HOME menu",
         "other": "Another homebrew",
-        "game_note": "Started from its icon, a homebrew runs as a game: the play timer counts it, and suspends it like any game once the time is up. PlayGuard stays at hand in the homebrew menu.",
         "state_ready": "On the HOME menu",
         "state_nro_missing": "Its .nro is gone",
         "state_not_installed": "No longer on the HOME menu",
@@ -1091,7 +1079,7 @@
         "preview_note": "As the HOME menu will show it",
         "no_menu": "No homebrew menu on the SD card: put sphaira (or hbmenu) in /switch first, then try again.",
         "put_back": "{} is back",
-        "help": "Help",
+        "help": "Guide",
         "help_body": "What this screen does, in the guide:",
         "fix_delete": "Delete {}",
         "fix_protect": "Protect {} with the PIN",
@@ -1254,7 +1242,6 @@
     "hbmenu": {
         "section": "Homebrew menu",
         "cell": "Lock the homebrew menu",
-        "note": "Once locked, the album and a game started with R held no longer open the homebrew menu: each homebrew starts from its forwarder on the HOME menu, which can ask for the PIN. It needs PlayGuard's forwarder and a PIN-protected menu (sphaira or hbmenu): your way back to every homebrew.",
         "state_locked": "Locked",
         "state_open": "Open",
         "need_pin": "a parental-control PIN on the console (Security › Set or change the PIN)",
@@ -1410,7 +1397,6 @@
         "section": "Full backup",
         "save": "Save everything in one file",
         "restore": "Restore from a file…",
-        "note": "One file to keep elsewhere too: PlayGuard's settings, the parental controls, the play history of every account, the homebrews and who plays them, the names and pictures chosen, the profiles. Not in it: the PIN, the servers, and the Home Assistant and Lantern tokens. Folder: {}",
         "saving": "Saving everything…",
         "saved": "Everything saved: {}",
         "save_err": "Could not save the full backup",
@@ -1723,9 +1709,7 @@
         "agent_versions": "Look for newer versions (Atmosphère, hekate, firmware…)",
         "agent_clock": "Compare the clock with a time server once a day",
         "agent_ntp": "Time server",
-        "agent_note": "The agent makes these checks itself, even while PlayGuard is closed, and reads this file again when it changes. Both are on by default. The clock is only compared, never set.",
         "agent_newer": "agent.conf was written by a newer version: shown as it is, not changed here.",
-        "note": "An order is carried out like a change made here: read-only mode, the play-timer unlock and the change history apply. Deleting parental controls, unlinking the phone app and the PIN are never possible through the link. The password is stored on the SD card as plain text.",
         "no_random": "The console gave no random number for the id. Try again.",
         "save_err": "The settings could not be saved",
         "state_off": "Off",
@@ -2203,7 +2187,6 @@
     },
     "breaks": {
         "title": "Eye-care pauses",
-        "note": "After this much play in a row, the console shows its time’s-up message, as a reminder to rest. Play carries on. A pause is a stretch without play at least as long as the length below: the HOME menu, sleep and the console turned off all count.",
         "interval": "Remind me after",
         "pause": "A pause lasts at least",
         "other": "Other…",
@@ -2237,5 +2220,111 @@
         "forget_ask": "Disconnect {}?\n\nPlayGuard sends it nothing more. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",
         "save_failed": "The server could not be saved",
         "what": "play history, limits and settings"
+    },
+    "help": {
+        "advanced": {
+            "what": "Shows the actions below, and lets backups and the history put this alarm back too. They use the console's debug commands."
+        },
+        "age": {
+            "what": "Software rated above this age asks for the PIN before it starts.",
+            "practice": "The age is the one given to each game by the organisation chosen in “Rating organisation”. Under a ready-made level, changing it makes the level “Custom”."
+        },
+        "agent_checks": {
+            "what": "The agent makes these checks itself, even while PlayGuard is closed, and reads this file again when it changes. Both are on by default. The clock is only compared, never set."
+        },
+        "auto_relock": {
+            "what": "Some changes need parental controls to be unlocked for a moment. PlayGuard unlocks them, makes the change, then turns them back on at once.",
+            "practice": "Off, PlayGuard asks after each of these changes whether to turn them back on. Until then, games can be played without a limit.",
+            "advice": "Keep it on, unless you have several changes to make in a row."
+        },
+        "bedtime": {
+            "what": "Every day, or by day of the week. At bedtime the console shows the alarm, and may also suspend the software (see \"When the time is up\"), until play is allowed again. PlayGuard checks that the console reports the new time, and puts the previous settings back if it does not."
+        },
+        "blocked_games": {
+            "what": "From the last check of the installed games. A game the rating organisation does not rate is not counted, nor the exceptions set in the companion app."
+        },
+        "breaks": {
+            "what": "After the stretch of play you choose, the console shows its time's-up message, as a reminder to rest. Play carries on. A pause is a stretch without play at least as long as the length you set: the HOME menu, sleep and the console turned off all count.",
+            "advice": "For instance, two hours a day in four blocks of 30 minutes, with 5 minutes between them.",
+            "limits": "Needs “Warning only” when the time is up, the “time's up” alarm turned on and the Boréale agent. The Nintendo Switch Parental Controls app sees the limit change at each block."
+        },
+        "communication": {
+            "what": "Limits the messages, nicknames and pictures exchanged with other players in the games that offer them. Each game applies it in its own way."
+        },
+        "console_lock": {
+            "what": "Sets every day's limit to 0, so a PIN is needed to start a game — a light block without turning on age ratings or communication limits. It blocks starting games, not the HOME menu or System Settings. Needs a PIN on the console."
+        },
+        "discovery": {
+            "what": "The console introduces itself to Home Assistant, which creates its device and entities with nothing to write.",
+            "advice": "Keep it on. Turn it off only if you declare the entities yourself in Home Assistant."
+        },
+        "extra_auto": {
+            "what": "“No more play today” sets the day's limit to 0. With this on, PlayGuard puts the usual limit back by itself; off, it asks first.",
+            "limits": "It is done the next time PlayGuard is opened, from the next day on. Until then, the console keeps that day's limit. After extra time, the usual limit always comes back without asking."
+        },
+        "forwarder": {
+            "what": "A forwarder puts a homebrew on the HOME menu, with its icon and its name: it then starts from there like a game. Its .nro stays where it is on the SD card.",
+            "practice": "Started from its icon, a homebrew runs as a game: the play timer counts it, and suspends it like any game once the time is up. PlayGuard stays at hand in the homebrew menu."
+        },
+        "full_backup": {
+            "what": "One file to keep elsewhere too: PlayGuard's settings, the parental controls, the play history of every account, the homebrews and who plays them, the names and pictures chosen, the profiles. Not in it: the PIN, the servers, and the Home Assistant and Lantern tokens. Folder: {}"
+        },
+        "homebrew_menu": {
+            "what": "Once locked, the album and a game started with R held no longer open the homebrew menu: each homebrew starts from its forwarder on the HOME menu, which can ask for the PIN. It needs PlayGuard's forwarder and a PIN-protected menu (sphaira or hbmenu): your way back to every homebrew."
+        },
+        "opening_screen": {
+            "what": "The image a protected homebrew shows as it starts from the HOME menu, just before the PIN screen.",
+            "practice": "It only changes how long the image stays, not the protection. A or B skips it. Off, the PIN screen comes at once."
+        },
+        "orders": {
+            "what": "What the console does with an order sent by Home Assistant: a new limit, extra time, a restriction…",
+            "practice": "“Ask on the console”: the order waits until someone accepts it on the console. “Carry them out at once”: no question and no PIN. “Refuse them (publish only)”: Home Assistant only watches.",
+            "limits": "An order is carried out like a change made here: read-only mode, the play-timer unlock and the change history apply. Deleting parental controls, unlinking the phone app and the PIN are never possible through the link. The password is stored on the SD card as plain text."
+        },
+        "pin_pauses": {
+            "what": "Once you have entered the PIN, parental controls are paused while you are in PlayGuard, so that your time here does not count as the child's play time.",
+            "practice": "They come back on as soon as you leave PlayGuard (HOME menu, sleep, closing it), and while the child screen or the lock screen is shown.",
+            "limits": "Not when PlayGuard is opened from the album, nor in read-only mode."
+        },
+        "rating_org": {
+            "what": "The organisation whose ratings the console compares with the age you chose. The same game can have a different age from one organisation to another.",
+            "advice": "Take the one of your country: the list says where each one applies."
+        },
+        "refused_pins": {
+            "what": "After several refusals in a row, a protected homebrew stops asking for the PIN for a while, so that it cannot be found by trying.",
+            "practice": "Closing the PIN screen counts as a refusal. The notifications say which homebrew is paused, and you can lift the pause with the PIN."
+        },
+        "reports": {
+            "what": "Applies to the diagnostic reports, the crash files, the session logs and the links of the reports sent online in {}, each on its own, at start-up and when a limit changes. The newest one always stays."
+        },
+        "settings_backup": {
+            "what": "Saves the restriction level, the custom settings, VR mode and the daily play-time limits on the SD card; the PIN is not saved. Folder: {}"
+        },
+        "start_child": {
+            "what": "PlayGuard opens on the child's screen: the time left today, and nothing that can be changed.",
+            "practice": "A opens the parent's screens, once the PIN is entered. The start-up checks wait for you to come in."
+        },
+        "time_up": {
+            "what": "What the console does once the day's limit, or the bedtime, is reached.",
+            "practice": "“Suspend the software” stops the game where it is: progress that was not saved can be lost. “Warning only” shows the message and the game goes on.",
+            "advice": "“Suspend the software” for a limit that holds. “Warning only” for a child who stops by themselves, and for the eye-care pauses, which need it."
+        },
+        "vr": {
+            "what": "The 3D view some games offer through goggles held to the eyes.",
+            "advice": "Nintendo advises against VR mode for children aged 6 and under."
+        },
+        "week_budget": {
+            "what": "A budget of play time for the whole week, on top of each day's limit: for instance 1 h a day at most and 5 h in the week. The days can be chosen freely; neither limit is passed.",
+            "limits": "The console only keeps one limit per day. The background agent lowers the day's limit so that the week's budget holds, and PlayGuard shows it here; without the agent, the limits set now stay as they are. Extra time given today counts in the week. With \"warning only\" the weekly limit only warns, like the day's. The Nintendo Switch Parental Controls app sees the day's limit change."
+        },
+        "clock_measure": {
+            "what": "Asks the chosen server and two others for the time, and shows how far off the network clock is. Nothing is changed: setting the clock comes after, and asks first.",
+            "practice": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
+            "limits": "Changing the clock starts today's play time over: the whole daily limit is available again."
+        },
+        "clock_start": {
+            "what": "When PlayGuard opens, it compares the network clock with a time server. It only tells you: it never sets the clock by itself.",
+            "practice": "From 5 seconds off, an entry in the notifications; from a minute off, a message at start-up too. Without Internet, nothing is said."
+        }
     }
 }
