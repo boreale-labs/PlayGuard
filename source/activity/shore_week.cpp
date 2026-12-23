@@ -333,7 +333,8 @@ void Week::show_day()
     sums->addView(sum);
     if (past) {
         aurore::Label* over = scene::words(" · " + aurore::getStr("playguard/home/over_limit", ui::fmt_played((uint16_t)(minutes - limit))), 19, "cadran/amber", true);
-        over->setShrink(0);
+        over->setShrink(1);   // both give way: neither is cut, in the longest language
+        over->setShrinkToFitMin(14);
         sums->addView(over);
     }
     this->panel->addView(sums);
