@@ -3395,25 +3395,24 @@ if HIDDENTABS:
                 fail(f"the journal has no line for: {needle}")
     finish(check_sidebar_log)
 if MOSAIC:
-    wait_until("the tiles have their pictures", lambda: logged("pictures: 7 shown"))
-    shot("01_home")
-    key("Right")               # Activity
-    key("Down")                # the tile under its middle
+    wait_until("the landscape is there", lambda: logged("pictures: 2 shown"))
+    shot("01_home")            # Today in the middle has the focus
+    key("Return")
+    shot("02_today")           # on Extra time, as its button says
+    key("Escape")
+    key("Left")                # Activity
+    key("Down")                # Restrictions, under it
     key("Up")                  # and back to Activity
     key("Return")
-    shot("02_activity")        # on a screen of its own
+    shot("03_activity")        # on a screen of its own
     key("Escape")
-    shot("03_back")            # on the tile left
-    key("Left")
-    key("Return")              # Today, on Extra time as its pill says
-    shot("04_today")
-    key("Escape")
-    key("Down", 3)             # Restrictions or Security, a shortcut, and no further
+    shot("04_back")            # on the tile left
+    key("Down", 4)             # Restrictions, Console, a shortcut, and no further
     shot("05_shortcuts")
-    tap(180, 470)              # a touch: Restrictions
+    tap(180, 400)              # a touch: Restrictions
     shot("06_restrictions")
     key("Escape")
-    tap(1100, 470)             # Preferences
+    tap(950, 520)              # Preferences
     go_to("History")           # in Tabs in the sidebar, past the app's lines
     key("Return")              # hidden
     key("Escape")

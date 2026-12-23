@@ -371,9 +371,8 @@ set(ASSEMBLE_RESOURCES
             ${MERGED_RESOURCES}/img/aurore_96.png ${MERGED_RESOURCES}/img/aurore_256.png
     # The kit's own strings (kit.json of every language), then ours on top.
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../resources ${MERGED_RESOURCES}
-    # The fonts and pictures of the main screen in tiles (the kit's looks/README.md).
+    # The font of the Mosaic appearance (the kit's looks/README.md).
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../looks/mosaique/font ${MERGED_RESOURCES}/font
-    COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../looks/mosaique/mint ${MERGED_RESOURCES}/img/mosaic
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_RESOURCES} ${MERGED_RESOURCES}
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/i18n/en-GB
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/en-GB-playguard.json ${MERGED_RESOURCES}/i18n/en-GB/playguard.json

@@ -22,6 +22,7 @@ namespace home_tiles
 namespace
 {
 using mosaic_home::Says;
+using mosaic_home::StageSays;
 using mosaic_home::Tile;
 using mosaic_home::Tone;
 using Now = std::shared_ptr<const overview::Reading>;
@@ -42,16 +43,6 @@ bool larger_text()
     return aurore::Application::getTextScale() > 1.0f;
 }
 
-// A tile that says no more than its pill.
-Says pill_says(std::string text, Tone tone, std::string icon = "")
-{
-    Says says;
-    says.pill = std::move(text);
-    says.tone = tone;
-    says.icon = std::move(icon);
-    return says;
-}
-
 // What A does on Today: the first thing a parent comes for, on its own button there.
 struct Offer
 {
@@ -69,45 +60,50 @@ Offer today_offer(const overview::Reading& now)
     return {};
 }
 
-Says today_says(const overview::Reading& now)
+StageSays today_says(const overview::Reading& now)
 {
     using Ring = pt_logic::RingState;
     const Offer offer = today_offer(now);
-    Says says = pill_says(offer.text, Tone::WHITE, offer.icon);
+    StageSays says;
+    says.offer = offer.text;
+    says.icon  = offer.icon;
     if (!now.pt.fw_supported) {
         says.note = "playguard/play_timer/fw_too_old_short"_i18n;
         return says;
     }
     const Ring ring = pt_logic::ring_state(now.pt, ui::today_weekday(), now.unlocked);
     const overview::RingWords words = overview::ring_words(now.pt, ring);
-    // In figures alone with larger text, so that the words stay clear of the picture
-    const auto played_of = [&ring](const std::string& played) {
-        if (larger_text()) return played + " / " + ui::fmt_limit(ring.limit);
-        return aurore::getStr("playguard/dashboard/gauge_known", played, ui::fmt_limit(ring.limit));
-    };
+    const auto part_of = [&ring](int played) { return ring.limit > 0 ? std::min(1.0f, (float)std::max(0, played) / (float)ring.limit) : 1.0f; };
+    says.figure = words.value;
+    says.note   = words.caption;
     switch (ring.kind) {
         case Ring::COUNTING:
+            says.note = aurore::getStr("playguard/home/left_of", ui::fmt_limit(ring.limit));
+            says.part = part_of(ring.played);
+            if (says.part >= 1) says.tone = Tone::WARN;
+            break;
         case Ring::TIME_UP:
-            says.figure = words.value;
-            says.note   = words.caption + (ring.played >= 0 ? " · " + played_of(ui::fmt_played((uint16_t)ring.played)) : "");
+            says.part = 1;
+            says.tone = Tone::WARN;
             break;
-        case Ring::ON_HOLD:
-            says.figure = words.value;
-            says.note   = words.caption;
-            break;
+        case Ring::ON_HOLD: says.part = 0; break;
         case Ring::IDLE:
             // No game counted yet by the timer: the log's figure, marked as an estimate
-            says.figure = words.value;
-            says.note   = now.log.ok ? "≈ " + played_of(ui::fmt_played(now.log.played_min)) : words.caption;
+            says.part = now.log.ok ? part_of(now.log.played_min) : 0;
+            if (now.log.ok) says.note = "≈ " + aurore::getStr("playguard/dashboard/gauge_known", ui::fmt_played(now.log.played_min), ui::fmt_limit(ring.limit));
             break;
         case Ring::FREE:
-            if (now.log.ok) says.figure = ui::fmt_played(now.log.played_min);
-            says.note = now.log.ok ? "playguard/home/free_played"_i18n : "playguard/dashboard/gauge_none"_i18n;
+            says.figure = now.log.ok ? ui::fmt_played(now.log.played_min) : "";
+            says.note   = now.log.ok ? "playguard/home/free_played"_i18n : "playguard/dashboard/gauge_none"_i18n;
             break;
         case Ring::NO_PLAY:
+            says.figure.clear();
             says.note = ring.unlocked ? "playguard/cadran/today/head_unlocked_no_play"_i18n : "playguard/cadran/today/head_no_play"_i18n;
             break;
-        case Ring::UNKNOWN: says.note = "playguard/dashboard/gauge_unknown"_i18n; break;
+        case Ring::UNKNOWN:
+            says.figure.clear();
+            says.note = "playguard/dashboard/gauge_unknown"_i18n;
+            break;
     }
     return says;
 }
@@ -155,21 +151,21 @@ std::string language_spoken()
     return name.substr(0, name.find(" ("));
 }
 
-// A tile's pill: what its tab has to do, as the sidebar's badge counts it, else its state.
-Says state_or_to_do(const std::string& tab, std::string state, Tone tone = Tone::ACCENT)
+// What a tile says: what its tab has to do, as the sidebar's badge counts it, else its state.
+Says state_or_to_do(const std::string& tab, std::string state)
 {
-    if (const int count = notices::tab_count(tab); count > 0) return pill_says(aurore::getStr("playguard/home/to_check", count), Tone::WARN);
-    return pill_says(std::move(state), tone);
+    if (const int count = notices::tab_count(tab); count > 0) return { aurore::getStr("playguard/home/to_check", count), Tone::WARN };
+    return { std::move(state) };
 }
 
 mosaic_home::Status status(const overview::Reading& now)
 {
     // As the header's pill says it over the sidebar (screen_hooks)
-    if (ui::known_paused()) return { "playguard/cadran/pill/paused"_i18n };
+    if (ui::known_paused()) return { "playguard/cadran/pill/paused"_i18n, Tone::ACCENT };
     if (now.unlocked) return { "playguard/notices/unlocked"_i18n, Tone::WARN };
     if (app::read_only()) return { "cadran/pill/read_only"_i18n, Tone::WARN };
     if (!now.status.restriction_enabled_ok) return {};
-    if (now.status.restriction_enabled) return { "playguard/cadran/pill/pc_on"_i18n };
+    if (now.status.restriction_enabled) return { "playguard/cadran/pill/pc_on"_i18n, Tone::ACCENT };
     return { "playguard/cadran/today/pc_title"_i18n + " · " + "playguard/cadran/pill/pc_off"_i18n, Tone::DANGER };
 }
 
@@ -231,49 +227,29 @@ class MessagePlace : public aurore::Box
 
 mosaic_home::MosaicHome* make(Now now)
 {
-    const auto picture = [](const char* name, mosaic_home::Placement place) {
-        return std::vector<mosaic_home::Picture>{ { std::string("img/mosaic/") + name + ".png", place } };
-    };
-    const auto opens = [](int position) { return [position]() { ui::open_tab(position); }; };
-
-    mosaic_home::Row large{ 268, {} }, small{ 192, {} };
-    const auto add = [](mosaic_home::Row& row, Tile tile) {
-        if (shown(tile.id)) row.tiles.push_back(std::move(tile));
-    };
-    add(large, { .id = "dashboard", .title = tab_name("dashboard"), .share = 1.87f, .filled = true, .figure_size = 104,
-                 .pictures = picture("stopwatch", { .height = 290, .right = -44, .bottom = -32 }),
-                 .says = [now]() { return today_says(*now); },
-                 .open = [now]() { ui::open_tab(ui::tab::dashboard, today_offer(*now).row); } });
-    add(large, { .id = "activity", .title = tab_name("activity"),
-                 .pictures = picture("bars", { .height = 228, .right = -34, .bottom = -22 }),
-                 .says = []() { return state_or_to_do("activity", who_played()); }, .open = opens(ui::tab::activity) });
-    add(large, { .id = "play_timer", .title = tab_name("play_timer"),
-                 .pictures = picture("hourglass", { .height = 236, .right = -14, .bottom = -14 }),
-                 .says = [now]() { return state_or_to_do("play_timer", today_limit(now->pt)); }, .open = opens(ui::tab::play_timer) });
-    add(small, { .id = "restrictions", .title = tab_name("restrictions"),
-                 .pictures = picture("shield", { .height = 178, .right = -34, .bottom = -40 }),
-                 .says = [now]() {
-                     const PctlStatus& s = now->status;
-                     return state_or_to_do("restrictions", s.safety_level_ok ? ui::level_name(s.safety_level) : "");
-                 },
-                 .open = opens(ui::tab::restrictions) });
-    add(small, { .id = "security", .title = tab_name("security"),
-                 .pictures = picture("padlock", { .height = 186, .right = -30, .bottom = -38 }),
-                 .says = [now]() {
-                     if (!now->status.pin_length_ok) return state_or_to_do("security", "");
-                     return now->has_pin ? state_or_to_do("security", "playguard/cadran/pill/pin_set"_i18n)
-                                         : pill_says("playguard/cadran/pill/pin_none"_i18n, Tone::WARN);
-                 },
-                 .open = opens(ui::tab::security) });
-    add(small, { .id = "console", .title = tab_name("console"),
-                 .pictures = picture("console", { .height = 128, .right = -74, .bottom = -4 }),
-                 .says = [now]() { return state_or_to_do("console", ui::hos_text(now->sys.hos_version)); }, .open = opens(ui::tab::console) });
-    add(small, { .id = "preferences", .title = tab_name("preferences"),
-                 .pictures = picture("gear", { .height = 188, .right = -42, .bottom = -46 }),
-                 .says = []() { return state_or_to_do("preferences", language_spoken()); }, .open = opens(ui::tab::preferences) });
-
     mosaic_home::Setup setup;
-    setup.rows = { std::move(large), std::move(small) };
+    // The house on the lake, as the website opens (tools/home_landscape.py)
+    setup.landscape = { { "img/home/sky_dark.jpg", "img/home/sky_light.jpg", 0, 0, 1280, 620 },
+                        { "img/home/house_dark.png", "img/home/house_light.png", 440, 300, 400, 190 } };
+    setup.stage = { "dashboard", tab_name("dashboard"), [now]() { return today_says(*now); },
+                    [now]() { ui::open_tab(ui::tab::dashboard, today_offer(*now).row); } };
+    const auto add = [&setup](const char* id, const char* icon, int position, std::function<Says()> says) {
+        if (shown(id)) setup.tiles.push_back({ id, tab_name(id), icon, std::move(says), [position]() { ui::open_tab(position); } });
+    };
+    add("activity", "activity", ui::tab::activity, []() { return state_or_to_do("activity", who_played()); });
+    add("play_timer", "timer", ui::tab::play_timer, [now]() { return state_or_to_do("play_timer", today_limit(now->pt)); });
+    add("restrictions", "shield", ui::tab::restrictions, [now]() {
+        const PctlStatus& s = now->status;
+        return state_or_to_do("restrictions", s.safety_level_ok ? ui::level_name(s.safety_level) : "");
+    });
+    add("security", "lock", ui::tab::security, [now]() {
+        if (!now->status.pin_length_ok) return state_or_to_do("security", "");
+        return now->has_pin ? state_or_to_do("security", "playguard/cadran/pill/pin_set"_i18n)
+                            : Says{ "playguard/cadran/pill/pin_none"_i18n, Tone::WARN };
+    });
+    add("console", "gamepad", ui::tab::console, [now]() { return state_or_to_do("console", ui::hos_text(now->sys.hos_version)); });
+    add("preferences", "settings", ui::tab::preferences, []() { return state_or_to_do("preferences", language_spoken()); });
+
     setup.shortcuts.push_back({ "clock", "globe",
                                 [now]() {
                                     return mosaic_home::ShortcutSays{ larger_text() ? "playguard/home/clock"_i18n : tab_name("clock"),

@@ -1,6 +1,6 @@
-// home_tiles — PlayGuard's main screen in large tiles, for the "mosaique"
-// appearance: what each tile of boreale-kit's view/mosaic_home says and the
-// tab it opens (activity/tab_screen_activity). The tabs hidden in Preferences
+// home_tiles — PlayGuard's main screen over a landscape, for the "mosaique"
+// appearance: Today on its stage, what each tile of boreale-kit's
+// view/mosaic_home says and the tab it opens (activity/tab_screen_activity). The tabs hidden in Preferences
 // have no tile there either.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once

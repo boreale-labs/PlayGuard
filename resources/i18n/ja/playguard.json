@@ -70,6 +70,7 @@
     "home": {
         "clock": "時計",
         "to_check": "要確認 {}",
+        "left_of": "残り（全 {}）",
         "free_played": "今日のプレイ・制限なし"
     },
     "dashboard": {

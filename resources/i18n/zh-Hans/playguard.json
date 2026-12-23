@@ -70,6 +70,7 @@
     "home": {
         "clock": "时钟",
         "to_check": "{} 项待检查",
+        "left_of": "剩余（共 {}）",
         "free_played": "今日已玩 · 无限制"
     },
     "dashboard": {
