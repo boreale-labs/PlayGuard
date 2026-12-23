@@ -28,6 +28,10 @@
   @keyframes day-played { from { stroke-dashoffset: 60; } }
 }
 
+/* The room at the back: its light goes out for the night, then comes on again. */
+.scene.live .bedroom { animation: bedroom 24s linear infinite; }
+@keyframes bedroom { 0%, 38%, 80%, 100% { opacity: 1; } 40%, 78% { opacity: 0; } }
+
 /* ---- The home page's sections. */
 .aside { font-size: 1rem; }
 .section-head .aside { font-size: 1rem; }

@@ -42,11 +42,12 @@ def arc(a, b):
 
 def house():
     """A cabin: a long low side with its door, and a gable of glass towards the lake."""
-    return ('<path class="s-build" d="M776 398h13v22h-13zM632 452L654 414H804L826 452Z"/>'
+    return (landscape.smoke(782, 396)
+            + '<path class="s-build" d="M776 398h13v22h-13zM632 452L654 414H804L826 452Z"/>'
             '<path class="s-build-2" d="M642 452H816V486H642Z"/>'
             '<path class="s-build" d="M632 452L684 396L736 452H723L684 410L645 452ZM742 458h15v28h-15z"/>'
             '<path class="s-build-2" d="M650 451L684 410L718 451V486H650Z"/>'
-            '<path class="s-window" d="M662 480V450L684 424L706 450V480ZM773 460h27v14h-27z"/>'
+            '<path class="s-window" d="M662 480V450L684 424L706 450V480Z"/><path class="s-window bedroom" d="M773 460h27v14h-27z"/>'
             '<path class="s-build-2" d="M682.5 424h3v56h-3zM662 453h44v3h-44zM785 460h3v14h-3z"/>')
 
 
@@ -55,7 +56,7 @@ def scene(t):
     pines = "".join(landscape.pine(x_, h) for x_, h in ((566, 78), (590, 52), (862, 60), (886, 92), (909, 48), (334, 58), (356, 84), (1098, 72)))
     place = (f'<path class="s-line day-track" d="{arc(0, 1)}"/>'
              f'<path class="s-line day-played" pathLength="100" d="{arc(0, PLAYED)}"/>'
-             f'{landscape.glow(round(x, 1), round(y, 1), 46)}<circle class="s-steel" cx="{x:.1f}" cy="{y:.1f}" r="13"/>'
+             f'<g class="s-flame">{landscape.glow(round(x, 1), round(y, 1), 46)}</g><circle class="s-steel" cx="{x:.1f}" cy="{y:.1f}" r="13"/>'
              f'{pines}{landscape.glow(684, landscape.HORIZON - 30, 96)}{house()}')
     words = (f'<text class="s-text day-left" x="{CENTRE}" y="350">{t("scene_time")}</text>'
              f'<text class="s-text day-of" x="{CENTRE}" y="380">{t("scene_left")}</text>')
