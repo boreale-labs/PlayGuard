@@ -84,6 +84,7 @@
 #include "tab/security_tab.hpp"
 #include "ui/festive_overlay.hpp"
 #include "ui/play_ui.hpp"
+#include "util/appearance.hpp"
 #include "util/config.hpp"
 #include "util/core_log_bridge.hpp"
 #include "util/crash_dump.h"
@@ -565,7 +566,7 @@ void trace_screens()
         // Developer › Frame statistics: the screen on top by its name (the main
         // screen, and a tab on a screen of its own, go by the tab).
         if (top) {
-            const std::string name = MainActivity::tiles_on_top() ? "home"
+            const std::string name = MainActivity::home_on_top() ? "home"
                                      : dynamic_cast<MainActivity*>(top) || dynamic_cast<TabScreenActivity*>(top)
                                          ? TabBase::shown_screen()
                                          : screen_name_logic::activity_screen(readable_type(typeid(*top).name()));
@@ -698,6 +699,8 @@ int main(int argc, char* argv[])
     }
 
     // Preferences › Appearance: the profile of Aurore the app wears, chosen before Aurore starts.
+    // Both have a main screen of their own here (activity/home_tiles, activity/home_shore).
+    appearance_flow::set_home_looks({ appearance::MOSAIQUE, appearance::HORIZON });
     appearance_flow::apply(false);
     aurore::Logger::debug("config: appearance {}", look_extra::appearance(config::get().look));
     if (!aurore::Application::init()) {

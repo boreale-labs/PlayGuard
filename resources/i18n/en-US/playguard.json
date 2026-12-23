@@ -71,7 +71,9 @@
         "clock": "Clock",
         "to_check": "{} to check",
         "left_of": "left of {}",
-        "free_played": "played today · no limit"
+        "free_played": "played today · no limit",
+        "left_today": "left today",
+        "all_settings": "All settings"
     },
     "dashboard": {
         "pc_active": "Active",

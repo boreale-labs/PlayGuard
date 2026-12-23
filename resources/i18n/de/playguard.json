@@ -71,7 +71,9 @@
         "clock": "Uhr",
         "to_check": "{} zu prüfen",
         "left_of": "übrig von {}",
-        "free_played": "heute gespielt · kein Limit"
+        "free_played": "heute gespielt · kein Limit",
+        "left_today": "heute noch übrig",
+        "all_settings": "Alle Einstellungen"
     },
     "dashboard": {
         "pc_active": "Aktiv",

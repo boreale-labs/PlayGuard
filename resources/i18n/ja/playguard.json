@@ -71,7 +71,9 @@
         "clock": "時計",
         "to_check": "要確認 {}",
         "left_of": "残り（全 {}）",
-        "free_played": "今日のプレイ・制限なし"
+        "free_played": "今日のプレイ・制限なし",
+        "left_today": "今日の残り時間",
+        "all_settings": "すべての設定"
     },
     "dashboard": {
         "pc_active": "有効",

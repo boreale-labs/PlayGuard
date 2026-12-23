@@ -5,6 +5,7 @@
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_kit.hpp>
+#include <aurore/cadran/ui/horizon.hpp>
 #include <aurore/cadran/ui/mosaic.hpp>
 
 #include "action/clock_flow.hpp"
@@ -59,8 +60,8 @@ DashboardTab::DashboardTab()
     this->build_outside_card(column, at);
     this->build_steps_card(column, at);
     this->build_moved_card(column, at);
-    // A server's message above them all; the tiles have theirs (home_tiles).
-    if (!cadran::mosaic::wanted()) {
+    // A server's message above them all; the tiles and the shore have theirs (activity/message_place).
+    if (!cadran::mosaic::wanted() && !cadran::horizon::wanted()) {
         aurore::Box* message = message_flow::slot();
         message->setMarginBottom(16);
         column->addView(message, at);
@@ -201,7 +202,7 @@ DashboardTab::DashboardTab()
     });
     limit->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "today: today's limit pressed");
-        this->choose_today_limit();
+        pt_flow::choose_today_limit(this->pt, this->refresher());
         return true;
     });
     // Extra time: its words, the amounts, then "…" for any other (a
@@ -295,7 +296,7 @@ void DashboardTab::refresh()
     const PtState& timer = this->pt;
     const bool unlocked = r.unlocked;
     const int today = ui::today_weekday();
-    this->show_headline(today, unlocked, r.log);
+    this->show_headline(unlocked, r.log);
     // Visibility last, so a vanished focused view hands the focus to a neighbour.
     const bool pending = pt_flow::restore_pending(timer);
     if (pending) extra_pending->setText(pt_flow::restore_label());

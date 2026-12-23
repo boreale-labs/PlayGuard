@@ -57,6 +57,11 @@ void choose_uniform_limit(const PtState& pt, std::function<void()> refresh);
 // minutes (PT_DAY_NOLIMIT for no limit).
 void pick_limit(const std::string& title, uint16_t current, std::function<void(uint16_t)> on_value);
 
+// Today's limit alone, without the week's editor: the day's picker, then the
+// one confirmation the week's save asks. Not writable (read-only, an unknown
+// state): the Play timer, which says why.
+void choose_today_limit(const PtState& pt, std::function<void()> refresh);
+
 // "Extra time today": raises today's weekday limit by 15 / 30 / 60 min and
 // remembers the previous value (config extra_*), so that it can be put back.
 void add_extra_time(const PtState& pt, std::function<void()> refresh);

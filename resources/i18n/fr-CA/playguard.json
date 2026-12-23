@@ -71,7 +71,9 @@
         "clock": "Horloge",
         "to_check": "{} à vérifier",
         "left_of": "restantes sur {}",
-        "free_played": "joué aujourd'hui · pas de limite"
+        "free_played": "joué aujourd'hui · pas de limite",
+        "left_today": "restantes aujourd'hui",
+        "all_settings": "Tous les réglages"
     },
     "dashboard": {
         "pc_active": "Actif",

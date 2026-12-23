@@ -71,7 +71,9 @@
         "clock": "Klok",
         "to_check": "{} te controleren",
         "left_of": "over van {}",
-        "free_played": "vandaag gespeeld · geen limiet"
+        "free_played": "vandaag gespeeld · geen limiet",
+        "left_today": "over vandaag",
+        "all_settings": "Alle instellingen"
     },
     "dashboard": {
         "pc_active": "Actief",
