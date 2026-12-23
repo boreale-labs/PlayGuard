@@ -71,7 +71,9 @@
         "clock": "Reloj",
         "to_check": "{} por revisar",
         "left_of": "restantes de {}",
-        "free_played": "jugado hoy · sin límite"
+        "free_played": "jugado hoy · sin límite",
+        "left_today": "restantes hoy",
+        "all_settings": "Todos los ajustes"
     },
     "dashboard": {
         "pc_active": "Activo",

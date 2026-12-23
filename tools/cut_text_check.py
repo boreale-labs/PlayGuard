@@ -13,7 +13,8 @@ dialog" for a dialog over Today). A cut not listed in
 tests/cut_text/allowed.txt fails the check; a listed one that no longer
 happens is reported (the line can go).
 
-Then the main screen in tiles (the Mosaic appearance), on a start of its own.
+Then the main screens of the appearances that have their own (HOME_LOOKS), each on
+a start of its own.
 
 Usage: tools/cut_text_check.py <out-dir> [language ...]
        (needs DISPLAY and xdotool: xvfb-run in CI)
@@ -32,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "build-desktop", "playguard")
 ALLOWED = os.path.join(ROOT, "tests", "cut_text", "allowed.txt")
 SIZES = ("normal", "large")
+HOME_LOOKS = ("mosaique", "horizon")   # the appearances with a main screen of their own
 TABS = 10                # the rail: Today … About
 TAB_WAIT_S = 1.3         # a tab drawn, then a sample (once a second)
 # The failure dialog's line in the log (ui::error), whatever the language:
@@ -129,17 +131,17 @@ def walk_tabs(lang, size, log):
     time.sleep(TAB_WAIT_S + 0.5)    # its entrance, then a sample
 
 
-def run(out, lang, size, tiles=False):
+def run(out, lang, size, look=None):
     """The cuts of one language at one size: (lang, size, screen, text); with
-    `tiles`, those of the main screen in tiles alone."""
-    base = os.path.join(out, f"{lang}-{size}" + ("-tiles" if tiles else ""))
+    `look`, those of that appearance's main screen alone."""
+    base = os.path.join(out, f"{lang}-{size}" + (f"-{look}" if look else ""))
     shutil.rmtree(base, ignore_errors=True)
     data = os.path.join(base, "run", "playguard_data")
     os.makedirs(data)
     with open(os.path.join(data, "config.json"), "w") as f:
         f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": 1, "dev_mode": true, '
                 '"extra_auto_restore": false, "pin_pauses": false, "pin_ask_again": false%s}'
-                % (lang, size, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}' if tiles else ""))
+                % (lang, size, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "%s"}}' % look if look else ""))
     cuts = os.path.join(base, "run", "cut_text.txt")   # the app's working directory
     log = os.path.join(base, "app.log")
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", TZ="UTC", PLAYGUARD_SIM_NOW="1791475200",
@@ -171,7 +173,7 @@ def run(out, lang, size, tiles=False):
         else:
             sys.exit(f"{lang} {size}: no first screen in 30 s (see {log})")
         time.sleep(TAB_WAIT_S)
-        if tiles:
+        if look:
             time.sleep(TAB_WAIT_S)      # its pictures, then a sample
         else:
             walk_tabs(lang, size, log)
@@ -200,7 +202,7 @@ def main():
     new = []
     for lang in langs:
         for size in SIZES:
-            cuts = run(out, lang, size) + run(out, lang, size, tiles=True)
+            cuts = run(out, lang, size) + [cut for look in HOME_LOOKS for cut in run(out, lang, size, look)]
             for cut in cuts:
                 hit = [r for r in rules if matches(r, cut)]
                 used.update(hit)

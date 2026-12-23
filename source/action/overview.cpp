@@ -10,6 +10,7 @@
 #include "action/session_pause.hpp"
 #include "action/timer_health.hpp"
 #include "ui/play_ui.hpp"
+#include "util/date.hpp"
 #include "util/klog.hpp"
 #include "util/perf.hpp"
 
@@ -100,6 +101,88 @@ RingWords ring_words(const PtState& pt, const pt_logic::RingState& ring)
         case pt_logic::RingState::UNKNOWN: break;
     }
     return { "—", "" };
+}
+
+std::string played_words(const PtState& pt, bool unlocked, const TodayLog& log)
+{
+    using Ring = pt_logic::RingState;
+    if (!pt.fw_supported) return "playguard/play_timer/fw_too_old_short"_i18n;
+    if (!pt.valid || !pt.enabled_valid) return "playguard/dashboard/gauge_unknown"_i18n;
+    const Ring st = pt_logic::ring_state(pt, ui::today_weekday(), unlocked);
+    klog::verbose("overview", "time played: state {} (limit {}, played {}, over {}, unlocked {})", (int)st.kind, (int)st.limit, (int)st.played,
+                  (int)st.over, st.unlocked);
+    switch (st.kind) {
+        case Ring::NO_PLAY:
+            // A day without play in words ("0 min (no play)" said it twice).
+            return st.unlocked ? "playguard/cadran/today/head_unlocked_no_play"_i18n : "playguard/cadran/today/head_no_play"_i18n;
+        case Ring::FREE:
+            return log.ok ? aurore::getStr("playguard/dashboard/gauge_none_played", ui::fmt_duration(log.played_s))
+                          : "playguard/dashboard/gauge_none"_i18n;
+        case Ring::ON_HOLD:
+            // The countdown may be off while unlocked: the limit is on hold.
+            return aurore::getStr("playguard/cadran/today/head_unlocked", ui::fmt_limit(st.limit));
+        case Ring::TIME_UP:
+            if (st.over < 0 || (pt.restricted_valid && pt.restricted)) return "playguard/dashboard/gauge_reached"_i18n;
+            // Past the limit, the console only warning: the time over it.
+            return aurore::getStr("playguard/dashboard/gauge_over", ui::fmt_played((uint16_t)st.played), ui::fmt_limit(st.limit),
+                                  ui::fmt_played((uint16_t)st.over));
+        case Ring::COUNTING:
+            return aurore::getStr("playguard/dashboard/gauge_known", ui::fmt_played((uint16_t)st.played), ui::fmt_limit(st.limit));
+        case Ring::IDLE:
+            // No game counted yet by the timer: the log's figure, marked as an
+            // estimate (it counts PlayGuard opened over a game, for instance).
+            return log.ok ? aurore::getStr("playguard/dashboard/gauge_log", ui::fmt_duration(log.played_s), ui::fmt_limit(st.limit))
+                          : "playguard/dashboard/gauge_idle"_i18n;
+        case Ring::UNKNOWN: break;
+    }
+    return "playguard/dashboard/gauge_unknown"_i18n;
+}
+
+Ahead ahead(const PtState& pt, bool unlocked, int extra)
+{
+    using Stop = pt_logic::NextStop;
+    const int       today = ui::today_weekday();
+    const LocalTime now   = ui::local_now();
+    Ahead a;
+    a.now = now.hour * 60 + now.minute;
+    // Unlocked, or the timer off: nothing stops play.
+    if (!unlocked && pt.fw_supported && pt.valid && pt.enabled_valid && pt.enabled) {
+        const uint16_t limit = pt.day_min[today];
+        a.no_limit = limit == PT_DAY_NOLIMIT;
+        const int over = pt_logic::over_limit_min(pt, today);
+        if (!a.no_limit && pt.remaining_valid && pt.remaining_ns > 0 && over < 0)
+            a.left = (int)((uint64_t)pt.remaining_ns / 60000000000ULL);
+        // The amount added to the limit (24 h at most, as add_extra_minutes
+        // writes it), from the time left or the time over it.
+        if (extra > 0 && !a.no_limit && pt.remaining_valid) {
+            const int base  = over >= 0 ? -over : std::max(0, a.left);
+            const int added = std::min(24 * 60, limit + extra) - limit;
+            if (base + added > 0) {
+                a.left       = base + added;
+                a.with_extra = true;
+            }
+        }
+        a.stop = pt_logic::next_stop(a.now, a.left, pt.bed[today]);
+    }
+    const std::string amount = ui::fmt_limit((uint16_t)extra);
+    const std::string at     = date::hh_mm(a.stop.at);
+    a.icon = a.stop.kind == Stop::TIME_UP ? "timer" : "moon";
+    if (unlocked && pt.valid && pt.day_min[today] != PT_DAY_NOLIMIT) {
+        // Nothing stops play while unlocked: the headline says the limit is
+        // on hold, this line why.
+        a.text = "playguard/dashboard/gauge_unlocked"_i18n;
+        a.icon = "unlock";
+    } else if (a.stop.kind == Stop::TIME_UP) {
+        a.text = a.with_extra ? aurore::getStr("playguard/cadran/today/next_with_extra", amount, at) : aurore::getStr("playguard/cadran/today/next_time_up", at);
+    } else if (a.stop.kind == Stop::BEDTIME) {
+        a.text = a.with_extra ? aurore::getStr("playguard/cadran/today/next_with_extra_bed", amount, at)
+                              : aurore::getStr("playguard/cadran/today/next_bedtime", at, ui::fmt_limit((uint16_t)a.stop.in));
+    } else if (a.stop.kind == Stop::BEDTIME_NOW) {
+        a.text = aurore::getStr("playguard/cadran/today/next_bedtime_now", at);
+    }
+    klog::verbose("overview", "next stop kind {} at {} (in {}), left {} min, extra {}, unlocked {}", (int)a.stop.kind, a.stop.at, a.stop.in, a.left, extra,
+                  unlocked);
+    return a;
 }
 
 }   // namespace overview

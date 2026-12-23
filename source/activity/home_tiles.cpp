@@ -4,11 +4,11 @@
 #include <algorithm>
 #include <utility>
 
-#include "action/message_flow.hpp"
 #include "action/notices.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_logic.hpp"
 #include "action/sidebar_logic.hpp"
+#include "activity/message_place.hpp"
 #include "app.hpp"
 #include "tab/clock_tab.hpp"
 #include "ui/play_ui.hpp"
@@ -26,6 +26,8 @@ using mosaic_home::StageSays;
 using mosaic_home::Tile;
 using mosaic_home::Tone;
 using Now = std::shared_ptr<const overview::Reading>;
+
+constexpr float SIDES = 44;   // MosaicHome's
 
 bool shown(const std::string& tab)
 {
@@ -158,6 +160,17 @@ Says state_or_to_do(const std::string& tab, std::string state)
     return { std::move(state) };
 }
 
+mosaic_home::Shortcut shortcut(const std::string& tab, const std::string& icon, int position)
+{
+    return { tab, icon,
+             [tab]() {
+                 const int count = notices::tab_count(tab);
+                 return mosaic_home::ShortcutSays{ tab_name(tab), count > 0 ? aurore::getStr("playguard/home/to_check", count) : "" };
+             },
+             [position]() { ui::open_tab(position); } };
+}
+}   // namespace
+
 mosaic_home::Status status(const overview::Reading& now)
 {
     // As the header's pill says it over the sidebar (screen_hooks)
@@ -168,62 +181,6 @@ mosaic_home::Status status(const overview::Reading& now)
     if (now.status.restriction_enabled) return { "playguard/cadran/pill/pc_on"_i18n, Tone::ACCENT };
     return { "playguard/cadran/today/pc_title"_i18n + " · " + "playguard/cadran/pill/pc_off"_i18n, Tone::DANGER };
 }
-
-mosaic_home::Shortcut shortcut(const std::string& tab, const std::string& icon, int position)
-{
-    return { tab, icon,
-             [tab]() {
-                 const int count = notices::tab_count(tab);
-                 return mosaic_home::ShortcutSays{ tab_name(tab), count > 0 ? aurore::getStr("playguard/home/to_check", count) : "" };
-             },
-             [position]() { ui::open_tab(position); } };
-}
-// Where a server's message shows: in place of the header, as the tiles leave
-// no room for both.
-class MessagePlace : public aurore::Box
-{
-  public:
-    explicit MessagePlace(aurore::Box& home) : aurore::Box(aurore::Axis::COLUMN), slot(message_flow::slot())
-    {
-        aurore::View* mark = home.getView("cadran_mark");
-        this->header       = mark ? mark->getParent() : nullptr;
-        this->setAlignItems(aurore::AlignItems::STRETCH);
-        this->setShrink(0);
-        this->slot->setMargins(aurore::dp(EDGE), aurore::dp(SIDES), 0, aurore::dp(SIDES));
-        this->addView(this->slot);
-    }
-
-    // The slot fills and empties by itself
-    void onLayout() override
-    {
-        aurore::Box::onLayout();
-        if (!this->header) return;
-        const auto wanted = this->slot->getVisibility() == aurore::Visibility::VISIBLE ? aurore::Visibility::GONE : aurore::Visibility::VISIBLE;
-        const bool tall = wanted == aurore::Visibility::GONE && this->slot->getHeight() > aurore::dp(TALL);
-        if (this->header->getVisibility() == wanted && !tall) return;
-        aurore::sync([this, alive = std::weak_ptr<bool>(this->alive), wanted, tall]() {
-            if (alive.expired()) return;
-            this->header->setVisibility(wanted);
-            // One with a picture keeps the shortcuts clear of the bottom bar
-            if (!tall || this->slot->getChildren().empty()) return;
-            auto* card = dynamic_cast<aurore::Box*>(this->slot->getChildren().front());
-            if (!card || card == this->tightened) return;
-            this->tightened = card;
-            card->setPaddingTop(aurore::dp(TIGHT));
-            card->setPaddingBottom(aurore::dp(TIGHT));
-        });
-    }
-
-  private:
-    static constexpr float SIDES = 44, EDGE = 8;     // MosaicHome's sides
-    static constexpr float TALL = 92, TIGHT = 9;
-
-    aurore::Box*          slot;
-    aurore::View*         header = nullptr;
-    const aurore::View*   tightened = nullptr;   // compared, never read
-    std::shared_ptr<bool> alive  = std::make_shared<bool>(true);
-};
-}   // namespace
 
 mosaic_home::MosaicHome* make(Now now)
 {
@@ -262,7 +219,7 @@ mosaic_home::MosaicHome* make(Now now)
     setup.shortcuts.push_back(mosaic_home::notices_shortcut());
     setup.status = [now]() { return status(*now); };
     auto* home = new mosaic_home::MosaicHome(std::move(setup));
-    home->addView(new MessagePlace(*home), 1);   // over the backdrop, before the header
+    home->addView(new MessagePlace(*home, SIDES), 1);   // over the backdrop, before the header
     return home;
 }
 

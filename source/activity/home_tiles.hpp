@@ -17,4 +17,7 @@ namespace home_tiles
 // MosaicHome::refresh().
 mosaic_home::MosaicHome* make(std::shared_ptr<const overview::Reading> now);
 
+// The parental controls' state, as the header's pill says it over the sidebar.
+mosaic_home::Status status(const overview::Reading& now);
+
 }   // namespace home_tiles

@@ -38,6 +38,9 @@ class TabBase : public aurore::Box
     // Entered from the sidebar for the first time: the first row marked with
     // something to do (mark), else the first row.
     aurore::View* getDefaultFocus() override;
+    // For a tab gone through as one place among others (activity/home_shore):
+    // always from its first row.
+    void start_at_top() { this->focused_once = true; }
     void        onChildFocusGained(aurore::View* directChild, aurore::View* focusedView) override;
 
   protected:

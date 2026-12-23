@@ -7,6 +7,7 @@
 #include "action/pt_flow.hpp"
 
 #include <aurore.hpp>
+#include <array>
 
 #include <aurore/cadran/ui/cadran_modal.hpp>
 #include <aurore/cadran/ui/cadran_text.hpp>
@@ -17,6 +18,7 @@
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
 #include "action/sync_flow.hpp"
+#include "app.hpp"
 #include "core/platform.h"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
@@ -275,6 +277,33 @@ void pick_limit(const std::string& title, uint16_t current, std::function<void(u
         } else {
             on_value(pt_logic::quick_values()[index]);
         }
+    });
+}
+
+void choose_today_limit(const PtState& pt, std::function<void()> refresh)
+{
+    klog::debug("pt", "today's limit chooser (read-only {}, firmware ok {}, valid {})", app::read_only(), pt.fw_supported, pt.valid);
+    if (app::read_only() || !pt.fw_supported || !pt.valid) {
+        ui::open_tab(ui::tab::play_timer);
+        return;
+    }
+    const int today = ui::today_weekday();
+    std::array<uint16_t, 7> days;
+    for (int d = 0; d < 7; d++) days[d] = pt.day_min[d];
+    pick_limit(aurore::getStr("playguard/play_timer/perday/pick_title", ui::day_name(today)), days[today],
+               [refresh, today, days](uint16_t v) mutable {
+        if (v == days[today]) {
+            klog::debug("pt", "limit of day {} picked again ({} min), nothing to write", today, (int)v);
+            return;
+        }
+        klog::info("pt", "limit of day {} {} -> {} min (65535 = none) asked", today, (int)days[today], (int)v);
+        days[today] = v;
+        confirm_write("", "playguard/play_timer/confirm_set"_i18n, [refresh, days](bool did_unlock) {
+            Result rc = write_days(days.data(), "per_day");
+            if (R_FAILED(rc)) klog::error("pt", "today's limit write failed, rc 0x{:x}", (unsigned)rc);
+            else klog::info("pt", "today's limit written (unlocked for it: {})", did_unlock);
+            finish_write(rc, did_unlock, "playguard/play_timer/written_days"_i18n, "playguard/play_timer/write_err"_i18n, refresh);
+        }, days.data(), false, aurore::getStr("playguard/cadran/today/limit_title", ui::day_name_in_text(today)));
     });
 }
 

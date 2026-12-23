@@ -86,6 +86,10 @@ Tabs in the sidebar. The
 and a touch opening tabs on screens of their own and B coming back to the
 tile left, a tab hidden in Preferences losing its place, then Boréale chosen
 again: the sidebar, on the line it was chosen from. The
+"horizon" one wears the Horizon appearance: Today on the shore, an amount of
+extra time previewed on its line, the places beside it with L and R, B coming
+back to Today, every tab in the sheet of +, one hidden in Preferences losing
+its place, then Boréale chosen again. The
 "cadranlarge" one shows Today, the Play timer, Activity, Console,
 Preferences, About, Help and the child screen with Preferences › Text size ›
 Larger (as on a TV): Today on one screen, the lists' tiles and cards laid out
@@ -221,7 +225,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -278,6 +282,7 @@ CADRANUNLOCKED = SCENARIO == "cadranunlocked"
 CADRANLARGE = SCENARIO == "cadranlarge"
 HIDDENTABS = SCENARIO == "hiddentabs"
 MOSAIC = SCENARIO == "mosaic"
+HORIZON = SCENARIO == "horizon"
 BEDTIME = SCENARIO == "bedtime"
 BREAKS = SCENARIO == "breaks"
 FORWARDERS = SCENARIO == "forwarders"
@@ -824,6 +829,9 @@ if HIDDENTABS:
 if MOSAIC:
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}}, open(config_file, "w"))
+if HORIZON:
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, open(config_file, "w"))
 if BREAKS:
     # The timer only warns at the limit (the pauses need it), no rules.json yet
     # and no agent on the card: the screen says so until the agent is there.
@@ -3421,7 +3429,7 @@ if HIDDENTABS:
                 fail(f"the journal has no line for: {needle}")
     finish(check_sidebar_log)
 if MOSAIC:
-    wait_until("the landscape is there", lambda: logged("pictures: 2 shown"))
+    wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))
     shot("01_home")            # Today in the middle has the focus
     key("Return")
     shot("02_today")           # on Extra time, as its button says
@@ -3451,6 +3459,43 @@ if MOSAIC:
     time.sleep(1)              # every screen made again
     shot("08_sidebar")
     for needle in ("tile 'activity' opened", "tile 'dashboard' opened", "tile 'restrictions' opened"):
+        if not logged(needle):
+            fail(f"the log has no line for: {needle}")
+    finish()
+if HORIZON:
+    wait_until("the landscape is there", lambda: logged("pictures: 1 of 1 shown"))
+    shot("01_today")           # the first amount of extra time has the focus: when play would end with it
+    key("Right", 5)            # the other amounts, "...", Stop for today, Show the child
+    shot("02_child_button")
+    key("Return")
+    shot("03_child")
+    key("Return")              # A: the parent again
+    key("Down")                # the clock alert
+    shot("04_clock_alert")
+    key("r")                   # R: Activity
+    shot("05_activity")
+    key("r")                   # Play timer
+    shot("06_play_timer")
+    key("Escape")              # B: Today
+    shot("07_back")
+    key("p")                # every tab in a sheet
+    shot("08_all_tabs")
+    key("Down", 8)             # Preferences
+    key("Return")
+    go_to("Activity")          # in Tabs in the sidebar, past the app's lines
+    key("Return")              # hidden
+    key("Escape")
+    shot("09_activity_hidden") # its place gone
+    key("p")
+    key("Down", 7)             # Preferences, a line less above it
+    key("Return")
+    go_to("Appearance")
+    key("Return")
+    key("Up", 2)               # its choices: Boréale above Mosaic and Horizon
+    key("Return")
+    time.sleep(1)              # every screen made again
+    shot("10_sidebar")
+    for needle in ("horizon: 3 places, 'today' first", "place 'activity'", "place 'play_timer'", "horizon: 2 places, 'today' first"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
     finish()
@@ -4136,7 +4181,7 @@ if SERVER_MESSAGES:
 
     def next_starts():
         """What the next starts show, everything unread again: the banner over Today, the poster, the banner over
-        the tiles; and nothing over the PIN, a screen of the parental controls or the child screen."""
+        the tiles and the shore; and nothing over the PIN, a screen of the parental controls or the child screen."""
         def start(name, config=None, most="banner", mode="messages", then=None, read=(), **more):
             for path, change in ((os.path.join(shelf_dir, "state.json"), lambda j: j.update(read=list(read), seen=[])),
                                  (settings_file, lambda j: [s.update(most=most, told=[]) for s in j["servers"].values()])):
@@ -4171,6 +4216,8 @@ if SERVER_MESSAGES:
         start("24_banner_tiles", {"look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}})
         start("24b_image_tiles", {"look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}}, read=["m_49", "m_48"],
               then=after("24c_focus", "Up"))
+        start("24d_banner_shore", {"look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, then=after("24e_focus", "Up"))
+        start("24f_image_shore", {"look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, read=["m_49", "m_48"])
         start("25_pin", {"pin_lock": "open", "start_tab": "restrictions"}, most="poster",
               then=lambda: (time.sleep(7), after("26_restrictions")()), PLAYGUARD_SIM_PIN_MS="8000")
         if [m for s in json.load(open(settings_file, encoding="utf-8"))["servers"].values() for m in s["told"]]:

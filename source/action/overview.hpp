@@ -1,6 +1,6 @@
 // overview — what the main screen shows of the console now, read in one go for
-// Today (tab/dashboard_tab) and for the tiles of the "mosaique" appearance
-// (activity/home_tiles): the play timer, the parental controls, the network
+// Today (tab/dashboard_tab), for the tiles of the "mosaique" appearance
+// (activity/home_tiles) and the shore of the "horizon" one (activity/home_shore): the play timer, the parental controls, the network
 // clock, today's play time. Each reading also feeds what watches the console
 // while PlayGuard is open: the changes made outside it (action/outside_watch),
 // a timer that stopped counting (action/timer_health), the notification bell.
@@ -53,5 +53,22 @@ struct RingWords
     std::string caption;
 };
 RingWords ring_words(const PtState& pt, const pt_logic::RingState& ring);
+
+// Today's time played in words: "Played: 1 h 20 of 2 h", or why there is none.
+std::string played_words(const PtState& pt, bool unlocked, const TodayLog& log);
+
+// What stops play first today, with `extra` minutes more when some are being
+// chosen, in words and as moments of the day (minutes after midnight).
+struct Ahead
+{
+    pt_logic::NextStop stop;
+    int         now  = 0;
+    int         left = -1;             // minutes of play left, the extra ones in; -1: none counting down
+    bool        with_extra = false;    // `extra` counts in it
+    bool        no_limit   = false;    // none today
+    std::string text;                  // "If play goes on, time is up around 16:40"; "" for nothing to say
+    const char* icon = "timer";
+};
+Ahead ahead(const PtState& pt, bool unlocked, int extra = 0);
 
 }   // namespace overview

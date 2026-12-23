@@ -111,7 +111,7 @@ class DashboardTab : public TabBase
     std::vector<aurore::Box*> amount_chips;
 
     // refresh()'s sections.
-    void show_headline(int today, bool unlocked, const overview::TodayLog& log);
+    void show_headline(bool unlocked, const overview::TodayLog& log);
     void show_ring(bool unlocked);
     void show_next(bool unlocked);
     void show_low(bool unlocked);
@@ -123,7 +123,6 @@ class DashboardTab : public TabBase
     void show_outside_card(const std::vector<std::string>& lines);
     void show_moved_card();
     void fit_text_size();
-    void choose_today_limit();
     // A game is open on HOME, its time still counting (not while unlocked:
     // the headline says the time may not count).
     bool home_counts() const;

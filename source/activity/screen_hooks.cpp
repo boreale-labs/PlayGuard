@@ -204,9 +204,9 @@ void install_screen_hooks()
 
     h.refresh_shown = []() {
         TabBase::refresh_shown();
-        MainActivity::refresh_tiles();
+        MainActivity::refresh_home();
     };
-    h.shown_screen = []() { return MainActivity::tiles_on_top() ? std::string("home") : TabBase::shown_screen(); };
+    h.shown_screen = []() { return MainActivity::home_on_top() ? std::string("home") : TabBase::shown_screen(); };
     h.main_screen = []() { return TabBase::main_screen(); };
     h.is_tab = [](aurore::View* v) { return dynamic_cast<TabBase*>(v) != nullptr; };
     h.tab_position = [](const std::string& screen) {

@@ -1,0 +1,38 @@
+// home_shore — PlayGuard's main screen under the "horizon" appearance: a
+// landscape whose shore is the line of the day (boreale-kit's
+// view/horizon_home). Today says the play left, when the games were played and
+// when play stops, with extra time under it; the Activity and Play timer tabs
+// are the places beside it. All the other tabs are a press of + away, each on
+// a screen of its own (activity/tab_screen_activity).
+// Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#pragma once
+
+#include <functional>
+#include <memory>
+#include <string>
+
+#include "action/overview.hpp"
+#include "view/horizon_home.hpp"
+
+namespace home_shore
+{
+
+constexpr const char* TODAY = "today";
+
+// The place of a tab (ui::tab): "" when it has none, or is hidden in Preferences.
+std::string place_of(int position);
+
+struct Hooks
+{
+    std::function<void()>     read;         // reads `now` again (overview::read)
+    std::function<void()>     read_again;   // the same, then HorizonHome::refresh(): after a change made from it
+    std::function<void(bool)> on_place;     // another place is shown: Today, or not
+};
+
+// The main screen, which says what `now` holds.
+horizon_home::HorizonHome* make(std::shared_ptr<const overview::Reading> now, Hooks hooks);
+
+// Every tab in a sheet at the side.
+void open_all_tabs();
+
+}   // namespace home_shore

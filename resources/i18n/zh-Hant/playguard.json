@@ -71,7 +71,9 @@
         "clock": "時鐘",
         "to_check": "{} 項待檢查",
         "left_of": "剩餘（共 {}）",
-        "free_played": "今日已玩 · 無限制"
+        "free_played": "今日已玩 · 無限制",
+        "left_today": "今天剩餘",
+        "all_settings": "所有設定"
     },
     "dashboard": {
         "pc_active": "啟用中",
