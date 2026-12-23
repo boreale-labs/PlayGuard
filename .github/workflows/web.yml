@@ -65,8 +65,8 @@ jobs:
           # of its tag, and what main has since (tools/build_site.py).
           fetch-depth: 0
           filter: blob:none
-      - name: Aurore's nanovg
-        run: git -C library/aurore submodule update --init --depth 1 library/lib/extern/nanovg
+      - name: Aurore's nanovg (with its stb)
+        run: git -C library/aurore submodule update --init --recursive --depth 1 library/lib/extern/nanovg
       # What this build makes, and what it takes from main's last one (its
       # `site` artifact): a few minutes for most changes, the long work only
       # where it is needed.

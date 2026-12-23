@@ -31,6 +31,8 @@ BUILD   := build
 KIT     := library/boreale-kit/source
 # PlayGuard's module of the shared agent (library/boreale-link, a submodule): the C service layer, the remote link and the play log, shared by the app, the agent and the recovery module.
 PG      := library/boreale-link/modules/playguard
+# stb's headers, from the boreale-labs/stb fork: a submodule of Aurore's nanovg (git submodule update --init --recursive).
+STB     := library/aurore/library/lib/extern/nanovg/extern/stb
 DESKTOP := build-desktop
 WEB     := build-web
 CC      ?= gcc
@@ -104,7 +106,7 @@ rescue:
 # The PIN gate's screen as PNG files, one per state (tools/gate_preview.c).
 gate-preview:
 	@mkdir -p build/gate-preview
-	@$(CC) -std=gnu11 -O2 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem library/aurore/library/lib/extern/nanovg/src tools/gate_preview.c source/core/gate.c \
+	@$(CC) -std=gnu11 -O2 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem $(STB) tools/gate_preview.c source/core/gate.c \
 		source/core/gate_screen.c source/core/gate_text.c extern/stb/pg_stb.c extern/stb/stb_image_write.c -lm \
 		-o build/gate-preview/gate_preview
 	@build/gate-preview/gate_preview build/gate-preview $(or $(GATE_LANG),1) $(or $(GATE_THEME),dark)
@@ -187,7 +189,7 @@ console_info_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KI
 rescue_SRC   := $(PG)/core/rescue.c tests/rescue/test.c
 rescue_FLAGS := -std=c11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 gate_screen_SRC   := source/core/gate_screen.c source/core/gate_text.c extern/stb/pg_stb.c tests/gate_screen/test.c
-gate_screen_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem library/aurore/library/lib/extern/nanovg/src
+gate_screen_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Iextern/stb -isystem $(STB)
 gate_screen_LIBS  := -lm
 rescue_page_SRC   := source/util/rescue_page.cpp library/aurore/library/lib/extern/qrcodegen/qrcodegen.cpp tests/rescue_page/test.cpp
 rescue_page_FLAGS := $(TEST_CXXFLAGS) -Isource -isystem library/aurore/library/include/aurore/extern/qrcodegen
@@ -312,9 +314,9 @@ full_backup_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(KIT)/util/sha2
 full_backup_LIBS  := -lz
 profiles_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/profiles.cpp tests/profiles/test.cpp
 forwarders_SRC    := $(KIT)/util/paths.cpp source/util/nro.cpp source/util/forwarders.cpp source/util/forwarder_icon.cpp source/util/forwarder_library.cpp source/util/forwarder_gate.cpp $(KIT)/util/patches.cpp source/action/forwarders_logic.cpp tests/forwarders/test.cpp
-forwarders_FLAGS  := $(TEST_CXXFLAGS) -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
+forwarders_FLAGS  := $(TEST_CXXFLAGS) -isystem $(STB) -isystem extern/stb
 forwarders_CSRC   := tests/forwarders/stb.c extern/stb/stb_image_write.c source/core/gate.c $(KIT)/core/calendar.c
-forwarders_CFLAGS := -std=gnu11 -w -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
+forwarders_CFLAGS := -std=gnu11 -w -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -isystem $(STB) -isystem extern/stb
 forwarders_LIBS   := -lm
 forwarder_rules_logic_SRC   := $(KIT)/util/paths.cpp source/util/forwarders.cpp $(KIT)/util/patches.cpp $(KIT)/util/date.cpp source/util/gate_tally.cpp source/action/forwarders_logic.cpp source/action/forwarder_rules_logic.cpp tests/forwarder_rules_logic/test.cpp
 forwarder_rules_logic_CSRC   := source/core/gate.c $(KIT)/core/calendar.c
@@ -391,8 +393,8 @@ sim_backend_CSRC   := $(KIT)/sim/sim_sysinfo.c $(KIT)/sim/sim_local_time.c $(add
 # Atomic coverage counters: the suite runs the same code from several threads
 # at once, and gcov's plain counters then come out wrong (negative ones, that
 # gcovr refuses).
-sim_backend_FLAGS  := $(TEST_CXXFLAGS) -fprofile-update=atomic -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
-sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem library/aurore/library/lib/extern/nanovg/src -isystem extern/stb
+sim_backend_FLAGS  := $(TEST_CXXFLAGS) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb
+sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb
 sim_backend_LIBS   := -pthread -lm
 # A whole text read as a number (header only).
 log_files_SRC   := $(KIT)/util/paths.cpp source/util/nand.cpp $(KIT)/util/log_files.cpp source/util/data_move.cpp tests/log_files/test.cpp
@@ -471,7 +473,8 @@ $(TEST_OKS): $(TESTOUT)/%.ok: $(TESTOUT)/%
 	@$< $($*_ARGS) > $<.log 2>&1; r=$$?; cat $<.log; if [ $$r -eq 0 ]; then touch $@; else echo "$*: exit status $$r" >&2; exit $$r; fi
 
 test:
-	@test -f $(JSON_HPP) || { echo "Aurore is missing (nlohmann/json for the tests): run git submodule update --init"; exit 1; }
+	@test -f $(JSON_HPP) || { echo "Aurore is missing (nlohmann/json for the tests): run git submodule update --init --recursive"; exit 1; }
+	@test -f $(STB)/stb_image.h || { echo "stb is missing (a submodule of Aurore's nanovg): run git submodule update --init --recursive"; exit 1; }
 	@rm -f $(TEST_OKS)
 	@$(MAKE) --no-print-directory -k $(if $(findstring -j,$(MAKEFLAGS)),,-j$(JOBS)) -Otarget $(TEST_OKS)
 
