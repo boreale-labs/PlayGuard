@@ -212,16 +212,8 @@ class Sheet : public aurore::Box
             return true;
         }, true, true);
 #if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-        // The desktop build: the keyboard has no X, Y, L or R; its x, y, q
-        // and e.
-        this->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_X), [this](aurore::View*) {
-            this->jump();
-            return true;
-        });
-        this->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_Y), [this](aurore::View*) {
-            this->choose(0);
-            return true;
-        });
+        // The desktop build: q and e as well as l and r (Aurore's key map,
+        // which has x and y too).
         this->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_Q), [this](aurore::View*) {
             this->move(-1);
             return true;

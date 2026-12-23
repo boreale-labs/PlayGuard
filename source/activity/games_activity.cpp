@@ -147,14 +147,6 @@ void GamesActivity::set_hints()
         this->pick_period();
         return true;
     });
-#if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-    // The desktop build: the keyboard has no Ⓨ, so the Y key (smoke test). Not in
-    // a browser, where the page presses Ⓨ itself for the Y key (web/README.md).
-    frame->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_Y), [this](aurore::View*) {
-        this->switch_view();
-        return true;
-    });
-#endif
     view_cell->setDetailText(aurore::getStr(std::format("playguard/library/views/{}", this->grid ? 1 : 0)));
     period_cell->setDetailText(period_label(this->period));
     period_caption->setText(period_label(this->period));

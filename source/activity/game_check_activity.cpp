@@ -59,18 +59,6 @@ void GameCheckActivity::onContentAvailable()
         this->switch_view();
         return true;
     });
-#if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-    // The desktop build: the keyboard has no Ⓡ nor Ⓨ, so the R and Y keys
-    // (smoke test), Y for the game with the focus.
-    this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_R), [this](aurore::View*) {
-        this->switch_view();
-        return true;
-    });
-    this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_Y), [this](aurore::View*) {
-        if (const u64 id = this->focused_game()) this->toggle(id);
-        return true;
-    });
-#endif
     // The games picked with Ⓨ: how many, and A for what to do with them.
     this->selection = new aurore::DetailCell();
     this->selection->setMarginBottom(6);
