@@ -16,7 +16,7 @@
 #include "gate.h"
 #include "gate_screen.h"
 #include "gate_text.h"
-#include "stb_image_write.h"
+#include <stb_image_write.h>
 #include "../source/sim/sim_homebrew_icons.h"
 
 static unsigned char *slurp(const char *path, size_t *n)

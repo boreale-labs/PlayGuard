@@ -1,6 +1,6 @@
 // stb_truetype and stb_image (JPEG only), static, behind pg_stb.h (public
-// domain: their authors' terms at the end of each header, in Aurore's
-// nanovg folder, which this includes).
+// domain: their authors' terms at the end of each header, in the
+// boreale-labs/stb fork, which Aurore's nanovg brings).
 #include "pg_stb.h"
 
 #include <stdlib.h>

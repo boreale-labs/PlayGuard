@@ -178,7 +178,8 @@ endif ()
 file(GLOB BOREALE_LINK_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-link/source/*.c)
 list(APPEND PLAYGUARD_SRC ${BOREALE_LINK_SRC})
 
-# JPEG writing for the NRO forwarders' icons (public domain, vendored: extern/stb).
+# JPEG writing for the NRO forwarders' icons (stb_image_write, from
+# Aurore's stb; extern/stb builds it).
 list(APPEND PLAYGUARD_SRC ${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/stb_image_write.c)
 # Fonts and JPEGs for the PIN gate's screen (core/gate_screen.c), on the console.
 if (PLATFORM_SWITCH)
@@ -198,8 +199,7 @@ if (NOT PLATFORM_SWITCH)
 endif ()
 # -ffunction-sections / -fdata-sections come from Aurore (PUBLIC) and
 # --gc-sections from libnx's switch.specs.
-# Warnings on PlayGuard's own sources (not Aurore, not the vendored
-# stb); CI turns them into errors with -DPLAYGUARD_WERROR=ON.
+# Warnings on PlayGuard's own sources (not Aurore, not stb); CI turns them into errors with -DPLAYGUARD_WERROR=ON.
 option(PLAYGUARD_WERROR "Treat PlayGuard's compiler warnings as errors" OFF)
 # Also a switch case falling into the next unmarked, a class with virtual
 # functions whose destructor is not virtual (C++ only), and a name that hides
