@@ -11,6 +11,7 @@
 #include <aurore/cadran/util/text.hpp>
 #include <aurore/cadran/view/cadran_icon.hpp>
 
+#include "action/atlas_cover_flow.hpp"
 #include "action/forwarder_flow.hpp"
 #include "action/forwarders_text.hpp"
 #include "action/game_icons.hpp"
@@ -799,7 +800,8 @@ void ForwardersActivity::pick_wait()
 void ForwardersActivity::pick_icon(const Row& row)
 {
     const Row r = row;
-    // Its .nro's own first, then PlayGuard's library, then the album's
+    // Its .nro's own first, then PlayGuard's library, the games' covers from
+    // Atlas (action/atlas_cover_flow), then the album's
     // screenshots, the newest first (none: the sheet says how to take one),
     // then the pictures dropped in the SD card's icons folder.
     std::vector<std::string> shots = forwarder_flow::album_shots();
@@ -807,6 +809,10 @@ void ForwardersActivity::pick_icon(const Row& row)
     std::weak_ptr<bool> weak = this->alive;
     icon_sheet::open(r, std::move(shots), files, [this, weak, r](const std::string& shot, int x) {
         if (weak.expired()) return;
+        if (!atlas_cover_flow::keep(shot)) {
+            ui::error("playguard/activity/picture/save_err"_i18n);
+            return;
+        }
         forwarder_flow::set_icon(r, shot, x, this->then_rebuild(r.id));
     });
 }

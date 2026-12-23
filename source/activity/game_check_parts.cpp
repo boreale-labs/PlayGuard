@@ -5,12 +5,10 @@
 
 #include <aurore/cadran/ui/cadran_list.hpp>
 
-#include "action/atlas_cover_flow.hpp"
 #include "action/game_cover.hpp"
 #include "action/game_icons.hpp"
 #include "action/play_data.hpp"
 #include "app.hpp"
-#include "util/atlas_covers.hpp"
 #include "util/title_id.hpp"
 
 using namespace aurore::literals;
@@ -189,10 +187,8 @@ aurore::Box* details_view(const GameFacts& g, GameIssue issue, u32 current_hos, 
 
 std::vector<unsigned char> icon_of(u64 app_id)
 {
-    // The picture a parent chose for it, as in the lists, else its cover from
-    // Atlas, else its own icon.
+    // The picture a parent chose for it, as in the lists, else its own icon.
     std::vector<unsigned char> bytes = game_cover::read(game_cover::source(app_id));
-    if (bytes.empty()) bytes = atlas_covers::read_picture(atlas_cover_flow::file(app_id));
     return bytes.empty() ? game_icons::own_bytes(app_id) : bytes;
 }
 

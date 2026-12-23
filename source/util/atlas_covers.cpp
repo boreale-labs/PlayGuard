@@ -4,6 +4,7 @@
 #include <sys/stat.h>
 
 #include <algorithm>
+#include <set>
 
 #include <aurore/extern/nlohmann/json.hpp>
 
@@ -14,6 +15,12 @@
 
 namespace atlas_covers
 {
+
+namespace
+{
+constexpr const char* REF_PREFIX = "sdmc:/config/playguard/icons/atlas/";
+constexpr const char* REF_SUFFIX = ".jpg";
+}   // namespace
 
 Book parse(const std::string& text)
 {
@@ -52,6 +59,34 @@ std::string name_of(const Book& book, uint64_t title)
 {
     const auto it = book.games.find(title);
     return it == book.games.end() ? "" : it->second;
+}
+
+std::vector<uint64_t> offered(const Book& book, std::vector<std::pair<uint64_t, uint64_t>> played)
+{
+    std::sort(played.begin(), played.end(), [](const auto& a, const auto& b) {
+        return a.second != b.second ? a.second > b.second : a.first < b.first;
+    });
+    std::vector<uint64_t> out;
+    std::set<std::string> names;
+    for (const auto& [title, seconds] : played) {
+        if (out.size() == OFFERED_MAX) break;
+        const std::string name = name_of(book, title);
+        if (!name.empty() && names.insert(name).second) out.push_back(title);
+    }
+    return out;
+}
+
+std::string ref_of(const std::string& name)
+{
+    return plain_name(name) ? REF_PREFIX + name + REF_SUFFIX : "";
+}
+
+std::string name_of_ref(const std::string& icon)
+{
+    const std::string prefix = REF_PREFIX, suffix = REF_SUFFIX;
+    if (!icon.starts_with(prefix) || !icon.ends_with(suffix) || icon.size() < prefix.size() + suffix.size()) return "";
+    const std::string name = icon.substr(prefix.size(), icon.size() - prefix.size() - suffix.size());
+    return plain_name(name) ? name : "";
 }
 
 bool plain_name(const std::string& name)

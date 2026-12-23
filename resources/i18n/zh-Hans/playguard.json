@@ -461,12 +461,6 @@
             "note": "只有PlayGuard显示此图片。HOME菜单、转发器和远程访问仍使用原始图标。",
             "save_err": "无法将图片保存到 SD 卡。"
         },
-        "atlas": {
-            "title": "来自 Atlas 的游戏封面（经由 wsrv.nl）",
-            "note": "仅在 PlayGuard 中用每款游戏的封面代替图标。关闭时不会请求任何内容。开启后，PlayGuard 会（从 jsDelivr）读取 Atlas 的完整封面列表，然后从 wsrv.nl 下载每张封面，且只下载一次。wsrv.nl 会看到您的 IP 地址和所请求的封面，也就知道是哪款游戏。不会发送账户、游戏时间或主机 ID。您选择的图片优先。数据来自 IGDB.com。",
-            "turn_on": "开启",
-            "own_note": "来自 Atlas 的封面"
-        },
         "sessions": {
             "title": "游玩时段",
             "by_weekday": "按星期",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "无法读取这张图片：请使用边长不超过 4096 像素、总像素不超过 800 万的 JPEG 或 PNG。",
         "icon_title": "在HOME菜单上的图标",
         "icon_library": "PlayGuard图标",
+        "icon_atlas": "游戏封面（Atlas）",
+        "icon_atlas_ask": "显示封面",
+        "icon_atlas_go": "显示",
+        "icon_atlas_note": "来自 Atlas 的封面",
+        "icon_atlas_wait": "正在读取 Atlas 的列表…",
+        "icon_atlas_hint": "在本主机上玩过的游戏的封面。会先显示将发送的内容。",
+        "icon_atlas_none": "Atlas 没有在本主机上玩过的游戏的封面。",
+        "icon_atlas_err": "无法下载封面：请检查网络连接，然后重试。",
+        "icon_atlas_what": "PlayGuard 会（从 jsDelivr）读取 Atlas 的完整封面列表，然后从 wsrv.nl 下载在本主机上玩过的游戏的封面（最多 {} 张），每张只下载一次。wsrv.nl 会看到您的 IP 地址和所请求的封面，也就知道是哪些游戏。不会发送账户、游戏时间或主机 ID。PlayGuard 中的图标不会改变。数据来自 IGDB.com。",
         "icon_album": "相册",
         "icon_lib_note": "来自PlayGuard图标库",
         "icon_suggested": "推荐给此自制软件",

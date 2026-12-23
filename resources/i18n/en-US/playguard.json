@@ -461,12 +461,6 @@
             "note": "Only PlayGuard shows this picture. The HOME menu, the forwarders and Remote access keep the original icon.",
             "save_err": "The picture could not be saved to the SD card."
         },
-        "atlas": {
-            "title": "Game covers from Atlas (via wsrv.nl)",
-            "note": "Each game's cover in place of its icon, in PlayGuard only. Off, nothing is asked. On, PlayGuard reads Atlas' whole list of covers (from jsDelivr), then downloads each cover once from wsrv.nl, which sees your IP address and the cover asked for, so the game. No account, play time or console ID is sent. A picture you chose comes first. Data from IGDB.com.",
-            "turn_on": "Turn on",
-            "own_note": "Its cover from Atlas"
-        },
         "sessions": {
             "title": "Sessions",
             "by_weekday": "By day of the week",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "This picture cannot be read: use a JPEG or PNG of no more than 4096 pixels a side and 8 megapixels.",
         "icon_title": "Its HOME menu icon",
         "icon_library": "PlayGuard's icons",
+        "icon_atlas": "Game covers (Atlas)",
+        "icon_atlas_ask": "Show the covers",
+        "icon_atlas_go": "Show",
+        "icon_atlas_note": "Cover from Atlas",
+        "icon_atlas_wait": "Reading Atlas' list…",
+        "icon_atlas_hint": "The covers of the games played on this console. What is sent is shown first.",
+        "icon_atlas_none": "Atlas has no cover for the games played on this console.",
+        "icon_atlas_err": "The covers could not be downloaded: check the internet connection, then try again.",
+        "icon_atlas_what": "PlayGuard reads Atlas' whole list of covers (from jsDelivr), then downloads the covers of the games played on this console ({} at most), each once, from wsrv.nl, which sees your IP address and the covers asked for, so the games. No account, play time or console ID is sent. The icons in PlayGuard do not change. Data from IGDB.com.",
         "icon_album": "Album",
         "icon_lib_note": "From PlayGuard's library",
         "icon_suggested": "Suggested for this homebrew",

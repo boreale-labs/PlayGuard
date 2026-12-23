@@ -33,7 +33,6 @@
 
 #include "action/crypto_flow.hpp"
 #include "action/appearance_flow.hpp"
-#include "action/atlas_cover_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
 #include "action/critical_section_flow.hpp"
 #include "action/frame_stats_flow.hpp"
@@ -302,7 +301,6 @@ void show_first(aurore::Activity* first)
     aurore::Application::setRedrawOnDemand(config::get().redraw_on_demand);
     aurore::Logger::debug("start-up: redraw on demand {}", config::get().redraw_on_demand ? "on" : "off");
     crypto_flow::apply();       // Help & diagnostics › Developer › Encryption: which AES and SHA-256 the sealed secrets run on
-    atlas_cover_flow::start();  // Activity › Game covers from Atlas, when on
     log_prune_flow::run();  // the reports and crashes past the limits of About › Help & diagnostics
     migration_flow::clean_logs();   // after the prune: only what is kept is read
     mark_step(StartupStep_FirstScreen, "firstscreen");
