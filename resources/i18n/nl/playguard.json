@@ -1936,10 +1936,7 @@
             "backup": "Back-up nodig",
             "console_lock_long": "Lang geblokkeerd",
             "server_backup": "Niet verstuurd"
-        },
-        "server_messages": "Ongelezen berichten op {}",
-        "server_messages_again": "Meld je opnieuw aan bij {} om de berichten te lezen",
-        "server_messages_again_detail": "Deze console mag nog geen berichten lezen of schrijven op de server. Al het andere werkt zoals voorheen, ook als je het niet doet."
+        }
     },
     "cadran": {
         "today": {

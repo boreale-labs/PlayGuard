@@ -55,10 +55,11 @@ void sign_in(const Server& server, bool added, std::function<void()> changed)
         }
         klog::info("lantern", "server {}: {}", added ? "added" : "signed in to again", signed_in ? "signed in" : "not signed in");
         forget_seen();
-        if (signed_in) server_messages_flow::forget();
-        if (changed) changed();
         // As it is now: its uid is new.
-        if (const auto fresh = signed_in ? current() : std::nullopt) server_sharing_flow::ask(*fresh);
+        const std::optional<Server> fresh = signed_in ? current() : std::nullopt;
+        if (fresh) server_messages_flow::forget(*fresh);
+        if (changed) changed();
+        if (fresh) server_sharing_flow::ask(*fresh);
     }, app_backup_flow::sending);   // a backup on its way still goes with the access of before
 }
 
@@ -85,10 +86,10 @@ void disconnect(const Server& server, std::function<void()> changed)
 {
     ui::confirm_danger(aurore::getStr("playguard/server/forget_ask", name_of(server)), "playguard/server/forget"_i18n,
                        [server, changed = std::move(changed)]() {
-                           lantern_sign_in_flow::leave(server, [changed](bool left) {
+                           lantern_sign_in_flow::leave(server, [server, changed](bool left) {
                                if (left && save({})) klog::info("lantern", "server disconnected");
                                forget_seen();
-                               server_messages_flow::forget();
+                               server_messages_flow::forget(server);
                                if (changed) changed();
                            });
                        });

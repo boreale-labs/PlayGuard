@@ -18,6 +18,7 @@
 #include "action/fw_gate.hpp"
 #include "action/game_notice.hpp"
 #include "action/hbmenu_lock.hpp"
+#include "action/message_links.hpp"
 #include "action/nintendo_dns.hpp"
 #include "action/notice_sources.hpp"
 #include "action/notices.hpp"
@@ -499,7 +500,7 @@ void MainActivity::start_steps()
     // What the server asks of this console, in its turn as "What's new".
     steps->push_back({ "Start-up: server sharing", [this]() { server_sharing_flow::start(this); } });
     // Last, so that a message comes over no screen of the ones above.
-    steps->push_back({ "Start-up: server messages", []() { server_messages_flow::start(); } });
+    steps->push_back({ "Start-up: server messages", []() { message_links::start(); } });
 
     auto next = std::make_shared<std::function<void(size_t)>>();
     const auto begun = std::chrono::steady_clock::now();

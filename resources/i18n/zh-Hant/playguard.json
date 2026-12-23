@@ -1936,10 +1936,7 @@
             "backup": "需要備份",
             "console_lock_long": "已長時間鎖定",
             "server_backup": "備份未傳送"
-        },
-        "server_messages": "{} 上有未讀訊息",
-        "server_messages_again": "重新登入 {} 以查看訊息",
-        "server_messages_again_detail": "此主機尚無權在伺服器上讀寫訊息。即使不重新登入，其他功能也照常使用。"
+        }
     },
     "cadran": {
         "today": {

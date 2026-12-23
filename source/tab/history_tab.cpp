@@ -9,10 +9,10 @@
 #include "action/full_backup_flow.hpp"
 #include "action/history_flow.hpp"
 #include "action/lantern_server_flow.hpp"
+#include "action/message_links.hpp"
 #include "action/notice_rules.hpp"
 #include "action/pin_lock.hpp"
 #include "action/server_backup_flow.hpp"
-#include "action/server_messages_flow.hpp"
 #include "action/server_sharing_flow.hpp"
 #include "activity/history_activity.hpp"
 #include "app.hpp"
@@ -112,7 +112,7 @@ HistoryTab::HistoryTab()
 
     server_messages->registerClickAction([this](aurore::View*) {
         klog::info("tab", "history: messages of the server asked");
-        server_messages_flow::open(this->refresher());
+        message_links::open(this->refresher());
         return true;
     });
 
@@ -172,9 +172,9 @@ void HistoryTab::show_server()
     ui::set_visible(server_backups, offered);
     const int64_t last = server_backup_flow::last();
     server_backups->setDetailText(last > 0 ? server_card::ago(last) : "playguard/backup/tile_none"_i18n);
-    const bool messages = !signed_out && server_messages_flow::shown();
+    const bool messages = !signed_out && message_links::shown();
     ui::set_visible(server_messages, messages);
-    server_messages->setDetailText(server_messages_flow::detail());
+    server_messages->setDetailText(message_links::detail());
     const bool sharing = !signed_out && seen.sharing != sharing::Offer::NONE;
     ui::set_visible(server_sharing, sharing);
     server_note->setText(!mine ? "playguard/server/connect_why"_i18n
@@ -188,7 +188,7 @@ void HistoryTab::show_server()
     klog::debug("tab", "history: server {}, backups {}, messages {}", !mine ? "none" : signed_out ? "signed out" : "connected",
                 offered ? "shown" : "not shown", messages ? "shown" : "not shown");
     lantern_server_flow::look(this->refresher());
-    server_messages_flow::look(this->refresher());
+    message_links::look(this->refresher());
 }
 
 aurore::View* HistoryTab::create()
