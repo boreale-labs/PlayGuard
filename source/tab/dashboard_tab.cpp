@@ -8,14 +8,11 @@
 
 #include "action/clock_flow.hpp"
 #include "action/console_actions.hpp"
-#include "action/notice_sources.hpp"
-#include "action/outside_watch.hpp"
+#include "action/overview.hpp"
 #include "action/play_data.hpp"
 #include "action/profile_flow.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
-#include "action/session_pause.hpp"
-#include "action/timer_health.hpp"
 #include "activity/cadran_child_activity.hpp"
 #include "activity/main_activity.hpp"
 #include "app.hpp"
@@ -129,10 +126,9 @@ DashboardTab::DashboardTab()
     setup->addView(week, 0);
     setup->setAlignItems(aurore::AlignItems::CENTER);
     // No limit yet: the Play timer, on its week, where the days are set.
-    setup->registerClickAction([](aurore::View* view) {
-        klog::debug("tab", "today: set up the week pressed (main screen {})", ui::main_screen() != nullptr);
-        if (ui::main_screen()) ui::open_tab(ui::tab::play_timer, "cpt_week");
-        else ui::go_to_tab(view, ui::tab::play_timer);
+    setup->registerClickAction([](aurore::View*) {
+        klog::debug("tab", "today: set up the week pressed");
+        ui::open_tab(ui::tab::play_timer, "cpt_week");
         return true;
     });
     CadranIcon* timer = kit::icon("timer", 18, "cadran/text2");
@@ -252,14 +248,14 @@ DashboardTab::DashboardTab()
         return true;
     });
     // The cards: where each is set.
-    bed_card->registerClickAction([](aurore::View* view) {
+    bed_card->registerClickAction([](aurore::View*) {
         klog::debug("tab", "today: bedtime card, went to Play timer");
-        ui::go_to_tab(view, ui::tab::play_timer);
+        ui::open_tab(ui::tab::play_timer);
         return true;
     });
-    pc_card->registerClickAction([](aurore::View* view) {
+    pc_card->registerClickAction([](aurore::View*) {
         klog::debug("tab", "today: parental controls card, went to Security");
-        ui::go_to_tab(view, ui::tab::security);
+        ui::open_tab(ui::tab::security);
         return true;
     });
     // Inaccurate and writable: the guided measure-and-set path; else the clock's screen.
@@ -279,71 +275,26 @@ void DashboardTab::refresh()
     // watch, the timer health, the bell), read once.
     ui::SameTime same;
 
-    // Every 5 s: one pctl session with only what this screen shows, and the
-    // network clock's accuracy flag alone.
-    // Each reading timed on its own: the cold first refresh (125 ms on the
-    // console) is not told apart otherwise.
-    PctlStatus s;
-    bool network_accurate = false;
-    Result network_rc = 0;
-    SysInfo si;
-    {
-        perf::Timed t("Overview: console readings");
-        pctl_overview_fetch(&s, &this->pt);
-        network_rc = time_network_accuracy(&network_accurate);
-        sysinfo_get(&si);
-    }
+    const overview::Reading r = overview::read();   // every 5 s
+    const PctlStatus& s = r.status;
+    this->pt = r.pt;
+    this->status = r.status;
+    this->sys = r.sys;
+    this->accuracy_rc = r.accuracy_rc;
+    this->accurate = r.accurate;
+    this->clock_inaccurate = r.clock_inaccurate();
+    this->unlocked_now = r.unlocked;
     const PtState& timer = this->pt;
-
-    ui::note_unlocked(s.temp_unlocked_ok, s.temp_unlocked);
-    // Paused for the parent here: the day as it is for the child.
-    session_pause::shown_as_locked(&s, &this->pt);
-    const bool unlocked = s.temp_unlocked_ok && s.temp_unlocked;
-    const bool has_pin  = s.pin_length_ok && s.pin_length > 0;
-    klog::debug("tab", "today: console read (restriction on {} ok {}, unlocked {}, pin {}, timer valid {} enabled {}, applet {})",
-                s.restriction_enabled, s.restriction_enabled_ok, unlocked, has_pin, timer.valid, timer.enabled, si.applet_mode);
-    if (R_FAILED(network_rc)) klog::warn("tab", "today: network clock accuracy unreadable, rc 0x{:x}", (unsigned)network_rc);
-    TodayLog log;
-    {
-        perf::Timed t("Overview: today's log");
-        log = read_today_log();
-    }
-
-    // Changes seen outside PlayGuard, and whether the console counts at all.
-    std::vector<std::string> outside_notes;
-    bool stalled = false;
-    {
-        perf::Timed t("Overview: outside watch");
-        outside_watch::observe(timer);
-        outside_watch::observe_accounts();   // once per run; flagged in the Activity tab
-        outside_notes = outside_watch::notice_lines();
-        stalled = timer_health::observe(timer);
-    }
-    {
-        perf::Timed t("Overview: bell");
-        // The same readings for the notification bell.
-        notice_sources::note_timer_stalled(stalled);
-        notice_sources::refresh_status(s, timer, si, network_rc, network_accurate);
-    }
-
-    this->status = s;
-    this->sys = si;
-    this->accuracy_rc = network_rc;
-    this->accurate = network_accurate;
-    this->clock_inaccurate = R_SUCCEEDED(network_rc) && !network_accurate;
-    this->unlocked_now = unlocked;
-
+    const bool unlocked = r.unlocked;
     const int today = ui::today_weekday();
-    if (stalled) klog::warn("tab", "today: the timer seems stalled (not counting)");
-    if (!outside_notes.empty()) klog::info("tab", "today: {} change(s) seen outside PlayGuard", outside_notes.size());
-    this->show_headline(today, unlocked, log);
+    this->show_headline(today, unlocked, r.log);
     // Visibility last, so a vanished focused view hands the focus to a neighbour.
     const bool pending = pt_flow::restore_pending(timer);
     if (pending) extra_pending->setText(pt_flow::restore_label());
     ui::set_visible_all({ { extra_pending.getView(), pending },
                           { alarm.getView(), pt_flow::alarm_off(timer) },
-                          { applet.getView(), si.applet_mode },
-                          { not_counting.getView(), stalled } });
+                          { applet.getView(), r.sys.applet_mode },
+                          { not_counting.getView(), r.stalled } });
 
     this->list.sync();
     if (!s.restriction_enabled_ok) cadran::set_pill("");
@@ -352,7 +303,7 @@ void DashboardTab::refresh()
     else cadran::set_pill("playguard/cadran/pill/pc_off"_i18n, "alert", cadran::Tone::DANGER);
     this->show_ring(unlocked);
     this->show_next(unlocked);
-    this->show_cards(unlocked, has_pin);
+    this->show_cards(unlocked, r.has_pin);
     this->show_pills();
     // The actions while they can do something.
     const bool can_extra = pt_logic::can_add_extra_time(timer, today, false);
@@ -369,8 +320,8 @@ void DashboardTab::refresh()
     this->show_profile();
     this->fit_text_size();
     this->show_low(unlocked);
-    this->show_outside_card(outside_notes);
-    this->show_steps_card(has_pin);
+    this->show_outside_card(r.outside);
+    this->show_steps_card(r.has_pin);
     this->show_moved_card();
 }
 

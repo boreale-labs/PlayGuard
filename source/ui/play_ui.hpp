@@ -88,6 +88,7 @@ constexpr int console      = 8;   // installed games, firmware, storage, serial,
 constexpr int boreale      = 9;   // remote access, optional modules, the Boréale homebrews
 constexpr int preferences  = 11;  // the app's settings
 constexpr int about        = 12;  // version, updates, help, credits
+constexpr int home         = 100; // no tab: the main screen itself, when it is in tiles (activity/home_tiles)
 // The n-th tab (0 = Today) as a sidebar position (separators count).
 constexpr int of(int n)
 {

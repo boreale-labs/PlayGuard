@@ -67,6 +67,11 @@
         "note": "Je kunt via Console › Compatibiliteit naar dit scherm terugkeren.",
         "update_toast": "PlayGuard {} ondersteunt firmware {}: Info › Op updates controleren."
     },
+    "home": {
+        "clock": "Klok",
+        "to_check": "{} te controleren",
+        "free_played": "vandaag gespeeld · geen limiet"
+    },
     "dashboard": {
         "pc_active": "Actief",
         "pc_off": "Niet ingesteld",

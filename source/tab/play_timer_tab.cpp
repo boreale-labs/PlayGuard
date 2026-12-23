@@ -209,9 +209,9 @@ PlayTimerTab::PlayTimerTab()
 
     // Extra time and no more play today are Today's: a line to it.
     ui::set_detail(today, ui::opens("playguard/tabs/dashboard"_i18n));
-    today->registerClickAction([](aurore::View* view) {
+    today->registerClickAction([](aurore::View*) {
         klog::debug("tab", "play timer: went to Today");
-        ui::go_to_tab(view, ui::tab::dashboard);
+        ui::open_tab(ui::tab::dashboard);
         return true;
     });
     // The network clock decides whether the limit counts right: its screen

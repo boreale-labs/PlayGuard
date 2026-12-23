@@ -67,6 +67,11 @@
         "note": "Você pode voltar a esta tela em Console › Compatibilidade.",
         "update_toast": "O PlayGuard {} é compatível com o firmware {}: Sobre › Procurar atualizações."
     },
+    "home": {
+        "clock": "Relógio",
+        "to_check": "{} a verificar",
+        "free_played": "jogado hoje · sem limite"
+    },
     "dashboard": {
         "pc_active": "Ativo",
         "pc_off": "Não configurado",

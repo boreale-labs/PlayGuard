@@ -15,6 +15,11 @@
 #include "util/pctl_ops_c.hpp"
 #include "util/table_export.hpp"
 
+namespace aurore
+{
+class View;
+}
+
 namespace history_flow
 {
 
@@ -74,9 +79,11 @@ table_export::Table table(const std::vector<history::Entry>& entries);
 // "undo". Says why not when it cannot be.
 void open(const history::Entry& e, std::function<void()> refresh);
 
-// After a change just made (Cadran, the main screen): for a few seconds ZR
-// opens the newest change that can be put back, as open() does, and the
-// footer says so.
+// After a change just made (Cadran, the main screen or a tab on a screen of its
+// own): for a few seconds ZR opens the newest change that can be put back, as
+// open() does, and the footer says so.
 void offer_undo(std::function<void()> refresh);
+// A tab's own screen, `content` its view, is going: the offer made on it goes with it.
+void screen_closed(aurore::View* content);
 
 }   // namespace history_flow

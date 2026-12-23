@@ -67,6 +67,11 @@
         "note": "之後可從「主機 › 相容性」回到此畫面。",
         "update_toast": "PlayGuard {}支援韌體{}：請前往「關於 › 檢查更新」。"
     },
+    "home": {
+        "clock": "時鐘",
+        "to_check": "{} 項待檢查",
+        "free_played": "今日已玩 · 無限制"
+    },
     "dashboard": {
         "pc_active": "啟用中",
         "pc_off": "未設定",

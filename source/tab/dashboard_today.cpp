@@ -1,6 +1,5 @@
-// DashboardTab — Today's time: the log read when the timer says nothing, the headline over
-// the ring, the ring, what stops play next, the text size, the profile and
-// today's limit.
+// DashboardTab — Today's time: the headline over the ring, the ring, what
+// stops play next, the text size, the profile and today's limit.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "tab/dashboard_tab.hpp"
 
@@ -10,7 +9,7 @@
 
 #include <aurore/cadran/ui/cadran_kit.hpp>
 
-#include "action/play_data.hpp"
+#include "action/overview.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
 #include "app.hpp"
@@ -21,26 +20,8 @@
 
 using namespace aurore::literals;
 
-DashboardTab::TodayLog DashboardTab::read_today_log()
-{
-    // Today's play time from the activity log, for when the timer does not
-    // say (no game counted yet today, no limit today). Read again in the
-    // background when older than a few minutes.
-    TodayLog out;
-    const auto log = play_data::latest("");
-    out.ok = log && log->windows_ok;
-    out.played_s = out.ok ? play_data::today_total_s(*log) : 0;
-    klog::verbose("tab", "today: log read (ok {}, {} s played)", out.ok, (unsigned long long)out.played_s);
-    if (!play_data::fresh("", std::chrono::minutes(5)) && !play_data::busy("")) {
-        klog::debug("tab", "today: play data older than 5 minutes, read again in the background");
-        play_data::fetch(nullptr);
-    }
-    out.played_min = (uint16_t)std::min<uint64_t>(1440, (out.played_s + 30) / 60);
-    return out;
-}
-
 // The time played today in words, over the ring's buttons.
-void DashboardTab::show_headline(int today, bool unlocked, const TodayLog& log)
+void DashboardTab::show_headline(int today, bool unlocked, const overview::TodayLog& log)
 {
     const PtState& timer = this->pt;
     if (!timer.fw_supported) {
@@ -113,46 +94,17 @@ void DashboardTab::show_ring(bool unlocked)
         kicker->setText(cadran::upper(aurore::getStr("playguard/cadran/today/kicker", ui::day_name_in_text(today))));
     }
     const pt_logic::RingState st = pt_logic::ring_state(timer, today, unlocked);
-    std::string left = "—", caption;
-    switch (st.kind) {
-        case pt_logic::RingState::NO_PLAY:
-            // A day without play: said in words, not as "0 min".
-            left = "playguard/cadran/today/no_play"_i18n;
-            caption = st.unlocked ? "playguard/cadran/today/unlocked"_i18n : "playguard/cadran/today/today"_i18n;
-            break;
-        case pt_logic::RingState::ON_HOLD:
-            left = ui::fmt_limit(st.limit);
-            caption = "playguard/cadran/today/unlocked"_i18n;
-            break;
-        case pt_logic::RingState::FREE:
-            left = "playguard/cadran/today/free"_i18n;
-            caption = "playguard/cadran/today/no_limit"_i18n;
-            break;
-        case pt_logic::RingState::TIME_UP:
-            left = ui::fmt_played(0);
-            caption = "playguard/cadran/today/time_up"_i18n;
-            break;
-        case pt_logic::RingState::COUNTING:
-            left = ui::fmt_time_left((uint64_t)timer.remaining_ns);
-            caption = "playguard/cadran/today/left"_i18n;
-            break;
-        case pt_logic::RingState::IDLE:
-            left = ui::fmt_limit(st.limit);
-            caption = "playguard/cadran/today/today"_i18n;
-            break;
-        case pt_logic::RingState::UNKNOWN:
-            break;
-    }
+    const overview::RingWords words = overview::ring_words(timer, st);
     // Nothing counted yet: the track alone (the child screen's ring shows it
     // whole, as the time left).
-    klog::debug("tab", "today: ring '{}' / '{}' (state {}, fraction {:.2f})", left, caption, (int)st.kind, st.fraction);
+    klog::debug("tab", "today: ring '{}' / '{}' (state {}, fraction {:.2f})", words.value, words.caption, (int)st.kind, st.fraction);
     ring->setFraction(st.kind == pt_logic::RingState::IDLE ? -1.0f : st.fraction);
     // Today's extra time, the end of today's limit.
     const uint16_t day_limit = timer.valid ? timer.day_min[today] : PT_DAY_NOLIMIT;
     const int extra = timer.valid ? pt_flow::extra_today_minutes(timer) : 0;
     ring->setExtra(!unlocked && extra > 0 && day_limit != PT_DAY_NOLIMIT && day_limit > 0 ? (float)extra / (float)day_limit : 0.0f);
-    ring->setValue(left);
-    ring->setCaption(caption);
+    ring->setValue(words.value);
+    ring->setCaption(words.caption);
 }
 
 void DashboardTab::show_next(bool unlocked)
@@ -268,7 +220,7 @@ void DashboardTab::choose_today_limit()
     // Not writable (read-only, an unknown state): the Play timer, which says why.
     klog::debug("tab", "today: limit chooser (read-only {}, firmware ok {}, valid {})", app::read_only(), this->pt.fw_supported, this->pt.valid);
     if (app::read_only() || !this->pt.fw_supported || !this->pt.valid) {
-        ui::go_to_tab(limit.getView(), ui::tab::play_timer);
+        ui::open_tab(ui::tab::play_timer);
         return;
     }
     // Right here, without the per-day editor: the day's picker, then the one

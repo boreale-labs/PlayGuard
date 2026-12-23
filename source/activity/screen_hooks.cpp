@@ -183,6 +183,7 @@ const std::pair<const char*, int> TABS[] = {
     { "tab/console", ui::tab::console },           { "tab/boreale_hub", ui::tab::boreale },
     { "tab/preferences", ui::tab::preferences },
     { "tab/about", ui::tab::about },
+    { "home", ui::tab::home },   // the main screen in tiles
 };
 }   // namespace
 
@@ -201,8 +202,11 @@ void install_screen_hooks()
         main->open_tab(position, row);
     };
 
-    h.refresh_shown = []() { TabBase::refresh_shown(); };
-    h.shown_screen = []() { return TabBase::shown_screen(); };
+    h.refresh_shown = []() {
+        TabBase::refresh_shown();
+        MainActivity::refresh_tiles();
+    };
+    h.shown_screen = []() { return MainActivity::tiles_on_top() ? std::string("home") : TabBase::shown_screen(); };
     h.main_screen = []() { return TabBase::main_screen(); };
     h.is_tab = [](aurore::View* v) { return dynamic_cast<TabBase*>(v) != nullptr; };
     h.tab_position = [](const std::string& screen) {

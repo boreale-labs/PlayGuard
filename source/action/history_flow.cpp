@@ -443,7 +443,7 @@ void open(const history::Entry& e, std::function<void()> refresh)
 
 namespace
 {
-// The ZR action offer_undo put on the main screen, until it times out.
+// The ZR action offer_undo put on the main screen or a tab's own, until it times out.
 aurore::View*            s_undo_view   = nullptr;
 aurore::ActionIdentifier s_undo_action = 0;
 size_t                 s_undo_timer  = 0;
@@ -463,7 +463,10 @@ void offer_undo(std::function<void()> refresh)
 {
     constexpr long OFFER_MS = 8000;
     aurore::Activity* main = ui::main_screen();
-    if (!main || aurore::Application::getActivitiesStack().back() != main) return;
+    if (!main) return;
+    // The main screen, or a tab opened on a screen of its own (activity/tab_screen_activity)
+    aurore::Activity* top = aurore::Application::getActivitiesStack().back();
+    if (top != main && !(top->getContentView() && top->getContentView()->getView("tab_screen"))) return;
     withdraw_undo();
     // The change just recorded (a write records it before it ends), when it
     // can be put back; not an undo itself, and nothing when the write
@@ -471,7 +474,7 @@ void offer_undo(std::function<void()> refresh)
     if (std::chrono::steady_clock::now() - s_last_at > std::chrono::seconds(5)) return;
     if (!history::undoable(s_last) || s_last.source == "undo") return;
     const history::Entry change = s_last;
-    s_undo_view = main->getContentView();
+    s_undo_view = top->getContentView();
     s_undo_action = s_undo_view->registerAction("playguard/history/undo_hint"_i18n, aurore::BUTTON_RT, [change, refresh](aurore::View*) {
         withdraw_undo();
         open(change, refresh);
@@ -482,6 +485,11 @@ void offer_undo(std::function<void()> refresh)
     FooterHints::set_timed("playguard/history/undo_hint"_i18n, aurore::getCPUTimeUsec() + (aurore::Time)OFFER_MS * 1000,
                            (aurore::Time)OFFER_MS * 1000);
     s_undo_timer = aurore::delay(OFFER_MS, []() { withdraw_undo(); });
+}
+
+void screen_closed(aurore::View* content)
+{
+    if (content && content == s_undo_view) withdraw_undo();
 }
 
 }   // namespace history_flow

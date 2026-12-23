@@ -67,6 +67,11 @@
         "note": "You can come back to this screen from Console › Compatibility.",
         "update_toast": "PlayGuard {} supports firmware {}: About › Check for updates."
     },
+    "home": {
+        "clock": "Clock",
+        "to_check": "{} to check",
+        "free_played": "played today · no limit"
+    },
     "dashboard": {
         "pc_active": "Active",
         "pc_off": "Not set up",

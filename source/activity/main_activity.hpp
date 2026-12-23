@@ -1,14 +1,25 @@
 // MainActivity — root screen: a TabFrame (sidebar of tabs) described in
-// resources/xml/activity/main.xml. The tabs live in source/tab/.
+// resources/xml/activity/main.xml. The tabs live in source/tab/. Under the
+// "mosaique" appearance, large tiles instead (activity/home_tiles), each
+// opening its tab on a screen of its own (activity/tab_screen_activity).
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
+
+#include <memory>
+#include <string>
 
 #include <aurore.hpp>
 
 #include <aurore/cadran/ui/guarded.hpp>
 
+#include "action/overview.hpp"
 #include "action/sidebar_logic.hpp"
 #include "util/config.hpp"
+
+namespace mosaic_home
+{
+class MosaicHome;
+}
 
 class MainActivity : public aurore::Activity
 {
@@ -17,7 +28,7 @@ class MainActivity : public aurore::Activity
     // hidden, and Today, where PlayGuard opens when the chosen one is.
     static constexpr sidebar_logic::Tabs SIDEBAR{ config::HIDEABLE_TABS, "dashboard" };
 
-    // activity/main.xml.
+    // activity/main.xml, or the tiles.
     aurore::View* createContentView() override;
 
     void onContentAvailable() override;
@@ -30,11 +41,18 @@ class MainActivity : public aurore::Activity
     void update_title();
 
     // Shows tab `position` (ui::tab) and focuses its content: the view
-    // with id `row` when given and shown, else its first one.
+    // with id `row` when given and shown, else its first one. In tiles, the
+    // tab's own screen; ui::tab::home stays on the tiles.
     void open_tab(int position, const std::string& row = "");
 
+    // The main screen is in tiles, and is the screen on top.
+    static bool tiles_on_top();
+    // The tiles read the console again, when they are the screen on top.
+    static void refresh_tiles();
+
     // Preferences › Tabs in the sidebar: shows or hides the sidebar's tabs as
-    // config hidden_tabs says, at once; nothing when no main screen is open.
+    // config hidden_tabs says, at once (the tiles: once back on them); nothing
+    // when no main screen is open.
     static void apply_hidden_tabs();
 
     // Preferences › Start on the child screen: the first screen is this one
@@ -55,6 +73,16 @@ class MainActivity : public aurore::Activity
     static void quit_or_relock();
 
   private:
+    // The tiles, and what they say; null with the sidebar.
+    mosaic_home::MosaicHome*           tiles = nullptr;
+    std::shared_ptr<overview::Reading> reading;
+    aurore::RepeatingTimer             tiles_timer;
+    int                                play_listener = 0;
+    bool                               tiles_stale   = false;   // tabs hidden or shown meanwhile
+    void start_tiles();
+    void read_tiles();
+    void remake_tiles();
+
     // Midnight while the app is open: what start-up does for a new day
     // (extra time from the day before) is done then too.
     aurore::RepeatingTimer day_timer;
