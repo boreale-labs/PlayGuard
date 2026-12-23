@@ -298,6 +298,9 @@ def check_key(key, where):
         if not any(p.startswith(prefix.replace("playguard/", "", 1)) for p in prefixes):
             errors.append(f"{where}: no key under prefix {key}")
         return
+    if re.fullmatch(r"playguard/help/\w+", key):   # a setting's help: the base of its texts (DYNAMIC_KEYS)
+        used_prefixes.add("help/")
+        return
     used_exact.add(key.replace("playguard/", "", 1))
     if key.replace("playguard/", "", 1) not in en_keys:
         errors.append(f"{where}: unknown i18n key {key}")
@@ -377,6 +380,17 @@ def numbers(n):
     return [str(i) for i in range(n)]
 
 
+def help_suffixes():
+    """help/<setting>/<part>: a setting the code gives a help to
+    (boreale-kit's view/setting_help) has its "what", and those of the other
+    parts en-US has something to say in."""
+    out = []
+    for path in sorted(code_glob("*.cpp")):
+        for name in re.findall(r'"playguard/help/(\w+)"', read(path)):
+            out += [f"{name}/what"] + [f"{name}/{p}" for p in ("practice", "advice", "limits") if f"help/{name}/{p}" in en_keys]
+    return out
+
+
 def issue_suffixes():
     """games/issues/<issue>/<part>: each issue its short text and its cause;
     its fix too, except "key_too_new" (fix_key gives it firmware's)."""
@@ -404,6 +418,7 @@ DYNAMIC_KEYS = {
     "games/group_note/": returned_by("source/action/game_check_text.cpp", "category_key"),
     "games/groups/": returned_by("source/action/game_check_text.cpp", "category_key"),
     "games/issues/": issue_suffixes(),
+    "help/": help_suffixes(),
     "history/kinds/": array_of("source/action/history_logic.cpp", "KINDS"),
     "history/sources/": array_of("source/action/history_logic.cpp", "SOURCES"),
     "system_titles/": array_of("source/util/system_titles.cpp", "TITLES"),

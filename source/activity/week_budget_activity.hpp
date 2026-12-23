@@ -25,9 +25,7 @@ class WeekBudgetActivity : public aurore::Activity
     void refresh();
     void pick_budget();
 
-    AURORE_BIND(aurore::Label,      intro,  "wb_intro");
     AURORE_BIND(aurore::DetailCell, budget, "wb_budget");
     AURORE_BIND(aurore::Label,      status, "wb_status");
     AURORE_BIND(aurore::Label,      lowered, "wb_lowered");
-    AURORE_BIND(aurore::Label,      note,   "wb_note");
 };

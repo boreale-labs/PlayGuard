@@ -26,7 +26,6 @@
             paddingBottom="@style/aurore/sidebar/padding_bottom"
             paddingLeft="@style/aurore/sidebar/padding_left">
 
-            <aurore:Label id="pb_note" text="@i18n/playguard/breaks/note" fontSize="20" marginBottom="12" textColor="@theme/cadran/text3"/>
             <aurore:DetailCell id="pb_interval" title="@i18n/playguard/breaks/interval"/>
             <aurore:DetailCell id="pb_pause" title="@i18n/playguard/breaks/pause"/>
             <aurore:Label id="pb_state" text="" fontSize="20" marginTop="12" textColor="@theme/cadran/text3"/>

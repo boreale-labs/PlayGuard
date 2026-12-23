@@ -8,6 +8,7 @@
 #include "util/config.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/klog.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -65,6 +66,7 @@ void PinActivity::onContentAvailable()
     this->list = std::make_unique<cadran::List>(this->getContentView(), true);
     this->list->apply({ { "pn_set", "key" }, { "pn_show", "eye" }, { "pn_lock", "lock" }, { "pn_ask_again", "timer" },
                         { "pn_pauses", "pause" } });
+    setting_help::attach(pauses.getView(), "playguard/help/pin_pauses");
     this->refresh();
 }
 

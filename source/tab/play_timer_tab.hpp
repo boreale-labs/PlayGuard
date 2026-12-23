@@ -50,14 +50,12 @@ class PlayTimerTab : public TabBase
     AURORE_BIND(aurore::DetailCell,  split,           "pt_split");
     AURORE_BIND(aurore::DetailCell,  week_budget,     "pt_week_budget");
     AURORE_BIND(aurore::DetailCell,  today,           "pt_today");
-    AURORE_BIND(aurore::Label,       limit_note,      "pt_limit_note");
     AURORE_BIND(aurore::Header,      lock_header,     "pt_lock_header");
     AURORE_BIND(aurore::DetailCell,  console_lock_cell, "pt_console_lock");
     AURORE_BIND(aurore::DetailCell,  clock_cell,      "pt_clock");
     AURORE_BIND(aurore::Label,       console_lock_note, "pt_console_lock_note");
     AURORE_BIND(aurore::Header,      bedtime_header,  "pt_bedtime_header");
     AURORE_BIND(aurore::DetailCell,  bedtime_reset,   "pt_bedtime_reset");
-    AURORE_BIND(aurore::Label,       bedtime_note,    "pt_bedtime_note");
     AURORE_BIND(aurore::Header,      breaks_header,   "pt_breaks_header");
     AURORE_BIND(aurore::DetailCell,  breaks_cell,     "pt_breaks");
     AURORE_BIND(aurore::Header,      extra_header,    "pt_extra_header");

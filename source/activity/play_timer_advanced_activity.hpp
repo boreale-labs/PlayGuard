@@ -22,7 +22,6 @@ class PlayTimerAdvancedActivity : public aurore::Activity
     void refresh();
 
     AURORE_BIND(aurore::BooleanCell, show,   "pa_show");
-    AURORE_BIND(aurore::Label,       note,   "pa_note");
     AURORE_BIND(aurore::BooleanCell, alarm,  "pa_alarm");
     AURORE_BIND(aurore::DetailCell,  pause,  "pa_pause");
     AURORE_BIND(aurore::DetailCell,  resume, "pa_resume");

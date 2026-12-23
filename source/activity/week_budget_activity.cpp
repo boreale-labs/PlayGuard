@@ -10,6 +10,7 @@
 #include "ui/play_ui.hpp"
 #include "util/week_start.hpp"
 #include "util/klog.hpp"
+#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
@@ -35,16 +36,15 @@ std::string budget_text(int minutes)
 void WeekBudgetActivity::onContentAvailable()
 {
     klog::debug("week_budget", "WeekBudgetActivity: opened");
-    intro->setSingleLine(false);
     status->setSingleLine(false);
     lowered->setSingleLine(false);
-    note->setSingleLine(false);
     budget->registerClickAction([this](aurore::View*) {
         klog::debug("week_budget", "tap: budget");
         if (ui::refuse_read_only()) return true;
         this->pick_budget();
         return true;
     });
+    setting_help::attach(budget.getView(), "playguard/help/week_budget");
     this->play_listener = play_data::listen([this]() { this->refresh(); });
     if (!play_data::fresh("", std::chrono::minutes(5)) && !play_data::busy("")) play_data::fetch(nullptr);
     this->refresh();
