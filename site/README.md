@@ -215,10 +215,11 @@ pages; no framework, nothing to install but that.
   at and merges; by hand it is a dry run unless told otherwise. A change to the screenshots'
   script, or to a screen between releases, shows once taken by hand. A new screen is a name in both files: its
   tab, and the keys that lead to it from there.
-- **The preview images**: `tools/site_social.mjs <out-dir>` (Node and
-  Playwright) writes `<out-dir>/<language>/social.png` (1280×640) from the
-  catalog's title and that language's dashboard; `build_site.py` makes it the
-  language's `og:image`, else the repository's `images/social-preview.png`.
+- **The share images** (`og:image`, one per language, `site/assets/social/`):
+  boreale-site's tool draws them from the built home pages, their scene and
+  their title. When one of those changes: `python3
+  library/boreale-site/tools/share_images.py <built site> site/assets/social`
+  (Playwright for Python, and the package `fonts-noto-cjk`).
 - **The tour in each language**: `tools/render_tour.mjs <out-dir>` (Node,
   Playwright and ffmpeg) renders `branding/tour.html` with the language's
   texts (its catalog's `tour_*` keys) over its screenshots and the gate's in

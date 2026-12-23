@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
@@ -338,14 +339,6 @@ def screenshot(lang, name):
     return f"images/screenshots/{name}.png"
 
 
-def social_image(lang):
-    """The preview image of `lang`'s pages (og:image) under assets/: its own
-    (tools/site_social.mjs) when SITE_SCREENSHOTS has it, else the repository's."""
-    if SCREENSHOT_DIR and os.path.exists(os.path.join(SCREENSHOT_DIR, lang, "social.png")):
-        return f"images/screenshots/{lang}/social.png"
-    return "images/social-preview.png"
-
-
 def tour_video(lang):
     """The home page's tour under assets/: `lang`'s own (tools/render_tour.mjs)
     when SITE_SCREENSHOTS has it, else the English one, its minute-long cut."""
@@ -438,6 +431,11 @@ def json_ld(data):
     return f'  <script type="application/ld+json">\n{text}\n  </script>\n'
 
 
+def home_title(t):
+    """The home page's title, which the share image says too (boreale-site's tools/share_images.py)."""
+    return f"PlayGuard — {t('hero_title', escape=False)}"
+
+
 def page(t, lang, to_root, path, title, body, description=None, body_class="", full_title=None, structured=(),
          markdown_url=None, indexed=True, hero="", home=False):
     """A whole page: `path` is its place under the language's folder ('' or 'docs/x/').
@@ -491,11 +489,7 @@ def page(t, lang, to_root, path, title, body, description=None, body_class="", f
   <meta property="og:locale" content="{OG_LOCALES[code]}">
   <meta property="og:title" content="{html.escape(full_title)}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{SITE_URL}assets/{social_image(code)}">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="PlayGuard">
-  <meta name="twitter:card" content="summary_large_image">
+{textwrap.indent(PLAYGUARD.share_image(code, home_title(t)), "  ")}
   {landscape.theme(to_root if home else None)}
   <link rel="icon" href="{to_root}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{to_root}assets/apple-touch-icon.png">
@@ -826,7 +820,7 @@ def software(t, lang, version, url):
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "image": f"{SITE_URL}assets/{social_image(lang)}",
+        "image": f"{SITE_URL}assets/social/{lang}.jpg",
         "screenshot": [f"{SITE_URL}assets/shots/{boreale.folder(lang)}{name}-dark.webp" for name in site_home.home_shots.SHOTS],
         "featureList": [t(key, escape=False) for key in ("week_title", "level_title", "activity_title", "ha_title",
                                                          *(f"more_{key}" for key in site_home.MORE))],
@@ -1068,17 +1062,17 @@ def main():
     if RELEASE_DOCS:
         compare_release()
     os.makedirs(out, exist_ok=True)
-    assets = {"images/social-preview.png", "images/video/playguard-tour-60.mp4"}
+    assets = {"images/video/playguard-tour-60.mp4"}
     pages = 0
     md_langs = markdown_langs()
     for lang, folder, _, html_lang in LANGUAGES:
         t = Texts(lang, version)
         base = f"{folder}/" if folder else ""
         to_root = "../" if folder else ""
-        assets.update((social_image(lang), tour_video(lang)))
+        assets.add(tour_video(lang))
         links = home_links(lang, to_root)
         write(out, f"{base}index.html", page(t, lang, to_root, "", "", site_home.body(t, links), home=True, hero=site_home.opening(t, links),
-                                             full_title=f"PlayGuard — {t('hero_title', escape=False)}",
+                                             full_title=home_title(t),
                                              structured=home_data(t, lang, version)))
         descriptions, markdown, index = {}, [], []
         for name, _ in DOCS:
