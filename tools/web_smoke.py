@@ -452,7 +452,8 @@ def tour(new_page):
 
 # The page as a visitor opens it, in the look it starts with (Horizon,
 # web/params.json's `look`): what to try first (its addresses in the page's
-# row), each played to its end, and the settings' panel, closed until asked.
+# row; each played to its end below), and the settings' panel, closed until
+# asked.
 @scenario
 def horizon(new_page):
     page = new_page()
@@ -471,16 +472,37 @@ def horizon(new_page):
     tries = page.evaluate("[...document.querySelectorAll('#try a')].map((a) => a.href)")
     if len(tries) != 4:
         fail(f"horizon: {len(tries)} scenes to try")
-    for link in tries:
-        query = link.split("?", 1)[1]
-        name = "tour" if "tour=1" in query else "limit" if "restricted=1" in query else "child" if "right" in query else "more_time"
+    print("ok   horizon")
+
+
+# Each scene to try has a scenario of its own: one after the other, their four
+# starts passed SCENARIO_S on a slow runner.
+TRY = {"more_time": "rec=w8", "child": "right", "limit": "restricted=1", "tour": "tour=1"}
+
+
+def try_scene(name):
+    def scene(new_page):
+        page = new_page()
+        page.goto(f"{BASE}?{FIXED.replace('&look=boreale', '')}", timeout=START_S * 1000)
+        page.wait_for_selector("#try a", state="attached", timeout=START_S * 1000)
+        links = page.evaluate("[...document.querySelectorAll('#try a')].map((a) => a.href.split('?')[1])")
+        query = next((q for q in links if TRY[name] in q), None)
+        page.close()
+        if not query:
+            fail(f"horizon: no {name} scene to try")
+            return
         page = new_page()
         if not open_page(page, f"{query}&still_focus=1&no_daily=1", f"horizon ({name})"):
-            continue
+            return
         if name != "limit" and not wait_logged(page, "steps: done", 90):
             fail(f"horizon: {name} did not play to its end")
         shot(page, f"horizon_{name}")
-    print("ok   horizon and what to try first")
+        print(f"ok   horizon, to try: {name}")
+    scene.__name__ = f"horizon_{name}"
+    return scenario(scene)
+
+
+HORIZON = [horizon] + [try_scene(name) for name in TRY]
 
 
 # The CJK font waited for in Japanese.
@@ -606,7 +628,7 @@ if CHILD:
 
 # The longest first, so that they do not end the run alone. WEB_SMOKE_ONLY:
 # some of them, by name (unlock_error,tour).
-SCENARIOS.sort(key=lambda fn: fn not in (horizon, tour, tabs))
+SCENARIOS.sort(key=lambda fn: fn not in (*HORIZON, tour, tabs))
 if os.environ.get("WEB_SMOKE_ONLY"):
     SCENARIOS = [fn for fn in SCENARIOS if fn.__name__ in os.environ["WEB_SMOKE_ONLY"].split(",")]
 jobs = max(1, int(os.environ.get("WEB_SMOKE_JOBS") or os.cpu_count() or 2))
