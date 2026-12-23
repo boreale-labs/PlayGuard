@@ -67,6 +67,11 @@
         "note": "可从“主机 › 兼容性”返回此画面。",
         "update_toast": "PlayGuard {}支持系统版本{}：关于 › 检查更新。"
     },
+    "home": {
+        "clock": "时钟",
+        "to_check": "{} 项待检查",
+        "free_played": "今日已玩 · 无限制"
+    },
     "dashboard": {
         "pc_active": "已启用",
         "pc_off": "未设置",

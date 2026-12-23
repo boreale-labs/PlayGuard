@@ -13,6 +13,8 @@ dialog" for a dialog over Today). A cut not listed in
 tests/cut_text/allowed.txt fails the check; a listed one that no longer
 happens is reported (the line can go).
 
+Then the main screen in tiles (the Mosaic appearance), on a start of its own.
+
 Usage: tools/cut_text_check.py <out-dir> [language ...]
        (needs DISPLAY and xdotool: xvfb-run in CI)
 
@@ -91,16 +93,53 @@ def logged(log, text, seconds):
         time.sleep(0.25)
 
 
-def run(out, lang, size):
-    """The cuts of one language at one size: (lang, size, screen, text)."""
-    base = os.path.join(out, f"{lang}-{size}")
+def walk_tabs(lang, size, log):
+    """Every tab of the rail, Developer, the dialogs of Stop for today, the child screen."""
+    for _ in range(TABS - 1):
+        key("Down")
+        time.sleep(TAB_WAIT_S)
+    # About, last of the rail: its Developer screen (dev_mode in the
+    # config). In, down to the last line, up past Credits to Developer,
+    # open it, down to its last line, back out to the rail.
+    press("Right")
+    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
+    subprocess.run(["xdotool", "key", "--delay", "60", "Up", "Up"], check=False)
+    press("Return")
+    time.sleep(TAB_WAIT_S)
+    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
+    time.sleep(TAB_WAIT_S)
+    press("Escape")
+    press("Left")
+    # Today's hero: Extra time, then Stop for today below it.
+    for name in ["Up"] * (TABS - 1) + ["Right", "Down", "Return"]:
+        press(name)
+    time.sleep(TAB_WAIT_S)          # its picker: now, or in 5 minutes
+    press("Return")                 # now
+    time.sleep(TAB_WAIT_S)          # the confirmation, with the unlock it needs
+    press("Right")
+    press("Return")                 # Unlock and apply: the unlock fails
+    if not logged(log, FAILURE_LOGGED, 10):
+        with open(log, encoding="utf-8", errors="replace") as lf:
+            print("".join(lf.readlines()[-25:]), file=sys.stderr)   # what the app did instead
+        sys.exit(f"{lang} {size}: the failure dialog did not open (see {log})")
+    time.sleep(TAB_WAIT_S)          # the failure dialog
+    press("Return")                 # OK
+    press("Right")                  # Show the child
+    press("Return")
+    time.sleep(TAB_WAIT_S + 0.5)    # its entrance, then a sample
+
+
+def run(out, lang, size, tiles=False):
+    """The cuts of one language at one size: (lang, size, screen, text); with
+    `tiles`, those of the main screen in tiles alone."""
+    base = os.path.join(out, f"{lang}-{size}" + ("-tiles" if tiles else ""))
     shutil.rmtree(base, ignore_errors=True)
     data = os.path.join(base, "run", "playguard_data")
     os.makedirs(data)
     with open(os.path.join(data, "config.json"), "w") as f:
         f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": 1, "dev_mode": true, '
-                '"extra_auto_restore": false, "pin_pauses": false, "pin_ask_again": false}'
-                % (lang, size))
+                '"extra_auto_restore": false, "pin_pauses": false, "pin_ask_again": false%s}'
+                % (lang, size, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}' if tiles else ""))
     cuts = os.path.join(base, "run", "cut_text.txt")   # the app's working directory
     log = os.path.join(base, "app.log")
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", TZ="UTC", PLAYGUARD_SIM_NOW="1791475200",
@@ -132,38 +171,10 @@ def run(out, lang, size):
         else:
             sys.exit(f"{lang} {size}: no first screen in 30 s (see {log})")
         time.sleep(TAB_WAIT_S)
-        for _ in range(TABS - 1):
-            key("Down")
-            time.sleep(TAB_WAIT_S)
-        # About, last of the rail: its Developer screen (dev_mode in the
-        # config). In, down to the last line, up past Credits to Developer,
-        # open it, down to its last line, back out to the rail.
-        press("Right")
-        subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
-        subprocess.run(["xdotool", "key", "--delay", "60", "Up", "Up"], check=False)
-        press("Return")
-        time.sleep(TAB_WAIT_S)
-        subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
-        time.sleep(TAB_WAIT_S)
-        press("Escape")
-        press("Left")
-        # Today's hero: Extra time, then Stop for today below it.
-        for name in ["Up"] * (TABS - 1) + ["Right", "Down", "Return"]:
-            press(name)
-        time.sleep(TAB_WAIT_S)          # its picker: now, or in 5 minutes
-        press("Return")                 # now
-        time.sleep(TAB_WAIT_S)          # the confirmation, with the unlock it needs
-        press("Right")
-        press("Return")                 # Unlock and apply: the unlock fails
-        if not logged(log, FAILURE_LOGGED, 10):
-            with open(log, encoding="utf-8", errors="replace") as lf:
-                print("".join(lf.readlines()[-25:]), file=sys.stderr)   # what the app did instead
-            sys.exit(f"{lang} {size}: the failure dialog did not open (see {log})")
-        time.sleep(TAB_WAIT_S)          # the failure dialog
-        press("Return")                 # OK
-        press("Right")                  # Show the child
-        press("Return")
-        time.sleep(TAB_WAIT_S + 0.5)    # its entrance, then a sample
+        if tiles:
+            time.sleep(TAB_WAIT_S)      # its pictures, then a sample
+        else:
+            walk_tabs(lang, size, log)
     finally:
         app.terminate()
         try:
@@ -189,7 +200,7 @@ def main():
     new = []
     for lang in langs:
         for size in SIZES:
-            cuts = run(out, lang, size)
+            cuts = run(out, lang, size) + run(out, lang, size, tiles=True)
             for cut in cuts:
                 hit = [r for r in rules if matches(r, cut)]
                 used.update(hit)

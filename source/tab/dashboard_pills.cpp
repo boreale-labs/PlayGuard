@@ -39,9 +39,9 @@ void DashboardTab::build_pills()
     for (const auto& [pill, tab] : to_tab) {
         *pill = this->make_pill("", "cadran/teal_fill");
         const int position = tab;
-        pill->box->registerClickAction([position](aurore::View* view) {
+        pill->box->registerClickAction([position](aurore::View*) {
             klog::debug("tab", "today: pill pressed, went to tab {}", position);
-            ui::go_to_tab(view, position);
+            ui::open_tab(position);
             return true;
         });
     }
@@ -67,9 +67,9 @@ void DashboardTab::build_pills()
         return true;
     });
     this->patches_pill = this->make_pill("", "cadran/teal_fill");
-    this->patches_pill.box->registerClickAction([](aurore::View* view) {
+    this->patches_pill.box->registerClickAction([](aurore::View*) {
         klog::debug("tab", "today: patches pill pressed, went to Console");
-        ui::go_to_tab(view, ui::tab::console);
+        ui::open_tab(ui::tab::console);
         return true;
     });
     // An application, PlayGuard's own time counts: opened over a game (as

@@ -67,6 +67,11 @@
         "note": "Sie können über Konsole › Kompatibilität zu diesem Bildschirm zurückkehren.",
         "update_toast": "PlayGuard {} unterstützt Firmware {}: Info › Nach Updates suchen."
     },
+    "home": {
+        "clock": "Uhr",
+        "to_check": "{} zu prüfen",
+        "free_played": "heute gespielt · kein Limit"
+    },
     "dashboard": {
         "pc_active": "Aktiv",
         "pc_off": "Nicht eingerichtet",

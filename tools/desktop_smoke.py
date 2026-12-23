@@ -82,6 +82,10 @@ unlocked: "Turn back on" first on Today, the header's pill saying so. The
 History, so Today opens): the sidebar without them and without the separator
 of Console's group left empty, the arrows skipping them, then Preferences ›
 Tabs in the sidebar. The
+"mosaic" one wears the Mosaic appearance: the main screen in tiles, the keys
+and a touch opening tabs on screens of their own and B coming back to the
+tile left, a tab hidden in Preferences losing its place, then Boréale chosen
+again: the sidebar, on the line it was chosen from. The
 "cadranlarge" one shows Today, the Play timer, Activity, Console,
 Preferences, About, Help and the child screen with Preferences › Text size ›
 Larger (as on a TV): Today on one screen, the lists' tiles and cards laid out
@@ -210,7 +214,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -266,6 +270,7 @@ CADRANSTATES = SCENARIO == "cadranstates"
 CADRANUNLOCKED = SCENARIO == "cadranunlocked"
 CADRANLARGE = SCENARIO == "cadranlarge"
 HIDDENTABS = SCENARIO == "hiddentabs"
+MOSAIC = SCENARIO == "mosaic"
 BEDTIME = SCENARIO == "bedtime"
 BREAKS = SCENARIO == "breaks"
 FORWARDERS = SCENARIO == "forwarders"
@@ -807,6 +812,9 @@ if HIDDENTABS:
     # Three tabs hidden (Activity, History, Boréale) and one of them chosen to start on: Today opens.
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "hidden_tabs": ["activity", "history", "boreale"], "start_tab": "history"}, open(config_file, "w"))
+if MOSAIC:
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}}, open(config_file, "w"))
 if BREAKS:
     # The timer only warns at the limit (the pauses need it), no rules.json yet
     # and no agent on the card: the screen says so until the agent is there.
@@ -3357,6 +3365,41 @@ if HIDDENTABS:
             if needle not in log:
                 fail(f"the journal has no line for: {needle}")
     finish(check_sidebar_log)
+if MOSAIC:
+    wait_until("the tiles have their pictures", lambda: logged("pictures: 7 shown"))
+    shot("01_home")
+    key("Right")               # Activity
+    key("Down")                # the tile under its middle
+    key("Up")                  # and back to Activity
+    key("Return")
+    shot("02_activity")        # on a screen of its own
+    key("Escape")
+    shot("03_back")            # on the tile left
+    key("Left")
+    key("Return")              # Today, on Extra time as its pill says
+    shot("04_today")
+    key("Escape")
+    key("Down", 3)             # Restrictions or Security, a shortcut, and no further
+    shot("05_shortcuts")
+    tap(180, 470)              # a touch: Restrictions
+    shot("06_restrictions")
+    key("Escape")
+    tap(1100, 470)             # Preferences
+    go_to("History")           # in Tabs in the sidebar, past the app's lines
+    key("Return")              # hidden
+    key("Escape")
+    shot("07_history_hidden")  # no shortcut to it, the focus on Preferences
+    key("Return")
+    go_to("Appearance")
+    key("Return")
+    key("Up")                  # its choices: Boréale above Mosaic
+    key("Return")
+    time.sleep(1)              # every screen made again
+    shot("08_sidebar")
+    for needle in ("tile 'activity' opened", "tile 'dashboard' opened", "tile 'restrictions' opened"):
+        if not logged(needle):
+            fail(f"the log has no line for: {needle}")
+    finish()
 if CADRANLARGE:
     # Larger text: Today still on one screen, the other tabs' tops laid out
     # again, the child screen at its own sizes.

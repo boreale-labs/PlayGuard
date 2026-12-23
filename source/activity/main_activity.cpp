@@ -9,6 +9,7 @@
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_modal.hpp>
+#include <aurore/cadran/ui/mosaic.hpp>
 
 #include "action/sidebar_logic.hpp"
 #include "action/clock_check.hpp"
@@ -20,6 +21,7 @@
 #include "action/nintendo_dns.hpp"
 #include "action/notice_sources.hpp"
 #include "action/notices.hpp"
+#include "action/play_data.hpp"
 #include "action/pt_flow.hpp"
 #include "action/rescue.hpp"
 #include "action/rollback_flow.hpp"
@@ -29,8 +31,10 @@
 #include "action/update_flow.hpp"
 #include "activity/forwarders_activity.hpp"
 #include "activity/cadran_child_activity.hpp"
+#include "activity/home_tiles.hpp"
 #include "activity/loading_activity.hpp"
 #include "activity/onboarding_activity.hpp"
+#include "activity/tab_screen_activity.hpp"
 #include "app.hpp"
 #include "tab/boreale_hub_tab.hpp"
 #include "tab/tab_base.hpp"
@@ -134,6 +138,10 @@ void MainActivity::apply_hidden_tabs()
     }
     s_revealed.clear();
     klog::info("main", "sidebar: {} hidden tab(s)", config::get().hidden_tabs.size());
+    if (s_live->tiles) {
+        s_live->tiles_stale = true;   // the focus is to come back to one of them: made again then
+        return;
+    }
     apply_hidden(s_live->getView("main_tabs"));
 }
 
@@ -201,7 +209,61 @@ void MainActivity::quit_or_relock()
 
 aurore::View* MainActivity::createContentView()
 {
-    return aurore::View::createFromXMLResource("activity/main.xml");
+    if (!cadran::mosaic::wanted()) return aurore::View::createFromXMLResource("activity/main.xml");
+    // Large tiles, in a box of their own: made again without the screen (remake_tiles)
+    this->now   = std::make_shared<overview::Reading>(overview::read());
+    this->tiles = home_tiles::make(this->now);
+    auto* root  = new aurore::Box(aurore::Axis::COLUMN);
+    root->setAlignItems(aurore::AlignItems::STRETCH);
+    root->addView(this->tiles);
+    return root;
+}
+
+void MainActivity::start_tiles()
+{
+    aurore::View* content = this->getContentView();
+    content->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
+        this->read_tiles();
+        return true;
+    });
+    this->play_listener = play_data::listen([]() { refresh_tiles(); });
+    // As often as Today
+    this->tiles_timer.setPeriod(5000);
+    this->tiles_timer.setCallback([]() {
+        if (app::in_focus()) refresh_tiles();
+    });
+    this->tiles_timer.start();
+}
+
+void MainActivity::read_tiles()
+{
+    perf::Timed timed("Tiles refresh");
+    *this->now = overview::read();
+    this->tiles->refresh();
+}
+
+// The tabs shown changed: the tiles made again once this screen has the focus
+// back, on Preferences, where that is chosen.
+void MainActivity::remake_tiles()
+{
+    klog::debug("main", "tiles: made again, the hidden tabs changed");
+    this->tiles_stale = false;
+    auto* root = static_cast<aurore::Box*>(this->getContentView());
+    auto* before = this->tiles;
+    this->tiles = home_tiles::make(this->now);
+    root->addView(this->tiles);
+    this->tiles->focus("preferences");
+    root->removeView(before);
+}
+
+bool MainActivity::tiles_on_top()
+{
+    return s_live && s_live->tiles && ui::on_top(s_live);
+}
+
+void MainActivity::refresh_tiles()
+{
+    if (tiles_on_top()) s_live->read_tiles();
 }
 
 namespace
@@ -226,13 +288,17 @@ void MainActivity::onContentAvailable()
     klog::debug("main", "MainActivity: opened");
     // For the desktop smoke test: the start screens (lock, rescue) lead here.
     aurore::Logger::info("main screen opened");
-    this->update_title();
-    compact_sidebar(this->getView("main_tabs"));
     s_live = this;
     s_revealed.clear();
-    apply_hidden(this->getView("main_tabs"));
-    // The frame after the design boards.
-    cadran::style_frame(dynamic_cast<aurore::AppletFrame*>(this->getContentView()), this->getView("main_tabs"));
+    if (this->tiles) {
+        this->start_tiles();
+    } else {
+        this->update_title();
+        compact_sidebar(this->getView("main_tabs"));
+        apply_hidden(this->getView("main_tabs"));
+        // The frame after the design boards.
+        cadran::style_frame(dynamic_cast<aurore::AppletFrame*>(this->getContentView()), this->getView("main_tabs"));
+    }
 
     // B on the sidebar quits (the tabs themselves send B back to the sidebar),
     // but only when pressed twice within 2 s: one stray B never closes the app.
@@ -259,12 +325,12 @@ void MainActivity::onContentAvailable()
     // −: the language and the theme, in the footer (also a tap on them in
     // the header, which shows them).
     this->getContentView()->registerAction("playguard/quick/hint"_i18n, aurore::BUTTON_BACK, [](aurore::View*) {
-        ui::quick_settings(TabBase::refresh_shown);
+        ui::quick_settings(ui::refresh_shown_tab);
         return true;
     });
 #if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
     this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_MINUS), [](aurore::View*) {
-        ui::quick_settings(TabBase::refresh_shown);
+        ui::quick_settings(ui::refresh_shown_tab);
         return true;
     });
 #endif
@@ -282,6 +348,10 @@ void MainActivity::onContentAvailable()
     }
     if (start > 0 && start < (int)(sizeof(config::START_TABS) / sizeof(config::START_TABS[0]))) {   // ui::tab::of knows them all
         aurore::sync([this, start]() {
+            if (this->tiles) {
+                if (ui::on_top(this)) TabScreenActivity::open(ui::tab::of(start));
+                return;
+            }
             auto* frame = dynamic_cast<aurore::TabFrame*>(this->getView("main_tabs"));
             if (frame && ui::on_top(this)) {
                 reveal_if_hidden(frame, ui::tab::of(start));
@@ -462,14 +532,20 @@ void MainActivity::start_steps()
 MainActivity::~MainActivity()
 {
     notices::unlisten(this->notice_listener);
+    if (this->play_listener) play_data::unlisten(this->play_listener);
     if (s_live == this) s_live = nullptr;
     if (aurore::getHintsOptionalOwner() == this->getContentView()) aurore::setHintsOptionalOwner(nullptr);
 }
 
 void MainActivity::open_tab(int position, const std::string& row)
 {
+    if (this->tiles) {
+        if (position != ui::tab::home) aurore::sync([position, row]() { TabScreenActivity::open(position, row); });
+        return;
+    }
     auto* frame = dynamic_cast<aurore::TabFrame*>(this->getView("main_tabs"));
     if (!frame) return;
+    if (position == ui::tab::home) position = ui::tab::dashboard;   // the tiles, then the sidebar chosen
     aurore::sync([frame, position, row]() {
         reveal_if_hidden(frame, position);
         frame->focusTab(position);   // replaces the tab content
@@ -488,6 +564,10 @@ void MainActivity::update_title()
     // header's pill (below) need the room. What the user must know whatever the
     // tab (temporarily unlocked: the play timer is not counting; read-only) is
     // the pill, which a tap undoes (view/title_state).
+    if (this->tiles) {
+        refresh_tiles();   // their header says it
+        return;
+    }
     auto* frame = dynamic_cast<aurore::AppletFrame*>(this->getContentView());
     if (!frame) return;
     frame->setTitle("playguard/title"_i18n);
@@ -502,6 +582,15 @@ void MainActivity::onResume()
 {
     klog::verbose("main", "MainActivity: resumed");
     ui::keep_focus(this);
+    if (this->tiles) {
+        aurore::setHintsOptionalOwner(this->getContentView());   // a tab's own screen took it
+        // Once the focus is back here
+        aurore::sync([alive = std::weak_ptr<bool>(this->alive), this]() {
+            if (alive.expired()) return;
+            if (this->tiles_stale) this->remake_tiles();
+            refresh_tiles();
+        });
+    }
     // The parent came in from the child screen: the start-up checks, now.
     if (this->steps_waiting && ui::on_top(this)) {
         this->steps_waiting = false;

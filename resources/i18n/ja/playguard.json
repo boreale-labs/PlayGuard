@@ -67,6 +67,11 @@
         "note": "この画面には「本体 › 互換性」から戻れます。",
         "update_toast": "PlayGuard {}はファームウェア{}に対応しています：「情報 › アップデートを確認」"
     },
+    "home": {
+        "clock": "時計",
+        "to_check": "要確認 {}",
+        "free_played": "今日のプレイ・制限なし"
+    },
     "dashboard": {
         "pc_active": "有効",
         "pc_off": "未設定",

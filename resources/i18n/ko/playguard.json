@@ -67,6 +67,11 @@
         "note": "본체 › 호환성에서 언제든지 이 화면으로 돌아올 수 있습니다.",
         "update_toast": "PlayGuard {} 버전에서 펌웨어 {} 버전을 지원합니다: 정보 › 업데이트 확인."
     },
+    "home": {
+        "clock": "시계",
+        "to_check": "확인 필요 {}",
+        "free_played": "오늘 플레이 · 제한 없음"
+    },
     "dashboard": {
         "pc_active": "사용 중",
         "pc_off": "설정 안 됨",

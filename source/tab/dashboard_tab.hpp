@@ -21,6 +21,7 @@
 #include <aurore/cadran/view/cadran_digits.hpp>
 #include <aurore/cadran/view/cadran_icon.hpp>
 
+#include "action/overview.hpp"
 #include "tab/tab_base.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "view/cadran_timeline.hpp"
@@ -46,13 +47,6 @@ class DashboardTab : public TabBase
     bool       clock_inaccurate = false;   // last read: A on the clock card offers to fix it
     int        listener = 0;               // play_data::listen id
 
-    // Today's play time from the activity log, for when the timer does not say.
-    struct TodayLog
-    {
-        bool     ok         = false;
-        uint64_t played_s   = 0;
-        uint16_t played_min = 0;   // rounded, at most a day
-    };
     // A pill of the console's state.
     struct Pill
     {
@@ -117,8 +111,7 @@ class DashboardTab : public TabBase
     std::vector<aurore::Box*> amount_chips;
 
     // refresh()'s sections.
-    static TodayLog read_today_log();
-    void show_headline(int today, bool unlocked, const TodayLog& log);
+    void show_headline(int today, bool unlocked, const overview::TodayLog& log);
     void show_ring(bool unlocked);
     void show_next(bool unlocked);
     void show_low(bool unlocked);

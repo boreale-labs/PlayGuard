@@ -62,6 +62,7 @@
 #include "activity/loading_activity.hpp"
 #include "activity/lock_activity.hpp"
 #include "activity/main_activity.hpp"
+#include "activity/tab_screen_activity.hpp"
 #include "activity/rescue_activity.hpp"
 #include "activity/screen_hooks.hpp"
 #include "app.hpp"
@@ -562,9 +563,10 @@ void trace_screens()
         last_top = top;
         last_depth = stack.size();
         // Developer › Frame statistics: the screen on top by its name (the main
-        // screen goes by its tab).
+        // screen, and a tab on a screen of its own, go by the tab).
         if (top) {
-            const std::string name = dynamic_cast<MainActivity*>(top)
+            const std::string name = MainActivity::tiles_on_top() ? "home"
+                                     : dynamic_cast<MainActivity*>(top) || dynamic_cast<TabScreenActivity*>(top)
                                          ? TabBase::shown_screen()
                                          : screen_name_logic::activity_screen(readable_type(typeid(*top).name()));
             if (!name.empty()) frame_stats_flow::set_screen(name);
