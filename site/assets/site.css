@@ -38,6 +38,8 @@
 .section-head p > a { display: inline-block; padding: 4px 0; }
 .day-screen > .section-head, #evening > .section-head { justify-items: center; text-align: center; }
 .day-screen > .actions { justify-content: center; margin-top: 28px; }
+/* A phone has the clip and the simulator right above. */
+@media (max-width: 600px) { .day-screen > .actions { display: none; } }
 /* The questions, answered in plain sight. */
 .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 44px) clamp(40px, 6vw, 88px); }
 .answers dt { font: 600 1.25rem/1.35 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
