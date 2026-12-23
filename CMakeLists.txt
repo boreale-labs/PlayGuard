@@ -373,6 +373,8 @@ set(ASSEMBLE_RESOURCES
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../resources ${MERGED_RESOURCES}
     # The font of the Mosaic appearance (the kit's looks/README.md).
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../looks/mosaique/font ${MERGED_RESOURCES}/font
+    # The palette Landscape, its pictures with it.
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../looks/landscape ${MERGED_RESOURCES}/themes/landscape
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_RESOURCES} ${MERGED_RESOURCES}
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/i18n/en-GB
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/en-GB-playguard.json ${MERGED_RESOURCES}/i18n/en-GB/playguard.json

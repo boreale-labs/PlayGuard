@@ -1,4 +1,4 @@
-<!-- translated from docs/themes.md, sha256 0b08654b19dc -->
+<!-- translated from docs/themes.md, sha256 2596aa191150 -->
 # Thèmes et palettes
 
 PlayGuard dessine chaque écran selon deux choix des *Préférences* :
@@ -23,6 +23,7 @@ Retour au [README](../../README.md).
 
 | Palette | Thème | Description |
 | --- | --- | --- |
+| *Paysage* | clair et sombre | Le paysage des sites de Boréale derrière chaque écran : les aurores au-dessus d'un lac la nuit, l'aube avec le thème clair, les cartes légèrement transparentes par-dessus |
 | *Contraste élevé sombre* | sombre | Blanc sur noir, un contour de sélection jaune, plus épais |
 | *Contraste élevé clair* | clair | Noir sur blanc, un contour de sélection bleu foncé, plus épais |
 | *Océan* | sombre | Bleu profond, un accent bleu ciel |
@@ -31,8 +32,9 @@ Retour au [README](../../README.md).
 | *Hiver*, *Saint-Valentin*, *Nouvel An lunaire*, *Printemps*, *Été*, *Automne*, *Halloween*, *Noël*, *Nouvel An* | clair et sombre | Une par saison et par fête : givre et argent, rose, laque rouge et or, fleurs de cerisier, mer et coucher de soleil, érable, citrouille sur une nuit violette, sapin et or, minuit et champagne |
 | *Au fil des saisons* | clair et sombre | Celle du jour, selon le calendrier : Halloween à partir du 17 octobre, Noël en décembre, et ainsi de suite |
 
-Elles viennent d'Aurore, la bibliothèque sur laquelle PlayGuard est construit,
-et leurs noms existent dans toutes les langues de la console.
+*Paysage* est faite pour les homebrews Boréale ; les autres viennent d'Aurore,
+la bibliothèque sur laquelle PlayGuard est construit. Leurs noms existent dans
+toutes les langues de la console.
 
 *Au fil des saisons* change d'elle-même : le jour où commence une saison ou
 une fête, les écrans prennent sa palette à minuit, ou dès que la console sort
