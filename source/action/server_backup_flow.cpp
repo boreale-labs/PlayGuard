@@ -1,6 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/server_backup_flow.hpp"
 
+#include <atomic>
 #include <aurore.hpp>
 #include <memory>
 #include <optional>
@@ -35,6 +36,8 @@ namespace
 // Part of what each backup is encrypted with: never changed.
 constexpr const char* HOMEBREW = "dev.boreale.playguard";
 constexpr const char* NOTICE = "server_backup";
+
+std::atomic<bool> s_sending = false;   // the backup of the day is on its way
 
 app_backup_flow::App app_of(std::function<void()> refresh)
 {
@@ -85,7 +88,7 @@ void tell(Sent how)
 
 void install()
 {
-    lantern_kit::set_up({ .scopes = {} });   // the kit adds those of its screens
+    lantern_kit::set_up({ .scopes = { "messages" } });   // the kit adds those of its other screens
 #ifndef __SWITCH__
     sim_lantern::install();
 #endif
@@ -98,8 +101,10 @@ void start()
         klog::verbose("backup", "of the day: no server agreed to");
         return;
     }
+    s_sending = true;
     ui::in_background("Backup of the day", [server = *server, app = app_of(nullptr)]() {
         const std::optional<Sent> sent = app_backup_flow::send_if_due(server, app);
+        s_sending = false;
         if (!sent) return;
         klog::info("backup", "of the day: {}", app_backup::name(*sent));
         if (ui::quitting()) return;
@@ -109,6 +114,8 @@ void start()
         });
     });
 }
+
+bool sending() { return s_sending; }
 
 bool shown()
 {

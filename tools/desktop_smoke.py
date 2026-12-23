@@ -151,6 +151,13 @@ written down and checked, a backup sent (encrypted: what the server got names
 nothing), opened and restored, then the backups stopped and the server
 disconnected.
 
+The "server_messages" scenario reads the messages of that server: a first
+sign-in without the right to them, a second with it (the server lists one
+access, with PlayGuard's name and version), the conversation, a question
+answered, the settings and the agreement to say what was seen; then, from one
+start to the next, a banner, a message on the whole screen, a banner over the
+tiles, and nothing of them over the lock screen nor the child's.
+
 The "game_sessions" scenario opens the sessions of the game played most from
 its screen in Activity (PLAYGUARD_SIM_JOURNAL=2: a long play log): every
 account's down to the last lines, then those of a homebrew played with no
@@ -214,7 +221,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -283,6 +290,7 @@ ATLAS_COVERS = SCENARIO == "atlas_covers"
 GAME_SESSIONS = SCENARIO == "game_sessions"
 FULL_BACKUP = SCENARIO == "full_backup"
 SERVER_BACKUP = SCENARIO == "server_backup"
+SERVER_MESSAGES = SCENARIO == "server_messages"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -919,6 +927,16 @@ if SERVER_BACKUP:
     os.makedirs(nand_dir, exist_ok=True)
     with open(names_file, "w", encoding="utf-8") as f:
         json.dump({"schema": 1, "titles": {"0100A1B2C3D41000": {"name": "Karts", "original": "Star Kart Racers"}}}, f)
+if SERVER_MESSAGES:
+    # A Lantern server with messages, whose first sign-in gives no right to them; nothing of an earlier run.
+    env["PLAYGUARD_SIM_LANTERN"] = "messages-old"
+    data_dir = os.path.join(run_dir, "playguard_data")
+    shelf_dir = os.path.join(data_dir, "sim_lantern")
+    settings_file = os.path.join(data_dir, "sd", "config", "boreale", "messages.json")
+    shutil.rmtree(shelf_dir, ignore_errors=True)
+    for path in [settings_file, config_file] + [os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json")]:
+        if os.path.exists(path):
+            os.remove(path)
 if GAME_NAMES:
     # sphaira's two forwarders among the games; no name chosen yet.
     env["PLAYGUARD_SIM_HOMEBREW"] = "2"
@@ -3984,6 +4002,125 @@ if SERVER_BACKUP:
             fail("a server that takes no new backup got one")
         if "of the day: closed" not in journal_text():
             fail("the backup the server refused is not in the journal")
+    finish(next_starts)
+if SERVER_MESSAGES:
+    time.sleep(3)
+    def shelf():
+        """What the server keeps: its accesses, what was read, answered and said seen."""
+        with open(os.path.join(shelf_dir, "state.json"), encoding="utf-8") as f:
+            return json.load(f)
+    key("Down", steps("dashboard", "history"))
+    key("Right")
+    go_to("Lantern server")
+    key("Return")
+    key("Return")              # Find on this network
+    time.sleep(1.5)
+    key("Return")
+    wait_log("the sign-in", "signed in, uid kept", 15)
+    time.sleep(1)
+    key("Return")
+    wait_log("the look at the messages", "this console has no right to them, signing in again asks for it", 15)
+    time.sleep(1)
+    go_to("Messages")
+    shot("01_no_right_yet")
+    key("Return")
+    time.sleep(2)
+    shot("02_sign_in_again")
+    key("Return")
+    time.sleep(6)
+    shot("03_signed_in_again")
+    accesses = shelf()
+    if [d["token"] for d in accesses["devices"]] != ["sim-token-2"] or accesses["withdrawn"] != ["sim-token-1-before"]:
+        fail("signing in again left the old access on the server: " + repr(accesses))
+    if accesses["devices"][0]["app"].get("name") != "PlayGuard" or not accesses["devices"][0]["app"].get("version"):
+        fail("the server was not told the app and its version: " + repr(accesses["devices"]))
+    go_to("Messages")
+    shot("04_history")
+    if accesses.get("read"):
+        fail("messages were read before the conversation opened")
+    key("Return")
+    time.sleep(2.5)
+    shot("05_conversation")
+    key("Up")
+    time.sleep(1)
+    shot("06_newest")
+    key("Down", 4)             # the rest of the message, then its buttons
+    key("Return")              # I will be there
+    time.sleep(1)
+    key("Right")
+    key("Return")              # Send this answer
+    time.sleep(2)
+    shot("07_answered")
+    if shelf().get("chosen") != {"m_50": "yes"}:
+        fail("the answer did not reach the server: " + repr(shelf().get("chosen")))
+    key("Up", 7)
+    time.sleep(1)
+    shot("08_older")
+    key("p")
+    time.sleep(1.5)
+    shot("09_settings")
+    if shelf().get("seen"):
+        fail("a message was said seen before the account agreed to it")
+    go_to("Say that I saw its messages")
+    key("Return")
+    time.sleep(1)
+    key("Right")
+    key("Return")              # Yes, say it
+    time.sleep(2)
+    shot("10_agreed")
+    if not shelf().get("views"):
+        fail("the agreement to say what was seen did not reach the server")
+    key("Escape")
+    time.sleep(1)
+    key("Escape")
+    time.sleep(1)
+    shot("11_history_read")
+
+    def next_starts():
+        """What the next starts show, everything unread again: the banner over Today, the poster, the banner over
+        the tiles; and nothing over the PIN, a screen of the parental controls or the child screen."""
+        def start(name, config=None, most="banner", mode="messages", then=None, read=(), **more):
+            for path, change in ((os.path.join(shelf_dir, "state.json"), lambda j: j.update(read=list(read), seen=[])),
+                                 (settings_file, lambda j: [s.update(most=most, told=[]) for s in j["servers"].values()])):
+                kept = json.load(open(path, encoding="utf-8"))
+                change(kept)
+                json.dump(kept, open(path, "w", encoding="utf-8"))
+            json.dump({"schema": 1, "intro": False, **(config or {})}, open(config_file, "w"))
+            path = os.path.join(OUT, name + ".log")
+            with open(path, "w") as run_log:
+                p = subprocess.Popen(cmd, cwd=run_dir, env=dict(env, PLAYGUARD_SIM_LANTERN=mode, **more), stdout=run_log,
+                                     stderr=subprocess.STDOUT, start_new_session=True)
+                end = time.time() + (20 if "start_child" not in (config or {}) and "PLAYGUARD_SIM_PIN_MS" not in more else 3)
+                while time.time() < end and "start-up steps over" not in open(path, encoding="utf-8", errors="replace").read():
+                    time.sleep(0.2)
+                time.sleep(1.5)
+                subprocess.run(IM + ["import", "-window", "root", os.path.join(OUT, name + ".png")], env=env)
+                if then:
+                    then()
+                os.killpg(p.pid, signal.SIGTERM)
+                p.wait()
+            with open(path, encoding="utf-8", errors="replace") as f:
+                return f.read()
+        def after(name, *keys):
+            def press():
+                for k in keys:
+                    key(k)
+                time.sleep(2)
+                subprocess.run(IM + ["import", "-window", "root", os.path.join(OUT, name + ".png")], env=env)
+            return press
+        start("20_banner", then=after("21_banner_opened", "Return", "Return"))
+        start("22_poster", most="poster", then=lambda: (after("23_game", "Return")(), after("23b_back", "Escape")()))
+        start("24_banner_tiles", {"look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}})
+        start("24b_image_tiles", {"look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}}, read=["m_49", "m_48"],
+              then=after("24c_focus", "Up"))
+        start("25_pin", {"pin_lock": "open", "start_tab": "restrictions"}, most="poster",
+              then=lambda: (time.sleep(7), after("26_restrictions")()), PLAYGUARD_SIM_PIN_MS="8000")
+        if [m for s in json.load(open(settings_file, encoding="utf-8"))["servers"].values() for m in s["told"]]:
+            fail("a message came over the PIN or the restrictions")
+        start("27_child", {"pin_lock": "open", "start_child": True}, most="poster")
+        if [m for s in json.load(open(settings_file, encoding="utf-8"))["servers"].values() for m in s["told"]]:
+            fail("a message came over the child screen")
+        start("28_no_messages", {"start_tab": "history"}, mode="open", then=after("29_no_row", "Right", *["Down"] * 12))
     finish(next_starts)
 if ACTIVITY_HISTORY:
     # Activity › This year and Whole history, from the made-up archive and the spreadsheet

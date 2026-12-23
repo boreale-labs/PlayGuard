@@ -1937,6 +1937,9 @@
             "console_lock_long": "已長時間鎖定",
             "server_backup": "備份未傳送"
         },
+        "server_messages": "{} 上有未讀訊息",
+        "server_messages_again": "重新登入 {} 以查看訊息",
+        "server_messages_again_detail": "此主機尚無權在伺服器上讀寫訊息。即使不重新登入，其他功能也照常使用。",
         "server_backup": "加密備份未傳送"
     },
     "cadran": {
@@ -2204,6 +2207,7 @@
         "connect_why": "將 PlayGuard 連線到你自己的 Lantern 伺服器。該伺服器能為 PlayGuard 做的事會顯示在這裡。",
         "note_asking": "正在詢問伺服器能為 PlayGuard 做什麼…",
         "note_backups": "傳送前先在此主機上加密：伺服器無法讀取。你同意後，PlayGuard 每天最多傳送一份，且僅在內容有變更時傳送。其中絕不包含 PIN 碼、你的伺服器及其存取權限。",
+        "note_messages": "管理此伺服器的人可以在這裡傳訊息給你，你也可以回覆。",
         "note_nothing": "此伺服器目前沒有可供 PlayGuard 使用的功能。",
         "note_silent": "伺服器目前沒有回應。",
         "note_signed_out": "伺服器不再接受此主機的存取權限。請重新登入以繼續。",

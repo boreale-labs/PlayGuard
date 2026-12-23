@@ -22,6 +22,8 @@ void start();
 // Whether a menu names them: the server offers them, or did when the parent
 // agreed and does not answer now.
 bool shown();
+// The one of the day is on its way (any thread).
+bool    sending();
 int64_t last();   // the last one sent (POSIX), 0: none
 
 // Behind the PIN. `refresh`: after a restore.

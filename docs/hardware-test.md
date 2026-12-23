@@ -70,6 +70,8 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ *History › Lantern server*, with a server that keeps the backups of apps: found on the network (or its address entered), the sign-in approved from a phone, *Encrypted backups* appears; the recovery phrase written down and checked, the backup sent, and seen on the server's page without anything readable in it.
 - ☐ That encrypted backup restored on the same console, then on another one with the phrase entered. The next day, PlayGuard started after some play sends one more by itself; with nothing changed, none.
 - ☐ A console signed in before its server kept the backups of apps is told to sign in again; with the server off, PlayGuard starts and closes as fast as before.
+- ☐ With a server that has messages: *History › Messages* appears (a console signed in before is told to sign in again, and the server's list then shows it once, with PlayGuard and its version). A message sent from the server's page shows as a banner on *Today* within five minutes, in the bell, and is read, answered and removed from its screen.
+- ☐ *Message settings › Shown at most as › Full screen*: a message asked for on the whole screen opens once as PlayGuard starts, image and buttons included; with the PIN asked to open PlayGuard or a start on the child screen, never before the parent is in; with PlayGuard opened over a game, never.
 
 ## Afterwards
 

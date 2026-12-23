@@ -50,6 +50,10 @@ ACTION_SCREENS = {
     "source/action/notice_sources.cpp": {"activity/onboarding_activity.hpp",           # what the bell's entries open:
                                   "tab/clock_tab.hpp"},                         # First steps, the network clock
     "source/action/profile_flow.cpp": {"activity/profiles_activity.hpp"},       # the profiles' screen
+    "source/action/server_messages_flow.cpp": {"activity/server_messages_activity.hpp",   # the conversation, its settings,
+                                         "activity/message_settings_activity.hpp",
+                                         "activity/game_activity.hpp",                  # and what a message's button opens
+                                         "activity/tab_screen_activity.hpp"},
     "source/action/sys_notes_flow.cpp": {"activity/sys_notes_activity.hpp"},    # the release notes' screen
 }
 

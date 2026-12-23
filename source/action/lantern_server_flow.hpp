@@ -24,6 +24,9 @@ std::string name_of(const lantern_kit::Server& server);   // its name, else its 
 // Connects one when there is none, else what can be done with it. `changed`:
 // on the UI thread, after a change.
 void manage(std::function<void()> changed);
+// The sign-in screen again, for a right this console did not have; `changed`
+// once it closed. The access it takes the place of is withdrawn there.
+void sign_in_again(std::function<void()> changed);
 
 enum class Answer
 {

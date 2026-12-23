@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 f015ed030ee7 -->
+<!-- translated from docs/features.md, sha256 68123746f9d5 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -473,6 +473,7 @@ Deux confirmations, irréversible ; une sauvegarde des réglages est d'abord enr
 - **Sur votre propre serveur** (*Serveur Lantern*) : avec un serveur Lantern à vous qui garde les sauvegardes des applications (Lantern est encore un brouillon), PlayGuard lui envoie cette même sauvegarde complète, chiffrée d'abord sur la console : le serveur ne peut pas la lire. *Chercher sur ce réseau* ou *Saisir son adresse* (`https://` seulement), puis la connexion s'approuve depuis un téléphone, ou avec un code d'invitation. *Sauvegardes chiffrées* ne s'affiche que si le serveur les propose.
 - La première fois, PlayGuard demande votre accord et montre une **phrase de récupération** à écrire sur papier ; trois de ses groupes sont redemandés. Sans elle, et sans une console qui la garde encore, personne ne peut ouvrir ces sauvegardes. Ensuite il en part une par jour au plus, au démarrage de PlayGuard quand quelque chose a changé, ou tout de suite avec *Sauvegarder maintenant*. La cloche signale celle que le serveur refuse. En restaurer une suit les mêmes étapes qu'un fichier, sur une autre console aussi une fois la phrase saisie.
 - Une console connectée avant que son serveur garde les sauvegardes des applications se reconnecte une fois pour obtenir ce droit : PlayGuard le dit. *Arrêter les sauvegardes* garde ou efface celles du serveur ; *Déconnecter ce serveur* oublie le serveur et son accès.
+- **Messages** de ceux qui gèrent ce serveur, quand il en a : *Messages* s'affiche aussi à cet endroit, derrière le code PIN, pour les lire, répondre et écrire. PlayGuard cherche les nouveaux à son démarrage, puis toutes les quelques minutes, et les signale dans la cloche ; un message peut aussi s'afficher en notification brève ou en bandeau sur l'écran principal, ou en plein écran au démarrage de PlayGuard si vous l'autorisez pour ce serveur. Jamais par-dessus un jeu, l'écran de verrouillage, l'écran enfant ou les réglages du contrôle parental. *Réglages des messages* décide de tout cela, et le serveur n'apprend lesquels vous avez vus que si vous êtes d'accord. Une console connectée avant se reconnecte pour les avoir : son ancien accès est alors retiré du serveur.
 
 ## Console — les jeux installés, ce que fait tourner la console
 

@@ -1937,6 +1937,9 @@
             "console_lock_long": "Lange gesperrt",
             "server_backup": "Nicht gesendet"
         },
+        "server_messages": "Ungelesene Nachrichten auf {}",
+        "server_messages_again": "Melden Sie sich erneut bei {} an, um die Nachrichten zu lesen",
+        "server_messages_again_detail": "Diese Konsole darf auf dem Server noch keine Nachrichten lesen oder schreiben. Alles andere funktioniert wie bisher, auch wenn Sie es nicht tun.",
         "server_backup": "Die verschlüsselte Sicherung wurde nicht gesendet"
     },
     "cadran": {
@@ -2204,6 +2207,7 @@
         "connect_why": "Verbinden Sie PlayGuard mit Ihrem eigenen Lantern-Server. Was dieser Server für PlayGuard tun kann, steht dann hier.",
         "note_asking": "PlayGuard fragt den Server, was er für PlayGuard tun kann…",
         "note_backups": "Wird auf dieser Konsole verschlüsselt, bevor sie gesendet wird: Der Server kann sie nicht lesen. Nach Ihrer Zustimmung sendet PlayGuard höchstens eine pro Tag, wenn sich etwas geändert hat. Nie enthalten: die PIN, Ihre Server und deren Zugänge.",
+        "note_messages": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten.",
         "note_nothing": "Dieser Server bietet PlayGuard derzeit nichts an.",
         "note_silent": "Der Server antwortet derzeit nicht.",
         "note_signed_out": "Der Server akzeptiert den Zugang dieser Konsole nicht mehr. Melden Sie sich neu an, um fortzufahren.",

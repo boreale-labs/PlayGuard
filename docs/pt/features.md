@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 0468f09793d6 -->
+<!-- translated from docs/features.md, sha256 68123746f9d5 -->
 # Funcionalidades
 
 O que faz cada separador, como o PlayGuard escreve em segurança e o que a consola conta como tempo de jogo. Novo no PlayGuard? Comece por [como começar](getting-started.md). Voltar ao [README](../../README.md).
@@ -472,6 +472,7 @@ Duas confirmações, irreversível; antes é guardada uma cópia de segurança d
 - **No seu próprio servidor** (*Servidor Lantern*): com um servidor Lantern seu que guarde as cópias das aplicações (o Lantern ainda é um rascunho), o PlayGuard envia-lhe esta mesma cópia completa, encriptada primeiro na consola: o servidor não a consegue ler. *Procurar nesta rede* ou *Introduzir o endereço* (apenas `https://`); depois o início de sessão é aprovado num telemóvel ou com um código de convite. *Cópias encriptadas* só aparece se o servidor as oferecer.
 - Da primeira vez, o PlayGuard pede o seu acordo e mostra uma **frase de recuperação** para escrever em papel; três dos seus grupos são pedidos de novo. Sem ela, e sem uma consola que ainda a guarde, ninguém pode abrir estas cópias. Depois sai no máximo uma por dia, ao iniciar o PlayGuard se algo mudou, ou de imediato com *Fazer uma cópia agora*. O sino avisa quando o servidor recusa uma. Restaurar segue os mesmos passos de um ficheiro, também noutra consola depois de introduzir a frase.
 - Uma consola que iniciou sessão antes de o servidor guardar cópias de aplicações volta a fazê-lo uma vez para obter esse direito: o PlayGuard di-lo. *Parar as cópias* mantém ou apaga as do servidor; *Desligar este servidor* esquece o servidor e o seu acesso.
+- **Mensagens** de quem gere esse servidor, quando as tem: *Mensagens* também aparece aí, atrás do PIN, para as ler, responder e escrever. O PlayGuard procura as novas ao iniciar e depois a cada poucos minutos, e assinala-as no sino; uma mensagem também pode aparecer como aviso breve ou faixa no ecrã principal, ou em ecrã inteiro ao iniciar o PlayGuard, se o permitir para esse servidor. Nunca por cima de um jogo, do ecrã de bloqueio, do ecrã da criança ou das definições do controlo parental. *Definições das mensagens* decide tudo isto, e o servidor só fica a saber quais viu se concordar. Uma consola ligada antes inicia sessão de novo para as ter: o acesso antigo é então retirado do servidor.
 
 ## Consola — os jogos instalados, o que a consola executa
 
