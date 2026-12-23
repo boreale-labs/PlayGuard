@@ -179,6 +179,8 @@ def body(t, links):
                "pin": f'{space}<a href="{links["locked_out"]}">{t("locked_out_link")}</a>'}
     questions = "\n".join(
         f'        <div id="faq-{q}"><dt>{t(f"faq_{q}_q")}</dt><dd>{t(f"faq_{q}_a")}{further.get(q, "")}</dd></div>' for q in FAQ)
+    # The shots are in Horizon, which the releases before 1.5.0 do not have.
+    look = f'      <p class="aside">{t("new_look")}</p>\n' if t.version.startswith("v1.4.") else ""
     oldest, newest = links["firmware"]
     need = t("install_need").replace("{{min}}", oldest).replace("{{max}}", newest)
     steps = landscape.steps([
@@ -197,7 +199,7 @@ def body(t, links):
     <section class="section day-screen">
       <div class="section-head"><h2>{t('day_title')}</h2><p>{t('day_text')}</p></div>
       {shot(t, links, "today", "day_alt", frame="console")}
-      <p class="actions"><a class="button tour-open" href="{links['video']}">{t('tour_watch')}</a></p>
+{look}      <p class="actions"><a class="button tour-open" href="{links['video']}">{t('tour_watch')}</a></p>
       <dialog class="tour" aria-label="{t('tour_watch')}">
         <video controls playsinline preload="none" width="1280" height="720"></video>
         <button type="button" class="tour-close" aria-label="{t('close')}"></button>

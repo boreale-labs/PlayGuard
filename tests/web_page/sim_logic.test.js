@@ -75,7 +75,8 @@ test('the variables and config.json PlayGuard starts with', () => {
   ]);
   const { env, config } = L.startEnvironment(values, known, 'fr', 'light');
   // The page's language and theme, not the URL's: the page already chose.
-  assert.deepEqual(config, { language: 'fr', theme: 'light', screens_seen: 1, start_tab: 'console' });
+  // The look the page opens in, where the URL names none.
+  assert.deepEqual(config, { language: 'fr', theme: 'light', screens_seen: 1, start_tab: 'console', look_extra: look('horizon') });
   assert.equal(env.PLAYGUARD_SIM_UNLOCKED, '1');
   assert.equal(env.PLAYGUARD_SIM_RESTRICTED, undefined);
   assert.equal(env.PLAYGUARD_SIM_FW, '20.5.0');
@@ -84,6 +85,40 @@ test('the variables and config.json PlayGuard starts with', () => {
   assert.equal(env.PLAYGUARD_SIM_REC, undefined);      // the page's own
   assert.equal(L.envValue(known.get('unlocked'), 'off'), '');
   assert.equal(L.envName('dev_builds'), 'PLAYGUARD_SIM_DEV_BUILDS');
+});
+
+const look = (value) => ({ schema: 1, values: { 'kit/appearance': value } });
+
+test('the look: the URL\'s, else the one kept, else the page\'s', () => {
+  const start = (query) => {
+    const values = new Map(Object.entries(query));
+    return { values, config: L.startEnvironment(values, known, 'en-US', 'dark').config };
+  };
+  assert.deepEqual(start({ look: 'boreale' }).config.look_extra, look('boreale'));
+  const merged = (kept, query) => {
+    const { values, config } = start(query);
+    return L.mergeConfig(kept, config, values, known);
+  };
+  const kept = { pin: 'x', look_extra: { schema: 1, values: { 'kit/appearance': 'mosaique', other: 1 } } };
+  assert.deepEqual(merged(kept, {}).look_extra, kept.look_extra);
+  assert.equal(merged(kept, {}).pin, 'x');
+  // Chosen in the URL: over the kept one, its neighbours left alone.
+  assert.deepEqual(merged(kept, { look: 'horizon' }).look_extra.values, { 'kit/appearance': 'horizon', other: 1 });
+  assert.deepEqual(merged({ pin: 'x' }, {}).look_extra, look('horizon'));
+  // A newer schema is left as it is.
+  const newer = { look_extra: { schema: 2, values: { a: 1 } } };
+  assert.deepEqual(merged(newer, { look: 'horizon' }).look_extra, newer.look_extra);
+});
+
+test('what to try first: each with its text in every language, no variable unknown', () => {
+  assert.ok(manifest.try.length > 0);
+  for (const { id, params } of manifest.try) {
+    for (const name of Object.keys(params)) assert.ok(known.has(name) || ['rec', 'tour'].includes(name), `${id}: ${name}`);
+    for (const [code] of L.LANGUAGES) {
+      const texts = JSON.parse(fs.readFileSync(path.join(__dirname, `../../web/i18n/${code}.json`), 'utf8'));
+      assert.ok(texts.ui[`try_${id}`] && texts.ui[`try_${id}_text`], `${code}: try_${id}`);
+    }
+  }
 });
 
 test('the kept folder: no marker, this page, a newer page', () => {
