@@ -20,14 +20,19 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
 - **The home page** is `tools/site_home.py`. Its place is a house on the
   shore with the day's play time as an arc over it, which the lake closes
   into the ring of the *Today* screen: 1 h 20 min of 2 h, as in the
-  screenshot under it. Then, in this order: three facts, the *Today* screen
-  (and the tour, over the page, fetched only when asked for), **Plan an
-  evening** (a limit, a bedtime and extra time that move the end of play on
-  the arc: `site.js`; without a script, one evening, still), four benefits
-  with a screen each (the week, the restrictions, the activity, Home
-  Assistant), what is left as rows, the install, the questions
-  (`#faq-<question>`, opened by a link to them) and the way back to both
-  buttons. It says only what the published release does.
+  screenshot under it. Its title is a promise ("Let the console say stop");
+  PlayGuard's tagline stays in the tab's title, the preview images and the
+  tour (`tagline`). Then, in this order: three facts, **Plan a school
+  night** (a limit, a bedtime and extra time that move the end of play on
+  the arc: `site.js`; without a script, one evening, still), the *Today*
+  screen (and the tour, over the page, fetched only when asked for), three
+  benefits with a screen each (the week, the activity, Home Assistant), the
+  hard questions, answered in plain sight (`#faq-<question>`: getting around
+  it, bans, a limit per child, a forgotten PIN), what is left as rows, the
+  install (with the firmware the latest release supports, read as below) and
+  the way back to both buttons. It says only what the published release
+  does. The comparison with a replacement sysmodule and emuMMC are the
+  compatibility page's.
 - **The header**: the mark and name open the menu of Boréale's sites
   (boreale-site's `Site.switcher()` and `sites.json`, a popover placed by its
   `boreale.js`, styled by its `boreale.css`; the marks boreale-site's, the
@@ -57,8 +62,8 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   in landscape (`viewport-fit=cover`, `env(safe-area-inset-*)`), each page's
   sections folded under its first paragraph, and nothing wider than the
   screen (a long `code` breaks). The home page's screens are cut for it.
-- **For a parent in a hurry**: *Locked out?* beside the home page's
-  install; a check on the compatibility page (a firmware typed, what
+- **For a parent in a hurry**: *Locked out?* under the home page's
+  question on a forgotten PIN; a check on the compatibility page (a firmware typed, what
   PlayGuard does on it, from `library/boreale-link/modules/playguard/core/fw_policy.h`'s limits as
   `tools/gen_compat.py` reads them: the latest release's, out of the commit
   its tag pins, and a firmware only main supports is said to come with the

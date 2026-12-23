@@ -116,7 +116,7 @@ if (shots) {
         lang,
         t: strings,
         src,
-        tag: t('hero_title'),
+        tag: t('tagline'),
         // "No phone app, no Nintendo account, no internet." a line each.
         hooks: t('hero_sub').split(/[,、，]\s*/).map((s) => s.trim().replace(/[.。]$/, '')).map((s) => s.charAt(0).toUpperCase() + s.slice(1)),
         stores: 'Homebrew App Store · sphaira',

@@ -17,9 +17,9 @@ import home_shots
 from boreale_site import landscape
 
 # The questions, in the page's order; the documentation's search has them too.
-FAQ = ["closed", "ban", "children", "sysmodule", "emummc"]
+FAQ = ["bypass", "ban", "children", "pin"]
 # What the page shows without a picture: each name and what it does.
-MORE = ["forwarders", "undo", "games", "clock"]
+MORE = ["age", "forwarders", "undo", "games"]
 # Home Assistant's dashboard of PlayGuard, whole and for a phone (site/README.md says how it is taken).
 HA_SIZE, HA_PHONE = (1080, 1018), (760, 549)
 
@@ -147,7 +147,8 @@ def opening(t, links):
 
 def body(t, links):
     """The page under its scene. `links`: the addresses of the simulator, the
-    shots (a folder), the video, the zip, and the documentation's pages."""
+    shots (a folder), the video, the zip, and the documentation's pages, and
+    the firmware the release supports ("firmware": its oldest, its newest)."""
     base = links["shots"]
 
     def benefit(name, title, text, picture, more="", flip=False, anchor=""):
@@ -156,26 +157,36 @@ def body(t, links):
 
     ha = landscape.shot(f"{base}/ha-light.webp", html.unescape(t("ha_alt")), *HA_SIZE, dark=f"{base}/ha-dark.webp",
                         phone=(f"{base}/ha-phone-light.webp", f"{base}/ha-phone-dark.webp", *HA_PHONE))
-    # On a phone, the first three are one row to swipe through.
+    # On a phone, the first two are one row to swipe through.
     benefits = "\n".join([
         '    <div class="swipe">',
         benefit("week", "week_title", "week_text", shot(t, base, "week", "week_alt")),
-        benefit("level", "level_title", "level_text", shot(t, base, "level", "level_alt"), flip=True),
-        benefit("activity", "activity_title", "activity_text", shot(t, base, "activity", "activity_alt")),
+        benefit("activity", "activity_title", "activity_text", shot(t, base, "activity", "activity_alt"), flip=True),
         "    </div>",
-        benefit("ha", "ha_title", "ha_text", ha, flip=True, anchor="home-assistant",
+        benefit("ha", "ha_title", "ha_text", ha, anchor="home-assistant",
                 more=f'<p class="aside">{t("ha_needs")}</p><p><a href="{links["ha"]}">{t("ha_link")}</a></p>'),
     ])
     more = {"forwarders": f' <a href="{links["forwarders"]}">{t("fwd_link")}</a>'}
     rows = landscape.rows([(t(f"more_{key}"), t(f"more_{key}_text") + more.get(key, "")) for key in MORE], phone="fold")
+    # Open, not folded: what a parent doubts is answered in plain sight.
+    space = "" if t.lang.startswith(("ja", "zh")) else " "
+    further = {"children": f'{space}<a href="{links["replacement"]}">{t("faq_children_link")}</a>',
+               "pin": f'{space}<a href="{links["locked_out"]}">{t("locked_out_link")}</a>'}
     questions = "\n".join(
-        f'        <details id="faq-{q}"><summary>{t(f"faq_{q}_q")}</summary><p>{t(f"faq_{q}_a")}</p></details>' for q in FAQ)
+        f'        <div id="faq-{q}"><dt>{t(f"faq_{q}_q")}</dt><dd>{t(f"faq_{q}_a")}{further.get(q, "")}</dd></div>' for q in FAQ)
+    oldest, newest = links["firmware"]
+    need = t("install_need").replace("{{min}}", oldest).replace("{{max}}", newest)
     steps = landscape.steps([
         (t("step_get"), f'{t("step_get_text")} <a href="{links["zip"]}">{t("download")}</a>'),
         (t("step_open"), t("step_open_text")),
         (t("step_first"), t("step_first_text"))])
     return f"""    <section class="section" id="features">
-{landscape.facts([(t(f"fact_{key}"), t(f"fact_{key}_text")) for key in ("console", "quiet", "cfw")])}
+{landscape.facts([(t(f"fact_{key}"), t(f"fact_{key}_text")) for key in ("console", "quiet", "nintendo")])}
+    </section>
+
+    <section class="section" id="evening">
+      <div class="section-head"><h2>{t('plan_title')}</h2><p>{t('plan_text')}</p></div>
+{planner(t)}
     </section>
 
     <section class="section day-screen">
@@ -188,12 +199,14 @@ def body(t, links):
       </dialog>
     </section>
 
-    <section class="section" id="evening">
-      <div class="section-head"><h2>{t('plan_title')}</h2><p>{t('plan_text')}</p></div>
-{planner(t)}
+{benefits}
+    <section class="section" id="faq">
+      <div class="section-head"><h2>{t('faq_title')}</h2><p>{t('faq_intro')}</p></div>
+      <dl class="answers">
+{questions}
+      </dl>
     </section>
 
-{benefits}
     <section class="section">
       <h2>{t('more_title')}</h2>
       {rows}
@@ -201,15 +214,8 @@ def body(t, links):
 
     <section class="section split" id="install">
       <div class="section-head"><h2>{t('install_title')}</h2><p>{t('install_text')}</p>
-        <p class="aside"><a href="{links['compatibility']}">{t('compat_link')}</a><br><a href="{links['locked_out']}">{t('locked_out_link')}</a></p></div>
+        <p class="aside">{need}</p><p class="aside"><a href="{links['compatibility']}">{t('compat_link')}</a></p></div>
       {steps}
-    </section>
-
-    <section class="section split" id="faq">
-      <div class="section-head"><h2>{t('faq_title')}</h2></div>
-      <div class="questions">
-{questions}
-      </div>
     </section>
 
     <section class="ground">
