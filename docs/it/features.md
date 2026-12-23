@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 0468f09793d6 -->
+<!-- translated from docs/features.md, sha256 68123746f9d5 -->
 # Funzioni
 
 Cosa fa ogni scheda, come PlayGuard scrive senza rischi, e cosa la console conta come tempo di gioco. Nuovo su PlayGuard? Comincia da [Per iniziare](getting-started.md). Torna al [README](../../README.md).
@@ -473,6 +473,7 @@ Due conferme, irreversibile; prima viene salvato un backup delle impostazioni.
 - **Sul tuo server** (*Server Lantern*): con un tuo server Lantern che conserva i backup delle app (Lantern è ancora una bozza), PlayGuard gli invia questo stesso backup completo, cifrato prima sulla console: il server non può leggerlo. *Cerca su questa rete* o *Inserisci il suo indirizzo* (solo `https://`), poi l'accesso si approva da un telefono o con un codice di invito. *Backup cifrati* appare solo se il server li offre.
 - La prima volta PlayGuard chiede il tuo consenso e mostra una **frase di recupero** da scrivere su carta; tre dei suoi gruppi vengono richiesti di nuovo. Senza di essa, e senza una console che la conserva ancora, nessuno può aprire questi backup. Poi ne parte al massimo uno al giorno, all'avvio di PlayGuard se qualcosa è cambiato, o subito con *Esegui il backup ora*. La campana segnala quello che il server rifiuta. Il ripristino segue gli stessi passaggi di un file, anche su un'altra console una volta inserita la frase.
 - Una console che ha fatto l'accesso prima che il suo server conservasse i backup delle app lo rifà una volta per ottenere questo diritto: PlayGuard lo dice. *Interrompi i backup* conserva o cancella quelli sul server; *Scollega questo server* dimentica il server e il suo accesso.
+- **Messaggi** di chi gestisce quel server, quando li ha: *Messaggi* appare anche lì, dietro il PIN, per leggerli, rispondere e scrivere. PlayGuard cerca i nuovi all'avvio e poi ogni pochi minuti, e li segnala nella campanella; un messaggio può anche apparire come avviso breve o banner nella schermata principale, o a schermo intero all'avvio di PlayGuard se lo permetti per quel server. Mai sopra un gioco, la schermata di blocco, la schermata del bambino o le impostazioni del filtro famiglia. *Impostazioni dei messaggi* decide tutto questo, e il server sa quali hai visto solo se sei d'accordo. Una console collegata prima accede di nuovo per averli: il suo vecchio accesso viene allora revocato dal server.
 
 ## Console — i giochi installati, cosa esegue la console
 

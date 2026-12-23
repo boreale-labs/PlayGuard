@@ -26,6 +26,7 @@
 #include "action/rescue.hpp"
 #include "action/rollback_flow.hpp"
 #include "action/schedule_flow.hpp"
+#include "action/server_messages_flow.hpp"
 #include "action/session_pause.hpp"
 #include "action/support_flow.hpp"
 #include "action/update_flow.hpp"
@@ -381,6 +382,7 @@ void MainActivity::onContentAvailable()
     this->notice_timer.setCallback([this]() {
         if (!app::in_focus() || !ui::on_top(this)) return;
         notice_sources::sweep_if_stale();
+        server_messages_flow::tick();
     });
     this->notice_timer.start();
 
@@ -492,6 +494,8 @@ void MainActivity::start_steps()
     // What the bell shows, read now and every minute after that: Today reads
     // the same every 5 s while it is shown.
     steps->push_back({ "Start-up: bell", []() { notice_sources::sweep(); } });
+    // Last, so that a message comes over no screen of the ones above.
+    steps->push_back({ "Start-up: server messages", []() { server_messages_flow::start(); } });
 
     auto next = std::make_shared<std::function<void(size_t)>>();
     const auto begun = std::chrono::steady_clock::now();
@@ -596,4 +600,8 @@ void MainActivity::onResume()
         this->steps_waiting = false;
         this->start_steps();
     }
+    // Once the focus is back here, and what came over it gone.
+    aurore::sync([alive = std::weak_ptr<bool>(this->alive)]() {
+        if (!alive.expired()) server_messages_flow::tick();
+    });
 }

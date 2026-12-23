@@ -12,6 +12,7 @@
 #include "action/notice_rules.hpp"
 #include "action/pin_lock.hpp"
 #include "action/server_backup_flow.hpp"
+#include "action/server_messages_flow.hpp"
 #include "activity/history_activity.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -108,10 +109,16 @@ HistoryTab::HistoryTab()
         return true;
     });
 
+    server_messages->registerClickAction([this](aurore::View*) {
+        klog::info("tab", "history: messages of the server asked");
+        server_messages_flow::open(this->refresher());
+        return true;
+    });
+
     this->list.tiles({ { "hs_changes", "history" }, { "hs_last_backup", "save" } }, false);
     this->list.apply({ { "hs_backup_save", "save" }, { "hs_backup_restore", "restore" },
                        { "hs_backup_keep", "folder" }, { "hs_full_save", "save" }, { "hs_full_restore", "restore" },
-                       { "hs_server", "server" }, { "hs_server_backups", "lock" } });
+                       { "hs_server", "server" }, { "hs_server_backups", "lock" }, { "hs_server_messages", "bell" } });
 }
 
 void HistoryTab::refresh()
@@ -156,14 +163,20 @@ void HistoryTab::show_server()
     ui::set_visible(server_backups, offered);
     const int64_t last = server_backup_flow::last();
     server_backups->setDetailText(last > 0 ? server_card::ago(last) : "playguard/backup/tile_none"_i18n);
+    const bool messages = !signed_out && server_messages_flow::shown();
+    ui::set_visible(server_messages, messages);
+    server_messages->setDetailText(server_messages_flow::detail());
     server_note->setText(!mine ? "playguard/server/connect_why"_i18n
                          : offered ? "playguard/server/note_backups"_i18n
+                         : messages ? "playguard/server/note_messages"_i18n
                          : seen.answer == Answer::READ ? "playguard/server/note_nothing"_i18n
                          : seen.answer == Answer::SILENT ? "playguard/server/note_silent"_i18n
                          : signed_out ? "playguard/server/note_signed_out"_i18n
                                       : "playguard/server/note_asking"_i18n);
-    klog::debug("tab", "history: server {}, backups {}", !mine ? "none" : signed_out ? "signed out" : "connected", offered ? "shown" : "not shown");
+    klog::debug("tab", "history: server {}, backups {}, messages {}", !mine ? "none" : signed_out ? "signed out" : "connected",
+                offered ? "shown" : "not shown", messages ? "shown" : "not shown");
     lantern_server_flow::look(this->refresher());
+    server_messages_flow::look(this->refresher());
 }
 
 aurore::View* HistoryTab::create()

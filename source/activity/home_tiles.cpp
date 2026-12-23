@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <utility>
 
+#include "action/message_flow.hpp"
 #include "action/notices.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_logic.hpp"
@@ -181,6 +182,51 @@ mosaic_home::Shortcut shortcut(const std::string& tab, const std::string& icon, 
              },
              [position]() { ui::open_tab(position); } };
 }
+// Where a server's message shows: in place of the header, as the tiles leave
+// no room for both.
+class MessagePlace : public aurore::Box
+{
+  public:
+    explicit MessagePlace(aurore::Box& home) : aurore::Box(aurore::Axis::COLUMN), slot(message_flow::slot())
+    {
+        aurore::View* mark = home.getView("cadran_mark");
+        this->header       = mark ? mark->getParent() : nullptr;
+        this->setAlignItems(aurore::AlignItems::STRETCH);
+        this->setShrink(0);
+        this->slot->setMargins(aurore::dp(EDGE), aurore::dp(SIDES), 0, aurore::dp(SIDES));
+        this->addView(this->slot);
+    }
+
+    // The slot fills and empties by itself
+    void onLayout() override
+    {
+        aurore::Box::onLayout();
+        if (!this->header) return;
+        const auto wanted = this->slot->getVisibility() == aurore::Visibility::VISIBLE ? aurore::Visibility::GONE : aurore::Visibility::VISIBLE;
+        const bool tall = wanted == aurore::Visibility::GONE && this->slot->getHeight() > aurore::dp(TALL);
+        if (this->header->getVisibility() == wanted && !tall) return;
+        aurore::sync([this, alive = std::weak_ptr<bool>(this->alive), wanted, tall]() {
+            if (alive.expired()) return;
+            this->header->setVisibility(wanted);
+            // One with a picture keeps the shortcuts clear of the bottom bar
+            if (!tall || this->slot->getChildren().empty()) return;
+            auto* card = dynamic_cast<aurore::Box*>(this->slot->getChildren().front());
+            if (!card || card == this->tightened) return;
+            this->tightened = card;
+            card->setPaddingTop(aurore::dp(TIGHT));
+            card->setPaddingBottom(aurore::dp(TIGHT));
+        });
+    }
+
+  private:
+    static constexpr float SIDES = 44, EDGE = 8;     // MosaicHome's sides
+    static constexpr float TALL = 92, TIGHT = 9;
+
+    aurore::Box*          slot;
+    aurore::View*         header = nullptr;
+    const aurore::View*   tightened = nullptr;   // compared, never read
+    std::shared_ptr<bool> alive  = std::make_shared<bool>(true);
+};
 }   // namespace
 
 mosaic_home::MosaicHome* make(Now now)
@@ -239,7 +285,9 @@ mosaic_home::MosaicHome* make(Now now)
     if (shown("about")) setup.shortcuts.push_back(shortcut("about", "info", ui::tab::about));
     setup.shortcuts.push_back(mosaic_home::notices_shortcut());
     setup.status = [now]() { return status(*now); };
-    return new mosaic_home::MosaicHome(std::move(setup));
+    auto* home = new mosaic_home::MosaicHome(std::move(setup));
+    home->addView(new MessagePlace(*home), 1);   // over the backdrop, before the header
+    return home;
 }
 
 }   // namespace home_tiles

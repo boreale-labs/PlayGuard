@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 a53d938e5479 -->
+<!-- translated from docs/install.md, sha256 f9197f443467 -->
 # 설치
 
 PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드에 저장하는 파일을 설명합니다. 설치한 뒤에는 [시작하기](getting-started.md)를 보세요. 처음으로 돌아가기: [README](../../README.md).
@@ -33,7 +33,7 @@ PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드
 - **`config.json`** — 환경 설정(언어, 테마, NTP 서버, *PIN으로 PlayGuard 보호* 등). 모든 키는 [config.md](../config.md)(영어)에 있습니다. 읽을 수 없는 파일은 `config.json.bad`로(그 이전 파일은 `.bad.1`로) 보관되고 설정은 기본값으로 돌아갑니다. PlayGuard가 시작할 때 한 번 알려 줍니다
 - **`profiles/`** — 저장한 플레이 시간 제한 프로필
 - **`full_backups/`** — 전체 백업(*변경 기록 › 전체 백업*). 각각 `.zip` 하나이며, 복원하기 전에 보관한 최근 세 상태(`before_restore_…`)도 있습니다
-- **`servers.json`**, **`lantern.json`**, **`backups.json`** — *변경 기록 › Lantern 서버*를 연결했을 때만: 서버의 주소와 이름, 이 본체의 접근 권한, 마지막 암호화된 백업을 보낸 시각. 백업의 키는 `sd:/config/boreale/backup_key.json`에 있으며, 이 본체용으로 봉인되고 다른 Boréale 홈브루와 공유됩니다. 어느 것도 보고서나 백업에 들어가지 않습니다
+- **`servers.json`**, **`lantern.json`**, **`backups.json`**, **`seen_messages.json`** — *변경 기록 › Lantern 서버*를 연결했을 때만: 서버의 주소와 이름, 이 본체의 접근 권한, 마지막 암호화된 백업을 보낸 시각, 그리고 서버에 알리는 데 동의한 경우에만 서버가 응답하지 않는 동안 본 메시지. 백업의 키는 `sd:/config/boreale/backup_key.json`에 있으며, 이 본체용으로 봉인되고 다른 Boréale 홈브루와 공유됩니다. 어느 것도 보고서나 백업에 들어가지 않습니다
 - **`exports/`** — 플레이 기록 내보내기 파일
 - **`nand/<system>/`** — 시스템마다 따로 저장되는 파일입니다. 시스템마다 자녀 보호 기능이 따로 있습니다. sysMMC는 `sysmmc/`, emuMMC는 `emummc/`입니다. 안에는 다음이 있습니다. `history.json`은 변경 기록입니다(최근 500개, 본체가 거부한 변경도 포함. 읽을 수 없는 파일은 덮어쓰지 않고 `history.json.bad`로, 그 이전 파일은 `.bad.1`로 보관하며 PlayGuard가 한 번 알려 줍니다. 롤백한 뒤 더 새로운 PlayGuard가 쓴 파일은 그대로 두며, PlayGuard가 알림에서 알려 줍니다). `state.json`은 *모든 소프트웨어 차단*, 추가 시간, 대기 중인 재잠금, 펌웨어 선택을 위해 기억해 두는 내용입니다([config.md](../config.md#state-kept-between-launches), 영어). `forwarders.json`은 PlayGuard가 만든 포워더입니다(읽을 수 없는 파일은 `forwarders.json.bad`로 보관하며 절대 덮어쓰지 않습니다. 있지만 읽을 수 없는 파일은, `link.conf`, `sync.conf`, `agent.conf`, Homebrew 메뉴의 설정 파일을 포함해 그대로 두고 변경을 거부하며 기본값으로 바꾸지 않습니다). `watch.json`은 PlayGuard가 마지막으로 본 본체 상태로, PlayGuard 밖에서 바뀐 것을 알아내는 데 씁니다([config.md](../config.md#watchjson), 영어. 삭제해도 문제없습니다). `backups/`는 설정 백업입니다(PIN은 절대 들어가지 않습니다). `cache/`는 마지막으로 읽은 플레이 기록(모든 사용자, 그리고 열어 본 각 사용자)으로, 다음에 시작할 때 기록을 다시 읽는 동안 바로 표시됩니다. 이 폴더들이 생기기 전 버전의 파일은 PlayGuard가 처음 시작하는 시스템으로 옮겨집니다
 - **`cache/`** — 게임 아이콘(`icons/`, 최대 16 MB, 본체 언어가 바뀌면 비워짐)으로, 모든 시스템이 함께 씁니다. 시작할 때마다 게임마다 이름과 아이콘을 다시 읽지 않기 위한 것입니다. Atmosphère, hekate, sys-patch, 펌웨어의 릴리스 노트(`sys_notes.json`, *본체*용)와 PlayGuard 자체의 릴리스 노트(*정보*용)도 있습니다. 개발자 모드에서는 *다른 빌드 설치*의 목록(`dev_builds.json`)도 있습니다

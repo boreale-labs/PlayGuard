@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 a53d938e5479 -->
+<!-- translated from docs/install.md, sha256 f9197f443467 -->
 # インストール
 
 PlayGuard のインストール、アップデート、削除の方法と、PlayGuard が SD カードに書き込むファイルについて説明します。インストールしたら、[はじめに](getting-started.md)へ。トップページは [README](../../README.md)。
@@ -33,7 +33,7 @@ PlayGuard のインストール、アップデート、削除の方法と、Play
 - **`config.json`** — オプション（言語、テーマ、NTP サーバー、*PlayGuardを暗証番号で保護* …）。すべてのキーは [config.md](../config.md)（英語）にあります。読み込めないファイルは `config.json.bad` として残され（その前のものは `.bad.1`）、設定は初期値に戻ります。PlayGuard は起動時に一度そのことを知らせます
 - **`profiles/`** — 保存したプレイ時間のプリセット
 - **`full_backups/`** — 完全バックアップ（*履歴 › 完全バックアップ*）。それぞれ1つの `.zip` です。復元前に保存した最新の3つの状態（`before_restore_…`）もここにあります
-- **`servers.json`**、**`lantern.json`**、**`backups.json`** — *履歴 › Lanternサーバー* に接続したときだけ：サーバーのアドレスと名前、この本体のアクセス権、最後に暗号化バックアップを送った日時。バックアップの鍵は `sd:/config/boreale/backup_key.json` にあり、この本体用に封印され、ほかのBoréaleのhomebrewと共有します。どれもレポートやバックアップには決して入りません
+- **`servers.json`**、**`lantern.json`**、**`backups.json`**、**`seen_messages.json`** — *履歴 › Lanternサーバー* に接続したときだけ：サーバーのアドレスと名前、この本体のアクセス権、最後に暗号化バックアップを送った日時、そしてサーバーに伝えることに同意した場合のみ、サーバーが応答しない間に見たメッセージ。バックアップの鍵は `sd:/config/boreale/backup_key.json` にあり、この本体用に封印され、ほかのBoréaleのhomebrewと共有します。どれもレポートやバックアップには決して入りません
 - **`exports/`** — プレイ記録のエクスポート
 - **`nand/<system>/`** — システムごとのデータです。システムはそれぞれ独自のみまもり設定を持っています。sysMMC は `sysmmc/`、emuMMC は `emummc/` です。中身は次のとおりです。`history.json`：変更履歴（新しいものから 500 件。本体が拒否した変更も含みます。読み込めないファイルは上書きせずに `history.json.bad`、その前のものは `.bad.1` として残し、PlayGuard が一度知らせます。ロールバックのあとに残る、より新しい PlayGuard が書いたファイルはそのままにして、PlayGuard がお知らせで伝えます）。`state.json`：*すべてのソフトをブロック*、延長、保留中の再ロック、ファームウェアの選択のために覚えておく内容（[config.md](../config.md#state-kept-between-launches)、英語）。`forwarders.json`：PlayGuard が作成したフォワーダー（読み込めないものは `forwarders.json.bad` として残し、上書きしません。`link.conf`、`sync.conf`、`agent.conf`、Homebrewメニューの設定を含め、あるのに読めないファイルはそのままにして、初期値に置き換えず変更を拒否します）。`watch.json`：PlayGuard が最後に見た本体の状態で、PlayGuard の外で変わったことを知らせるために使います（[config.md](../config.md#watchjson)、英語。削除しても問題ありません）。`backups/`：設定のバックアップ（暗証番号は含みません）。`cache/`：最後に読み込んだプレイ記録（すべてのユーザーと、表示した各ユーザー）。次の起動時、記録を読み直している間にすぐ表示されます。これらのフォルダーができる前のバージョンのファイルは、PlayGuard が最初に起動したシステムに移されます
 - **`cache/`** — ゲームのアイコン（`icons/`、最大 16 MB、本体の言語が変わると空になります）。すべてのシステムで共有し、起動のたびに各ゲームから名前とアイコンを読み直さずに済むようにします。Atmosphère、hekate、sys-patch、ファームウェアのリリースノート（`sys_notes.json`、*本体* 用）と、PlayGuard 自身のリリースノート（*情報* 用）。開発者モードでは、*別のビルドをインストール* の一覧（`dev_builds.json`）

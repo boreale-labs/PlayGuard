@@ -5,9 +5,11 @@
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_kit.hpp>
+#include <aurore/cadran/ui/mosaic.hpp>
 
 #include "action/clock_flow.hpp"
 #include "action/console_actions.hpp"
+#include "action/message_flow.hpp"
 #include "action/overview.hpp"
 #include "action/play_data.hpp"
 #include "action/profile_flow.hpp"
@@ -57,6 +59,12 @@ DashboardTab::DashboardTab()
     this->build_outside_card(column, at);
     this->build_steps_card(column, at);
     this->build_moved_card(column, at);
+    // A server's message above them all; the tiles have theirs (home_tiles).
+    if (!cadran::mosaic::wanted()) {
+        aurore::Box* message = message_flow::slot();
+        message->setMarginBottom(16);
+        column->addView(message, at);
+    }
 
     // What stops play first, under the time played.
     this->next = new aurore::Box(aurore::Axis::ROW);

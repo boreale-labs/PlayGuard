@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 0468f09793d6 -->
+<!-- translated from docs/features.md, sha256 68123746f9d5 -->
 # Recursos
 
 O que cada aba faz, como o PlayGuard grava as configurações com segurança e o que o console conta como tempo de jogo. Novo no PlayGuard? Comece pelos [primeiros passos](getting-started.md). Volte ao [README](../../README.md).
@@ -473,6 +473,7 @@ Duas confirmações, irreversível; um backup das configurações é salvo antes
 - **No seu próprio servidor** (*Servidor Lantern*): com um servidor Lantern seu que guarde os backups dos aplicativos (o Lantern ainda é um rascunho), o PlayGuard envia a ele este mesmo backup completo, criptografado antes no console: o servidor não consegue ler. *Procurar nesta rede* ou *Digitar o endereço* (apenas `https://`); depois a entrada é aprovada em um celular ou com um código de convite. *Backups criptografados* só aparece se o servidor os oferecer.
 - Na primeira vez, o PlayGuard pede sua concordância e mostra uma **frase de recuperação** para escrever em papel; três dos grupos dela são pedidos de novo. Sem ela, e sem um console que ainda a guarde, ninguém consegue abrir estes backups. Depois sai no máximo um por dia, ao iniciar o PlayGuard se algo mudou, ou na hora com *Fazer backup agora*. O sino avisa quando o servidor recusa um. Restaurar segue os mesmos passos de um arquivo, também em outro console depois de digitar a frase.
 - Um console que entrou antes de o servidor guardar backups de aplicativos entra mais uma vez para obter esse direito: o PlayGuard avisa. *Parar os backups* mantém ou apaga os do servidor; *Desconectar este servidor* esquece o servidor e o acesso dele.
+- **Mensagens** de quem administra esse servidor, quando ele as tem: *Mensagens* também aparece ali, atrás do PIN, para lê-las, responder e escrever. O PlayGuard procura as novas ao iniciar e depois a cada poucos minutos, e as indica no sino; uma mensagem também pode aparecer como aviso breve ou faixa na tela principal, ou em tela cheia ao iniciar o PlayGuard, se você permitir para esse servidor. Nunca por cima de um jogo, da tela de bloqueio, da tela da criança ou das configurações do controle dos pais. *Configurações das mensagens* decide tudo isso, e o servidor só fica sabendo quais você viu se você concordar. Um console conectado antes entra de novo para tê-las: o acesso antigo é então retirado do servidor.
 
 ## Console — os jogos instalados, o que o console executa
 

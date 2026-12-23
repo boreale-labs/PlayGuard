@@ -3,6 +3,7 @@
 
 #include <sys/stat.h>
 
+#include <algorithm>
 #include <cstdio>
 #include <ctime>
 #include <memory>
@@ -15,6 +16,8 @@
 
 #include "core/sim_env.h"
 #include "lantern_kit/platform.hpp"
+#include "sim/sim_lantern_messages.hpp"
+#include "util/json_util.hpp"
 #include "util/paths.hpp"
 #include "util/sha256.hpp"
 
@@ -27,25 +30,30 @@ constexpr const char*      ORIGIN = "https://192.168.1.20:8443";
 constexpr const char*      NAME = "Living room shelf";
 constexpr const char*      UID = "d0e0d0e0-0000-4000-8000-00000000d0e0";
 constexpr const char*      BACKUPS = "/v1/app-backups";
-constexpr const char*      ALL = R"(["account", "app_backups"])";
-constexpr const char*      ACCOUNT_ONLY = R"(["account"])";
 constexpr const char*      JSON = "application/json";
 // What stands for its public key: only its SHA-256 is looked at.
 constexpr std::string_view KEY = "the simulated server's key";
-// An access given with the right to app backups, and one from before it.
-constexpr const char *     TOKEN = "sim-token", *OLD_TOKEN = "sim-token-before";
+// An access given before the server had more than the account to give.
+constexpr std::string_view BEFORE = "-before";
 
 std::mutex s_lock;
 int        s_asked = 0;     // about the code shown
+nlohmann::json s_pairing;   // what was said to get it: the console's name, the app's
 
 // "" it takes backups; "closed" no new ones; "off" it does not offer them;
 // "old" its first sign-in gives no right to them, as before it had them;
-// "down" no answer. Read at each request.
+// "down" no answer; "messages" it has messages too, and "messages-old" as
+// "old". Read at each request.
 std::string mode()
 {
     const char* m = sim_env("PLAYGUARD_SIM_LANTERN");
+#ifdef __EMSCRIPTEN__
+    return m ? m : "messages";
+#else
     return m ? m : "";
+#endif
 }
+bool with_messages(const std::string& m) { return m.starts_with("messages"); }
 
 std::string dir() { return paths::data_dir() + "/sim_lantern"; }
 
@@ -109,17 +117,40 @@ class Shelf final : public lantern::Transport
             return lantern::fail(lantern::Category::refused, "simulated: the server's key is not the one pinned");
         const std::lock_guard hold(s_lock);
         const std::string     path = url.substr(std::string(ORIGIN).size()), token = header_of(r, "Authorization");
-        const bool            signed_in = !token.empty(), may = signed_in && !token.ends_with(OLD_TOKEN) && m != "off";
+        const std::string     access = token.substr(token.find(' ') + 1);
+        const bool            signed_in = !token.empty(), right = signed_in && !token.ends_with(BEFORE), may = right && m != "off";
         const auto            has = [&](const char* s) { return path.find(s) != std::string::npos; };
-        if (has("/.well-known/lantern")) return answer(h, 200, handshake(signed_in, may, m).dump());
-        if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(h) : poll(h, m);
+        if (signed_in && withdrawn(access)) return refuse(h, 401, "unauthorized");
+        if (has("/.well-known/lantern")) return answer(h, 200, handshake(signed_in, right, m).dump());
+        if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
-        if (has("/v1/account"))
-            return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "name", "Alex" }, { "state", "active" }, { "created", "2026-10-01T08:00:00Z" },
-                                                  { "scopes", scopes(m != "off") },
-                                                  { "device", { { "id", "d_here" }, { "device", "PlayGuard" }, { "created", "2026-10-01T08:00:00Z" },
-                                                                { "bound", false }, { "scopes", scopes(may) }, { "current", true } } },
-                                                  { "totals", { { "devices", 1 } } } }.dump());
+        if (has("/v1/account/devices/current") && r.method == lantern::Method::delete_) return sign_out(h, access);
+        if (has("/v1/messages") && with_messages(m)) {
+            if (!right) return refuse(h, 403, "forbidden");
+            const std::string what = path.substr(path.find("/v1/messages") + std::string_view("/v1/messages").size());
+            const auto        said = messages::handle(r.method == lantern::Method::post ? "POST" : r.method == lantern::Method::delete_ ? "DELETE" : "GET",
+                                                      what.substr(0, what.find('?')), body_of(r));
+            return said.status >= 400 ? refuse(h, said.status, "not_found") : answer(h, said.status, said.body, said.type);
+        }
+        if (has("/v1/account")) {
+            nlohmann::json views = nlohmann::json::object();
+            if (with_messages(m)) {
+                nlohmann::json kept = messages::state(), asked;
+                if (r.method == lantern::Method::patch && json_util::parse(body_of(r), &asked) && asked.contains("views")) {
+                    kept["views"] = asked["views"];
+                    if (!kept.value("views", false)) kept.erase("seen");
+                    messages::keep(kept);
+                }
+                views["views"] = kept.value("views", false);
+            }
+            nlohmann::json doc = { { "schema", 1 }, { "name", "Alex" }, { "state", "active" }, { "created", "2026-10-01T08:00:00Z" },
+                                   { "scopes", scopes(true, m) },
+                                   { "device", { { "id", "d_here" }, { "device", "PlayGuard" }, { "created", "2026-10-01T08:00:00Z" },
+                                                 { "bound", false }, { "scopes", scopes(right, m) }, { "current", true } } },
+                                   { "totals", { { "devices", 1 } } } };
+            doc.update(views);
+            return answer(h, 200, doc.dump());
+        }
         if (has(BACKUPS)) return may ? backups(r, h, path.substr(path.find(BACKUPS) + std::string(BACKUPS).size()), m) : refuse(h, 403, "forbidden");
         return refuse(h, 404, "not_found");
     }
@@ -127,23 +158,56 @@ class Shelf final : public lantern::Transport
   private:
     lantern::ServerTrust& trust_;
 
-    static nlohmann::json scopes(bool all) { return nlohmann::json::parse(all ? ALL : ACCOUNT_ONLY); }
-
-    static nlohmann::json handshake(bool signed_in, bool may, const std::string& m)
+    static nlohmann::json scopes(bool all, const std::string& m)
     {
+        nlohmann::json s = nlohmann::json::array({ "account" });
+        if (all && m != "off") s.push_back("app_backups");
+        if (all && with_messages(m)) s.push_back("messages");
+        return s;
+    }
+
+    static std::string body_of(const lantern::Request& r) { return { reinterpret_cast<const char*>(r.body.data()), r.body.size() }; }
+
+    // The accesses it gave and that were not withdrawn are state.json's
+    // `devices`, as its list would show them.
+    static bool withdrawn(const std::string& access)
+    {
+        const nlohmann::json kept = messages::state();
+        const auto           gone = kept.find("withdrawn");
+        return gone != kept.end() && std::ranges::find(*gone, nlohmann::json(access)) != gone->end();
+    }
+
+    static lantern::Result<void> sign_out(lantern::ResponseHandler& h, const std::string& access)
+    {
+        nlohmann::json kept = messages::state();
+        kept["withdrawn"].push_back(access);
+        if (kept.contains("devices"))
+            std::erase_if(kept["devices"].get_ref<nlohmann::json::array_t&>(), [&](const nlohmann::json& d) { return d["token"] == access; });
+        messages::keep(kept);
+        return answer(h, 204, "");
+    }
+
+    static nlohmann::json handshake(bool signed_in, bool right, const std::string& m)
+    {
+        const bool     may = right && m != "off";
         nlohmann::json doc = { { "schema", 1 }, { "uid", UID }, { "name", NAME }, { "base", "/api/lantern" }, { "versions", { 1 } },
                                { "platforms", { "switch" } },
                                { "features", { { "library", 1 }, { "pairing", 1 }, { "account", signed_in ? 1 : 0 }, { "app_backups", may ? 1 : 0 } } },
                                { "limits", { { "page_size", 500 }, { "app_backup_size", 8388608 }, { "app_backups_kept", 10 },
                                              { "app_backups_new", m != "closed" } } } };
         if (!signed_in) doc["account"] = { { "state", "anonymous" }, { "scopes", nlohmann::json::array() }, { "bound", false } };
-        else doc["account"] = { { "state", "active" }, { "scopes", scopes(may) }, { "bound", false } };
+        else doc["account"] = { { "state", "active" }, { "scopes", scopes(right, m) }, { "bound", false } };
+        if (signed_in && with_messages(m)) {
+            doc["features"]["messages"] = 1;
+            doc["limits"].update(messages::limits());
+        }
         return doc;
     }
 
-    static lantern::Result<void> pair(lantern::ResponseHandler& h)
+    static lantern::Result<void> pair(const lantern::Request& r, lantern::ResponseHandler& h)
     {
         s_asked = 0;
+        if (!json_util::parse(body_of(r), &s_pairing) || !s_pairing.is_object()) s_pairing = nlohmann::json::object();
         const std::string page = std::string(ORIGIN) + "/pair";
         return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "code", "KQ4M-7TXD" }, { "verify", page }, { "verify_complete", page + "?code=KQ4M-7TXD" },
                                               { "poll", "/api/lantern/v1/pairing/p_sim" }, { "interval", 1 }, { "expires", 600 } }.dump());
@@ -156,8 +220,14 @@ class Shelf final : public lantern::Transport
         const std::string before = dir() + "/signed_in";
         const bool        first = !paths::exists_or_pending(before);
         if (paths::ensure_dir(dir())) (void)paths::atomic_write(before, "1");
-        const bool old = m == "old" && first;
-        return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "token", old ? OLD_TOKEN : TOKEN }, { "scopes", scopes(!old) }, { "bound", false } }.dump());
+        const bool     old = m.ends_with("old") && first;
+        nlohmann::json kept = messages::state();
+        const int      given = (int)json_util::integer_or(kept, "given") + 1;
+        const std::string access = "sim-token-" + std::to_string(given) + (old ? std::string(BEFORE) : "");
+        kept["given"] = given;
+        kept["devices"].push_back({ { "token", access }, { "device", json_util::string_at(s_pairing, "device") }, { "app", s_pairing.value("app", nlohmann::json()) } });
+        messages::keep(kept);
+        return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "token", access }, { "scopes", scopes(!old, m) }, { "bound", false } }.dump());
     }
 
     // `rest`: "?homebrew=…" for the list, "/<homebrew>" or "/<homebrew>/<id>".

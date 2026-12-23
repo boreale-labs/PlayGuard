@@ -9,6 +9,8 @@
 #include <aurore/cadran/util/text.hpp>
 
 #include "action/lantern_sign_in_flow.hpp"
+#include "action/server_backup_flow.hpp"
+#include "action/server_messages_flow.hpp"
 #include "lantern_kit/app_backups.hpp"
 #include "lantern_kit/backup_choice.hpp"
 #include "lantern_kit/discovery.hpp"
@@ -57,8 +59,9 @@ void sign_in(const Server& server, bool added, std::function<void()> changed)
         }
         klog::info("lantern", "server {}: {}", added ? "added" : "signed in to again", signed_in ? "signed in" : "not signed in");
         forget_seen();
+        if (signed_in) server_messages_flow::forget();
         if (changed) changed();
-    });
+    }, server_backup_flow::sending);   // a backup on its way still goes with the access of before
 }
 
 void add(const std::string& name, const server_address::Address& address, std::function<void()> changed)
@@ -124,6 +127,7 @@ void disconnect(const Server& server, std::function<void()> changed)
                            if (!save({})) return;
                            klog::info("lantern", "server disconnected");
                            forget_seen();
+                           server_messages_flow::forget();
                            if (changed) changed();
                        });
 }
@@ -155,6 +159,12 @@ void manage(std::function<void()> changed)
                        ui::Choice("playguard/server/forget"_i18n, [server, changed]() { disconnect(*server, changed); }, "trash", "", "",
                                   ui::Choice::Tone::DANGER) },
                      text::short_url(server->lan_url.empty() ? server->wan_url : server->lan_url));
+}
+
+void sign_in_again(std::function<void()> changed)
+{
+    if (ui::refuse_read_only()) return;
+    if (const std::optional<Server> server = current()) sign_in(*server, false, std::move(changed));
 }
 
 const Seen& seen() { return s_seen; }

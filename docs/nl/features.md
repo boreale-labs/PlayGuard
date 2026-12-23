@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 0468f09793d6 -->
+<!-- translated from docs/features.md, sha256 68123746f9d5 -->
 # Functies
 
 Wat elk tabblad doet, hoe PlayGuard veilig schrijft, en wat de console als speeltijd telt. Nieuw met PlayGuard? Begin met [aan de slag](getting-started.md). Terug naar de [README](../../README.md).
@@ -468,6 +468,7 @@ Twee bevestigingen, onomkeerbaar; eerst wordt een back-up van de instellingen op
 - **Op je eigen server** (*Lantern-server*): met een eigen Lantern-server die back-ups van apps bewaart (Lantern is nog een concept), stuurt PlayGuard er diezelfde volledige back-up naartoe, eerst op de console versleuteld: de server kan hem niet lezen. *Zoeken op dit netwerk* of *Zijn adres invoeren* (alleen `https://`), daarna keur je de aanmelding goed op een telefoon of met een uitnodigingscode. *Versleutelde back-ups* verschijnt alleen als de server ze aanbiedt.
 - De eerste keer vraagt PlayGuard je akkoord en toont het een **herstelzin** om op papier te schrijven; drie groepen ervan worden opnieuw gevraagd. Zonder die zin, en zonder een console die hem nog heeft, kan niemand deze back-ups openen. Daarna vertrekt er hooguit één per dag, als PlayGuard start en er iets veranderd is, of meteen met *Nu een back-up maken*. Weigert de server er een, dan zegt de bel het. Terugzetten gaat in dezelfde stappen als bij een bestand, ook op een andere console zodra de zin is ingevoerd.
 - Een console die zich aanmeldde voordat zijn server back-ups van apps bewaarde, meldt zich één keer opnieuw aan om dat recht te krijgen: PlayGuard zegt het. *De back-ups stoppen* bewaart of wist die op de server; *Deze server loskoppelen* vergeet de server en zijn toegang.
+- **Berichten** van wie die server beheert, als hij ze heeft: *Berichten* verschijnt daar ook, achter de pincode, om ze te lezen, te antwoorden en te schrijven. PlayGuard zoekt nieuwe berichten bij het starten en daarna om de paar minuten, en meldt ze in de bel; een bericht kan ook als korte melding of banner op het hoofdscherm verschijnen, of op het hele scherm bij het starten van PlayGuard als je dat voor die server toestaat. Nooit over een spel, het vergrendelscherm, het kinderscherm of de instellingen van het ouderlijk toezicht. *Berichtinstellingen* bepaalt dit allemaal, en de server hoort alleen welke je hebt gezien als je daarmee instemt. Een console die eerder was aangemeld, meldt zich opnieuw aan om ze te krijgen: de oude toegang wordt dan van de server ingetrokken.
 
 ## Console — de geïnstalleerde games, wat de console draait
 

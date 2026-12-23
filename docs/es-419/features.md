@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 0468f09793d6 -->
+<!-- translated from docs/features.md, sha256 68123746f9d5 -->
 # Funciones
 
 Qué hace cada pestaña, cómo escribe PlayGuard sin riesgos y qué cuenta la consola como tiempo de juego. ¿Es nuevo en PlayGuard? Empieza por [primeros pasos](getting-started.md). Volver al [README](../../README.md).
@@ -473,6 +473,7 @@ Dos confirmaciones, irreversible; antes se guarda un respaldo de la configuraci�
 - **En tu propio servidor** (*Servidor Lantern*): con un servidor Lantern propio que guarda los respaldos de las aplicaciones (Lantern todavía es un borrador), PlayGuard le envía este mismo respaldo completo, cifrado antes en la consola: el servidor no puede leerlo. *Buscar en esta red* o *Escribir su dirección* (solo `https://`); después el inicio de sesión se aprueba desde un teléfono o con un código de invitación. *Respaldos cifrados* solo aparece si el servidor los ofrece.
 - La primera vez, PlayGuard pide tu consentimiento y muestra una **frase de recuperación** para escribir en papel; vuelve a pedir tres de sus grupos. Sin ella, y sin una consola que aún la tenga, nadie puede abrir estos respaldos. Después sale uno al día como máximo, al iniciar PlayGuard si algo cambió, o al momento con *Hacer una copia ahora*. La campana avisa si el servidor rechaza uno. Restaurarlo sigue los mismos pasos que un archivo, también en otra consola una vez escrita la frase.
 - Una consola que inició sesión antes de que su servidor guardara respaldos de aplicaciones vuelve a hacerlo una vez para obtener ese derecho: PlayGuard lo dice. *Detener las copias* conserva o borra los del servidor; *Desconectar este servidor* olvida el servidor y su acceso.
+- **Mensajes** de quienes administran ese servidor, cuando los tiene: *Mensajes* aparece también ahí, detrás del PIN, para leerlos, responder y escribir. PlayGuard busca los nuevos al iniciarse y luego cada pocos minutos, y los indica en la campana; un mensaje también puede mostrarse como aviso breve o banner en la pantalla principal, o a pantalla completa al iniciarse PlayGuard si lo permites para ese servidor. Nunca sobre un juego, la pantalla de bloqueo, la pantalla del niño o la configuración del control parental. *Configuración de los mensajes* lo decide todo, y el servidor solo sabe cuáles viste si estás de acuerdo. Una consola conectada antes vuelve a iniciar sesión para tenerlos: su acceso anterior se retira entonces del servidor.
 
 ## Consola — los juegos instalados, lo que ejecuta la consola
 

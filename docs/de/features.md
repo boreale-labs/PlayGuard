@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 0468f09793d6 -->
+<!-- translated from docs/features.md, sha256 68123746f9d5 -->
 # Funktionen
 
 Was jeder Tab macht, wie PlayGuard sicher schreibt, und was die Konsole als Spielzeit zählt. Neu bei PlayGuard? Beginnen Sie mit dem [Einstieg](getting-started.md). Zurück zum [README](../../README.md).
@@ -473,6 +473,7 @@ Zwei Bestätigungen, unumkehrbar; vorher wird eine Sicherung der Einstellungen g
 - **Auf Ihrem eigenen Server** (*Lantern-Server*): Mit einem eigenen Lantern-Server, der Sicherungen von Apps aufbewahrt (Lantern ist noch ein Entwurf), sendet PlayGuard ihm dieselbe vollständige Sicherung, zuvor auf der Konsole verschlüsselt: Der Server kann sie nicht lesen. *In diesem Netzwerk suchen* oder *Adresse eingeben* (nur `https://`), dann wird die Anmeldung am Smartphone oder mit einem Einladungscode bestätigt. *Verschlüsselte Sicherungen* erscheint nur, wenn der Server sie anbietet.
 - Beim ersten Mal bittet PlayGuard um Ihre Zustimmung und zeigt eine **Wiederherstellungsphrase**, die Sie auf Papier schreiben; drei ihrer Gruppen werden noch einmal abgefragt. Ohne sie und ohne eine Konsole, die sie noch hat, kann niemand diese Sicherungen öffnen. Danach geht höchstens eine pro Tag ab, beim Start von PlayGuard, wenn sich etwas geändert hat, oder sofort mit *Jetzt sichern*. Lehnt der Server eine ab, sagt es die Glocke. Das Wiederherstellen folgt denselben Schritten wie bei einer Datei, nach Eingabe der Phrase auch auf einer anderen Konsole.
 - Eine Konsole, die angemeldet wurde, bevor ihr Server Sicherungen von Apps aufbewahrte, meldet sich einmal neu an, um dieses Recht zu erhalten: PlayGuard sagt es. *Sicherungen beenden* behält oder löscht die auf dem Server; *Diesen Server trennen* vergisst den Server und seinen Zugang.
+- **Nachrichten** der Personen, die diesen Server betreiben, wenn er welche hat: *Nachrichten* erscheint ebenfalls dort, hinter der Geheimzahl, zum Lesen, Antworten und Schreiben. PlayGuard sucht beim Start und danach alle paar Minuten nach neuen und meldet sie in der Glocke; eine Nachricht kann auch als kurzer Hinweis oder Banner auf dem Hauptbildschirm erscheinen, oder beim Start von PlayGuard im Vollbild, sobald Sie es für diesen Server erlauben. Nie über einem Spiel, dem Sperrbildschirm, dem Kinderbildschirm oder den Einstellungen der Altersbeschränkungen. *Nachrichteneinstellungen* bestimmt all das, und der Server erfährt nur mit Ihrer Zustimmung, welche Sie gesehen haben. Eine früher angemeldete Konsole meldet sich dafür erneut an: Ihr alter Zugang wird dann vom Server zurückgezogen.
 
 ## Konsole — die installierten Spiele, was auf der Konsole läuft
 

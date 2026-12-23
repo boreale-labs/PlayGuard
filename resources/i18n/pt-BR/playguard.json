@@ -1937,6 +1937,9 @@
             "console_lock_long": "Bloqueados há algum tempo",
             "server_backup": "Backup não enviado"
         },
+        "server_messages": "Mensagens não lidas em {}",
+        "server_messages_again": "Entre de novo em {} para ler as mensagens",
+        "server_messages_again_detail": "Este console ainda não pode ler nem escrever mensagens no servidor. Todo o resto funciona como antes, mesmo que você não faça isso.",
         "server_backup": "O backup criptografado não foi enviado"
     },
     "cadran": {
@@ -2204,6 +2207,7 @@
         "connect_why": "Conecte o PlayGuard ao seu próprio servidor Lantern. O que esse servidor pode fazer pelo PlayGuard aparece aqui.",
         "note_asking": "Perguntando ao servidor o que ele pode fazer pelo PlayGuard…",
         "note_backups": "Criptografado neste console antes de sair: o servidor não consegue ler. Depois que você aceita, o PlayGuard envia no máximo um por dia, quando algo mudou. Nunca inclui o PIN, os seus servidores nem os acessos deles.",
+        "note_messages": "Quem administra este servidor pode escrever para você aqui, e você pode responder.",
         "note_nothing": "No momento, este servidor não tem nada para o PlayGuard.",
         "note_silent": "No momento, o servidor não responde.",
         "note_signed_out": "O servidor não aceita mais o acesso deste console. Entre de novo para continuar.",
