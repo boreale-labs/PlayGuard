@@ -4086,6 +4086,14 @@ if SERVER_MESSAGES:
     shot("09_settings")
     if shelf().get("seen"):
         fail("a message was said seen before the account agreed to it")
+    # Off then on again: the settings file the next starts read is there even when the sharing question, opened
+    # first, held the announcement back.
+    go_to("Counted on the bell")
+    for _ in range(2):
+        key("Return")
+        time.sleep(0.5)
+    if not os.path.exists(settings_file):
+        fail("a changed message setting was not kept")
     go_to("Say that I saw its messages")
     key("Return")
     time.sleep(1)
