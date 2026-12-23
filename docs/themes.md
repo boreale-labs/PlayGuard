@@ -21,6 +21,7 @@ Back to the [README](../README.md).
 
 | Palette | Theme | What |
 | --- | --- | --- |
+| *Landscape* | light and dark | The landscape of Boréale's websites behind every screen: the northern lights over a lake at night, its dawn in the light theme, the cards slightly see-through over it |
 | *High contrast dark* | dark | White on black, a yellow focus ring, thicker |
 | *High contrast light* | light | Black on white, a deep blue focus ring, thicker |
 | *Ocean* | dark | Deep blue, a sky-blue accent |
@@ -29,8 +30,8 @@ Back to the [README](../README.md).
 | *Winter*, *Valentine's Day*, *Lunar New Year*, *Spring*, *Summer*, *Autumn*, *Halloween*, *Christmas*, *New Year's Eve* | light and dark | One for each season and feast: frost and silver, rose, red lacquer and gold, cherry blossoms, sea and sunset, maple, pumpkin on a violet night, fir and gold, midnight and champagne |
 | *Seasonal* | light and dark | The one of the day, by the calendar: Halloween from 17 October, Christmas in December, and so on |
 
-They come from Aurore, the library PlayGuard is built on, and their names are
-in every language of the console.
+*Landscape* is made for Boréale's homebrews; the others come from Aurore, the
+library PlayGuard is built on. Their names are in every language of the console.
 
 *Seasonal* changes by itself: on the day a season or a feast begins, the
 screens take its palette at midnight, or as soon as the console wakes up. The

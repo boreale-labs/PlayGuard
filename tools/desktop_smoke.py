@@ -3331,6 +3331,32 @@ if CADRAN:
     shot("21b_live_palette")   # the focus back on Palette
     if json.load(open(config_file)).get("theme_file") != "builtin:amethyst":
         fail("the palette was not set to Amethyst")
+    # Landscape, which PlayGuard comes with: its dawn behind the screens, then
+    # its night, each with a list and a dialog over it.
+    key("Return")
+    go_to("Landscape", "Up")
+    key("Return")
+    time.sleep(1)
+    shot("21c_landscape_light")
+    if json.load(open(config_file)).get("theme_file") != "@res/themes/landscape/theme.theme":
+        fail("the palette was not set to Landscape")
+    go_to("Theme", "Left", most=4)
+    key("Return")
+    key("Down")                # Dark, under Light
+    key("Return")
+    time.sleep(1)
+    shot("21d_landscape_dark")
+    key("Right")
+    key("Return")
+    time.sleep(1)
+    shot("21e_landscape_picker")
+    key("Escape")
+    go_to("Theme", "Left", most=4)
+    key("Return")
+    key("Up")                  # Light again
+    key("Return")
+    time.sleep(1)
+    key("Right")
     key("Return")
     go_to("Default", "Up")
     key("Return")

@@ -266,7 +266,9 @@ void install_screen_hooks()
         share_look();
         return saved;
     };
-    // Preferences › Palette lists the user's theme files there, after Aurore's presets.
+    // Preferences › Palette lists the themes PlayGuard comes with first (the kit's looks/landscape),
+    // then Aurore's presets and the user's theme files.
+    h.app_themes_dir = []() { return std::string("@res/themes"); };
     h.themes_dir = []() { return paths::themes_dir(); };
     h.env_flag = [](const char* name) { return sim_env_flag((std::string("PLAYGUARD_SIM_") + name).c_str()); };
     follow_shared_look();
