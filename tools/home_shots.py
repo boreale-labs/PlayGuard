@@ -41,9 +41,9 @@ OUT = ROOT / "site" / "assets" / "shots"
 #        app's 1280x720 screen).
 # The phone's cuts keep the title and what is under it, in every language.
 SHOTS = {
-    "today": ("", ["ArrowLeft"], 1600, (40, 110, 900, 440)),
+    "today": ("", ["ArrowLeft"], 1600, (40, 110, 900, 530)),
     "week": ("play_timer", ["ArrowLeft"], 1280, (40, 100, 900, 425)),
-    "activity": ("activity", ["ArrowLeft"], 1280, (40, 90, 760, 425)),
+    "activity": ("activity", ["ArrowLeft"], 1280, (40, 90, 795, 425)),
 }
 # A console in order: its clock set, its games sound, Nintendo's app unlinked.
 STATE = {"accurate": "1", "games_ok": "1", "unpaired": "1"}
@@ -52,7 +52,7 @@ THEMES = ("light", "dark")
 JOBS = 4
 # Fifteen more minutes, on Today: the seconds it lasts, the buttons pressed and when, and what a phone sees of it, in the
 # proportions of its picture: the time left, the question, the time left again.
-DAY, QUESTION = (40, 110, 900, 440), (260, 205, 760, 372)
+DAY, QUESTION = (40, 110, 900, 530), (260, 165, 760, 448)
 CLIP = {"screen": "today", "seconds": 7.5, "steps": [(1, "a"), (3.2, "right"), (3.9, "a")],
         "phone": [(0, DAY), (1.1, QUESTION), (4.1, DAY)]}
 # Drawn by the processor in real time: more at once would lose frames.
