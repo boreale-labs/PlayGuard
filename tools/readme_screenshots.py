@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""The README's screenshots (images/screenshots/*.png), from the desktop build.
+"""The screenshots of the documentation (images/screenshots/*.png) and of the
+README (.github/readme/*.webp, `horizon`), from the desktop build.
 
 The same console as the desktop smoke test's (tools/desktop_smoke.py):
 Thursday 8 October 2026, 16:00 UTC, the footer's clock too (libfaketime),
 the focus without its glow, the latest release's version badge
-(.release-please-manifest.json), the dark theme, 1280 x 720. The README, the
+(.release-please-manifest.json), the dark theme, 1280 x 720. The
 website's English pages without SITE_SCREENSHOTS and the Homebrew App Store's
 listing (packaging/hb-appstore/pkgbuild.json) show them.
 
 One start of PlayGuard per screen, on the tab it opens on (config.json's
 start_tab), then the keys to it from there. Needs `make desktop`, Xvfb,
 xdotool, ImageMagick, dbus and faketime.
-  xvfb-run -s "-screen 0 1280x720x24" python3 tools/readme_screenshots.py [screen... | gate | clips | clip:<name>]
+  xvfb-run -s "-screen 0 1280x720x24" python3 tools/readme_screenshots.py [screen... | horizon | gate | clips | clip:<name>]
 """
 import json
 import os
@@ -74,6 +75,16 @@ SCREENS = {
     "forwarder_protection": ("en-US", "security", ["Right"] + ["Down"] * 4 + ["Return", "Down", "Return"] + ["Down"] * 8, "forwarders"),
     "homebrew_menu": ("en-US", "security", ["Right"] + ["Down"] * 4 + ["Return", "Up", "Return", "Down", "Down", "Down", "Return"], "forwarders"),
 }
+# The README's own, in the Horizon appearance and GitHub's two themes, the
+# console in order: name: keys. R goes to the next place.
+HORIZON = {
+    "today": [],
+    "week": ["r"],
+    "rules": ["r", "r"],
+    "child": ["Right"] * 5 + ["Return"],
+}
+HORIZON_SIM = {"ACCURATE": "1"}
+README = os.environ.get("README_SHOTS_OUT") or os.path.join(ROOT, ".github", "readme")
 # The gate's screens (`make gate-preview`): a protected forwarder opened from
 # the HOME menu, gate_<state>.png.
 GATE = ["asking", "opening", "refused", "closed", "limit"]
@@ -179,6 +190,19 @@ def take(name, lang, tab, keys, sim=None, setup=None, clip=None):
         shutil.rmtree(run, ignore_errors=True)
 
 
+def horizon():
+    for name, keys in HORIZON.items():
+        for theme in ("dark", "light"):
+            def look(_, config, theme=theme):
+                config.update(theme=theme, look_extra={"schema": 1, "values": {"kit/appearance": "horizon"}})
+
+            shot = f"{name}-{theme}"
+            take(shot, "en-US", "", keys, HORIZON_SIM, look)
+            png = os.path.join(OUT, shot + ".png")
+            subprocess.run(["cwebp", "-quiet", "-q", "86", "-m", "6", png, "-o", os.path.join(README, shot + ".webp")], check=True)
+            os.remove(png)
+
+
 def gate():
     subprocess.run(["make", "-C", ROOT, "gate-preview"], check=True, stdout=subprocess.DEVNULL)
     for state in GATE:
@@ -214,6 +238,8 @@ CLIPS = {
 for name in sys.argv[1:] or [*SCREENS, "gate"]:
     if name == "gate":
         gate()
+    elif name == "horizon":
+        horizon()
     elif name == "clips" or name.startswith("clip:"):
         for clip in CLIPS if name == "clips" else [name[5:]]:
             lang, tab, keys, spec, *sim = CLIPS[clip]
