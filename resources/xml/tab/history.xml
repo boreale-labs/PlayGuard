@@ -35,6 +35,10 @@
             <aurore:DetailCell id="hs_full_save" title="@i18n/playguard/full_backup/save"/>
             <aurore:DetailCell id="hs_full_restore" title="@i18n/playguard/full_backup/restore"/>
             <aurore:Label id="hs_full_note" text="" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
+            <aurore:Header title="@i18n/playguard/server/section" marginTop="24" marginBottom="8"/>
+            <aurore:DetailCell id="hs_server" title="@i18n/playguard/server/title"/>
+            <aurore:DetailCell id="hs_server_backups" title="@i18n/playguard/server/backups"/>
+            <aurore:Label id="hs_server_note" text="" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
 
         </aurore:Box>
 

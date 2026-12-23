@@ -170,7 +170,7 @@
  "f_app_title": "Aplicación para celular",
  "f_app_text": "Desvincularla, incluso en una consola de segunda mano.",
  "f_history_title": "Historial y copias de seguridad",
- "f_history_text": "Cada cambio queda registrado y se puede deshacer. Un respaldo completo cabe en un archivo.",
+ "f_history_text": "Cada cambio queda registrado y se puede deshacer. Un respaldo completo cabe en un archivo. También puede ir, cifrado, a tu propio servidor.",
  "f_notices_title": "Notificaciones",
  "f_notices_text": "Una campana reúne lo que requiere tu atención —una alarma desactivada, un reloj desfasado, cambios hechos en otro lugar— con la solución a una pulsación.",
  "f_languages_title": "Todos los idiomas de la consola",

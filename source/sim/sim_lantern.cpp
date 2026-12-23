@@ -1,0 +1,241 @@
+// Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "sim/sim_lantern.hpp"
+
+#include <sys/stat.h>
+
+#include <cstdio>
+#include <ctime>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <utility>
+
+#include <aurore/extern/nlohmann/json.hpp>
+#include <lantern/lantern.hpp>
+
+#include "core/sim_env.h"
+#include "lantern_kit/platform.hpp"
+#include "util/paths.hpp"
+#include "util/sha256.hpp"
+
+namespace sim_lantern
+{
+
+namespace
+{
+constexpr const char*      ORIGIN = "https://192.168.1.20:8443";
+constexpr const char*      NAME = "Living room shelf";
+constexpr const char*      UID = "d0e0d0e0-0000-4000-8000-00000000d0e0";
+constexpr const char*      BACKUPS = "/v1/app-backups";
+constexpr const char*      ALL = R"(["account", "app_backups"])";
+constexpr const char*      ACCOUNT_ONLY = R"(["account"])";
+constexpr const char*      JSON = "application/json";
+// What stands for its public key: only its SHA-256 is looked at.
+constexpr std::string_view KEY = "the simulated server's key";
+// An access given with the right to app backups, and one from before it.
+constexpr const char *     TOKEN = "sim-token", *OLD_TOKEN = "sim-token-before";
+
+std::mutex s_lock;
+int        s_asked = 0;     // about the code shown
+
+// "" it takes backups; "closed" no new ones; "off" it does not offer them;
+// "old" its first sign-in gives no right to them, as before it had them;
+// "down" no answer. Read at each request.
+std::string mode()
+{
+    const char* m = sim_env("PLAYGUARD_SIM_LANTERN");
+    return m ? m : "";
+}
+
+std::string dir() { return paths::data_dir() + "/sim_lantern"; }
+
+std::string stamp(std::time_t t)
+{
+    char text[32] = "";
+    std::tm tm{};
+    if (gmtime_r(&t, &tm)) std::strftime(text, sizeof text, "%Y-%m-%dT%H:%M:%SZ", &tm);
+    return text;
+}
+
+// One kept: <id>.<key id>, the encrypted bytes.
+struct Kept
+{
+    std::string file, id, key_id;
+};
+
+std::vector<Kept> kept()
+{
+    std::vector<Kept> out;
+    for (const std::string& name : paths::list_files(dir(), ".bak")) {
+        const size_t dot = name.find('.');
+        if (dot == std::string::npos) continue;
+        out.push_back({ dir() + "/" + name, name.substr(0, dot), name.substr(dot + 1, name.size() - dot - 5) });
+    }
+    return out;
+}
+
+nlohmann::json entry(const Kept& k)
+{
+    std::string bytes;
+    paths::read_file(k.file, bytes);
+    struct stat st{};
+    stat(k.file.c_str(), &st);
+    Sha256 sum;
+    sum.update(bytes);
+    return { { "platform", "switch" }, { "homebrew", "dev.boreale.playguard" }, { "backup_id", k.id }, { "created", stamp(st.st_mtime) },
+             { "size", bytes.size() }, { "sha256", sum.hex() }, { "device", "PlayGuard" }, { "device_id", "d_here" },
+             { "encryption", { { "scheme", "lantern-app-e2e-1" }, { "key_id", k.key_id } } } };
+}
+
+std::string header_of(const lantern::Request& r, std::string_view name)
+{
+    for (const lantern::Header& h : r.headers)
+        if (h.name == name) return std::string(h.value);
+    return "";
+}
+
+class Shelf final : public lantern::Transport
+{
+  public:
+    explicit Shelf(lantern::ServerTrust& trust) : trust_(trust) {}
+
+    [[nodiscard]] bool streams_bodies() const noexcept override { return true; }
+
+    lantern::Result<void> send(const lantern::Request& r, lantern::ResponseHandler& h) override
+    {
+        const std::string url(r.url), m = mode();
+        if (m == "down" || !url.starts_with(ORIGIN)) return lantern::fail(lantern::Category::transport, "simulated: no connection");
+        if (!trust_.accept({ reinterpret_cast<const std::uint8_t*>(KEY.data()), KEY.size() }, true))
+            return lantern::fail(lantern::Category::refused, "simulated: the server's key is not the one pinned");
+        const std::lock_guard hold(s_lock);
+        const std::string     path = url.substr(std::string(ORIGIN).size()), token = header_of(r, "Authorization");
+        const bool            signed_in = !token.empty(), may = signed_in && !token.ends_with(OLD_TOKEN) && m != "off";
+        const auto            has = [&](const char* s) { return path.find(s) != std::string::npos; };
+        if (has("/.well-known/lantern")) return answer(h, 200, handshake(signed_in, may, m).dump());
+        if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(h) : poll(h, m);
+        if (!signed_in) return refuse(h, 401, "unauthorized");
+        if (has("/v1/account"))
+            return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "name", "Alex" }, { "state", "active" }, { "created", "2026-10-01T08:00:00Z" },
+                                                  { "scopes", scopes(m != "off") },
+                                                  { "device", { { "id", "d_here" }, { "device", "PlayGuard" }, { "created", "2026-10-01T08:00:00Z" },
+                                                                { "bound", false }, { "scopes", scopes(may) }, { "current", true } } },
+                                                  { "totals", { { "devices", 1 } } } }.dump());
+        if (has(BACKUPS)) return may ? backups(r, h, path.substr(path.find(BACKUPS) + std::string(BACKUPS).size()), m) : refuse(h, 403, "forbidden");
+        return refuse(h, 404, "not_found");
+    }
+
+  private:
+    lantern::ServerTrust& trust_;
+
+    static nlohmann::json scopes(bool all) { return nlohmann::json::parse(all ? ALL : ACCOUNT_ONLY); }
+
+    static nlohmann::json handshake(bool signed_in, bool may, const std::string& m)
+    {
+        nlohmann::json doc = { { "schema", 1 }, { "uid", UID }, { "name", NAME }, { "base", "/api/lantern" }, { "versions", { 1 } },
+                               { "platforms", { "switch" } },
+                               { "features", { { "library", 1 }, { "pairing", 1 }, { "account", signed_in ? 1 : 0 }, { "app_backups", may ? 1 : 0 } } },
+                               { "limits", { { "page_size", 500 }, { "app_backup_size", 8388608 }, { "app_backups_kept", 10 },
+                                             { "app_backups_new", m != "closed" } } } };
+        if (!signed_in) doc["account"] = { { "state", "anonymous" }, { "scopes", nlohmann::json::array() }, { "bound", false } };
+        else doc["account"] = { { "state", "active" }, { "scopes", scopes(may) }, { "bound", false } };
+        return doc;
+    }
+
+    static lantern::Result<void> pair(lantern::ResponseHandler& h)
+    {
+        s_asked = 0;
+        const std::string page = std::string(ORIGIN) + "/pair";
+        return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "code", "KQ4M-7TXD" }, { "verify", page }, { "verify_complete", page + "?code=KQ4M-7TXD" },
+                                              { "poll", "/api/lantern/v1/pairing/p_sim" }, { "interval", 1 }, { "expires", 600 } }.dump());
+    }
+
+    // Approved by itself, after the time it takes to look at the code.
+    static lantern::Result<void> poll(lantern::ResponseHandler& h, const std::string& m)
+    {
+        if (++s_asked < 3) return answer(h, 202, "");
+        const std::string before = dir() + "/signed_in";
+        const bool        first = !paths::exists_or_pending(before);
+        if (paths::ensure_dir(dir())) (void)paths::atomic_write(before, "1");
+        const bool old = m == "old" && first;
+        return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "token", old ? OLD_TOKEN : TOKEN }, { "scopes", scopes(!old) }, { "bound", false } }.dump());
+    }
+
+    // `rest`: "?homebrew=…" for the list, "/<homebrew>" or "/<homebrew>/<id>".
+    static lantern::Result<void> backups(const lantern::Request& r, lantern::ResponseHandler& h, const std::string& rest, const std::string& m)
+    {
+        const size_t      slash = rest.find('/', 1);
+        const std::string id = slash == std::string::npos ? "" : rest.substr(slash + 1, rest.find('?', slash) - slash - 1);
+        const std::vector<Kept> all = kept();
+        if (r.method == lantern::Method::post) {
+            if (m == "closed") return refuse(h, 403, "forbidden");
+            std::string bytes((size_t)r.source_size, '\0');
+            if (!r.source) return refuse(h, 400, "bad_request");
+            if (auto read = r.source->read(0, std::as_writable_bytes(std::span(bytes))); !read) return read;
+            const std::string how = header_of(r, "Lantern-Save-Encryption");
+            const size_t      key = how.find("key_id=");
+            if (key == std::string::npos) return refuse(h, 422, "not_encrypted");
+            int next = 1;
+            for (const Kept& k : all) next = std::max(next, std::atoi(k.id.c_str() + 2) + 1);
+            char name[16];
+            std::snprintf(name, sizeof name, "b_%03d", next);
+            const Kept one{ dir() + "/" + name + "." + how.substr(key + 7) + ".bak", name, how.substr(key + 7) };
+            std::string why;
+            if (!paths::ensure_dir(dir()) || !paths::atomic_write(one.file, bytes, &why)) return refuse(h, 500, "storage");
+            nlohmann::json said = entry(one);
+            said["schema"] = 1;
+            return answer(h, 201, said.dump());
+        }
+        if (r.method == lantern::Method::delete_) {
+            for (const Kept& k : all)
+                if (id.empty() || k.id == id) std::remove(k.file.c_str());
+            return answer(h, 204, "");
+        }
+        if (id.empty()) {
+            nlohmann::json items = nlohmann::json::array();
+            for (const Kept& k : all) items.push_back(entry(k));
+            return answer(h, 200, nlohmann::json{ { "schema", 1 }, { "items", items }, { "total", items.size() }, { "next", nullptr } }.dump());
+        }
+        for (const Kept& k : all) {
+            std::string bytes;
+            if (k.id == id && paths::read_file(k.file, bytes)) return answer(h, 200, bytes, "application/octet-stream");
+        }
+        return refuse(h, 404, "not_found");
+    }
+
+    static lantern::Result<void> refuse(lantern::ResponseHandler& h, int status, const char* code)
+    {
+        return answer(h, status, nlohmann::json{ { "schema", 1 }, { "type", "about:blank" }, { "title", "Refused" }, { "status", status }, { "code", code } }.dump(),
+                      "application/problem+json");
+    }
+
+    static lantern::Result<void> answer(lantern::ResponseHandler& h, int status, const std::string& body, const char* type = JSON)
+    {
+        if (!h.on_status((std::uint16_t)status) || !h.on_header("Content-Type", type) || !h.on_header("Content-Length", std::to_string(body.size())))
+            return {};
+        if (!body.empty()) (void)h.on_body(std::as_bytes(std::span(body)));
+        return {};
+    }
+};
+}   // namespace
+
+bool available()
+{
+#ifdef __EMSCRIPTEN__
+    return true;
+#else
+    return sim_env("PLAYGUARD_SIM_LANTERN") != nullptr;
+#endif
+}
+
+void install()
+{
+    if (available()) lantern_kit::set_sim({ .transport = [](lantern::ServerTrust& trust) { return std::make_unique<Shelf>(trust); }, .store = nullptr });
+}
+
+std::vector<lantern_kit::Found> found()
+{
+    if (mode() == "down") return {};
+    return { { UID, NAME, ORIGIN } };
+}
+
+}   // namespace sim_lantern

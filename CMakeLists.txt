@@ -129,6 +129,31 @@ else ()
     include_directories(${ZSTD_INCLUDE_DIR})
 endif ()
 
+# The Lantern client (boreale-labs/lantern-sdk, a submodule in library/lantern-sdk):
+# the protocol's whole client, built from its sources with PlayGuard's
+# toolchain, for the encrypted backups (action/server_backup_flow). Its TLS
+# transport depends on the platform: mbedTLS over the console's sockets on the
+# Switch (devkitPro's switch-mbedtls), libcurl on a desktop, and none in a
+# browser (source/sim/sim_lantern.cpp answers instead).
+set(LANTERN_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LANTERN_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LANTERN_INSTALL OFF CACHE BOOL "" FORCE)
+set(LANTERN_CURL OFF CACHE STRING "" FORCE)
+set(LANTERN_MBEDTLS OFF CACHE STRING "" FORCE)
+if (PLATFORM_SWITCH)
+    set(LANTERN_MBEDTLS ON CACHE STRING "" FORCE)
+elseif (NOT PLAYGUARD_WEB)
+    set(LANTERN_CURL ON CACHE STRING "" FORCE)
+endif ()
+add_subdirectory(library/lantern-sdk/cpp ${CMAKE_BINARY_DIR}/lantern)
+if (PLATFORM_SWITCH)
+    # Before curl and nx, which it is linked with statically.
+    list(PREPEND APP_PLATFORM_LIB Lantern::mbedtls)
+elseif (NOT PLAYGUARD_WEB)
+    list(PREPEND APP_PLATFORM_LIB Lantern::curl)
+endif ()
+list(PREPEND APP_PLATFORM_LIB Lantern::lantern)
+
 # Sources: UI (C++) + service layer. The real service layer (source/core/*.c)
 # talks to libnx and is Switch-only; the desktop build swaps in the simulated
 # backend from source/sim/ so the UI can be run and screenshotted on a PC.

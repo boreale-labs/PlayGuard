@@ -1,0 +1,48 @@
+// lantern_server_flow — PlayGuard's Lantern server: found on the network or
+// typed, signed in to on the kit's screen, disconnected. One at a time, in the
+// kit's servers.json. And what that server offers this console, asked in the
+// background: a screen names only what is there.
+//
+// The callers ask for the PIN: whose server the family's data goes to is a
+// parent's choice.
+// Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#pragma once
+
+#include <functional>
+#include <optional>
+#include <string>
+
+#include "lantern_kit/servers.hpp"
+#include "util/app_backup.hpp"
+
+namespace lantern_server_flow
+{
+
+std::optional<lantern_kit::Server> current();
+std::string name_of(const lantern_kit::Server& server);   // its name, else its address
+
+// Connects one when there is none, else what can be done with it. `changed`:
+// on the UI thread, after a change.
+void manage(std::function<void()> changed);
+
+enum class Answer
+{
+    NOT_ASKED,
+    ASKING,
+    SILENT,       // no answer
+    SIGNED_OUT,   // it no longer takes this console's access
+    READ,         // `offer` says what it has
+};
+struct Seen
+{
+    Answer            answer = Answer::NOT_ASKED;
+    app_backup::Offer offer = app_backup::Offer::NONE;
+};
+// The last answer (UI thread).
+const Seen& seen();
+// Asks the server when it was not, or when it did not answer a minute ago;
+// `changed` once it did.
+void look(std::function<void()> changed);
+void forget_seen();   // it is asked again at the next look()
+
+}   // namespace lantern_server_flow

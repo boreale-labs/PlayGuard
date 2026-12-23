@@ -227,6 +227,9 @@ log_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp $(KIT)/util
 profile_privacy_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp source/util/profiles.cpp source/util/profile_privacy.cpp tests/profile_privacy/test.cpp
 profile_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
 profile_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
+server_address_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp source/util/server_address.cpp tests/server_address/test.cpp
+server_address_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
+server_address_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
 time_server_privacy_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/privacy.cpp $(KIT)/util/outgoing.cpp $(KIT)/util/ntp_servers.cpp source/util/time_server_privacy.cpp tests/time_server_privacy/test.cpp
 time_server_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c
 time_server_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source

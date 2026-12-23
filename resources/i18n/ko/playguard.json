@@ -1929,8 +1929,10 @@
             "patches": "확인 필요",
             "sd_space": "거의 가득 참",
             "backup": "백업 필요",
-            "console_lock_long": "오랫동안 차단됨"
-        }
+            "console_lock_long": "오랫동안 차단됨",
+            "server_backup": "백업 미전송"
+        },
+        "server_backup": "암호화된 백업을 보내지 못했습니다"
     },
     "cadran": {
         "today": {
@@ -2165,6 +2167,12 @@
         "upload": {
             "confirm_gist": "GitHub 계정의 비밀 Gist: GitHub에서 삭제할 때까지 링크가 있는 사람은 누구나 읽을 수 있습니다. PIN이나 일련번호는 포함되지 않습니다.",
             "done": "보고서를 보냈습니다\n\n버그를 신고하려면 오른쪽 코드를 스캔하세요. 이미 도와주는 사람이 있다면 왼쪽 코드를 전달하세요.\n\n링크는 알림에 남아 있습니다. 보고서를 삭제하려면 gist.github.com에 로그인하세요."
+        },
+        "backup": {
+            "restore_text": "내용: {2}. 먼저 {0}가 이 본체에서 바뀔 내용을 보여 주고, 그다음 되돌릴 항목을 선택합니다.",
+            "restore_yes": "계속",
+            "restored": "백업을 열었습니다. 되돌릴 항목을 선택하세요.",
+            "restoring": "백업 여는 중…"
         }
     },
     "breaks": {
@@ -2181,5 +2189,30 @@
         "no_week": "타이머의 주를 읽을 수 없어 아직 휴식을 설정할 수 없습니다.",
         "newer": "휴식은 더 새로운 PlayGuard가 쓴 파일에 있습니다. 그대로 둡니다.",
         "write_err": "휴식을 SD 카드에 저장할 수 없습니다."
+    },
+    "server": {
+        "section": "내 서버",
+        "title": "Lantern 서버",
+        "backups": "암호화된 백업",
+        "not_connected": "연결 안 됨",
+        "signed_out": "다시 로그인하세요",
+        "connect_why": "PlayGuard를 내 Lantern 서버에 연결하세요. 그 서버가 PlayGuard를 위해 할 수 있는 일이 여기에 표시됩니다.",
+        "note_asking": "서버가 PlayGuard를 위해 할 수 있는 일을 확인하는 중…",
+        "note_backups": "보내기 전에 이 본체에서 암호화하므로 서버는 읽을 수 없습니다. 동의하면 변경 사항이 있을 때 하루에 최대 한 번 보냅니다. PIN, 내 서버와 그 접근 권한은 절대 포함되지 않습니다.",
+        "note_nothing": "현재 이 서버에는 PlayGuard용 기능이 없습니다.",
+        "note_silent": "현재 서버가 응답하지 않습니다.",
+        "note_signed_out": "서버가 더 이상 이 본체의 접근 권한을 받지 않습니다. 계속하려면 다시 로그인하세요.",
+        "find": "이 네트워크에서 찾기",
+        "finding": "이 네트워크에서 Lantern 서버를 찾는 중…",
+        "find_none": "이 네트워크에서 응답한 Lantern 서버가 없습니다. 서버가 켜져 있고 본체와 같은 네트워크에 있나요? 주소를 직접 입력할 수도 있습니다.",
+        "found_title": "이 네트워크의 서버",
+        "type": "주소 입력",
+        "address_header": "서버 주소(https://…)",
+        "https_only": "https:// 주소가 아닙니다. PlayGuard는 보안 연결로만 서버와 통신합니다.",
+        "sign_in_again": "다시 로그인",
+        "forget": "이 서버 연결 해제",
+        "forget_ask": "{} 연결을 해제할까요?\n\nPlayGuard는 더 이상 아무것도 보내지 않습니다. 서버에 이미 있는 백업은 그대로 남습니다. 지우려면 먼저 암호화된 백업을 여세요.",
+        "save_failed": "서버를 저장할 수 없습니다",
+        "what": "플레이 기록, 제한, 설정"
     }
 }
