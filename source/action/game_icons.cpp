@@ -8,12 +8,9 @@
 #include <memory>
 #include <set>
 #include <string>
-#include <utility>
 #include <vector>
 
-#include "action/atlas_cover_flow.hpp"
 #include "action/game_cover.hpp"
-#include "util/atlas_covers.hpp"
 #include "util/icon_cache.hpp"
 #include "util/icon_decode.hpp"
 #include "util/paths.hpp"
@@ -49,20 +46,8 @@ struct
     std::set<u64> no_icon;         // games known to have none (icons do not change)
     bool busy = false;
     std::set<u64> queued;          // asked while a read ran
-    std::set<u64> read;            // every game asked for in this run (own() ones left out)
     std::function<void()> done;
-    std::set<u64> reading;         // the read that runs
-    std::set<u64> renewing;        // renew(): known, to read again
-    std::function<void()> renewed;
 } s;
-
-// Where an icon is looked for before the console: the picture a parent chose,
-// then the game's cover from Atlas.
-struct Pictures
-{
-    game_cover::Source chosen;
-    std::string cover;
-};
 
 // An icon decoded and shrunk to ICON_PX at most (empty when it cannot be
 // decoded), before it reaches the GPU. Plain CPU work, done off the UI thread
@@ -83,55 +68,29 @@ int upload(const Pixels& p)
     return nvgCreateImageRGBA(aurore::Application::getNVGContext(), p.width, p.height, 0, p.rgba.data());
 }
 
-// The texture a renewed icon had takes its new pixels, so that every view that
-// draws it follows; of another size, a new one is made as after forget().
-void retexture(u64 id, const Pixels& p)
-{
-    const auto it = s.textures.find(id);
-    if (it == s.textures.end()) return;
-    NVGcontext* vg = aurore::Application::getNVGContext();
-    int w = 0, h = 0;
-    nvgImageSize(vg, it->second, &w, &h);
-    if (!p.empty() && w == p.width && h == p.height) nvgUpdateImage(vg, it->second, p.rgba.data());
-    else s.textures.erase(it);
-}
-
 void read_queued()
 {
     if (s.busy || s.queued.empty()) return;
     auto wanted = std::make_shared<std::vector<PlayIcon>>();
-    auto covers = std::make_shared<std::vector<Pictures>>();
+    auto covers = std::make_shared<std::vector<game_cover::Source>>();
     for (u64 id : s.queued) {
         wanted->push_back(PlayIcon{ id, nullptr, 0 });
-        covers->push_back(id & OWN ? Pictures() : Pictures{ game_cover::source(id), atlas_cover_flow::file(id) });
+        covers->push_back(id & OWN ? game_cover::Source() : game_cover::source(id));
     }
-    // Those of this read to renew: asked for again meanwhile, one is read again.
-    auto renew = std::make_shared<std::set<u64>>();
-    for (const u64 id : s.queued)
-        if (s.renewing.erase(id)) renew->insert(id);
-    s.reading = std::move(s.queued);
     s.queued.clear();
     s.busy = true;
     aurore::Logger::debug("icons: reading {} icon(s) from the console", wanted->size());
-    aurore::async([wanted, covers, renew]() {
-        // The pictures chosen first, each a small copy, then the covers from
-        // Atlas on the SD card; the console is asked for the others, and for
-        // those whose picture is gone or damaged.
+    aurore::async([wanted, covers]() {
+        // The pictures chosen first, each a small copy; the console is asked
+        // for the others, and for those whose copy is gone or damaged.
         auto decoded = std::make_shared<std::vector<Pixels>>(wanted->size());
         std::vector<PlayIcon> asked;
-        std::vector<u64> coverless;   // their cover is not on the SD card yet
         std::vector<size_t> places;
         for (size_t i = 0; i < wanted->size(); i++) {
             PlayIcon& icon = (*wanted)[i];
-            const Pictures& from = (*covers)[i];
-            if ((!from.chosen.empty() || !from.cover.empty()) && !playstats_cancelled()) {
-                Bytes copy = game_cover::read(from.chosen);
+            if (!(*covers)[i].empty() && !playstats_cancelled()) {
+                const Bytes copy = game_cover::read((*covers)[i]);
                 if (!copy.empty()) (*decoded)[i] = decode(copy.data(), copy.size());
-                if ((*decoded)[i].empty() && !from.cover.empty()) {
-                    copy = atlas_covers::read_picture(from.cover);
-                    if (!copy.empty()) (*decoded)[i] = decode(copy.data(), copy.size());
-                    if ((*decoded)[i].empty()) coverless.push_back(icon.app_id);
-                }
                 if (!(*decoded)[i].empty()) icon.jpeg = (unsigned char*)std::malloc(copy.size());
                 if (icon.jpeg) {
                     std::copy(copy.begin(), copy.end(), icon.jpeg);
@@ -154,18 +113,11 @@ void read_queued()
             for (PlayIcon& icon : *wanted) std::free(icon.jpeg);
             return;
         }
-        aurore::sync([wanted, decoded, coverless, renew]() {
+        aurore::sync([wanted, decoded]() {
             s.busy = false;
-            s.reading.clear();
             size_t none = 0;
             for (size_t i = 0; i < wanted->size(); i++) {
                 PlayIcon& icon = (*wanted)[i];
-                if (renew->contains(icon.app_id)) {
-                    retexture(icon.app_id, (*decoded)[i]);
-                    s.pixels.erase(icon.app_id);
-                    s.icons.erase(icon.app_id);
-                    s.no_icon.erase(icon.app_id);
-                }
                 if (icon.jpeg && icon.size) {
                     s.icons.put(icon.app_id, std::make_shared<const Bytes>(icon.jpeg, icon.jpeg + icon.size));
                     // Kept until it becomes a texture; a bound for a list
@@ -185,8 +137,6 @@ void read_queued()
                                   s.textures.size(), s.queued.size());
             // A copy: it may call load(), which replaces s.done.
             if (const auto done = s.done) done();
-            if (s.renewing.empty() && s.renewed) std::exchange(s.renewed, nullptr)();
-            atlas_cover_flow::want(coverless);
             read_queued();
         });
     });
@@ -280,7 +230,7 @@ void forget(u64 app_id)
 
 u64 own(u64 app_id)
 {
-    return app_id && (!game_cover::source(app_id).empty() || !atlas_cover_flow::file(app_id).empty()) ? app_id | OWN : app_id;
+    return app_id && !game_cover::source(app_id).empty() ? app_id | OWN : app_id;
 }
 
 std::vector<unsigned char> own_bytes(u64 app_id)
@@ -293,38 +243,12 @@ std::vector<unsigned char> own_bytes(u64 app_id)
     return bytes;
 }
 
-std::vector<u64> known_ids()
-{
-    // The ones read and pushed out since are read again when they are needed.
-    std::vector<u64> out;
-    for (const u64 id : s.read)
-        if (known(id) || s.reading.contains(id)) out.push_back(id);
-    return out;
-}
-
-void renew(const std::vector<u64>& ids, std::function<void()> done)
-{
-    if (!wanted()) return;
-    for (const u64 id : ids)
-        if (known(id) || s.reading.contains(id)) {
-            s.renewing.insert(id);
-            s.queued.insert(id);
-        }
-    aurore::Logger::debug("icons: {} to renew of {}", s.renewing.size(), ids.size());
-    if (s.renewing.empty()) return;
-    s.renewed = std::move(done);
-    read_queued();
-}
-
 void load(const std::vector<u64>& ids, std::function<void()> done)
 {
     if (!wanted()) return;
     s.done = std::move(done);
     for (u64 id : ids)
-        if (!known(id)) {
-            s.queued.insert(id);
-            if (!(id & OWN)) s.read.insert(id);
-        }
+        if (!known(id)) s.queued.insert(id);
     read_queued();
 }
 

@@ -12,7 +12,6 @@
 #include <aurore/cadran/ui/hooks.hpp>
 #include <aurore/cadran/ui/live_prefs.hpp>
 
-#include "action/atlas_cover_flow.hpp"
 #include "action/backup_flow.hpp"
 #include "action/game_cover.hpp"
 #include "action/game_rename.hpp"
@@ -211,13 +210,11 @@ void after_restore(const RestorePtr& r, const std::vector<std::string>& ids, ful
     for (const auto& [id, p] : report)
         if (!p.error.empty()) problem(id.c_str(), p.error);
     const std::string language = config::get().look.language, size = config::get().look.text_size, density = config::get().look.density;
-    const bool atlas = config::get().atlas_covers;
     bool look = false;
     if (chosen(part::SETTINGS)) {
         look = restore_settings(*r);
         if (!look && report[part::SETTINGS].error.empty()) problem(part::SETTINGS, "");
     }
-    if (config::get().atlas_covers != atlas) atlas_cover_flow::set_on(!atlas);
     homebrews::reload();
     game_rename::reload();
     game_cover::reload();

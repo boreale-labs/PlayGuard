@@ -461,12 +461,6 @@
             "note": "이 이미지는 PlayGuard에만 표시됩니다. HOME 메뉴, 포워더, 원격 접속에는 원래 아이콘이 그대로 쓰입니다.",
             "save_err": "이미지를 SD 카드에 저장할 수 없습니다."
         },
-        "atlas": {
-            "title": "Atlas의 게임 커버(wsrv.nl 경유)",
-            "note": "PlayGuard 안에서만 아이콘 대신 각 게임의 커버를 표시합니다. 꺼져 있으면 아무것도 요청하지 않습니다. 켜면 PlayGuard가 Atlas의 커버 목록 전체를 jsDelivr에서 읽은 뒤, 각 커버를 wsrv.nl에서 한 번만 다운로드합니다. wsrv.nl은 IP 주소와 요청한 커버, 즉 어떤 게임인지 알 수 있습니다. 계정, 플레이 시간, 본체 ID는 전송되지 않습니다. 직접 선택한 이미지가 우선합니다. 데이터 출처: IGDB.com",
-            "turn_on": "켜기",
-            "own_note": "Atlas의 커버"
-        },
         "sessions": {
             "title": "세션",
             "by_weekday": "요일별",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "이 이미지를 읽을 수 없습니다: 한 변이 4096픽셀 이하, 800만 화소 이하인 JPEG 또는 PNG를 사용하세요.",
         "icon_title": "HOME 메뉴 아이콘",
         "icon_library": "PlayGuard 아이콘",
+        "icon_atlas": "게임 커버(Atlas)",
+        "icon_atlas_ask": "커버 보기",
+        "icon_atlas_go": "표시",
+        "icon_atlas_note": "Atlas의 커버",
+        "icon_atlas_wait": "Atlas 목록을 읽는 중…",
+        "icon_atlas_hint": "이 본체에서 플레이한 게임의 커버입니다. 전송되는 내용을 먼저 표시합니다.",
+        "icon_atlas_none": "이 본체에서 플레이한 게임의 커버가 Atlas에 없습니다.",
+        "icon_atlas_err": "커버를 다운로드하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.",
+        "icon_atlas_what": "PlayGuard가 Atlas의 커버 목록 전체를 jsDelivr에서 읽은 뒤, 이 본체에서 플레이한 게임의 커버(최대 {}개)를 wsrv.nl에서 각각 한 번만 다운로드합니다. wsrv.nl은 IP 주소와 요청한 커버, 즉 어떤 게임인지 알 수 있습니다. 계정, 플레이 시간, 본체 ID는 전송되지 않습니다. PlayGuard 안의 아이콘은 바뀌지 않습니다. 데이터 출처: IGDB.com",
         "icon_album": "앨범",
         "icon_lib_note": "PlayGuard 라이브러리에서",
         "icon_suggested": "이 홈브루에 추천",

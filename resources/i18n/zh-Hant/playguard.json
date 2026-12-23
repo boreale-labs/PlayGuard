@@ -461,12 +461,6 @@
             "note": "只有PlayGuard顯示此圖片。HOME選單、轉發器和遠端存取仍使用原始圖示。",
             "save_err": "無法將圖片儲存到 SD 卡。"
         },
-        "atlas": {
-            "title": "來自 Atlas 的遊戲封面（經由 wsrv.nl）",
-            "note": "僅在 PlayGuard 中以每款遊戲的封面代替圖示。關閉時不會請求任何內容。開啟後，PlayGuard 會（從 jsDelivr）讀取 Atlas 的完整封面清單，然後從 wsrv.nl 下載每張封面，且只下載一次。wsrv.nl 會看到您的 IP 位址和所請求的封面，也就知道是哪款遊戲。不會傳送帳號、遊戲時間或主機 ID。您選擇的圖片優先。資料來自 IGDB.com。",
-            "turn_on": "開啟",
-            "own_note": "來自 Atlas 的封面"
-        },
         "sessions": {
             "title": "遊玩時段",
             "by_weekday": "依星期",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "無法讀取這張圖片：請使用邊長不超過 4096 像素、總像素不超過 800 萬的 JPEG 或 PNG。",
         "icon_title": "在HOME選單上的圖示",
         "icon_library": "PlayGuard圖示",
+        "icon_atlas": "遊戲封面（Atlas）",
+        "icon_atlas_ask": "顯示封面",
+        "icon_atlas_go": "顯示",
+        "icon_atlas_note": "來自 Atlas 的封面",
+        "icon_atlas_wait": "正在讀取 Atlas 的清單…",
+        "icon_atlas_hint": "在本主機上玩過的遊戲的封面。會先顯示將傳送的內容。",
+        "icon_atlas_none": "Atlas 沒有在本主機上玩過的遊戲的封面。",
+        "icon_atlas_err": "無法下載封面：請檢查網路連線，然後重試。",
+        "icon_atlas_what": "PlayGuard 會（從 jsDelivr）讀取 Atlas 的完整封面清單，然後從 wsrv.nl 下載在本主機上玩過的遊戲的封面（最多 {} 張），每張只下載一次。wsrv.nl 會看到您的 IP 位址和所請求的封面，也就知道是哪些遊戲。不會傳送帳號、遊戲時間或主機 ID。PlayGuard 中的圖示不會改變。資料來自 IGDB.com。",
         "icon_album": "相簿",
         "icon_lib_note": "來自PlayGuard圖示庫",
         "icon_suggested": "推薦給此自製軟體",

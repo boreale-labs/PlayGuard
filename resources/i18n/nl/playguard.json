@@ -461,12 +461,6 @@
             "note": "Alleen PlayGuard toont deze afbeelding. Het HOME-menu, de forwarders en Toegang op afstand houden het oorspronkelijke pictogram.",
             "save_err": "De afbeelding kon niet op de SD-kaart worden opgeslagen."
         },
-        "atlas": {
-            "title": "Gamecovers van Atlas (via wsrv.nl)",
-            "note": "De cover van elke game in plaats van het pictogram, alleen in PlayGuard. Uit: er wordt niets opgevraagd. Aan: PlayGuard leest de hele coverlijst van Atlas (bij jsDelivr) en downloadt daarna elke cover één keer van wsrv.nl, dat je IP-adres en de gevraagde cover ziet, en dus de game. Er wordt geen account, speeltijd of console-ID verstuurd. Een afbeelding die je zelf koos gaat voor. Gegevens van IGDB.com.",
-            "turn_on": "Inschakelen",
-            "own_note": "De cover van Atlas"
-        },
         "sessions": {
             "title": "Sessies",
             "by_weekday": "Per dag van de week",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "Deze afbeelding kan niet worden gelezen: gebruik een JPEG of PNG van hoogstens 4096 pixels per zijde en 8 megapixels.",
         "icon_title": "Zijn pictogram in het HOME-menu",
         "icon_library": "PlayGuard-pictogrammen",
+        "icon_atlas": "Gamecovers (Atlas)",
+        "icon_atlas_ask": "Covers tonen",
+        "icon_atlas_go": "Tonen",
+        "icon_atlas_note": "Cover van Atlas",
+        "icon_atlas_wait": "Lijst van Atlas lezen…",
+        "icon_atlas_hint": "De covers van de games die op deze console zijn gespeeld. Eerst zie je wat er wordt verstuurd.",
+        "icon_atlas_none": "Atlas heeft geen cover voor de games die op deze console zijn gespeeld.",
+        "icon_atlas_err": "De covers konden niet worden gedownload: controleer de internetverbinding en probeer het opnieuw.",
+        "icon_atlas_what": "PlayGuard leest de hele coverlijst van Atlas (bij jsDelivr) en downloadt daarna de covers van de games die op deze console zijn gespeeld (hoogstens {}), elk één keer, van wsrv.nl, dat je IP-adres en de gevraagde covers ziet, en dus de games. Er wordt geen account, speeltijd of console-ID verstuurd. De pictogrammen in PlayGuard veranderen niet. Gegevens van IGDB.com.",
         "icon_album": "Album",
         "icon_lib_note": "Uit de bibliotheek van PlayGuard",
         "icon_suggested": "Voorgesteld voor deze homebrew",

@@ -61,7 +61,8 @@ struct Made
     // from the SD card, and is made again (forwarder_flow::at_start).
     bool        carried = false;
     // Its HOME menu icon from a screenshot of the album ("sdmc:/Nintendo/
-    // Album/…jpg"), or from PlayGuard's library ("lib:<id>",
+    // Album/…jpg"), of the SD card's icons folder or of its covers from Atlas
+    // (atlas_covers::ref_of), or from PlayGuard's library ("lib:<id>",
     // forwarder_library), else the .nro's own. Protected, with a badge over
     // it (forwarder_icon::with_badge).
     std::string icon;

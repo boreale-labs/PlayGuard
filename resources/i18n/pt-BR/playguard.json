@@ -461,12 +461,6 @@
             "note": "Só o PlayGuard mostra esta imagem. O menu HOME, os forwarders e o Acesso remoto mantêm o ícone original.",
             "save_err": "Não foi possível salvar a imagem no cartão SD."
         },
-        "atlas": {
-            "title": "Capas dos jogos do Atlas (via wsrv.nl)",
-            "note": "A capa de cada jogo no lugar do ícone, só no PlayGuard. Desativado, nada é pedido. Ativado, o PlayGuard lê a lista completa de capas do Atlas (no jsDelivr) e depois baixa cada capa uma única vez do wsrv.nl, que vê seu endereço IP e a capa pedida, ou seja, o jogo. Nenhuma conta, tempo de jogo ou identificador do console é enviado. Uma imagem escolhida por você vem primeiro. Dados de IGDB.com.",
-            "turn_on": "Ativar",
-            "own_note": "A capa dele no Atlas"
-        },
         "sessions": {
             "title": "Sessões",
             "by_weekday": "Por dia da semana",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "Não foi possível ler esta imagem: use um JPEG ou PNG de no máximo 4096 pixels por lado e 8 megapixels.",
         "icon_title": "Seu ícone no menu HOME",
         "icon_library": "Ícones do PlayGuard",
+        "icon_atlas": "Capas dos jogos (Atlas)",
+        "icon_atlas_ask": "Ver as capas",
+        "icon_atlas_go": "Mostrar",
+        "icon_atlas_note": "Capa do Atlas",
+        "icon_atlas_wait": "Lendo a lista do Atlas…",
+        "icon_atlas_hint": "As capas dos jogos jogados neste console. Primeiro é mostrado o que é enviado.",
+        "icon_atlas_none": "O Atlas não tem nenhuma capa dos jogos jogados neste console.",
+        "icon_atlas_err": "Não foi possível baixar as capas: verifique a conexão com a internet e tente de novo.",
+        "icon_atlas_what": "O PlayGuard lê a lista completa de capas do Atlas (no jsDelivr) e depois baixa as dos jogos jogados neste console ({} no máximo), uma única vez cada, do wsrv.nl, que vê seu endereço IP e as capas pedidas, ou seja, os jogos. Nenhuma conta, tempo de jogo ou identificador do console é enviado. Os ícones no PlayGuard não mudam. Dados de IGDB.com.",
         "icon_album": "Álbum",
         "icon_lib_note": "Da biblioteca do PlayGuard",
         "icon_suggested": "Sugerido para este homebrew",

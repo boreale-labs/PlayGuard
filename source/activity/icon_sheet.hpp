@@ -3,9 +3,10 @@
 // among the SD card's pictures and the album; and a forwarder's HOME menu
 // icon, as follows. That icon is chosen among the album's
 // screenshots (Console › Forwarders › Change the icon): a grid of them as
-// the icons they would make (its .nro's own first), the one in use checked;
+// the icons they would make (its .nro's own first, then PlayGuard's library and the games' covers from Atlas once
+// asked for: action/atlas_cover_flow), the one in use checked;
 // beside it, what the HOME menu shows now and what it will show, the game
-// the screenshot was taken in and when. A third part holds the pictures
+// the screenshot was taken in and when. The last part holds the pictures
 // dropped in the SD card's icons folder (sd:/config/playguard/icons: JPEG or
 // PNG, a square cropped from their middle), or says where to drop them.
 // L / R move the icon's square along the picture, Y takes the .nro's own
@@ -38,6 +39,7 @@ struct Subject
     int         x = 50;
     bool        library = false;          // PlayGuard's own icons are offered too,
     std::string suggested;                // this one first ("" none)
+    bool        covers = false;           // and the games' covers from Atlas
     bool        badge = false;            // drawn with the protected forwarders' badge
     bool        pictures_first = false;   // the SD card's pictures before the album
     // Read off the UI thread: its original icon, and what it shows now when

@@ -461,12 +461,6 @@
             "note": "Nur PlayGuard zeigt dieses Bild. Das HOME-Menü, die Forwarder und Fernzugriff behalten das Original-Symbol.",
             "save_err": "Das Bild konnte nicht auf der SD-Karte gespeichert werden."
         },
-        "atlas": {
-            "title": "Spielecover von Atlas (über wsrv.nl)",
-            "note": "Das Cover jedes Spiels anstelle seines Symbols, nur in PlayGuard. Aus: Es wird nichts angefragt. Ein: PlayGuard liest die ganze Coverliste von Atlas (bei jsDelivr) und lädt dann jedes Cover einmal von wsrv.nl herunter. Dieser Dienst sieht Ihre IP-Adresse und das angefragte Cover, also das Spiel. Kein Konto, keine Spielzeit und keine Konsolen-ID werden gesendet. Ein von Ihnen gewähltes Bild hat Vorrang. Daten von IGDB.com.",
-            "turn_on": "Einschalten",
-            "own_note": "Sein Cover von Atlas"
-        },
         "sessions": {
             "title": "Sitzungen",
             "by_weekday": "Nach Wochentag",
@@ -1113,6 +1107,15 @@
         "icon_file_bad": "Dieses Bild lässt sich nicht lesen: nehmen Sie ein JPEG oder PNG mit höchstens 4096 Pixeln Kantenlänge und 8 Megapixeln.",
         "icon_title": "Sein Symbol im HOME-Menü",
         "icon_library": "PlayGuard-Symbole",
+        "icon_atlas": "Spielecover (Atlas)",
+        "icon_atlas_ask": "Cover anzeigen",
+        "icon_atlas_go": "Anzeigen",
+        "icon_atlas_note": "Cover von Atlas",
+        "icon_atlas_wait": "Liste von Atlas wird gelesen …",
+        "icon_atlas_hint": "Die Cover der auf dieser Konsole gespielten Spiele. Zuerst wird gezeigt, was gesendet wird.",
+        "icon_atlas_none": "Atlas hat kein Cover für die auf dieser Konsole gespielten Spiele.",
+        "icon_atlas_err": "Die Cover konnten nicht heruntergeladen werden: Prüfen Sie die Internetverbindung und versuchen Sie es erneut.",
+        "icon_atlas_what": "PlayGuard liest die ganze Coverliste von Atlas (bei jsDelivr) und lädt dann die Cover der auf dieser Konsole gespielten Spiele (höchstens {}) je einmal von wsrv.nl herunter. Dieser Dienst sieht Ihre IP-Adresse und die angefragten Cover, also die Spiele. Kein Konto, keine Spielzeit und keine Konsolen-ID werden gesendet. Die Symbole in PlayGuard ändern sich nicht. Daten von IGDB.com.",
         "icon_album": "Album",
         "icon_lib_note": "Aus PlayGuards Bibliothek",
         "icon_suggested": "Für dieses Homebrew vorgeschlagen",

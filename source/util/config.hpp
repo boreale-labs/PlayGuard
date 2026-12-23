@@ -48,9 +48,6 @@ struct Config : kit_settings::Settings
     int  activity_period = 1;          // Activity's period: 0 today, 1 last 7 days, 2 all time, 3 last 30 days
     bool games_grid      = true;       // Activity › All games as covers (false: a list)
     bool check_grid      = true;       // Console › Check the installed games as covers (false: a list)
-    // Activity › Game covers from Atlas (action/atlas_cover_flow). Off until
-    // the parent turns it on: wsrv.nl then sees which games are shown.
-    bool atlas_covers    = false;
     // Activity's account when PlayGuard starts: "last" (the one shown last,
     // activity_account_last), "" every account, or one account's uid as 32
     // hex digits (play_data::key_of); an account gone since: every account.

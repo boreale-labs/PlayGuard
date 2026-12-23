@@ -178,13 +178,6 @@ void GameActivity::show_picture()
     this->picture_ready = true;
     picture_note->setSingleLine(false);
     picture->setDetailText(ui::opens(""));
-    // Its cover from Atlas may come, or go, while the screen is open.
-    this->picture_listener = play_data::listen([this, id]() {
-        const auto bytes = game_icons::bytes(id);
-        if (!bytes || *bytes == this->icon_bytes) return;
-        this->icon_bytes = *bytes;
-        this->show_picture();
-    });
     // Once its new picture, or its own again, is read.
     const auto shown = ui::guarded(this->alive, [this, id]() {
         const auto bytes = game_icons::bytes(id);
@@ -207,7 +200,6 @@ void GameActivity::show_picture()
 GameActivity::~GameActivity()
 {
     if (this->owner_ready) play_data::unlisten(this->listener);
-    if (this->picture_ready) play_data::unlisten(this->picture_listener);
 }
 
 // The last twelve months the archive holds for the game, newest first (this
