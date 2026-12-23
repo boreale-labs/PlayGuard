@@ -451,8 +451,8 @@ def tour(new_page):
 
 
 # The page as a visitor opens it, in the look it starts with (Horizon,
-# web/params.json's `look`): what to try first (its addresses in the page's
-# row), each played to its end, and the settings' panel, closed until asked.
+# web/params.json's `look`): the row of what to try first, and the settings'
+# panel, closed until asked.
 @scenario
 def horizon(new_page):
     page = new_page()
