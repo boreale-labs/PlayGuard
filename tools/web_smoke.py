@@ -451,9 +451,8 @@ def tour(new_page):
 
 
 # The page as a visitor opens it, in the look it starts with (Horizon,
-# web/params.json's `look`): what to try first (its addresses in the page's
-# row; each played to its end below), and the settings' panel, closed until
-# asked.
+# web/params.json's `look`): the row of what to try first, and the settings'
+# panel, closed until asked.
 @scenario
 def horizon(new_page):
     page = new_page()
@@ -470,39 +469,74 @@ def horizon(new_page):
     if not page.is_visible("#panel"):
         fail("horizon: the settings' button opens nothing")
     tries = page.evaluate("[...document.querySelectorAll('#try a')].map((a) => a.href)")
-    if len(tries) != 4:
+    if len(tries) != len(TRIES):
         fail(f"horizon: {len(tries)} scenes to try")
     print("ok   horizon")
 
 
-# Each scene to try has a scenario of its own: one after the other, their four
-# starts passed SCENARIO_S on a slow runner.
-TRY = {"more_time": "rec=w8", "child": "right", "limit": "restricted=1", "tour": "tour=1"}
+# What to try first, each scene from its link, a scenario each: played one
+# after the other in one, a slow runner did not have the time for them all.
+TRIES = ("more_time", "child", "limit", "tour")
 
 
-def try_scene(name):
-    def scene(new_page):
-        page = new_page()
-        page.goto(f"{BASE}?{FIXED.replace('&look=boreale', '')}", timeout=START_S * 1000)
-        page.wait_for_selector("#try a", state="attached", timeout=START_S * 1000)
-        links = page.evaluate("[...document.querySelectorAll('#try a')].map((a) => a.href.split('?')[1])")
-        query = next((q for q in links if TRY[name] in q), None)
-        page.close()
-        if not query:
-            fail(f"horizon: no {name} scene to try")
-            return
-        page = new_page()
-        if not open_page(page, f"{query}&still_focus=1&no_daily=1", f"horizon ({name})"):
-            return
-        if name != "limit" and not wait_logged(page, "steps: done", 90):
-            fail(f"horizon: {name} did not play to its end")
-        shot(page, f"horizon_{name}")
-        print(f"ok   horizon, to try: {name}")
-    scene.__name__ = f"horizon_{name}"
-    return scenario(scene)
+def try_scene(new_page, at):
+    what = f"horizon ({TRIES[at]})"
+    page = new_page(service_workers="block")   # it reloads the page (web/sw.js)
+    page.goto(BASE, timeout=START_S * 1000)
+    page.wait_for_function(f"document.querySelectorAll('#try a').length === {len(TRIES)}", timeout=START_S * 1000)
+    query = page.evaluate("(at) => document.querySelectorAll('#try a')[at].href", at).split("?", 1)[1]
+    page = new_page()
+    if not open_page(page, f"{query}&still_focus=1&no_daily=1", what):
+        return
+    if TRIES[at] != "limit" and not wait_logged(page, "steps: done", 90):
+        fail(f"{what} did not play to its end")
+    shot(page, f"horizon_{TRIES[at]}")
+    print(f"ok   {what}")
 
 
-HORIZON = [horizon] + [try_scene(name) for name in TRY]
+@scenario
+def horizon_more_time(new_page):
+    try_scene(new_page, 0)
+
+
+@scenario
+def horizon_child(new_page):
+    try_scene(new_page, 1)
+
+
+@scenario
+def horizon_limit(new_page):
+    try_scene(new_page, 2)
+
+
+@scenario
+def horizon_tour(new_page):
+    try_scene(new_page, 3)
+
+
+# Opened late in the evening: the demo still starts in the afternoon, with
+# time left to play. The browser's time zone is the one where it is 22 h now.
+@scenario
+def evening(new_page):
+    west = (time.gmtime().tm_hour - 22) % 24
+    zone = f"Etc/GMT+{west}" if west <= 12 else f"Etc/GMT-{24 - west}"
+    page = new_page(timezone_id=zone)
+    if not open_page(page, "still_focus=1&no_daily=1", "evening"):
+        return
+    shot(page, "evening")
+    hour = page.evaluate("new Date().getHours()")
+    ask = "JSON.parse(Module.ccall('playguard_web_console', 'string', [], []))"
+    told = page.evaluate(ask)
+    start = page.evaluate("(s) => new Date(s * 1000).getHours()", told["now"])
+    time.sleep(2)
+    if hour not in (22, 23) or start != 16:
+        fail(f"evening: {hour} h in the browser, {start} h on the console")
+    elif page.evaluate(ask)["now"] <= told["now"]:
+        fail("evening: the console's clock stands still")
+    elif told["left"] <= 0 or told["restricted"]:
+        fail(f"evening: no time left to play ({told})")
+    else:
+        print("ok   evening")
 
 
 # The CJK font waited for in Japanese.
@@ -628,7 +662,7 @@ if CHILD:
 
 # The longest first, so that they do not end the run alone. WEB_SMOKE_ONLY:
 # some of them, by name (unlock_error,tour).
-SCENARIOS.sort(key=lambda fn: fn not in (*HORIZON, tour, tabs))
+SCENARIOS.sort(key=lambda fn: fn not in (horizon_tour, tour, tabs))
 if os.environ.get("WEB_SMOKE_ONLY"):
     SCENARIOS = [fn for fn in SCENARIOS if fn.__name__ in os.environ["WEB_SMOKE_ONLY"].split(",")]
 jobs = max(1, int(os.environ.get("WEB_SMOKE_JOBS") or os.cpu_count() or 2))
