@@ -62,6 +62,7 @@ std::string problem_text(const SyncConf& c)
     if (!p) return "";
     if (!c.host[0]) return "playguard/sync/problem_host"_i18n;
     if (!c.username[0] && !c.allow_anonymous) return "playguard/sync/problem_user"_i18n;
+    if (!sync_conf_id_valid(c.console_id)) return "playguard/sync/problem_console"_i18n;
     return p;
 }
 

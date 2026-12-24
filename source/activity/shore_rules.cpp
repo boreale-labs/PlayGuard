@@ -40,6 +40,7 @@ using Now = std::shared_ptr<const overview::Reading>;
 constexpr float MORE_TOP = 164, WAITING_TOP = 516, TILES_TOP = 566;
 constexpr float TILE = 68, WAITING = 42;
 constexpr float HEAD_ROOM = 860;   // up to the state at the right
+constexpr float HEAD_ROOM_LARGE = 680, MORE_TOP_LARGE = 208;   // the same with larger text
 constexpr float DAYS_OUT = 14;   // the week reaches past the margins: an arc stands at each
 
 // A key and what it does while a day is edited.
@@ -137,9 +138,13 @@ void Place::make(scene::Canvas& canvas)
     this->body->put(this->states, shore_parts::STATE_TOP);
     this->head = this->body->headline(scene::Headline::Kind::NAME);
     this->head->set_room(HEAD_ROOM);
+    // Larger text pushes the line under the headline down to the buttons: they go
+    // down with it, and that line stops before them
+    const bool large = aurore::Label::getFontScale() > 1.05f;
+    if (large) this->head->getChildren()[1]->setMaxWidth(aurore::dp(HEAD_ROOM_LARGE));
 
     // Before the week: ↑ from it goes there
-    aurore::Box* more = this->body->row(MORE_TOP);
+    aurore::Box* more = this->body->row(large ? MORE_TOP_LARGE : MORE_TOP);
     more->addView(scene::spacer());
     more->addView(cadran::mosaic::shortcut("user", "playguard/play_timer/profiles"_i18n, "", 44));
     more->getChildren().back()->setId("home/profiles");

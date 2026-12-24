@@ -12,7 +12,7 @@
 
 namespace
 {
-constexpr float MARGIN = 8;
+constexpr float MARGIN = GameTile::MARGIN;
 constexpr float PADDING = 8;
 constexpr float COVER = GameTile::WIDTH - 2 * MARGIN - 2 * PADDING;   // 144
 }   // namespace
@@ -50,7 +50,8 @@ GameTile::GameTile()
 
     this->detail = new aurore::Label();
     this->detail->setFontSize(15);
-    this->detail->setSingleLine(true);
+    this->detail->setSingleLine(false);   // a problem ("Needs firmware 24.1.0") on two lines rather than cut
+    this->detail->setLineHeight(1.2f);
     this->detail->setThemeColor("textColor", "cadran/text3");
     this->detail->setMarginTop(2);
     this->addView(this->detail);

@@ -151,7 +151,6 @@
         "open": "Eerste stappen",
         "headline": "Drie stappen en de console is beschermd. Druk op A bij een stap om die uit te voeren.",
         "all_done": "Alles is klaar: de console is beschermd. Je kunt hier altijd naar terugkeren via Hulp en info › Hulp en diagnose.",
-        "section_steps": "Stappen",
         "step_pin": "1. Een pincode voor ouderlijk toezicht instellen",
         "step_limit": "2. Een dagelijkse speeltijdlimiet kiezen",
         "step_clock": "3. De netwerkklok controleren",
@@ -317,7 +316,6 @@
         "save_err": "Kan de weeklimiet niet opslaan"
     },
     "activity": {
-        "section_totals": "Speeltijd",
         "account_all": "Alle accounts",
         "account_default": "Account dat eerst wordt getoond",
         "account_last": "Het laatst bekeken",
@@ -600,7 +598,6 @@
         "dns_note": "Op deze console blokkeert de DNS-omleiding van Atmosphère (atmosphere/hosts) de tijdserver van Nintendo: de netwerkklok kan zichzelf niet instellen."
     },
     "pairing": {
-        "section": "App Nintendo Ouderlijk toezicht",
         "tile": "App Ouderlijk toezicht",
         "active": "Gekoppeld aan een telefoon",
         "updated": "Laatst gesynchroniseerd",
@@ -1325,7 +1322,7 @@
         "notices_reminders": "Herinneringen: back-ups, tweede systeem, games op slot"
     },
     "backup": {
-        "saved": "Back-up van instellingen gemaakt: {}",
+        "saved": "Back-up van instellingen gemaakt",
         "save_err": "Kan geen back-up van de instellingen maken",
         "unreadable_console": "de instellingen konden niet worden gelezen",
         "none": "Nog geen back-up op de SD-kaart.",
@@ -1469,7 +1466,7 @@
     "history": {
         "title": "Wijzigingsgeschiedenis",
         "none": "Nog niets vastgelegd. Elke wijziging die PlayGuard op de console maakt (limieten, beperkingsniveau, pincode, ontgrendelingen…) wordt hier vermeld.",
-        "note": "De {} nieuwste wijzigingen, bewaard op de SD-kaart in {}. Druk op A bij een wijziging om die te bekijken en, indien mogelijk, de vorige waarde terug te zetten.",
+        "note": "De {} nieuwste wijzigingen. Druk op A bij een wijziging om die te bekijken en, indien mogelijk, de vorige waarde terug te zetten.",
         "custom_value": "leeftijd {}, berichten beperkt: {}, communicatie beperkt: {}",
         "title_change": "{}: {} → {}",
         "title_day_change": "{} ({}): {} → {}",
@@ -1678,6 +1675,7 @@
         "state_incomplete": "Onvolledig: {}",
         "problem_host": "het adres van de broker ontbreekt",
         "problem_user": "de gebruikersnaam ontbreekt",
+        "problem_console": "de id van de console ontbreekt",
         "status_counts": "Gepubliceerd: {}. Opdrachten: {}, geweigerd: {}. Wachtend: {}.",
         "status_last": "Laatste opdracht: {}",
         "status_error": "Laatste fout: {}",
@@ -2018,10 +2016,10 @@
             "card_total": "vandaag · {} in totaal",
             "empty_note": "Games die op deze console gespeeld worden, verschijnen hier, per account.",
             "see_all": "Totaal bekijken",
-            "trend_up": "+{}/dag t.o.v. vorige week",
-            "trend_down": "-{}/dag t.o.v. vorige week",
+            "trend_up": "{} meer per dag dan vorige week",
+            "trend_down": "{} minder per dag dan vorige week",
             "trend_same": "zoals vorige week",
-            "grew": "+{} t.o.v. vorige week"
+            "grew": "{} meer dan vorige week"
         },
         "restrictions": {
             "choose": "Dit niveau kiezen",

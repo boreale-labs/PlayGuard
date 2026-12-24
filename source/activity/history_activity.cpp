@@ -10,7 +10,6 @@
 #include "action/forwarder_flow.hpp"
 #include "action/history_flow.hpp"
 #include "ui/play_ui.hpp"
-#include "util/paths.hpp"
 #include "util/perf.hpp"
 #include "util/table_export.hpp"
 #include "util/klog.hpp"
@@ -49,7 +48,7 @@ void HistoryActivity::onContentAvailable()
     klog::debug("history", "HistoryActivity: opened");
     note->setSingleLine(false);
     empty->setSingleLine(false);
-    note->setText(aurore::getStr("playguard/history/note", (int)history::MAX_ENTRIES, paths::history_file()));
+    note->setText(aurore::getStr("playguard/history/note", (int)history::MAX_ENTRIES));
     filter_cell->registerClickAction([this](aurore::View*) {
         klog::debug("history", "tap: filter_cell");
         this->choose_filter();
@@ -111,6 +110,10 @@ void HistoryActivity::rebuild()
         if (history_logic::matches(e, this->filter)) this->shown.push_back(e);
     filter_cell->setDetailText(aurore::getStr("playguard/history/shown_count", history_flow::filter_label(this->filter),
                                             (int)this->shown.size()));
+
+    // Nothing recorded yet: nothing to say, to filter nor to export.
+    const bool any = !this->all.empty();
+    ui::set_visible_all({ { note.getView(), any }, { filter_cell.getView(), any }, { export_cell.getView(), any } });
 
     // The slots are reused in place: one of them has the focus when this runs
     // after a change, and Aurore would keep a pointer to a deleted cell.

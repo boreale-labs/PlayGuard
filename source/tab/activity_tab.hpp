@@ -2,15 +2,14 @@
 // figures (today, the last seven days with their bars, all time) from the
 // console's play data, the four games most played over the period as cards
 // with their week as a sparkline (A: the game's own screen). Under them the
-// chart, the summary over the chosen period (util/activity_summary.hpp), the
-// way to every game of the period (activity/games_activity: a list or
-// covers) and when the week was played. The export / share chip writes to
+// ways in: every game of the period (activity/games_activity: a list or
+// covers), the days and the figures over the period, and when the week was
+// played (activity/play_detail_screens). The export / share chip writes to
 // the SD card (CSV, JSON, XLSX or PDF) or shows the week as a QR code. Read-only, so also in read-only
 // mode. The data comes from play_data (read off the main thread, shared with
 // Today, and kept on the SD card for the next run): what is known
 // shows at once, and is read again in the background when over a minute old,
-// without a spinner; Ⓧ reads it again with one. The chart marks each day's
-// current limit (every account only). It starts on the account shown last,
+// without a spinner; Ⓧ reads it again with one. It starts on the account shown last,
 // or one chosen under "Account by default" (config's activity_account). A
 // user account new to PlayGuard is flagged under the account filter
 // (action/outside_watch). "Who plays the homebrews" gives each homebrew to an
@@ -29,8 +28,6 @@
 #include "tab/tab_base.hpp"
 #include "util/activity_summary.hpp"
 #include "util/pctl_ops_c.hpp"
-#include "view/play_days.hpp"
-#include "view/play_hours.hpp"
 #include "view/waiting_image.hpp"
 
 class ActivityTab : public TabBase
@@ -89,7 +86,7 @@ class ActivityTab : public TabBase
     static std::shared_ptr<const PlayStats> shown_data();
     // The screen again from the data at hand (a read arrived, a choice changed).
     void rebuild();
-    // The console's play-timer state for the chart's limit line: read when
+    // The console's play-timer state, for today's limit: read when
     // the tab is made (each time the sidebar reaches it, so after a change on
     // another screen), on Ⓧ and once a minute, not at every rebuild (a pctl
     // session and about ten requests on the UI thread).
@@ -98,15 +95,9 @@ class ActivityTab : public TabBase
     // Reads the data again. `shown`: with the spinner, even over a list (Ⓧ);
     // otherwise only when there is nothing to show yet.
     void fetch(bool shown);
-    // rebuild()'s sections: the totals and the chart, and the line under All
-    // games.
-    void show_totals(const PlayStats& s, const PlayAccount* who);
+    // rebuild()'s line under the ways in: why there is nothing, or what could
+    // not be read.
     void show_status(const PlayStats& s, bool none_played);
-    // The summary over the period.
-    void show_summary(const std::shared_ptr<const PlayStats>& data);
-    // When the last 7 days were played: the hours, the sessions (whatever
-    // the period).
-    void show_hours(const std::shared_ptr<const PlayStats>& data);
     void export_to_sd() const;
     void choose_period();
     void build_cards();
@@ -125,22 +116,11 @@ class ActivityTab : public TabBase
     bool pt_read = false;
     std::chrono::steady_clock::time_point pt_at;
 
-    AURORE_BIND(PlayDaysView,     days,        "ac_days");
     AURORE_BIND(aurore::DetailCell, account_default, "ac_account_default");
     AURORE_BIND(aurore::Label,      new_account, "ac_new_account");
-    AURORE_BIND(aurore::DetailCell, per_day,     "ac_per_day");
-    AURORE_BIND(aurore::DetailCell, top,         "ac_top");
-    AURORE_BIND(aurore::DetailCell, days_played, "ac_days_played");
-    AURORE_BIND(aurore::DetailCell, busiest,     "ac_busiest");
-    AURORE_BIND(aurore::DetailCell, session,     "ac_session");
-    AURORE_BIND(aurore::Header,     hours_header, "ac_hours_header");
-    AURORE_BIND(PlayHoursView,    hours,       "ac_hours");
-    AURORE_BIND(aurore::Label,      hours_legend, "ac_hours_legend");
-    AURORE_BIND(aurore::DetailCell, sessions,    "ac_sessions");
-    AURORE_BIND(aurore::DetailCell, longest,     "ac_longest");
-    AURORE_BIND(aurore::DetailCell, busy_hours,  "ac_busy_hours");
-    AURORE_BIND(aurore::DetailCell, late,        "ac_late");
     AURORE_BIND(aurore::DetailCell, games,       "ac_games");
+    AURORE_BIND(aurore::DetailCell, summary,     "ac_summary");
+    AURORE_BIND(aurore::DetailCell, hours,       "ac_hours");
     AURORE_BIND(aurore::DetailCell, homebrews,   "ac_homebrews");
     AURORE_BIND(aurore::Box,        progress,    "ac_progress");
     AURORE_BIND(aurore::Label,      capped,      "ac_capped");

@@ -102,7 +102,9 @@ ExtraPlan plan_extra(uint16_t base, uint16_t extra, bool again, uint16_t recorde
 bool can_stop_today(const PtState& pt, int weekday, bool read_only)
 {
     if (read_only || weekday < 0 || weekday > 6) return false;
-    return pt.fw_supported && pt.valid && pt.day_min[weekday] != 0;
+    if (!pt.fw_supported || !pt.valid || pt.day_min[weekday] == 0) return false;
+    // Nothing left to stop: the console already holds today's games.
+    return pt.alarm_only || ring_state(pt, weekday, false).kind != RingState::TIME_UP;
 }
 
 ExtraPlan plan_stop(uint16_t base, bool again, uint16_t recorded_base)

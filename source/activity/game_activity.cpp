@@ -54,8 +54,8 @@ void GameActivity::onContentAvailable()
         total->setDetailText(g.totals_ok ? ui::fmt_duration(g.total_s) : na);
     this->show_months();
     launches->setDetailText(g.totals_ok ? std::to_string(g.launches) : na);
-    first->setDetailText(g.totals_ok && g.first_played ? ui::time_text(g.first_played) : "—");
-    last->setDetailText(g.totals_ok && g.last_played ? ui::time_text(g.last_played) : "—");
+    first->setDetailText(g.totals_ok && g.first_played ? ui::when_text(g.first_played) : "—");
+    last->setDetailText(g.totals_ok && g.last_played ? ui::when_text(g.last_played) : "—");
     sessions->setDetailText(ui::opens());
     sessions->registerClickAction([this](aurore::View*) {
         klog::debug("game", "tap: sessions");

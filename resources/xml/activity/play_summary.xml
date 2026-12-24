@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Activity › Summary: the last seven days as bars and the figures over the
+     period, which is chosen here too. Filled by
+     source/activity/play_detail_screens.cpp. -->
+
+<aurore:AppletFrame
+    iconInterpolation="linear">
+
+    <ScrollView
+        title="@i18n/playguard/activity/section_summary"
+        icon="@res/img/app_icon.png"
+        width="auto"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        grow="1.0">
+
+        <aurore:Box
+            width="auto"
+            height="auto"
+            axis="column"
+            alignItems="stretch"
+            paddingTop="@style/aurore/sidebar/padding_top"
+            paddingRight="@style/aurore/sidebar/padding_right"
+            paddingBottom="@style/aurore/sidebar/padding_bottom"
+            paddingLeft="@style/aurore/sidebar/padding_left">
+
+            <PlayDaysView id="ps_days" width="auto" height="auto" marginBottom="20"/>
+            <aurore:DetailCell id="ps_period" title="@i18n/playguard/activity/period"/>
+            <aurore:DetailCell id="ps_per_day" title="@i18n/playguard/activity/summary/per_day"/>
+            <aurore:DetailCell id="ps_top" title="@i18n/playguard/activity/summary/top"/>
+            <aurore:DetailCell id="ps_days_played" title="@i18n/playguard/activity/summary/days_played"/>
+            <aurore:DetailCell id="ps_busiest" title="@i18n/playguard/activity/summary/busiest"/>
+            <aurore:DetailCell id="ps_session" title="@i18n/playguard/activity/summary/session"/>
+            <aurore:Label id="ps_none" text="" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
+
+        </aurore:Box>
+
+    </ScrollView>
+
+</aurore:AppletFrame>

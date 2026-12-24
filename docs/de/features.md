@@ -222,9 +222,11 @@ Zeit pro Spiel **heute**, in den **letzten 7 Tagen** und **insgesamt**, aus dem 
 ### Oben
 
 - Die Benutzer als Chips, der Zeitraum und *Exportieren*.
-- Heute, die letzten 7 Tage und insgesamt als Zahlen. Unter den letzten 7 Tagen der Vergleich mit den 7 davor, pro Tag: ▲ *+20 min/Tag ggü. Vorwoche* in Bernstein, ▼ weniger in Petrol, *wie in der Vorwoche* bei höchstens 5 Minuten Unterschied.
-- Die vier meistgespielten Spiele als Karten (Ⓐ öffnet eines); über die letzten 7 Tage sagt das Spiel, das am meisten mehr gespielt wurde als in der Woche davor, um wie viel, ab einer halben Stunde (▲ *+2 h ggü. Vorwoche*).
+- Heute, die letzten 7 Tage und insgesamt als Zahlen. Unter den letzten 7 Tagen der Vergleich mit den 7 davor, pro Tag: ▲ *20 min mehr pro Tag als letzte Woche* in Bernstein, ▼ weniger in Petrol, *wie in der Vorwoche* bei höchstens 5 Minuten Unterschied.
+- Die vier meistgespielten Spiele als Karten (Ⓐ öffnet eines); über die letzten 7 Tage sagt das Spiel, das am meisten mehr gespielt wurde als in der Woche davor, um wie viel, ab einer halben Stunde (▲ *2 h mehr als letzte Woche*).
 - Im Zeitraum nichts gespielt: Eine Karte sagt das, mit *Gesamt ansehen*, wenn es etwas zu sehen gibt.
+
+Darunter öffnen zwei Zeilen je einen eigenen Bildschirm: *Übersicht* und *Spielzeiten, letzte 7 Tage*.
 
 ### Diagramme und Zusammenfassung
 
@@ -638,7 +640,7 @@ Eine Einstellung, die eine Funktion prägt, steht bei ihr: Zusatzzeit in *Spielz
 *Hilfe & Diagnose ›*, ein eigener Bildschirm:
 
 - **Bericht senden…** (siehe [Einen Fehler melden](troubleshooting.md#einen-fehler-melden)); die Hilfe dazu (**ZL**) sagt, was gesendet wird.
-- **Erste Schritte** öffnet die Anleitung erneut (mit einem Schritt *Smart-Geräte-App trennen*, solange sie verknüpft ist, einem Schritt *Alarm „Zeit ist um“ wieder einschalten*, solange er aus ist, einem Schritt *PlayGuard schützen*, sobald eine Geheimzahl festgelegt ist — die Wahl *PlayGuard mit der Geheimzahl schützen* —, und einem Schalter, damit sie beim Start nicht mehr erscheint). Unter *Schließen* zeigt *PlayGuard unterstützen* die QR-Codes zur Unterstützung.
+- **Erste Schritte** öffnet die Anleitung erneut (mit einem Schritt *Smart-Geräte-App trennen*, solange sie verknüpft ist, einem Schritt *Alarm „Zeit ist um“ wieder einschalten*, solange er aus ist, einem Schritt *PlayGuard schützen*, sobald eine Geheimzahl festgelegt ist — die Wahl *PlayGuard mit der Geheimzahl schützen* —, und einem Schalter, damit sie beim Start nicht mehr erscheint).
 - **Diagnosebericht exportieren** auf die SD-Karte.
 - **GitHub-Konto**, mit dem ein Bericht gesendet wird: gezeigt, sobald Sie angemeldet sind, oder im Entwicklermodus. Eine Anmeldung gilt für alle Boréale-Apps der Konsole, und wer sich in einer abmeldet, meldet sich in allen ab.
 

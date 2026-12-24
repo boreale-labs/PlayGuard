@@ -17,6 +17,7 @@ class GameTile : public aurore::Box
     // Its width, margins included: the grid fits as many a row as its width
     // takes.
     static constexpr float WIDTH = 176;
+    static constexpr float MARGIN = 8;   // around it
 
     GameTile();
 

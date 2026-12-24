@@ -6,6 +6,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -29,5 +30,9 @@ void choose(int index);
 
 std::string              label(const PlayAccount* account);   // "All accounts", or its name
 std::vector<std::string> keys();                              // in play_data::accounts() order
+
+// Asks which period the Activity screens show (config's activity_period,
+// remembered for the next run); `done` once another one is chosen.
+void pick_period(std::function<void()> done);
 
 }   // namespace shown_account

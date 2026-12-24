@@ -222,15 +222,16 @@ Temps passé sur chaque jeu **aujourd'hui**, sur les **7 derniers jours** et **d
 ### En haut
 
 - Les comptes en puces, la période et *Exporter*.
-- Aujourd'hui, les 7 derniers jours et depuis toujours en chiffres. Sous les 7 derniers jours, la comparaison avec les 7 d'avant, par jour : ▲ *+20 min/jour vs semaine d'avant* en orange, ▼ de moins en sarcelle, *comme la semaine d'avant* à 5 minutes près.
-- Les quatre jeux les plus joués en cartes (Ⓐ en ouvre un) ; sur les 7 derniers jours, celui qui a le plus augmenté par rapport à la semaine d'avant le dit, dès une demi-heure (▲ *+2 h vs semaine d'avant*).
+- Aujourd'hui, les 7 derniers jours et depuis toujours en chiffres. Sous les 7 derniers jours, la comparaison avec les 7 d'avant, par jour : ▲ *20 min de plus par jour que la semaine d'avant* en orange, ▼ de moins en sarcelle, *comme la semaine d'avant* à 5 minutes près.
+- Les quatre jeux les plus joués en cartes (Ⓐ en ouvre un) ; sur les 7 derniers jours, celui qui a le plus augmenté par rapport à la semaine d'avant le dit, dès une demi-heure (▲ *2 h de plus que la semaine d'avant*).
 - Rien de joué sur la période : une carte le dit, avec *Voir depuis toujours* quand il y a quelque chose à voir.
 
-### Graphiques et résumé
+Puis une ligne pour chacune des suites, sur son propre écran : *Tous les jeux*, *Résumé*, *Heures de jeu, 7 derniers jours*.
 
-- **Un graphique des sept derniers jours** (aujourd'hui à droite, une légende dessous), avec la limite de cette semaine pour chaque jour en trait et le temps au-delà en orange, marqué ! ; totaux du jour, de la semaine et depuis toujours.
-- **Un résumé** sur la période choisie (aujourd'hui, les 7 derniers jours, les **30 derniers jours** ou depuis toujours), pour le compte affiché : moyenne par jour, le jeu le plus joué, les jours joués et le plus chargé (7 derniers jours), la session moyenne (depuis toujours).
-- **Heures de jeu, 7 derniers jours** : un carré par heure de chaque jour, à partir du jour où la semaine commence (*Préférences › Langue et calendrier* ; lundi par défaut dans une grande partie de l'Europe), plus il est vif plus on a joué (tous les jeux, le compte affiché) ; puis les sessions (le jeu entrecoupé de pauses de moins de 5 minutes compte pour une session, changement de jeu compris) et leur durée moyenne, la plus longue et son jour, les deux heures d'affilée les plus jouées, et le temps joué entre 21:00 et 06:00.
+### Résumé et heures de jeu
+
+- ***Résumé*** s'ouvre sur **un graphique des sept derniers jours** (aujourd'hui à droite, une légende dessous), avec la limite de cette semaine pour chaque jour en trait et le temps au-delà en orange, marqué !. Dessous, les chiffres sur la période choisie, que l'on peut y changer (aujourd'hui, les 7 derniers jours, les **30 derniers jours** ou depuis toujours), pour le compte affiché : moyenne par jour, le jeu le plus joué, les jours joués et le plus chargé (7 derniers jours), la session moyenne (depuis toujours).
+- ***Heures de jeu, 7 derniers jours*** : un carré par heure de chaque jour, à partir du jour où la semaine commence (*Préférences › Langue et calendrier* ; lundi par défaut dans une grande partie de l'Europe), plus il est vif plus on a joué (tous les jeux, le compte affiché) ; puis les sessions (le jeu entrecoupé de pauses de moins de 5 minutes compte pour une session, changement de jeu compris) et leur durée moyenne, la plus longue et son jour, les deux heures d'affilée les plus jouées, et le temps joué entre 21:00 et 06:00.
 
 ### Tous les jeux et la page d'un jeu
 
@@ -638,7 +639,7 @@ Un réglage qui ne concerne qu'une fonction est à côté d'elle : le temps en p
 *Aide et diagnostic ›*, un écran à part :
 
 - **Envoyer un rapport…** (voir [Signaler un bug](troubleshooting.md#signaler-un-bug)) ; son aide (**ZL**) dit ce qui part.
-- **Premiers pas** rouvre le guide (avec une étape *Dissocier l'application mobile* tant qu'elle est associée, une étape *Réactiver l'alarme « temps écoulé »* tant qu'elle est désactivée, une étape *Protéger PlayGuard* une fois le code PIN défini — le choix *Protéger PlayGuard par le code PIN* —, et un interrupteur pour qu'il ne s'ouvre plus au lancement). Sous *Fermer*, *Soutenir PlayGuard* affiche les QR codes de soutien.
+- **Premiers pas** rouvre le guide (avec une étape *Dissocier l'application mobile* tant qu'elle est associée, une étape *Réactiver l'alarme « temps écoulé »* tant qu'elle est désactivée, une étape *Protéger PlayGuard* une fois le code PIN défini — le choix *Protéger PlayGuard par le code PIN* —, et un interrupteur pour qu'il ne s'ouvre plus au lancement).
 - **Exporter un rapport de diagnostic** sur la carte SD.
 - **Compte GitHub**, celui avec lequel un rapport part : affiché une fois connecté, ou en mode développeur. Une seule connexion sert à toutes les apps Boréale de la console, et se déconnecter dans l'une déconnecte partout.
 

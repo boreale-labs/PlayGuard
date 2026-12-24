@@ -259,6 +259,22 @@ def walk_connections():
         press("Up")
 
 
+def walk_activity():
+    """Activity's Summary and Hours played; from Today on the rail, and back to it."""
+    press("Down")
+    press("Right")                      # the accounts' chips
+    for _ in range(4):                  # two rows of games, All games, Summary
+        press("Down")
+    for _ in range(2):
+        press("Return")
+        time.sleep(TAB_WAIT_S)
+        press("Escape")
+        press("Down")
+    subprocess.run(["xdotool", "key", "--delay", "60"] + ["Up"] * 10, check=False)   # the chips
+    press("Left")
+    press("Up")
+
+
 def walk_shore():
     """The places of the "horizon" main screen, its settings, then its child screen."""
     press("r")                      # the week
@@ -353,6 +369,7 @@ def run(out, lang, size, look=None):
         else:
             walk_prefs()
             walk_timer()
+            walk_activity()
             walk_protection()
             walk_connections()
             walk_tabs(lang, size, log)
@@ -382,6 +399,9 @@ def run(out, lang, size, look=None):
         for logged_line in ("broker's settings opened", "Lantern server: screen opened"):
             if logged_line not in journal:
                 sys.exit(f"{lang} {size}: no '{logged_line}' in the journal (see {data}/logs)")
+        for screen in ("summary", "hours"):
+            if f"activity screen '{screen}' opened" not in journal:
+                sys.exit(f"{lang} {size}: Activity's screen '{screen}' was not opened (see {data}/logs)")
         for screen in ("bedtime", "extra", "advanced"):
             if f"play timer: screen '{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Play timer's screen '{screen}' was not opened (see {data}/logs)")

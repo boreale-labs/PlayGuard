@@ -2,6 +2,7 @@
 #include "action/shown_account.hpp"
 
 #include <aurore.hpp>
+#include <format>
 
 #include "ui/play_ui.hpp"
 #include "util/activity_summary.hpp"
@@ -73,6 +74,25 @@ std::vector<std::string> keys()
     std::vector<std::string> all;
     for (const auto& account : play_data::accounts()) all.push_back(play_data::key_of(&account));
     return all;
+}
+
+void pick_period(std::function<void()> done)
+{
+    std::vector<std::string> labels;
+    const int now = config::get().activity_period;
+    int selected = 0;
+    for (int i = 0; i < activity_summary::PERIOD_COUNT; i++) {
+        labels.push_back(aurore::getStr(std::format("playguard/activity/periods/{}", activity_summary::PERIODS[i])));
+        if (activity_summary::PERIODS[i] == now) selected = i;
+    }
+    ui::pick("playguard/activity/period"_i18n, labels, selected, [now, done](int index) {
+        const int chosen = activity_summary::PERIODS[index];
+        if (chosen == now) return;
+        klog::info("tab", "activity: period {} -> {}", now, chosen);
+        config::get().activity_period = chosen;
+        ui::save_config();
+        done();
+    });
 }
 
 }   // namespace shown_account

@@ -81,5 +81,7 @@ std::vector<std::string> log_lines();
 // The diagnostic report's lines on the link: never the password, the
 // broker's address or the user name.
 std::string report_section();
+// After it, what the agent's watchdog wrote on the SD card. Any thread.
+std::string report_watchdog();
 
 }   // namespace sync_flow

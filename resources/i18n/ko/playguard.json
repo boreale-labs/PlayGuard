@@ -151,7 +151,6 @@
         "open": "시작하기",
         "headline": "세 단계만 거치면 본체가 보호됩니다. 단계를 선택하고 A를 누르면 진행합니다.",
         "all_done": "준비 완료: 본체가 보호되고 있습니다. 언제든지 도움말 및 정보 › 도움말 및 진단에서 이 화면으로 돌아올 수 있습니다.",
-        "section_steps": "단계",
         "step_pin": "1. 자녀 보호 기능 PIN 설정",
         "step_limit": "2. 하루 플레이 시간 제한 선택",
         "step_clock": "3. 네트워크 시계 확인",
@@ -317,7 +316,6 @@
         "save_err": "주간 제한을 저장하지 못했습니다"
     },
     "activity": {
-        "section_totals": "플레이 시간",
         "account_all": "모든 사용자",
         "account_default": "처음 표시할 계정",
         "account_last": "마지막으로 본 계정",
@@ -600,7 +598,6 @@
         "dns_note": "이 본체에서는 Atmosphère의 DNS 리디렉션(atmosphere/hosts)이 닌텐도 시간 서버를 차단하므로 네트워크 시계가 스스로 맞춰지지 않습니다."
     },
     "pairing": {
-        "section": "Nintendo 자녀 보호 기능 앱",
         "tile": "자녀 보호 기능 앱",
         "active": "스마트폰과 연동됨",
         "updated": "마지막 동기화",
@@ -1325,7 +1322,7 @@
         "notices_reminders": "알림: 백업, 본체의 두 번째 시스템, 소프트웨어 차단"
     },
     "backup": {
-        "saved": "설정을 백업했습니다: {}",
+        "saved": "설정을 백업했습니다",
         "save_err": "설정을 백업할 수 없습니다",
         "unreadable_console": "설정을 읽을 수 없습니다",
         "none": "SD 카드에 아직 백업이 없습니다.",
@@ -1469,7 +1466,7 @@
     "history": {
         "title": "변경 기록",
         "none": "아직 기록이 없습니다. PlayGuard가 본체에서 변경한 모든 내용(제한, 제한 레벨, PIN, 일시 해제…)이 여기에 표시됩니다.",
-        "note": "최근 변경 {}건이 SD 카드의 {}에 보관됩니다. 변경 내용에서 A를 누르면 자세히 보고, 가능하면 이전 값으로 되돌릴 수 있습니다.",
+        "note": "최근 변경 {}건입니다. 변경 내용에서 A를 누르면 자세히 보고, 가능하면 이전 값으로 되돌릴 수 있습니다.",
         "custom_value": "연령 {}, 게시 제한: {}, 커뮤니케이션 제한: {}",
         "title_change": "{}: {} → {}",
         "title_day_change": "{} ({}): {} → {}",
@@ -1678,6 +1675,7 @@
         "state_incomplete": "설정 미완료: {}",
         "problem_host": "브로커 주소 없음",
         "problem_user": "사용자 이름 없음",
+        "problem_console": "본체 식별자 없음",
         "status_counts": "전송: {}. 명령: {}, 거부: {}. 대기: {}.",
         "status_last": "마지막 명령: {}",
         "status_error": "마지막 오류: {}",
@@ -2018,10 +2016,10 @@
             "card_total": "오늘 · 총 {}",
             "empty_note": "이 본체에서 플레이한 게임이 계정별로 여기에 표시됩니다.",
             "see_all": "전체 기간 보기",
-            "trend_up": "지난주 대비 하루 +{}",
-            "trend_down": "지난주 대비 하루 -{}",
+            "trend_up": "지난주보다 하루 {} 많음",
+            "trend_down": "지난주보다 하루 {} 적음",
             "trend_same": "지난주와 비슷",
-            "grew": "지난주 대비 +{}"
+            "grew": "지난주보다 {} 많음"
         },
         "restrictions": {
             "choose": "이 단계 선택",

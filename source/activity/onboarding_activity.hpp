@@ -39,5 +39,4 @@ class OnboardingActivity : public aurore::Activity
     AURORE_BIND(aurore::Label,      storage_note, "ob_storage_note");
     AURORE_BIND(aurore::BooleanCell, at_start, "ob_at_start");
     AURORE_BIND(aurore::DetailCell, close,    "ob_close");
-    AURORE_BIND(aurore::DetailCell, support,  "ob_support");
 };

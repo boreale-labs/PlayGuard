@@ -320,7 +320,7 @@ void save_now()
     std::string err;
     const std::string path = save_snapshot(&err);
     if (path.empty()) ui::error("playguard/backup/save_err"_i18n, err);
-    else ui::notify(aurore::getStr("playguard/backup/saved", path));
+    else ui::notify("playguard/backup/saved"_i18n);
 }
 
 void choose_and_restore(std::function<void()> refresh)
@@ -359,7 +359,7 @@ void backup_then(std::function<void()> next)
     const std::string path = save_snapshot(&err);
     if (!path.empty()) {
         aurore::Logger::debug("backup: saved before a delete, going on");
-        ui::notify(aurore::getStr("playguard/backup/saved", path));
+        ui::notify("playguard/backup/saved"_i18n);
         next();
         return;
     }

@@ -222,15 +222,17 @@ Tempo por jogo **hoje**, nos **últimos 7 dias** e **no total**, a partir do pr�
 ### No topo
 
 - As contas em botões, o período e *Exportar*.
-- Hoje, os últimos 7 dias e desde sempre em números. Por baixo dos últimos 7 dias, a comparação, por dia, com os 7 anteriores: ▲ *+20 min/dia vs semana anterior* a âmbar, ▼ menos a verde-azulado, *como na semana anterior* com uma diferença de até 5 minutos.
-- Os quatro jogos mais jogados em cartões (Ⓐ abre um); nos últimos 7 dias, aquele cujo tempo mais aumentou em relação à semana anterior diz em quanto, a partir de meia hora (▲ *+2 h vs semana anterior*).
+- Hoje, os últimos 7 dias e desde sempre em números. Por baixo dos últimos 7 dias, a comparação, por dia, com os 7 anteriores: ▲ *20 min a mais por dia que na semana anterior* a âmbar, ▼ menos a verde-azulado, *como na semana anterior* com uma diferença de até 5 minutos.
+- Os quatro jogos mais jogados em cartões (Ⓐ abre um); nos últimos 7 dias, aquele cujo tempo mais aumentou em relação à semana anterior diz em quanto, a partir de meia hora (▲ *2 h a mais que na semana anterior*).
 - Nada jogado no período: um cartão di-lo, com *Ver desde sempre* quando há alguma coisa para ver.
+
+Por baixo, duas linhas abrem cada uma o seu próprio ecrã: *Resumo* e *Horas de jogo, últimos 7 dias*.
 
 ### Gráficos e resumo
 
 - **Um gráfico dos últimos sete dias** (hoje à direita, uma legenda por baixo), com o limite desta semana para cada dia como uma linha e o tempo acima dele a âmbar, marcado com !; totais de hoje, da semana e de sempre.
 - **Um resumo** do período escolhido (hoje, os últimos 7 dias, os **últimos 30 dias** ou desde sempre), para a conta mostrada: média por dia, o jogo mais jogado, os dias com jogo e o mais cheio (últimos 7 dias), a sessão média (desde sempre).
-- **Horas de jogo, últimos 7 dias**: um quadrado para cada hora de cada dia, a partir do dia em que a semana começa (*Preferências › Idioma e calendário*; segunda-feira por predefinição na maior parte da Europa),, mais intenso quanto mais se jogou (todos os jogos, a conta mostrada); depois as sessões (jogar com pausas de menos de 5 minutos conta como uma só sessão, mesmo mudando de jogo) e a sua duração média, a mais longa e o seu dia, as duas horas seguidas com mais jogo, e o tempo jogado entre as 21:00 e as 06:00.
+- **Horas de jogo, últimos 7 dias**: um quadrado para cada hora de cada dia, a partir do dia em que a semana começa (*Preferências › Idioma e calendário*; segunda-feira por predefinição na maior parte da Europa), mais intenso quanto mais se jogou (todos os jogos, a conta mostrada); depois as sessões (jogar com pausas de menos de 5 minutos conta como uma só sessão, mesmo mudando de jogo) e a sua duração média, a mais longa e o seu dia, as duas horas seguidas com mais jogo, e o tempo jogado entre as 21:00 e as 06:00.
 
 ### Todos os jogos e a página de um jogo
 
@@ -638,7 +640,7 @@ Uma definição que só diz respeito a uma funcionalidade fica junto dela: o tem
 *Ajuda e diagnóstico ›*, um ecrã próprio:
 
 - **Enviar um relatório…** (veja [Comunicar um erro](troubleshooting.md#comunicar-um-erro)); a sua ajuda (**ZL**) diz o que é enviado.
-- **Primeiros passos** abre de novo o guia (com um passo *Desvincular a aplicação móvel* enquanto está associada, um passo *Reativar o alarme "Tempo esgotado"* enquanto está desativado, um passo *Proteger o PlayGuard* depois de definido um PIN — a escolha *Proteger o PlayGuard com o PIN* —, e um interruptor para deixar de aparecer ao arrancar). Por baixo de *Fechar*, *Apoiar o PlayGuard* mostra os códigos QR de apoio.
+- **Primeiros passos** abre de novo o guia (com um passo *Desvincular a aplicação móvel* enquanto está associada, um passo *Reativar o alarme "Tempo esgotado"* enquanto está desativado, um passo *Proteger o PlayGuard* depois de definido um PIN — a escolha *Proteger o PlayGuard com o PIN* —, e um interruptor para deixar de aparecer ao arrancar).
 - **Exportar relatório de diagnóstico** para o cartão SD.
 - **Conta GitHub**, aquela com que um relatório é enviado: aparece depois de iniciar sessão, ou no modo de programador. Um único início de sessão serve para todas as aplicações Boréale da consola, e terminar a sessão numa termina-a em todas.
 

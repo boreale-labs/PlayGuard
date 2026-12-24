@@ -222,9 +222,11 @@ Tiempo por juego **hoy**, en los **últimos 7 días** y **en total**, a partir d
 ### Arriba
 
 - Las cuentas como chips, el periodo y *Exportar*.
-- Hoy, los últimos 7 días y desde siempre como cifras. Bajo los últimos 7 días, la comparación con los 7 anteriores, por día: ▲ *+20 min/día vs. semana anterior* en ámbar, ▼ menos en turquesa, *como la semana anterior* con un margen de 5 minutos.
-- Los cuatro juegos más jugados como tarjetas (Ⓐ abre uno); en los últimos 7 días, el que más ha aumentado respecto a la semana anterior indica cuánto, a partir de media hora (▲ *+2 h vs. semana anterior*).
+- Hoy, los últimos 7 días y desde siempre como cifras. Bajo los últimos 7 días, la comparación con los 7 anteriores, por día: ▲ *20 min más al día que la semana anterior* en ámbar, ▼ menos en turquesa, *como la semana anterior* con un margen de 5 minutos.
+- Los cuatro juegos más jugados como tarjetas (Ⓐ abre uno); en los últimos 7 días, el que más ha aumentado respecto a la semana anterior indica cuánto, a partir de media hora (▲ *2 h más que la semana anterior*).
 - Si no se ha jugado nada en el periodo, una tarjeta lo indica, con *Ver desde siempre* cuando hay algo que ver.
+
+Debajo, dos líneas abren cada una su propia pantalla: *Resumen* y *Horas de juego, últimos 7 días*.
 
 ### Gráficos y resumen
 
@@ -638,7 +640,7 @@ Un ajuste que afecta a una sola función está junto a ella: el tiempo extra en 
 *Ayuda y diagnóstico ›*, una pantalla propia:
 
 - **Enviar un informe…** (ver [Informar de un error](troubleshooting.md#informar-de-un-error)); su ayuda (**ZL**) dice qué se envía.
-- **Primeros pasos** vuelve a abrir la guía (con un paso *Desvincular la app para móvil* mientras está vinculada, un paso *Reactivar la alarma de «Se acabó el tiempo»* mientras está desactivada, un paso *Proteger PlayGuard* una vez definido un PIN, que es la opción *Proteger PlayGuard con el PIN*, y un interruptor para que deje de aparecer al iniciar). Bajo *Cerrar*, *Apoyar PlayGuard* muestra los códigos QR para apoyar el proyecto.
+- **Primeros pasos** vuelve a abrir la guía (con un paso *Desvincular la app para móvil* mientras está vinculada, un paso *Reactivar la alarma de «Se acabó el tiempo»* mientras está desactivada, un paso *Proteger PlayGuard* una vez definido un PIN, que es la opción *Proteger PlayGuard con el PIN*, y un interruptor para que deje de aparecer al iniciar).
 - **Exportar un informe de diagnóstico** en la tarjeta SD.
 - **Cuenta de GitHub**, con la que se envía un informe: aparece una vez iniciada la sesión, o en modo desarrollador. Un solo inicio de sesión sirve para todas las aplicaciones Boréale de la consola, y cerrarla en una la cierra en todas.
 

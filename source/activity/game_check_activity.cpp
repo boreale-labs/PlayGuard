@@ -133,7 +133,6 @@ void GameCheckActivity::build_group(GameCategory category)
     cadran::List::section(group.title);
     group.note->setFontSize(15.5f);
     group.note->setThemeColor("textColor", "cadran/text3");
-    group.note->setMarginLeft(8);
     // The games to install again: their list kept on the SD card, then
     // all of them removed at once (an installer counts them as installed
     // until then). Side by side, above the games, in reach however long
@@ -193,7 +192,7 @@ void GameCheckActivity::build_group(GameCategory category)
         group.box->addView(group.verify_all);
     }
     group.list = new cadran::Card();
-    group.list->setAlignItems(this->grid ? aurore::AlignItems::CENTER : aurore::AlignItems::STRETCH);
+    group.list->setAlignItems(this->grid ? aurore::AlignItems::FLEX_START : aurore::AlignItems::STRETCH);
     card_look(group.list, this->grid);
     group.box->addView(group.list);
     list->addView(group.box);
@@ -670,6 +669,7 @@ void GameCheckActivity::show_tiles(Group& group, size_t count)
         if (!row || (int)row->getChildren().size() >= COLUMNS) {
             row = new aurore::Box(aurore::Axis::ROW);
             row->setWidth(COLUMNS * GameTile::WIDTH);
+            row->setMarginLeft(-GameTile::MARGIN);   // the covers under their section's title
             group.list->addView(row);
         }
         auto* tile = new IssueTile();
@@ -734,7 +734,7 @@ void GameCheckActivity::switch_view()
             if (!group.list) continue;
             group.list->clearViews();
             group.tiles.clear();
-            group.list->setAlignItems(this->grid ? aurore::AlignItems::CENTER : aurore::AlignItems::STRETCH);
+            group.list->setAlignItems(this->grid ? aurore::AlignItems::FLEX_START : aurore::AlignItems::STRETCH);
             card_look(group.list, this->grid);
         }
         this->show();

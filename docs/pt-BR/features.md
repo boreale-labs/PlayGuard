@@ -222,9 +222,11 @@ Tempo por jogo **hoje**, nos **últimos 7 dias** e **desde sempre**, do próprio
 ### No topo
 
 - As contas em botões, o período e *Exportar*.
-- Hoje, os últimos 7 dias e desde sempre em números. Abaixo dos últimos 7 dias, a comparação, por dia, com os 7 anteriores: ▲ *+20 min/dia vs semana anterior* em âmbar, ▼ menos em verde-azulado, *como na semana anterior* com até 5 minutos de diferença.
-- Os quatro jogos mais jogados em cartões (Ⓐ abre um); nos últimos 7 dias, aquele cujo tempo mais aumentou em relação à semana anterior diz quanto, a partir de meia hora (▲ *+2 h vs semana anterior*).
+- Hoje, os últimos 7 dias e desde sempre em números. Abaixo dos últimos 7 dias, a comparação, por dia, com os 7 anteriores: ▲ *20 min a mais por dia que na semana anterior* em âmbar, ▼ menos em verde-azulado, *como na semana anterior* com até 5 minutos de diferença.
+- Os quatro jogos mais jogados em cartões (Ⓐ abre um); nos últimos 7 dias, aquele cujo tempo mais aumentou em relação à semana anterior diz quanto, a partir de meia hora (▲ *2 h a mais que na semana anterior*).
 - Nada jogado no período: um cartão avisa, com *Ver desde sempre* quando há algo para ver.
+
+Abaixo, duas linhas abrem cada uma a sua própria tela: *Resumo* e *Horas de jogo, últimos 7 dias*.
 
 ### Gráficos e resumo
 
@@ -638,7 +640,7 @@ Uma configuração que molda um recurso fica junto dele: o tempo extra em *Tempo
 *Ajuda e diagnóstico ›*, uma tela própria:
 
 - **Enviar um relatório…** (veja [Relatar um problema](troubleshooting.md#relatar-um-bug)); a ajuda dele (**ZL**) diz o que é enviado.
-- **Primeiros passos** abre o guia de novo (com uma etapa *Desvincular o app do celular* enquanto ele estiver vinculado, uma etapa *Reativar o alarme "Tempo esgotado"* enquanto ele estiver desativado, uma etapa *Proteger o PlayGuard* depois que um PIN for definido — a escolha de *Proteger o PlayGuard com o PIN* —, e uma chave para ele não aparecer mais na abertura). Abaixo de *Fechar*, *Apoiar o PlayGuard* mostra os QR codes de apoio.
+- **Primeiros passos** abre o guia de novo (com uma etapa *Desvincular o app do celular* enquanto ele estiver vinculado, uma etapa *Reativar o alarme "Tempo esgotado"* enquanto ele estiver desativado, uma etapa *Proteger o PlayGuard* depois que um PIN for definido — a escolha de *Proteger o PlayGuard com o PIN* —, e uma chave para ele não aparecer mais na abertura).
 - **Exportar relatório de diagnóstico** para o cartão SD.
 - **Conta do GitHub**, a que envia um relatório: aparece depois que você entra na conta, ou no modo de desenvolvedor. Entrar uma vez vale para todos os apps Boréale do console, e sair em um deles sai em todos.
 

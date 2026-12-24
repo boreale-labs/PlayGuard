@@ -13,6 +13,7 @@
 #include "action/game_icons.hpp"
 #include "action/games_logic.hpp"
 #include "action/play_data.hpp"
+#include "action/shown_account.hpp"
 #include "activity/game_activity.hpp"
 #include "activity/game_check_activity.hpp"
 #include "ui/play_ui.hpp"
@@ -170,19 +171,9 @@ void GamesActivity::switch_view()
 
 void GamesActivity::pick_period()
 {
-    std::vector<std::string> labels;
-    int current = 0;
-    for (int i = 0; i < activity_summary::PERIOD_COUNT; i++) {
-        labels.push_back(period_label(activity_summary::PERIODS[i]));
-        if (activity_summary::PERIODS[i] == this->period) current = i;
-    }
-    ui::pick("playguard/activity/period"_i18n, labels, current, [this](int index) {
-        if (activity_summary::PERIODS[index] == this->period) return;
-        klog::info("games", "period changed: {} -> {}", this->period, activity_summary::PERIODS[index]);
-        this->period = activity_summary::PERIODS[index];
+    shown_account::pick_period([this]() {
+        this->period = config::get().activity_period;   // the Activity tab's too
         this->show_all = false;
-        config::get().activity_period = this->period;   // the Activity tab's too
-        ui::save_config();
         this->set_hints();
         this->rebuild();
     });
@@ -417,7 +408,7 @@ void GamesActivity::show_selected(const GameStat* g)
     const bool total_known = g->totals_ok || activity_summary::imported(*g, activity_summary::AllTime, &this->extra) > 0;
     total->setText(total_known ? ui::fmt_duration(activity_summary::value(*g, activity_summary::AllTime, &this->extra)) : na);
     launches->setText(g->totals_ok ? std::to_string(g->launches) : na);
-    last->setText(g->totals_ok && g->last_played ? ui::time_text(g->last_played) : "—");
+    last->setText(g->totals_ok && g->last_played ? ui::when_text(g->last_played) : "—");
     bool owned = false;
     if (const int tex = game_icons::texture(g->app_id, owned)) {
         // As GameCell: the flag set once the old one is replaced.

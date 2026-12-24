@@ -40,6 +40,7 @@ using Now = std::shared_ptr<const overview::Reading>;
 constexpr float PANEL_TOP = 134, PANEL_WIDE = 372, PANEL_TALL = 380, BETWEEN = 36;
 constexpr float ROW_TOP = 548;
 constexpr float COVER = 46;
+constexpr float HEAD_ROOM_LARGE = 600;
 constexpr size_t GAMES = 4;       // of a day, in the panel
 constexpr size_t PILLS = 3;       // accounts by name in the row, a list for more
 constexpr auto   MAX_AGE = std::chrono::seconds(60);
@@ -130,6 +131,8 @@ void Week::make(scene::Canvas& canvas)
     this->states = new StateRow(this->now, true);
     canvas.put(this->states, shore_parts::STATE_TOP);
     this->head = canvas.headline(scene::Headline::Kind::NAME);
+    // Larger text: the line under it comes down to the last bar's light
+    if (aurore::Label::getFontScale() > 1.05f) this->head->set_room(HEAD_ROOM_LARGE);
 
     // The bars and the day beside them, in a row for the stick to go across
     auto* row   = new Life();
@@ -248,6 +251,18 @@ aurore::Box* Week::line_of(const Played& played, uint32_t most)
         picture->setMarginRight(aurore::dp(14));
         picture->setShrink(0);
         line->addView(picture);
+    } else {   // read later, or gone with its game: the names stay in line
+        auto* well = new aurore::Box(aurore::Axis::ROW);
+        well->setWidth(aurore::dp(COVER));
+        well->setHeight(aurore::dp(COVER));
+        well->setShrink(0);
+        well->setMarginRight(aurore::dp(14));
+        well->setCornerRadius(aurore::dp(10));
+        well->setAlignItems(aurore::AlignItems::CENTER);
+        well->setJustifyContent(aurore::JustifyContent::CENTER);
+        well->setThemeColor("backgroundColor", "cadran/surf2");
+        well->addView(cadran::kit::icon("gamepad", 22, "cadran/text3"));
+        line->addView(well);
     }
     auto* words = new aurore::Box(aurore::Axis::COLUMN);
     words->setGrow(1);

@@ -3,6 +3,7 @@
 #ifdef __SWITCH__
 #include "util/agent_client.hpp"
 
+#include <atomic>
 #include <cstdio>
 #include <cstring>
 #include <switch.h>
@@ -18,7 +19,7 @@ namespace agent_client
 namespace
 {
 Service s_srv;
-bool    s_open = false;
+std::atomic<bool> s_open = false;   // the diagnostic report asks from its own thread
 
 // Atmosphère's sm answers whether a service is registered (command 65100,
 // as libstratosphere's smAtmosphereHasService): asking sm for one that is

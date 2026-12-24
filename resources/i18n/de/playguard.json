@@ -151,7 +151,6 @@
         "open": "Erste Schritte",
         "headline": "Drei Schritte, und die Konsole ist geschützt. Mit A führen Sie einen Schritt aus.",
         "all_done": "Fertig: Die Konsole ist geschützt. Über Hilfe und Info › Hilfe & Diagnose können Sie jederzeit hierher zurückkehren.",
-        "section_steps": "Schritte",
         "step_pin": "1. Geheimzahl für die Altersbeschränkungen festlegen",
         "step_limit": "2. Tägliches Spielzeitlimit wählen",
         "step_clock": "3. Netzwerkuhr prüfen",
@@ -317,7 +316,6 @@
         "save_err": "Das Wochenlimit konnte nicht gespeichert werden"
     },
     "activity": {
-        "section_totals": "Spielzeit",
         "account_all": "Alle Nutzer",
         "account_default": "Zuerst angezeigtes Konto",
         "account_last": "Das zuletzt angesehene",
@@ -600,7 +598,6 @@
         "dns_note": "Auf dieser Konsole blockiert die DNS-Umleitung von Atmosphère (atmosphere/hosts) Nintendos Zeitserver: Die Netzwerkuhr kann sich nicht selbst stellen."
     },
     "pairing": {
-        "section": "Nintendo-App Altersbeschränkungen",
         "tile": "Altersbeschränkungen-App",
         "active": "Mit einem Smart-Gerät verknüpft",
         "updated": "Zuletzt synchronisiert",
@@ -1325,7 +1322,7 @@
         "notices_reminders": "Erinnerungen: Sicherungen, zweites System der Konsole, Spielsperre"
     },
     "backup": {
-        "saved": "Einstellungen gesichert: {}",
+        "saved": "Einstellungen gesichert",
         "save_err": "Einstellungen konnten nicht gesichert werden",
         "unreadable_console": "die Einstellungen konnten nicht gelesen werden",
         "none": "Noch keine Sicherung auf der SD-Karte.",
@@ -1469,7 +1466,7 @@
     "history": {
         "title": "Änderungsverlauf",
         "none": "Noch nichts erfasst. Jede Änderung, die PlayGuard an der Konsole vornimmt (Limits, Einschränkungskategorie, Geheimzahl, Aufhebungen…), wird hier aufgeführt.",
-        "note": "Die {} neuesten Änderungen, auf der SD-Karte in {} gespeichert. Mit A wird eine Änderung angezeigt und, wenn möglich, der vorherige Wert wiederhergestellt.",
+        "note": "Die {} neuesten Änderungen. Mit A wird eine Änderung angezeigt und, wenn möglich, der vorherige Wert wiederhergestellt.",
         "custom_value": "Alter {}, Posten gesperrt: {}, Kommunikation gesperrt: {}",
         "title_change": "{}: {} → {}",
         "title_day_change": "{} ({}): {} → {}",
@@ -1678,6 +1675,7 @@
         "state_incomplete": "Unvollständig: {}",
         "problem_host": "die Adresse des Brokers fehlt",
         "problem_user": "der Benutzername fehlt",
+        "problem_console": "die Kennung der Konsole fehlt",
         "status_counts": "Veröffentlicht: {}. Befehle: {}, abgelehnt: {}. Wartend: {}.",
         "status_last": "Letzter Befehl: {}",
         "status_error": "Letzter Fehler: {}",
@@ -2018,10 +2016,10 @@
             "card_total": "heute · {} insgesamt",
             "empty_note": "Auf dieser Konsole gespielte Spiele erscheinen hier, Konto für Konto.",
             "see_all": "Gesamt ansehen",
-            "trend_up": "+{}/Tag ggü. Vorwoche",
-            "trend_down": "-{}/Tag ggü. Vorwoche",
+            "trend_up": "{} mehr pro Tag als letzte Woche",
+            "trend_down": "{} weniger pro Tag als letzte Woche",
             "trend_same": "wie in der Vorwoche",
-            "grew": "+{} ggü. Vorwoche"
+            "grew": "{} mehr als letzte Woche"
         },
         "restrictions": {
             "choose": "Diese Stufe wählen",

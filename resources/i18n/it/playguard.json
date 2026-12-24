@@ -151,7 +151,6 @@
         "open": "Primi passi",
         "headline": "Tre passaggi e la console è protetta. Premi A su un passaggio per eseguirlo.",
         "all_done": "Tutto pronto: la console è protetta. Puoi tornare qui in qualsiasi momento da Aiuto e info › Aiuto e diagnostica.",
-        "section_steps": "Passaggi",
         "step_pin": "1. Imposta un PIN del filtro famiglia",
         "step_limit": "2. Scegli un limite giornaliero di tempo di gioco",
         "step_clock": "3. Controlla l'orologio di rete",
@@ -317,7 +316,6 @@
         "save_err": "Impossibile salvare il limite settimanale"
     },
     "activity": {
-        "section_totals": "Tempo di gioco",
         "account_all": "Tutti gli utenti",
         "account_default": "Account mostrato per primo",
         "account_last": "L'ultimo visto",
@@ -600,7 +598,6 @@
         "dns_note": "Su questa console il reindirizzamento DNS di Atmosphère (atmosphere/hosts) blocca il server orario di Nintendo: l'orologio di rete non può regolarsi da solo."
     },
     "pairing": {
-        "section": "App Nintendo Filtro famiglia",
         "tile": "App Filtro famiglia",
         "active": "Collegata a un dispositivo smart",
         "updated": "Ultima sincronizzazione",
@@ -1325,7 +1322,7 @@
         "notices_reminders": "Promemoria: backup, il secondo sistema della console, i giochi bloccati"
     },
     "backup": {
-        "saved": "Backup delle impostazioni eseguito: {}",
+        "saved": "Backup delle impostazioni eseguito",
         "save_err": "Impossibile eseguire il backup delle impostazioni",
         "unreadable_console": "impossibile leggere le impostazioni",
         "none": "Ancora nessun backup sulla scheda SD.",
@@ -1469,7 +1466,7 @@
     "history": {
         "title": "Cronologia delle modifiche",
         "none": "Ancora nessuna registrazione. Ogni modifica che PlayGuard effettua sulla console (limiti, livello limitazioni, PIN, sblocchi…) viene elencata qui.",
-        "note": "Le {} modifiche più recenti, conservate sulla scheda SD in {}. Premi A su una modifica per vederla e, se possibile, ripristinare il valore precedente.",
+        "note": "Le {} modifiche più recenti. Premi A su una modifica per vederla e, se possibile, ripristinare il valore precedente.",
         "custom_value": "età {}, pubblicazioni limitate: {}, comunicazione limitata: {}",
         "title_change": "{}: {} → {}",
         "title_day_change": "{} ({}): {} → {}",
@@ -1678,6 +1675,7 @@
         "state_incomplete": "Incompleto: {}",
         "problem_host": "manca l'indirizzo del broker",
         "problem_user": "manca il nome utente",
+        "problem_console": "manca l'identificativo della console",
         "status_counts": "Pubblicati: {}. Comandi: {}, rifiutati: {}. In attesa: {}.",
         "status_last": "Ultimo comando: {}",
         "status_error": "Ultimo errore: {}",
@@ -2018,10 +2016,10 @@
             "card_total": "oggi · {} in tutto",
             "empty_note": "I giochi usati su questa console compaiono qui, account per account.",
             "see_all": "Vedi da sempre",
-            "trend_up": "+{}/giorno vs settimana prima",
-            "trend_down": "-{}/giorno vs settimana prima",
+            "trend_up": "{} in più al giorno rispetto alla settimana prima",
+            "trend_down": "{} in meno al giorno rispetto alla settimana prima",
             "trend_same": "come la settimana prima",
-            "grew": "+{} vs settimana prima"
+            "grew": "{} in più della settimana prima"
         },
         "restrictions": {
             "choose": "Scegli questo livello",

@@ -98,19 +98,27 @@ void install()
         sysinfo_get(&si);
         return std::format("forwarder   : {}\ncompat      : {}\n", si.forwarder ? "yes" : "no", (int)sysinfo_compat(&si));
     });
-    diagnostic::add_section(&hbmenu_lock::report);
-    diagnostic::add_section(&nintendo_dns::report);
-    diagnostic::add_section(&agent_files_section);
+    // On::AnyThread: only what reads files or opens services of its own. The
+    // homebrew menu's keeps cached lists, and the parental controls' session
+    // (pctl_ops) has no lock: a screen reading at the same time would close it.
+    using diagnostic::On;
+    diagnostic::add_section(&hbmenu_lock::report, On::UiThread, "report: homebrew menu");
+    diagnostic::add_section(&nintendo_dns::report, On::AnyThread, "report: DNS");
+    diagnostic::add_section(&agent_files_section, On::AnyThread, "report: agent files");
     diagnostic::add_section([]() {
         std::vector<char> buf(4096);
         time_clock_dump(buf.data(), buf.size());
-        std::string out = buf.data();
-        buf.assign(24576, '\0');
+        return std::string(buf.data());
+    }, On::AnyThread, "report: clocks");
+    diagnostic::add_section([]() {
+        std::vector<char> buf(24576);
         pctl_dump(buf.data(), buf.size());
-        out += buf.data();
-        if (std::string(buf.data()).size() >= buf.size() - 1) out += "\n(report truncated)\n";
-        return out + sync_flow::report_section();
-    });
+        std::string out = buf.data();
+        if (out.size() >= buf.size() - 1) out += "\n(report truncated)\n";
+        return out;
+    }, On::UiThread, "report: parental controls");
+    diagnostic::add_section(&sync_flow::report_section, On::UiThread, "report: remote link");
+    diagnostic::add_section(&sync_flow::report_watchdog, On::AnyThread, "report: agent watchdog");
 }
 
 }   // namespace report_sections
