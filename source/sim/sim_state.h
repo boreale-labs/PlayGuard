@@ -112,7 +112,8 @@ bool sim_fails(const char *what);
 
 // PLAYGUARD_SIM_SKIP: seconds the console's time is moved on (0 without it).
 u64 sim_skip_s(void);
-// "Now" before PLAYGUARD_SIM_SKIP: frozen by PLAYGUARD_SIM_NOW, else the host's.
+// "Now" before PLAYGUARD_SIM_SKIP: frozen by PLAYGUARD_SIM_NOW, running from
+// PLAYGUARD_SIM_START, else the host's.
 u64 sim_start_now(void);
 // "Now" before any network-clock change: the two above.
 u64 sim_base_now(void);

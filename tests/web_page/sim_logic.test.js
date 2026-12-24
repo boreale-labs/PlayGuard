@@ -87,6 +87,17 @@ test('the variables and config.json PlayGuard starts with', () => {
   assert.equal(L.envName('dev_builds'), 'PLAYGUARD_SIM_DEV_BUILDS');
 });
 
+test('the console opens in the afternoon, and has the real time when it lives on', () => {
+  const start = (query) => L.startEnvironment(new Map(Object.entries(query)), known, 'fr', 'light').env.PLAYGUARD_SIM_START;
+  const d = new Date(Number(start({})) * 1000);
+  assert.deepEqual([d.toDateString(), d.getHours(), d.getMinutes()], [new Date().toDateString(), 16, 0]);
+  assert.equal(start({ start: '1791471600' }), '1791471600');
+  assert.equal(start({ keep: '1' }), undefined);
+  // A time as it is, or today's.
+  assert.equal(L.timeToday('1791471600'), '1791471600');
+  assert.equal(L.timeToday('@21:30', new Date(2026, 9, 8, 3)), String(new Date(2026, 9, 8, 21, 30) / 1000));
+});
+
 const look = (value) => ({ schema: 1, values: { 'kit/appearance': value } });
 
 test('the look: the URL\'s, else the one kept, else the page\'s', () => {

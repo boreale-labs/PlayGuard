@@ -114,6 +114,16 @@
     return Number.isInteger(n) && n > KEPT_SCHEMA ? 'newer' : 'ok';
   };
 
+  // A datetime `@21:30`, a preset's or a default's: today at that time, in the
+  // browser's time zone, in POSIX seconds; any other value as it is.
+  function timeToday(value, today = new Date()) {
+    const m = /^@(\d\d):(\d\d)$/.exec(value);
+    if (!m) return value;
+    const d = new Date(today);
+    d.setHours(Number(m[1]), Number(m[2]), 0, 0);
+    return String(Math.round(d.getTime() / 1000));
+  }
+
   // The variables and the config.json PlayGuard starts with: the page's
   // language and theme, whatever else `values` sets.
   function startEnvironment(values, known, language, theme) {
@@ -127,8 +137,14 @@
       const v = envValue(p, value);
       if (v !== '') env[envName(name)] = v;
     }
-    // What the page starts with where the URL says nothing (`default`).
-    for (const p of known.values()) if (p.config && p.default && !values.get(p.name)) setConfig(config, p, p.default);
+    // What the page starts with where the URL says nothing (`default`). The
+    // console opens in the afternoon, with time left to play, whatever the
+    // visitor's hour; one that lives on (keep=1) has the real time.
+    for (const p of known.values()) {
+      if (!p.default || values.get(p.name)) continue;
+      if (p.config) setConfig(config, p, p.default);
+      else if (p.type !== 'datetime' || !isOn(values.get('keep'))) env[envName(p.name)] = timeToday(p.default);
+    }
     return { env, config };
   }
 
@@ -256,7 +272,7 @@
 
   const SimLogic = {
     LANGUAGES, FLAGS, flag, FALSY, STEP_BUTTONS, isOn, consoleLanguage, firstConsoleLanguage, readQuery, toQuery, changedNames,
-    envValue, envName, KEPT_SCHEMA, KEPT_FILE, keptState, startEnvironment, mergeConfig, skipText, durationText, consoleLine, parseSteps, stepValue, stepsText, ownSite, linkOutAttributes,
+    envValue, envName, KEPT_SCHEMA, KEPT_FILE, keptState, timeToday, startEnvironment, mergeConfig, skipText, durationText, consoleLine, parseSteps, stepValue, stepsText, ownSite, linkOutAttributes,
   };
   if (typeof module === 'object' && module.exports) module.exports = SimLogic;
   else root.SimLogic = SimLogic;
