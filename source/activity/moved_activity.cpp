@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "action/start_path.hpp"
+#include "core/sim_env.h"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
@@ -45,6 +46,8 @@ const std::vector<Section>& moved()
 
 bool MovedActivity::wanted_at_start()
 {
+    // Not for the simulator's measures, which are the screens' own (tests/perf/app.env)
+    if (sim_env_flag("PLAYGUARD_SIM_NO_MOVED")) return false;
     return config::get().screens_seen < config::SCREENS_LAYOUT && config::loaded() != config::Loaded::Stuck && !config::shared_newer();
 }
 

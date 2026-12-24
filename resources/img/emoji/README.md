@@ -4,8 +4,10 @@ The emoji a section heading or a bullet of the release notes opens on
 (`CHANGELOG.md`, `.github/release-notes/<version>.md`) is drawn from here on
 the console, whose font has none (`source/view/release_notes.cpp`). A file is
 named after the emoji's code point in lowercase hex, without the U+FE0F
-variation selector: `1f680.png` for 🚀, `26a0.png` for ⚠️. An emoji that is
-not here shows no icon (a bar in its place on a card).
+variation selector: `1f680.png` for 🚀, `26a0.png` for ⚠️. Aurore's own set,
+which has every emoji of GitHub's shortcodes, is under this one: the console
+draws an emoji that is not here too, wherever it is in a text. The release's
+page on GitHub and the check below read this folder only.
 
 The set is a palette, larger than what the notes use today on purpose: a new
 note can open on any of these without a new file. `tools/check_resources.py`

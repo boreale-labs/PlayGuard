@@ -741,8 +741,9 @@ int main(int argc, char* argv[])
     // PlayGuard's own colours, before the window reads the theme file that
     // may change them.
     ui::install_palette();
-    // From 1 to 28 December: the garland and the firs over the screens, and
-    // a greeting on the 24th to 26th (boreale-kit).
+    // The seasonal decor (boreale-kit): the feasts of the year in Horizon's
+    // landscape, a garland and firs from 1 to 28 December in the other looks,
+    // and a greeting on the 24th to 26th.
     // (not for the simulator's comparing screenshots, which must not change with the date)
     if (!sim_env_flag("PLAYGUARD_SIM_NO_FESTIVE")) ui::festive_install();
 

@@ -78,6 +78,7 @@
   {"name": "fail", "live": true, "group": "failures", "type": "multi", "options": ["unlock", "unverified", "relock", "write", "timer", "clock", "pin", "pin_entry", "bedtime", "remove", "launch", "verify", "forwarder"]},
   {"name": "still_focus", "group": "capture", "type": "bool"},
   {"name": "no_festive", "group": "capture", "type": "bool", "panel": false},
+  {"name": "no_moved", "group": "capture", "type": "bool", "panel": false},
   {"name": "version", "group": "capture", "type": "text", "placeholder": "1.0.0:1a2b3c4"},
   {"name": "release_pr", "group": "capture", "type": "number", "min": 1, "panel": false},
   {"name": "hold_loading", "group": "capture", "type": "bool"},

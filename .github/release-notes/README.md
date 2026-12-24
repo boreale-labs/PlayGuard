@@ -53,9 +53,9 @@ Write the summary in a pull request while the `chore(main): release X.Y.Z`
 pull request is open (its title gives the version), and merge it before that
 one. Start with a `### ` heading (a section on the console), then a line or
 two and a few bullets: what a user notices, not one line per pull request.
-Emoji are dropped from the console's text, but the one a `### ` heading or a
-bullet opens on is shown as an icon there (an image from
-`resources/img/emoji/`, the list is in its README; another one shows no icon).
+The one a `### ` heading or a bullet opens on is shown as an icon on the console
+(an image from `resources/img/emoji/`, the list is in its README, and the check
+of the resources wants it there); an emoji inside a text is drawn in its place.
 A bullet reads best as a card:
 
     * 📊 **Activity**: play time per game and per user account, …
