@@ -493,19 +493,16 @@
             "4": "Adolescente"
         },
         "confirm_level": "Vuoi impostare il livello limitazioni su \"{}\"?",
-        "custom_hint": "Poi scegli ogni limitazione qui sotto.",
+        "custom_hint": "Poi si aprono le sue impostazioni.",
         "section_custom": "Impostazioni personalizzate",
         "age": "Limita i software in base all'età",
         "age_none": "Nessuna limitazione",
         "age_value": "Fino a {} anni",
         "sns": "Limita la pubblicazione sui social media",
         "comm": "Limita la comunicazione libera con altri utenti",
-        "section_other": "Altro",
-        "section_rating": "Classificazione",
         "vr": "Limita la modalità VR",
         "org": "Sistema di classificazione",
         "confirm_org": "Vuoi usare il sistema di classificazione {}? Il limite di età del livello limitazioni viene interpretato secondo questo sistema.",
-        "note": "Sono le stesse impostazioni di Impostazioni di sistema › Filtro famiglia.",
         "saved": "Limitazione salvata.",
         "save_err": "Impossibile salvare la limitazione",
         "none_body": "Non verrà limitato nulla: si potranno usare software di qualsiasi età, e la pubblicazione sui social media e la comunicazione con altri utenti saranno consentite. I limiti giornalieri di tempo di gioco restano attivi.",
@@ -619,9 +616,7 @@
         "dns_note": "Il reindirizzamento DNS di Atmosphère (atmosphere/hosts) devia il server del filtro famiglia di Nintendo: l'app non può sincronizzarsi, quindi non sovrascrive le impostazioni fatte qui."
     },
     "security": {
-        "section_status": "Stato",
         "pin": "PIN",
-        "section_actions": "Azioni",
         "set_pin": "Imposta o cambia il PIN",
         "show_pin": "Mostra il PIN…",
         "show_pin_body": "Vuoi mostrare il PIN sullo schermo?\n\nChiunque guardi lo schermo potrà leggerlo: assicurati che il bambino non stia guardando.",
@@ -634,7 +629,6 @@
         "unlocked": "Filtro famiglia sbloccato temporaneamente.",
         "unlock_err": "Impossibile sbloccare",
         "banner_action": "Riattiva",
-        "section_danger": "Zona pericolosa",
         "delete": "Elimina il filtro famiglia…",
         "delete_body": "Vuoi eliminare il filtro famiglia?\n\nVerranno cancellati il PIN, tutte le limitazioni e il limite di tempo di gioco. L'operazione è irreversibile, ma prima viene salvato un backup delle impostazioni (PIN escluso) sulla scheda SD: Backup › Ripristina un backup.",
         "delete_body2": "Ultima conferma: vuoi eliminare tutto ora?",
@@ -645,7 +639,8 @@
         "pin_ok": "PIN aggiornato.",
         "pin_err": "Impossibile aggiornare il PIN",
         "show_pin_change_body": "Cambiare il PIN ora?\n\nQualcun altro potrebbe averlo visto.",
-        "show_pin_change_confirm": "Cambia"
+        "show_pin_change_confirm": "Cambia",
+        "stays_off": "Resta disattivato dopo una modifica"
     },
     "session_pause": {
         "relock_failed": "Impossibile bloccare di nuovo il controllo genitori. PlayGuard riproverà."
@@ -657,20 +652,10 @@
             "changes": "Prima di una modifica",
             "open": "Per aprire PlayGuard"
         },
-        "notes": {
-            "off": "Chiunque abbia in mano la console può modificare le impostazioni qui. Per mostrare il PIN viene comunque chiesto.",
-            "changes": "Tutti possono consultare; solo il genitore può modificare. Per bloccare di nuovo non viene mai richiesto.",
-            "open": "Una schermata di blocco fino all'inserimento del PIN. Per bloccare di nuovo non viene mai richiesto."
-        },
         "no_pin": "Prima imposta un PIN (Sicurezza e app › Imposta o cambia il PIN).",
         "set": "Proteggi PlayGuard con il PIN: {}",
         "ask_again": "Richiedi di nuovo il PIN dopo 5 minuti",
         "pauses": "Metti in pausa il filtro famiglia mentre sono in PlayGuard",
-        "again_on": {
-            "changes": "Richiesto di nuovo dopo 5 minuti.",
-            "open": "Ritorna dopo 5 minuti fuori da PlayGuard."
-        },
-        "again_off": "Una volta inserito, vale fino alla chiusura di PlayGuard.",
         "locked_title": "PlayGuard è bloccato",
         "locked_body": "Inserisci il PIN del filtro famiglia per aprirlo.",
         "enter": "Inserisci il PIN"
@@ -1027,7 +1012,7 @@
         "pin_confirm": "Chiedere il PIN del filtro famiglia ogni volta che {} viene avviato dal menu HOME? PlayGuard si apre prima, con la schermata del PIN della console, quindi il suo .nro deve restare dov'è. Dal menu homebrew, il .nro si avvia ancora senza PIN.",
         "pin_added": "{} chiede il PIN",
         "pin_removed": "{} non chiede più il PIN",
-        "pin_no_pin": "Imposta prima un PIN del filtro famiglia (Protezione › Imposta o cambia il PIN): senza, non c'è niente da chiedere.",
+        "pin_no_pin": "Imposta prima un PIN del filtro famiglia (Protezione › PIN): senza, non c'è niente da chiedere.",
         "reinstall_all": "Reinstalla tutti",
         "reinstall_all_confirm": "Reinstallare i {} forwarder creati da PlayGuard? Ognuno riprende l'icona e la versione attuali del suo .nro, e il varco del PIN di questo PlayGuard; uno eliminato dal menu HOME torna.",
         "reinstalled_n": "{} forwarder reinstallati",
@@ -1210,14 +1195,16 @@
         "refresh": "Rifai i forwarder con questo loader",
         "refresh_confirm": "Rifare questi forwarder con questa versione? {}: una volta rifatti, avviano il loro homebrew con il suo loader, quelli protetti portano il suo badge e tutti mantengono nome, icona e regole del PIN.",
         "refresh_title": "Forwarder creati con un loader precedente",
-        "refresh_detail": "{}: creati da un PlayGuard precedente. Una volta rifatti, avviano il loro homebrew con il loader di questa build."
+        "refresh_detail": "{}: creati da un PlayGuard precedente. Una volta rifatti, avviano il loro homebrew con il loader di questa build.",
+        "title": "Homebrew protetti",
+        "rules": "Regole"
     },
     "hbmenu": {
         "section": "Menu homebrew",
         "cell": "Blocca il menu homebrew",
         "state_locked": "Bloccato",
         "state_open": "Aperto",
-        "need_pin": "un PIN del filtro famiglia sulla console (Protezione › Imposta o cambia il PIN)",
+        "need_pin": "un PIN del filtro famiglia sulla console (Protezione › PIN)",
         "need_patches": "le patch delle firme di cui hanno bisogno i forwarder (sys-patch: vedi Console › Patch dei giochi)",
         "need_self": "il forwarder di PlayGuard nel menu HOME (sopra)",
         "need_menu": "un forwarder di sphaira o di hbmenu protetto con il PIN (Un altro homebrew, poi Proteggi con il PIN)",
@@ -1235,9 +1222,9 @@
         "lifted_rescue": "Il sysmodule di ripristino l'ha sbloccato, come chiedeva il file RESCUE. Bloccalo di nuovo quando hai finito.",
         "lift_failed": "Impossibile sbloccare il menu homebrew all'avvio",
         "lift_failed_detail": "Il sysmodule di ripristino doveva sbloccarlo ma non ha potuto scrivere override_config.ini: potrebbe essere ancora bloccato. Sbloccalo qui o da un computer.",
-        "open": "Forwarder",
+        "open": "Homebrew protetti",
         "gone": "Un forwarder non è più nel menu HOME",
-        "gone_detail": "Eliminato fuori da PlayGuard (Impostazioni di sistema › Gestione dati): {}. Reinstallalo da Forwarder, oppure dimenticalo.",
+        "gone_detail": "Eliminato fuori da PlayGuard (Impostazioni di sistema › Gestione dati): {}. Reinstallalo da \"Homebrew protetti\", oppure dimenticalo.",
         "route": "Il menu homebrew è bloccato, ma manca una via di ritorno",
         "route_detail": "Senza di essa, PlayGuard e gli homebrew potrebbero essere irraggiungibili:",
         "sd_writers": "Questi homebrew scrivono sulla scheda SD e non sono protetti: {}. Avviati dal menu HOME, potrebbero modificare il file del blocco.",
@@ -1245,7 +1232,7 @@
         "protect_then_lock": "Proteggili tutti, poi blocca",
         "lock_anyway": "Blocca senza proteggerli",
         "removed": "Il blocco del menu homebrew è stato rimosso",
-        "removed_detail": "Il blocco non è più in override_config.ini: è stato rimosso fuori da PlayGuard (da un computer o da un homebrew). Bloccalo di nuovo da Forwarder.",
+        "removed_detail": "Il blocco non è più in override_config.ini: è stato rimosso fuori da PlayGuard (da un computer o da un homebrew). Bloccalo di nuovo da \"Homebrew protetti\".",
         "check": "Controlla il menu homebrew",
         "check_not_locked": "Il menu homebrew non è bloccato: l'album e un gioco avviato tenendo premuto R lo aprono senza PIN. Blocca mostra cosa resta da fare.",
         "check_file": "{}: {}",
@@ -1316,7 +1303,9 @@
         "verify_how": "Esci da PlayGuard, avvia {} dalla sua icona nel menu HOME e inserisci il PIN: quando il menu si apre, PlayGuard sa che questa via di ritorno funziona. Poi torna qui.",
         "summary_doors": "Si apre senza PIN: {}",
         "rescue_written": "Scritta il {}",
-        "rescue_print": "Da stampare: {} sulla scheda SD"
+        "rescue_print": "Da stampare: {} sulla scheda SD",
+        "menu_locked": "Menu bloccato",
+        "menu_open": "Menu aperto"
     },
     "about": {
         "changelog_full": "Elenco completo delle modifiche",
@@ -1362,7 +1351,7 @@
         "fw_missing": "{} mancanti",
         "fw_put_back": "rimetterli",
         "forwarders_lock_title": "Il menu homebrew era bloccato",
-        "forwarders_lock": "Lo era quando è stato fatto questo backup. Bloccalo di nuovo da Protezione › Forwarder: prima vengono i suoi controlli."
+        "forwarders_lock": "Lo era quando è stato fatto questo backup. Bloccalo di nuovo da Protezione › Homebrew protetti: prima vengono i suoi controlli."
     },
     "full_backup": {
         "section": "Backup completo",
@@ -2039,7 +2028,7 @@
         },
         "restrictions": {
             "choose": "Scegli questo livello",
-            "custom": "ogni impostazione si sceglie sotto",
+            "custom": "le impostazioni le scegli tu",
             "up_to": "software fino a {}",
             "any_age": "software per tutte le età",
             "sns": "Social network",
@@ -2335,6 +2324,37 @@
         },
         "server_sharing": {
             "what": "Scegli tu cosa questa console dice al server. Il PIN è chiesto prima di un sì, mai per smettere."
+        },
+        "restrictions": {
+            "what": "Ciò che il bambino può aprire e fare senza il PIN: un livello già pronto in base all'età, oppure Personalizzato, di cui scegli ogni impostazione. Ci sono anche il sistema di classificazione e la modalità VR.",
+            "limits": "Sono le stesse impostazioni di Impostazioni di sistema › Filtro famiglia."
+        },
+        "pin": {
+            "what": "Il codice che la console chiede per avviare un gioco limitato o giocare oltre il limite. Qui lo imposti, lo cambi o lo mostri, e scegli se anche PlayGuard lo chiede."
+        },
+        "protect_app": {
+            "what": "Chi può cambiare le impostazioni in PlayGuard: chiunque (Mai), solo un genitore (Prima di una modifica), oppure nessuno entra senza il PIN (Per aprire PlayGuard). Riattivare il filtro famiglia non lo chiede mai."
+        },
+        "pin_ask_again": {
+            "what": "Attivo, il PIN viene richiesto di nuovo 5 minuti dopo l'inserimento, o dopo 5 minuti fuori da PlayGuard. Disattivato, una volta inserito vale fino alla chiusura di PlayGuard."
+        },
+        "sns": {
+            "what": "I giochi non possono più pubblicare screenshot o messaggi sui social media senza il PIN."
+        },
+        "unlock": {
+            "what": "Toglie tutte le limitazioni e il limite di tempo di gioco finché non li riattivi, o fino al riavvio della console."
+        },
+        "delete_all": {
+            "what": "Cancella dalla console il PIN, tutte le limitazioni e il limite di tempo di gioco. Le impostazioni, senza il PIN, vengono prima salvate sulla scheda SD."
+        },
+        "phone_app": {
+            "what": "L'app Filtro famiglia di Nintendo è collegata a questa console. Alla prossima sincronizzazione può sovrascrivere le impostazioni fatte in PlayGuard. Scollegala qui, anche offline."
+        },
+        "week_tries": {
+            "what": "Quante volte ogni homebrew protetto è stato aperto, rifiutato o tenuto chiuso negli ultimi sette giorni, e a che ora il PIN è stato rifiutato."
+        },
+        "custom_level": {
+            "what": "Il limite di età, la pubblicazione sui social media e la comunicazione, regolati uno per uno. Valgono solo finché il livello è Personalizzato."
         }
     },
     "sections": {

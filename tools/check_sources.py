@@ -50,7 +50,9 @@ ACTION_SCREENS = {
     "source/action/message_links.cpp": {"activity/game_activity.hpp",           # what a message's button opens
                                         "activity/tab_screen_activity.hpp"},
     "source/action/notice_sources.cpp": {"activity/onboarding_activity.hpp",           # what the bell's entries open:
-                                  "tab/clock_tab.hpp"},                         # First steps, the network clock
+                                  "activity/pin_activity.hpp",                  # First steps, the PIN,
+                                  "activity/companion_activity.hpp",            # the phone app, the network clock
+                                  "tab/clock_tab.hpp"},
     "source/action/profile_flow.cpp": {"activity/profiles_activity.hpp"},       # the profiles' screen
     "source/action/server_backup_flow.cpp": {"activity/lantern_server_activity.hpp"},   # what the backup's notice opens
     "source/action/sys_notes_flow.cpp": {"activity/sys_notes_activity.hpp"},    # the release notes' screen

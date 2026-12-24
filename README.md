@@ -34,7 +34,7 @@ PlayGuard writes the settings of the system's `pctl` service. The console enforc
 1. Install *PlayGuard* from the Homebrew App Store or sphaira's App Store, or extract `playguard.zip` from the [latest release](https://github.com/boreale-labs/PlayGuard/releases/latest) to the root of the SD card.
 2. Open the homebrew menu over a game (hold **R** while starting it, not in applet mode), with a parent's user, and start PlayGuard. *First steps* sets the PIN, a limit and the clock.
 
-If the console is still linked to Nintendo's [phone app](https://apps.apple.com/app/id1190074407), use *Protection › Unlink the companion app*: its next sync would overwrite the settings.
+If the console is still linked to Nintendo's [phone app](https://apps.apple.com/app/id1190074407), use *Protection › Parental Controls app*: its next sync would overwrite the settings.
 
 ## Features
 

@@ -43,7 +43,7 @@ SCREENS = {
     "activity_game": ("en-US", "activity", ["Right", "Down", "Return"]),
     "protection": ("en-US", "protection", ["Right"]),
     # Its first tile, Age restrictions, left of PIN (to do): a screen of its own.
-    "restrictions": ("en-US", "protection", ["Right", "Left", "Return"]),
+    "restrictions": ("en-US", "protection", ["Right", "Up", "Return"]),
     "console": ("en-US", "console", ["Right"]),
     # Play timer's Network clock line.
     "clock": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 6 + ["Return"]),
@@ -70,11 +70,11 @@ SCREENS = {
     "notes_syspatch": ("en-US", "console", ["Right", "Up", "Right", "Right", "Right", "Return"], "updates"),
     # Console's Installed games, checked at start-up (one of each problem).
     "installed_games": ("en-US", "console", ["Right", "Right", "Return"]),
-    # Protection's Forwarders (PLAYGUARD_SIM_FORWARDERS): the list, sphaira's
+    # Protection's Protected homebrew (PLAYGUARD_SIM_FORWARDERS): the list, sphaira's
     # sheet at its Protection, and Check the homebrew menu.
-    "forwarders": ("en-US", "protection", ["Right"] + ["Down"] * 4 + ["Return"], "forwarders"),
-    "forwarder_protection": ("en-US", "protection", ["Right"] + ["Down"] * 4 + ["Return", "Down", "Return"] + ["Down"] * 8, "forwarders"),
-    "homebrew_menu": ("en-US", "protection", ["Right"] + ["Down"] * 4 + ["Return", "Up", "Return", "Down", "Down", "Down", "Return"], "forwarders"),
+    "forwarders": ("en-US", "protection", ["Right", "Up", "Up"] + ["Down"] * 3 + ["Return"], "forwarders"),
+    "forwarder_protection": ("en-US", "protection", ["Right", "Up", "Up"] + ["Down"] * 3 + ["Return", "Down", "Return"] + ["Down"] * 8, "forwarders"),
+    "homebrew_menu": ("en-US", "protection", ["Right", "Up", "Up"] + ["Down"] * 3 + ["Return", "Up", "Return", "Down", "Down", "Down", "Down", "Return"], "forwarders"),
 }
 # The README's own, in the Horizon appearance and GitHub's two themes, the
 # console in order: name: keys. R goes to the next place.

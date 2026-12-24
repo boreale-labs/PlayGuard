@@ -27,7 +27,7 @@ How the settings are stored on the console is in
 | Restriction level, age rating, rating organisation, posting to social media, communicating with other players, VR mode (1.10.0) | *Protection › Age restrictions* | |
 | Play history per game | *Activity* | Plus per user account, all-time totals and export (CSV, JSON, XLSX, PDF) |
 | Parental-controls PIN | *Protection* | Plus showing the PIN (asked first) and a PIN to open PlayGuard itself; for a forgotten PIN, the recovery sysmodule |
-| Linking the app to a console | *Protection › Unlink the companion app* | PlayGuard can only unlink, which is what a console kept offline needs |
+| Linking the app to a console | *Protection › Parental Controls app* | PlayGuard can only unlink, which is what a console kept offline needs |
 
 ## Missing
 

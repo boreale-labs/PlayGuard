@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "Über sein HOME-Symbol gestartet (Forwarder)"},
   "background": {"label": "PlayGuard im Hintergrund"},
   "hbloader": {"label": "Ein Loader, der ein Update an einen Store übergeben kann"},
-  "forwarders": {"label": "Bereits erstellte Forwarder (Konsole › Forwarder)"},
+  "forwarders": {"label": "Bereits erstellte Forwarder (Schutz › Geschützte Homebrews)"},
   "docked": {"label": "In der Station (am Fernseher)"},
   "battery": {"label": "Im Akkubetrieb (kein Ladegerät)"},
   "boot_choice": {"label": "Antwort auf „vorheriger Build?“ beim Start", "options": {"": "B", "a": "A"}},

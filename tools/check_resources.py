@@ -423,8 +423,6 @@ DYNAMIC_KEYS = {
     "history/sources/": array_of("source/action/history_logic.cpp", "SOURCES"),
     "system_titles/": array_of("source/util/system_titles.cpp", "TITLES"),
     "pin_lock/modes/": array_of("source/action/pin_lock_logic.cpp", "MODES"),
-    "pin_lock/notes/": array_of("source/action/pin_lock_logic.cpp", "MODES"),
-    "pin_lock/again_on/": [m for m in array_of("source/action/pin_lock_logic.cpp", "MODES") if m != "off"],   # pin_lock.cpp, note_text
     "sections/": [t for t in array_of("source/util/config.hpp", "START_TABS") if t not in ("dashboard", "activity")],   # section_list.cpp
     "tabs/": array_of("source/util/config.hpp", "START_TABS") +
     re.findall(r'open_label\("(\w+)"\)', read(f"{ROOT}/source/action/notice_sources.cpp")) +

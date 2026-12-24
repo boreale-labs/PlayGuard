@@ -493,19 +493,16 @@
             "4": "Adolescente"
         },
         "confirm_level": "Alterar o nível de restrição para \"{}\"?",
-        "custom_hint": "Depois, escolha cada restrição abaixo.",
+        "custom_hint": "Em seguida, as configurações próprias se abrem.",
         "section_custom": "Configurações personalizadas",
         "age": "Restringir software por idade",
         "age_none": "Sem restrição",
         "age_value": "Até {} anos",
         "sns": "Restringir publicações em redes sociais",
         "comm": "Restringir a comunicação com outros usuários",
-        "section_other": "Outros",
-        "section_rating": "Classificação indicativa",
         "vr": "Restringir o modo VR",
         "org": "Sistema de classificação",
         "confirm_org": "Usar as classificações {}? O limite de idade do nível de restrição passa a seguir as classificações deste sistema.",
-        "note": "São as mesmas opções de Configurações do console › Controle dos pais.",
         "saved": "Restrição salva.",
         "save_err": "Não foi possível salvar a restrição",
         "none_body": "Nada será restringido: software de qualquer idade poderá ser usado, e as publicações em redes sociais e a comunicação com outros usuários serão permitidas. Os limites diários de tempo de jogo continuam valendo.",
@@ -619,9 +616,7 @@
         "dns_note": "O redirecionamento DNS do Atmosphère (atmosphere/hosts) desvia o servidor do controle parental da Nintendo: o app do celular não consegue sincronizar, então não substitui as configurações feitas aqui."
     },
     "security": {
-        "section_status": "Status",
         "pin": "PIN",
-        "section_actions": "Ações",
         "set_pin": "Definir ou alterar o PIN",
         "show_pin": "Mostrar o PIN…",
         "show_pin_body": "Mostrar o PIN na tela?\n\nQualquer pessoa olhando a tela poderá lê-lo: verifique se a criança não está vendo.",
@@ -634,7 +629,6 @@
         "unlocked": "Controle dos pais desbloqueado temporariamente.",
         "unlock_err": "Não foi possível desbloquear",
         "banner_action": "Reativar",
-        "section_danger": "Zona de perigo",
         "delete": "Excluir todo o controle dos pais…",
         "delete_body": "Excluir todo o controle dos pais?\n\nIsso apaga o PIN, todas as restrições e o limite de tempo de jogo. Não pode ser desfeito, mas antes um backup das configurações (sem o PIN) é salvo no cartão SD: Backups › Restaurar um backup.",
         "delete_body2": "Última confirmação: excluir tudo agora?",
@@ -645,7 +639,8 @@
         "pin_ok": "PIN atualizado.",
         "pin_err": "Não foi possível atualizar o PIN",
         "show_pin_change_body": "Alterar o PIN agora?\n\nOutra pessoa pode ter visto.",
-        "show_pin_change_confirm": "Alterar"
+        "show_pin_change_confirm": "Alterar",
+        "stays_off": "Continua desativado após uma alteração"
     },
     "session_pause": {
         "relock_failed": "Não foi possível bloquear o controle dos pais novamente. O PlayGuard vai tentar de novo."
@@ -657,20 +652,10 @@
             "changes": "Antes de alterar",
             "open": "Para abrir o PlayGuard"
         },
-        "notes": {
-            "off": "Qualquer pessoa com o console na mão pode alterar as configurações aqui. Mostrar o PIN continua pedindo o PIN.",
-            "changes": "Todos podem consultar; só o responsável altera algo. Bloquear de novo nunca pede o PIN.",
-            "open": "Uma tela de bloqueio até o PIN ser digitado. Bloquear de novo nunca pede o PIN."
-        },
         "no_pin": "Defina um PIN primeiro (Definir ou alterar o PIN).",
         "set": "Proteger o PlayGuard com o PIN: {}",
         "ask_again": "Pedir o PIN de novo após 5 minutos",
         "pauses": "Pausar o controle dos pais enquanto estou no PlayGuard",
-        "again_on": {
-            "changes": "Pedido de novo após 5 minutos.",
-            "open": "Volta depois de 5 minutos fora do PlayGuard."
-        },
-        "again_off": "Depois de digitado, vale até o PlayGuard fechar.",
         "locked_title": "O PlayGuard está bloqueado",
         "locked_body": "Digite o PIN do controle dos pais para abri-lo.",
         "enter": "Digitar o PIN"
@@ -1027,7 +1012,7 @@
         "pin_confirm": "Pedir o PIN do controle dos pais toda vez que {} for iniciado pelo menu HOME? O PlayGuard abre primeiro, com a tela do PIN do console, então o .nro dele precisa ficar onde está. Pelo menu homebrew, o .nro continua iniciando sem o PIN.",
         "pin_added": "{} pede o PIN",
         "pin_removed": "{} não pede mais o PIN",
-        "pin_no_pin": "Defina primeiro um PIN do controle dos pais (Proteção › Definir ou alterar o PIN): sem ele, não há o que pedir.",
+        "pin_no_pin": "Defina primeiro um PIN do controle dos pais (Proteção › PIN): sem ele, não há o que pedir.",
         "reinstall_all": "Reinstalar todos",
         "reinstall_all_confirm": "Instalar de novo os {} forwarders criados pelo PlayGuard? Cada um fica com o ícone e a versão atuais do .nro dele, e com a porta do PIN deste PlayGuard; um excluído do menu HOME volta.",
         "reinstalled_n": "{} forwarders reinstalados",
@@ -1210,14 +1195,16 @@
         "refresh": "Refazer os forwarders com este carregador",
         "refresh_confirm": "Refazer estes forwarders com esta versão? {}: depois de refeitos, eles abrem seu homebrew com o carregador dela, os protegidos exibem seu selo e todos mantêm o nome, o ícone e as regras de PIN.",
         "refresh_title": "Forwarders feitos com um carregador anterior",
-        "refresh_detail": "{}: feitos por um PlayGuard anterior. Depois de refeitos, eles abrem seu homebrew com o carregador desta compilação."
+        "refresh_detail": "{}: feitos por um PlayGuard anterior. Depois de refeitos, eles abrem seu homebrew com o carregador desta compilação.",
+        "title": "Homebrews protegidos",
+        "rules": "Regras"
     },
     "hbmenu": {
         "section": "Menu homebrew",
         "cell": "Bloquear o menu homebrew",
         "state_locked": "Bloqueado",
         "state_open": "Aberto",
-        "need_pin": "um PIN do controle dos pais no console (Proteção › Definir ou alterar o PIN)",
+        "need_pin": "um PIN do controle dos pais no console (Proteção › PIN)",
         "need_patches": "os patches de assinatura de que os forwarders precisam (sys-patch: veja Console › Patches de jogos)",
         "need_self": "o forwarder do PlayGuard no menu HOME (acima)",
         "need_menu": "um forwarder do sphaira ou do hbmenu protegido com o PIN (Outro homebrew, depois Proteger com o PIN)",
@@ -1235,9 +1222,9 @@
         "lifted_rescue": "O sysmodule de recuperação desbloqueou, como o arquivo RESCUE pedia. Bloqueie de novo quando terminar.",
         "lift_failed": "Não foi possível desbloquear o menu homebrew na inicialização",
         "lift_failed_detail": "O sysmodule de recuperação devia desbloquear, mas não conseguiu gravar override_config.ini: ele pode continuar bloqueado. Desbloqueie aqui ou pelo computador.",
-        "open": "Forwarders",
+        "open": "Homebrews protegidos",
         "gone": "Um forwarder não está mais no menu HOME",
-        "gone_detail": "Excluído fora do PlayGuard (Configurações do console › Gerenciamento de dados): {}. Instale de novo em Forwarders, ou esqueça.",
+        "gone_detail": "Excluído fora do PlayGuard (Configurações do console › Gerenciamento de dados): {}. Instale de novo em \"Homebrews protegidos\", ou esqueça.",
         "route": "O menu homebrew está bloqueado, mas falta um caminho de volta",
         "route_detail": "Sem ele, o PlayGuard e os homebrew podem ficar fora de alcance:",
         "sd_writers": "Estes homebrew gravam no cartão SD e não estão protegidos: {}. Iniciados pelo menu HOME, eles poderiam alterar o arquivo do bloqueio.",
@@ -1245,7 +1232,7 @@
         "protect_then_lock": "Proteger todos e bloquear",
         "lock_anyway": "Bloquear sem proteger",
         "removed": "O bloqueio do menu homebrew foi removido",
-        "removed_detail": "O bloqueio não está mais em override_config.ini: foi removido fora do PlayGuard (pelo computador ou por um homebrew). Bloqueie de novo em Forwarders.",
+        "removed_detail": "O bloqueio não está mais em override_config.ini: foi removido fora do PlayGuard (pelo computador ou por um homebrew). Bloqueie de novo em \"Homebrews protegidos\".",
         "check": "Verificar o menu homebrew",
         "check_not_locked": "O menu homebrew não está bloqueado: o álbum e um jogo aberto segurando R abrem ele sem o PIN. Bloquear mostra o que falta fazer.",
         "check_file": "{}: {}",
@@ -1316,7 +1303,9 @@
         "verify_how": "Saia do PlayGuard, inicie {} pelo ícone no menu HOME e digite o PIN: quando o menu abrir, o PlayGuard sabe que este caminho de volta funciona. Depois volte aqui.",
         "summary_doors": "Abre sem o PIN: {}",
         "rescue_written": "Criada em {}",
-        "rescue_print": "Para imprimir: {} no cartão SD"
+        "rescue_print": "Para imprimir: {} no cartão SD",
+        "menu_locked": "Menu bloqueado",
+        "menu_open": "Menu aberto"
     },
     "about": {
         "changelog_full": "Lista completa de alterações",
@@ -1362,7 +1351,7 @@
         "fw_missing": "faltam {}",
         "fw_put_back": "colocar de volta",
         "forwarders_lock_title": "O menu homebrew estava bloqueado",
-        "forwarders_lock": "Ele estava bloqueado quando este backup foi feito. Bloqueie de novo em Proteção › Forwarders: as verificações vêm primeiro."
+        "forwarders_lock": "Ele estava bloqueado quando este backup foi feito. Bloqueie de novo em Proteção › Homebrews protegidos: as verificações vêm primeiro."
     },
     "full_backup": {
         "section": "Backup completo",
@@ -2039,7 +2028,7 @@
         },
         "restrictions": {
             "choose": "Escolher este nível",
-            "custom": "cada configuração é escolhida abaixo",
+            "custom": "as configurações ficam à sua escolha",
             "up_to": "software até {}",
             "any_age": "software para todas as idades",
             "sns": "Redes sociais",
@@ -2335,6 +2324,37 @@
         },
         "server_sharing": {
             "what": "Você escolhe o que este console conta ao servidor. O PIN é pedido antes de um sim, nunca para parar."
+        },
+        "restrictions": {
+            "what": "O que a criança pode abrir e fazer sem o PIN: um nível pronto por idade, ou Personalizado, cujas configurações você escolhe uma a uma. O sistema de classificação e o modo VR também estão lá.",
+            "limits": "São as mesmas opções de Configurações do console › Controle dos pais."
+        },
+        "pin": {
+            "what": "O código que o console pede para iniciar um jogo restrito ou jogar além do limite. Aqui você o define, altera ou mostra, e escolhe se o PlayGuard também o pede."
+        },
+        "protect_app": {
+            "what": "Quem pode alterar as configurações no PlayGuard: qualquer pessoa (Nunca), só os pais (Antes de alterar), ou ninguém entra sem o PIN (Para abrir o PlayGuard). Reativar o controle dos pais nunca o pede."
+        },
+        "pin_ask_again": {
+            "what": "Ativado, o PIN é pedido de novo 5 minutos depois de digitado, ou após 5 minutos fora do PlayGuard. Desativado, depois de digitado, vale até o PlayGuard fechar."
+        },
+        "sns": {
+            "what": "Os jogos não podem mais publicar capturas ou mensagens em redes sociais sem o PIN."
+        },
+        "unlock": {
+            "what": "Suspende todas as restrições e o limite de tempo de jogo até você reativá-los, ou até o console reiniciar."
+        },
+        "delete_all": {
+            "what": "Apaga do console o PIN, todas as restrições e o limite de tempo de jogo. As configurações, sem o PIN, são salvas antes no cartão SD."
+        },
+        "phone_app": {
+            "what": "O aplicativo Controle dos Pais da Nintendo está vinculado a este console. Na próxima sincronização, ele pode substituir as configurações feitas no PlayGuard. Desvincule-o aqui, mesmo offline."
+        },
+        "week_tries": {
+            "what": "Quantas vezes cada homebrew protegido foi aberto, recusado ou mantido fechado nos últimos sete dias, e em que horários o PIN foi recusado."
+        },
+        "custom_level": {
+            "what": "O limite de idade, as publicações em redes sociais e a comunicação, definidos um a um. Só contam enquanto o nível for Personalizado."
         }
     },
     "sections": {

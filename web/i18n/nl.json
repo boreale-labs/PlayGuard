@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "Gestart via zijn HOME-pictogram (forwarder)"},
   "background": {"label": "PlayGuard op de achtergrond"},
   "hbloader": {"label": "Een loader die een update aan een store kan doorgeven"},
-  "forwarders": {"label": "Al gemaakte forwarders (Console › Forwarders)"},
+  "forwarders": {"label": "Al gemaakte forwarders (Bescherming › Beveiligde homebrews)"},
   "docked": {"label": "In het dock (op de tv)"},
   "battery": {"label": "Op de accu (geen lader)"},
   "boot_choice": {"label": "Antwoord op 'vorige build?' bij het opstarten", "options": {"": "B", "a": "A"}},

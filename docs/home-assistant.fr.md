@@ -52,7 +52,7 @@ Mosquitto de Home Assistant est le plus simple.
    aléatoire (8 caractères, jamais le numéro de série), et **Connexion** (de retour
    sur *Home Assistant*) affiche *En ligne* en quelques secondes.
 
-Changer l'un de ces réglages demande le code PIN quand *Protection › Protéger PlayGuard par le
+Changer l'un de ces réglages demande le code PIN quand *Protection › Code PIN › Protéger PlayGuard par le
 code PIN* vaut *Avant un changement* : le lien peut modifier la console.
 
 ## Garder le lien quand PlayGuard est fermé
@@ -227,7 +227,7 @@ Avec lui, un ordre se passe exactement comme un changement fait sur la
 console : quand le minuteur décompte, PlayGuard déverrouille un instant le
 contrôle parental avec le code PIN enregistré, écrit, puis reverrouille.
 
-Avec *Protection › Contrôle parental en pause dans PlayGuard* activé, le
+Avec *Protection › Code PIN › Contrôle parental en pause dans PlayGuard* activé, le
 contrôle parental est en pause pendant que vous êtes dans PlayGuard : Home
 Assistant voit toujours la console telle qu'elle est pour l'enfant.
 *Déverrouillé* activé à ce moment-là garde ce déverrouillage une fois PlayGuard

@@ -353,7 +353,7 @@ forwarders left out), `total_min` every title played, every account, the
 homebrews included: the games' `total_min` and `homebrew_min` (the homebrews'
 time since first played) add up to it. `homebrews` is the number of `.nro`
 files in the SD card's `/switch` folder and its sub-folders one level down
-(what *Protection › Forwarders* offers), `forwarders` the forwarders installed
+(what *Protection › Protected homebrew* offers), `forwarders` the forwarders installed
 (PlayGuard's own included); `null` when not known (the installed titles never
 checked). Home Assistant's native discovery has the totals; the
 integration lists every game on *Games installed* (an attribute) and keeps
@@ -429,7 +429,7 @@ named, game or homebrew (`now_playing`, the events, `now`). What a title is
 |---|---|---|
 | The title ID below `0100000000010000` | The console's own program | Certain: Nintendo numbers its applications from `0100000000010000` (switchbrew's title list) |
 | The title ID's top byte other than `01` | A homebrew | Certain the other way round: no Nintendo application has one. sphaira and PlayGuard give their forwarders `05` (`core/forwarder_pack.h`); a homebrew under a `01…` ID is not caught by this |
-| *Protection › Forwarders*' record (`forwarders.json`) | A homebrew, PlayGuard's own told apart | Certain for those PlayGuard made, whatever their ID |
+| *Protection › Protected homebrew*' record (`forwarders.json`) | A homebrew, PlayGuard's own told apart | Certain for those PlayGuard made, whatever their ID |
 | PlayGuard's record, `nand/<system>/titles.txt` | What was seen before | As sure as when it was written: a forwarder keeps its kind and name after it is deleted |
 
 What a control.nacp says was looked at and not used: a forwarder's is its

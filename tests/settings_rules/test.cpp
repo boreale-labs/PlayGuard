@@ -83,6 +83,9 @@ void test_pin()
     CHECK(with(Setting::ProtectApp, &Facts::protects, false));
     CHECK(!with(Setting::HomebrewPin, &Facts::pin_homebrew, false));
     CHECK(with(Setting::ProtectHomebrew, &Facts::pin_homebrew, false));
+    // Every one protected already: nothing left to protect, the rules stay.
+    CHECK(!with(Setting::ProtectHomebrew, &Facts::open_homebrew, false));
+    CHECK(with(Setting::HomebrewPin, &Facts::open_homebrew, false));
     CHECK(!with(Setting::PhoneApp, &Facts::no_phone_app, true));
     CHECK(!with(Setting::LevelDetails, &Facts::custom_level, false));
 }

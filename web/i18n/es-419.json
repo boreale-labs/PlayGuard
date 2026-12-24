@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "Iniciado desde su ícono de HOME (forwarder)"},
   "background": {"label": "PlayGuard en segundo plano"},
   "hbloader": {"label": "Un cargador que puede pasar una actualización a una tienda"},
-  "forwarders": {"label": "Forwarders ya creados (Consola › Forwarders)"},
+  "forwarders": {"label": "Forwarders ya creados (Protección › Homebrews protegidos)"},
   "docked": {"label": "En la base (en la TV)"},
   "battery": {"label": "Con batería (sin cargador)"},
   "boot_choice": {"label": "Respuesta a «¿versión anterior?» al iniciar", "options": {"": "B", "a": "A"}},

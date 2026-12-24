@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- Console › Forwarders: a card first (the homebrew menu locked or not,
-     the ways back, what opens it without the PIN, the rescue module); the homebrew on the HOME menu as games, A on one
-     for its details, a new name or publisher, installing it again or
-     deleting it; below, PlayGuard itself on the HOME menu, or another
-     homebrew; last, the homebrew menu locked, so that a homebrew starts only
-     from its forwarder. The list is rebuilt by
-     source/activity/forwarders_activity.cpp. -->
+<!-- Protection › Protected homebrew: a card first (the homebrew menu locked
+     or not, the ways back, what opens it without the PIN, the rescue
+     module); the homebrew on the HOME menu as games, A on one for its
+     details, a new name or publisher, installing it again or deleting it;
+     below, PlayGuard itself on the HOME menu while it is not there, or
+     another homebrew; last, the homebrew menu locked, so that a homebrew
+     starts only from its forwarder, and the rules of the protected ones. The
+     list is rebuilt by source/activity/forwarders_activity.cpp. -->
 
 <aurore:AppletFrame
     iconInterpolation="linear">
 
     <ScrollView
-        title="@i18n/playguard/forwarders/open"
+        title="@i18n/playguard/forwarders/title"
         icon="@res/img/app_icon.png"
         width="auto"
         height="auto"
@@ -38,15 +39,11 @@
             <aurore:Header title="@i18n/playguard/forwarders/section_add" marginTop="24" marginBottom="8"/>
             <aurore:DetailCell id="fw_self" title="PlayGuard"/>
             <aurore:DetailCell id="fw_other" title="@i18n/playguard/forwarders/other"/>
-            <aurore:DetailCell id="fw_reinstall" title="@i18n/playguard/forwarders/reinstall_all"/>
             <aurore:Header id="fw_lock_header" title="@i18n/playguard/hbmenu/section" marginTop="24" marginBottom="8"/>
             <aurore:DetailCell id="fw_set_pin" title="@i18n/playguard/forwarders/set_pin" visibility="gone"/>
             <aurore:DetailCell id="fw_lock" title="@i18n/playguard/hbmenu/cell"/>
             <aurore:DetailCell id="fw_protect_all" title="@i18n/playguard/forwarders/protect_all"/>
-            <aurore:DetailCell id="fw_pause" title="@i18n/playguard/forwarders/pause_cell"/>
-            <aurore:DetailCell id="fw_wait" title="@i18n/playguard/forwarders/wait_cell"/>
-            <aurore:DetailCell id="fw_week" title="@i18n/playguard/forwarders/week_cell"/>
-            <aurore:DetailCell id="fw_lock_check" title="@i18n/playguard/hbmenu/check"/>
+            <aurore:DetailCell id="fw_rules" title="@i18n/playguard/forwarders/rules"/>
 
         </aurore:Box>
 
