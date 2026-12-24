@@ -8,6 +8,7 @@
 #include <ctime>
 #include <sys/stat.h>
 #include <functional>
+#include <map>
 #include <memory>
 #include <aurore.hpp>
 
@@ -58,6 +59,8 @@ struct Prefetched
     std::vector<ForwarderRecord> records;
     Result rc = 0;
     forwarders_logic::Build build;
+    std::map<std::string, bool> on_card;   // the .nro files of the forwarders made: there or not
+    std::string pause;                     // the gate's pause file
 };
 std::shared_ptr<Prefetched> s_prefetched;
 
@@ -92,18 +95,27 @@ void prefetch_home_menu(std::function<void()> done)
         // Here and not on the main thread, which would wait for the gate: over
         // half a second on a console's SD card.
         const auto start = std::chrono::steady_clock::now();
-        read->build = build_for(forwarders::list());
+        const std::vector<forwarders::Made> made = forwarders::list();
+        read->build = build_for(made);
         aurore::Logger::debug("forwarders: loader, gate and badge known in {:.1f} ms, off the main thread",
                               std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
+        for (const forwarders::Made& m : made) read->on_card.try_emplace(m.nro, nro_exists(m.nro));
+        read->pause = read_pause();
+        const std::shared_ptr<GateLog> log = read_gate_log();
         if (ui::quitting()) return;
-        aurore::sync([read, done]() {
+        aurore::sync([read, log, done]() {
             s_prefetched = read;
+            keep_gate_log(log);
             done();
         });
     });
 }
 
-void release_home_menu() { s_prefetched.reset(); }
+void release_home_menu()
+{
+    s_prefetched.reset();
+    keep_gate_log(nullptr);
+}
 
 std::vector<forwarders_logic::Row> rows()
 {
@@ -125,9 +137,13 @@ std::vector<forwarders_logic::Row> rows()
     std::vector<forwarders_logic::Installed> installed;
     for (u32 i = 0; i < count; i++)
         installed.push_back({ records[i].id, records[i].name, records[i].author, records[i].version });
-    std::vector<forwarders_logic::Row> out = forwarders_logic::merge(forwarders::list(), installed, nro_exists, self_nro());
+    std::vector<forwarders_logic::Row> out = forwarders_logic::merge(forwarders::list(), installed, [](const std::string& nro) {
+        if (s_prefetched)
+            if (const auto it = s_prefetched->on_card.find(nro); it != s_prefetched->on_card.end()) return it->second;
+        return nro_exists(nro);
+    }, self_nro());
     // Paused after refusals (the gate's file), until a time still to come.
-    const std::string pause = read_pause();
+    const std::string pause = s_prefetched ? s_prefetched->pause : read_pause();
     const uint64_t now = (uint64_t)std::time(nullptr);
     for (auto& r : out) {
         uint64_t until = 0;

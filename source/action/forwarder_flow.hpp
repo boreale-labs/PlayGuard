@@ -23,8 +23,9 @@ std::vector<forwarders_logic::Row> rows();
 // Start-up: reads the HOME menu on a task of its own (the console's service
 // only, no screen state), and works out what this build makes a forwarder
 // with (its loader, its gate, its badge: files read and hashed) when some
-// were made; then `done` runs on the main thread. rows() and to_refresh()
-// use that reading until release_home_menu(). It takes a second or more
+// were made, and reads the gate's log; then `done` runs on the main thread.
+// rows(), to_refresh(), take_log() and week_climb() use that reading until
+// release_home_menu(). It takes a second or more
 // with many games on a console, which the main thread must not wait for.
 void prefetch_home_menu(std::function<void()> done);
 void release_home_menu();
