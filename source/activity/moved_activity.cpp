@@ -9,7 +9,7 @@
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
-#include "view/section_list.hpp"
+#include "view/section_row.hpp"
 
 namespace
 {
@@ -59,7 +59,7 @@ void MovedActivity::onContentAvailable()
         std::string names;
         for (const Setting& setting : section.settings)
             if (setting.layout > config::get().screens_seen) names += (names.empty() ? "" : ", ") + aurore::getStr(setting.name);
-        if (!names.empty()) sections->addView(section_list::row(ui::tab::icon(section.position), aurore::getStr(section.name), names));
+        if (!names.empty()) sections->addView(section_row::make(ui::tab::icon(section.position), aurore::getStr(section.name), names));
     }
     // The list takes the first focus: with a large text, the screen opens at its top.
     sections->setFocusable(true);

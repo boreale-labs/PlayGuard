@@ -423,7 +423,7 @@ DYNAMIC_KEYS = {
     "history/sources/": array_of("source/action/history_logic.cpp", "SOURCES"),
     "system_titles/": array_of("source/util/system_titles.cpp", "TITLES"),
     "pin_lock/modes/": array_of("source/action/pin_lock_logic.cpp", "MODES"),
-    "sections/": [t for t in array_of("source/util/config.hpp", "START_TABS") if t not in ("dashboard", "activity")],   # section_list.cpp
+    "sections/": [t for t in array_of("source/util/config.hpp", "START_TABS") if t not in ("dashboard", "activity")],   # home_shore.cpp
     "tabs/": array_of("source/util/config.hpp", "START_TABS") +
     re.findall(r'open_label\("(\w+)"\)', read(f"{ROOT}/source/action/notice_sources.cpp")) +
     re.findall(r'"tab/(\w+)"', read(f"{ROOT}/source/activity/screen_hooks.cpp")),   # a tab's screen name, for the way back
