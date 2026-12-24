@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 e0d245e79c5e -->
+<!-- translated from docs/getting-started.md, sha256 8a14178364c0 -->
 # Como começar
 
 Do cartão SD a uma consola configurada para o seu filho, em cerca de dez minutos, e depois as tarefas do dia a dia. Voltar ao [README](../../README.md).
@@ -24,11 +24,11 @@ Abra o PlayGuard **sobre um jogo** (mantenha R premido ao iniciar um jogo, com o
 
 - sobre um jogo, o PlayGuard corre como aplicação, com toda a sua memória; a partir do álbum, corre como applet, com menos;
 - a consola conta o tempo passado no PlayGuard como tempo desse jogo e atribui-o ao utilizador escolhido no arranque: o de um dos pais, não o de uma criança;
-- esse tempo conta como tempo de jogo da criança, a menos que *Proteção › Pausar o controlo parental enquanto estou no PlayGuard* esteja ativado (ativado por predefinição): então, depois de introduzido o PIN, o PlayGuard põe o controlo parental em pausa enquanto está nele, e volta a ativar-se quando sai.
+- esse tempo conta como tempo de jogo da criança, a menos que *Proteção › PIN › Pausar o controlo parental enquanto estou no PlayGuard* esteja ativado (ativado por predefinição): então, depois de introduzido o PIN, o PlayGuard põe o controlo parental em pausa enquanto está nele, e volta a ativar-se quando sai.
 
 ## 3. Siga os *Primeiros passos*
 
-No primeiro arranque, aparece o guia *Primeiros passos* (mais tarde: *Ajuda e sobre › Ajuda e diagnóstico › Primeiros passos*). *Hoje* mostra os mesmos passos num cartão até estarem feitos (*1 de 3*):
+No primeiro arranque, o PlayGuard pergunta que aspeto quer (*Horizonte*, *Boréale* ou *Mosaico*: pode mudá-lo a qualquer momento em *Preferências › Aspeto*) e depois aparece o guia *Primeiros passos* (mais tarde: *Ajuda e sobre › Ajuda e diagnóstico › Primeiros passos*). *Hoje* mostra os mesmos passos num cartão até estarem feitos (*1 de 3*):
 
 1. **O PIN.** O PIN da própria consola, pedido pelo menu HOME para iniciar um jogo depois do limite ou para alterar as definições. Evite 0000, 1234 ou 2580: o PlayGuard assinala um PIN que qualquer pessoa experimentaria primeiro.
 2. **Um limite diário.** O mesmo todos os dias, ou um para os dias úteis e outro para o fim de semana. Mais tarde, altere qualquer dia em separado em *Tempo de jogo*.
@@ -36,7 +36,7 @@ No primeiro arranque, aparece o guia *Primeiros passos* (mais tarde: *Ajuda e so
 
 ## 4. Desvincule a aplicação móvel
 
-Ainda associada à aplicação *Controlo Parental* da Nintendo (ou uma consola em segunda mão associada à de outra pessoa)? *Proteção › Desvincular a aplicação móvel*. Caso contrário, a próxima sincronização da aplicação substitui o que definiu no PlayGuard. Funciona offline.
+Ainda associada à aplicação *Controlo Parental* da Nintendo (ou uma consola em segunda mão associada à de outra pessoa)? *Proteção › App Controlo Parental*. Caso contrário, a próxima sincronização da aplicação substitui o que definiu no PlayGuard. Funciona offline.
 
 ## 5. Acerte o relógio de rede
 
@@ -50,7 +50,7 @@ Uma consola sem Internet: quando nenhum servidor responde, o PlayGuard propõe a
 
 ## 7. Proteja o próprio PlayGuard
 
-*Proteção › Proteger o PlayGuard com o PIN*:
+*Proteção › PIN › Proteger o PlayGuard com o PIN*:
 
 - **Antes de uma alteração** (a predefinição) — qualquer pessoa pode ver, só o pai ou a mãe altera alguma coisa;
 - **Para abrir o PlayGuard** — um ecrã de bloqueio ao arrancar;
@@ -70,16 +70,16 @@ Uma consola sem Internet: quando nenhum servidor responde, o PlayGuard propõe a
 | Dar mais tempo hoje | *Hoje › Tempo extra* (+15 min, +30 min, +1 h). É retirado sozinho no dia seguinte. |
 | Dar mais tempo noutro dia | *Hoje › Tempo extra › Outro dia…* |
 | Terminar por hoje | *Hoje › Terminar por hoje*: agora, ou daqui a 5 minutos para guardar. |
-| Alterar o limite de um dia | *Tempo de jogo*: Ⓐ no dia, ↑/↓, depois **+** para guardar. |
+| Alterar o limite de um dia | *Tempo de jogo › Limites por dia*: Ⓐ no dia, ↑/↓, depois **+** para guardar. |
 | Alternar entre o tempo de aulas e as férias | *Tempo de jogo › Limites por dia › Perfis*. |
 | Ver quem jogou a quê | *Atividade*: por jogo, por conta, hoje, 7 dias, desde sempre; uma exportação. |
 | Bloquear todos os jogos por agora | *Proteção › Bloquear todos os jogos*. Quando é desativado, os limites anteriores voltam. |
-| Pedir uma pausa depois de um período de jogo | *Tempo de jogo › Pausas* ([pausas para descansar a vista](features.md#pausas-para-descansar-a-vista)). |
+| Pedir uma pausa depois de um período de jogo | *Tempo de jogo › Pausas para os olhos* ([pausas para descansar a vista](features.md#pausas-para-descansar-a-vista)). |
 | Limitar a semana inteira | *Tempo de jogo › Limite semanal ›* ([detalhes](features.md#limite-semanal)). |
-| Definir uma hora de dormir, ou uma por dia | *Tempo de jogo › Alarme de hora de dormir* (Ⓨ *Por dia* para os dias úteis, o fim de semana ou um dia). |
-| Proteger um homebrew no menu HOME | *Proteção › Forwarders ›* ([detalhes](features.md#forwarders)). |
+| Definir uma hora de dormir, ou uma por dia | *Tempo de jogo › Hora de dormir* (*Por dia* para os dias úteis, o fim de semana ou um dia). |
+| Proteger um homebrew no menu HOME | *Proteção › Homebrews protegidos ›* ([detalhes](features.md#forwarders)). |
 | Ver o registo | *Ajuda e sobre › Registos e relatórios › Abrir o registo da app* (o nível registado define-se por baixo). |
-| Anular uma alteração | **ZR** *Anular* logo a seguir, ou *Cópias › Alterações do PlayGuard* a qualquer momento. |
+| Anular uma alteração | **ZR** *Anular* logo a seguir, ou *Cópias › Histórico de alterações* a qualquer momento. |
 | Guardar uma cópia das definições | *Cópias › Criar uma cópia de segurança* (nunca o PIN). |
 | Saber o que precisa de si | O sino (Ⓨ): o que fazer a âmbar, o que saber com um "i". |
 

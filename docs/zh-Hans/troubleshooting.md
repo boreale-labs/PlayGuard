@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
+<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
 # 故障排除
 
 重新进入被锁定的主机、常见问题、报告问题，以及开发者模式。返回 [README](../../README.md)。
@@ -11,7 +11,7 @@ PlayGuard 只能看到它所运行的系统的家长控制：**emuMMC 和 sysMMC
 
 你知道 PIN，但前任主人的手机应用仍然关联着（解除关联失败，或者恢复出厂设置时要求输入他们的账号）。
 
-*保护 › 解除手机应用的关联*，然后，如果你完全不想要家长控制，再选 *删除所有家长控制*。两者都可以离线使用，在 emuMMC 和 sysMMC 上都一样。
+*保护 › 家长控制应用*，然后，如果你完全不想要家长控制，再选 *保护 › 高级 › 删除所有家长控制*。两者都可以离线使用，在 emuMMC 和 sysMMC 上都一样。
 
 ### 忘记了 PIN
 
@@ -19,13 +19,13 @@ PlayGuard 只能看到它所运行的系统的家长控制：**emuMMC 和 sysMMC
 
 ### 游戏时间阻止了一切（限制为 0 分钟），而且忘记了 PIN
 
-这时 PlayGuard 本身无法启动。请**事先**安装可选的恢复 sysmodule（*Connections › 组件*，或手动安装 `playguard-rescue.zip`）；被锁在外面时，在 SD 卡上放一个空的 `config/playguard/RESCUE` 文件并启动主机——它会解除主机的锁定，让 PlayGuard 能够打开。见 [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)（英文）。
+这时 PlayGuard 本身无法启动。请**事先**安装可选的恢复 sysmodule（*连接 › 组件*，或手动安装 `playguard-rescue.zip`）；被锁在外面时，在 SD 卡上放一个空的 `config/playguard/RESCUE` 文件并启动主机——它会解除主机的锁定，让 PlayGuard 能够打开。见 [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)（英文）。
 
-这个模块必须与 PlayGuard 的版本一致：每次更新 PlayGuard 后，重新解压该版本的 `playguard-rescue.zip`（或者在 *Connections › 组件* 中选择 *更新*），然后重启主机。较旧的模块留下的报告 PlayGuard 无法核验：这时恢复画面不提供任何操作，会说明模块较旧，再次使用 `RESCUE` 也是同样的结果，直到它被更新。
+这个模块必须与 PlayGuard 的版本一致：每次更新 PlayGuard 后，重新解压该版本的 `playguard-rescue.zip`（或者在 *连接 › 组件* 中选择 *更新*），然后重启主机。较旧的模块留下的报告 PlayGuard 无法核验：这时恢复画面不提供任何操作，会说明模块较旧，再次使用 `RESCUE` 也是同样的结果，直到它被更新。
 
 ### Homebrew 菜单被锁定
 
-*保护 › 转发器 › 锁定自制软件菜单* 让相册和按住 R 启动的游戏都无法打开 Homebrew 菜单。如果 PlayGuard 的转发器和受保护的菜单都不在了（在主机的“设置”中被删除，或者在另一个系统上：锁定位于 SD 卡上，sysMMC 和 emuMMC 都会读取它）：
+*保护 › 受保护的自制软件 › 锁定自制软件菜单* 让相册和按住 R 启动的游戏都无法打开 Homebrew 菜单。如果 PlayGuard 的转发器和受保护的菜单都不在了（在主机的“设置”中被删除，或者在另一个系统上：锁定位于 SD 卡上，sysMMC 和 emuMMC 都会读取它）：
 
 - **从电脑上：** 删除 SD 卡上的 `atmosphere/config/override_config.ini`（或者放回 `config/playguard/override_config.ini.backup`，即原来的文件），然后重启主机。
 - **安装了恢复 sysmodule 时**（可选）：在 SD 卡上放一个空的 `config/playguard/RESCUE` 文件并重启；该 sysmodule 会在启动时解除锁定，PlayGuard 下次启动时会说明这一点。锁定之后更新了 Atmosphère，也会以同样的方式解除锁定。
@@ -47,8 +47,8 @@ PlayGuard 帮不上忙：它需要 Atmosphère。任天堂客服的主密钥（m
 
 ### 我的限制自己变了
 
-- **手机应用仍然关联着。** 它下次同步会覆盖 PlayGuard 设置的内容：*保护 › 解除手机应用的关联*。
-- **其他工具，或者配置。** 限制与 PlayGuard 上次看到的不同时，*今天* 会显示一张琥珀色卡片，*备份 › 通过PlayGuard进行的更改* 会列出在 PlayGuard 之外发现的每项更改。在其中一项上按 Ⓐ 会恢复之前的值。
+- **手机应用仍然关联着。** 它下次同步会覆盖 PlayGuard 设置的内容：*保护 › 家长控制应用*。
+- **其他工具，或者配置。** 限制与 PlayGuard 上次看到的不同时，*今天* 会显示一张琥珀色卡片，*备份 › 更改历史* 会列出在 PlayGuard 之外发现的每项更改。在其中一项上按 Ⓐ 会恢复之前的值。
 - **计划的配置**已被应用，或者在它的时间段结束后被换回（*游戏时间 › 各天的限制 › 配置 › 计划的配置*）。
 
 ### 孩子玩超过了限制
@@ -68,7 +68,7 @@ PlayGuard 帮不上忙：它需要 Atmosphère。任天堂客服的主密钥（m
 
 ### PlayGuard 总是要求输入 PIN，或者从不要求
 
-*保护 › 用PIN保护PlayGuard*：*更改前*（默认）只在第一次更改之前要求一次，PIN 在 PlayGuard 关闭之前一直有效。*5分钟后再次要求输入PIN* 会在 5 分钟后再次要求。*显示PIN* 总是要求输入。
+*保护 › PIN › 用PIN保护PlayGuard*：*更改前*（默认）只在第一次更改之前要求一次，PIN 在 PlayGuard 关闭之前一直有效。*5分钟后再次要求输入PIN* 会在 5 分钟后再次要求。*显示PIN* 总是要求输入。
 
 ### 游戏无法启动，或者在 HOME 菜单中显示“!”
 
@@ -76,24 +76,24 @@ PlayGuard 帮不上忙：它需要 Atmosphère。任天堂客服的主密钥（m
 
 ### 受保护的转发器显示错误 2347-0100
 
-它的门禁（`config/playguard/gate-….nro`）已不再是制作转发器时的那个文件：它在 SD 卡上被更改或替换了，所以转发器不会启动它。从 PlayGuard 自己的转发器打开 PlayGuard：它在启动时会重新写入门禁；*保护 › 转发器 › 全部重新安装* 会用它重新制作所有转发器。
+它的门禁（`config/playguard/gate-….nro`）已不再是制作转发器时的那个文件：它在 SD 卡上被更改或替换了，所以转发器不会启动它。从 PlayGuard 自己的转发器打开 PlayGuard：它在启动时会重新写入门禁；*保护 › 受保护的自制软件 › 全部重新安装* 会用它重新制作所有转发器。
 
 ### 受保护的转发器一打开就关闭（“发生错误”）
 
-在出现任何 PlayGuard 画面之前，没有错误代码（Atmosphère 在 `atmosphere/crash_reports/` 中的报告指出 `forwarder` 模块，结果为 `2000-0000`）：它是由某个 PlayGuard 制作的，而那个 PlayGuard 的门禁在构建时缺少资源，被转发器的加载程序拒绝了。更新 PlayGuard，然后重新制作它：铃铛和 *保护 › 转发器* 会为每个用较旧加载程序制作的转发器提供这一操作。
+在出现任何 PlayGuard 画面之前，没有错误代码（Atmosphère 在 `atmosphere/crash_reports/` 中的报告指出 `forwarder` 模块，结果为 `2000-0000`）：它是由某个 PlayGuard 制作的，而那个 PlayGuard 的门禁在构建时缺少资源，被转发器的加载程序拒绝了。更新 PlayGuard，然后重新制作它：铃铛和 *保护 › 受保护的自制软件* 会为每个用较旧加载程序制作的转发器提供这一操作。
 
 ### 受保护的转发器输入 PIN 后停在门禁画面上
 
-PIN 已被接受，带有 Homebrew 图标的画面却一直停着，之后什么也没有发生：它的门禁用单个缓冲区绘制了那个画面，然后一直等待绘制下一个画面。更新 PlayGuard，然后重新制作它：铃铛和 *保护 › 转发器* 会为每个用较旧门禁制作的转发器提供这一操作。
+PIN 已被接受，带有 Homebrew 图标的画面却一直停着，之后什么也没有发生：它的门禁用单个缓冲区绘制了那个画面，然后一直等待绘制下一个画面。更新 PlayGuard，然后重新制作它：铃铛和 *保护 › 受保护的自制软件* 会为每个用较旧门禁制作的转发器提供这一操作。
 
 ### 转发器显示“无法启动软件”
 
 主机拒绝启动它：仍有一项签名检查在起作用。按以下顺序排查：
 
-- **sys-patch 旁边还有 sigpatch 文件。** sys-patch 运行时，`atmosphere/kip_patches/fs_patches`、`loader_patches` 或 `atmosphere/exefs_patches/es_patches` 中还有 `.ips` 文件：两个工具在修补同样的检查，这是 GBAtemp 上 sys-patch 和 sigpatch 讨论帖中最常提到的原因。*主机 › 游戏补丁* 会对此发出提示，在那里按 Ⓐ 可以把它们移到一旁（移到 `config/playguard/sigpatches-aside/`，从不删除；hekate 的 `bootloader/patches.ini` 保持不动）。然后重启主机。
+- **sys-patch 旁边还有 sigpatch 文件。** sys-patch 运行时，`atmosphere/kip_patches/fs_patches`、`loader_patches` 或 `atmosphere/exefs_patches/es_patches` 中还有 `.ips` 文件：两个工具在修补同样的检查，这是 GBAtemp 上 sys-patch 和 sigpatch 讨论帖中最常提到的原因。*主机 › 信息 › 游戏补丁* 会对此发出提示，在那里按 Ⓐ 可以把它们移到一旁（移到 `config/playguard/sigpatches-aside/`，从不删除；hekate 的 `bootloader/patches.ini` 保持不动）。然后重启主机。
 - **sys-patch 没有应用某个特征码。** 转发器需要它的 fs 和 loader 补丁，也就是它针对这个系统版本的所有特征码（`noncasigchk_17.0.0+`、`nocntchk_19.0.0+`、`noacidsigchk_10.0.0+`），而不只是每个模块一个。*帮助与关于 › 帮助与诊断 › 导出诊断报告* 会在它的 `game patches` 一行列出 sys-patch 的版本和每个没有应用的特征码；`sd:/config/sys-patch/log.ini` 中也有同样的内容。检查 `config/sys-patch/config.ini` 是否修补这个系统（emuMMC 上为 `patch_emummc=1`），并且没有关闭其中任何一项；sys-patch 的维护者本人表示，23.0.x 不需要比 1.6.2.3 更新的 sys-patch。
 - **补丁更改后没有重启。** sys-patch 在开机时打补丁。
-- **由较早版本的 PlayGuard 制作的转发器。** 铃铛和 *保护 › 转发器* 会提议重新制作那些用较旧加载程序构建的转发器。
+- **由较早版本的 PlayGuard 制作的转发器。** 铃铛和 *保护 › 受保护的自制软件* 会提议重新制作那些用较旧加载程序构建的转发器。
 
 ### 铃铛或某个标签页显示琥珀色标记
 
@@ -137,7 +137,7 @@ PIN 已被接受，带有 Homebrew 图标的画面却一直停着，之后什么
 
 ## 开发者模式（研究新的系统版本）
 
-在 *帮助与关于 › 版本* 上按 Ⓨ 七次；*开发者* 会出现在 *帮助与关于* 的 *帮助* 下。它增加了：
+在 *帮助与关于 › 版本* 上按 Ⓨ 七次；*开发者* 会出现在 *帮助与关于* 中。这个模式由主机上的所有 Boréale 应用共用（`sd:/config/boreale/developer.json`）：其他应用会在下次启动时跟随。它增加了：
 
 - 一个**只读**开关——开启后，应用无法更改任何东西：这是研究新系统版本的安全方式（系统版本画面会直接提供这个选项）；
 - 原地**安装其他构建**，在修复发布之前先测试（[见下文](#安装其他构建)）；
