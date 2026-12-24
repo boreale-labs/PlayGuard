@@ -89,9 +89,9 @@ Lines ConnectionsTab::menu()
              homebrews };
 }
 
-void ConnectionsTab::say(const char* id, const std::string& value, const char* color)
+void ConnectionsTab::say(const char* row, const std::string& value, const char* color)
 {
-    aurore::DetailCell* cell = this->rows.cell(id);
+    aurore::DetailCell* cell = this->rows.cell(row);
     ui::set_detail(cell, value);
     cell->detail->setThemeColor("textColor", color);
 }

@@ -44,5 +44,5 @@ class ConnectionsTab : public TabBase
     void show_components();
     std::function<void()> server_changed();
     // A line's value, in amber when there is something to do about it.
-    void say(const char* id, const std::string& value, const char* color);
+    void say(const char* row, const std::string& value, const char* color);
 };
