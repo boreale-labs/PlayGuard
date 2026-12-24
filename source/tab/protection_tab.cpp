@@ -33,7 +33,7 @@ ProtectionTab::ProtectionTab()
     // What the notification bell says is to do here, on its row.
     this->mark(pin.getView(), { "pin_missing", "pin_weak", "pin_lock_off" });
     ages->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "protection: age restrictions opened");
+        klog::info("tab", "protection: age restrictions opened");
         RestrictionsTab::open_screen();
         return true;
     });
