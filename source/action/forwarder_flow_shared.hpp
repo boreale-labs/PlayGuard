@@ -7,6 +7,7 @@
 #include <array>
 #include <cstdint>
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -98,5 +99,20 @@ std::string read_pause();
 // The week's tries (util/gate_tally.hpp): nand_dir()/gate_tally.json.
 std::string       tally_path();
 gate_tally::Tally read_tally(std::string* text = nullptr, bool* newer = nullptr);
+// The gate's log and the week's tries as they are on the SD card, nothing
+// changed there: any thread may read them (start-up's task does).
+struct GateLog
+{
+    bool              there = false;   // a log to take
+    std::string       text;
+    gate_tally::Tally tally;
+    std::string       tally_text;
+    bool              tally_newer = false;
+    int               takes = 0;       // how many logs were taken when it was read
+};
+std::shared_ptr<GateLog> read_gate_log();
+// UI thread: take_log and week_climb go by that reading and not by the card,
+// until keep_gate_log(nullptr). Left aside when a log was taken since it was read.
+void keep_gate_log(std::shared_ptr<GateLog> log);
 
 }   // namespace forwarder_flow::detail

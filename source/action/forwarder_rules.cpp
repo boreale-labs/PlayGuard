@@ -5,8 +5,11 @@
 #include "action/forwarder_flow.hpp"
 
 #include <aurore.hpp>
+#include <atomic>
 #include <cstdio>
+#include <memory>
 #include <string>
+#include <utility>
 
 #include <aurore/cadran/ui/cadran_modal.hpp>
 
@@ -28,6 +31,17 @@ using namespace aurore::literals;
 
 namespace forwarder_flow
 {
+
+namespace
+{
+// The write queue's key for what take_log leaves on the SD card.
+constexpr const char* GATE_LOG_WRITE = "gate log";
+
+std::string log_path() { return paths::data_dir() + "/" + GATE_LOG_NAME; }
+
+std::atomic<int>                 s_takes{ 0 };   // the logs taken in this run
+std::shared_ptr<detail::GateLog> s_log;          // start-up's reading (UI thread only), until released
+}   // namespace
 
 namespace detail
 {
@@ -71,11 +85,31 @@ std::string tally_path()
 // not know), `*newer` set when a newer version wrote it (never written over).
 gate_tally::Tally read_tally(std::string* text, bool* newer)
 {
+    ui::settle_writes(GATE_LOG_WRITE);   // take_log's, still queued
     std::string raw;
     if (newer) *newer = false;
     if (!paths::read_file(tally_path(), raw)) return gate_tally::Tally();
     if (text) *text = raw;
     return gate_tally::parse(raw, newer);
+}
+
+std::shared_ptr<GateLog> read_gate_log()
+{
+    auto log = std::make_shared<GateLog>();
+    log->takes = s_takes.load();
+    ui::settle_writes(GATE_LOG_WRITE);   // one taken a moment ago is still there until its removal, queued
+    log->there = paths::read_file(log_path(), log->text);
+    log->tally = read_tally(&log->tally_text, &log->tally_newer);
+    return log;
+}
+
+void keep_gate_log(std::shared_ptr<GateLog> log)
+{
+    if (log && log->takes != s_takes.load()) {
+        aurore::Logger::debug("forwarders: the gate's log was taken meanwhile, start-up's reading left aside");
+        log = nullptr;
+    }
+    s_log = std::move(log);
 }
 
 }   // namespace detail
@@ -289,15 +323,18 @@ std::vector<forwarders_logic::Refusals> take_log()
     // Each try the gate logged since: into the change history, then gone
     // (only then: a crash before the history is written keeps them for the
     // next start).
-    const std::string path = paths::data_dir() + "/" + GATE_LOG_NAME;
-    std::string text;
-    if (!paths::read_file(path, text)) return {};
+    std::shared_ptr<GateLog> read = s_log;
+    if (!read) {
+        ui::settle_writes(GATE_LOG_WRITE);
+        if (!paths::exists_or_pending(log_path())) return {};
+        read = read_gate_log();
+    }
+    if (!read->there) return {};
+    read->there = false;   // taken once
     std::vector<forwarders::Made> made = forwarders::list();
     // Counted by day, for the week's tries (util/gate_tally.hpp).
-    std::string tally_text;
-    bool        tally_newer = false;
-    gate_tally::Tally tally = read_tally(&tally_text, &tally_newer);
-    const forwarder_rules_logic::Log log = forwarder_rules_logic::fold_log(text, made, tally);
+    gate_tally::Tally tally = read->tally;
+    const forwarder_rules_logic::Log log = forwarder_rules_logic::fold_log(read->text, made, tally);
     for (const auto& t : log.seen) {
         if (t.times.size() < 2) {
             history_flow::record_seen(t.kind, t.when, t.detail);
@@ -315,14 +352,22 @@ std::vector<forwarders_logic::Refusals> take_log()
         if (!forwarders::save(made[i], &err)) aurore::Logger::warning("forwarders: not remembered ({})", err);
     }
     gate_tally::trim(tally, ui::today_date());
-    std::string err;
-    if (tally_newer)
-        aurore::Logger::info("forwarders: the week's tries file is from a newer version, not written over");
-    else if (!paths::ensure_dir(paths::nand_dir()) || !paths::atomic_write(tally_path(), gate_tally::text(tally, tally_text), &err))
-        aurore::Logger::warning("forwarders: the week's tries not kept ({})", err);
-    else
-        aurore::Logger::debug("forwarders: the week's tries kept ({} day(s))", tally.size());
-    std::remove(path.c_str());
+    // On the queue the history's entries above are on, after them: neither the
+    // write nor the removal holds the UI thread.
+    ui::append_later("gate log", GATE_LOG_WRITE,
+                     [newer = read->tally_newer, days = tally.size(), text = gate_tally::text(tally, read->tally_text),
+                      folder = paths::nand_dir(), file = tally_path(), path = log_path()]() {
+        std::string err;
+        if (newer)
+            aurore::Logger::info("forwarders: the week's tries file is from a newer version, not written over");
+        else if (!paths::ensure_dir(folder) || !paths::atomic_write(file, text, &err))
+            aurore::Logger::warning("forwarders: the week's tries not kept ({})", err);
+        else
+            aurore::Logger::debug("forwarders: the week's tries kept ({} day(s))", days);
+        std::remove(path.c_str());
+    });
+    s_takes++;   // after the queue has it: a reading that starts now settles it first
+    if (!read->tally_newer) read->tally = std::move(tally);   // what week_climb goes by at start-up
     return forwarders_logic::repeated_refusals(log.refused);
 }
 
@@ -368,7 +413,7 @@ bool has_week()
 std::string week_climb(std::string* print)
 {
     int now = 0, before = 0;
-    gate_tally::refusals(read_tally(), ui::today_date(), &now, &before);
+    gate_tally::refusals(s_log ? s_log->tally : read_tally(), ui::today_date(), &now, &before);
     if (print) *print = std::format("{}>{}", before, now);
     return gate_tally::rising(now, before) ? aurore::getStr("playguard/forwarders/climb_detail", now, before) : "";
 }
