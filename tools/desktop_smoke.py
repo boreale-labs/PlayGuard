@@ -3549,6 +3549,7 @@ if HORIZON:
     shot("13_rules_saved")
     key("Escape")              # B: Today
     shot("14_back")
+    time.sleep(2)           # "Per-day limits applied." still fading on a slow machine
     key("p")                # every tab in a sheet
     shot("15_all_tabs")
     key("Down", 8)             # Preferences
@@ -3632,7 +3633,10 @@ if BEDTIME:
     finish()
 def look_saved():
     """The look, the palette and the answer to the look screen, as config.json has them."""
-    saved = json.load(open(config_file, encoding="utf-8"))
+    try:
+        saved = json.load(open(config_file, encoding="utf-8"))
+    except FileNotFoundError:   # being saved: the SD card's rename needs the old one gone first
+        return None, None, None
     values = saved.get("look_extra", {}).get("values", {})
     return values.get("kit/appearance"), saved.get("theme_file"), values.get("kit/look_ask")
 LANDSCAPE = "@res/themes/landscape/theme.theme"
