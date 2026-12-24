@@ -11,20 +11,20 @@ Au choix :
 - **Manuellement** — Téléchargez `playguard.zip` dans la [dernière version](https://github.com/boreale-labs/PlayGuard/releases/latest) et extrayez-le à la **racine** de la carte SD. L'application arrive dans `sd:/switch/playguard/`, ses fichiers dans `sd:/config/playguard/`.
 - **sphaira › GitHub** — Le zip de la version contient déjà l'entrée (`/config/sphaira/github/playguard.json`) : après une première installation, mettez à jour depuis *GitHub* dans sphaira. Installé autrement (le Homebrew App Store laisse l'entrée de côté), PlayGuard l'écrit au lancement quand sphaira est sur la carte SD : sphaira propose alors chaque version dès qu'elle est sur GitHub. *Aide et à propos › Entrée dans le menu GitHub de sphaira* (activé par défaut) le désactive et la retire.
 
-Le **sysmodule de récupération** optionnel s'installe depuis PlayGuard (*Connections › Composants*), ou à la main depuis son propre téléchargement (`playguard-rescue.zip`) : extrayez-le lui aussi à la racine de la carte SD, puis redémarrez la console. Il arrive dans `atmosphere/contents/4200000000505247/` et n'agit que quand un fichier `RESCUE` le demande — voir [Console bloquée ?](troubleshooting.md#console-bloquée-).
+Le **sysmodule de récupération** optionnel s'installe depuis PlayGuard (*Connexions › Composants*), ou à la main depuis son propre téléchargement (`playguard-rescue.zip`) : extrayez-le lui aussi à la racine de la carte SD, puis redémarrez la console. Il arrive dans `atmosphere/contents/4200000000505247/` et n'agit que quand un fichier `RESCUE` le demande — voir [Console bloquée ?](troubleshooting.md#console-bloquée-).
 
 Ouvrez ensuite PlayGuard **par-dessus un jeu**, avec le compte d'un parent ([pourquoi](compatibility.md#lanceurs)).
 
 ## Mettre à jour
 
 - **Dans PlayGuard :** *Aide et à propos › Mises à jour › Mettre à jour avec* choisit comment — dans PlayGuard même (il télécharge la version, la vérifie, se remplace et redémarre), sphaira, le Homebrew App Store ou à la main. Avec *Rechercher les mises à jour chaque jour* activé, PlayGuard s'ouvre sur la nouvelle version quand il y en a une.
-- **Le sysmodule de récupération** suit la version de PlayGuard : après chaque mise à jour, extrayez à nouveau le `playguard-rescue.zip` de cette version (ou *Mettre à jour* dans *Connections › Composants*), puis redémarrez la console.
+- **Le sysmodule de récupération** suit la version de PlayGuard : après chaque mise à jour, extrayez à nouveau le `playguard-rescue.zip` de cette version (ou *Mettre à jour* dans *Connexions › Composants*), puis redémarrez la console.
 - **L'agent Boréale**, s'il est installé, est proposé au démarrage suivant quand PlayGuard en contient un plus récent ([Home Assistant](../home-assistant.fr.md#garder-le-lien-quand-playguard-est-fermé)).
 - Les réglages, l'historique, les profils et les sauvegardes restent : ils sont dans `sd:/config/playguard/`, pas à côté de l'application.
 
 ## Le supprimer
 
-Supprimez `sd:/switch/playguard/` (l'application) et, pour retirer aussi ses fichiers, `sd:/config/playguard/` ; avec les sysmodules facultatifs, aussi `sd:/atmosphere/contents/4200000000505247/` (récupération) et `sd:/atmosphere/contents/4200000000504741/` (l'agent), ou retirez-les d'abord dans *Connections › Composants*. Les limites, le code PIN et les restrictions sont ceux de la console : ils **restent sur la console**. Pour les retirer aussi, passez d'abord par *Protection › Supprimer tout le contrôle parental*.
+Supprimez `sd:/switch/playguard/` (l'application) et, pour retirer aussi ses fichiers, `sd:/config/playguard/` ; avec les sysmodules facultatifs, aussi `sd:/atmosphere/contents/4200000000505247/` (récupération) et `sd:/atmosphere/contents/4200000000504741/` (l'agent), ou retirez-les d'abord dans *Connexions › Composants*. Les limites, le code PIN et les restrictions sont ceux de la console : ils **restent sur la console**. Pour les retirer aussi, passez d'abord par *Protection › Supprimer tout le contrôle parental*.
 
 ## Fichiers sur la carte SD
 
