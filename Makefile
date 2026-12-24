@@ -232,6 +232,8 @@ time_server_privacy_CSRC  := library/boreale-link/source/bl_kv.c library/boreale
 time_server_privacy_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
 prodinfo_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/log_files.cpp $(KIT)/util/privacy.cpp source/util/prodinfo.cpp tests/prodinfo/test.cpp
 pt_logic_SRC   := source/action/pt_logic.cpp source/util/week_start.cpp $(KIT)/util/date.cpp tests/pt_logic/test.cpp
+pt_logic_CSRC  := $(CALENDAR_C) $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/stubs/sysinfo_stub.c
+pt_logic_CFLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/pctl_session -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -I$(PG)
 pin_lock_logic_SRC   := source/action/pin_lock_logic.cpp tests/pin_lock_logic/test.cpp
 session_pause_logic_SRC   := source/action/session_pause_logic.cpp tests/session_pause_logic/test.cpp
 break_logic_SRC   := source/action/break_logic.cpp source/util/rules_file.cpp tests/break_logic/test.cpp

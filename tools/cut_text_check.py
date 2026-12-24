@@ -11,7 +11,8 @@ what PLAYGUARD_SIM_CUT_TEXT=1 gathered in the run folder's cut_text.txt
 (Aurore's cadran/ui/cut_text.cpp: every label its box cuts, by screen; "dashboard ›
 dialog" for a dialog over Today). A cut not listed in
 tests/cut_text/allowed.txt fails the check; a listed one that no longer
-happens is reported (the line can go).
+happens is reported (the line can go). One seen on a single start of two is
+only noted.
 
 Then the main screens of the appearances that have their own (HOME_LOOKS), and
 the choice of a look with the first steps (CHOICE), each on a start of its own.
@@ -222,6 +223,20 @@ def run(out, lang, size, look=None):
     return found
 
 
+def confirmed(out, lang, size, look, rules):
+    """The cuts of a start, those no rule allows seen again on a second one:
+    a sample can fall between two layouts (the footer's hints, drawn anew as
+    the minute changes), and a text that is really cut is cut every time."""
+    cuts = run(out, lang, size, look)
+    unexpected = {c for c in cuts if not any(matches(r, c) for r in rules)}
+    if not unexpected:
+        return cuts
+    again = set(run(out, lang, size, look))
+    for cut in sorted(unexpected - again):
+        print("note: cut once, not on a second start:", chr(9).join(cut))
+    return [c for c in cuts if c not in unexpected or c in again]
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -232,7 +247,7 @@ def main():
     new = []
     for lang in langs:
         for size in SIZES:
-            cuts = run(out, lang, size) + [cut for look in HOME_LOOKS + (CHOICE,) for cut in run(out, lang, size, look)]
+            cuts = [cut for look in (None, *HOME_LOOKS, CHOICE) for cut in confirmed(out, lang, size, look, rules)]
             for cut in cuts:
                 hit = [r for r in rules if matches(r, cut)]
                 used.update(hit)

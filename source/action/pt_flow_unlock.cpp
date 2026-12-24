@@ -65,6 +65,28 @@ void settle_failed_unlock()
     if (st.temp_unlocked_ok && !st.temp_unlocked) set_relock_pending(false);
 }
 
+Result own_unlock(const PtState& pt, bool* unlocked)
+{
+    *unlocked = false;
+    if (!pt_logic::needs_unlock(pt)) return 0;
+    if (!set_relock_pending(true)) {
+        config::get().relock_pending = false;   // not on the card: not in memory either
+        return NXM_RC_NOT_SAVED;
+    }
+    const Result rc = pctl_unlock_restriction_temporarily();
+    if (R_FAILED(rc)) settle_failed_unlock();
+    *unlocked = R_SUCCEEDED(rc);
+    return rc;
+}
+
+Result own_relock(bool unlocked)
+{
+    if (!unlocked) return 0;
+    const Result rc = pctl_relock();
+    if (R_SUCCEEDED(rc)) set_relock_pending(false);
+    return rc;
+}
+
 Result unlock_temporarily()
 {
     // Recorded first, as for a change: closed from the HOME menu (no

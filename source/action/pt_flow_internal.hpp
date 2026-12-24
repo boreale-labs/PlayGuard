@@ -19,6 +19,16 @@ bool set_relock_pending(bool on);
 // reads back as locked (the unlock may have gone through and its lock failed).
 void settle_failed_unlock();
 
+// The unlock around a change PlayGuard makes by itself (nobody asked, no
+// dialog): recorded first, so that a stop before own_relock locks again at the
+// next start. Nothing to do while the timer does not count (`unlocked` false).
+// A failure leaves the console locked: NXM_RC_NOT_SAVED when the record could
+// not be saved, else the unlock's.
+Result own_unlock(const PtState& pt, bool* unlocked);
+// Locked again whatever the "lock again automatically" preference says: that
+// unlock was never the user's. `unlocked`: own_unlock's.
+Result own_relock(bool unlocked);
+
 // The records of extra time today and of extra time planned for a later day,
 // as config holds them; clearing one saves config.
 pt_logic::ExtraRecord extra_record();

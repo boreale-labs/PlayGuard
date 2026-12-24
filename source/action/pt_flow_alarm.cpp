@@ -6,7 +6,10 @@
 #include <aurore.hpp>
 
 #include "action/history_flow.hpp"
+#include "action/pin_lock.hpp"
+#include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
+#include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 
@@ -27,6 +30,12 @@ Result write_alarm_only(bool alarm_only, const std::string& source)
     pctl_play_timer_query(&before);
     klog::debug("time_up", "write from \"{}\": {} -> {}", source, before.valid ? (before.alarm_only ? "alarm only" : "suspend") : "?",
                 alarm_only ? "alarm only" : "suspend");
+    // Only warning: the alarm is what warns. On first, so that no moment (and
+    // no failure in between) leaves the end of the time unsaid.
+    if (alarm_only && !(before.alarm_disabled_valid && !before.alarm_disabled)) {
+        const Result on = write_alarm_disabled(false, source);
+        if (R_FAILED(on)) return on;
+    }
     const Result rc = pctl_play_timer_set_alarm_only(alarm_only);
     if (R_SUCCEEDED(rc) && before.valid && before.alarm_only != alarm_only) {
         klog::info("time_up", "changed: {}", alarm_only ? "alarm only" : "suspend");
@@ -60,14 +69,16 @@ void choose_time_up(const PtState& pt, std::function<void()> refresh)
     const std::vector<std::string> labels = { "playguard/play_timer/time_up_suspend"_i18n,
                                               "playguard/play_timer/time_up_alarm"_i18n };
     const bool now = pt.alarm_only;
-    ui::pick("playguard/play_timer/time_up_title"_i18n, labels, now ? 1 : 0, [now, refresh](int index) {
+    const bool alarm_is_off = pt.alarm_disabled_valid && pt.alarm_disabled;
+    ui::pick("playguard/play_timer/time_up_title"_i18n, labels, now ? 1 : 0, [now, alarm_is_off, refresh](int index) {
         const bool alarm_only = index == 1;
         if (alarm_only == now) {   // already so
             klog::verbose("time_up", "choice unchanged");
             return;
         }
-        const std::string body = alarm_only ? "playguard/play_timer/time_up_alarm_body"_i18n
-                                            : "playguard/play_timer/time_up_suspend_body"_i18n;
+        std::string body = alarm_only ? "playguard/play_timer/time_up_alarm_body"_i18n
+                                      : "playguard/play_timer/time_up_suspend_body"_i18n;
+        if (alarm_only && alarm_is_off) body += "\n\n" + "playguard/play_timer/alarm_stays_on"_i18n;
         confirm_write(body, "playguard/play_timer/confirm_set"_i18n, [alarm_only, refresh](bool did_unlock) {
             const Result rc = write_alarm_only(alarm_only, "");
             finish_write(rc, did_unlock, "playguard/common/applied"_i18n, "playguard/play_timer/write_err"_i18n, refresh);
@@ -80,12 +91,23 @@ bool alarm_off(const PtState& pt)
     return pt_logic::alarm_off(pt);
 }
 
+bool alarm_must_stay(const PtState& pt)
+{
+    return pt_logic::alarm_must_stay(pt);
+}
+
 Result write_alarm_disabled(bool disabled, const std::string& source)
 {
     PtState before;
     pctl_play_timer_query(&before);
     klog::debug("alarm", "write from \"{}\": {} -> {}", source, before.alarm_disabled_valid ? (before.alarm_disabled ? "off" : "on") : "?",
                 disabled ? "off" : "on");
+    // The screens do not offer it then: refused here too, whoever asks (an
+    // unread block does not say whether the console only warns).
+    if (disabled && (!before.valid || pt_logic::alarm_must_stay(before))) {
+        klog::warn("alarm", "not turned off: {}", before.valid ? "the console only warns when the time is up" : "settings unread");
+        return before.valid ? NXM_RC_INVALID_ARGUMENT : NXM_RC_STATE_UNKNOWN;
+    }
     const Result rc = pctl_play_timer_set_alarm_disabled(disabled);
     if (R_SUCCEEDED(rc)) klog::info("alarm", "{}", disabled ? "turned off" : "turned on");
     else klog::error("alarm", "not written: rc 0x{:X}", (unsigned)rc);
@@ -114,6 +136,36 @@ void set_alarm(bool on, const std::string& source, std::function<void()> refresh
 void turn_alarm_on(const std::string& source, std::function<void()> refresh)
 {
     set_alarm(true, source, refresh);
+}
+
+void keep_end_signalled()
+{
+    // Tried once, not at every check: a console that refuses is not unlocked
+    // again and again. The bell keeps its entry.
+    static bool s_tried = false;
+    if (app::read_only()) return;
+    PtState pt;
+    pctl_play_timer_query(&pt);
+    if (!pt_logic::silent_end(pt)) {
+        if (pt.valid && pt.alarm_disabled_valid) s_tried = false;
+        return;
+    }
+    if (s_tried || !pt_logic::state_known(pt)) return;
+    s_tried = true;
+    klog::info("alarm", "off while the console only warns when the time is up: turned back on");
+    // As for extra time put back: it only tightens, so no question, no PIN.
+    pin_lock::Tightening no_pin;
+    bool unlocked = false;
+    const Result opened = own_unlock(pt, &unlocked);
+    if (R_FAILED(opened)) {
+        klog::warn("alarm", "not turned back on, the unlock failed: rc 0x{:X}", (unsigned)opened);
+        return;
+    }
+    const Result rc = write_alarm_disabled(false, "keep_alarm");
+    const Result relock = own_relock(unlocked);
+    // Said even at start-up: the console may be left unlocked.
+    if (R_FAILED(relock)) ui::error("playguard/toast/relock_err"_i18n, relock);
+    else if (R_SUCCEEDED(rc)) ui::notify("playguard/play_timer/alarm_on_done"_i18n);
 }
 
 void set_countdown(bool running, std::function<void()> refresh)

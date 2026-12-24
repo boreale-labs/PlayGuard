@@ -264,6 +264,14 @@ int extra_today_min(const ExtraRecord& rec, const std::string& today, int weekda
 // The timer is on and its "time's up" alarm is off.
 bool alarm_off(const PtState& pt);
 
+// The console only warns when the time is up (a limit or a bedtime is set):
+// that alarm is then all that says so, and is not to be turned off.
+bool alarm_must_stay(const PtState& pt);
+
+// Both at once, set by an earlier version or outside PlayGuard: nothing says
+// that the time is up.
+bool silent_end(const PtState& pt);
+
 // What stops play first today, as Cadran's Today says it: at `now` (minutes
 // after midnight), with `left` minutes of play left (-1: none counting down)
 // and today's bedtime `bed` (an evening alarm, play allowed again the next

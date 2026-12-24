@@ -398,6 +398,7 @@ void MainActivity::onContentAvailable()
     aurore::sync([]() {
         pt_flow::relock_if_interrupted();
         pt_flow::offer_extra_time_restore();
+        pt_flow::keep_end_signalled();
         schedule_flow::check(true);   // a profile scheduled for a period: its start or its end
     });
     // Background checks and what the bell shows, after the first frame: the
@@ -425,6 +426,7 @@ void MainActivity::onContentAvailable()
         // again at the next tick otherwise.
         if (!app::in_focus() || !ui::on_top(this)) return;
         const std::string today = ui::today_date();
+        pt_flow::keep_end_signalled();   // the companion app may have changed what happens when the time is up
         schedule_flow::check(false);   // asked once a day, when nothing else was in front
         if (today == this->day) {
             pt_flow::retry_extra_time_restore();   // only after a state that could not be read

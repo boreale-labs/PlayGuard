@@ -584,7 +584,7 @@ schema refuses an entity it does not know (`command_rejected`, reason
 | `stop_today` | `PRESS` | | yes | 0 minutes today; the next day PlayGuard offers to put the usual limit back (or does it, with *Play timer › Put the limit back by itself after "No more play today"*). |
 | `parental_controls` | `LOCK` / `UNLOCK` | | `UNLOCK` only | `UNLOCK` unlocks parental controls temporarily with the stored PIN; `LOCK` locks again (1007), always allowed, never asked. While PlayGuard's own pause is on (*Pause parental controls while I'm in PlayGuard*), the state shows the console as for the child; `UNLOCK` keeps the pause's unlock once PlayGuard is left, `LOCK` ends the pause. |
 | `unlocked`, `lock_now` | `ON` / `OFF`, `PRESS` | | `ON` only | What the lock replaced, still taken (an integration that sends them): `ON` is `UNLOCK`, `OFF` and `PRESS` are `LOCK`. |
-| `play_timer_alarm` | `ON` / `OFF` | | yes | `OFF` = the "time's up" alarm disabled (1953). |
+| `play_timer_alarm` | `ON` / `OFF` | | yes | `OFF` = the "time's up" alarm disabled (1953); refused (`alarm_needed`) while the console only warns when the time is up. |
 | `bedtime_enabled` | `ON` / `OFF` | | yes | The bedtime alarm on (at the time the days share, else 21:00) or off. |
 | `bedtime_alarm` | `HH:MM` (`HH:MM:SS` accepted) | 16:00–23:59 | yes | The bedtime alarm, every day. |
 | `bedtime_end_time` | `HH:MM` (`HH:MM:SS` accepted) | 05:00–09:00 | yes | When play is allowed again, on the days with a bedtime. |
@@ -610,7 +610,9 @@ Rejection reasons (`event.reason`): `unknown_entity`, `invalid`,
 was not entered), `gated` (the timer counts down and the unlock did not
 happen), `unlock_failed`, `not_custom`, `no_such_profile`, `no_limit_today`,
 `console_locked`, `unsupported` (firmware, or a bedtime the block does not
-hold as the console reports it), `bedtime_off`, `pctl_error` (with `rc`),
+hold as the console reports it), `bedtime_off`,
+`alarm_needed` (the console only warns when the time is up: its alarm is all
+that says so), `pctl_error` (with `rc`),
 `busy`, `expired` (a retained one-shot order that waited too long; the app
 never sees it, the agent reports it).
 

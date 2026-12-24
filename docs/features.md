@@ -276,7 +276,7 @@ In larger text, Today still fits on one screen: the line above the headline says
 ### Extra time settings and Advanced
 
 - **Extra time:** the amounts offered (+15/+30/+1 h, +10/+20/+30 min …) and putting the usual limit back without asking after *No more play today* (extra time always comes back without asking). Either is done the next time PlayGuard is opened, from the next day on: a console it is not opened on keeps the limit of that day.
-- **Advanced ›**, a screen of its own: the switch for the debug-class actions and, while it is on, the "time's up" alarm on/off and pause / resume the countdown. The same switch lets a backup or the history put the alarm back.
+- **Advanced ›**, a screen of its own: the switch for the debug-class actions and, while it is on, the "time's up" alarm on/off and pause / resume the countdown. The same switch lets a backup or the history put the alarm back. With *When the time is up › Warning only*, that alarm is all that says the time is up: it has no switch and stays on. PlayGuard turns it on when you choose *Warning only*, and by itself if it finds it off (it says so, and the history keeps it).
 
 ### Weekly limit
 

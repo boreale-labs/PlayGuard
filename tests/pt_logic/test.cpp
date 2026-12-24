@@ -652,6 +652,52 @@ static void test_extra_today()
     CHECK(!pt_logic::alarm_off(pt));
 }
 
+// What the console does at the end of the time, against its alarm: the only
+// silent pair is a warning only with the alarm off, once something is set.
+static void test_silent_end()
+{
+    struct Case { bool limit, bedtime, suspends, alarm_off, must_stay, silent; };
+    static const Case cases[] = {
+        // limit  bed    suspends off    stays  silent
+        { true,  false, true,  false, false, false },
+        { true,  false, true,  true,  false, false },   // suspended without a warning: the parent's choice
+        { true,  false, false, false, true,  false },
+        { true,  false, false, true,  true,  true  },
+        { false, true,  true,  true,  false, false },
+        { false, true,  false, false, true,  false },
+        { false, true,  false, true,  true,  true  },   // a bedtime alone
+        { false, false, false, false, false, false },   // nothing set: no end to signal
+        { false, false, false, true,  false, false },
+    };
+    for (const Case& c : cases) {
+        PtState pt = counting();
+        u16 days[7];
+        PtBedtime bed[7] = {};
+        for (int d = 0; d < 7; d++) {
+            days[d] = c.limit ? 120 : PT_DAY_NOLIMIT;
+            if (c.bedtime) bed[d] = { true, 21, 0, 6, 0 };
+        }
+        pt_encode(pt.block, days);
+        pt_bedtime_encode(pt.block, bed);
+        CHECK(pt_set_suspends(pt.block, c.suspends) == (c.limit || c.bedtime));
+        pt.alarm_disabled_valid = true;
+        pt.alarm_disabled       = c.alarm_off;
+        CHECK(pt_logic::alarm_must_stay(pt) == c.must_stay);
+        CHECK(pt_logic::silent_end(pt) == c.silent);
+
+        // Not read: nothing is claimed, so nothing is changed by itself.
+        PtState unread = pt;
+        unread.alarm_disabled_valid = false;
+        CHECK(!pt_logic::silent_end(unread));
+        unread = pt;
+        unread.valid = false;
+        CHECK(!pt_logic::alarm_must_stay(unread) && !pt_logic::silent_end(unread));
+        unread = pt;
+        unread.fw_supported = false;
+        CHECK(!pt_logic::alarm_must_stay(unread) && !pt_logic::silent_end(unread));
+    }
+}
+
 static void test_stale_extra()
 {
     pt_logic::ExtraRecord rec;
@@ -790,6 +836,7 @@ int main()
     test_bedtime();
     test_pickers();
     test_extra_today();
+    test_silent_end();
     test_pending_relock();
     test_next_stop();
     test_counts_to_bed();

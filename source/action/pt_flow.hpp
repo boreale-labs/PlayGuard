@@ -107,6 +107,13 @@ int extra_today_minutes(const PtState& pt);
 // The timer is on and its "time's up" alarm is off: the console says nothing
 // when time is up. Today and First steps point it out.
 bool alarm_off(const PtState& pt);
+// The console only warns when the time is up: that alarm is all that says so,
+// and nothing here turns it off (pt_logic::alarm_must_stay).
+bool alarm_must_stay(const PtState& pt);
+// The alarm found off all the same (set by an earlier version, or the choice
+// made in the companion app): turned back on by itself, and said. At
+// start-up, then with the main screen's 30-second check.
+void keep_end_signalled();
 // Turns that alarm back on after a confirmation (the PIN asked before a
 // change, read-only mode: as for any change), recorded with `source`.
 // Not an advanced action: it puts back what the console does by default.
@@ -115,7 +122,7 @@ void turn_alarm_on(const std::string& source, std::function<void()> refresh);
 // service layer refuses it while the timer counts down and nothing unlocked).
 void set_alarm(bool on, const std::string& source, std::function<void()> refresh);
 // Writes the alarm flag and records it in the history (callers already went
-// through confirm_write).
+// through confirm_write). Off is refused while alarm_must_stay.
 Result write_alarm_disabled(bool disabled, const std::string& source);
 // Advanced: pauses (StopPlayTimer) or resumes (StartPlayTimer) the countdown,
 // through confirm_write.
@@ -129,6 +136,7 @@ void set_countdown(bool running, std::function<void()> refresh);
 std::string time_up_text(const PtState& pt);
 void choose_time_up(const PtState& pt, std::function<void()> refresh);
 // Writes the choice and records it in the history ("time_up") with `source`.
+// A warning only turns the alarm on first when it is off.
 Result write_alarm_only(bool alarm_only, const std::string& source);
 
 // Bedtime. choose_bedtime: the alarm (16:00 to 23:45, or off) for every

@@ -52,7 +52,9 @@ notice must go when dismissed, and the Activity tab flag the new account.
 The "alarm" scenario starts with "When the time is up" on a warning only and
 today's limit passed (PLAYGUARD_SIM_ALARM_ONLY, PLAYGUARD_SIM_RESTRICTED):
 Today and the Play timer tab must show the time over the limit, and the
-child screen that the time is up. A read of the
+child screen that the time is up. The "Time's up" alarm is off too
+(PLAYGUARD_SIM_ALARM_OFF): it must be turned back on at start-up, said and
+recorded, and Play timer › Advanced must not offer to turn it off. A read of the
 play data ends as each tab opens, Today not freed yet (PLAYGUARD_SIM_TAB_RACE):
 the header's pill must still be the Play timer's.
 
@@ -778,6 +780,15 @@ if ALARM or CADRANSTATES:
     env.setdefault("PLAYGUARD_SIM_RESTRICTED", "1")
 if ALARM:
     env.setdefault("PLAYGUARD_SIM_TAB_RACE", "1")
+    # The "Time's up" alarm off as well, as an earlier version let it be:
+    # nothing would say that the time is up.
+    env.setdefault("PLAYGUARD_SIM_ALARM_OFF", "1")
+    history = os.path.join(nand_dir, "history.json")
+    if os.path.exists(history):
+        os.remove(history)
+    # The advanced actions shown: the alarm's switch would be there.
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "advanced": True}, open(config_file, "w"))
 if ERRORS:
     env.setdefault("PLAYGUARD_SIM_FAIL", "unlock")
     env.setdefault("PLAYGUARD_SIM_RESTRICTED", "1")
@@ -3793,9 +3804,59 @@ if BREAKS:
     shot("06_off_again")
     finish()
 if ALARM:
+    # Turned back on by itself, said and recorded, and the console locked again.
+    wait_until("the alarm turned back on", lambda: '"Time\'s up" alarm turned on.' in messages())
+    def alarm_recorded():
+        try:
+            entries = json.load(open(os.path.join(nand_dir, "history.json"))).get("entries", [])
+        except (OSError, ValueError):
+            return False
+        return any(e.get("kind") == "alarm" and e.get("source") == "keep_alarm" and e.get("after") == [0] for e in entries)
+    wait_until("the alarm's history entry", alarm_recorded)
+    if json.load(open(config_file)).get("relock_pending"):
+        fail("the console was not locked again after the alarm was turned on")
+    time.sleep(4.5)            # the toast gone
     shot("01_overview_over")   # Today: the time over the limit, not a time left
     key("Down")                # Play timer: the state line and the banner say so; its pill, not Today's
     shot("02_play_timer_over")
+    key("Right")
+    go_to("Advanced")
+    key("Return")
+    shot("02_advanced_alarm_stays")   # no switch for the alarm, and why
+    key("Escape")
+
+    # The other way round: suspending, the alarm can be turned off; choosing
+    # the warning again must turn it on, before the choice is written.
+    def confirmed(what, kinds):
+        key("Right")           # Unlock and apply
+        key("Return")
+        def recorded():
+            try:
+                entries = json.load(open(os.path.join(nand_dir, "history.json"))).get("entries", [])
+            except (OSError, ValueError):
+                return False
+            return [(e.get("kind"), e.get("after")) for e in entries[-len(kinds):]] == kinds
+        wait_until(what, recorded)
+    def choose_time_up(choice, direction, chips=0):
+        key("Up", 14)          # to the top: the profile chip
+        key("Down", 2)         # the week, the row of the bedtime chip
+        key("Right", chips)    # When the time is up (where the row was left, the second time)
+        key("Return")
+        go_to(choice, direction=direction)
+        key("Return")
+    choose_time_up("Suspend the software", "Up", chips=1)
+    confirmed("the console suspending again", [("time_up", [0])])
+    go_to("Advanced")
+    key("Return")
+    go_to('"Time\'s up" alarm')
+    key("Return")
+    confirmed("the alarm turned off", [("alarm", [1])])
+    key("Escape")
+    choose_time_up("Warning only", "Down")
+    shot("02_warning_turns_alarm_on")   # the confirmation says that the alarm comes on
+    confirmed("the alarm on with the warning", [("alarm", [0]), ("time_up", [1])])
+    time.sleep(4.5)            # the toast gone
+    key("Left", 2)             # the sidebar
     key("Up")                  # Today again
     key("Right")               # Extra time, the hero's first action
     key("Down")                # Stop for today

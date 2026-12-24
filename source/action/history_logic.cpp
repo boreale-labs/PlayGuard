@@ -13,10 +13,12 @@
 namespace history_logic
 {
 
-Undo undo_action(const history::Entry& e, const std::vector<int>& now, bool read_only, bool advanced)
+Undo undo_action(const history::Entry& e, const std::vector<int>& now, bool read_only, bool advanced,
+                 bool alarm_stays)
 {
     if (!now.empty() && now == e.before) return Undo::AlreadyBack;
     if (read_only) return Undo::ReadOnly;
+    if (e.kind == "alarm" && alarm_stays && e.before == std::vector<int>{ 1 }) return Undo::AlarmStays;
     if (e.kind == "alarm" && !advanced) return Undo::NeedsAdvanced;
     return Undo::Offer;
 }
@@ -103,7 +105,7 @@ constexpr std::string_view KINDS[] = { "limits", "level", "custom", "org", "vr",
                               "forwarder_options", "module" };
 constexpr std::string_view SOURCES[] = { "uniform", "day", "per_day", "week_budget", "extra", "stop", "restore_extra", "bonus", "restore_bonus", "schedule_end",
                                 "remove", "backup", "undo", "first_steps", "overview", "console_lock", "notices",
-                                "rescue", "remote", "remote_extra", "remote_stop", "remote_console_lock",
+                                "rescue", "keep_alarm", "remote", "remote_extra", "remote_stop", "remote_console_lock",
                                 "remote_restore_extra" };
 
 bool listed(std::span<const std::string_view> list, std::string_view s)

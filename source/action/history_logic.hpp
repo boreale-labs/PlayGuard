@@ -22,11 +22,13 @@ enum class Undo
     AlreadyBack,     // the console already holds `before`
     ReadOnly,        // read-only mode: nothing is written
     NeedsAdvanced,   // the alarm is changed only in advanced mode
+    AlarmStays,      // it would turn the alarm off while the console only warns when the time is up
     Offer,           // offer to put `before` back
 };
 // For an undoable entry `e`; `now` is the console's value of its kind ({}
-// when it could not be read: the undo is still offered).
-Undo undo_action(const history::Entry& e, const std::vector<int>& now, bool read_only, bool advanced);
+// when it could not be read: the undo is still offered). `alarm_stays`:
+// pt_logic::alarm_must_stay.
+Undo undo_action(const history::Entry& e, const std::vector<int>& now, bool read_only, bool advanced, bool alarm_stays);
 
 // The value changed again since the entry: the dialog says so.
 bool changed_since(const history::Entry& e, const std::vector<int>& now);

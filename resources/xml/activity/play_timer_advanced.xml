@@ -2,7 +2,8 @@
 
 <!-- Play timer › Advanced: the switch for the advanced (debug-class) actions,
      then those actions ("Time's up" alarm, pausing and resuming the
-     countdown) while it is on, and the diagnostic in developer mode.
+     countdown) while it is on, a line below them saying why the alarm has to
+     stay on ("Warning only"), and the diagnostic in developer mode.
      Filled by source/activity/play_timer_advanced_activity.cpp. -->
 
 <aurore:AppletFrame
@@ -31,6 +32,7 @@
             <aurore:BooleanCell id="pa_alarm" marginTop="16"/>
             <aurore:DetailCell id="pa_pause" title="@i18n/playguard/play_timer/pause"/>
             <aurore:DetailCell id="pa_resume" title="@i18n/playguard/play_timer/resume"/>
+            <aurore:Label id="pa_alarm_stays" text="@i18n/playguard/play_timer/alarm_stays_on" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
             <aurore:DetailCell id="pa_diag" title="@i18n/playguard/play_timer/diag" marginTop="16"/>
 
         </aurore:Box>

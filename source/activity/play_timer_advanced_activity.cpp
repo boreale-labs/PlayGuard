@@ -15,6 +15,7 @@ using namespace aurore::literals;
 void PlayTimerAdvancedActivity::onContentAvailable()
 {
     klog::debug("play_timer_advanced", "PlayTimerAdvancedActivity: opened");
+    alarm_stays->setSingleLine(false);
 
     // Only PlayGuard's own setting: also changed in read-only mode.
     show->init("playguard/tools/advanced"_i18n, config::get().advanced, [this](bool on) {
@@ -60,8 +61,14 @@ void PlayTimerAdvancedActivity::refresh()
     const bool shown    = config::get().advanced;
     const bool writable = this->pt.fw_supported && !app::read_only();
     show->setOn(shown, false);
-    for (aurore::View* v : { (aurore::View*)alarm.getView(), (aurore::View*)pause.getView(), (aurore::View*)resume.getView() })
+    for (aurore::View* v : { (aurore::View*)pause.getView(), (aurore::View*)resume.getView() })
         ui::set_visible(v, shown);
+    // Only warning when the time is up: the alarm is all that says so, no
+    // switch to turn it off (it stays while off, to turn it on).
+    const bool stays = pt_flow::alarm_must_stay(this->pt);
+    const bool off   = this->pt.alarm_disabled_valid && this->pt.alarm_disabled;
+    ui::set_visible(alarm.getView(), shown && (!stays || off));
+    ui::set_visible(alarm_stays.getView(), shown && stays);
     ui::set_visible(diag.getView(), app::dev_mode());
     if (this->pt.alarm_disabled_valid) alarm->setOn(!this->pt.alarm_disabled, false);
     ui::show_writable(alarm, writable);
