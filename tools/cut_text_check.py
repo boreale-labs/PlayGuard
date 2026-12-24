@@ -4,7 +4,8 @@ of the child screen is cut short ("…"), in the console's 15 languages, at the
 normal text size and the larger one.
 
 For each language and size, starts the desktop build (build-desktop/playguard)
-on the tabs, shows Preferences' short screens and Help's Logs and reports, every tab of the rail and, from About, its Developer screen (top to bottom), then, from Today, Stop for today:
+on the tabs, shows Preferences' short screens and Help's Logs and reports, Play timer's
+short screens, every tab of the rail and, from About, its Developer screen (top to bottom), then, from Today, Stop for today:
 its picker, the confirmation of the unlock it needs and the failure dialog
 of that unlock (PLAYGUARD_SIM_FAIL=unlock); then Show the child. It reads
 what PLAYGUARD_SIM_CUT_TEXT=1 gathered in the run folder's cut_text.txt
@@ -40,6 +41,7 @@ CHOICE = "choice"          # as after an update, nothing set up: the look asked,
 TABS = 10                # the rail: Today … About
 PREFS_LINES = 7          # Preferences' menu: Appearance … Sidebar
 TEXT_SIZE = 2            # the one of them that opens a list (from 0)
+TIMER_LINES = 7          # Play timer's lines: Per-day limits … Advanced (no pauses, the timer suspends)
 TAB_WAIT_S = 1.3         # a tab drawn, then a sample (once a second)
 # The failure dialog's line in the log (ui::error), whatever the language:
 # the simulated service's refusal, as rc_text gives it.
@@ -168,6 +170,21 @@ def walk_prefs():
         press("Up")
 
 
+def walk_timer():
+    """What each line of Play timer opens (its short screens, When the time is
+    up's list); from Today on the rail, and back to it."""
+    press("Down")
+    press("Right")                      # the line marked to do
+    subprocess.run(["xdotool", "key", "--delay", "60"] + ["Up"] * 12, check=False)   # the week
+    for _ in range(TIMER_LINES):
+        press("Down")
+        press("Return")
+        time.sleep(TAB_WAIT_S)
+        press("Escape")
+    press("Left")
+    press("Up")
+
+
 def walk_shore():
     """The places of the "horizon" main screen, then its child screen."""
     press("r")                      # the week
@@ -243,6 +260,7 @@ def run(out, lang, size, look=None):
                 time.sleep(TAB_WAIT_S)
         else:
             walk_prefs()
+            walk_timer()
             walk_tabs(lang, size, log)
     finally:
         app.terminate()
@@ -256,6 +274,9 @@ def run(out, lang, size, look=None):
         for screen in ("look", "language", "start", "controllers", "notices", "sidebar", "logs"):
             if f"screen 'pf_screen_{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Preferences' screen '{screen}' was not opened (see {data}/logs)")
+        for screen in ("bedtime", "extra", "advanced"):
+            if f"play timer: screen '{screen}' opened" not in journal:
+                sys.exit(f"{lang} {size}: Play timer's screen '{screen}' was not opened (see {data}/logs)")
     found = []
     if os.path.exists(cuts):
         with open(cuts, encoding="utf-8") as f:

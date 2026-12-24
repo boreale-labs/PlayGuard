@@ -317,9 +317,10 @@ def alarm(new_page):
 def unlock_error(new_page):
     page = new_page()
     if open_page(page, FIXED + "&fail=unlock&restricted=1&autosync_off=1&ntp=offline&network_offset=1411", "errors"):
-        steps(page, "down.right.up*12.right.right.a")  # Play timer (opens on the clock, to do) › up to the profile chip › Same limit every day
+        steps(page, "down.right.up*12.down.a")   # Play timer (opens on the clock, to do) › up to the week › Per-day limits
+        steps(page, "down.a")              # Same limit every day
         shot(page, "errors_picker")
-        steps(page, "up.a")                # No play (0 min): the change needs the unlock
+        steps(page, "up.a.down.down.a")    # another limit, Profiles, Save: the change needs the unlock
         shot(page, "errors_gate")
         steps(page, "right.a")             # Unlock and apply
         if not wait_logged(page, "Could not unlock parental controls", 10):

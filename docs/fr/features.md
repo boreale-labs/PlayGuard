@@ -182,7 +182,7 @@ Le temps de jeu du jour reparti de zéro le même jour (un changement d'horloge 
 
 ### Les réglages ont bougé
 
-Après une mise à jour qui a regroupé les écrans, la première ouverture d'*Aujourd'hui* affiche une carte turquoise qui dit où sont maintenant quatre réglages : l'horloge réseau (Temps de jeu › Fiabilité), les forwarders (Sécurité › Forwarders), les réglages de mise à jour (À propos › Mises à jour), l'accès à distance, les composants et les homebrews Boréale (l'onglet Boréale). Ⓐ la masque pour de bon ; une première installation ne l'affiche jamais.
+Après une mise à jour qui a regroupé les écrans, la première ouverture d'*Aujourd'hui* affiche une carte turquoise qui dit où sont maintenant les réglages déplacés : l'horloge réseau (Temps de jeu), les forwarders (Sécurité › Forwarders), les réglages de mise à jour (À propos › Mises à jour), l'accès à distance, les composants et les homebrews Boréale (l'onglet Boréale), les journaux et rapports (À propos › Aide et diagnostic), *Bloquer tous les jeux* (Sécurité), la même limite tous les jours, la semaine et le week-end, et les profils (Temps de jeu › Limites par jour), et la suppression de la limite (Temps de jeu › Avancé). Seuls ceux déplacés depuis votre version sont listés. Ⓐ la masque pour de bon ; une première installation ne l'affiche jamais.
 
 ### À la limite
 
@@ -194,7 +194,7 @@ La console affiche « temps écoulé », puis suspend le jeu (sans « continuer 
 - **Arrêter le jeu pour aujourd'hui** : limite à 0 pour aujourd'hui seulement, *maintenant* ou *dans 5 minutes* quand le temps joué est connu (la limite devient alors le temps joué + 5 min, le temps de sauvegarder). Au reverrouillage, le « temps écoulé » de la console apparaît, et la progression non sauvegardée peut être perdue — la confirmation le signale.
 - **Le lendemain** — au lancement, ou à minuit si l'application est ouverte — PlayGuard remet la limite habituelle :
   - après du temps en plus, de lui-même, sans question ni code PIN (il ne fait que baisser la limite, comme la réactivation du contrôle parental), en déverrouillant un instant si le minuteur décompte et en reverrouillant aussitôt. Il attend tant qu'il ne peut pas écrire (mode lecture seule, firmware non pris en charge, *Bloquer tous les jeux* activé) et, une semaine plus tard le même jour, tant que la limite plus basse arrêterait le jeu en cours (alors le lendemain). Pour garder plus de temps un jour donné, changez la limite de ce jour ;
-  - après *Arrêter le jeu pour aujourd'hui*, il demande s'il faut garder 0 ou remettre la limite (avec le code PIN, comme tout changement qui relève une limite), ou la remet comme tout changement (*Temps de jeu › Remettre la limite d'office après un arrêt du jeu*) ; remettre « sans limite » est toujours demandé.
+  - après *Arrêter le jeu pour aujourd'hui*, il demande s'il faut garder 0 ou remettre la limite (avec le code PIN, comme tout changement qui relève une limite), ou la remet comme tout changement (*Temps de jeu › Temps en plus › Remettre la limite d'office après un arrêt du jeu*) ; remettre « sans limite » est toujours demandé.
 - **Du temps en plus un autre jour** (*Temps en plus › Un autre jour…*, en fin de liste) : demain ou l'un des cinq jours suivants, chacun avec sa limite, puis la durée. La limite de ce jour est relevée tout de suite, pour cette date seulement, et remise d'elle-même (elle ne fait que baisser) à la prochaine ouverture de PlayGuard une fois la journée passée — pas sur une console où PlayGuard n'est pas ouvert, où le même jour suivant la garde aussi. Un seul à la fois : la liste propose alors de le retirer (sa limite remise aussitôt). Une modification de la limite de ce jour entre-temps (la semaine, un profil…) l'emporte : rien n'est remis.
 
 ### L'écran enfant
@@ -236,21 +236,27 @@ En texte plus grand, *Aujourd'hui* tient toujours sur un écran : la ligne au-de
 - Au-dessus de la semaine, en orange, une limite atteinte et ce que fait alors la console, ou la console qui ne décompte pas le temps de jeu.
 - `0` minute signifie *pas de jeu ce jour-là* ; *Supprimer la limite de temps de jeu* désactive le minuteur.
 
-### Puces et réglages rapides
+### Les règles, une ligne chacune
 
-**Des puces** au-dessus et en dessous de la semaine ouvrent directement leurs choix : les profils (combien sont enregistrés), la même limite tous les jours, l'alarme du coucher et *Quand le temps est écoulé*. *Supprimer la limite* est la dernière ligne de l'onglet, à part (l'historique l'annule).
+Chaque ligne dit ce qui est réglé et ouvre son propre écran, court ; ce qui n'a pas d'effet en ce moment n'est pas affiché. Avec une barre latérale (*Boréale*, *Native*), la semaine vient en premier, au-dessus des lignes ; les autres apparences l'ont dans *Limites par jour*, et *Horizon* dans ses *Règles* aussi.
 
-- **Même limite tous les jours :** liste rapide ou durée exacte (*Saisir une durée…* : ↑/↓ par 15 min, par heure une fois maintenus, Ⓛ/Ⓡ par 5 min).
-- **Semaine et week-end › :** l'éditeur, qui demande la limite du lundi au vendredi puis celle du week-end.
-- **Temps en plus ou arrêter le jeu aujourd'hui ›** ouvre *Aujourd'hui*, où sont les deux. Ce que fait la console à la limite est dans l'aide de *Quand le temps est écoulé*. Pendant un déverrouillage temporaire du contrôle parental, le temps de jeu n'est *peut-être* pas décompté : la question reste ouverte ([docs, en anglais](../parental-controls.md#still-open)).
-- Chaque confirmation liste les jours qui changent, avant → après.
+- **Limites par jour ›** la semaine, modifiée comme ci-dessus, avec ses remplissages rapides : *Même limite tous les jours*, *Lundi au vendredi…*, *Week-end…* (liste rapide ou durée exacte, *Saisir une durée…*), et les **profils**. Rien n'est écrit avant *Enregistrer*. Quand *Bloquer tous les jeux* est activé, la ligne le dit et ouvre *Sécurité*, où il se désactive.
+- **Limite de la semaine ›** un budget pour toute la semaine ([plus bas](#limite-de-la-semaine)).
+- **Coucher ›** l'alarme, par jour de la semaine, et l'heure où le jeu est de nouveau permis ([plus bas](#alarme-du-coucher)).
+- **Quand le temps est écoulé** : suspendre le logiciel ou seulement avertir ; affiché dès qu'une limite ou un coucher est réglé. Ce que fait chaque choix est dans son aide. Choisir *Suspendre le logiciel* alors que les pauses pour les yeux sont activées prévient qu'elles ne marcheront plus.
+- **Pauses pour les yeux ›** ([plus bas](#pauses-pour-les-yeux)) : absentes quand le minuteur suspend le logiciel, sauf si elles sont activées (en orange : elles ne font alors rien).
+- **Temps en plus ›** les montants proposés et le retour de la limite habituelle.
+- **Horloge réseau ›** et si elle est précise, car les limites en dépendent ([plus bas](#horloge-réseau)).
+- **Avancé ›** les actions de débogage, et *Supprimer la limite* (l'historique l'annule).
+
+Chaque confirmation liste les jours qui changent, avant → après. Pendant un déverrouillage temporaire du contrôle parental, le temps de jeu n'est *peut-être* pas décompté : la question reste ouverte ([docs, en anglais](../parental-controls.md#still-open)).
 
 ### Pauses pour les yeux
 
-*Temps de jeu › Pauses* demande une pause après un temps de jeu d'affilée (*Me rappeler après* : désactivées, 30, 45, 60 ou 90 min, ou une autre durée de 5 min à 4 h) et fixe la durée minimale d'une pause (*Une pause dure au moins* : 5, 10 ou 15 min, ou une autre de 1 min à 1 h, toujours plus courte que le temps de jeu). Exemple : deux heures de jeu en quatre blocs de 30 minutes, séparés de 5 minutes. En mode développeur, les listes ajoutent des valeurs courtes (2, 5 et 10 min pour le temps de jeu, 1 et 2 min pour la pause) et *Autre…* accepte un temps de jeu dès 2 min, pour essayer les pauses sans attendre ; la console tient ses limites en minutes entières, donc rien en dessous d'une minute.
+*Temps de jeu › Pauses pour les yeux* demande une pause après un temps de jeu d'affilée (*Me rappeler après* : désactivées, 30, 45, 60 ou 90 min, ou une autre durée de 5 min à 4 h) et fixe la durée minimale d'une pause (*Une pause dure au moins* : 5, 10 ou 15 min, ou une autre de 1 min à 1 h, toujours plus courte que le temps de jeu). Exemple : deux heures de jeu en quatre blocs de 30 minutes, séparés de 5 minutes. En mode développeur, les listes ajoutent des valeurs courtes (2, 5 et 10 min pour le temps de jeu, 1 et 2 min pour la pause) et *Autre…* accepte un temps de jeu dès 2 min, pour essayer les pauses sans attendre ; la console tient ses limites en minutes entières, donc rien en dessous d'une minute.
 
 - **Comment ça marche.** La console n'a qu'une limite par jour et rien ne peut s'afficher par-dessus un jeu : le rappel est donc le message de fin de temps de la console. L'agent Boréale règle la limite du jour sur la fin du bloc en cours, puis la remet après une pause, ou quand le jeu continue au-delà (un autre rappel revient un temps de jeu plus tard). Une pause, c'est le temps de jeu qui n'avance plus pendant au moins la durée de pause, quelle qu'en soit la raison : menu HOME, veille ou console éteinte. Le temps en veille ne compte pas comme du jeu : se reposer en veille ne coûte rien. La vraie limite du jour, quand elle arrive la première, reste la limite habituelle.
-- **Demande *Quand le temps est écoulé › Avertir seulement*,** sinon la console arrêterait le jeu à chaque rappel (l'écran est grisé avec cette raison), et l'alarme « temps écoulé » activée (*Temps de jeu › Avancé*), sinon la console n'affiche aucun message. L'agent doit être installé (*Boréale › Composants*) : PlayGuard ne tourne pas pendant qu'on joue.
+- **Demande *Quand le temps est écoulé › Avertir seulement*,** sinon la console arrêterait le jeu à chaque rappel (l'écran le dit), et l'alarme « temps écoulé » activée (*Temps de jeu › Avancé*), sinon la console n'affiche aucun message. L'agent doit être installé (*Boréale › Composants*) : PlayGuard ne tourne pas pendant qu'on joue.
 - **L'appli Nintendo Switch Parental Controls voit la limite changer** à chaque bloc : environ une écriture par bloc, quatre pour deux heures en blocs de 30 minutes.
 - **Où c'est gardé :** dans `rules.json` du dossier du système (`breaks`, [formats, en anglais](../contributing/formats.md)), relu à chaque fois : un changement fait depuis Home Assistant (*Intervalle de pause*, *Durée de pause*) est celui qu'on voit. La première fois, le fichier part de la semaine actuelle de la console, comme la semaine réglée par le parent.
 
@@ -260,24 +266,16 @@ En texte plus grand, *Aujourd'hui* tient toujours sur un écran : la ligne au-de
 - N'importe quel nom, dans n'importe quelle écriture (*École*, *周末*, *Выходные* …) — un nom sans lettres latines reçoit son propre nom de fichier, et deux noms qui donneraient le même fichier sont repérés.
 - **Profil programmé** (*Profils › Profil programmé*) : *Avec Home Assistant*. PlayGuard ne tourne que lorsqu'il est ouvert, il ne peut donc pas changer de profil le bon jour tout seul : Home Assistant le fait, depuis un agenda ou les vacances scolaires, une fois la console reliée par *Boréale › Accès à distance* (une automatisation qui règle son sélecteur *Profil* ; [le guide Home Assistant](../home-assistant.fr.md)). Un profil programmé avec une version précédente est toujours proposé quand sa période commence, et la ligne le modifie, le retire ou y met fin.
 
-### Bloquer tous les jeux
-
-*Bloquer tous les jeux*, sous les réglages de la semaine : un interrupteur qui met la limite de chaque jour à 0, donc un code PIN est nécessaire pour lancer un jeu — un blocage léger, sans classification par âge ni limite de communication.
-
-- Il bloque le lancement des jeux, pas le menu HOME, et nécessite un code PIN.
-- Les limites précédentes reviennent quand on le désactive.
-- Tant qu'il est activé, *temps en plus* et *arrêter le jeu pour aujourd'hui* sont refusés, et des limites réglées autrement (un profil, une sauvegarde, l'historique…) le remplacent.
-
 ### Alarme du coucher
 
 - L'heure de l'alarme (16:00 à 23:45, ou *Désactivé*) et l'heure où le jeu est de nouveau permis (05:00 à 09:00), la même tous les jours, réglées au stick : haut et bas d'un quart d'heure, L et R d'une heure.
-- Ou, avec Ⓨ *Par jour* dans la fenêtre de l'alarme, du lundi au vendredi, le week-end ou un seul jour, les autres jours gardant la leur (chaque groupe de jours listé avec son heure). Quand les jours diffèrent, l'onglet indique *Varie selon le jour*, et la semaine de *Temps de jeu* montre l'alarme de chaque jour sous son nom.
+- Ou, avec *Par jour* (Ⓨ dans la fenêtre de l'alarme aussi), du lundi au vendredi, le week-end ou un seul jour, les autres jours gardant la leur (chaque groupe de jours listé avec son heure). Quand les jours diffèrent, la ligne donne chaque groupe de jours, et la semaine de *Temps de jeu* montre l'alarme de chaque jour sous son nom.
 - Sa place dans les réglages du minuteur, déduite des réglages de l'application mobile, est vérifiée sur une console (22.0.0) ; PlayGuard ne la modifie toujours que si la console indique ce qu'il y lit, vérifie la réponse de la console après la modification et remet les réglages précédents si elle diffère.
 
 ### Réglages du temps en plus et Avancé
 
 - **Temps en plus :** les montants proposés (+15/+30/+1 h, +10/+20/+30 min…) et la remise d'office de la limite habituelle après *Arrêter le jeu pour aujourd'hui* (le temps en plus revient toujours sans rien demander). L'une comme l'autre se fait la prochaine fois que PlayGuard est ouvert, à partir du lendemain : tant qu'il n'est pas ouvert, la console garde la limite de ce jour-là.
-- **Avancé ›**, un écran à part : l'interrupteur des actions de débogage et, tant qu'il est activé, l'alarme « temps écoulé » et la pause / reprise du décompte. Le même interrupteur permet à une sauvegarde ou à l'historique de remettre l'alarme. Avec *Quand le temps est écoulé › Avertir seulement*, cette alarme est la seule à signaler la fin du temps : elle n'a pas d'interrupteur et reste activée. PlayGuard l'active quand vous choisissez *Avertir seulement*, et de lui-même s'il la trouve désactivée (il le dit, et l'historique le garde).
+- **Avancé ›**, un écran à part : *Supprimer la limite*, en dernier et à part, dès qu'un jour en a une ; l'interrupteur des actions de débogage et, tant qu'il est activé, l'alarme « temps écoulé » et la pause / reprise du décompte. Le même interrupteur permet à une sauvegarde ou à l'historique de remettre l'alarme. Avec *Quand le temps est écoulé › Avertir seulement*, cette alarme est la seule à signaler la fin du temps : elle n'a pas d'interrupteur et reste activée. PlayGuard l'active quand vous choisissez *Avertir seulement*, et de lui-même s'il la trouve désactivée (il le dit, et l'historique le garde).
 
 ### Limite de la semaine
 
@@ -373,6 +371,14 @@ Temps passé sur chaque jeu **aujourd'hui**, sur les **7 derniers jours** et **d
 - **PIN ›**, un écran à part, réunit tout ce qui touche au code PIN : le définir ou le changer (écran système), l'afficher, protéger PlayGuard par le code PIN, le redemander, mettre le contrôle parental en pause dans PlayGuard.
 - **Afficher le code PIN** (*Sécurité › PIN*) : après un avertissement et le code PIN lui-même, demandé à chaque fois ; noté dans l'historique, puis un nouveau code PIN est proposé.
 - **Déverrouiller temporairement**, et si PlayGuard le réactive de lui-même juste après une modification qui a demandé le déverrouillage (activé par défaut).
+
+### Bloquer tous les jeux
+
+*Sécurité › Bloquer tous les jeux* : un interrupteur qui met la limite de chaque jour à 0, donc un code PIN est nécessaire pour lancer un jeu — un blocage léger, sans classification par âge ni limite de communication.
+
+- Il bloque le lancement des jeux, pas le menu HOME, et nécessite un code PIN : sans code, ou avant le firmware 21.0.0, il n'est pas affiché.
+- Les limites précédentes reviennent quand on le désactive.
+- Tant qu'il est activé, *temps en plus* et *arrêter le jeu pour aujourd'hui* sont refusés, et des limites réglées autrement (un profil, une sauvegarde, l'historique…) le remplacent.
 
 ### Protéger PlayGuard par le code PIN
 

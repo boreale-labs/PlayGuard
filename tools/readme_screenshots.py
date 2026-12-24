@@ -37,7 +37,7 @@ SCREENS = {
     # Play timer from its top (the focus goes to its first line to do, further down).
     "play_timer": ("en-US", "play_timer", ["Right"] + ["Up"] * 12),
     # Monday edited and raised by 15 minutes.
-    "per_day": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down", "Right", "Return", "Up"]),
+    "per_day": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Right", "Return", "Up"]),
     "activity": ("en-US", "activity", ["Right"]),
     # Activity's first game card, its own screen.
     "activity_game": ("en-US", "activity", ["Right", "Down", "Return"]),
@@ -45,7 +45,7 @@ SCREENS = {
     "security": ("en-US", "security", ["Right"]),
     "console": ("en-US", "console", ["Right"]),
     # Play timer's Network clock line.
-    "clock": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 7 + ["Return"]),
+    "clock": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 6 + ["Return"]),
     "preferences": ("en-US", "preferences", ["Right"]),
     "dashboard_fr_dark": ("fr", "", ["Right"]),
     # For the tour (branding/tour.html): Today's Extra time "…", its Child
@@ -56,9 +56,9 @@ SCREENS = {
     # The tour's "new" scenes. Play timer's Weekly limit set to 10 h (the last
     # keys only wait for its toast to go), its Eye-care pauses every 45 min (a
     # timer that only warns, the agent installed: breaks), and Activity's Whole history.
-    "week_budget": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 4 + ["Return", "Return"] + ["Down"] * 4
+    "week_budget": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 2 + ["Return", "Return"] + ["Down"] * 4
                     + ["Return", "Right", "Return", "Up", "Up", "Up"]),
-    "breaks": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 9 + ["Return", "Return", "Down", "Down", "Return", "Up", "Up"],
+    "breaks": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 5 + ["Return", "Return", "Down", "Down", "Return", "Up", "Up"],
                "breaks"),
     "activity_history": ("en-US", "activity", ["Right"] * 7 + ["Left", "Left", "Return"] + ["Up"] * 6 + ["Down"] * 5 + ["Return"]),
     # Console behind on everything (UPDATES, below): the release notes of the
@@ -230,7 +230,7 @@ CLIPS = {
     # The child view in its last minutes: the end in amber, the ring beating.
     "child": ("en-US", "", ["Right", "Down", "Right", "Return"], {"tail": 4.0}, {"LEFT_MIN": "4"}),
     # A day raised with the stick, 15 minutes a press.
-    "day": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down", "Right", "Return"], {"keys": ["Up", "Up", "Up"], "pause": 0.8, "tail": 1.0}),
+    "day": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Right", "Return"], {"keys": ["Up", "Up", "Up"], "pause": 0.8, "tail": 1.0}),
 }
 
 # A screen not in SCREENS: <name>=<language>:<tab>:<key>,<key>…[:<SIM>=<value>;…]

@@ -142,7 +142,7 @@ static std::vector<DaySet> day_sets()
 
 // The bedtime set with the stick for the days of `days` (or Off), then
 // confirm_write and write_bedtime; the other days keep theirs.
-static void choose_bedtime_days(const PtState& pt, uint8_t days, const std::string& name, std::function<void()> refresh)
+static void choose_bedtime_of(const PtState& pt, uint8_t days, const std::string& name, std::function<void()> refresh)
 {
     const PtState copy = pt;
     const auto apply = [copy, days, name, refresh](int t) {
@@ -176,8 +176,13 @@ static void choose_bedtime_by_day(const PtState& pt, std::function<void()> refre
     ui::pick("playguard/play_timer/bedtime_by_day_title"_i18n, labels, 0, [copy, sets, refresh](int index) {
         const DaySet& set = sets[(size_t)index];
         klog::debug("bedtime", "by day: \"{}\" chosen", set.name);
-        choose_bedtime_days(copy, set.days, set.name, refresh);
+        choose_bedtime_of(copy, set.days, set.name, refresh);
     }, false, details);
+}
+
+void choose_bedtime_days(const PtState& pt, std::function<void()> refresh)
+{
+    if (bedtime_editable(pt)) choose_bedtime_by_day(pt, std::move(refresh));
 }
 
 void choose_bedtime(const PtState& pt, std::function<void()> refresh)

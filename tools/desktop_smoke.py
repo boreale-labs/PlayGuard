@@ -86,7 +86,8 @@ of Console's group left empty, the arrows skipping them, then Preferences ›
 Sidebar. The
 "help" one opens the help of a setting on Play timer: the "?" after its
 name, the popup from ZL and from a touch on the mark (the line not pressed),
-closed by OK, B and ZL. The
+closed by OK, B and ZL; then Security › Block all games: cancelled, confirmed,
+and the Play timer's days leading back to it. The
 "mosaic" one wears the Mosaic appearance: the main screen in tiles, the keys
 and a touch opening tabs on screens of their own and B coming back to the
 tile left, no Sidebar in Preferences (the tiles have none), then Boréale chosen
@@ -2155,20 +2156,24 @@ if ERRORS:
     shot("01_limit_reached")   # Today: today's limit reached
     key("Down")                # Play timer: the state line says the limit is reached
     key("Right")               # the line marked to do (Network clock)
-    key("Up", 12)              # to the top: the profile chip
-    key("Right")               # Same limit every day
+    go_to("Per-day limits", "Up")
+    key("Return")              # their own screen, on the week
+    go_to("Same limit every day")
     key("Return")
-    shot("02_picker")          # the days differ: "Custom…" is selected
-    key("Up")                  # No play (0 min)
+    shot("02_picker")          # today's limit is selected
+    key("Up")                  # another one
+    key("Return")
+    go_to("Save these limits")
     key("Return")
     shot("03_gate")            # the change needs the temporary unlock
     key("Right")               # Unlock and apply
     key("Return")
     shot("04_unlock_failed")   # a dialog, not a toast
     key("Return")              # OK
-    key("Left", 2)             # the profile chip, then the sidebar
-    key("Right")               # back into Play timer, on the profile chip
-    go_to("Network clock", most=40)   # Play timer › Reliability
+    key("Escape")              # nothing was written: asks before leaving
+    key("Right")               # Discard
+    key("Return")
+    go_to("Network clock")
     key("Return")              # its own screen
     shot("05_clock_autosync_off")
     # No time server answers: measuring offers the console clock instead,
@@ -3228,7 +3233,6 @@ if OUTSIDE:
     key("Down", 10)
     shot("03_notices_ignored")  # under "Ignored", last
     key("Escape")              # back on the Play timer
-    key("Down")                # off the week chart (←/→ pick a day there)
     key("Left")
     key("Up")                  # back to Today, on the notice's Dismiss line
     key("Right")
@@ -3289,8 +3293,7 @@ if CADRAN:
     key("Left", 3)             # the sidebar (Escape there would ask to quit)
     key("Down", steps("dashboard", "play_timer"))
     key("Right")               # the line marked to do (Network clock)
-    key("Up", 12)              # to the top: the profile chip
-    key("Down")                # the week, on Monday
+    key("Up", 12)              # to the top: the week, on Monday
     key("Return")              # A: edit the day
     key("Up", 2)               # +30 min
     shot("13_week_edit")
@@ -3389,7 +3392,7 @@ if CADRAN:
     key("Left", 3)
     key("Up", steps("play_timer", "preferences"))
     key("Right")
-    go_to("Network clock", most=40)   # Play timer › Reliability
+    go_to("Network clock")
     key("Return")
     time.sleep(1)              # the screen's own entrance over
     shot("18_clock")
@@ -3778,6 +3781,7 @@ if UPGRADE140:
             fail("the look was asked twice")
     finish(next_starts)
 if HELP:
+    MARK = (373, 496)
     # The help of a setting: the "?" beside its name, ZL and a touch open it,
     # OK, B and ZL close it, and nothing is changed on the way.
     def helped(name, n=1):
@@ -3786,24 +3790,54 @@ if HELP:
     key("Down", steps("dashboard", "play_timer"))
     key("Right")
     shot("01_play_timer")
-    go_to("Block all games", "Up", most=40)   # the tab opens on the clock's line, in amber
+    go_to("When the time is up", "Up")   # the tab opens on the clock's line, in amber
     shot("02_line")            # "?" after the name, Help in the hints
     zl()
-    helped("console_lock")
+    helped("time_up")
     shot("03_help")
     zl()                       # the button that opened it closes it
-    tap(334, 445)              # the mark: its help, not what the line does
-    helped("console_lock", 2)
+    tap(*MARK)                 # the mark: its help, not what the line does
+    helped("time_up", 2)
     key("Escape")
     shot("03b_touch")
-    if logged("console lock False -> True asked") or logged("console lock false -> true asked"):
+    if logged("time-up"):
         fail("a touch on the mark pressed the line")
-    go_to("Eye-care pauses", most=40)
+    go_to("Weekly limit", "Up")
     zl()
-    helped("breaks")
-    shot("04_parts")           # what it does, an advice, what it needs
+    helped("week_budget")
+    shot("04_parts")           # what it does, what it needs
     key("Return")              # OK
     shot("05_back")            # the line kept the focus
+
+    # Security's "Block all games": its switch only moves once the change is
+    # confirmed and made; then the Play timer says so, its days leading here.
+    def lock_kept():
+        return json.load(open(os.path.join(nand_dir, "state.json"))).get("console_lock")
+    key("Left")
+    key("Down", steps("play_timer", "security"))
+    key("Right")
+    go_to("Block all games")
+    zl()
+    helped("console_lock")
+    key("Escape")
+    key("Return")
+    shot("06_block_confirm")
+    key("Escape")
+    if lock_kept():
+        fail("the games are blocked though the confirmation was cancelled")
+    key("Return")
+    key("Right")
+    key("Return")
+    wait_until("all games blocked", lock_kept)
+    time.sleep(4.5)            # the toast gone
+    shot("07_blocked")
+    key("Left")
+    key("Up", steps("play_timer", "security"))
+    key("Right")
+    go_to("Per-day limits", "Up")
+    shot("08_timer_blocked")
+    key("Return")              # to Security, on the switch
+    wait_until("Security on the switch", lambda: focused() == "Block all games")
     finish()
 if BREAKS:
     rules_file = os.path.join(nand_dir, "rules.json")
@@ -3814,10 +3848,10 @@ if BREAKS:
             return None
     key("Down", steps("dashboard", "play_timer"))
     key("Right")
-    go_to("Eye-care pauses", most=40)
+    go_to("Eye-care pauses", "Up")   # the tab opens on the clock's line, in amber
     shot("01_timer_line")       # Play timer, the line for the pauses: off
     key("Return")
-    shot("02_off")              # the screen: off, the length greyed
+    shot("02_off")              # the screen: off, no length to choose
     key("Return")               # Remind me after
     shot("03_picker")           # Off, 30, 45, 60, 90, Other…
     key("Down", 2)              # 45 min
@@ -3889,14 +3923,12 @@ if ALARM:
                 return False
             return [(e.get("kind"), e.get("after")) for e in entries[-len(kinds):]] == kinds
         wait_until(what, recorded)
-    def choose_time_up(choice, direction, chips=0):
-        key("Up", 14)          # to the top: the profile chip
-        key("Down", 2)         # the week, the row of the bedtime chip
-        key("Right", chips)    # When the time is up (where the row was left, the second time)
+    def choose_time_up(choice, direction):
+        go_to("When the time is up", "Up")
         key("Return")
         go_to(choice, direction=direction)
         key("Return")
-    choose_time_up("Suspend the software", "Up", chips=1)
+    choose_time_up("Suspend the software", "Up")
     confirmed("the console suspending again", [("time_up", [0])])
     go_to("Advanced")
     key("Return")
@@ -4012,7 +4044,7 @@ if AGENTLATEST:
     key("Left")
     key("Up", steps("play_timer", "console"))
     key("Right")
-    go_to("Network clock", most=40)   # Play timer › Reliability
+    go_to("Network clock")
     key("Return")
     time.sleep(1)              # the screen's own entrance over
     shot("02_clock_gap")
@@ -5007,10 +5039,8 @@ if WEEK_BUDGET:
                     return json.load(f)
         return None
     key("Down", steps("dashboard", "play_timer"))
-    key("Right")               # the first line marked to do, else the profile chip
-    key("Up", 12)              # to the top: the profile chip
-    key("Down", 3)             # the week, the bedtime chip: Weekdays and weekend
-    key("Down")                # Weekly limit
+    key("Right")               # the first line marked to do
+    go_to("Weekly limit", "Up")
     shot("01_play_timer_line")
     key("Return")
     time.sleep(1)
@@ -5169,36 +5199,38 @@ if not GAMES:
         shot(f"{i:02d}_{tab}_end")
         key("Left")       # back to the sidebar
 
-    # Play timer: the per-day editor from Weekdays and weekend (its
-    # Monday–Friday picker first), a day's picker there and an exact
-    # duration with the stepper, discarded. (Extra time is Today's.)
+    # Play timer: the per-day editor, one of its quick fills cancelled, a
+    # day's picker there and an exact duration with the stepper, discarded.
+    # (Extra time is Today's.)
     key("Up", steps("play_timer", tabs[-1]))   # from the last tab back to Play timer
-    key("Right")               # the first line marked to do (Network clock), else the profile chip
-    key("Up", 12)              # to the top: the profile chip
-    key("Down", 3)             # the week, the bedtime chip: Weekdays and weekend
+    key("Right")               # the first line marked to do (Network clock)
+    go_to("Per-day limits", "Up")
     key("Return")
-    shot("21_split")           # the editor, Monday–Friday picker open
-    key("Escape")              # no value: no weekend picker either
-    shot("21_per_day")         # the editor, on Monday
-    button_x()                 # Ⓧ: Monday's picker
+    shot("21_per_day")         # the editor, on the first day
+    go_to("Same limit every day")
+    go_to("Monday to Friday…", "Right")
+    key("Return")
+    shot("21_split")           # the Monday–Friday picker
+    key("Escape")              # no value
+    key("Up")                  # back on the week
+    button_x()                 # Ⓧ: the day's picker
     shot("19_day_picker")
     key("Down", 15)            # to the end of the list (No limit) …
     key("Up")                  # … then Enter a duration…: the stepper
     key("Return")
     shot("22_stepper")
-    key("Up", 2)               # 2 h → 2 h 30
+    key("Up", 2)               # 30 minutes more
     key("Return")              # OK
-    shot("22_staged")          # Monday: 2 h 30, drawn as unsaved; "+ Save (1)" in the footer
+    shot("22_staged")          # the day 30 minutes longer, drawn as unsaved; "+ Save (1)" in the footer
     key("Escape")              # unsaved: asks before leaving
     shot("23_discard")
     key("Right")               # Discard
     key("Return")
-    shot("23_back")            # the tab, on Weekdays and weekend again
+    shot("23_back")            # the tab, on Per-day limits again
 
     # When the time is up: its two choices (on "Suspend the software"), and the
     # confirmation of the other one, cancelled.
-    key("Up")                  # the bedtime chip
-    key("Right")               # When the time is up
+    go_to("When the time is up")
     key("Return")
     shot("23_time_up_picker")
     go_to("Warning only")      # a long confirmation, with the unlock
@@ -5207,8 +5239,10 @@ if not GAMES:
     key("Escape")              # cancelled: nothing written
 
     # Bedtime: the alarm set with the stick (from 21:00), 21:30, confirmed with
-    # the unlock the running timer needs; the tab must then show it.
-    key("Left")                # the bedtime chip
+    # the unlock the running timer needs; its screen must then show it.
+    go_to("Bedtime", "Up")
+    key("Return")
+    shot("23_bedtime")         # its screen: the alarm, by day, allowed again at
     key("Return")
     shot("23_bedtime_picker")
     key("Up", 2)               # 21:30
@@ -5220,10 +5254,10 @@ if not GAMES:
     if not any(m.startswith("Bedtime alarm changed.") for m in messages()):
         fail("the bedtime alarm was not changed: " + repr(messages()[-3:]))
 
-    # By day (Y in the bedtime dialog): the weekend alone at 22:30; the
-    # weekdays keep 21:30, and the tab says the days differ.
+    # By day (its own line; Y in the bedtime dialog too): the weekend alone at
+    # 22:30; the weekdays keep 21:30, and the screen says the days differ.
+    go_to("By day")
     key("Return")
-    key("y")                   # By day
     shot("23_bedtime_by_day")  # each set of days with its time
     key("Down")                # Saturday and Sunday
     key("Return")
@@ -5240,10 +5274,12 @@ if not GAMES:
     else:
         fail("the weekend's bedtime alarm was not changed: " + repr(messages()[-3:]))
     time.sleep(4.5)            # its toast gone: the next screens are references
+    shot("23_bedtime_days")
+    key("Escape")              # back to the tab
 
     # Play timer › Advanced: its own screen, the switch next to the actions it
     # shows; turned on, then off again (backups restore the alarm only with it on).
-    go_to("Advanced")          # past the week's lines, Allowed again at, the extra-time amounts and switch
+    go_to("Advanced")
     key("Return")
     shot("23_advanced")
     def advanced_saved(on):

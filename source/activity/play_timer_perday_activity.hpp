@@ -1,12 +1,13 @@
-// PlayTimerPerDayActivity — per-day limits editor, the one place the week's
-// limits are changed day by day, and a saved profile's. The week is the
-// editor, as on the Play timer (CadranWeekView: the stick changes a day, X
-// opens its picker: a quick value, an exact duration or "No limit"); the
-// edits are staged into `pending[]`, drawn in the warning colour until saved;
-// presets fill several days at once; "Save" (also +) writes the seven values
-// through the play-timer gate. B leaves (asking first when there are unsaved
-// edits). For a saved profile, it starts from the profile's days and "Save"
-// hands them back instead of writing anything.
+// PlayTimerPerDayActivity — per-day limits editor: the week's limits day by
+// day, and a saved profile's. The week is the editor, as on the Play timer
+// (CadranWeekView: the stick changes a day, X opens its picker: a quick value,
+// an exact duration or "No limit"); the edits are staged (action/week_edit),
+// drawn in the warning colour until saved; quick fills set several days at
+// once (every day, weekdays, weekend); a line opens the saved profiles; "Save"
+// (also +) writes the seven values through the play-timer gate, as the
+// weekly budget's own week while one applies. B leaves (asking first when
+// there are unsaved edits). For a saved profile, it starts from the profile's
+// days and "Save" hands them back instead of writing anything.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -14,7 +15,11 @@
 #include <aurore.hpp>
 #include <functional>
 #include <string>
+#include <vector>
 
+#include <aurore/cadran/ui/guarded.hpp>
+
+#include "action/week_edit.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "view/pt_state_header.hpp"
 
@@ -28,27 +33,22 @@ class PlayTimerPerDayActivity : public aurore::Activity
     using Days = std::array<u16, 7>;
 
     PlayTimerPerDayActivity() = default;
-    // Opens on `start_day` (0 = Sunday), its limit picker already open.
-    explicit PlayTimerPerDayActivity(int start_day);
-    // Opens with the Monday–Friday picker, then the weekend one.
-    static PlayTimerPerDayActivity* week_split();
     // Profile mode: `title` names the screen, `days` are the starting point,
     // `on_save` stores the result and returns true when it did (the screen
     // then closes). Nothing is written to the console.
     PlayTimerPerDayActivity(std::string title, const Days& days, std::function<bool(const Days&)> on_save);
 
     void onContentAvailable() override;
+    void onResume() override;
 
   private:
     bool profile_mode = false;
     std::string profile_title;
     std::function<bool(const Days&)> on_profile_save;
-    int  start_day   = -1;      // the picker to open first, if any
-    bool start_split = false;   // weekdays, then weekend
+    ui::Alive alive = ui::make_alive();
 
-    PtState live = {};
-    u16     pending[7] = { PT_DAY_NOLIMIT, PT_DAY_NOLIMIT, PT_DAY_NOLIMIT, PT_DAY_NOLIMIT,
-                           PT_DAY_NOLIMIT, PT_DAY_NOLIMIT, PT_DAY_NOLIMIT };
+    PtState  live = {};
+    WeekEdit week;
 
     // The week as on the Play timer (view/cadran_week_card.xml).
     aurore::View*     cadran_card = nullptr;
@@ -58,18 +58,21 @@ class PlayTimerPerDayActivity : public aurore::Activity
     void bind_cells();
     void bind_buttons();
     void build_week();
-    void reload_from_service();
+    bool may_edit() const;
+    // The console read again, the edits not saved yet kept; a failed read
+    // keeps the last one, so that they stay comparable with it.
+    void reload();
     void rerender();
-    bool has_changes() const;
-    void edit_day(int d);
-    void fill_days(std::initializer_list<int> days, const std::string& title, std::function<void()> then = nullptr);
+    void fill_days(std::vector<int> days, const std::string& title);
+    void open_profiles();
     void save();
 
     AURORE_BIND(PtStateHeader,    state_header, "pt_state_header");
     AURORE_BIND(aurore::Label,      unavailable,  "pt_unavailable");
+    AURORE_BIND(aurore::DetailCell, pt_every_day, "pt_every_day");
     AURORE_BIND(aurore::DetailCell, pt_weekdays,  "pt_weekdays");
     AURORE_BIND(aurore::DetailCell, pt_weekend,   "pt_weekend");
-    AURORE_BIND(aurore::DetailCell, pt_copy_today,"pt_copy_today");
+    AURORE_BIND(aurore::DetailCell, pt_profiles,  "pt_profiles");
     AURORE_BIND(aurore::DetailCell, pt_revert,    "pt_revert");
     AURORE_BIND(aurore::DetailCell, pt_save,      "pt_save");
 };

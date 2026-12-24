@@ -143,6 +143,9 @@
         "moved_updates": "Update settings are now in {}.",
         "moved_boreale": "Remote access, optional modules and Boréale homebrews are now in {}.",
         "moved_logs": "Logs and reports are now in {}.",
+        "moved_console_lock": "\"Block all games\" is now in {}.",
+        "moved_day_limits": "The same limit every day, weekdays and weekend, and the profiles are now in {}.",
+        "moved_remove_limit": "Removing the limit is now in {}.",
         "moved_dismiss": "Got it, hide this",
         "bonus_row": "Another day…",
         "bonus_planned_row": "{}: {} planned (remove…)",
@@ -192,8 +195,6 @@
         "quick": "Same limit every day",
         "quick_title": "Daily limit for every day",
         "quick_title_varies": "Daily limit for every day (days differ now)",
-        "split": "Weekdays and weekend",
-        "today_link": "Extra time or no more play today",
         "profile_save": "Save as a profile…",
         "profile_new": "New profile…",
         "profile_name": "Profile name",
@@ -228,7 +229,6 @@
         "profile_action_edit": "Edit the limits…",
         "profile_action_rename": "Rename…",
         "profile_edit_title": "Profile: {}",
-        "section_reliability": "Reliability",
         "section_bedtime": "Bedtime",
         "bedtime_reset": "Play allowed again at",
         "bedtime_title": "Bedtime alarm, every day",
@@ -257,7 +257,6 @@
         "resume_body": "Resume today's countdown?",
         "pause_confirm": "Pause",
         "resume_confirm": "Resume",
-        "diag": "Export a full diagnostic",
         "confirm_uniform": "Set the limit to {} for every day?",
         "confirm_uniform_zero": "Set 0 minutes for every day?\n\nThat means no play at all. To turn the timer off instead, use \"Remove the play-time limit\".",
         "confirm_set": "Apply",
@@ -279,8 +278,6 @@
             "section_presets": "Quick fill",
             "weekdays": "Set Monday to Friday…",
             "weekend": "Set Saturday and Sunday…",
-            "copy_today_body": "Use the {} limit ({}) for every day?",
-            "copy_today_confirm": "Copy",
             "revert": "Discard changes",
             "section_save": "Save",
             "save": "Save these limits",
@@ -294,8 +291,7 @@
             "no_changes": "Nothing to save.",
             "nothing_to_discard": "No changes to discard.",
             "discard_body": "Discard the changes that were not saved?",
-            "discard_confirm": "Discard",
-            "already_same": "Every day already has this limit."
+            "discard_confirm": "Discard"
         },
         "written_uniform": "Limit applied: {} every day.",
         "written_days": "Per-day limits applied.",
@@ -691,17 +687,15 @@
         "enter": "Enter the PIN"
     },
     "console_lock": {
-        "section": "Block all games",
         "title": "Block all games",
-        "note_on": "Every day's limit is 0: a PIN is needed to play. Turning this off puts the previous limits back.",
-        "needs_pin": "Set a parental-control PIN first: without one, nothing stops a game from starting.",
         "on_body": "Block all games? Every day's play-time limit becomes 0, so the PIN is needed to start a game. The current limits are saved and come back when you turn this off.",
         "on_confirm": "Block all games",
         "on_done": "All games blocked.",
         "off_body": "Unblock games? The previous play-time limits are put back.",
         "off_confirm": "Unblock games",
         "off_done": "Games unblocked.",
-        "blocks_change": "\"Block all games\" is on: every day's limit stays at 0. Turn it off in the Play timer tab first."
+        "blocks_change": "\"Block all games\" is on: every day's limit stays at 0. Turn it off in the Security tab first.",
+        "state": "All games blocked"
     },
     "rescue": {
         "title": "Recovery",
@@ -736,7 +730,6 @@
         "games": "Installed games",
         "weekdays": "Monday to Friday…",
         "weekend": "Weekend…",
-        "copy_today": "Copy {} to all",
         "start_tab": "Start on"
     },
     "tools": {
@@ -2247,7 +2240,8 @@
             "what": "Limits the messages, nicknames and pictures exchanged with other players in the games that offer them. Each game applies it in its own way."
         },
         "console_lock": {
-            "what": "Sets every day's limit to 0, so a PIN is needed to start a game — a light block without turning on age ratings or communication limits. It blocks starting games, not the HOME menu or System Settings. Needs a PIN on the console."
+            "what": "Sets every day's limit to 0, so a PIN is needed to start a game — a light block without turning on age ratings or communication limits. It blocks starting games, not the HOME menu or System Settings. Needs a PIN on the console.",
+            "practice": "The current limits are saved and come back when you turn this off."
         },
         "discovery": {
             "what": "The console introduces itself to Home Assistant, which creates its device and entities with nothing to write.",
@@ -2320,6 +2314,29 @@
         "clock_start": {
             "what": "When PlayGuard opens, it compares the network clock with a time server. It only tells you: it never sets the clock by itself.",
             "practice": "From 5 seconds off, an entry in the notifications; from a minute off, a message at start-up too. Without Internet, nothing is said."
+        },
+        "day_limits": {
+            "what": "How long the console can be used each day. Set each day on its own, or several at once: every day, Monday to Friday, the weekend.",
+            "practice": "A profile keeps a whole week under a name, to put it back in one go: school, holidays…"
+        },
+        "bedtime_end": {
+            "what": "After the bedtime, the console waits for this time before play is allowed again. The same time goes to every day that has a bedtime."
+        },
+        "alarm": {
+            "what": "The message the console shows when the day's limit or the bedtime is reached. Off, nothing announces it: if the console suspends the game, it does so without warning."
+        },
+        "extra_amounts": {
+            "what": "The amounts offered each time extra time is given today. Another amount can always be typed in."
+        },
+        "countdown": {
+            "what": "This uses a test command of the system. Use it only if you know why you need it."
+        },
+        "remove_limit": {
+            "what": "No day will have a limit any more. To undo it: History › Changes made with PlayGuard."
+        },
+        "clock": {
+            "what": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
+            "limits": "Changing the clock starts today's play time over: the whole daily limit is available again."
         }
     }
 }

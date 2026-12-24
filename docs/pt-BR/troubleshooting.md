@@ -49,7 +49,7 @@ O PlayGuard não pode ajudar: ele precisa do Atmosphère. O procedimento da chav
 
 - **O app do celular continua vinculado.** A próxima sincronização dele substitui o que o PlayGuard definiu: *Segurança › Desvincular o app do celular*.
 - **Outra ferramenta, ou um perfil.** *Hoje* mostra um cartão âmbar para limites diferentes dos que o PlayGuard viu por último, e *Histórico › Alterações do PlayGuard* lista cada mudança vista fora do PlayGuard. Ⓐ em uma delas restaura o valor anterior.
-- **Um perfil agendado** aplicado, ou desfeito quando o período dele terminou (*Tempo de jogo › Perfis › Perfil agendado*).
+- **Um perfil agendado** aplicado, ou desfeito quando o período dele terminou (*Tempo de jogo › Limites por dia › Perfis › Perfil agendado*).
 
 ### A criança jogou além do limite
 

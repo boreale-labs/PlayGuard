@@ -141,11 +141,12 @@ Result write_alarm_only(bool alarm_only, const std::string& source);
 
 // Bedtime. choose_bedtime: the alarm (16:00 to 23:45, or off) for every
 // day, or by day of the week (Monday to Friday, the weekend, or one day, the
-// others keeping theirs); choose_bedtime_end: when play is allowed again
+// others keeping theirs), which choose_bedtime_days asks at once; choose_bedtime_end: when play is allowed again
 // (05:00 to 09:00), on the days whose alarm is on. Both refuse while the block's bedtime is not
 // what the console reports (pt_logic::bedtime_layout_ok), then go through
 // confirm_write and write_bedtime.
 void choose_bedtime(const PtState& pt, std::function<void()> refresh);
+void choose_bedtime_days(const PtState& pt, std::function<void()> refresh);
 void choose_bedtime_end(const PtState& pt, std::function<void()> refresh);
 // Writes the bedtimes (pctl_play_timer_set_bedtime, checked by the console's
 // answer) and records the change in the history with `source`.

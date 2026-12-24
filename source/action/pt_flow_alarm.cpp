@@ -5,6 +5,7 @@
 
 #include <aurore.hpp>
 
+#include "action/breaks_flow.hpp"
 #include "action/history_flow.hpp"
 #include "action/pin_lock.hpp"
 #include "action/pt_flow_internal.hpp"
@@ -79,6 +80,7 @@ void choose_time_up(const PtState& pt, std::function<void()> refresh)
         std::string body = alarm_only ? "playguard/play_timer/time_up_alarm_body"_i18n
                                       : "playguard/play_timer/time_up_suspend_body"_i18n;
         if (alarm_only && alarm_is_off) body += "\n\n" + "playguard/play_timer/alarm_stays_on"_i18n;
+        if (!alarm_only && breaks_flow::load().enabled) body += "\n\n" + "playguard/breaks/blocked_suspend"_i18n;
         confirm_write(body, "playguard/play_timer/confirm_set"_i18n, [alarm_only, refresh](bool did_unlock) {
             const Result rc = write_alarm_only(alarm_only, "");
             finish_write(rc, did_unlock, "playguard/common/applied"_i18n, "playguard/play_timer/write_err"_i18n, refresh);

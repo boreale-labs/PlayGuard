@@ -69,13 +69,13 @@ A console without Internet: when no server answers, PlayGuard offers to set the 
 | Give more time today | *Today › Extra time* (+15 min, +30 min, +1 h). It comes back by itself the next day. |
 | Give more time on another day | *Today › Extra time › Another day…* |
 | Stop for today | *Today › Stop for today*: now, or in 5 minutes to save. |
-| Change one day's limit | *Play timer*: Ⓐ on the day, ↑/↓, then **+** to save. |
-| Switch between term time and holidays | *Play timer › Profiles*. |
+| Change one day's limit | *Play timer › Per-day limits*: Ⓐ on the day, ↑/↓, then **+** to save. |
+| Switch between term time and holidays | *Play timer › Per-day limits › Profiles*. |
 | See who played what | *Activity*: per game, per account, today, 7 days, all time; export. |
-| Block every game for now | *Play timer › Block all games*. Turned off, the previous limits come back. |
-| Ask for a break after a stretch of play | *Play timer › Pauses* ([eye-care pauses](features.md#eye-care-pauses)). |
+| Block every game for now | *Security › Block all games*. Turned off, the previous limits come back. |
+| Ask for a break after a stretch of play | *Play timer › Eye-care pauses* ([eye-care pauses](features.md#eye-care-pauses)). |
 | Cap the whole week | *Play timer › Weekly limit ›* ([details](features.md#weekly-limit)). |
-| Set a bedtime, or one per day | *Play timer › Bedtime alarm* (Ⓨ *By day* for weekdays, the weekend or one day). |
+| Set a bedtime, or one per day | *Play timer › Bedtime* (*By day* for weekdays, the weekend or one day). |
 | Protect a homebrew on the HOME menu | *Security › Forwarders ›* ([details](features.md#forwarders)). |
 | Look at the journal | *About › Help & diagnostics › Logs and reports › Open the app's journal* (the level recorded is set below it). |
 | Undo a change | **ZR** *Undo* right after it, or *History › Changes made with PlayGuard* any time. |

@@ -2,19 +2,17 @@
 #include "activity/play_timer_perday_activity.hpp"
 
 #include <algorithm>
-#include <array>
-#include <cstring>
-#include <format>
-#include <vector>
 
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/ui/cadran_list.hpp>
 
 #include "action/pt_flow.hpp"
+#include "activity/profiles_activity.hpp"
 #include "ui/play_ui.hpp"
-#include "view/cadran_week.hpp"
-#include "util/perf.hpp"
 #include "util/klog.hpp"
+#include "util/perf.hpp"
+#include "util/profiles.hpp"
+#include "view/cadran_week.hpp"
 
 using namespace aurore::literals;
 
@@ -23,76 +21,25 @@ PlayTimerPerDayActivity::PlayTimerPerDayActivity(std::string title, const Days& 
     : profile_mode(true), profile_title(std::move(title)), on_profile_save(std::move(on_save))
 {
     // The profile stands in for the console's state: "unsaved" compares with it.
-    this->live.valid = true;
-    for (int i = 0; i < 7; i++) this->live.day_min[i] = this->pending[i] = days[i];
+    this->week.start(days.data());
 }
 
-PlayTimerPerDayActivity::PlayTimerPerDayActivity(int first_day)
-    : start_day(first_day >= 0 && first_day <= 6 ? first_day : -1)
-{
-}
-
-PlayTimerPerDayActivity* PlayTimerPerDayActivity::week_split()
-{
-    auto* a        = new PlayTimerPerDayActivity();
-    a->start_split = true;
-    return a;
-}
-
-// The cells' actions: the week chart, the quick fills, copy today, discard, save.
+// The cells' actions: the quick fills, the profiles, discard, save.
 void PlayTimerPerDayActivity::bind_cells()
 {
-    pt_weekdays->registerClickAction([this](aurore::View*) {
-        klog::debug("play_timer_perday", "tap: pt_weekdays");
-        this->fill_days({ 1, 2, 3, 4, 5 }, "playguard/play_timer/perday/weekdays"_i18n);
-        return true;
-    });
-    pt_weekend->registerClickAction([this](aurore::View*) {
-        klog::debug("play_timer_perday", "tap: pt_weekend");
-        this->fill_days({ 0, 6 }, "playguard/play_timer/perday/weekend"_i18n);
-        return true;
-    });
-    const int today = ui::today_weekday();
-    pt_copy_today->setText(aurore::getStr("playguard/tiles/copy_today", ui::day_name_in_text(today)));
-    pt_copy_today->registerClickAction([this, today](aurore::View*) {
-        klog::debug("play_timer_perday", "tap: pt_copy_today");
-        if (!this->live.valid) {
-            ui::notify("playguard/play_timer/perday/unavailable"_i18n);
+    const auto on = [](aurore::DetailCell* cell, std::function<void()> press) {
+        cell->registerClickAction([cell, press = std::move(press)](aurore::View*) {
+            klog::debug("play_timer_perday", "tap: {}", cell->getId());
+            press();
             return true;
-        }
-        const u16 v = this->pending[today];
-        auto copy = [this, v]() {
-            for (auto& p : this->pending) p = v;
-            this->rerender();
-        };
-        bool changes_others = false;
-        for (u16 p : this->pending) changes_others |= p != v;
-        if (!changes_others) {
-            ui::notify("playguard/play_timer/perday/already_same"_i18n);
-            return true;
-        }
-        ui::confirm(aurore::getStr("playguard/play_timer/perday/copy_today_body", ui::day_name_in_text(today), ui::fmt_limit(v)),
-                    "playguard/play_timer/perday/copy_today_confirm"_i18n, copy);
-        return true;
-    });
-    pt_revert->registerClickAction([this](aurore::View*) {
-        klog::debug("play_timer_perday", "tap: pt_revert");
-        if (!this->has_changes()) {
-            ui::notify("playguard/play_timer/perday/nothing_to_discard"_i18n);
-            return true;
-        }
-        ui::confirm("playguard/play_timer/perday/discard_body"_i18n, "playguard/play_timer/perday/discard_confirm"_i18n,
-                    [this]() {
-                        for (int i = 0; i < 7; i++) this->pending[i] = this->live.day_min[i];
-                        this->rerender();
-                    }, nullptr, true);
-        return true;
-    });
-    pt_save->registerClickAction([this](aurore::View*) {
-        klog::debug("play_timer_perday", "tap: pt_save");
-        this->save();
-        return true;
-    });
+        });
+    };
+    on(pt_every_day, [this]() { this->fill_days({ ui::today_weekday(), 0, 1, 2, 3, 4, 5, 6 }, "playguard/play_timer/quick_title"_i18n); });
+    on(pt_weekdays, [this]() { this->fill_days({ 1, 2, 3, 4, 5 }, "playguard/play_timer/perday/weekdays"_i18n); });
+    on(pt_weekend, [this]() { this->fill_days({ 0, 6 }, "playguard/play_timer/perday/weekend"_i18n); });
+    on(pt_profiles, [this]() { this->open_profiles(); });
+    on(pt_revert, [this]() { this->week.discard(ui::guarded(this->alive, [this]() { this->rerender(); })); });
+    on(pt_save, [this]() { this->save(); });
 }
 
 // The screen's buttons: + saves, X reads the console again, B asks before
@@ -106,25 +53,14 @@ void PlayTimerPerDayActivity::bind_buttons()
         return true;
     });
 
-    // B with unsaved edits asks before leaving.
-    // X re-reads the system state; edits that are not saved yet are kept.
     if (!this->profile_mode) this->getContentView()->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
-        if (this->live.valid) {
-            // A read that fails keeps the last one: the edits stay comparable
-            // with it (B still asks before dropping them).
-            PtState now;
-            pctl_play_timer_query(&now);
-            if (now.valid) this->live = now;
-            else ui::notify("playguard/play_timer/perday/unavailable"_i18n);
-        } else {
-            this->reload_from_service();
-        }
+        this->reload();
         this->rerender();
         return true;
     });
 
     this->getContentView()->registerAction("hints/back"_i18n, aurore::BUTTON_B, [this](aurore::View*) {
-        if (!this->has_changes()) {
+        if (!this->week.changes()) {
             aurore::Application::popActivity();
             return true;
         }
@@ -143,26 +79,27 @@ void PlayTimerPerDayActivity::onContentAvailable()
     this->build_week();
 
     if (this->profile_mode) {
-        // The console's state is not what this screen edits: no header.
+        // The console's state is not what this screen edits: no header, no other profile.
         ui::set_visible(state_header.getView(), false);
+        ui::set_visible(pt_profiles.getView(), false);
         if (auto* frame = dynamic_cast<aurore::AppletFrame*>(this->getContentView())) frame->setTitle(this->profile_title);
     }
-    this->reload_from_service();
+    this->reload();
     this->rerender();
+}
 
-    // Opened for one day, or for the week / weekend split: that picker first
-    // (once the screen is up), the edit staged like any other.
-    if (this->start_day >= 0) {
-        this->cadran_week->focus_day(this->start_day);
-        const int d = this->start_day;
-        aurore::sync([this, d]() { this->edit_day(d); });
-    } else if (this->start_split) {
-        aurore::sync([this]() {
-            this->fill_days({ 1, 2, 3, 4, 5 }, "playguard/play_timer/perday/weekdays"_i18n, [this]() {
-                aurore::sync([this]() { this->fill_days({ 0, 6 }, "playguard/play_timer/perday/weekend"_i18n); });
-            });
-        });
-    }
+// Back from the profiles, or from a dialog: the console's week may have changed.
+void PlayTimerPerDayActivity::onResume()
+{
+    aurore::Activity::onResume();
+    if (this->profile_mode || !this->cadran_week) return;
+    this->reload();
+    this->rerender();
+}
+
+bool PlayTimerPerDayActivity::may_edit() const
+{
+    return this->profile_mode || this->week.may_edit();
 }
 
 // The week edited in place as on the Play timer (the stick, L, R, Y; X opens
@@ -177,20 +114,18 @@ void PlayTimerPerDayActivity::build_week()
     auto* w = dynamic_cast<CadranWeekView*>(this->cadran_card->getView("cpt_week"));
     aurore::View* keys_idle = this->cadran_card->getView("cpt_keys_idle");
     aurore::View* keys_edit = this->cadran_card->getView("cpt_keys_edit");
+    cadran::kit::wrap(keys_idle);
     this->cadran_week = w;
-    w->set_can_edit([this]() {
-        if (this->live.valid) return true;
-        ui::notify("playguard/play_timer/perday/unavailable"_i18n);
-        return false;
-    });
+    w->set_can_edit([this]() { return this->may_edit(); });
     w->set_on_change([this](int day, uint16_t minutes) {
-        this->pending[day] = minutes;
+        this->week.set(day, minutes);
         this->rerender();
     });
-    w->set_on_pick([this](int day) { this->edit_day(day); });
+    w->set_on_pick([this](int day) {
+        if (this->may_edit()) this->week.pick(day, ui::guarded(this->alive, [this]() { this->rerender(); }));
+    });
     w->set_on_copy([this](int day, bool weekend) {
-        for (int d = 0; d < 7; d++)
-            if ((d == 0 || d == 6) == weekend) this->pending[d] = this->pending[day];
+        this->week.copy(day, weekend);
         this->rerender();
     });
     w->set_on_mode([keys_idle, keys_edit](bool editing) {
@@ -199,99 +134,91 @@ void PlayTimerPerDayActivity::build_week()
     });
 
     cadran::List list(this->getContentView(), true);
-    list.tiles({ { "pt_weekdays", "calendar" }, { "pt_weekend", "moon" }, { "pt_copy_today", "today" } }, false);
-    list.apply({ { "pt_revert", "restore" }, { "pt_save", "save" } });
+    list.tiles({ { "pt_every_day", "refresh" }, { "pt_weekdays", "calendar" }, { "pt_weekend", "moon" } }, false);
+    list.apply({ { "pt_profiles", "list" }, { "pt_save", "save" }, { "pt_revert", "restore" } });
 }
 
-void PlayTimerPerDayActivity::reload_from_service()
+void PlayTimerPerDayActivity::reload()
 {
     if (this->profile_mode) return;   // the profile's days were set at construction
-    pctl_play_timer_query(&this->live);
-    if (this->live.valid)
-        for (int i = 0; i < 7; i++) this->pending[i] = this->live.day_min[i];
-}
-
-bool PlayTimerPerDayActivity::has_changes() const
-{
-    if (!this->live.valid) return false;
-    for (int i = 0; i < 7; i++)
-        if (this->pending[i] != this->live.day_min[i]) return true;
-    return false;
+    PtState now;
+    pctl_play_timer_query(&now);
+    if (!now.valid && this->week.valid()) {
+        klog::warn("play_timer_perday", "the console's timer could not be read again: the last reading is kept");
+        ui::notify("playguard/play_timer/perday/unavailable"_i18n);
+        return;
+    }
+    this->live = now;
+    this->week.read(now);
 }
 
 void PlayTimerPerDayActivity::rerender()
 {
-    if (!this->profile_mode) state_header->show(this->live);
-    ui::set_visible(unavailable.getView(), !this->live.valid);
-    ui::set_visible(this->cadran_card, this->live.valid);
-    if (this->live.valid) this->cadran_week->show(this->pending, this->live.day_min);
-    int unsaved = 0;
-    for (int d = 0; d < 7 && this->live.valid; d++) unsaved += this->pending[d] != this->live.day_min[d];
+    const bool valid = this->week.valid();
+    if (!this->profile_mode) {
+        state_header->show(this->live);
+        // The profile these limits are, else how many are saved.
+        const std::string current = valid ? profiles::match(this->week.pending()) : "";
+        const int         count   = (int)profiles::count();
+        pt_profiles->setDetailText(!current.empty() ? current
+                                   : count == 1 ? "playguard/play_timer/profiles_count_one"_i18n
+                                   : count ? aurore::getStr("playguard/play_timer/profiles_count", count) : "");
+    }
+    ui::set_visible(unavailable.getView(), !valid);
+    ui::set_visible(this->cadran_card, valid);
+    if (valid) this->cadran_week->show(this->week.pending(), this->week.saved());
+    const int unsaved = this->week.changed();
     pt_save->setDetailText(unsaved ? (unsaved == 1 ? "playguard/play_timer/perday/unsaved_count_one"_i18n : aurore::getStr("playguard/play_timer/perday/unsaved_count", unsaved)) : "");
     pt_save->detail->setThemeColor("textColor", unsaved ? "cadran/amber" : "cadran/text2");
+    // Discarding is there while there is something to discard; the focus it had goes to Save.
+    if (!unsaved && aurore::Application::getCurrentFocus() == pt_revert.getView()) aurore::Application::giveFocus(pt_save.getView());
+    ui::set_visible(pt_revert.getView(), unsaved > 0);
     // The footer's + hint carries the count too: it is visible from any row.
     this->getContentView()->updateActionHint(aurore::BUTTON_START, unsaved ? aurore::getStr("playguard/play_timer/perday/save_hint", unsaved)
                                                                      : "hints/save"_i18n);
     aurore::Application::getGlobalHintsUpdateEvent()->fire();
 }
 
-void PlayTimerPerDayActivity::edit_day(int d)
+// `days` at once; the first one's limit is selected in the list.
+void PlayTimerPerDayActivity::fill_days(std::vector<int> days, const std::string& title)
 {
-    if (!this->live.valid) {
-        ui::notify("playguard/play_timer/perday/unavailable"_i18n);
-        return;
-    }
-    pt_flow::pick_limit(aurore::getStr("playguard/play_timer/perday/pick_title", ui::day_name(d)), this->pending[d],
-                        [this, d](u16 v) {
-                            this->pending[d] = v;
-                            this->rerender();
-                        });
+    if (!this->may_edit()) return;
+    const u16 now = this->week.pending()[days.front()];
+    pt_flow::pick_limit(title, now, ui::guarded(this->alive, [this, days = std::move(days)](u16 v) {
+        for (int d : days) this->week.set(d, v);
+        this->rerender();
+    }));
 }
 
-void PlayTimerPerDayActivity::fill_days(std::initializer_list<int> days, const std::string& title, std::function<void()> then)
+// A profile applied there replaces the week: the edits not saved yet are dropped first.
+void PlayTimerPerDayActivity::open_profiles()
 {
-    if (!this->live.valid) {
-        ui::notify("playguard/play_timer/perday/unavailable"_i18n);
-        return;
-    }
-    std::vector<int> list(days);
-    pt_flow::pick_limit(title, this->pending[list.front()], [this, list, then](u16 v) {
-        for (int d : list) this->pending[d] = v;
+    const auto open = []() {
+        klog::debug("play_timer_perday", "profiles screen opened ({} saved)", profiles::count());
+        aurore::Application::pushActivity(new ProfilesActivity());
+    };
+    if (!this->week.changes()) return open();
+    this->week.discard(ui::guarded(this->alive, [this, open]() {
         this->rerender();
-        if (then) then();
-    });
+        open();
+    }));
 }
 
 void PlayTimerPerDayActivity::save()
 {
-    if (!this->live.valid) {
-        ui::notify("playguard/play_timer/perday/unavailable"_i18n);
+    klog::info("perday", "save asked ({}, {} day(s) changed)", this->profile_mode ? "profile" : "play timer", this->week.changed());
+    if (!this->profile_mode) {
+        this->week.save(ui::guarded(this->alive, [this]() {
+            this->reload();
+            this->rerender();
+        }));
         return;
     }
-    std::array<u16, 7> snapshot;
-    std::memcpy(snapshot.data(), this->pending, sizeof(this->pending));
-    klog::info("perday", "save asked ({}, {})", this->profile_mode ? "profile" : "play timer", this->has_changes() ? "changed" : "unchanged");
-    if (this->profile_mode) {
-        // Saved as it is, changed or not (a new profile starts unchanged).
-        if (this->on_profile_save && this->on_profile_save(snapshot)) {
-            for (int i = 0; i < 7; i++) this->live.day_min[i] = snapshot[i];
-            ui::pop_screen(this);
-        }
-        return;
+    // Saved as it is, changed or not (a new profile starts unchanged).
+    Days snapshot;
+    std::copy_n(this->week.pending(), 7, snapshot.begin());
+    if (this->on_profile_save && this->on_profile_save(snapshot)) {
+        this->week.start(snapshot.data());
+        ui::pop_screen(this);
     }
-    if (!this->has_changes()) {
-        ui::notify("playguard/play_timer/perday/no_changes"_i18n);
-        return;
-    }
-
-    // "Save" is the explicit action: no extra question unless the timer is
-    // counting down (then the one dialog explains the temporary unlock).
-    pt_flow::confirm_write("", "playguard/play_timer/confirm_set"_i18n, [this, snapshot](bool did_unlock) {
-        Result rc = pt_flow::write_days(snapshot.data(), "per_day");
-        pt_flow::finish_write(rc, did_unlock, "playguard/play_timer/written_days"_i18n,
-                              "playguard/play_timer/write_err"_i18n, [this]() {
-                                  this->reload_from_service();
-                                  this->rerender();
-                              });
-    }, snapshot.data());
 }

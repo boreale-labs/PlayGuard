@@ -70,13 +70,13 @@ Une console sans Internet : quand aucun serveur ne répond, PlayGuard propose de
 | Donner plus de temps aujourd'hui | *Aujourd'hui › Temps en plus* (+15 min, +30 min, +1 h). Il est retiré de lui-même le lendemain. |
 | Donner plus de temps un autre jour | *Aujourd'hui › Temps en plus › Un autre jour…* |
 | Fini pour aujourd'hui | *Aujourd'hui › Fini pour aujourd'hui* : maintenant, ou dans 5 minutes pour sauvegarder. |
-| Changer la limite d'un jour | *Temps de jeu* : Ⓐ sur le jour, ↑/↓, puis **+** pour enregistrer. |
-| Passer de la période scolaire aux vacances | *Temps de jeu › Profils*. |
+| Changer la limite d'un jour | *Temps de jeu › Limites par jour* : Ⓐ sur le jour, ↑/↓, puis **+** pour enregistrer. |
+| Passer de la période scolaire aux vacances | *Temps de jeu › Limites par jour › Profils*. |
 | Voir qui a joué à quoi | *Activité* : par jeu, par compte, aujourd'hui, 7 jours, depuis toujours ; export. |
-| Bloquer tous les jeux pour l'instant | *Temps de jeu › Bloquer tous les jeux*. Une fois désactivé, les limites précédentes reviennent. |
-| Demander une pause après un temps de jeu | *Temps de jeu › Pauses* ([pauses pour les yeux](features.md#pauses-pour-les-yeux)). |
+| Bloquer tous les jeux pour l'instant | *Sécurité › Bloquer tous les jeux*. Une fois désactivé, les limites précédentes reviennent. |
+| Demander une pause après un temps de jeu | *Temps de jeu › Pauses pour les yeux* ([pauses pour les yeux](features.md#pauses-pour-les-yeux)). |
 | Plafonner toute la semaine | *Temps de jeu › Limite de la semaine ›* ([détails](features.md#limite-de-la-semaine)). |
-| Fixer un coucher, ou un par jour | *Temps de jeu › Alarme du coucher* (Ⓨ *Par jour* pour la semaine, le week-end ou un jour). |
+| Fixer un coucher, ou un par jour | *Temps de jeu › Coucher* (*Par jour* pour la semaine, le week-end ou un jour). |
 | Protéger un homebrew du menu HOME | *Sécurité › Forwarders ›* ([détails](features.md#forwarders)). |
 | Consulter le journal | *À propos › Aide et diagnostic › Journaux et rapports › Ouvrir le journal de l'app* (le niveau enregistré se règle en dessous). |
 | Annuler une modification | **ZR** *Annuler* juste après, ou *Historique › Historique des modifications* à tout moment. |

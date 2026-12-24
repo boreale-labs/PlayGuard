@@ -5,6 +5,7 @@
 #include <aurore/cadran/ui/cadran_kit.hpp>
 
 #include "action/console_actions.hpp"
+#include "action/console_lock.hpp"
 #include "action/hbmenu_lock.hpp"
 #include "action/history_flow.hpp"
 #include "action/notices.hpp"
@@ -54,6 +55,17 @@ SecurityTab::SecurityTab()
         aurore::Application::pushActivity(new ForwardersActivity());
         return true;
     });
+    // Every day's limit at 0 (action/console_lock), the previous ones back
+    // when it is turned off. The switch shows what is in force: it moves once
+    // the change is confirmed and made.
+    ui::guard_switch(console_lock_cell);
+    console_lock_cell->init("playguard/console_lock/title"_i18n, console_lock::active(), [this](bool on) {
+        this->console_lock_cell->setOn(console_lock::active(), false);
+        PtState fresh;   // read again: the tab's is up to 5 s old
+        pctl_play_timer_query(&fresh);
+        klog::info("tab", "security: block all games {} -> {} asked", console_lock::active(), on);
+        console_lock::set(on, fresh, this->refresher());
+    });
     unlock->registerClickAction([this](aurore::View*) {
         if (ui::refuse_read_only()) {
             klog::info("tab", "security: temporary unlock refused (read-only)");
@@ -84,8 +96,10 @@ SecurityTab::SecurityTab()
         return true;
     });
     this->list.tiles({ { "sc_pin", "key" }, { "sc_companion", "phone" }, { "sc_hbmenu", "home" } }, false);
-    this->list.apply({ { "sc_hbmenu_lock", "home" }, { "sc_forwarders", "home" }, { "sc_unlock", "unlock" },
+    this->list.apply({ { "sc_hbmenu_lock", "home" }, { "sc_forwarders", "home" }, { "sc_console_lock", "gamepad" }, { "sc_unlock", "unlock" },
                        { "sc_auto_relock", "refresh" }, { "sc_delete", "trash" } });
+    this->mark(console_lock_cell.getView(), { "console_lock_long" });
+    setting_help::attach(console_lock_cell.getView(), "playguard/help/console_lock");
     setting_help::attach(hbmenu_lock.getView(), "playguard/help/homebrew_menu");
     setting_help::attach(forwarders.getView(), "playguard/help/forwarder");
     setting_help::attach(auto_relock.getView(), "playguard/help/auto_relock");
@@ -139,9 +153,17 @@ void SecurityTab::refresh()
     const bool writable = !app::read_only();
     const bool has_pin  = s.pin_length_ok && s.pin_length > 0;
     const bool unlocked = s.temp_unlocked_ok && s.temp_unlocked;
+    // Nothing gates play without a PIN, nor on a firmware without the play
+    // timer; on, it stays in sight to be turned off.
+    const bool blocked = console_lock::active();
+    PtState timer;
+    pctl_play_timer_query(&timer);
+    ui::set_visible(console_lock_cell.getView(), blocked || (has_pin && timer.fw_supported));
+    console_lock_cell->setOn(blocked, false);
     // Read-only: the actions stay in sight, greyed (A says why).
     ui::set_visible(unlock.getView(), has_pin && !unlocked);
-    for (aurore::DetailCell* c : { (aurore::DetailCell*)unlock.getView(), (aurore::DetailCell*)auto_relock.getView() })
+    for (aurore::DetailCell* c : { (aurore::DetailCell*)unlock.getView(), (aurore::DetailCell*)auto_relock.getView(),
+                                 (aurore::DetailCell*)console_lock_cell.getView() })
         ui::show_writable(c, writable);
     auto_relock->setOn(config::get().auto_relock, false);
     ui::show_writable(del, writable, "cadran/coral", "cadran/text2");

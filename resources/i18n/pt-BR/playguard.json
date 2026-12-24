@@ -143,6 +143,9 @@
         "moved_updates": "As configurações de atualização agora estão em {}.",
         "moved_boreale": "O acesso remoto, os módulos opcionais e os homebrews Boréale agora estão em {}.",
         "moved_logs": "Os registros e relatórios agora estão em {}.",
+        "moved_console_lock": "“Bloquear todos os jogos” agora está em {}.",
+        "moved_day_limits": "O mesmo limite todos os dias, os dias úteis e o fim de semana, e os perfis agora estão em {}.",
+        "moved_remove_limit": "A remoção do limite agora está em {}.",
         "moved_dismiss": "Entendi, ocultar",
         "bonus_row": "Outro dia…",
         "bonus_planned_row": "{}: {} previsto (retirar…)",
@@ -192,8 +195,6 @@
         "quick": "Mesmo limite todos os dias",
         "quick_title": "Limite diário para todos os dias",
         "quick_title_varies": "Limite diário para todos os dias (no momento, os dias variam)",
-        "split": "Dias úteis e fim de semana",
-        "today_link": "Tempo extra ou encerrar o jogo hoje",
         "profile_save": "Salvar como perfil…",
         "profile_new": "Novo perfil…",
         "profile_name": "Nome do perfil",
@@ -228,7 +229,6 @@
         "profile_action_edit": "Editar os limites…",
         "profile_action_rename": "Renomear…",
         "profile_edit_title": "Perfil: {}",
-        "section_reliability": "Confiabilidade",
         "section_bedtime": "Hora de dormir",
         "bedtime_reset": "Pode voltar a jogar às",
         "bedtime_title": "Alarme de hora de dormir, todos os dias",
@@ -257,7 +257,6 @@
         "resume_body": "Retomar a contagem de hoje?",
         "pause_confirm": "Pausar",
         "resume_confirm": "Retomar",
-        "diag": "Exportar um diagnóstico completo",
         "confirm_uniform": "Definir o limite como {} para todos os dias?",
         "confirm_uniform_zero": "Definir 0 minutos para todos os dias?\n\nIsso significa não jogar nada. Para desativar o limite, use \"Remover o limite de tempo de jogo\".",
         "confirm_set": "Aplicar",
@@ -279,8 +278,6 @@
             "section_presets": "Preenchimento rápido",
             "weekdays": "Definir de segunda a sexta…",
             "weekend": "Definir sábado e domingo…",
-            "copy_today_body": "Usar o limite de {} ({}) em todos os dias?",
-            "copy_today_confirm": "Copiar",
             "revert": "Descartar alterações",
             "section_save": "Salvar",
             "save": "Salvar estes limites",
@@ -294,8 +291,7 @@
             "no_changes": "Nada para salvar.",
             "nothing_to_discard": "Nenhuma alteração para descartar.",
             "discard_body": "Descartar as alterações não salvas?",
-            "discard_confirm": "Descartar",
-            "already_same": "Todos os dias já têm este limite."
+            "discard_confirm": "Descartar"
         },
         "written_uniform": "Limite aplicado: {} todos os dias.",
         "written_days": "Limites por dia aplicados.",
@@ -691,17 +687,15 @@
         "enter": "Digitar o PIN"
     },
     "console_lock": {
-        "section": "Bloquear todos os jogos",
         "title": "Bloquear todos os jogos",
-        "note_on": "O limite de cada dia é 0: o PIN é necessário para jogar. Ao desativar, os limites anteriores voltam.",
-        "needs_pin": "Defina primeiro um PIN do controle dos pais: sem ele, nada impede que um jogo seja iniciado.",
         "on_body": "Bloquear todos os jogos? O limite de tempo de jogo de cada dia passa a 0, então o PIN será necessário para iniciar um jogo. Os limites atuais são salvos e voltam quando você desativar o bloqueio.",
         "on_confirm": "Bloquear todos os jogos",
         "on_done": "Todos os jogos bloqueados.",
         "off_body": "Desbloquear os jogos? Os limites de tempo de jogo anteriores voltam.",
         "off_confirm": "Desbloquear os jogos",
         "off_done": "Jogos desbloqueados.",
-        "blocks_change": "“Bloquear todos os jogos” está ativado: o limite de cada dia fica em 0. Desative-o primeiro na aba Tempo de jogo."
+        "blocks_change": "“Bloquear todos os jogos” está ativado: o limite de cada dia fica em 0. Desative-o primeiro na aba Segurança.",
+        "state": "Todos os jogos bloqueados"
     },
     "rescue": {
         "title": "Recuperação",
@@ -736,7 +730,6 @@
         "games": "Jogos instalados",
         "weekdays": "Segunda a sexta…",
         "weekend": "Fim de semana…",
-        "copy_today": "Copiar {} para todos",
         "start_tab": "Abrir em"
     },
     "tools": {
@@ -2247,7 +2240,8 @@
             "what": "Limita as mensagens, apelidos e imagens trocados com outros jogadores nos jogos que oferecem isso. Cada jogo aplica do seu jeito."
         },
         "console_lock": {
-            "what": "Coloca em 0 o limite de cada dia, então o PIN passa a ser necessário para iniciar um jogo: um bloqueio simples, sem ativar restrições por idade nem de comunicação. Bloqueia o início de jogos, não o menu HOME nem as configurações do console. Requer um PIN no console."
+            "what": "Coloca em 0 o limite de cada dia, então o PIN passa a ser necessário para iniciar um jogo: um bloqueio simples, sem ativar restrições por idade nem de comunicação. Bloqueia o início de jogos, não o menu HOME nem as configurações do console. Requer um PIN no console.",
+            "practice": "Os limites atuais são salvos e voltam quando você desativar o bloqueio."
         },
         "discovery": {
             "what": "O console se apresenta ao Home Assistant, que cria o dispositivo e as entidades sem nada para escrever.",
@@ -2320,6 +2314,29 @@
         "clock_start": {
             "what": "Ao abrir, o PlayGuard compara o relógio de rede com um servidor de horário. Ele só avisa: nunca ajusta o relógio sozinho.",
             "practice": "A partir de 5 segundos de diferença, uma entrada nas notificações; a partir de um minuto, também uma mensagem ao iniciar. Sem internet, nada é informado."
+        },
+        "day_limits": {
+            "what": "Quanto tempo o console pode ser usado em cada dia. Defina cada dia separadamente ou vários de uma vez: todos os dias, de segunda a sexta, o fim de semana.",
+            "practice": "Um perfil guarda uma semana inteira com um nome, para colocá-la de volta de uma só vez: escola, férias…"
+        },
+        "bedtime_end": {
+            "what": "Depois da hora de dormir, o console espera até este horário para permitir jogar de novo. O mesmo horário vale para todos os dias que têm hora de dormir."
+        },
+        "alarm": {
+            "what": "A mensagem que o console mostra quando o limite do dia ou a hora de dormir é atingido. Desativado, nada avisa: se o console suspender o jogo, será sem aviso."
+        },
+        "extra_amounts": {
+            "what": "As durações oferecidas sempre que você dá tempo extra hoje. Sempre é possível digitar outra."
+        },
+        "countdown": {
+            "what": "Isso usa um comando de teste do sistema. Use apenas se você souber por que precisa dele."
+        },
+        "remove_limit": {
+            "what": "Nenhum dia terá limite. Para desfazer: Histórico › Alterações do PlayGuard."
+        },
+        "clock": {
+            "what": "O limite de tempo de jogo depende do relógio de rede. Quando ele está impreciso (console que nunca acessa os servidores da Nintendo), ajuste-o aqui com um servidor de horário público.",
+            "limits": "Mudar o relógio zera o tempo de jogo de hoje: todo o limite diário volta a ficar disponível."
         }
     }
 }

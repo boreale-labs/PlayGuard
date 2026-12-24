@@ -143,6 +143,9 @@
         "moved_updates": "更新設定現在位於「{}」。",
         "moved_boreale": "遠端存取、選用模組與 Boréale Homebrews 現在位於「{}」。",
         "moved_logs": "日誌與報告現在位於「{}」。",
+        "moved_console_lock": "「封鎖所有遊戲」現在位於「{}」。",
+        "moved_day_limits": "每天相同上限、平日與週末以及設定檔現在位於「{}」。",
+        "moved_remove_limit": "刪除限制現在位於「{}」。",
         "moved_dismiss": "知道了，隱藏",
         "bonus_row": "其他日子…",
         "bonus_planned_row": "{}：已排定 {}（取消…）",
@@ -192,8 +195,6 @@
         "quick": "每天相同上限",
         "quick_title": "每天的遊玩時間上限",
         "quick_title_varies": "每天的遊玩時間上限（目前每天不同）",
-        "split": "平日與週末",
-        "today_link": "延長時間或停止今天的遊玩",
         "profile_save": "儲存為設定檔…",
         "profile_new": "新增設定檔…",
         "profile_name": "設定檔名稱",
@@ -228,7 +229,6 @@
         "profile_action_edit": "編輯上限…",
         "profile_action_rename": "重新命名…",
         "profile_edit_title": "設定檔：{}",
-        "section_reliability": "可靠性",
         "section_bedtime": "就寢時間",
         "bedtime_reset": "可再次遊玩的時間",
         "bedtime_title": "就寢鬧鐘（每天）",
@@ -257,7 +257,6 @@
         "resume_body": "要繼續今天的倒數嗎？",
         "pause_confirm": "暫停",
         "resume_confirm": "繼續",
-        "diag": "匯出完整診斷報告",
         "confirm_uniform": "要將每天的上限設為{}嗎？",
         "confirm_uniform_zero": "要將每天設為0分鐘嗎？\n\n這表示完全不能遊玩。若要關閉計時器，請改用「移除遊玩時間限制」。",
         "confirm_set": "套用",
@@ -279,8 +278,6 @@
             "section_presets": "快速設定",
             "weekdays": "設定星期一至星期五…",
             "weekend": "設定星期六與星期日…",
-            "copy_today_body": "要將{}的上限（{}）套用至每天嗎？",
-            "copy_today_confirm": "套用",
             "revert": "捨棄變更",
             "section_save": "儲存",
             "save": "儲存這些上限",
@@ -294,8 +291,7 @@
             "no_changes": "沒有需要儲存的內容。",
             "nothing_to_discard": "沒有需要捨棄的變更。",
             "discard_body": "要捨棄尚未儲存的變更嗎？",
-            "discard_confirm": "捨棄",
-            "already_same": "每天都已是這個上限。"
+            "discard_confirm": "捨棄"
         },
         "written_uniform": "已套用上限：每天{}。",
         "written_days": "已套用依星期設定的上限。",
@@ -691,17 +687,15 @@
         "enter": "輸入PIN碼"
     },
     "console_lock": {
-        "section": "封鎖所有遊戲",
         "title": "封鎖所有遊戲",
-        "note_on": "每天的上限為0：需要PIN碼才能遊玩。關閉後會恢復先前的上限。",
-        "needs_pin": "請先設定家長監護的PIN碼：沒有PIN碼，就無法阻止啟動遊戲。",
         "on_body": "要封鎖所有遊戲嗎？每天的遊玩時間上限將變為0，啟動遊戲需要PIN碼。目前的上限會被保存，關閉時恢復。",
         "on_confirm": "封鎖所有遊戲",
         "on_done": "已封鎖所有遊戲。",
         "off_body": "要解除封鎖嗎？將恢復先前的遊玩時間上限。",
         "off_confirm": "解除封鎖",
         "off_done": "已解除封鎖。",
-        "blocks_change": "「封鎖所有遊戲」已開啟：每天的限制維持為 0。請先在「遊玩時間限制」中關閉。"
+        "blocks_change": "「封鎖所有遊戲」已開啟：每天的限制維持為 0。請先在「安全」中關閉。",
+        "state": "已封鎖所有遊戲"
     },
     "rescue": {
         "title": "復原",
@@ -736,7 +730,6 @@
         "games": "已安裝的遊戲",
         "weekdays": "星期一至星期五…",
         "weekend": "週末…",
-        "copy_today": "將{}的上限套用至每天",
         "start_tab": "啟動時顯示"
     },
     "tools": {
@@ -2247,7 +2240,8 @@
             "what": "在支援的遊戲中，限制與其他玩家交換的訊息、暱稱與圖片。每款遊戲的執行方式各不相同。"
         },
         "console_lock": {
-            "what": "將每天的上限設為0，啟動遊戲就需要PIN碼——一種簡單的鎖定，不會開啟年齡分級或交流限制。它阻止的是啟動遊戲，而不是HOME選單或系統設定。主機上需要設定PIN碼。"
+            "what": "將每天的上限設為0，啟動遊戲就需要PIN碼——一種簡單的鎖定，不會開啟年齡分級或交流限制。它阻止的是啟動遊戲，而不是HOME選單或系統設定。主機上需要設定PIN碼。",
+            "practice": "目前的上限會被保存，關閉時恢復。"
         },
         "discovery": {
             "what": "主機會主動向 Home Assistant 介紹自己，由它建立裝置與實體，無需手動填寫。",
@@ -2320,6 +2314,29 @@
         "clock_start": {
             "what": "開啟 PlayGuard 時，會將網路時鐘與時間伺服器比較。它只會提醒，絕不會自行設定時鐘。",
             "practice": "相差 5 秒以上時，通知中會出現一則記錄；相差 1 分鐘以上時，啟動時也會顯示訊息。沒有連線網際網路時不會提示。"
+        },
+        "day_limits": {
+            "what": "每天可以使用主機的時間。可以逐日設定，也可以一次設定多天：每天、週一至週五、週末。",
+            "practice": "設定檔會以一個名稱保存整週的上限，方便一次恢復：上學、放假……"
+        },
+        "bedtime_end": {
+            "what": "就寢時間之後，主機會等到這個時間才允許再次遊玩。所有設有就寢時間的日子都使用同一時間。"
+        },
+        "alarm": {
+            "what": "到達當天的上限或就寢時間時，主機顯示的訊息。關閉後不會有任何提示：如果主機會中斷遊戲，將不經提醒直接中斷。"
+        },
+        "extra_amounts": {
+            "what": "每次在今天延長時間時提供的選項。也可以隨時輸入其他時間長度。"
+        },
+        "countdown": {
+            "what": "此操作會使用系統的測試指令。請僅在了解用途時使用。"
+        },
+        "remove_limit": {
+            "what": "之後每天都沒有限制。如需復原：紀錄 › 變更"
+        },
+        "clock": {
+            "what": "遊玩時間限制依據網路時鐘計算。若網路時鐘不準確（例如主機從未連線至任天堂伺服器），可在此透過公用時間伺服器設定。",
+            "limits": "變更時鐘會讓今天的遊玩時間重新計算：每日上限將再次全部可用。"
         }
     }
 }

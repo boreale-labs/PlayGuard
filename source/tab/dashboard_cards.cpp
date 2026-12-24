@@ -84,11 +84,14 @@ void DashboardTab::build_moved_card(aurore::Box* column, int at)
         std::string line;
     };
     const Moved lines[] = {
-        { 1, aurore::getStr("playguard/dashboard/moved_clock", path({ "playguard/tabs/play_timer", "playguard/play_timer/section_reliability" })) },
+        { 1, aurore::getStr("playguard/dashboard/moved_clock", path({ "playguard/tabs/play_timer" })) },
         { 1, aurore::getStr("playguard/dashboard/moved_forwarders", path({ "playguard/tabs/security", "playguard/forwarders/open" })) },
         { 1, aurore::getStr("playguard/dashboard/moved_updates", path({ "playguard/tabs/about", "playguard/tools/section_update" })) },
         { 1, aurore::getStr("playguard/dashboard/moved_boreale", path({ "playguard/tabs/boreale" })) },
         { 2, aurore::getStr("playguard/dashboard/moved_logs", path({ "playguard/tabs/about", "kit/prefs/help" })) },
+        { 2, aurore::getStr("playguard/dashboard/moved_console_lock", path({ "playguard/tabs/security" })) },
+        { 2, aurore::getStr("playguard/dashboard/moved_day_limits", path({ "playguard/tabs/play_timer", "playguard/play_timer/perday/title" })) },
+        { 2, aurore::getStr("playguard/dashboard/moved_remove_limit", path({ "playguard/tabs/play_timer", "playguard/play_timer/section_advanced" })) },
     };
     auto* card = kit::card(true, false);
     card->setAxis(aurore::Axis::ROW);

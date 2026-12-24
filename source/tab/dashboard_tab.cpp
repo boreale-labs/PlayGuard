@@ -22,6 +22,7 @@
 #include "core/platform.h"
 #include "tab/clock_tab.hpp"
 #include "ui/play_ui.hpp"
+#include "util/appearance.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
 #include "util/perf.hpp"
@@ -134,10 +135,10 @@ DashboardTab::DashboardTab()
     week->setMarginRight(10);
     setup->addView(week, 0);
     setup->setAlignItems(aurore::AlignItems::CENTER);
-    // No limit yet: the Play timer, on its week, where the days are set.
+    // No limit yet: the Play timer, on its week or, in a look without it there, on the line to the days.
     setup->registerClickAction([](aurore::View*) {
         klog::debug("tab", "today: set up the week pressed");
-        ui::open_tab(ui::tab::play_timer, "cpt_week");
+        ui::open_tab(ui::tab::play_timer, appearance::has_sidebar(aurore::Application::getProfileId()) ? "cpt_week" : "pt_days");
         return true;
     });
     CadranIcon* timer = kit::icon("timer", 18, "cadran/text2");

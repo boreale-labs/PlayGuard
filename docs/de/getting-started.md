@@ -71,9 +71,9 @@ Eine Konsole ohne Internet: Wenn kein Server antwortet, bietet PlayGuard an, die
 | An einem anderen Tag mehr Zeit zu geben | *Heute › Zusatzzeit › Ein anderer Tag…* |
 | Für heute aufzuhören | *Heute › Für heute beenden*: jetzt, oder in 5 Minuten, um zu speichern. |
 | Das Limit eines Tages zu ändern | *Spielzeit*: Ⓐ auf dem Tag, ↑/↓, dann **+** zum Speichern. |
-| Zwischen Schulzeit und Ferien zu wechseln | *Spielzeit › Profile*. |
+| Zwischen Schulzeit und Ferien zu wechseln | *Spielzeit › Limits pro Tag › Profile*. |
 | Zu sehen, wer was gespielt hat | *Aktivität*: pro Spiel, pro Benutzerkonto, heute, 7 Tage, insgesamt; Export. |
-| Vorerst alle Spiele zu sperren | *Spielzeit › Alle Spiele sperren*. Ausgeschaltet kommen die vorherigen Limits zurück. |
+| Vorerst alle Spiele zu sperren | *Sicherheit › Alle Spiele sperren*. Ausgeschaltet kommen die vorherigen Limits zurück. |
 | Nach einer längeren Spielzeit eine Pause zu verlangen | *Spielzeit › Pausen* ([Pausen für die Augen](features.md#pausen-für-die-augen)). |
 | Die ganze Woche zu begrenzen | *Spielzeit › Wochenlimit ›* ([Details](features.md#wochenlimit)). |
 | Eine Schlafenszeit festzulegen, auch pro Tag | *Spielzeit › Gute-Nacht-Alarm* (Ⓨ *Pro Tag* für die Wochentage, das Wochenende oder einen einzelnen Tag). |
