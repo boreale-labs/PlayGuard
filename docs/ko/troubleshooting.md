@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
+<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
 # 문제 해결
 
 잠긴 본체를 다시 쓰는 방법, 자주 있는 문제, 버그 신고, 개발자 모드를 설명합니다. 처음으로 돌아가기: [README](../../README.md).
@@ -11,7 +11,7 @@ PlayGuard는 자신이 실행 중인 시스템의 자녀 보호 기능만 볼 �
 
 PIN은 알지만 이전 소유자의 스마트폰 앱이 아직 연동되어 있는 경우입니다(연동 해제가 실패하거나, 초기화할 때 이전 소유자의 계정을 요구합니다).
 
-*보호 › 스마트폰 앱 연동 해제*를 하고, 자녀 보호 기능을 아예 쓰지 않으려면 *자녀 보호 기능 모두 삭제*를 하세요. 둘 다 오프라인에서, emuMMC와 sysMMC 모두에서 작동합니다.
+*보호 › 자녀 보호 기능 앱*에서 연동을 해제하고, 자녀 보호 기능을 아예 쓰지 않으려면 *보호 › 고급 › 자녀 보호 기능 모두 삭제*를 하세요. 둘 다 오프라인에서, emuMMC와 sysMMC 모두에서 작동합니다.
 
 ### PIN을 잊어버렸을 때
 
@@ -19,13 +19,13 @@ PIN은 알지만 이전 소유자의 스마트폰 앱이 아직 연동되어 있
 
 ### 플레이 타이머가 모든 것을 막고(0분 제한) PIN도 잊어버렸을 때
 
-이때는 PlayGuard 자체가 시작되지 않습니다. 선택 사항인 복구 sysmodule을 **미리** 설치해 두세요(*Connections › 구성 요소* 또는 `playguard-rescue.zip`으로 직접). 잠겼을 때 SD 카드에 빈 `config/playguard/RESCUE` 파일을 넣고 부팅하면 본체의 잠금이 풀려 PlayGuard를 열 수 있습니다. [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)(영어)를 참고하세요.
+이때는 PlayGuard 자체가 시작되지 않습니다. 선택 사항인 복구 sysmodule을 **미리** 설치해 두세요(*연결 › 구성 요소* 또는 `playguard-rescue.zip`으로 직접). 잠겼을 때 SD 카드에 빈 `config/playguard/RESCUE` 파일을 넣고 부팅하면 본체의 잠금이 풀려 PlayGuard를 열 수 있습니다. [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)(영어)를 참고하세요.
 
-이 모듈은 PlayGuard 버전에 맞춰야 합니다. PlayGuard를 업데이트할 때마다 그 버전의 `playguard-rescue.zip`을 다시 압축 해제하고(또는 *Connections › 구성 요소*에서 *업데이트*), 본체를 다시 시작하세요. 오래된 모듈이 남긴 보고서는 PlayGuard가 확인할 수 없습니다. 이때 복구 화면은 아무것도 제안하지 않고 모듈이 오래되었다고 알려 주며, 모듈을 업데이트할 때까지는 `RESCUE`를 다시 해도 결과가 같습니다.
+이 모듈은 PlayGuard 버전에 맞춰야 합니다. PlayGuard를 업데이트할 때마다 그 버전의 `playguard-rescue.zip`을 다시 압축 해제하고(또는 *연결 › 구성 요소*에서 *업데이트*), 본체를 다시 시작하세요. 오래된 모듈이 남긴 보고서는 PlayGuard가 확인할 수 없습니다. 이때 복구 화면은 아무것도 제안하지 않고 모듈이 오래되었다고 알려 주며, 모듈을 업데이트할 때까지는 `RESCUE`를 다시 해도 결과가 같습니다.
 
 ### Homebrew 메뉴 잠김
 
-*보호 › 포워더 › Homebrew 메뉴 잠그기*를 하면 앨범이나 R을 누른 채 시작한 게임에서 Homebrew 메뉴가 열리지 않습니다. PlayGuard의 포워더와 보호된 메뉴가 둘 다 없어졌다면(본체 설정에서 삭제했거나, 다른 시스템에 있는 경우. 잠금은 SD 카드에 있어 sysMMC와 emuMMC 모두 읽습니다):
+*보호 › 보호된 Homebrew › Homebrew 메뉴 잠그기*를 하면 앨범이나 R을 누른 채 시작한 게임에서 Homebrew 메뉴가 열리지 않습니다. PlayGuard의 포워더와 보호된 메뉴가 둘 다 없어졌다면(본체 설정에서 삭제했거나, 다른 시스템에 있는 경우. 잠금은 SD 카드에 있어 sysMMC와 emuMMC 모두 읽습니다):
 
 - **컴퓨터에서:** SD 카드의 `atmosphere/config/override_config.ini`를 삭제하고(또는 원래 파일인 `config/playguard/override_config.ini.backup`을 되돌려 놓고) 본체를 다시 시작하세요.
 - **복구 sysmodule을 설치해 두었다면**(선택 사항): SD 카드에 빈 `config/playguard/RESCUE` 파일을 넣고 다시 시작하세요. sysmodule이 부팅할 때 잠금을 풀고, PlayGuard가 다음에 시작할 때 그렇다고 알려 줍니다. 잠근 뒤 Atmosphère를 업데이트해도 같은 방식으로 잠금이 풀립니다.
@@ -47,8 +47,8 @@ PlayGuard로는 도울 수 없습니다. Atmosphère가 필요합니다. 공식�
 
 ### 제한이 저절로 바뀌었음
 
-- **스마트폰 앱이 아직 연동되어 있습니다.** 다음 동기화 때 PlayGuard에서 정한 것을 덮어씁니다. *보호 › 스마트폰 앱 연동 해제*를 하세요.
-- **다른 도구, 또는 프로필.** PlayGuard가 마지막으로 본 것과 다른 제한이면 *오늘*에 호박색 카드가 표시되고, *백업 › PlayGuard로 변경한 내용*에 PlayGuard 밖에서 감지된 변경이 하나씩 표시됩니다. 그중 하나에서 Ⓐ를 누르면 이전 값으로 되돌립니다.
+- **스마트폰 앱이 아직 연동되어 있습니다.** 다음 동기화 때 PlayGuard에서 정한 것을 덮어씁니다. *보호 › 자녀 보호 기능 앱*에서 연동을 해제하세요.
+- **다른 도구, 또는 프로필.** PlayGuard가 마지막으로 본 것과 다른 제한이면 *오늘*에 호박색 카드가 표시되고, *백업 › 변경 기록*에 PlayGuard 밖에서 감지된 변경이 하나씩 표시됩니다. 그중 하나에서 Ⓐ를 누르면 이전 값으로 되돌립니다.
 - **예약된 프로필**이 적용되었거나, 기간이 끝나 원래 제한으로 되돌아갔습니다(*플레이 타이머 › 요일별 제한 › 프로필 › 예약된 프로필*).
 
 ### 아이가 제한을 넘어 플레이했음
@@ -68,7 +68,7 @@ PlayGuard로는 도울 수 없습니다. Atmosphère가 필요합니다. 공식�
 
 ### PlayGuard가 PIN을 계속 묻거나, 전혀 묻지 않음
 
-*보호 › PIN으로 PlayGuard 보호*: *변경하기 전*(기본값)은 첫 변경 전에 한 번 묻고, PIN은 PlayGuard를 닫을 때까지 유효합니다. *5분 후 PIN 다시 요구*는 5분 뒤 다시 묻습니다. *PIN 표시*는 항상 묻습니다.
+*보호 › PIN › PIN으로 PlayGuard 보호*: *변경하기 전*(기본값)은 첫 변경 전에 한 번 묻고, PIN은 PlayGuard를 닫을 때까지 유효합니다. *5분 후 PIN 다시 요구*는 5분 뒤 다시 묻습니다. *PIN 표시*는 항상 묻습니다.
 
 ### 게임이 시작되지 않거나, HOME 메뉴에 "!"가 표시됨
 
@@ -76,24 +76,24 @@ PlayGuard로는 도울 수 없습니다. Atmosphère가 필요합니다. 공식�
 
 ### 보호된 포워더에 오류 2347-0100이 표시됨
 
-게이트(`config/playguard/gate-….nro`)가 더 이상 포워더를 만들 때의 파일이 아닙니다. SD 카드에서 바뀌었거나 교체되었으므로 포워더가 게이트를 시작하지 않습니다. PlayGuard 자체의 포워더로 PlayGuard를 여세요. 시작할 때 게이트를 다시 씁니다. *보호 › 포워더 › 모두 다시 설치*를 하면 모든 포워더를 그 게이트로 다시 만듭니다.
+게이트(`config/playguard/gate-….nro`)가 더 이상 포워더를 만들 때의 파일이 아닙니다. SD 카드에서 바뀌었거나 교체되었으므로 포워더가 게이트를 시작하지 않습니다. PlayGuard 자체의 포워더로 PlayGuard를 여세요. 시작할 때 게이트를 다시 씁니다. *보호 › 보호된 Homebrew › 모두 다시 설치*를 하면 모든 포워더를 그 게이트로 다시 만듭니다.
 
 ### 보호된 포워더가 바로 닫힘("오류가 발생했습니다")
 
-PlayGuard 화면이 나오기 전에 오류 코드 없이 닫힙니다(`atmosphere/crash_reports/`의 Atmosphère 보고서에 `forwarder` 모듈, 결과 `2000-0000`이 적혀 있습니다). 게이트가 에셋 없이 빌드된 PlayGuard로 만든 포워더이며, 포워더의 로더가 이를 거부했습니다. PlayGuard를 업데이트한 뒤 다시 만드세요. 이전 로더로 만든 모든 포워더에 대해 벨과 *보호 › 포워더*에서 다시 만들기를 제안합니다.
+PlayGuard 화면이 나오기 전에 오류 코드 없이 닫힙니다(`atmosphere/crash_reports/`의 Atmosphère 보고서에 `forwarder` 모듈, 결과 `2000-0000`이 적혀 있습니다). 게이트가 에셋 없이 빌드된 PlayGuard로 만든 포워더이며, 포워더의 로더가 이를 거부했습니다. PlayGuard를 업데이트한 뒤 다시 만드세요. 이전 로더로 만든 모든 포워더에 대해 벨과 *보호 › 보호된 Homebrew*에서 다시 만들기를 제안합니다.
 
 ### 보호된 포워더가 PIN 입력 뒤에도 게이트 화면에 머묾
 
-PIN이 받아들여졌는데도 Homebrew 아이콘이 있는 화면이 그대로이고 더 이상 아무 일도 일어나지 않습니다. 게이트가 그 화면을 단일 버퍼로 그린 뒤, 다음 화면을 그리기를 끝없이 기다린 것입니다. PlayGuard를 업데이트한 뒤 다시 만드세요. 이전 게이트로 만든 모든 포워더에 대해 벨과 *보호 › 포워더*에서 다시 만들기를 제안합니다.
+PIN이 받아들여졌는데도 Homebrew 아이콘이 있는 화면이 그대로이고 더 이상 아무 일도 일어나지 않습니다. 게이트가 그 화면을 단일 버퍼로 그린 뒤, 다음 화면을 그리기를 끝없이 기다린 것입니다. PlayGuard를 업데이트한 뒤 다시 만드세요. 이전 게이트로 만든 모든 포워더에 대해 벨과 *보호 › 보호된 Homebrew*에서 다시 만들기를 제안합니다.
 
 ### 포워더에 "소프트웨어를 시작할 수 없습니다"가 표시됨
 
 본체가 시작을 거부했습니다. 서명 검사가 아직 남아 있습니다. 확인할 순서는 다음과 같습니다.
 
-- **sys-patch 옆의 sigpatch 파일.** sys-patch가 작동하는 동안 `atmosphere/kip_patches/fs_patches`, `loader_patches` 또는 `atmosphere/exefs_patches/es_patches`에 `.ips` 파일이 있는 경우입니다. 두 도구가 같은 검사를 패치하는 것으로, GBAtemp의 sys-patch와 sigpatch 스레드에서 가장 많이 꼽히는 원인입니다. *본체 › 게임 패치*가 이를 경고하며, 거기서 Ⓐ를 누르면 따로 옮겨 둡니다(`config/playguard/sigpatches-aside/`로 옮기기만 하고 삭제하지 않음. hekate의 `bootloader/patches.ini`는 그대로). 본체를 다시 시작하세요.
+- **sys-patch 옆의 sigpatch 파일.** sys-patch가 작동하는 동안 `atmosphere/kip_patches/fs_patches`, `loader_patches` 또는 `atmosphere/exefs_patches/es_patches`에 `.ips` 파일이 있는 경우입니다. 두 도구가 같은 검사를 패치하는 것으로, GBAtemp의 sys-patch와 sigpatch 스레드에서 가장 많이 꼽히는 원인입니다. *본체 › 정보 › 게임 패치*가 이를 경고하며, 거기서 Ⓐ를 누르면 따로 옮겨 둡니다(`config/playguard/sigpatches-aside/`로 옮기기만 하고 삭제하지 않음. hekate의 `bootloader/patches.ini`는 그대로). 본체를 다시 시작하세요.
 - **sys-patch가 적용하지 않은 패턴.** 포워더에는 모듈마다 하나가 아니라, sys-patch가 이 펌웨어용으로 가진 fs와 loader의 모든 패턴(`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`)이 필요합니다. *도움말 및 정보 › 도움말 및 진단 › 진단 보고서 내보내기*의 `game patches` 줄에 sys-patch 버전과 빠진 각 패턴이 나옵니다. `sd:/config/sys-patch/log.ini`에도 같은 내용이 있습니다. `config/sys-patch/config.ini`가 이 시스템을 패치하도록(emuMMC에서는 `patch_emummc=1`) 되어 있고 어느 것도 끄지 않았는지 확인하세요. sys-patch 관리자 본인에 따르면 23.0.x에는 1.6.2.3보다 새로운 sys-patch가 필요하지 않습니다.
 - **패치가 바뀐 뒤 다시 시작하지 않음.** sys-patch는 부팅할 때 패치합니다.
-- **이전 PlayGuard로 만든 포워더.** 벨과 *보호 › 포워더*에서 이전 로더로 만든 포워더를 다시 만들도록 제안합니다.
+- **이전 PlayGuard로 만든 포워더.** 벨과 *보호 › 보호된 Homebrew*에서 이전 로더로 만든 포워더를 다시 만들도록 제안합니다.
 
 ### 벨이나 탭에 호박색 배지가 표시됨
 
@@ -137,7 +137,7 @@ PIN이 받아들여졌는데도 Homebrew 아이콘이 있는 화면이 그대로
 
 ## 개발자 모드(새 펌웨어 조사)
 
-*도움말 및 정보 › 버전*에서 Ⓨ를 일곱 번 누르세요. *도움말 및 정보*의 *도움말* 아래에 *개발자*가 나타납니다. 다음이 추가됩니다.
+*도움말 및 정보 › 버전*에서 Ⓨ를 일곱 번 누르세요. *도움말 및 정보*에 *개발자*가 나타납니다. 이 모드는 본체의 모든 Boréale 앱에 공통으로 적용되며(`sd:/config/boreale/developer.json`), 다른 앱은 다음에 시작할 때 따라갑니다. 다음이 추가됩니다.
 
 - **읽기 전용** 스위치 — 켜면 앱이 아무것도 바꿀 수 없습니다. 새 펌웨어를 안전하게 조사하는 방법입니다(펌웨어 화면에서 바로 제안합니다).
 - 출시 전에 수정 사항을 시험해 보기 위해 그 자리에서 **다른 빌드 설치**([아래](#다른-빌드-설치)).
