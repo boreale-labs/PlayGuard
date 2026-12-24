@@ -26,7 +26,7 @@ bool applies(Setting s, const Facts& f)
         case Setting::ProtectApp: return !f.no_pin;
         case Setting::AskAgain: return !f.no_pin && f.protects;
         case Setting::LockMenu: return !f.no_pin || f.menu_locked;
-        case Setting::ProtectHomebrew: return !f.no_pin;
+        case Setting::ProtectHomebrew: return !f.no_pin && f.open_homebrew;
         case Setting::HomebrewPin: return !f.no_pin && f.pin_homebrew;
         case Setting::PhoneApp: return !f.no_phone_app;
 
@@ -43,6 +43,11 @@ bool applies(Setting s, const Facts& f)
         case Setting::SetClock: return f.internet_time;
     }
     return true;
+}
+
+bool discovery_from_ha(const Facts& f)
+{
+    return f.link && f.integration;
 }
 
 Agent agent_state(bool set, const Facts& f)

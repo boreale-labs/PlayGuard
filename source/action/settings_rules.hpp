@@ -40,6 +40,7 @@ struct Facts
     bool protects     = true;    // PlayGuard asks for the PIN ("Protect PlayGuard" is not Never)
     bool menu_locked  = false;   // the homebrew menu is locked
     bool pin_homebrew = true;    // a homebrew asks for the PIN
+    bool open_homebrew = true;   // one made here starts without it
     bool no_phone_app = false;   // read, and the phone app is not linked
     bool custom_level = true;    // the restriction level is Custom
     // The link with Home Assistant.
@@ -48,6 +49,7 @@ struct Facts
     bool games_sent   = true;    // the games are published
     bool hardware_sent = true;   // the console's hardware is
     bool discovery    = true;    // the console introduces itself to Home Assistant
+    bool integration  = false;   // the integration is there (Home Assistant said its version)
     // The console's clock.
     bool internet_time = true;   // System Settings' "Synchronize clock via Internet"
 };
@@ -67,8 +69,8 @@ enum class Setting
     ProtectApp,        // "Protect PlayGuard with the PIN" and its pause of the parental controls
     AskAgain,          // the 5 minutes after which it asks again
     LockMenu,          // the homebrew menu's lock
-    ProtectHomebrew,   // "Protect them all", what the lock's check says
-    HomebrewPin,       // the refused PINs, the opening screen, the week's openings
+    ProtectHomebrew,   // "Protect them all"
+    HomebrewPin,       // the rules: the refused PINs, the opening screen, the week's openings
     PhoneApp,
     // Restrictions
     LevelDetails,      // the age and the two restrictions of the Custom level
@@ -85,6 +87,10 @@ enum class Setting
 
 // Whether the setting has any effect, or is worth showing to be undone.
 bool applies(Setting s, const Facts& f);
+
+// Whether Home Assistant decides if the console introduces itself: the
+// integration turns it on or off after its own option, over what is chosen here.
+bool discovery_from_ha(const Facts& f);
 
 // A setting the Boréale agent carries out (the weekly limit, the pauses).
 enum class Agent

@@ -89,7 +89,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 
 ## `pin_lock`
 
-*Protection › Protect PlayGuard with the PIN*. A string:
+*Protection › PIN › Protect PlayGuard with the PIN*. A string:
 
 | Value | In the app | What it does |
 |---|---|---|

@@ -103,11 +103,10 @@ bool allow_change();
 
 // "Never" / "Before a change" / "To open PlayGuard".
 std::string mode_text();
-// One sentence on what the chosen mode means (shown under the setting).
-std::string note_text();
 
-// The PIN tab's picker. Turning it on needs a PIN on the console; turning it
-// down asks for the PIN first. `done` runs after a change.
+// The PIN screen's picker (its line's help says what each mode means). Turning
+// it on needs a PIN on the console; turning it down asks for the PIN first.
+// `done` runs after a change.
 void choose(std::function<void()> done);
 
 // "Ask for the PIN again" (config pin_ask_again). Turning it off asks for

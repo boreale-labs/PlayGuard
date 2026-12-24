@@ -27,7 +27,9 @@
 #include "action/session_pause.hpp"
 #include "action/sys_update_flow.hpp"
 #include "action/upload_flow.hpp"
+#include "activity/companion_activity.hpp"
 #include "activity/onboarding_activity.hpp"
+#include "activity/pin_activity.hpp"
 #include "app.hpp"
 #include "core/sim_env.h"
 #include "tab/clock_tab.hpp"
@@ -120,7 +122,8 @@ void note_security(const PctlStatus& s, bool writable)
     // A linked phone app overwrites what is set here at its next sync (not
     // when Atmosphère's DNS blocks its server).
     toggle(pairing_state::syncs(s), "pairing", Level::Info, "playguard/notices/pairing"_i18n,
-           "playguard/notices/pairing_detail"_i18n, open_label("protection"), []() { open_tab(ui::tab::protection); }, "linked");
+           "playguard/notices/pairing_detail"_i18n, notices::open_label("playguard/pairing/tile"_i18n),
+           []() { aurore::Application::pushActivity(new CompanionActivity()); }, "linked");
 
     const auto& cfg = config::get();
     const bool has_pin = s.pin_length_ok && s.pin_length > 0;
@@ -359,8 +362,8 @@ void note_pin_strength(const PctlStatus& s)
     // A PIN harder to guess, or none: fixed, told again if a weak one comes back.
     // Ignored, it stays ignored for a PIN of the same length (`print`, never the PIN).
     toggle_or_resolve(known || s.pin_length == 0, known && weak, "pin_weak", Level::Action, "playguard/notices/pin_weak"_i18n,
-                      "playguard/notices/pin_weak_detail"_i18n, open_label("protection"),
-                      []() { open_tab(ui::tab::protection); }, std::to_string(s.pin_length));
+                      "playguard/notices/pin_weak_detail"_i18n, notices::open_label("playguard/security/pin"_i18n),
+                      []() { aurore::Application::pushActivity(new PinActivity()); }, std::to_string(s.pin_length));
 }
 
 void note_timer_stalled(bool stalled)

@@ -83,6 +83,9 @@ void test_pin()
     CHECK(with(Setting::ProtectApp, &Facts::protects, false));
     CHECK(!with(Setting::HomebrewPin, &Facts::pin_homebrew, false));
     CHECK(with(Setting::ProtectHomebrew, &Facts::pin_homebrew, false));
+    // Every one protected already: nothing left to protect, the rules stay.
+    CHECK(!with(Setting::ProtectHomebrew, &Facts::open_homebrew, false));
+    CHECK(with(Setting::HomebrewPin, &Facts::open_homebrew, false));
     CHECK(!with(Setting::PhoneApp, &Facts::no_phone_app, true));
     CHECK(!with(Setting::LevelDetails, &Facts::custom_level, false));
 }
@@ -99,6 +102,15 @@ void test_link_and_clock()
     CHECK(!with(Setting::PublishSerial, &Facts::hardware_sent, false));
     CHECK(!with(Setting::DiscoveryPrefix, &Facts::discovery, false));
     CHECK(!with(Setting::SetClock, &Facts::internet_time, false));
+
+    // The integration decides on the discovery, while the link reaches it.
+    Facts f;
+    CHECK(!settings_rules::discovery_from_ha(f));
+    f.integration = true;
+    CHECK(settings_rules::discovery_from_ha(f));
+    CHECK(settings_rules::applies(Setting::DiscoveryPrefix, f));
+    f.link = false;
+    CHECK(!settings_rules::discovery_from_ha(f));
 }
 
 void test_agent()

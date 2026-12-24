@@ -493,19 +493,16 @@
             "4": "Teen"
         },
         "confirm_level": "Change the restriction level to \"{}\"?",
-        "custom_hint": "Then choose each restriction below.",
+        "custom_hint": "Its own settings open next.",
         "section_custom": "Custom settings",
         "age": "Restrict software by age rating",
         "age_none": "No restriction",
         "age_value": "Up to {} years",
         "sns": "Restrict posting to social media",
         "comm": "Restrict communicating with others",
-        "section_other": "Other",
-        "section_rating": "Age rating",
         "vr": "Restrict VR mode",
         "org": "Rating organisation",
         "confirm_org": "Use {} age ratings? The age limit of the restriction level will then follow this organisation's ratings.",
-        "note": "These are the same settings as System Settings › Parental Controls.",
         "saved": "Restriction saved.",
         "save_err": "Could not save the restriction",
         "none_body": "Nothing will be restricted: software of any age rating can be played, and posting to social media and communicating with others are allowed. The daily play-time limits still apply.",
@@ -619,9 +616,7 @@
         "dns_note": "Atmosphère's DNS redirection (atmosphere/hosts) sends Nintendo's parental-control server elsewhere: the companion app cannot synchronize, so it does not overwrite what is set here."
     },
     "security": {
-        "section_status": "Status",
         "pin": "PIN",
-        "section_actions": "Actions",
         "set_pin": "Set or change the PIN",
         "show_pin": "Show the PIN…",
         "show_pin_body": "Show the PIN on screen?\n\nAnyone looking at the screen can read it: make sure the child is not watching.",
@@ -634,7 +629,6 @@
         "unlocked": "Parental controls temporarily unlocked.",
         "unlock_err": "Could not unlock",
         "banner_action": "Turn back on",
-        "section_danger": "Danger zone",
         "delete": "Delete all parental controls…",
         "delete_body": "Delete all parental controls?\n\nThis wipes the PIN, every restriction and the play-time limit. It cannot be undone, but a backup of the settings (not the PIN) is saved on the SD card first: Backups › Restore a backup.",
         "delete_body2": "Last check: delete everything now?",
@@ -645,7 +639,8 @@
         "pin_ok": "PIN updated.",
         "pin_err": "Could not update the PIN",
         "show_pin_change_body": "Change the PIN now?\n\nSomeone else may have seen it.",
-        "show_pin_change_confirm": "Change"
+        "show_pin_change_confirm": "Change",
+        "stays_off": "Stays unlocked after a change"
     },
     "session_pause": {
         "relock_failed": "Parental controls could not be locked again. PlayGuard will try again."
@@ -657,20 +652,10 @@
             "changes": "Before a change",
             "open": "To open PlayGuard"
         },
-        "notes": {
-            "off": "Anyone who holds the console can change the settings here. Showing the PIN still asks for it.",
-            "changes": "Anyone can look; changing something needs the PIN. Locking again never asks.",
-            "open": "A lock screen until the PIN is entered. Locking again never asks."
-        },
         "no_pin": "Set a PIN first (Set or change the PIN).",
         "set": "Protect PlayGuard with the PIN: {}",
         "ask_again": "Ask for the PIN again after 5 minutes",
         "pauses": "Pause parental controls while I'm in PlayGuard",
-        "again_on": {
-            "changes": "Asked again after 5 minutes.",
-            "open": "It comes back after 5 minutes away from PlayGuard."
-        },
-        "again_off": "Once entered, it holds until PlayGuard closes.",
         "locked_title": "PlayGuard is locked",
         "locked_body": "Enter the parental-control PIN to open it.",
         "enter": "Enter the PIN"
@@ -1027,7 +1012,7 @@
         "pin_confirm": "Ask for the parental-control PIN each time {} starts from the HOME menu? PlayGuard opens first, with the console's PIN screen, so its .nro must stay where it is. From the homebrew menu, the .nro still starts without the PIN.",
         "pin_added": "{} asks for the PIN",
         "pin_removed": "{} no longer asks for the PIN",
-        "pin_no_pin": "Set a parental-control PIN first (Protection › Set or change the PIN): without one, there is nothing to ask for.",
+        "pin_no_pin": "Set a parental-control PIN first (Protection › PIN): without one, there is nothing to ask for.",
         "reinstall_all": "Install them all again",
         "reinstall_all_confirm": "Install the {} forwarders PlayGuard made again? Each gets its .nro's icon and version as they are now, and the PIN's gate as this PlayGuard carries it; one deleted from the HOME menu comes back.",
         "reinstalled_n": "Installed again: {}",
@@ -1210,14 +1195,16 @@
         "refresh": "Make the forwarders again with this loader",
         "refresh_confirm": "Make these forwarders again with this version? {}: made again, they start their homebrew with its loader, the protected ones show its badge, and all keep their name, icon and PIN rules.",
         "refresh_title": "Forwarders made with an older loader",
-        "refresh_detail": "{}: made by an older PlayGuard. Made again, they start their homebrew with this build's loader."
+        "refresh_detail": "{}: made by an older PlayGuard. Made again, they start their homebrew with this build's loader.",
+        "title": "Protected homebrew",
+        "rules": "Rules"
     },
     "hbmenu": {
         "section": "Homebrew menu",
         "cell": "Lock the homebrew menu",
         "state_locked": "Locked",
         "state_open": "Open",
-        "need_pin": "a parental-control PIN on the console (Protection › Set or change the PIN)",
+        "need_pin": "a parental-control PIN on the console (Protection › PIN)",
         "need_patches": "the signature patches forwarders need (sys-patch: see Console › Game patches)",
         "need_self": "PlayGuard's own forwarder on the HOME menu (above)",
         "need_menu": "a forwarder of sphaira or hbmenu protected with the PIN (Another homebrew, then Protect with the PIN)",
@@ -1235,9 +1222,9 @@
         "lifted_rescue": "The recovery sysmodule unlocked it, as the RESCUE file asked. Lock it again when you are done.",
         "lift_failed": "The homebrew menu could not be unlocked at start-up",
         "lift_failed_detail": "The recovery sysmodule was asked to unlock it but could not write override_config.ini: it may still be locked. Unlock it here, or from a computer.",
-        "open": "Forwarders",
+        "open": "Protected homebrew",
         "gone": "A forwarder is no longer on the HOME menu",
-        "gone_detail": "Deleted outside PlayGuard (System Settings › Data Management): {}. Install it again from Forwarders, or forget it.",
+        "gone_detail": "Deleted outside PlayGuard (System Settings › Data Management): {}. Install it again from \"Protected homebrew\", or forget it.",
         "route": "The homebrew menu is locked, but a way back is missing",
         "route_detail": "Without it, PlayGuard and the homebrew may be out of reach:",
         "sd_writers": "These homebrew write to the SD card and are not protected: {}. Started from the HOME menu, they could change the lock's file.",
@@ -1245,7 +1232,7 @@
         "protect_then_lock": "Protect them all, then lock",
         "lock_anyway": "Lock without protecting them",
         "removed": "The homebrew menu's lock was taken away",
-        "removed_detail": "The lock is no longer in override_config.ini: it was removed outside PlayGuard (from a computer or a homebrew). Lock it again from Forwarders.",
+        "removed_detail": "The lock is no longer in override_config.ini: it was removed outside PlayGuard (from a computer or a homebrew). Lock it again from \"Protected homebrew\".",
         "check": "Check the homebrew menu",
         "check_not_locked": "The homebrew menu is not locked: the album, and a game started while holding R, open it without the PIN. Lock shows what is left to do.",
         "check_file": "{}: {}",
@@ -1316,7 +1303,9 @@
         "verify_how": "Leave PlayGuard, start {} from its icon on the HOME menu and enter the PIN: once the menu opens, PlayGuard knows this way back works. Then come back here.",
         "summary_doors": "Opens without the PIN: {}",
         "rescue_written": "Written on {}",
-        "rescue_print": "To print: {} on the SD card"
+        "rescue_print": "To print: {} on the SD card",
+        "menu_locked": "Menu locked",
+        "menu_open": "Menu open"
     },
     "about": {
         "changelog_full": "Full list of changes",
@@ -1362,7 +1351,7 @@
         "fw_missing": "{} missing",
         "fw_put_back": "put them back",
         "forwarders_lock_title": "The homebrew menu was locked",
-        "forwarders_lock": "It was locked when this backup was made. Lock it again from Protection › Forwarders: its checks come first."
+        "forwarders_lock": "It was locked when this backup was made. Lock it again from Protection › Protected homebrew: its checks come first."
     },
     "full_backup": {
         "section": "Full backup",
@@ -1662,6 +1651,8 @@
         "ha_add_caption": "Console id: {}",
         "ha_add_caption_none": "If Home Assistant does not offer it",
         "discovery": "Create the device in Home Assistant (MQTT discovery)",
+        "discovery_from_ha": "Home Assistant decides this: the integration turns it on or off by its own option, “Replace the console's own Home Assistant device”. Change it there, in the integration's settings.",
+        "discovery_anyway": "Change here anyway",
         "report": "Publish the diagnostic reports asked for",
         "serial": "Publish the serial number (to the broker only)",
         "published_data": "Published data",
@@ -2039,7 +2030,7 @@
         },
         "restrictions": {
             "choose": "Choose this level",
-            "custom": "each setting chosen below",
+            "custom": "its settings are yours to choose",
             "up_to": "software rated up to {}",
             "any_age": "software of any rating",
             "sns": "Social media",
@@ -2335,6 +2326,37 @@
         },
         "server_sharing": {
             "what": "You choose what this console tells the server. The PIN is asked before a yes, never to stop."
+        },
+        "restrictions": {
+            "what": "What the child may open and do without the PIN: a ready-made level by age, or Custom, whose settings you choose one by one. The rating organisation and VR mode are there too.",
+            "limits": "These are the same settings as System Settings › Parental Controls."
+        },
+        "pin": {
+            "what": "The code the console asks for to start a restricted game or to play past the limit. Set it, change it or show it here, and choose whether PlayGuard asks for it too."
+        },
+        "protect_app": {
+            "what": "Who can change the settings in PlayGuard: anyone (Never), only a parent (Before a change), or nobody gets in without the PIN (To open PlayGuard). Turning parental controls back on never asks for it."
+        },
+        "pin_ask_again": {
+            "what": "On, the PIN is asked for again 5 minutes after it was entered, or after 5 minutes away from PlayGuard. Off, once entered, it holds until PlayGuard closes."
+        },
+        "sns": {
+            "what": "Games can no longer post screenshots or messages to social media without the PIN."
+        },
+        "unlock": {
+            "what": "Lifts every restriction and the play-time limit until you turn them back on, or until the console restarts."
+        },
+        "delete_all": {
+            "what": "Wipes the PIN, every restriction and the play-time limit from the console. The settings, not the PIN, are first saved to the SD card."
+        },
+        "phone_app": {
+            "what": "Nintendo's Parental Controls app is linked to this console. At its next synchronization, it can overwrite the settings made in PlayGuard. Unlink it here, even offline."
+        },
+        "week_tries": {
+            "what": "How often each protected homebrew was opened, refused or kept closed over the last seven days, and at what times the PIN was refused."
+        },
+        "custom_level": {
+            "what": "The age limit, posting to social media and communicating with others, each set on its own. They only count while the level is Custom."
         }
     },
     "sections": {

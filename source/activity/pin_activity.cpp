@@ -16,7 +16,6 @@ using namespace aurore::literals;
 void PinActivity::onContentAvailable()
 {
     klog::debug("pin", "PinActivity: opened");
-    lock_note->setSingleLine(false);
     set_pin->registerClickAction([this](aurore::View*) {
         klog::debug("pin", "tap: set_pin");
         this->change_pin();
@@ -67,6 +66,8 @@ void PinActivity::onContentAvailable()
     this->list = std::make_unique<cadran::List>(this->getContentView(), true);
     this->list->apply({ { "pn_set", "key" }, { "pn_show", "eye" }, { "pn_lock", "lock" }, { "pn_ask_again", "timer" },
                         { "pn_pauses", "pause" } });
+    setting_help::attach(lock_cell.getView(), "playguard/help/protect_app");
+    setting_help::attach(ask_again.getView(), "playguard/help/pin_ask_again");
     setting_help::attach(pauses.getView(), "playguard/help/pin_pauses");
     this->refresh();
 }
@@ -95,10 +96,8 @@ void PinActivity::refresh()
     const bool protects = settings_rules::applies(Setting::ProtectApp, facts);
     ui::set_visible(lock_cell.getView(), protects);
     ui::set_visible(pauses.getView(), protects);
-    ui::set_visible(lock_note.getView(), protects);
     ui::set_visible(ask_again.getView(), settings_rules::applies(Setting::AskAgain, facts));
     ui::set_detail(lock_cell, pin_lock::mode_text());
-    ui::set_text(lock_note, pin_lock::note_text());
     ask_again->setOn(config::get().pin_ask_again, false);
     pauses->setOn(config::get().pin_pauses, false);
     ui::set_visible(show_pin.getView(), has_pin);

@@ -21,6 +21,7 @@
 #include "action/settings_facts.hpp"
 #include "activity/forwarders_pickers.hpp"
 #include "activity/icon_sheet.hpp"
+#include "activity/protection_screens.hpp"
 #include "app.hpp"
 #include "kit_text.hpp"
 #include "ui/play_text.hpp"
@@ -129,12 +130,6 @@ void ForwardersActivity::onContentAvailable()
     cadran::kit::empty_around(empty, "home");
     self_cell->registerClickAction([this](aurore::View*) {
         klog::debug("forwarders", "tap: self_cell");
-        if (const Row* own = forwarders_logic::self_row(this->list_rows)) {
-            if (own->state != State::NotInstalled) {
-                this->actions(*own);
-                return true;
-            }
-        }
         if (ui::refuse_read_only()) return true;
         forwarder_flow::create_self(this->then_rebuild());
         return true;
@@ -160,46 +155,18 @@ void ForwardersActivity::onContentAvailable()
         else hbmenu_lock::lock(after);
         return true;
     });
-    reinstall->setDetailText(ui::opens());
-    reinstall->registerClickAction([this](aurore::View*) {
-        klog::debug("forwarders", "tap: reinstall");
-        if (ui::refuse_read_only()) return true;
-        forwarder_flow::reinstall_all(this->then_rebuild());
-        return true;
-    });
     protect_all->registerClickAction([this](aurore::View*) {
         klog::debug("forwarders", "tap: protect_all");
         if (ui::refuse_read_only()) return true;
         forwarder_flow::protect_all(this->then_rebuild());
         return true;
     });
-    pause_cell->registerClickAction([this](aurore::View*) {
-        klog::debug("forwarders", "tap: pause_cell");
-        if (ui::refuse_read_only()) return true;
-        this->pick_pause();
+    // The refused PINs, the opening screen, the week's tries.
+    rules_cell->registerClickAction([](aurore::View*) {
+        klog::debug("forwarders", "tap: rules_cell");
+        aurore::Application::pushActivity(new ProtectionScreen(ProtectionScreen::Kind::HOMEBREW_RULES));
         return true;
     });
-    ui::show_writable(pause_cell, !app::read_only());
-    wait_cell->registerClickAction([this](aurore::View*) {
-        klog::debug("forwarders", "tap: wait_cell");
-        if (ui::refuse_read_only()) return true;
-        this->pick_wait();
-        return true;
-    });
-    ui::show_writable(wait_cell, !app::read_only());
-    week_cell->setDetailText(ui::opens());
-    week_cell->registerClickAction([](aurore::View*) {
-        klog::debug("forwarders", "tap: week_cell");
-        forwarder_flow::show_week();
-        return true;
-    });
-    lock_check->setDetailText(ui::opens());
-    lock_check->registerClickAction([this](aurore::View*) {
-        klog::debug("forwarders", "tap: lock_check");
-        hbmenu_lock::show_check(this->then_rebuild());
-        return true;
-    });
-    ui::show_writable(reinstall, !app::read_only());
     ui::show_writable(protect_all, !app::read_only());
     set_pin->setDetailText(ui::opens());
     set_pin->registerClickAction([this](aurore::View*) {
@@ -209,14 +176,12 @@ void ForwardersActivity::onContentAvailable()
     });
     ui::show_writable(set_pin, !app::read_only());
     this->dressed = std::make_unique<cadran::List>(this->getContentView(), true);
-    this->dressed->apply({ { "fw_self", "home" }, { "fw_other", "plus" }, { "fw_reinstall", "refresh" }, { "fw_set_pin", "key" }, { "fw_lock", "lock" },
-                 { "fw_protect_all", "shield" }, { "fw_pause", "timer" }, { "fw_wait", "bolt" }, { "fw_week", "calendar" }, { "fw_lock_check", "eye" } });
+    this->dressed->apply({ { "fw_self", "home" }, { "fw_other", "plus" }, { "fw_set_pin", "key" }, { "fw_lock", "lock" },
+                 { "fw_protect_all", "shield" }, { "fw_rules", "timer" } });
     // What each line does, on ZL or a touch on its mark (boreale-kit's).
     setting_help::attach(self_cell.getView(), "playguard/help/forwarder", "playguard/forwarders/open"_i18n);
     setting_help::attach(other.getView(), "playguard/help/forwarder", "playguard/forwarders/open"_i18n);
     setting_help::attach(lock_cell.getView(), "playguard/help/homebrew_menu");
-    setting_help::attach(pause_cell.getView(), "playguard/help/refused_pins");
-    setting_help::attach(wait_cell.getView(), "playguard/help/opening_screen");
     // Without the forwarders' program (a build from elsewhere), nothing can
     // be added: said instead of the two lines.
     if (!forwarder_flow::loader_present()) {
@@ -226,12 +191,8 @@ void ForwardersActivity::onContentAvailable()
         ui::set_visible(other.getView(), false);
         ui::set_visible(lock_header.getView(), false);
         ui::set_visible(lock_cell.getView(), false);
-        ui::set_visible(reinstall.getView(), false);
         ui::set_visible(protect_all.getView(), false);
-        ui::set_visible(lock_check.getView(), false);
-        ui::set_visible(pause_cell.getView(), false);
-        ui::set_visible(wait_cell.getView(), false);
-        ui::set_visible(week_cell.getView(), false);
+        ui::set_visible(rules_cell.getView(), false);
     } else {
         this->show_patches();
     }
@@ -277,6 +238,9 @@ void ForwardersActivity::fixes()
     // Made before they carried their rules: made again, in one go.
     if (writable && !forwarder_flow::to_remake().empty())
         choices.push_back({ "playguard/forwarders/fix_remake"_i18n, [this]() { forwarder_flow::remake(this->then_rebuild()); },
+                            "refresh" });
+    if (writable && std::ranges::any_of(this->list_rows, [](const Row& r) { return r.state != State::Elsewhere; }))
+        choices.push_back({ "playguard/forwarders/reinstall_all"_i18n, [this]() { forwarder_flow::reinstall_all(this->then_rebuild()); },
                             "refresh" });
     if (writable && !s.locked && c.ready())
         choices.push_back({ "playguard/hbmenu/cell"_i18n, [this]() { hbmenu_lock::lock(this->then_rebuild()); }, "lock", "", "",
@@ -337,9 +301,6 @@ void ForwardersActivity::show_lock()
     const bool on = s.locked;
     lock_cell->setDetailText(on ? "playguard/hbmenu/state_locked"_i18n : "playguard/hbmenu/state_open"_i18n);
     ui::show_writable(lock_cell, !app::read_only(), "cadran/text", on ? "cadran/teal" : "cadran/text2");
-    const GatePauseRule rule = forwarder_flow::pause_rule();
-    pause_cell->setDetailText(forwarder_flow::pause_label(rule.tries, rule.minutes));
-    wait_cell->setDetailText(forwarder_flow::wait_label(forwarder_flow::launch_wait()));
     if (!forwarder_flow::loader_present()) {
         ui::set_visible(summary.getView(), false);
         return;
@@ -352,13 +313,16 @@ void ForwardersActivity::show_lock()
     settings_facts::controls(facts, controls);
     facts.menu_locked  = on;
     facts.pin_homebrew = std::ranges::any_of(this->list_rows, [](const Row& r) { return r.pin; });
-    klog::debug("forwarders", "lines: no PIN {}, menu locked {}, a homebrew asks for the PIN {}", facts.no_pin, on, facts.pin_homebrew);
+    facts.open_homebrew = std::ranges::any_of(this->list_rows, [](const Row& r) {
+        return !r.self && !r.pin && r.state != State::Elsewhere && r.state != State::NotInstalled;
+    });
+    klog::debug("forwarders", "lines: no PIN {}, menu locked {}, a homebrew asks for the PIN {}, one does not {}", facts.no_pin, on,
+                facts.pin_homebrew, facts.open_homebrew);
     ui::set_visible(set_pin.getView(), facts.no_pin);
     ui::set_visible(lock_cell.getView(), settings_rules::applies(Setting::LockMenu, facts));
-    for (aurore::View* v : { (aurore::View*)protect_all.getView(), (aurore::View*)lock_check.getView() })
-        ui::set_visible(v, settings_rules::applies(Setting::ProtectHomebrew, facts));
-    for (aurore::View* v : { (aurore::View*)pause_cell.getView(), (aurore::View*)wait_cell.getView(), (aurore::View*)week_cell.getView() })
-        ui::set_visible(v, settings_rules::applies(Setting::HomebrewPin, facts));
+    ui::set_visible(protect_all.getView(), settings_rules::applies(Setting::ProtectHomebrew, facts));
+    ui::set_visible(rules_cell.getView(), settings_rules::applies(Setting::HomebrewPin, facts));
+    this->show_rules();
     this->dressed->sync();
     // The ways back: PlayGuard's own, the menus seen working, those not started yet.
     const forwarders_logic::LockCheck& c = s.check;
@@ -415,6 +379,20 @@ void ForwardersActivity::show_lock()
     ui::set_visible(summary.getView(), true);
 }
 
+// How many refused PINs close a homebrew, in amber when any number may be tried.
+void ForwardersActivity::show_rules()
+{
+    const GatePauseRule rule = forwarder_flow::pause_rule();
+    rules_cell->setDetailText(ui::opens(forwarder_flow::pause_label(rule.tries, rule.minutes)));
+    rules_cell->detail->setThemeColor("textColor", rule.tries ? "cadran/text2" : "cadran/amber");
+}
+
+void ForwardersActivity::onResume()
+{
+    aurore::Activity::onResume();
+    this->show_rules();
+}
+
 void ForwardersActivity::show_patches()
 {
     const std::string problem = forwarder_flow::patches_problem();
@@ -426,10 +404,10 @@ void ForwardersActivity::show_self()
 {
     const Row* own = forwarders_logic::self_row(this->list_rows);
     const bool on = own && own->state != State::NotInstalled;
-    self_cell->setDetailText(on ? state_text(*own) : "playguard/forwarders/add"_i18n);
-    // Read-only: greyed when it would add it (its details stay a press away).
-    ui::show_writable(self_cell, on || !app::read_only(), "cadran/text",
-                      on && own->state == State::Ready ? "cadran/teal" : "cadran/text2");
+    // On the HOME menu already: it is in the list, and there is nothing to add.
+    ui::set_visible(self_cell.getView(), !on && forwarder_flow::loader_present());
+    self_cell->setDetailText("playguard/forwarders/add"_i18n);
+    ui::show_writable(self_cell, !app::read_only());
 }
 
 std::function<void(bool)> ForwardersActivity::then_rebuild(uint64_t id)
@@ -461,8 +439,12 @@ void ForwardersActivity::rebuild(uint64_t focus_id, aurore::View* keep)
 void ForwardersActivity::build(uint64_t focus_id, aurore::View* keep)
 {
     perf::Timed timed("Forwarders list");   // the diagnostic report's timings
-    // The focus to a cell that stays before the old rows go.
-    aurore::Application::giveFocus(keep ? keep : (aurore::View*)self_cell.getView());
+    // The focus to a cell that stays before the old rows go: the first line under
+    // the list, where Down leads from it.
+    const auto under = [this]() {
+        return self_cell->getVisibility() == aurore::Visibility::VISIBLE ? (aurore::View*)self_cell.getView() : (aurore::View*)other.getView();
+    };
+    aurore::Application::giveFocus(keep ? keep : under());
     this->cells.clear();
     this->list_rows = forwarder_flow::rows();
     // By group: PlayGuard's own, the others made here (protected or not:
@@ -545,10 +527,10 @@ void ForwardersActivity::build(uint64_t focus_id, aurore::View* keep)
     this->show_self();
     this->show_lock();
     this->load_icons();
-    // The view kept, else the forwarder asked for, else the first one, else PlayGuard's line.
+    // The view kept, else the forwarder asked for, else the first one, else the first line under the list.
     if (keep) focus = keep;
     if (!focus && first && !focus_id) focus = first;
-    aurore::Application::giveFocus(focus ? focus : (aurore::View*)self_cell.getView());
+    aurore::Application::giveFocus(focus ? focus : under());
 }
 
 void ForwardersActivity::load_icons()
@@ -813,16 +795,6 @@ void ForwardersActivity::pin(const Row& r, bool on)
             if (ok) this->offer_undo([this, r, on]() { forwarder_flow::set_pin(r, !on, this->then_rebuild(r.id)); });
         });
     });
-}
-
-void ForwardersActivity::pick_pause()
-{
-    forwarders_pickers::pause(this->alive, [this]() { this->show_lock(); });
-}
-
-void ForwardersActivity::pick_wait()
-{
-    forwarders_pickers::wait(this->alive, [this]() { this->show_lock(); });
 }
 
 void ForwardersActivity::pick_icon(const Row& row)

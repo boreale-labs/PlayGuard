@@ -493,19 +493,16 @@
             "4": "Jugendliche"
         },
         "confirm_level": "Einschränkungskategorie auf „{}“ ändern?",
-        "custom_hint": "Legen Sie dann unten die einzelnen Einschränkungen fest.",
+        "custom_hint": "Danach öffnen sich die eigenen Einstellungen.",
         "section_custom": "Nutzerdefinierte Einstellungen",
         "age": "Software nach Alter sperren",
         "age_none": "Keine Einschränkung",
         "age_value": "Bis {} Jahre",
         "sns": "Posten in sozialen Netzwerken sperren",
         "comm": "Kommunikation mit anderen Nutzern sperren",
-        "section_other": "Sonstiges",
-        "section_rating": "Alterseinstufung",
         "vr": "VR-Modus (3D-Sicht) sperren",
         "org": "Alterseinstufungssystem",
         "confirm_org": "Alterseinstufungen von {} verwenden? Die Altersgrenze der Einschränkungskategorie richtet sich nach den Einstufungen dieses Systems.",
-        "note": "Dies sind dieselben Einstellungen wie unter Systemeinstellungen › Altersbeschränkungen.",
         "saved": "Einschränkung gespeichert.",
         "save_err": "Einschränkung konnte nicht gespeichert werden",
         "none_body": "Dann ist nichts mehr eingeschränkt: Software jeder Altersstufe kann gespielt werden, und Posten in sozialen Netzwerken sowie Kommunikation mit anderen Nutzern sind erlaubt. Die täglichen Spielzeitlimits gelten weiterhin.",
@@ -619,9 +616,7 @@
         "dns_note": "Die DNS-Umleitung von Atmosphère (atmosphere/hosts) leitet Nintendos Jugendschutz-Server um: Die Smart-Geräte-App kann sich nicht synchronisieren und überschreibt die hier vorgenommenen Einstellungen daher nicht."
     },
     "security": {
-        "section_status": "Status",
         "pin": "Geheimzahl",
-        "section_actions": "Aktionen",
         "set_pin": "Geheimzahl festlegen oder ändern",
         "show_pin": "Geheimzahl anzeigen…",
         "show_pin_body": "Geheimzahl auf dem Bildschirm anzeigen?\n\nJeder, der auf den Bildschirm schaut, kann sie lesen: Stellen Sie sicher, dass das Kind nicht zusieht.",
@@ -634,7 +629,6 @@
         "unlocked": "Altersbeschränkungen vorübergehend aufgehoben.",
         "unlock_err": "Aufheben fehlgeschlagen",
         "banner_action": "Wieder aktivieren",
-        "section_danger": "Gefahrenbereich",
         "delete": "Alle Altersbeschränkungen löschen…",
         "delete_body": "Alle Altersbeschränkungen löschen?\n\nDadurch werden die Geheimzahl, alle Einschränkungen und das Spielzeitlimit gelöscht. Das kann nicht rückgängig gemacht werden, aber zuvor wird eine Sicherung der Einstellungen (ohne Geheimzahl) auf der SD-Karte gespeichert: Sicherungen › Sicherung wiederherstellen.",
         "delete_body2": "Letzte Prüfung: Jetzt alles löschen?",
@@ -645,7 +639,8 @@
         "pin_ok": "Geheimzahl aktualisiert.",
         "pin_err": "Geheimzahl konnte nicht aktualisiert werden",
         "show_pin_change_body": "Geheimzahl jetzt ändern?\n\nJemand anderes könnte sie gesehen haben.",
-        "show_pin_change_confirm": "Ändern"
+        "show_pin_change_confirm": "Ändern",
+        "stays_off": "Bleibt nach einer Änderung aufgehoben"
     },
     "session_pause": {
         "relock_failed": "Die Kindersicherung konnte nicht wieder gesperrt werden. PlayGuard versucht es erneut."
@@ -657,20 +652,10 @@
             "changes": "Vor einer Änderung",
             "open": "Beim Öffnen von PlayGuard"
         },
-        "notes": {
-            "off": "Jeder, der die Konsole in der Hand hat, kann die Einstellungen hier ändern. Zum Anzeigen der Geheimzahl wird sie trotzdem abgefragt.",
-            "changes": "Jeder kann sich alles ansehen; nur Eltern können etwas ändern. Zum erneuten Aktivieren wird nie gefragt.",
-            "open": "Ein Sperrbildschirm, bis die Geheimzahl eingegeben wird. Zum erneuten Aktivieren wird nie gefragt."
-        },
         "no_pin": "Legen Sie zuerst eine Geheimzahl fest (Geheimzahl festlegen oder ändern).",
         "set": "PlayGuard mit der Geheimzahl schützen: {}",
         "ask_again": "Geheimzahl nach 5 Minuten erneut abfragen",
         "pauses": "Jugendschutz pausieren, solange ich in PlayGuard bin",
-        "again_on": {
-            "changes": "Erneute Abfrage nach 5 Minuten.",
-            "open": "Er erscheint erneut nach 5 Minuten außerhalb von PlayGuard."
-        },
-        "again_off": "Einmal eingegeben, gilt sie, bis PlayGuard geschlossen wird.",
         "locked_title": "PlayGuard ist gesperrt",
         "locked_body": "Geben Sie die Geheimzahl für die Altersbeschränkungen ein, um die App zu öffnen.",
         "enter": "Geheimzahl eingeben"
@@ -1027,7 +1012,7 @@
         "pin_confirm": "Bei jedem Start von {} aus dem HOME-Menü nach der Geheimzahl der Jugendschutzeinstellungen fragen? PlayGuard öffnet sich zuerst, mit der Geheimzahl-Eingabe der Konsole: Seine .nro muss daher bleiben, wo sie ist. Aus dem Homebrew-Menü startet die .nro weiterhin ohne Geheimzahl.",
         "pin_added": "{} fragt nach der Geheimzahl",
         "pin_removed": "{} fragt nicht mehr nach der Geheimzahl",
-        "pin_no_pin": "Legen Sie zuerst eine Geheimzahl fest (Schutz › Geheimzahl festlegen oder ändern): ohne sie gibt es nichts abzufragen.",
+        "pin_no_pin": "Legen Sie zuerst eine Geheimzahl fest (Schutz › Geheimzahl): ohne sie gibt es nichts abzufragen.",
         "reinstall_all": "Alle neu installieren",
         "reinstall_all_confirm": "Die {} Forwarder von PlayGuard neu installieren? Jeder erhält Symbol und Version seiner .nro, wie sie jetzt sind, und das Geheimzahl-Tor dieses PlayGuard; ein aus dem HOME-Menü gelöschter kommt zurück.",
         "reinstalled_n": "{} Forwarder neu installiert",
@@ -1210,14 +1195,16 @@
         "refresh": "Die Forwarder mit diesem Loader neu erstellen",
         "refresh_confirm": "Diese Forwarder mit dieser Version neu erstellen? {}: Neu erstellt starten sie ihre Homebrew-App mit ihrem Loader, die geschützten tragen ihr Abzeichen, und alle behalten ihren Namen, ihr Symbol und ihre Geheimzahl-Regeln.",
         "refresh_title": "Mit einem älteren Loader erstellte Forwarder",
-        "refresh_detail": "{}: von einem älteren PlayGuard erstellt. Neu erstellt starten sie ihre Homebrew-App mit dem Loader dieses Builds."
+        "refresh_detail": "{}: von einem älteren PlayGuard erstellt. Neu erstellt starten sie ihre Homebrew-App mit dem Loader dieses Builds.",
+        "title": "Geschützte Homebrews",
+        "rules": "Regeln"
     },
     "hbmenu": {
         "section": "Homebrew-Menü",
         "cell": "Homebrew-Menü sperren",
         "state_locked": "Gesperrt",
         "state_open": "Offen",
-        "need_pin": "eine Geheimzahl auf der Konsole (Schutz › Geheimzahl festlegen oder ändern)",
+        "need_pin": "eine Geheimzahl auf der Konsole (Schutz › Geheimzahl)",
         "need_patches": "die Signatur-Patches, die Forwarder brauchen (sys-patch: siehe Konsole › Spiel-Patches)",
         "need_self": "den Forwarder von PlayGuard im HOME-Menü (oben)",
         "need_menu": "einen mit der Geheimzahl geschützten Forwarder von sphaira oder hbmenu (Andere Homebrew-App, dann Mit der Geheimzahl schützen)",
@@ -1235,9 +1222,9 @@
         "lifted_rescue": "Das Wiederherstellungs-Sysmodul hat es entsperrt, wie die RESCUE-Datei verlangte. Danach erneut sperren.",
         "lift_failed": "Das Homebrew-Menü konnte beim Start nicht entsperrt werden",
         "lift_failed_detail": "Das Wiederherstellungs-Sysmodul sollte es entsperren, konnte override_config.ini aber nicht schreiben: Es ist womöglich noch gesperrt. Hier oder am Computer entsperren.",
-        "open": "Forwarder",
+        "open": "Geschützte Homebrews",
         "gone": "Ein Forwarder ist nicht mehr im HOME-Menü",
-        "gone_detail": "Außerhalb von PlayGuard gelöscht (Systemeinstellungen › Datenverwaltung): {}. Unter Forwarder neu installieren oder vergessen.",
+        "gone_detail": "Außerhalb von PlayGuard gelöscht (Systemeinstellungen › Datenverwaltung): {}. Unter „Geschützte Homebrews“ neu installieren oder vergessen.",
         "route": "Das Homebrew-Menü ist gesperrt, aber ein Rückweg fehlt",
         "route_detail": "Ohne ihn sind PlayGuard und die Homebrew-Apps womöglich unerreichbar:",
         "sd_writers": "Diese Homebrew-Apps schreiben auf die SD-Karte und sind nicht geschützt: {}. Aus dem HOME-Menü gestartet, könnten sie die Datei der Sperre ändern.",
@@ -1245,7 +1232,7 @@
         "protect_then_lock": "Alle schützen, dann sperren",
         "lock_anyway": "Sperren, ohne sie zu schützen",
         "removed": "Die Sperre des Homebrew-Menüs wurde entfernt",
-        "removed_detail": "Die Sperre steht nicht mehr in override_config.ini: Sie wurde außerhalb von PlayGuard entfernt (am Computer oder mit einer Homebrew-App). Unter Forwarder erneut sperren.",
+        "removed_detail": "Die Sperre steht nicht mehr in override_config.ini: Sie wurde außerhalb von PlayGuard entfernt (am Computer oder mit einer Homebrew-App). Unter „Geschützte Homebrews“ erneut sperren.",
         "check": "Homebrew-Menü prüfen",
         "check_not_locked": "Das Homebrew-Menü ist nicht gesperrt: Das Album und ein mit gedrückter R-Taste gestartetes Spiel öffnen es ohne Geheimzahl. Sperren zeigt, was noch zu tun ist.",
         "check_file": "{}: {}",
@@ -1316,7 +1303,9 @@
         "verify_how": "Verlassen Sie PlayGuard, starten Sie {} über sein Symbol im HOME-Menü und geben Sie die Geheimzahl ein: sobald sich das Menü öffnet, weiß PlayGuard, dass dieser Rückweg funktioniert. Kommen Sie dann hierher zurück.",
         "summary_doors": "Öffnet ohne Geheimzahl: {}",
         "rescue_written": "Erstellt am {}",
-        "rescue_print": "Zum Ausdrucken: {} auf der SD-Karte"
+        "rescue_print": "Zum Ausdrucken: {} auf der SD-Karte",
+        "menu_locked": "Menü gesperrt",
+        "menu_open": "Menü offen"
     },
     "about": {
         "changelog_full": "Alle Änderungen",
@@ -1362,7 +1351,7 @@
         "fw_missing": "{} fehlen",
         "fw_put_back": "wiederherstellen",
         "forwarders_lock_title": "Das Homebrew-Menü war gesperrt",
-        "forwarders_lock": "Es war gesperrt, als diese Sicherung erstellt wurde. Sperren Sie es erneut über Schutz › Forwarder: zuerst kommen seine Prüfungen."
+        "forwarders_lock": "Es war gesperrt, als diese Sicherung erstellt wurde. Sperren Sie es erneut über Schutz › Geschützte Homebrews: zuerst kommen seine Prüfungen."
     },
     "full_backup": {
         "section": "Vollständige Sicherung",
@@ -1662,6 +1651,8 @@
         "ha_add_caption": "Konsolen-ID: {}",
         "ha_add_caption_none": "Falls Home Assistant sie nicht anbietet",
         "discovery": "Das Gerät in Home Assistant anlegen (MQTT-Discovery)",
+        "discovery_from_ha": "Das entscheidet Home Assistant: Die Integration schaltet es nach ihrer Option „Das eigene Home-Assistant-Gerät der Konsole ersetzen“ ein oder aus. Ändere es dort, in den Einstellungen der Integration.",
+        "discovery_anyway": "Trotzdem hier ändern",
         "report": "Angeforderte Diagnoseberichte veröffentlichen",
         "serial": "Die Seriennummer veröffentlichen (nur an den Broker)",
         "published_data": "Veröffentlichte Daten",
@@ -2039,7 +2030,7 @@
         },
         "restrictions": {
             "choose": "Diese Stufe wählen",
-            "custom": "jede Einstellung unten wählbar",
+            "custom": "die Einstellungen wählen Sie selbst",
             "up_to": "Software bis {}",
             "any_age": "Software jeder Altersstufe",
             "sns": "Soziale Medien",
@@ -2335,6 +2326,37 @@
         },
         "server_sharing": {
             "what": "Sie entscheiden, was diese Konsole dem Server mitteilt. Die PIN wird vor einem Ja verlangt, nie zum Beenden."
+        },
+        "restrictions": {
+            "what": "Was das Kind ohne Geheimzahl öffnen und tun darf: eine fertige Stufe nach Alter oder „Nutzerdefiniert“, deren Einstellungen Sie einzeln wählen. Auch das Alterseinstufungssystem und der VR-Modus stehen dort.",
+            "limits": "Dies sind dieselben Einstellungen wie unter Systemeinstellungen › Altersbeschränkungen."
+        },
+        "pin": {
+            "what": "Die Zahl, nach der die Konsole fragt, um ein gesperrtes Spiel zu starten oder über das Limit hinaus zu spielen. Hier legen Sie sie fest, ändern sie oder zeigen sie an und wählen, ob auch PlayGuard danach fragt."
+        },
+        "protect_app": {
+            "what": "Wer die Einstellungen in PlayGuard ändern kann: alle (Nie), nur die Eltern (Vor einer Änderung), oder niemand kommt ohne Geheimzahl hinein (Beim Öffnen von PlayGuard). Die Altersbeschränkungen wieder einzuschalten fragt nie danach."
+        },
+        "pin_ask_again": {
+            "what": "Eingeschaltet, wird die Geheimzahl 5 Minuten nach der Eingabe oder nach 5 Minuten außerhalb von PlayGuard erneut verlangt. Ausgeschaltet, gilt sie nach der Eingabe, bis PlayGuard geschlossen wird."
+        },
+        "sns": {
+            "what": "Spiele können ohne Geheimzahl keine Screenshots oder Nachrichten mehr in sozialen Netzwerken posten."
+        },
+        "unlock": {
+            "what": "Hebt alle Beschränkungen und das Spielzeitlimit auf, bis Sie sie wieder einschalten oder die Konsole neu startet."
+        },
+        "delete_all": {
+            "what": "Löscht die Geheimzahl, alle Beschränkungen und das Spielzeitlimit von der Konsole. Die Einstellungen, ohne die Geheimzahl, werden zuerst auf der SD-Karte gesichert."
+        },
+        "phone_app": {
+            "what": "Die Nintendo-App Altersbeschränkungen ist mit dieser Konsole verknüpft. Bei der nächsten Synchronisierung kann sie die Einstellungen aus PlayGuard überschreiben. Hier heben Sie die Verknüpfung auf, auch offline."
+        },
+        "week_tries": {
+            "what": "Wie oft jede geschützte Homebrew-App in den letzten sieben Tagen geöffnet, abgelehnt oder geschlossen gehalten wurde und wann die Geheimzahl abgelehnt wurde."
+        },
+        "custom_level": {
+            "what": "Die Altersgrenze, das Posten in sozialen Netzwerken und die Kommunikation, jede für sich eingestellt. Sie gelten nur, solange die Stufe „Nutzerdefiniert“ ist."
         }
     },
     "sections": {

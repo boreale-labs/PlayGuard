@@ -1,13 +1,18 @@
-// ProtectionTab — what children may open: the age restrictions (a screen of
-// their own, tab/restrictions_tab), the PIN and the companion phone app as
-// tiles, then blocking all games, the temporary unlock, protecting PlayGuard
-// and the homebrew menu (a line to Forwarders), delete everything.
+// ProtectionTab — what children may open, one line each: the age restrictions
+// (tab/restrictions_tab), the PIN (activity/pin_activity), blocking all games,
+// the protected homebrew (activity/forwarders_activity), the phone app while
+// it is linked, the temporary unlock, and Advanced
+// (activity/protection_screens). A line opens its short screen; what does not
+// apply now is not shown.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
 #include <aurore/cadran/ui/cadran_list.hpp>
 
+#include "action/settings_rules.hpp"
 #include "tab/tab_base.hpp"
+#include "util/pctl_ops_c.hpp"
+#include "view/settings_rows.hpp"
 
 class ProtectionTab : public TabBase
 {
@@ -20,19 +25,14 @@ class ProtectionTab : public TabBase
     void refresh() override;
 
   private:
-    cadran::List list;
     // The homebrew menu's lock, read from the SD card when the tab appears
-    // (back from Forwarders too), not at each 5 s refresh.
-    bool hbmenu_locked = false;
-    AURORE_BIND(aurore::DetailCell, ages,           "sc_ages");
-    AURORE_BIND(aurore::DetailCell, pin,            "sc_pin");
-    AURORE_BIND(aurore::DetailCell, companion,      "sc_companion");
-    AURORE_BIND(aurore::DetailCell, hbmenu_lock,    "sc_hbmenu_lock");
-    AURORE_BIND(aurore::DetailCell, forwarders,     "sc_forwarders");
-    AURORE_BIND(aurore::Header,     actions_header, "sc_actions_header");
-    AURORE_BIND(aurore::BooleanCell, console_lock_cell, "sc_console_lock");
-    AURORE_BIND(aurore::DetailCell, unlock,         "sc_unlock");
-    AURORE_BIND(aurore::BooleanCell, auto_relock,   "sc_auto_relock");
-    AURORE_BIND(aurore::Header,     danger_header,  "sc_danger_header");
-    AURORE_BIND(aurore::DetailCell, del,            "sc_delete");
+    // (back from its screen too), not at each 5 s refresh.
+    bool                  hbmenu_locked = false;
+    PctlStatus            st = {};   // what the last refresh read
+    settings_rules::Facts facts;     // what the lines depend on, read with it
+    cadran::List          list;
+    settings_rows::Rows   rows;
+
+    settings_lines::Lines lines();
+    void unlock_now();
 };

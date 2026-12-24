@@ -10,7 +10,7 @@ PlayGuard only sees the parental controls of the system it runs on: **emuMMC and
 
 You know the PIN, but the previous owner's phone app is still linked (unlinking fails, or a factory reset asks for their account).
 
-*Protection › Unlink the companion app*, then, if you want no parental controls at all, *Delete all parental controls*. Both work offline, on emuMMC as on sysMMC.
+*Protection › Parental Controls app*, then, if you want no parental controls at all, *Protection › Advanced › Delete all parental controls*. Both work offline, on emuMMC as on sysMMC.
 
 ### PIN forgotten
 
@@ -24,7 +24,7 @@ The module must follow PlayGuard's version: with each PlayGuard update, extract 
 
 ### Homebrew menu locked
 
-*Protection › Forwarders › Lock the homebrew menu* keeps the album and a game started with R from opening the homebrew menu. If PlayGuard's forwarder and the protected menu are both gone (deleted in System Settings, or on the other system: the lock is on the SD card, read by sysMMC and emuMMC both):
+*Protection › Protected homebrew › Lock the homebrew menu* keeps the album and a game started with R from opening the homebrew menu. If PlayGuard's forwarder and the protected menu are both gone (deleted in System Settings, or on the other system: the lock is on the SD card, read by sysMMC and emuMMC both):
 
 - **From a computer:** delete `atmosphere/config/override_config.ini` on the SD card (or put back `config/playguard/override_config.ini.backup`, the file as it was), then restart the console.
 - **With the recovery sysmodule installed** (optional): drop an empty `config/playguard/RESCUE` file on the SD card and restart; the sysmodule lifts the lock at boot, and PlayGuard says so at its next start. An update of Atmosphère since it was locked lifts it the same way.
@@ -46,7 +46,7 @@ PlayGuard cannot help: it needs Atmosphère. Nintendo support's master-key proce
 
 ### My limits changed by themselves
 
-- **The phone app is still linked.** Its next sync overwrites what PlayGuard set: *Protection › Unlink the companion app*.
+- **The phone app is still linked.** Its next sync overwrites what PlayGuard set: *Protection › Parental Controls app*.
 - **Another tool, or a profile.** *Today* shows an amber card for limits that differ from the ones PlayGuard last saw, and *Backups › Changes made with PlayGuard* lists each change seen outside PlayGuard. Ⓐ on one puts the previous value back.
 - **A scheduled profile:** put in force when its period began, or the limits it replaced put back once it ended (*Play timer › Per-day limits › Profiles › Scheduled profile*).
 
@@ -67,7 +67,7 @@ The console runs a firmware newer than the newest one tested: PlayGuard checks w
 
 ### PlayGuard asks for the PIN all the time, or never
 
-*Protection › Protect PlayGuard with the PIN*: *Before a change* (the default) asks once, before the first change, and the PIN holds until PlayGuard closes. *Ask for the PIN again after 5 minutes* asks again after them. *Show the PIN* always asks.
+*Protection › PIN › Protect PlayGuard with the PIN*: *Before a change* (the default) asks once, before the first change, and the PIN holds until PlayGuard closes. *Ask for the PIN again after 5 minutes* asks again after them. *Show the PIN* always asks.
 
 ### A game does not start, or shows a "!" on the HOME menu
 
@@ -75,15 +75,15 @@ The console runs a firmware newer than the newest one tested: PlayGuard checks w
 
 ### A protected forwarder shows error 2347-0100
 
-Its gate (`config/playguard/gate-….nro`) is no longer the file the forwarder was made with: it was changed or replaced on the SD card, so the forwarder does not start it. Open PlayGuard from its own forwarder: it writes the gate back at start; *Protection › Forwarders › Install them all again* makes every forwarder again with it.
+Its gate (`config/playguard/gate-….nro`) is no longer the file the forwarder was made with: it was changed or replaced on the SD card, so the forwarder does not start it. Open PlayGuard from its own forwarder: it writes the gate back at start; *Protection › Protected homebrew › Install them all again* makes every forwarder again with it.
 
 ### A protected forwarder closes at once ("an error occurred")
 
-Before any PlayGuard screen, with no error code (Atmosphère's report in `atmosphere/crash_reports/` names the `forwarder` module, result `2000-0000`): it was made by a PlayGuard whose gate was built without its assets, which the forwarder's loader refused. Update PlayGuard, then make it again: the bell and *Protection › Forwarders* offer it for every forwarder made with an older loader.
+Before any PlayGuard screen, with no error code (Atmosphère's report in `atmosphere/crash_reports/` names the `forwarder` module, result `2000-0000`): it was made by a PlayGuard whose gate was built without its assets, which the forwarder's loader refused. Update PlayGuard, then make it again: the bell and *Protection › Protected homebrew* offer it for every forwarder made with an older loader.
 
 ### A protected forwarder stays on its gate's screen after the PIN
 
-The PIN accepted, the screen with the homebrew's icon stays and nothing more happens: its gate drew that screen with a single buffer, and waited for ever to draw the next one. Update PlayGuard, then make it again: the bell and *Protection › Forwarders* offer it for every forwarder made with an older gate.
+The PIN accepted, the screen with the homebrew's icon stays and nothing more happens: its gate drew that screen with a single buffer, and waited for ever to draw the next one. Update PlayGuard, then make it again: the bell and *Protection › Protected homebrew* offer it for every forwarder made with an older gate.
 
 ### A forwarder shows "The software could not be started"
 
@@ -92,7 +92,7 @@ The console refused to start it: a signature check is still in place. In the ord
 - **sigpatch files beside sys-patch.** `.ips` files in `atmosphere/kip_patches/fs_patches`, `loader_patches` or `atmosphere/exefs_patches/es_patches` while sys-patch runs: two tools patching the same checks, the cause the sys-patch and sigpatch threads on GBAtemp give most. *Console › Game patches* warns of it, and Ⓐ there sets them aside (moved to `config/playguard/sigpatches-aside/`, never deleted; hekate's `bootloader/patches.ini` stays). Restart the console.
 - **A pattern sys-patch did not apply.** Forwarders need its fs and loader patches, every pattern it has for this firmware (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), not only one per module. *Help and about › Help & diagnostics › Export a diagnostic report* lists, on its `game patches` line, sys-patch's version and each pattern left out; `sd:/config/sys-patch/log.ini` holds the same. Check that `config/sys-patch/config.ini` patches this system (`patch_emummc=1` on emuMMC) and turns none of them off; sys-patch's own maintainer says 23.0.x needs no newer sys-patch than 1.6.2.3.
 - **No restart since the patches changed.** sys-patch patches at boot.
-- **A forwarder made by an older PlayGuard.** The bell and *Protection › Forwarders* offer to make again those built with an older loader.
+- **A forwarder made by an older PlayGuard.** The bell and *Protection › Protected homebrew* offer to make again those built with an older loader.
 
 ### The bell or a tab shows an amber badge
 

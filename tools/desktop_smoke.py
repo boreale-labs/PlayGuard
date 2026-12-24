@@ -112,7 +112,7 @@ The "bedtime" scenario starts at 20:00 with 90 minutes left
 before the time is up, so the child screen's ring counts down the hour to
 the bedtime ("until bedtime"), not the time left.
 
-The "forwarders" scenario opens Protection › Forwarders: the forwarder another
+The "forwarders" scenario opens Protection › Protected homebrew: the forwarder another
 app made (its details), PlayGuard itself put on the HOME menu in one press,
 a homebrew of the simulated /switch folder picked from the list and protected
 with the PIN, then both deleted; forwarders.json and the change history must
@@ -128,7 +128,7 @@ locked; then unlocked: override_config.ini, the state file and the change
 history must follow; the check then says first that it is not locked, and
 which PlayGuard the outdated rescue module came with.
 
-The "homebrew" scenario starts with Console › Forwarders in use
+The "homebrew" scenario starts with Protection › Protected homebrew in use
 (PLAYGUARD_SIM_FORWARDERS) and sphaira paused by its gate: the pause lifted,
 hours sphaira never opens, the pause's rule, Star Atlas's icon from the
 album, from PlayGuard's library and from a picture of the SD card's icons folder, the rescue sheet's page to print; the gate's files, forwarders.json
@@ -208,6 +208,7 @@ it is on by default) and the games
 document, describe the device as Nintendo's OLED model, show the link online
 in Connections › Home Assistant with the Home Assistant integration's QR
 codes, keep the integration's version once it says it (integration.json),
+grey the discovery it decides on (Advanced) and say where to change it,
 find its newer release (PLAYGUARD_SIM_HA_LATEST, its changelog) and show
 what changed, stop publishing the games once turned off (their document
 cleared, their entities removed), and leave "offline" behind at exit. It
@@ -948,7 +949,7 @@ if HBMENU:
         open(os.path.join(d, "0000000000000000.ips"), "wb").write(b"PATCHEOF")
 data_dir = os.path.join(run_dir, "playguard_data")
 if HOMEBREW:
-    # Console › Forwarders in use (PLAYGUARD_SIM_FORWARDERS: PlayGuard's,
+    # Protection › Protected homebrew in use (PLAYGUARD_SIM_FORWARDERS: PlayGuard's,
     # sphaira protected, Star Atlas without the PIN, two screenshots), the
     # gate's files from no earlier run, sphaira paused for an hour by its gate.
     env["PLAYGUARD_SIM_FORWARDERS"] = "1"
@@ -1495,6 +1496,18 @@ def go_to(label, direction="Down", most=25):
         key(direction)
     if focused() != label:
         fail(f"no line {label!r} reached with {direction} (the focus on {focused()!r})")
+
+
+def what_to_do(choice):
+    """On Protected homebrew, A on the card at its top, then `choice` of its sheet."""
+    for _ in range(25):        # nothing above the card: the focus stays on it
+        moves = focus_moves()
+        key("Up")
+        if focus_moves() == moves:
+            break
+    key("Return")
+    go_to(choice)
+    key("Return")
 
 
 def open_prefs(line, tapped=False):
@@ -2483,10 +2496,16 @@ if SYNC:
     go_to("Advanced")
     key("Return")
     pause(KEY_BEFORE)
-    shot("10_advanced")
+    shot("10_advanced")        # the integration is there: the discovery greyed
+    go_to("Create the device in Home Assistant (MQTT discovery)")
+    key("Return")
+    wait_for("who decides on the discovery", lambda: logged("discovery: Home Assistant's integration decides"), 10)
+    pause(KEY_BEFORE)
+    shot("11_discovery_from_ha")
+    key("Escape")
     # Journal: its own screen (not a dialog), the lines of the link's log. Its
     # times are the clock's, so the screen is not one of the references.
-    go_to("Log")
+    go_to("Log", "Up")
     key("Return")
     wait_for("the journal screen", lambda: logged("journal: "), 10)
     if logged("journal: 0 of 0 lines"):
@@ -2706,7 +2725,7 @@ def main_opened():
 
 
 if FORWARDERS:
-    # Console › Forwarders: the one another app made (its details), PlayGuard
+    # Protection › Protected homebrew: the one another app made (its details), PlayGuard
     # itself put on the HOME menu in one press, a homebrew of /switch from the
     # list (named as its .nro names itself) and protected with the PIN, then
     # both deleted; each change in
@@ -2731,7 +2750,7 @@ if FORWARDERS:
     self_id = "050537e2542e2000"   # forwarder_id() of sdmc:/switch/playguard/playguard.nro
     key("Down", steps("dashboard", "protection"))
     key("Right")
-    go_to("Forwarders", most=40)   # Protection › Forwarders, after the homebrew menu's lock
+    go_to("Protected homebrew")
     shot("00_protection")
     key("Return")
     shot("01_forwarders")      # Save Keeper (another app's), PlayGuard to add, no signature patches
@@ -2756,7 +2775,7 @@ if FORWARDERS:
     if recorded("add_forwarder") != ["PlayGuard (" + self_id + ")"]:
         fail("the forwarder added is not in the change history: " + repr(recorded("add_forwarder")))
     shot("05_self_added")      # PlayGuard on the HOME menu with its icon, the focus on it
-    key("Down", 3)             # Save Keeper, PlayGuard's line, Another homebrew
+    go_to("Another homebrew")
     key("Return")
     shot("06_pick")            # the made-up homebrew of /switch, PlayGuard's own among them
     key("Down", 5)             # Star Atlas, after sphaira
@@ -2860,7 +2879,7 @@ if FORWARDERS:
         fail("a forwarder was made for a 32-bit .nro: " + repr(made()))
     finish()
 if HBMENU:
-    # Console › Forwarders › Lock the homebrew menu: refused with no way back,
+    # Protection › Protected homebrew › Lock the homebrew menu: refused with no way back,
     # then PlayGuard's forwarder and sphaira's (protected with the PIN, free
     # hours on the weekend) made, Star Atlas left unprotected and protected
     # on the way to the lock, the check, unlocked.
@@ -2891,9 +2910,9 @@ if HBMENU:
         fail("the lock taken away outside PlayGuard was not told")
     key("Down", steps("dashboard", "protection"))
     key("Right")
-    go_to("Forwarders", most=40)   # Protection › Forwarders, after the homebrew menu's lock
+    go_to("Protected homebrew")
     key("Return")
-    key("Down", 4)             # PlayGuard's line, Another homebrew, Install them all again, Lock the homebrew menu
+    go_to("Lock the homebrew menu")
     key("Return")
     shot("01_not_ready")       # the steps: PlayGuard's forwarder next, then a protected menu, then started once
     if override():
@@ -2912,7 +2931,7 @@ if HBMENU:
         fail("sphaira was not made protected with the PIN: " + repr(pinned()))
     shot("01_steps")           # the steps again: sphaira to start once from the HOME menu
     key("Escape")              # later
-    key("Up", 5)               # Install them all again, Another homebrew, PlayGuard's line, Save Keeper, sphaira
+    go_to("sphaira", "Up")
     key("Return")              # sphaira's actions
     go_to("Hours without the PIN")
     key("Return")
@@ -2927,7 +2946,7 @@ if HBMENU:
             not sphaira[0].get("carried") or os.path.exists(rules_file) or len(recorded("gate_hours")) != 1:
         fail("sphaira's free hours were not set: " + repr(sphaira))
     shot("02_hours")           # sphaira: On the HOME menu · PIN, not asked Sat–Sun 09:00–20:00
-    key("Down", 5)             # Save Keeper, PlayGuard's line, Another homebrew, Install them all again, Lock
+    go_to("Lock the homebrew menu")
     key("Return")              # the steps: sphaira never started from the HOME menu
     if override():
         fail("the homebrew menu was locked before sphaira was seen working: " + repr(override()))
@@ -2937,7 +2956,7 @@ if HBMENU:
     # gate's log, read on the way to the lock.
     open(os.path.join(run_dir, "playguard_data", "gate_log.txt"), "w").write(
         "2026-10-07 18:00\tpin\tsdmc:/switch/sphaira/sphaira.nro\n")
-    key("Up", 2)               # Install them all again, Another homebrew
+    go_to("Another homebrew", "Up")
     key("Return")
     key("Down", 5)             # Star Atlas, after sphaira
     key("Return")
@@ -2946,7 +2965,7 @@ if HBMENU:
     key("Right")
     key("Return")
     time.sleep(3)
-    key("Down", 7)             # sphaira, Star Atlas, Save Keeper, PlayGuard's line, Another homebrew, Install them all again, Lock
+    go_to("Lock the homebrew menu")
     key("Return")
     shot("03_unprotected")     # Star Atlas not protected: protect them all first, or lock as it is
     key("Return")              # Protect them all, then lock
@@ -2975,15 +2994,17 @@ if HBMENU:
         fail("override_config.ini is not locked: " + repr(text))
     if not os.path.exists(hbmenu_state) or len(recorded("lock_hbmenu")) != 1:
         fail("the lock's state file or its history entry is missing")
-    key("Down", 5)             # Protect every forwarder, Pause after refused PINs, Opening screen, Tries this week, Check the homebrew menu
+    go_to("Rules")             # every one is protected: its line is right under
     key("Return")
-    shot("05_check")           # the album and R closed, the ways back, the module
-    key("Return")              # OK
-    key("Up")                  # Tries this week
+    go_to("Tries this week")
     key("Return")
     shot("08_week")            # sphaira: refused 3 times on the 7th, opened once
     key("Return")              # OK
-    key("Up", 10)              # Opening screen, Pause after refused PINs, Protect every forwarder, Lock, Install them all again, Another homebrew, PlayGuard's line, Save Keeper, Star Atlas, sphaira
+    key("Escape")
+    what_to_do("Check the homebrew menu")
+    shot("05_check")           # the album and R closed, the ways back, the module
+    key("Return")              # OK
+    go_to("sphaira")
     key("Return")
     go_to("Delete")
     key("Return")              # refused: the last way back through a menu
@@ -2991,7 +3012,7 @@ if HBMENU:
     key("Return")              # OK
     if "sphaira" not in pinned():
         fail("sphaira, the last way back, was deleted while locked: " + repr(pinned()))
-    key("Down", 6)             # Star Atlas, Save Keeper, PlayGuard's line, Another homebrew, Install them all again, Lock
+    go_to("Lock the homebrew menu")
     key("Return")              # unlocked at once (the PIN asked)
     time.sleep(3)
     text = override()
@@ -3000,8 +3021,7 @@ if HBMENU:
     if os.path.exists(hbmenu_state) or len(recorded("unlock_hbmenu")) != 1:
         fail("the state file stayed, or the unlock is not in the history")
     shot("07_unlocked")
-    key("Down", 5)             # Protect every forwarder, Pause after refused PINs, Opening screen, Tries this week, Check the homebrew menu
-    key("Return")
+    what_to_do("Check the homebrew menu")
     shot("09_check_open")      # not locked, said first; the album and R open; Lock offered; the module of PlayGuard 1.2.0
     finish()
 if HOMEBREW:
@@ -3022,7 +3042,7 @@ if HOMEBREW:
             return ""
     key("Down", steps("dashboard", "protection"))
     key("Right")
-    go_to("Forwarders", most=40)   # Protection › Forwarders, after the homebrew menu's lock
+    go_to("Protected homebrew")
     key("Return")
     shot("01_in_use")          # the card, the groups, the badges, sphaira paused
     key("Down")                # sphaira
@@ -3069,8 +3089,10 @@ if HOMEBREW:
         fail("sphaira's limit was not set: " + repr(made("sphaira")))
     time.sleep(3)              # the toast gone
     shot("05_rules")           # sphaira: its rules as icons: the PIN (key), hours without it (open lock), closed hours (stop), the day's time (timer)
-    key("Down", 8)             # Star Atlas, Save Keeper, PlayGuard's line, Another homebrew, Install them all again, Lock, Protect every forwarder, Pause after refused PINs
+    go_to("Rules")
     key("Return")
+    shot("06_rules")           # the pause after refused PINs, the opening screen, the week's tries
+    key("Return")              # Pause after refused PINs
     shot("03_pause")           # never, 3 tries, 5 tries (the default), 5 tries for an hour, 10 tries
     go_to("5 refused in a row: a pause of 1 h")
     key("Return")
@@ -3085,7 +3107,8 @@ if HOMEBREW:
     time.sleep(1)
     if data("gate_wait.txt") != "3000\n":
         fail("the opening screen's time was not written: " + repr(data("gate_wait.txt")))
-    key("Up", 8)               # Pause after refused PINs, Protect every forwarder, Lock, Install them all again, Another homebrew, PlayGuard's line, Save Keeper, Star Atlas
+    key("Escape")
+    go_to("Star Atlas", "Up")
     key("Return")
     go_to("Change the icon")
     key("Return")
@@ -3157,8 +3180,7 @@ if HOMEBREW:
     made = [e for e in json.load(open(made_file)).get("forwarders", []) if e.get("name") == "Star Atlas"]
     if [e.get("icon") for e in made] != [None]:
         fail("Star Atlas's own icon was not put back after the SD card's picture: " + repr(made))
-    key("Down", 10)            # Save Keeper, PlayGuard's line, Another homebrew, Install them all again, Lock, Protect every forwarder, Pause after refused PINs, Opening screen, Tries this week, Check
-    key("Return")
+    what_to_do("Check the homebrew menu")
     key("Left")                # Rescue sheet
     key("Return")
     time.sleep(2)
@@ -3370,7 +3392,7 @@ if CADRAN:
     key("Escape")
     key("Down", steps("play_timer", "protection"))
     key("Right")               # PIN, to do
-    key("Left")                # Age restrictions, the first tile
+    go_to("Age restrictions", "Up")
     key("Return")
     time.sleep(1)              # the screen's own entrance over
     shot("16_restrictions")    # Young child, the first tile
@@ -3386,7 +3408,7 @@ if CADRAN:
 
     # Preferences › Text size: its three choices.
     key("Escape")              # Protection
-    key("Left", 3)
+    key("Left")
     key("Down", steps("protection", "preferences"))
     key("Right")               # Appearance, the first line
     shot("17_preferences")
@@ -3578,7 +3600,7 @@ if HIDDENTABS:
     key("Down", 2)             # Play timer, Protection: Activity is skipped
     key("Right")
     shot("02_protection")
-    key("Left", 2)             # from PIN (to do) by Age restrictions
+    key("Left")
     key("Down", 2)             # Console, Preferences
     key("Right")
     shot("03_preferences")
@@ -5035,7 +5057,7 @@ if GAME_COVERS:
         fail(f"the game kept its picture: {chosen()}, copies {copies()}")
     finish()
 if ATLAS_COVERS:
-    # Protection › Forwarders › Star Atlas › Change the icon: the covers asked for, one chosen, then used
+    # Protection › Protected homebrew › Star Atlas › Change the icon: the covers asked for, one chosen, then used
     # again with nothing left in the cache nor to be had.
     time.sleep(3)
     made_file = os.path.join(nand_dir, "forwarders.json")
@@ -5055,7 +5077,7 @@ if ATLAS_COVERS:
     key("Escape")
     key("Down", steps("activity", "protection"))
     key("Right")
-    go_to("Forwarders", most=40)
+    go_to("Protected homebrew")
     key("Return")
     time.sleep(1)
     key("Down", 2)             # sphaira, Star Atlas
