@@ -151,7 +151,6 @@
         "open": "First steps",
         "headline": "Three steps and the console is protected. A on a step does it.",
         "all_done": "All set: the console is protected. Come back here any time from Help and about › Help & diagnostics.",
-        "section_steps": "Steps",
         "step_pin": "1. Set a parental-control PIN",
         "step_limit": "2. Choose a daily play-time limit",
         "step_clock": "3. Check the network clock",
@@ -317,7 +316,6 @@
         "save_err": "Could not save the weekly limit"
     },
     "activity": {
-        "section_totals": "Play time",
         "account_all": "All accounts",
         "account_default": "Account shown first",
         "account_last": "The last one viewed",
@@ -600,7 +598,6 @@
         "dns_note": "On this console, Atmosphère's DNS redirection (atmosphere/hosts) blocks Nintendo's time server: the network clock cannot set itself."
     },
     "pairing": {
-        "section": "Nintendo Parental Controls app",
         "tile": "Parental Controls app",
         "active": "Linked to a phone",
         "updated": "Last synchronized",
@@ -1325,7 +1322,7 @@
         "notices_reminders": "Reminders: backups, the console's second system, blocked games"
     },
     "backup": {
-        "saved": "Settings backed up: {}",
+        "saved": "Settings backed up",
         "save_err": "Could not back up the settings",
         "unreadable_console": "the settings could not be read",
         "none": "No backup on the SD card yet.",
@@ -1469,7 +1466,7 @@
     "history": {
         "title": "Change history",
         "none": "Nothing recorded yet. Every change PlayGuard makes on the console (limits, restriction level, PIN, unlocks…) is listed here.",
-        "note": "The newest {} changes, kept on the SD card in {}. A on a change shows it and, when possible, puts the previous value back.",
+        "note": "The newest {} changes. A on a change shows it and, when possible, puts the previous value back.",
         "custom_value": "age {}, posting restricted: {}, communication restricted: {}",
         "title_change": "{}: {} → {}",
         "title_day_change": "{} ({}): {} → {}",
@@ -1678,6 +1675,7 @@
         "state_incomplete": "Incomplete: {}",
         "problem_host": "the broker's address is missing",
         "problem_user": "the user name is missing",
+        "problem_console": "the console's identifier is missing",
         "status_counts": "Published: {}. Orders: {}, refused: {}. Waiting: {}.",
         "status_last": "Last order: {}",
         "status_error": "Last error: {}",
@@ -2018,10 +2016,10 @@
             "card_total": "today · {} in all",
             "empty_note": "Games played on this console show up here, account by account.",
             "see_all": "See all time",
-            "trend_up": "+{}/day vs last week",
-            "trend_down": "-{}/day vs last week",
+            "trend_up": "{} more a day than last week",
+            "trend_down": "{} less a day than last week",
             "trend_same": "same as last week",
-            "grew": "+{} vs last week"
+            "grew": "{} more than last week"
         },
         "restrictions": {
             "choose": "Choose this level",

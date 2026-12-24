@@ -51,7 +51,7 @@ void CompanionActivity::refresh()
     if (paired && !syncs) text += " · " + "playguard/pairing/dns_blocked"_i18n;
     ui::set_detail(active, text);
     active->detail->setThemeColor("textColor", syncs ? "cadran/amber" : "cadran/text2");
-    ui::set_detail(updated, s.last_updated_ok ? ui::time_text(s.last_updated) : "cadran/common/unavailable"_i18n);
+    ui::set_detail(updated, s.last_updated_ok ? ui::when_text(s.last_updated) : "cadran/common/unavailable"_i18n);
     ui::set_text(note, paired && !syncs ? "playguard/pairing/dns_note"_i18n : "playguard/pairing/note"_i18n);
     note->setThemeColor("textColor", syncs ? "cadran/amber" : "cadran/text3");
     // Nothing to unlink when the read says not linked; the block comparison

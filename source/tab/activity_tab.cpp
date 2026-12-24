@@ -21,6 +21,7 @@
 #include "activity/game_activity.hpp"
 #include "activity/games_activity.hpp"
 #include "activity/homebrews_activity.hpp"
+#include "activity/play_detail_screens.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_summary.hpp"
 #include "util/config.hpp"
@@ -68,7 +69,8 @@ void show_bars(const std::vector<aurore::View*>& bars, const T* values, float mo
 ActivityTab::ActivityTab()
     : TabBase("xml/tab/activity.xml"), list(this)
 {
-    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" }, { "ac_homebrews", "gamepad" } });
+    this->list.apply({ { "ac_account_default", "user" }, { "ac_games", "list" }, { "ac_summary", "activity" }, { "ac_hours", "timer" },
+                       { "ac_homebrews", "gamepad" } });
     this->build_cards();
     period_chip->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "activity: period picker opened (now {})", this->period);
@@ -119,6 +121,18 @@ ActivityTab::ActivityTab()
         klog::debug("tab", "activity: all games opened (period {}, account {})", this->period, shown_account::index());
         // Every game of the period, as a list or as covers, on its own screen.
         aurore::Application::pushActivity(new GamesActivity(this->period, shown_account::index()));
+        return true;
+    });
+    summary->setDetailText(ui::opens());
+    summary->registerClickAction([](aurore::View*) {
+        klog::debug("tab", "activity: summary opened");
+        aurore::Application::pushActivity(new PlaySummaryScreen());
+        return true;
+    });
+    hours->setDetailText(ui::opens());
+    hours->registerClickAction([](aurore::View*) {
+        klog::debug("tab", "activity: play hours opened");
+        aurore::Application::pushActivity(new PlayHoursScreen());
         return true;
     });
     homebrews->registerClickAction([](aurore::View*) {
@@ -228,8 +242,7 @@ void ActivityTab::rebuild()
         for (Card& c : this->cards) c.game = nullptr;
         games->setDetailText(ui::opens());
         ui::set_visible(capped, false);
-        this->show_summary(nullptr);
-        this->show_hours(nullptr);
+        ui::set_visible_all({ { summary.getView(), false }, { hours.getView(), false } });
         ui::set_visible(progress.getView(), reading);
         this->show_top();
         return;
@@ -239,7 +252,6 @@ void ActivityTab::rebuild()
     if (R_FAILED(s.rc)) klog::error("tab", "activity: the game list could not be read, rc 0x{:x}", (unsigned)s.rc);
     this->history = play_data::history(play_data::key_of(who));
     this->extra   = activity_summary::make_extra(s, this->history.get());
-    this->show_totals(s, who);
 
     // The games played in the chosen period: All games lists them.
     size_t played = 0;
@@ -255,25 +267,11 @@ void ActivityTab::rebuild()
     capped->setText(s.truncated ? aurore::getStr("playguard/activity/truncated", PLAYSTATS_MAX) : std::string());
     ui::set_visible(capped, s.truncated);
 
-    this->show_summary(data);
-    this->show_hours(data);
+    // Behind their lines: the days one by one with the period's figures, and
+    // the hours of the last 7 days.
+    ui::set_visible_all({ { summary.getView(), s.windows_ok || played > 0 }, { hours.getView(), activity_summary::hours(s).known } });
     this->show_status(s, played == 0);
     this->show_top();
-}
-
-// The chart of the last 7 days.
-void ActivityTab::show_totals(const PlayStats& s, const PlayAccount* who)
-{
-    if (s.windows_ok) {
-        // Every account: each day's current limit as a line (the limit is the
-        // console's, not an account's). A day above it is drawn in amber.
-        uint16_t limits[7];
-        const PtState* timer = who ? nullptr : &this->play_timer();
-        const bool with_limits = timer && timer->fw_supported && timer->valid;
-        for (int k = 0; k < 7; k++) limits[k] = with_limits ? timer->day_min[s.day_wday[k] % 7] : PT_DAY_NOLIMIT;
-        days->show(s, with_limits ? limits : nullptr);
-    }
-    ui::set_visible(days.getView(), s.windows_ok);
 }
 
 // Under All games: why it is empty, or what could not be read.
@@ -310,70 +308,11 @@ const PtState& ActivityTab::play_timer()
     return this->pt;
 }
 
-void ActivityTab::show_summary(const std::shared_ptr<const PlayStats>& data)
-{
-    const activity_summary::Summary sum = data ? activity_summary::summarize(*data, this->period, &this->extra)
-                                               : activity_summary::Summary();
-    const int p = this->period;
-    if (sum.known && sum.days > 0) {
-        per_day->setDetailText(p == AllTime ? ui::fmt_per_day_over(sum.per_day_s, sum.days) : ui::fmt_duration(sum.per_day_s));
-    }
-    if (sum.known && sum.top_game)
-        top->setDetailText(play_data::game_name(*sum.top_game) + " · " + ui::fmt_duration(sum.top_s));
-    if (sum.known && sum.days_played >= 0)
-        days_played->setDetailText(aurore::getStr("playguard/activity/summary/days_played_value", sum.days_played));
-    if (sum.known && sum.busiest >= 0)
-        busiest->setDetailText(aurore::getStr(std::format("cadran/days/{}", (int)data->day_wday[sum.busiest] % 7)) + " · " +
-                               ui::fmt_duration(sum.busiest_s));
-    if (sum.known && sum.session_s > 0) session->setDetailText(ui::fmt_duration(sum.session_s));
-    ui::set_visible_all({
-        { per_day.getView(), sum.known && sum.days > 0 },
-        { top.getView(), sum.known && sum.top_game },
-        { days_played.getView(), sum.known && sum.days_played >= 0 },
-        { busiest.getView(), sum.known && sum.busiest >= 0 },
-        { session.getView(), sum.known && sum.session_s > 0 },
-    });
-}
-
-void ActivityTab::show_hours(const std::shared_ptr<const PlayStats>& data)
-{
-    const activity_summary::Hours h = data ? activity_summary::hours(*data) : activity_summary::Hours();
-    if (data) hours->show(*data);
-    if (h.sessions)
-        sessions->setDetailText(aurore::getStr("playguard/activity/hours/sessions_value", (int)h.sessions,
-                                             ui::fmt_duration(h.average_s)));
-    if (h.longest_day >= 0)
-        longest->setDetailText(ui::fmt_duration(h.longest_s) + " · " +
-                               aurore::getStr(std::format("cadran/days/{}", (int)data->day_wday[h.longest_day] % 7)));
-    if (h.busy_from >= 0)
-        busy_hours->setDetailText(aurore::getStr("playguard/activity/hours/busy_value", std::format("{:02d}:00", h.busy_from),
-                                               std::format("{:02d}:00", h.busy_from + 2)));
-    late->setDetailText(ui::fmt_duration(h.late_s));
-    ui::set_visible_all({
-        { hours_header.getView(), h.known },
-        { hours.getView(), h.known },
-        { hours_legend.getView(), h.known },
-        { sessions.getView(), h.known && h.sessions > 0 },
-        { longest.getView(), h.known && h.longest_day >= 0 },
-        { busy_hours.getView(), h.known && h.busy_from >= 0 },
-        { late.getView(), h.known && h.sessions > 0 },
-    });
-}
-
 void ActivityTab::choose_period()
 {
-    std::vector<std::string> labels;
-    int selected = 0;
-    for (int i = 0; i < activity_summary::PERIOD_COUNT; i++) {
-        const int p = activity_summary::PERIODS[i];
-        labels.push_back(aurore::getStr(std::format("playguard/activity/periods/{}", p)));
-        if (p == this->period) selected = i;
-    }
-    ui::pick("playguard/activity/period"_i18n, labels, selected, [this](int index) {
-        klog::info("tab", "activity: period {} -> {}", this->period, activity_summary::PERIODS[index]);
-        this->period = activity_summary::PERIODS[index];
-        config::get().activity_period = this->period;   // the next visit starts there
-        ui::save_config();
+    // The next visit starts there.
+    shown_account::pick_period([this]() {
+        this->period = config::get().activity_period;
         this->rebuild();
     });
 }
@@ -431,7 +370,8 @@ void ActivityTab::build_cards()
         up->setMarginRight(4);
         c.grew_row->addView(up);
         c.grew = kit::label("", 15, "cadran/amber");
-        c.grew->setSingleLine(true);
+        c.grew->setGrow(1.0f);   // on two lines where a language needs them
+        c.grew->setWidth(0);
         c.grew_row->addView(c.grew);
         c.grew_row->setVisibility(aurore::Visibility::GONE);
         text->addView(c.grew_row);

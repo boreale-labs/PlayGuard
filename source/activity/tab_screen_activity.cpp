@@ -23,6 +23,8 @@ using namespace aurore::literals;
 
 namespace
 {
+constexpr float SIDES = 72;   // as resources/xml/activity/settings.xml, boreale-kit's
+
 // The tab's id in config::START_TABS, which names its title too.
 std::string id_of(int position)
 {
@@ -49,7 +51,16 @@ aurore::View* make_tab(int position)
 
 aurore::AppletFrame* make_frame(int position)
 {
-    auto* frame = new aurore::AppletFrame(make_tab(position));
+    aurore::View* tab = make_tab(position);
+    // Its lines as wide as those of the screens they open, not as beside a sidebar
+    if (auto* box = dynamic_cast<aurore::Box*>(tab))
+        for (aurore::View* view : box->getChildren())
+            if (auto* scroll = dynamic_cast<aurore::ScrollingFrame*>(view); scroll && !scroll->getChildren().empty())
+                if (auto* content = dynamic_cast<aurore::Box*>(scroll->getChildren().front())) {
+                    content->setPaddingLeft(aurore::dp(SIDES));
+                    content->setPaddingRight(aurore::dp(SIDES));
+                }
+    auto* frame = new aurore::AppletFrame(tab);
     frame->setTitle(aurore::getStr("playguard/tabs/" + id_of(position)));
     frame->setId("tab_screen");
     return frame;
@@ -83,7 +94,7 @@ void TabScreenActivity::onContentAvailable()
     content->registerAction("playguard/quick/hint"_i18n, aurore::BUTTON_BACK, [](aurore::View*) {
         ui::quick_settings(ui::refresh_shown_tab);
         return true;
-    });
+    }, true);   // works, not in the footer: Preferences has both
 #if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
     content->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_MINUS), [](aurore::View*) {
         ui::quick_settings(ui::refresh_shown_tab);

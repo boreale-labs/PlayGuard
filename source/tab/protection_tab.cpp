@@ -6,6 +6,7 @@
 #include "action/console_lock.hpp"
 #include "action/hbmenu_lock.hpp"
 #include "action/history_flow.hpp"
+#include "action/notice_sources.hpp"
 #include "action/notices.hpp"
 #include "action/pairing_state.hpp"
 #include "action/pt_flow.hpp"
@@ -59,6 +60,9 @@ Lines ProtectionTab::lines()
 
     Line pin = settings_lines::opens("sc_pin", "key", "playguard/security/pin"_i18n, [this, na]() {
         if (!this->st.pin_length_ok) return na;
+        // What the bell has to say about it (easy to guess, PlayGuard opens
+        // without it) rather than a "Set" in amber.
+        if (const std::string why = notice_sources::reason_of({ "pin_missing", "pin_weak", "pin_lock_off" }); !why.empty()) return why;
         // Not its length: it narrows a guess.
         return this->st.pin_length ? "playguard/dashboard/pin_set"_i18n : "playguard/common/not_set"_i18n;
     }, []() {

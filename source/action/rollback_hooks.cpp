@@ -9,6 +9,7 @@
 #include "action/rollback_flow.hpp"
 #include "core/nx_types.h"
 #include "util/pctl_ops_c.hpp"
+#include "util/perf.hpp"
 #include "util/rollback.hpp"
 
 namespace rollback_hooks
@@ -24,7 +25,11 @@ void install()
     // The system's PIN screen, not PlayGuard's (which may be what crashed);
     // config and Aurore are not needed.
     h.boot_gate = [](const std::string& previous) -> std::string {
-        const Result pin = pctl_ask_pin();
+        Result pin;
+        {
+            perf::SystemApplet applet;   // the console's own screen: no freeze of PlayGuard's
+            pin = pctl_ask_pin();
+        }
         if (rollback::go_back_allowed(R_SUCCEEDED(pin), pin == NXM_RC_NO_PIN)) return "";
         aurore::Logger::info("rollback: not gone back, the PIN not entered (0x{:08X})", (unsigned)pin);
         // Left with B: said plainly; another failure with its code.

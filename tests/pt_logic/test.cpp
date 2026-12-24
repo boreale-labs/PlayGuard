@@ -158,6 +158,12 @@ static void test_stop()
     pt.valid = false;
     CHECK(!pt_logic::can_stop_today(pt, 3, false));
     CHECK(!pt_logic::can_stop_today(counting(), 7, false));
+    PtState up = counting();   // the time is up: nothing left to stop
+    up.restricted_valid = up.restricted = true;
+    up.remaining_ns = 0;
+    CHECK(!pt_logic::can_stop_today(up, 3, false));
+    up.alarm_only = true;      // a warning only: play goes on
+    CHECK(pt_logic::can_stop_today(up, 3, false));
 
     pt_logic::ExtraPlan p = pt_logic::plan_stop(120, false, 0);
     CHECK(p.value == 0 && p.original == 120);

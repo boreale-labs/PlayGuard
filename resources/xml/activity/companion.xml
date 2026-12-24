@@ -8,7 +8,7 @@
     iconInterpolation="linear">
 
     <ScrollView
-        title="@i18n/playguard/pairing/section"
+        title="@i18n/playguard/pairing/tile"
         icon="@res/img/app_icon.png"
         width="auto"
         height="auto"

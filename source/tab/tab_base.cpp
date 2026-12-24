@@ -120,6 +120,13 @@ void TabBase::update_ro_note()
 void TabBase::willAppear(bool resetState)
 {
     aurore::Box::willAppear(resetState);
+    // Put in the frame of a screen being made (activity/tab_screen_activity, the
+    // main screen's first tab): told again once that screen opens, and read then
+    // only.
+    if (!this->getParentActivity()) {
+        klog::verbose("tab", "{}: its screen is not there yet", this->screen);
+        return;
+    }
     klog::debug("tab", "{}: shown (reset {}, {} on screen before, read-only {})", this->screen, resetState, s_shown ? s_shown->screen : std::string("none"),
                 app::read_only());
     s_shown = this;

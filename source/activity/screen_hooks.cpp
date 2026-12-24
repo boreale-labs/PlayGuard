@@ -227,7 +227,6 @@ void install_screen_hooks()
             // First steps
             { "ob_pin", "key" }, { "ob_limit", "timer" }, { "ob_clock", "globe" }, { "ob_unlink", "phone" },
             { "ob_alarm", "bell" }, { "ob_protect", "lock" }, { "ob_at_start", "sparkle" }, { "ob_close", "check" },
-            { "ob_support", "heart" },
             // A firmware not checked yet
             { "fg_update", "download" }, { "fg_read_only", "eye" }, { "fg_probe", "tools" }, { "fg_risk", "alert" },
             { "fg_remember", "save" }, { "fg_quit", "stop" },

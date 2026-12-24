@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Activity › Play hours: the last seven days hour by hour, and the
+     sessions. Filled by source/activity/play_detail_screens.cpp. -->
+
+<aurore:AppletFrame
+    iconInterpolation="linear">
+
+    <ScrollView
+        title="@i18n/playguard/activity/section_hours"
+        icon="@res/img/app_icon.png"
+        width="auto"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        grow="1.0">
+
+        <aurore:Box
+            width="auto"
+            height="auto"
+            axis="column"
+            alignItems="stretch"
+            paddingTop="@style/aurore/sidebar/padding_top"
+            paddingRight="@style/aurore/sidebar/padding_right"
+            paddingBottom="@style/aurore/sidebar/padding_bottom"
+            paddingLeft="@style/aurore/sidebar/padding_left">
+
+            <PlayHoursView id="ph_hours" width="auto" marginBottom="8"/>
+            <aurore:Label id="ph_legend" text="@i18n/playguard/activity/hours/legend" fontSize="18" marginBottom="16" textColor="@theme/cadran/text3"/>
+            <aurore:DetailCell id="ph_sessions" title="@i18n/playguard/activity/hours/sessions"/>
+            <aurore:DetailCell id="ph_longest" title="@i18n/playguard/activity/hours/longest"/>
+            <aurore:DetailCell id="ph_busy_hours" title="@i18n/playguard/activity/hours/busy"/>
+            <aurore:DetailCell id="ph_late" title="@i18n/playguard/activity/hours/late"/>
+
+        </aurore:Box>
+
+    </ScrollView>
+
+</aurore:AppletFrame>

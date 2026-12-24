@@ -342,7 +342,7 @@ void MainActivity::onContentAvailable()
     this->getContentView()->registerAction("playguard/quick/hint"_i18n, aurore::BUTTON_BACK, [](aurore::View*) {
         ui::quick_settings(ui::refresh_shown_tab);
         return true;
-    });
+    }, cadran::horizon::wanted());   // the landscape's footer stays short: Preferences has both
 #if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
     this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_MINUS), [](aurore::View*) {
         ui::quick_settings(ui::refresh_shown_tab);

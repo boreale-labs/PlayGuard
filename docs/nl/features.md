@@ -307,8 +307,8 @@ Tijd per game **vandaag**, in de **afgelopen 7 dagen** en **in totaal**, uit het
 ### Bovenaan
 
 - De accounts als chips, de periode en *Exporteren*.
-- Vandaag, de afgelopen 7 dagen en altijd als cijfers. Onder de afgelopen 7 dagen de vergelijking met de 7 ervoor, per dag: ▲ *+20 min/dag t.o.v. vorige week* in oranje, ▼ minder in blauwgroen, *zoals vorige week* bij hoogstens 5 minuten verschil.
-- De vier meest gespeelde games als kaarten (Ⓐ opent er een); over de afgelopen 7 dagen zegt de game die het meest meer is gespeeld dan de week ervoor met hoeveel, vanaf een half uur (▲ *+2 u t.o.v. vorige week*).
+- Vandaag, de afgelopen 7 dagen en altijd als cijfers. Onder de afgelopen 7 dagen de vergelijking met de 7 ervoor, per dag: ▲ *20 min meer per dag dan vorige week* in oranje, ▼ minder in blauwgroen, *zoals vorige week* bij hoogstens 5 minuten verschil.
+- De vier meest gespeelde games als kaarten (Ⓐ opent er een); over de afgelopen 7 dagen zegt de game die het meest meer is gespeeld dan de week ervoor met hoeveel, vanaf een half uur (▲ *2 u meer dan vorige week*).
 - Niets gespeeld in de periode: een kaart zegt dat, met *Totaal bekijken* als er iets te zien is.
 
 ### Grafieken en samenvatting
@@ -585,7 +585,7 @@ De sectie *Homebrews* van het tabblad *Boréale* toont de homebrews van de Boré
 Onder *Help*: *Hulp en diagnose ›*, een eigen scherm (en *Ontwikkelaar ›* in de ontwikkelaarsmodus):
 
 - **Aan de slag**: *Eerste stappen* en *Rapport versturen…* (met eronder wat het doet).
-- **Eerste stappen** opent de gids opnieuw (met een stap *De smartphone-app ontkoppelen* zolang die gekoppeld is, een stap *Alarm "Tijd is om" weer inschakelen* zolang het uit staat, een stap *PlayGuard beveiligen* zodra er een pincode is — de keuze *PlayGuard beveiligen met de pincode* —, en een schakelaar zodat de gids niet meer bij het opstarten verschijnt). Onder *Sluiten* toont *PlayGuard steunen* de QR-codes voor een bijdrage.
+- **Eerste stappen** opent de gids opnieuw (met een stap *De smartphone-app ontkoppelen* zolang die gekoppeld is, een stap *Alarm "Tijd is om" weer inschakelen* zolang het uit staat, een stap *PlayGuard beveiligen* zodra er een pincode is — de keuze *PlayGuard beveiligen met de pincode* —, en een schakelaar zodat de gids niet meer bij het opstarten verschijnt).
 - **Diagnose**: **Een diagnoserapport exporteren**, of **online versturen** (*Rapport versturen…*; zie [Een bug melden](troubleshooting.md#een-bug-melden)), en het *GitHub-account* waarmee het wordt verstuurd (getoond zodra je bent aangemeld; afmelden haalt het van de console).
 
 ### Ontwikkelaar

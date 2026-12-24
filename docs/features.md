@@ -221,15 +221,16 @@ Time per game **today**, in the **last 7 days** and **in all**, from the console
 ### At the top
 
 - The accounts as chips, the period and *Export*.
-- Today, the last 7 days and all time as figures. Under the last 7 days, how they compare with the 7 before, per day: ▲ *+20 min/day vs last week* in amber, ▼ less in teal, *same as last week* within 5 minutes.
-- The four games most played as cards (Ⓐ opens one); over the last 7 days, the one played most more than the week before says by how much, from half an hour (▲ *+2 h vs last week*).
+- Today, the last 7 days and all time as figures. Under the last 7 days, how they compare with the 7 before, per day: ▲ *20 min more a day than last week* in amber, ▼ less in teal, *same as last week* within 5 minutes.
+- The four games most played as cards (Ⓐ opens one); over the last 7 days, the one played most more than the week before says by how much, from half an hour (▲ *2 h more than last week*).
 - Nothing played over the period: a card says so, with *See all time* when there is something to see.
 
-### Charts and summary
+Then a line for each of what follows, on a screen of its own: *All games*, *Summary*, *Hours played, last 7 days*.
 
-- **A chart of the last seven days** (today on the right, a legend under it), with this week's limit for each day as a line and the time over it in amber, marked !; today's, the week's and all-time totals.
-- **A summary** over the chosen period (today, the last 7 days, the **last 30 days** or all time), for the account shown: average per day, the most played game, the days played and the busiest one (last 7 days), the average session (all time).
-- **Hours played, last 7 days**: a square for each hour of each day, from the day the week starts on (*Preferences › Language and calendar*; Monday by default in most of Europe), the stronger the more was played (every game, the account shown); then the sessions (play with breaks under 5 minutes is one session, a game changed included) and their average length, the longest one and its day, the two busiest hours in a row, and the time played between 21:00 and 06:00.
+### Summary and hours played
+
+- ***Summary*** opens on **a chart of the last seven days** (today on the right, a legend under it), with this week's limit for each day as a line and the time over it in amber, marked !. Under it, the figures over the chosen period, which can be changed there (today, the last 7 days, the **last 30 days** or all time), for the account shown: average per day, the most played game, the days played and the busiest one (last 7 days), the average session (all time).
+- ***Hours played, last 7 days***: a square for each hour of each day, from the day the week starts on (*Preferences › Language and calendar*; Monday by default in most of Europe), the stronger the more was played (every game, the account shown); then the sessions (play with breaks under 5 minutes is one session, a game changed included) and their average length, the longest one and its day, the two busiest hours in a row, and the time played between 21:00 and 06:00.
 
 ### All games and a game's page
 
@@ -637,7 +638,7 @@ A setting that shapes one feature sits with it: extra time in *Play timer*, turn
 *Help & diagnostics ›*, a screen of its own:
 
 - **Send a report…** (see [Reporting a bug](troubleshooting.md#reporting-a-bug)); its help (**ZL**) says what goes.
-- **First steps** opens the guide again (with an *Unlink the companion app* step while linked, a *Turn the "Time's up" alarm back on* step while it is off, a *Protect PlayGuard* step once a PIN is set — the *Protect PlayGuard with the PIN* choice —, and a switch to stop it coming up at start-up). Below *Close*, *Support PlayGuard* shows the funding QR codes.
+- **First steps** opens the guide again (with an *Unlink the companion app* step while linked, a *Turn the "Time's up" alarm back on* step while it is off, a *Protect PlayGuard* step once a PIN is set — the *Protect PlayGuard with the PIN* choice —, and a switch to stop it coming up at start-up).
 - **Export a diagnostic report** on the SD card.
 - **GitHub account**, the one a report is sent with: shown once signed in, or in developer mode. One sign-in serves every Boréale app of the console, and signing out in one signs out of them all.
 

@@ -3504,6 +3504,18 @@ if CADRAN:
     time.sleep(1)              # the screen's own entrance over
     shot("19_game")
     key("Escape")
+    # What is behind its lines: the period's figures, the hours played.
+    go_to("Summary")
+    key("Return")
+    time.sleep(1)              # the screen's own entrance over
+    shot("19_play_summary")
+    key("Escape")
+    go_to("Hours played, last 7 days")
+    key("Return")
+    time.sleep(1)
+    shot("19_play_hours")
+    key("Escape")
+    key("Up", 6)               # back to the chips, for ← to reach the sidebar
 
     # The notification bell's list (Y, the keyboard's y), its entries in cards;
     # at its end, another Boréale homebrew's, under its name, then the messages

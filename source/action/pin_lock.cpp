@@ -134,6 +134,7 @@ bool ask(Reason why)
     Result rc;
     {
         perf::Timed timed("PIN asked (pctl_ask_pin)");   // the diagnostic report's timings
+        perf::SystemApplet applet;   // the console's own screen: no freeze of PlayGuard's
         rc = pctl_ask_pin();
     }
     s_last_rc = rc;

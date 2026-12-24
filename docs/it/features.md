@@ -311,8 +311,8 @@ Tempo per gioco **oggi**, negli **ultimi 7 giorni** e **in totale**, dal registr
 ### In alto
 
 - Gli utenti come chip, il periodo e *Esporta*.
-- Oggi, gli ultimi 7 giorni e da sempre come cifre. Sotto gli ultimi 7 giorni, il confronto con i 7 precedenti, al giorno: ▲ *+20 min/giorno vs settimana prima* in ambra, ▼ in meno in verde acqua, *come la settimana prima* entro 5 minuti.
-- I quattro giochi più giocati come riquadri (Ⓐ ne apre uno); sugli ultimi 7 giorni, quello giocato più della settimana prima dice di quanto, a partire da mezz'ora (▲ *+2 h vs settimana prima*).
+- Oggi, gli ultimi 7 giorni e da sempre come cifre. Sotto gli ultimi 7 giorni, il confronto con i 7 precedenti, al giorno: ▲ *20 min in più al giorno rispetto alla settimana prima* in ambra, ▼ in meno in verde acqua, *come la settimana prima* entro 5 minuti.
+- I quattro giochi più giocati come riquadri (Ⓐ ne apre uno); sugli ultimi 7 giorni, quello giocato più della settimana prima dice di quanto, a partire da mezz'ora (▲ *2 h in più della settimana prima*).
 - Niente giocato nel periodo: un riquadro lo dice, con *Vedi da sempre* quando c'è qualcosa da vedere.
 
 ### Grafici e riepilogo
@@ -589,7 +589,7 @@ La sezione *Homebrews* della scheda *Boréale* elenca gli homebrew della famigli
 Sotto *Aiuto*: *Aiuto e diagnostica ›*, una schermata a parte (e *Sviluppatore ›* in modalità sviluppatore):
 
 - **Per iniziare**: *Primi passi* e *Invia un rapporto…* (con ciò che fa scritto sotto).
-- **Primi passi** riapre la guida (con un passaggio *Scollega l'app Filtro famiglia* finché è collegata, un passaggio *Riattiva l'avviso "Tempo scaduto"* finché è disattivato, un passaggio *Proteggi PlayGuard* una volta impostato un PIN — la scelta *Proteggi PlayGuard con il PIN* —, e un interruttore per non farla più comparire all'avvio). Sotto *Chiudi*, *Sostieni PlayGuard* mostra i codici QR per il sostegno.
+- **Primi passi** riapre la guida (con un passaggio *Scollega l'app Filtro famiglia* finché è collegata, un passaggio *Riattiva l'avviso "Tempo scaduto"* finché è disattivato, un passaggio *Proteggi PlayGuard* una volta impostato un PIN — la scelta *Proteggi PlayGuard con il PIN* —, e un interruttore per non farla più comparire all'avvio).
 - **Diagnostica**: **Esporta un rapporto di diagnostica**, o **invialo online** (*Invia un rapporto…*; vedi [Segnalare un bug](troubleshooting.md#segnalare-un-bug)), e l'*Account GitHub* con cui viene inviato (mostrato una volta effettuato l'accesso; uscendo viene tolto dalla console).
 
 ### Sviluppatore

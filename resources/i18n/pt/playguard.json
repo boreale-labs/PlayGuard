@@ -151,7 +151,6 @@
         "open": "Primeiros passos",
         "headline": "Três passos e a consola fica protegida. Prima A num passo para o executar.",
         "all_done": "Tudo pronto: a consola está protegida. Pode voltar aqui a qualquer momento em Ajuda e sobre › Ajuda e diagnóstico.",
-        "section_steps": "Passos",
         "step_pin": "1. Definir um PIN de controlo parental",
         "step_limit": "2. Escolher um limite diário de tempo de jogo",
         "step_clock": "3. Verificar o relógio de rede",
@@ -317,7 +316,6 @@
         "save_err": "Não foi possível guardar o limite semanal"
     },
     "activity": {
-        "section_totals": "Tempo de jogo",
         "account_all": "Todas as contas",
         "account_default": "Conta mostrada primeiro",
         "account_last": "A última vista",
@@ -600,7 +598,6 @@
         "dns_note": "Nesta consola, o redirecionamento DNS do Atmosphère (atmosphere/hosts) bloqueia o servidor de hora da Nintendo: o relógio de rede não se acerta sozinho."
     },
     "pairing": {
-        "section": "Aplicação Nintendo Controlo Parental",
         "tile": "App Controlo Parental",
         "active": "Vinculada a um telemóvel",
         "updated": "Última sincronização",
@@ -1325,7 +1322,7 @@
         "notices_reminders": "Avisos: cópias, segundo sistema da consola, jogos bloqueados"
     },
     "backup": {
-        "saved": "Cópia de segurança criada: {}",
+        "saved": "Cópia de segurança criada",
         "save_err": "Não foi possível criar a cópia de segurança",
         "unreadable_console": "não foi possível ler as definições",
         "none": "Ainda não há cópias de segurança no cartão SD.",
@@ -1469,7 +1466,7 @@
     "history": {
         "title": "Histórico de alterações",
         "none": "O histórico está vazio. Todas as alterações que o PlayGuard faz na consola (limites, nível de restrição, PIN, desbloqueios…) aparecem aqui.",
-        "note": "As {} alterações mais recentes, guardadas no cartão SD em {}. A numa alteração mostra-a e, quando possível, repõe o valor anterior.",
+        "note": "As {} alterações mais recentes. A numa alteração mostra-a e, quando possível, repõe o valor anterior.",
         "custom_value": "idade {}, publicações restritas: {}, comunicação restrita: {}",
         "title_change": "{}: {} → {}",
         "title_day_change": "{} ({}): {} → {}",
@@ -1678,6 +1675,7 @@
         "state_incomplete": "Incompleto: {}",
         "problem_host": "falta o endereço do broker",
         "problem_user": "falta o nome de utilizador",
+        "problem_console": "falta o identificador da consola",
         "status_counts": "Publicados: {}. Ordens: {}, recusadas: {}. Em espera: {}.",
         "status_last": "Última ordem: {}",
         "status_error": "Último erro: {}",
@@ -2018,10 +2016,10 @@
             "card_total": "hoje · {} no total",
             "empty_note": "Os jogos jogados nesta consola aparecem aqui, conta a conta.",
             "see_all": "Ver desde sempre",
-            "trend_up": "+{}/dia vs semana anterior",
-            "trend_down": "-{}/dia vs semana anterior",
+            "trend_up": "{} a mais por dia que na semana anterior",
+            "trend_down": "{} a menos por dia que na semana anterior",
             "trend_same": "como na semana anterior",
-            "grew": "+{} vs semana anterior"
+            "grew": "{} a mais que na semana anterior"
         },
         "restrictions": {
             "choose": "Escolher este nível",

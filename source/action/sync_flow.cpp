@@ -975,22 +975,6 @@ std::string report_section()
             tail += "  " + privacy::hide(without_broker(lines[i], c.host)) + "\n";
         if (!tail.empty()) tail = "agent's log : its last lines, oldest first\n" + tail;
     }
-    // The agent's watchdog keeps its lines on the SD card too: a console
-    // restarted to free the link has lost the log above.
-    std::string kept;
-    if (paths::read_file(sync_files::system_dir() + "/agent_watchdog.log", kept)) {
-        std::vector<std::string> stops;
-        for (size_t at = 0; at < kept.size();) {
-            size_t end = kept.find('\n', at);
-            if (end == std::string::npos) end = kept.size();
-            if (end > at) stops.push_back(kept.substr(at, end - at));
-            at = end + 1;
-        }
-        if (!stops.empty()) tail += "agent stops : its watchdog's last lines (SD card), oldest first\n";
-        for (size_t i = stops.size() > WATCHDOG_REPORT_LINES ? stops.size() - WATCHDOG_REPORT_LINES : 0;
-             i < stops.size(); i++)
-            tail += "  " + stops[i] + "\n";
-    }
     if (!st.running) return out + "session     : not running\n" + tail;
     const SyncStatus& l = st.link;
     out += std::format("session     : {} mqtt={} connects={} publishes={} orders={} rejected={} dropped={} pending={}\n",
@@ -1001,6 +985,26 @@ std::string report_section()
     if (l.error[0]) out += std::format("last error  : {}\n", without_broker(l.error, c.host));
     if (l.last_result[0]) out += std::format("last order  : {}\n", l.last_result);
     return out + tail;
+}
+
+// The agent's watchdog keeps its lines on the SD card too: a console
+// restarted to free the link has lost the agent's own log.
+std::string report_watchdog()
+{
+    std::string kept;
+    if (!sync_files::exists() || !paths::read_file(sync_files::system_dir() + "/agent_watchdog.log", kept)) return "";
+    std::vector<std::string> stops;
+    for (size_t at = 0; at < kept.size();) {
+        size_t end = kept.find('\n', at);
+        if (end == std::string::npos) end = kept.size();
+        if (end > at) stops.push_back(kept.substr(at, end - at));
+        at = end + 1;
+    }
+    if (stops.empty()) return "";
+    std::string out = "agent stops : its watchdog's last lines (SD card), oldest first\n";
+    for (size_t i = stops.size() > WATCHDOG_REPORT_LINES ? stops.size() - WATCHDOG_REPORT_LINES : 0; i < stops.size(); i++)
+        out += "  " + stops[i] + "\n";
+    return out;
 }
 
 }   // namespace sync_flow

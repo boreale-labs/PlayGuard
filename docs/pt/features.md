@@ -311,8 +311,8 @@ Tempo por jogo **hoje**, nos **últimos 7 dias** e **no total**, a partir do pr�
 ### No topo
 
 - As contas em botões, o período e *Exportar*.
-- Hoje, os últimos 7 dias e desde sempre em números. Por baixo dos últimos 7 dias, a comparação, por dia, com os 7 anteriores: ▲ *+20 min/dia vs semana anterior* a âmbar, ▼ menos a verde-azulado, *como na semana anterior* com uma diferença de até 5 minutos.
-- Os quatro jogos mais jogados em cartões (Ⓐ abre um); nos últimos 7 dias, aquele cujo tempo mais aumentou em relação à semana anterior diz em quanto, a partir de meia hora (▲ *+2 h vs semana anterior*).
+- Hoje, os últimos 7 dias e desde sempre em números. Por baixo dos últimos 7 dias, a comparação, por dia, com os 7 anteriores: ▲ *20 min a mais por dia que na semana anterior* a âmbar, ▼ menos a verde-azulado, *como na semana anterior* com uma diferença de até 5 minutos.
+- Os quatro jogos mais jogados em cartões (Ⓐ abre um); nos últimos 7 dias, aquele cujo tempo mais aumentou em relação à semana anterior diz em quanto, a partir de meia hora (▲ *2 h a mais que na semana anterior*).
 - Nada jogado no período: um cartão di-lo, com *Ver desde sempre* quando há alguma coisa para ver.
 
 ### Gráficos e resumo
@@ -589,7 +589,7 @@ A secção *Homebrews* do separador *Boréale* lista os homebrews da família Bo
 Em *Ajuda*: *Ajuda e diagnóstico ›*, um ecrã próprio (e *Programador ›* no modo de programador):
 
 - **Para começar**: *Primeiros passos* e *Enviar um relatório…* (com o que faz por baixo deles).
-- **Primeiros passos** abre de novo o guia (com um passo *Desvincular a aplicação móvel* enquanto está associada, um passo *Reativar o alarme "Tempo esgotado"* enquanto está desativado, um passo *Proteger o PlayGuard* depois de definido um PIN — a escolha *Proteger o PlayGuard com o PIN* —, e um interruptor para deixar de aparecer ao arrancar). Por baixo de *Fechar*, *Apoiar o PlayGuard* mostra os códigos QR de apoio.
+- **Primeiros passos** abre de novo o guia (com um passo *Desvincular a aplicação móvel* enquanto está associada, um passo *Reativar o alarme "Tempo esgotado"* enquanto está desativado, um passo *Proteger o PlayGuard* depois de definido um PIN — a escolha *Proteger o PlayGuard com o PIN* —, e um interruptor para deixar de aparecer ao arrancar).
 - **Diagnóstico**: **Exportar relatório de diagnóstico**, ou **enviá-lo online** (*Enviar um relatório…*; veja [Comunicar um erro](troubleshooting.md#comunicar-um-erro)), e a *Conta GitHub* com que é enviado (mostrada depois de iniciar sessão; terminar a sessão retira-a da consola).
 
 ### Programador

@@ -151,7 +151,6 @@
         "open": "入门",
         "headline": "只需三步即可保护主机。在步骤上按A即可执行。",
         "all_done": "设置完毕：主机已受保护。可随时从“帮助与关于 › 帮助与诊断”返回此处。",
-        "section_steps": "步骤",
         "step_pin": "1. 设置家长控制PIN",
         "step_limit": "2. 选择每天的游戏时间限制",
         "step_clock": "3. 检查网络时钟",
@@ -317,7 +316,6 @@
         "save_err": "无法保存每周限制"
     },
     "activity": {
-        "section_totals": "游戏时间",
         "account_all": "所有用户",
         "account_default": "首先显示的账户",
         "account_last": "上次查看的账户",
@@ -600,7 +598,6 @@
         "dns_note": "在这台主机上，Atmosphère 的 DNS 重定向（atmosphere/hosts）拦截了任天堂的时间服务器：网络时钟无法自行校准。"
     },
     "pairing": {
-        "section": "Nintendo「家长控制」应用",
         "tile": "家长控制应用",
         "active": "已关联手机",
         "updated": "上次同步",
@@ -1325,7 +1322,7 @@
         "notices_reminders": "提醒：备份、主机的第二个系统、阻止游戏"
     },
     "backup": {
-        "saved": "已备份设置：{}",
+        "saved": "已备份设置",
         "save_err": "无法备份设置",
         "unreadable_console": "无法读取设置",
         "none": "SD卡上尚无备份。",
@@ -1469,7 +1466,7 @@
     "history": {
         "title": "更改历史",
         "none": "尚无记录。PlayGuard对主机进行的每项更改（限制、限制等级、PIN、解除…）都会列在这里。",
-        "note": "最近{}条更改，保存在SD卡的{}中。在更改上按A可查看详情，并在可能时恢复之前的值。",
+        "note": "最近{}条更改。在更改上按A可查看详情，并在可能时恢复之前的值。",
         "custom_value": "年龄：{}，限制发布：{}，限制交流：{}",
         "title_change": "{}：{} → {}",
         "title_day_change": "{}（{}）：{} → {}",
@@ -1678,6 +1675,7 @@
         "state_incomplete": "不完整：{}",
         "problem_host": "缺少 broker 的地址",
         "problem_user": "缺少用户名",
+        "problem_console": "缺少主机的标识",
         "status_counts": "已发布：{}。指令：{}，被拒绝：{}。等待中：{}。",
         "status_last": "最近的指令：{}",
         "status_error": "最近的错误：{}",
@@ -2018,10 +2016,10 @@
             "card_total": "今天 · 共 {}",
             "empty_note": "在这台主机上玩过的游戏会按账号显示在这里。",
             "see_all": "查看累计",
-            "trend_up": "比上周每天 +{}",
-            "trend_down": "比上周每天 -{}",
+            "trend_up": "每天比上周多{}",
+            "trend_down": "每天比上周少{}",
             "trend_same": "与上周相当",
-            "grew": "比上周 +{}"
+            "grew": "比上周多{}"
         },
         "restrictions": {
             "choose": "选择此级别",

@@ -40,10 +40,12 @@ PlayDaysView::PlayDaysView()
         col->setAlignItems(aurore::AlignItems::CENTER);
         col->setJustifyContent(aurore::JustifyContent::FLEX_END);
         col->setGrow(1.0f);
+        col->setWidth(0);   // seven equal parts, whatever the words
 
         c.value = new aurore::Label();
         c.value->setFontSize(LABEL_FONT);
         c.value->setHorizontalAlign(aurore::HorizontalAlign::CENTER);
+        c.value->setSingleLine(true);
         c.value->setMarginBottom(8);   // clear of a limit line at the top of the lane
         // A fixed lane: the bar grows from its bottom, the limit line is
         // placed in it by height, whatever the bar.
@@ -68,6 +70,7 @@ PlayDaysView::PlayDaysView()
         c.day = new aurore::Label();
         c.day->setFontSize(LABEL_FONT);
         c.day->setHorizontalAlign(aurore::HorizontalAlign::CENTER);
+        c.day->setSingleLine(true);
         c.day->setMarginTop(6);
         c.mark = new aurore::Rectangle();
         c.mark->setThemeColor("color", "cadran/text2");
