@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "從HOME圖示啟動（轉發器）"},
   "background": {"label": "PlayGuard 在背景"},
   "hbloader": {"label": "能把更新交給商店的載入器"},
-  "forwarders": {"label": "已建立的轉發器（主機 › 轉發器）"},
+  "forwarders": {"label": "已建立的轉發器（保護 › 受保護的自製軟體）"},
   "docked": {"label": "插在底座上（電視）"},
   "battery": {"label": "電池供電（未接充電器）"},
   "boot_choice": {"label": "啟動時對「上一個版本？」的回答", "options": {"": "B", "a": "A"}},

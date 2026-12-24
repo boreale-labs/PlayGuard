@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "Started from its HOME icon (forwarder)"},
   "background": {"label": "PlayGuard out of focus"},
   "hbloader": {"label": "A loader that can hand an update to a store"},
-  "forwarders": {"label": "Forwarders already made (Console › Forwarders)"},
+  "forwarders": {"label": "Forwarders already made (Protection › Protected homebrew)"},
   "docked": {"label": "On the dock (on the TV)"},
   "battery": {"label": "On the battery (no charger)"},
   "boot_choice": {"label": "Answer to \"previous build?\" at start-up", "options": {"": "B", "a": "A"}},

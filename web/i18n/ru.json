@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "Запущен значком в HOME (forwarder)"},
   "background": {"label": "PlayGuard в фоне"},
   "hbloader": {"label": "Загрузчик, который может передать обновление магазину"},
-  "forwarders": {"label": "Уже созданные форвардеры (Консоль › Форвардеры)"},
+  "forwarders": {"label": "Уже созданные форвардеры (Защита › Защищённые homebrew)"},
   "docked": {"label": "В док-станции (на ТВ)"},
   "battery": {"label": "От батареи (без зарядки)"},
   "boot_choice": {"label": "Ответ на «предыдущая сборка?» при запуске", "options": {"": "B", "a": "A"}},

@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "HOMEのアイコンから起動（フォワーダー）"},
   "background": {"label": "PlayGuard がバックグラウンド"},
   "hbloader": {"label": "更新をストアに引き継げるローダー"},
-  "forwarders": {"label": "作成済みのフォワーダー（本体 › フォワーダー）"},
+  "forwarders": {"label": "作成済みのフォワーダー（保護 › 保護したHomebrew）"},
   "docked": {"label": "ドックに挿している（テレビ）"},
   "battery": {"label": "バッテリーで動作（充電器なし）"},
   "boot_choice": {"label": "起動時の「前のビルド？」への回答", "options": {"": "B", "a": "A"}},

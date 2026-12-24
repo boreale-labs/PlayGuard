@@ -1,11 +1,11 @@
 // RestrictionsTab — the restriction levels side by side as tiles, each with
 // its age limit, whether social media posting and communication are
 // restricted and how many installed games it blocks, the one in force in
-// teal (A on another asks to set it, saying what it restricts). Under them,
-// Custom's settings (editable while it is in force), VR mode, the rating
-// organisation, the free communication exceptions and how many installed
-// games the level blocks by their age rating (the last game check's,
-// action/rating_flow), A listing them. Same settings as System Settings.
+// teal (A on another asks to set it, saying what it restricts). Under them, a
+// line to Custom's settings while it is in force (activity/protection_screens),
+// how many installed games the level blocks by their age rating (the last game
+// check's, action/rating_flow), A listing them, the rating organisation and VR
+// mode. Same settings as System Settings.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -55,29 +55,20 @@ class RestrictionsTab : public TabBase
     cadran::List list;
     std::vector<Tile> tiles;
     PctlStatus st = {};   // what the last refresh read
-    // Custom's settings, which the lines under the tiles show while it is in force.
-    PctlCustomSettings shown = {};
     int age_now = -1;     // the age the level in force restricts to (0 none), -1 unknown
 
     Tile make_tile(uint32_t level, bool last);
     // Asks to set this restriction level (0 none … 4 custom), saying what a
     // preset restricts, then sets it.
     void choose_level(int level);
-    // `loosens`: what the change allows; asked first when not empty (B or
-    // Cancel puts the switch back). Tightening applies at once.
-    void write_custom(const PctlCustomSettings& s, const std::string& loosens = "");
-    // Writes them (1036 applies only while the level is Custom).
-    void apply_custom(const PctlCustomSettings& s);
+    // Custom's settings, on their own screen.
+    void open_custom();
     // "Restrict software by age rating: Up to 12 years (PEGI)" and the two others.
     std::string settings_text(const PctlCustomSettings& s) const;
     void show_tiles(bool custom);
 
-    AURORE_BIND(aurore::Header,      custom_header, "rs_custom_header");
-    AURORE_BIND(aurore::DetailCell,  age,           "rs_age");
-    AURORE_BIND(aurore::BooleanCell, sns,           "rs_sns");
-    AURORE_BIND(aurore::BooleanCell, comm,          "rs_comm");
+    AURORE_BIND(aurore::DetailCell,  custom_cell,   "rs_custom");
     AURORE_BIND(aurore::BooleanCell, vr,            "rs_vr");
     AURORE_BIND(aurore::DetailCell,  org,           "rs_org");
     AURORE_BIND(aurore::DetailCell,  blocked,       "rs_blocked");
-    AURORE_BIND(aurore::Label,       note,          "rs_note");
 };

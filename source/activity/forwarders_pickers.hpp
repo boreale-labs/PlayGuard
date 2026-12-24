@@ -1,5 +1,5 @@
-// forwarders_pickers — Console › Forwarders' pickers of a protected
-// forwarder's rules (ForwardersActivity): its free hours or the hours it
+// forwarders_pickers — Protection › Protected homebrew's pickers of a protected
+// forwarder's rules (ForwardersActivity, ProtectionScreen): its free hours or the hours it
 // never opens, a span of them, the pause after refused PINs. Each picker
 // stops once `alive` (the screen's) has expired.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).

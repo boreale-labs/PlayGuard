@@ -191,16 +191,35 @@ def walk_timer():
     press("Up")
 
 
-def walk_ages():
-    """Protection's first tile, the age restrictions on a screen of their own; from
-    Today on the rail, and back to it."""
+def walk_protection():
+    """Protection's screens, a homebrew protected: the PIN and its picker, the
+    age restrictions and Custom's settings, the protected homebrew and their
+    rules, Advanced; from Today on the rail, and back to it."""
+    def screen(then=()):
+        press("Return")
+        time.sleep(TAB_WAIT_S)
+        for name in then:
+            press(name)
+            time.sleep(TAB_WAIT_S)
+        press("Escape")
     for _ in range(3):
         press("Down")
     press("Right")                      # PIN, to do
-    press("Left")
+    screen()
+    press("Up")
+    # Age restrictions: Custom, the last tile, chosen: its settings come up by themselves.
+    screen(["Right", "Right", "Right", "Return", "Right", "Return", "Escape"])
+    for _ in range(3):                  # the PIN, Block all games, Protected homebrew
+        press("Down")
     press("Return")
     time.sleep(TAB_WAIT_S)
+    for _ in range(12):                 # its last line, the rules
+        press("Down")
+    screen()
     press("Escape")
+    for _ in range(5):                  # the last line, Advanced
+        press("Down")
+    screen()
     press("Left")
     for _ in range(3):
         press("Up")
@@ -288,6 +307,7 @@ def run(out, lang, size, look=None):
                # The unlock Stop for today needs fails: its failure dialog.
                PLAYGUARD_SIM_FAIL="unlock",
                PLAYGUARD_SIM_NTP="offline",
+               PLAYGUARD_SIM_FORWARDERS="1",   # homebrews to protect: their rules
                # No daily update check: it would ask GitHub's real API, which answers 403
                # once a runner has used its 60 unauthenticated requests per hour. Whatever
                # still asks (the Later > Check button) finds nothing, offline.
@@ -325,7 +345,7 @@ def run(out, lang, size, look=None):
         else:
             walk_prefs()
             walk_timer()
-            walk_ages()
+            walk_protection()
             walk_connections()
             walk_tabs(lang, size, log)
     finally:
@@ -345,6 +365,9 @@ def run(out, lang, size, look=None):
                 sys.exit(f"{lang} {size}: Preferences' screen '{screen}' was not opened (see {data}/logs)")
         if "protection: age restrictions opened" not in journal:
             sys.exit(f"{lang} {size}: the age restrictions were not opened (see {data}/logs)")
+        for screen in ("advanced", "custom level", "homebrew rules"):
+            if f"protection: screen '{screen}' opened" not in journal:
+                sys.exit(f"{lang} {size}: Protection's screen '{screen}' was not opened (see {data}/logs)")
         for screen in ("link", "published", "orders", "advanced"):
             if f"Home Assistant: screen '{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Home Assistant's screen '{screen}' was not opened (see {data}/logs)")

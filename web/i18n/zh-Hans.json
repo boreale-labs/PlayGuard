@@ -124,7 +124,7 @@
   "from_forwarder": {"label": "从HOME图标启动（转发器）"},
   "background": {"label": "PlayGuard 在后台"},
   "hbloader": {"label": "能把更新交给商店的加载器"},
-  "forwarders": {"label": "已创建的转发器（主机 › 转发器）"},
+  "forwarders": {"label": "已创建的转发器（保护 › 受保护的自制软件）"},
   "docked": {"label": "插在底座上（电视）"},
   "battery": {"label": "电池供电（未接充电器）"},
   "boot_choice": {"label": "启动时对“上一个版本？”的回答", "options": {"": "B", "a": "A"}},

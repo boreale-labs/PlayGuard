@@ -31,7 +31,7 @@ const std::vector<Section>& moved()
         { ui::tab::play_timer, "playguard/tabs/play_timer",
           { { "playguard/play_timer/perday/title", 2 }, { "playguard/play_timer/section_advanced", 2 }, { "playguard/tabs/clock", 1 } } },
         { ui::tab::protection, "playguard/tabs/protection",
-          { { "playguard/restrictions/title", 2 }, { "playguard/security/pin", 2 }, { "playguard/console_lock/title", 2 }, { "playguard/forwarders/open", 2 } } },
+          { { "playguard/restrictions/title", 2 }, { "playguard/security/pin", 2 }, { "playguard/console_lock/title", 2 }, { "playguard/forwarders/title", 2 } } },
         { ui::tab::connections, "playguard/tabs/connections",
           { { "playguard/sync/title", 2 }, { "playguard/server/title", 2 }, { "kit/component/title", 2 } } },
         { ui::tab::backups, "playguard/tabs/backups",

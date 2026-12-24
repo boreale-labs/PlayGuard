@@ -31,5 +31,4 @@ class PinActivity : public aurore::Activity
     AURORE_BIND(aurore::DetailCell,  lock_cell, "pn_lock");
     AURORE_BIND(aurore::BooleanCell, ask_again, "pn_ask_again");
     AURORE_BIND(aurore::BooleanCell, pauses,    "pn_pauses");
-    AURORE_BIND(aurore::Label,       lock_note, "pn_lock_note");
 };

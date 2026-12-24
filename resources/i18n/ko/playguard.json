@@ -493,19 +493,16 @@
             "4": "청소년"
         },
         "confirm_level": "제한 레벨을 \"{}\"(으)로 변경하시겠습니까?",
-        "custom_hint": "그런 다음 아래에서 각 제한을 선택하세요.",
+        "custom_hint": "이어서 전용 설정이 열립니다.",
         "section_custom": "사용자 설정",
         "age": "연령 등급으로 소프트웨어 제한",
         "age_none": "제한 없음",
         "age_value": "{}세까지",
         "sns": "SNS 게시 제한",
         "comm": "다른 사람과의 커뮤니케이션 제한",
-        "section_other": "기타",
-        "section_rating": "등급 분류",
         "vr": "VR 모드 제한",
         "org": "등급 분류 기관",
         "confirm_org": "{} 연령 등급을 사용하시겠습니까? 제한 레벨의 연령 제한은 이 기관의 등급에 따라 적용됩니다.",
-        "note": "설정 › 자녀 보호 기능과 같은 설정입니다.",
         "saved": "제한을 저장했습니다.",
         "save_err": "제한을 저장할 수 없습니다",
         "none_body": "아무것도 제한되지 않습니다. 모든 연령 등급의 소프트웨어를 플레이할 수 있고, SNS 게시와 다른 사람과의 커뮤니케이션도 허용됩니다. 하루 플레이 시간 제한은 그대로 적용됩니다.",
@@ -619,9 +616,7 @@
         "dns_note": "Atmosphère의 DNS 리디렉션(atmosphere/hosts)이 닌텐도 자녀 보호 서버를 다른 곳으로 돌리고 있습니다. 스마트폰 앱이 동기화할 수 없으므로 여기에서 변경한 설정을 덮어쓰지 않습니다."
     },
     "security": {
-        "section_status": "상태",
         "pin": "PIN",
-        "section_actions": "작업",
         "set_pin": "PIN 설정 또는 변경",
         "show_pin": "PIN 표시…",
         "show_pin_body": "PIN을 화면에 표시하시겠습니까?\n\n화면을 보는 누구나 읽을 수 있으니 아이가 보고 있지 않은지 확인하세요.",
@@ -634,7 +629,6 @@
         "unlocked": "자녀 보호 기능을 일시 해제했습니다.",
         "unlock_err": "해제할 수 없습니다",
         "banner_action": "다시 켜기",
-        "section_danger": "위험한 작업",
         "delete": "자녀 보호 기능 모두 삭제…",
         "delete_body": "자녀 보호 기능을 모두 삭제하시겠습니까?\n\nPIN, 모든 제한, 플레이 시간 제한이 지워집니다. 되돌릴 수 없지만, 먼저 설정 백업(PIN 제외)을 SD 카드에 저장합니다: 백업 › 백업 복원.",
         "delete_body2": "마지막 확인: 지금 모두 삭제하시겠습니까?",
@@ -645,7 +639,8 @@
         "pin_ok": "PIN을 변경했습니다.",
         "pin_err": "PIN을 변경할 수 없습니다",
         "show_pin_change_body": "지금 PIN을 변경할까요?\n\n다른 사람이 봤을 수 있습니다.",
-        "show_pin_change_confirm": "변경"
+        "show_pin_change_confirm": "변경",
+        "stays_off": "변경 후에도 해제 상태 유지"
     },
     "session_pause": {
         "relock_failed": "보호자 설정을 다시 잠그지 못했습니다. PlayGuard가 다시 시도합니다."
@@ -657,20 +652,10 @@
             "changes": "변경하기 전",
             "open": "PlayGuard를 열 때"
         },
-        "notes": {
-            "off": "본체를 가진 누구나 여기에서 설정을 변경할 수 있습니다. PIN을 표시할 때는 여전히 PIN을 묻습니다.",
-            "changes": "누구나 볼 수 있지만 변경은 보호자만 할 수 있습니다. 다시 잠글 때는 PIN을 묻지 않습니다.",
-            "open": "PIN을 입력할 때까지 잠금 화면이 표시됩니다. 다시 잠글 때는 PIN을 묻지 않습니다."
-        },
         "no_pin": "먼저 PIN을 설정하세요(PIN 설정 또는 변경).",
         "set": "PIN으로 PlayGuard 보호: {}",
         "ask_again": "5분 후 PIN 다시 요구",
         "pauses": "PlayGuard 사용 중에는 자녀 보호 일시 중지",
-        "again_on": {
-            "changes": "5분이 지나면 다시 요구합니다.",
-            "open": "PlayGuard를 5분 이상 벗어나면 다시 표시됩니다."
-        },
-        "again_off": "한 번 입력하면 PlayGuard를 닫을 때까지 유효합니다.",
         "locked_title": "PlayGuard가 잠겨 있습니다",
         "locked_body": "열려면 자녀 보호 기능 PIN을 입력하세요.",
         "enter": "PIN 입력"
@@ -1027,7 +1012,7 @@
         "pin_confirm": "HOME 메뉴에서 {}을(를) 시작할 때마다 자녀 보호 PIN을 물을까요? PlayGuard가 먼저 본체의 PIN 화면으로 열리므로, 그 .nro는 지금 위치에 두어야 합니다. 홈브루 메뉴에서는 .nro가 여전히 PIN 없이 시작됩니다.",
         "pin_added": "{}이(가) PIN을 묻습니다",
         "pin_removed": "{}이(가) 더 이상 PIN을 묻지 않습니다",
-        "pin_no_pin": "먼저 자녀 보호 PIN을 설정하세요(보호 › PIN 설정 또는 변경). PIN이 없으면 물을 것이 없습니다.",
+        "pin_no_pin": "먼저 자녀 보호 PIN을 설정하세요(보호 › PIN). PIN이 없으면 물을 것이 없습니다.",
         "reinstall_all": "모두 다시 설치",
         "reinstall_all_confirm": "PlayGuard가 만든 포워더 {}개를 다시 설치할까요? 각각 .nro의 현재 아이콘과 버전, 이 PlayGuard의 PIN 게이트를 받으며, HOME 메뉴에서 삭제된 것도 돌아옵니다.",
         "reinstalled_n": "포워더 {}개를 다시 설치했습니다",
@@ -1210,14 +1195,16 @@
         "refresh": "이 로더로 포워더 다시 만들기",
         "refresh_confirm": "이 버전으로 이 포워더들을 다시 만들까요? {}: 다시 만들면 이 버전의 로더로 Homebrew를 실행하고, 보호된 포워더에는 새 배지가 붙으며, 이름, 아이콘, PIN 규칙은 그대로 유지됩니다.",
         "refresh_title": "이전 로더로 만든 포워더",
-        "refresh_detail": "{}: 이전 PlayGuard로 만들어졌습니다. 다시 만들면 이 빌드의 로더로 Homebrew를 실행합니다."
+        "refresh_detail": "{}: 이전 PlayGuard로 만들어졌습니다. 다시 만들면 이 빌드의 로더로 Homebrew를 실행합니다.",
+        "title": "보호된 Homebrew",
+        "rules": "규칙"
     },
     "hbmenu": {
         "section": "Homebrew 메뉴",
         "cell": "Homebrew 메뉴 잠그기",
         "state_locked": "잠김",
         "state_open": "열림",
-        "need_pin": "본체의 자녀 보호 PIN (보호 › PIN 설정 또는 변경)",
+        "need_pin": "본체의 자녀 보호 PIN (보호 › PIN)",
         "need_patches": "포워더에 필요한 서명 패치 (sys-patch: 본체 › 게임 패치 참고)",
         "need_self": "HOME 메뉴에 있는 PlayGuard의 포워더 (위)",
         "need_menu": "PIN으로 보호한 sphaira 또는 hbmenu 포워더 (다른 Homebrew → PIN으로 보호)",
@@ -1235,9 +1222,9 @@
         "lifted_rescue": "RESCUE 파일의 요청대로 복구 sysmodule이 잠금을 해제했습니다. 끝나면 다시 잠그세요.",
         "lift_failed": "시작할 때 Homebrew 메뉴의 잠금을 해제할 수 없었습니다",
         "lift_failed_detail": "복구 sysmodule이 잠금을 해제하려 했지만 override_config.ini를 쓸 수 없었습니다. 아직 잠겨 있을 수 있습니다. 여기나 컴퓨터에서 해제하세요.",
-        "open": "포워더",
+        "open": "보호된 Homebrew",
         "gone": "포워더가 HOME 메뉴에서 사라졌습니다",
-        "gone_detail": "PlayGuard 밖에서 삭제됨(설정 › 데이터 관리): {}. 포워더에서 다시 설치하거나 잊으세요.",
+        "gone_detail": "PlayGuard 밖에서 삭제됨(설정 › 데이터 관리): {}. \"보호된 Homebrew\"에서 다시 설치하거나 잊으세요.",
         "route": "Homebrew 메뉴가 잠겨 있지만 돌아갈 길이 빠져 있습니다",
         "route_detail": "이대로라면 PlayGuard와 Homebrew에 닿지 못할 수 있습니다:",
         "sd_writers": "이 Homebrew들은 SD 카드에 쓰며 보호되어 있지 않습니다: {}. HOME 메뉴에서 시작하면 잠금 파일을 바꿀 수 있습니다.",
@@ -1245,7 +1232,7 @@
         "protect_then_lock": "모두 보호한 뒤 잠그기",
         "lock_anyway": "보호하지 않고 잠그기",
         "removed": "Homebrew 메뉴 잠금이 제거되었습니다",
-        "removed_detail": "override_config.ini에 잠금이 없습니다: PlayGuard 밖(컴퓨터나 Homebrew)에서 제거되었습니다. 포워더에서 다시 잠그세요.",
+        "removed_detail": "override_config.ini에 잠금이 없습니다: PlayGuard 밖(컴퓨터나 Homebrew)에서 제거되었습니다. \"보호된 Homebrew\"에서 다시 잠그세요.",
         "check": "Homebrew 메뉴 확인",
         "check_not_locked": "Homebrew 메뉴가 잠겨 있지 않습니다: 앨범과 R을 누른 채 시작한 게임이 PIN 없이 엽니다. 잠그기에서 남은 단계를 볼 수 있습니다.",
         "check_file": "{}: {}",
@@ -1316,7 +1303,9 @@
         "verify_how": "PlayGuard를 나가 HOME 메뉴의 {} 아이콘으로 시작하고 PIN을 입력하세요. 메뉴가 열리면 PlayGuard가 이 돌아오는 길이 작동함을 알게 됩니다. 그런 다음 여기로 돌아오세요.",
         "summary_doors": "PIN 없이 열림: {}",
         "rescue_written": "{}에 작성",
-        "rescue_print": "인쇄용: SD 카드의 {}"
+        "rescue_print": "인쇄용: SD 카드의 {}",
+        "menu_locked": "메뉴 잠김",
+        "menu_open": "메뉴 열림"
     },
     "about": {
         "changelog_full": "전체 변경 사항",
@@ -1362,7 +1351,7 @@
         "fw_missing": "{}개 없음",
         "fw_put_back": "되돌리기",
         "forwarders_lock_title": "Homebrew 메뉴가 잠겨 있었습니다",
-        "forwarders_lock": "이 백업을 만들 때 잠겨 있었습니다. 보호 › 포워더에서 다시 잠그세요: 먼저 확인이 진행됩니다."
+        "forwarders_lock": "이 백업을 만들 때 잠겨 있었습니다. 보호 › 보호된 Homebrew에서 다시 잠그세요: 먼저 확인이 진행됩니다."
     },
     "full_backup": {
         "section": "전체 백업",
@@ -2039,7 +2028,7 @@
         },
         "restrictions": {
             "choose": "이 단계 선택",
-            "custom": "각 설정은 아래에서 선택",
+            "custom": "설정을 직접 선택",
             "up_to": "{}까지의 소프트웨어",
             "any_age": "모든 연령의 소프트웨어",
             "sns": "SNS",
@@ -2335,6 +2324,37 @@
         },
         "server_sharing": {
             "what": "이 본체가 서버에 알리는 내용을 직접 선택합니다. PIN은 동의할 때만 필요하며 중지할 때는 필요 없습니다."
+        },
+        "restrictions": {
+            "what": "아이가 PIN 없이 열고 할 수 있는 것을 정합니다. 나이에 맞춰 준비된 단계이거나, 설정을 하나씩 고르는 사용자 설정입니다. 등급 분류 기관과 VR 모드도 여기에 있습니다.",
+            "limits": "설정 › 자녀 보호 기능과 같은 설정입니다."
+        },
+        "pin": {
+            "what": "제한된 게임을 시작하거나 제한 시간을 넘겨 플레이할 때 본체가 묻는 번호입니다. 여기에서 설정, 변경, 표시하고 PlayGuard에서도 물을지 선택합니다."
+        },
+        "protect_app": {
+            "what": "PlayGuard의 설정을 바꿀 수 있는 사람을 정합니다. 누구나(안 함), 보호자만(변경하기 전), 또는 PIN 없이는 들어올 수 없음(PlayGuard를 열 때). 자녀 보호 기능을 다시 켤 때는 묻지 않습니다."
+        },
+        "pin_ask_again": {
+            "what": "켜면 입력 후 5분, 또는 PlayGuard를 5분 떠난 뒤에 PIN을 다시 묻습니다. 끄면 한 번 입력한 PIN이 PlayGuard를 닫을 때까지 유효합니다."
+        },
+        "sns": {
+            "what": "게임에서 PIN 없이 SNS에 스크린샷이나 메시지를 게시할 수 없게 됩니다."
+        },
+        "unlock": {
+            "what": "다시 켜거나 본체를 재시작할 때까지 모든 제한과 플레이 시간 제한을 해제합니다."
+        },
+        "delete_all": {
+            "what": "본체에서 PIN, 모든 제한, 플레이 시간 제한을 지웁니다. PIN을 제외한 설정은 먼저 SD 카드에 저장됩니다."
+        },
+        "phone_app": {
+            "what": "Nintendo 자녀 보호 기능 앱이 이 본체와 연결되어 있습니다. 다음 동기화 때 PlayGuard에서 한 설정을 덮어쓸 수 있습니다. 오프라인에서도 여기에서 연결을 해제할 수 있습니다."
+        },
+        "week_tries": {
+            "what": "보호된 각 Homebrew가 지난 7일 동안 열리거나 거부되거나 닫혀 있던 횟수와 PIN이 거부된 시각입니다."
+        },
+        "custom_level": {
+            "what": "연령 제한, SNS 게시, 커뮤니케이션을 하나씩 설정합니다. 단계가 사용자 설정일 때만 적용됩니다."
         }
     },
     "sections": {

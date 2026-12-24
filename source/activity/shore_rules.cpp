@@ -10,6 +10,7 @@
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
 #include "action/week_edit.hpp"
+#include "activity/pin_activity.hpp"
 #include "activity/profiles_activity.hpp"
 #include "activity/shore_parts.hpp"
 #include "activity/tab_screen_activity.hpp"
@@ -227,7 +228,7 @@ void Place::make_tiles()
     this->tiles->addView(this->bed);
     this->tiles->addView(this->time_up);
     this->age = new Tile("age", "shield", []() { RestrictionsTab::open_screen(); });
-    this->pin = new Tile("pin", "lock", []() { ui::open_tab(ui::tab::protection); });
+    this->pin = new Tile("pin", "lock", []() { aurore::Application::pushActivity(new PinActivity()); });
     this->tiles->addView(this->age);
     this->tiles->addView(this->pin);
 

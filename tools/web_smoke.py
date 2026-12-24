@@ -281,13 +281,13 @@ def limit_reached(new_page):
         print("ok   limit_reached")
 
 
-# Protection › Forwarders in use (PLAYGUARD_SIM_FORWARDERS): the card, the
+# Protection › Protected homebrew in use (PLAYGUARD_SIM_FORWARDERS): the card, the
 # groups and badges, then the steps to the lock.
 @scenario
 def forwarders(new_page):
     page = new_page()
     if open_page(page, FIXED + "&forwarders=1&tab=protection", "forwarders"):
-        steps(page, "right.down*5.a")   # Age restrictions, then down to Forwarders, after the homebrew menu's lock
+        steps(page, "right.up*2.down*3.a")   # Age restrictions, PIN, Block all games, Protected homebrew
         shot(page, "forwarders")
         print("ok   forwarders")
 

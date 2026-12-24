@@ -48,7 +48,7 @@ Assistant is the easy path.
    characters, never the serial number), and **Connection** (back on *Home
    Assistant*) reads *Online* within a few seconds.
 
-Changing any of these asks for the PIN when *Protection › Protect PlayGuard with the PIN* is
+Changing any of these asks for the PIN when *Protection › PIN › Protect PlayGuard with the PIN* is
 set to *Before a change*: the link can change the console.
 
 ## Keep the link up when PlayGuard is closed
@@ -209,7 +209,7 @@ limits, bedtime or extra time. With it, an order goes exactly like a change
 made on the console: when the timer counts down, PlayGuard unlocks parental
 controls for a moment with the stored PIN, writes, and locks again.
 
-With *Protection › Pause parental controls while I'm in PlayGuard* on, parental
+With *Protection › PIN › Pause parental controls while I'm in PlayGuard* on, parental
 controls are paused while you are in PlayGuard: Home Assistant still sees the
 console as it is for the child. *Unlocked* turned on then keeps that unlock
 once PlayGuard is left; *Turn parental controls back on* ends the pause, as on

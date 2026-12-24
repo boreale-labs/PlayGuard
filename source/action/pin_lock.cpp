@@ -188,16 +188,6 @@ std::string mode_text()
     return aurore::getStr(std::string("playguard/pin_lock/modes/") + MODES[rank(config::get().pin_lock)]);
 }
 
-std::string note_text()
-{
-    const int mode = rank(config::get().pin_lock);
-    std::string text = aurore::getStr(std::string("playguard/pin_lock/notes/") + MODES[mode]);
-    if (mode > 0)
-        text += " " + (config::get().pin_ask_again ? aurore::getStr(std::string("playguard/pin_lock/again_on/") + MODES[mode])
-                                                   : "playguard/pin_lock/again_off"_i18n);
-    return text;
-}
-
 void choose(std::function<void()> done)
 {
     std::vector<std::string> labels;

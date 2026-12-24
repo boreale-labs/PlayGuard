@@ -2,9 +2,8 @@
 
 <!-- Restrictions: the levels side by side as tiles, each with what it
      restricts, the one in force in teal (tab/restrictions_tab.cpp adds
-     them to rs_tiles); Custom's settings (editable); the rating
-     organisation (same as System Settings) and the games a level blocks;
-     VR mode. The games allowed to communicate are in the diagnostic report
+     them to rs_tiles); a line to Custom's settings, the games the level
+     blocks, the rating organisation (same as System Settings), VR mode. The games allowed to communicate are in the diagnostic report
      until their list is understood. -->
 
 <aurore:Box
@@ -31,16 +30,10 @@
                 <aurore:Label id="rs_kicker" text="" fontSize="16" textColor="@theme/cadran/text2" marginBottom="10"/>
                 <aurore:Box id="rs_tiles" axis="row" alignItems="stretch"/>
             </aurore:Box>
-            <aurore:Header id="rs_custom_header" title="@i18n/playguard/restrictions/section_custom" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="rs_age" title="@i18n/playguard/restrictions/age"/>
-            <aurore:BooleanCell id="rs_sns"/>
-            <aurore:BooleanCell id="rs_comm"/>
-            <aurore:Header title="@i18n/playguard/restrictions/section_rating" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="rs_org" title="@i18n/playguard/restrictions/org"/>
+            <aurore:DetailCell id="rs_custom" title="@i18n/playguard/restrictions/section_custom"/>
             <aurore:DetailCell id="rs_blocked" title="@i18n/playguard/restrictions/blocked"/>
-            <aurore:Header title="@i18n/playguard/restrictions/section_other" marginTop="24" marginBottom="8"/>
+            <aurore:DetailCell id="rs_org" title="@i18n/playguard/restrictions/org"/>
             <aurore:BooleanCell id="rs_vr"/>
-            <aurore:Label id="rs_note" text="@i18n/playguard/restrictions/note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
 
         </aurore:Box>
 

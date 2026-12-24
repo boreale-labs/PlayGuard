@@ -40,6 +40,7 @@ struct Facts
     bool protects     = true;    // PlayGuard asks for the PIN ("Protect PlayGuard" is not Never)
     bool menu_locked  = false;   // the homebrew menu is locked
     bool pin_homebrew = true;    // a homebrew asks for the PIN
+    bool open_homebrew = true;   // one made here starts without it
     bool no_phone_app = false;   // read, and the phone app is not linked
     bool custom_level = true;    // the restriction level is Custom
     // The link with Home Assistant.
@@ -67,8 +68,8 @@ enum class Setting
     ProtectApp,        // "Protect PlayGuard with the PIN" and its pause of the parental controls
     AskAgain,          // the 5 minutes after which it asks again
     LockMenu,          // the homebrew menu's lock
-    ProtectHomebrew,   // "Protect them all", what the lock's check says
-    HomebrewPin,       // the refused PINs, the opening screen, the week's openings
+    ProtectHomebrew,   // "Protect them all"
+    HomebrewPin,       // the rules: the refused PINs, the opening screen, the week's openings
     PhoneApp,
     // Restrictions
     LevelDetails,      // the age and the two restrictions of the Custom level

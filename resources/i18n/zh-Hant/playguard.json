@@ -493,19 +493,16 @@
             "4": "青少年"
         },
         "confirm_level": "要將限制等級變更為「{}」嗎？",
-        "custom_hint": "接著請在下方逐項選擇限制。",
+        "custom_hint": "接著會開啟它自己的設定。",
         "section_custom": "自訂設定",
         "age": "依年齡分級限制軟體",
         "age_none": "無限制",
         "age_value": "{}歲以下",
         "sns": "限制在社群網站上發文",
         "comm": "限制與他人交流",
-        "section_other": "其他",
-        "section_rating": "年齡分級",
         "vr": "限制VR模式",
         "org": "分級機構",
         "confirm_org": "要使用{}的年齡分級嗎？限制等級的年齡上限將依此機構的分級來判斷。",
-        "note": "這些設定與「系統設定 › 家長監護」相同。",
         "saved": "已儲存限制。",
         "save_err": "無法儲存限制",
         "none_body": "將不再有任何限制：任何年齡分級的軟體都能遊玩，在社群網站上發文及與他人交流也都會被允許。每天的遊玩時間上限仍然有效。",
@@ -619,9 +616,7 @@
         "dns_note": "Atmosphère 的 DNS 重新導向（atmosphere/hosts）將任天堂的家長監護伺服器導向別處：手機應用程式無法同步，因此不會覆蓋在此所做的設定。"
     },
     "security": {
-        "section_status": "狀態",
         "pin": "PIN碼",
-        "section_actions": "操作",
         "set_pin": "設定或變更PIN碼",
         "show_pin": "顯示PIN碼…",
         "show_pin_body": "要在畫面上顯示PIN碼嗎？\n\n任何看著螢幕的人都能看到：請確認孩子沒有在看。",
@@ -634,7 +629,6 @@
         "unlocked": "已暫時解除家長監護。",
         "unlock_err": "無法解除",
         "banner_action": "重新啟用",
-        "section_danger": "危險區域",
         "delete": "刪除所有家長監護設定…",
         "delete_body": "要刪除所有家長監護設定嗎？\n\n這會清除PIN碼、所有限制及遊玩時間上限，且無法復原；但會先在SD卡上備份設定（不含PIN碼）：「備份 › 還原備份…」。",
         "delete_body2": "最後確認：要立即刪除所有設定嗎？",
@@ -645,7 +639,8 @@
         "pin_ok": "已更新PIN碼。",
         "pin_err": "無法更新PIN碼",
         "show_pin_change_body": "現在變更PIN碼嗎？\n\n其他人可能已經看到了。",
-        "show_pin_change_confirm": "變更"
+        "show_pin_change_confirm": "變更",
+        "stays_off": "變更後保持解除"
     },
     "session_pause": {
         "relock_failed": "無法重新鎖定家長監護功能。PlayGuard 會再試一次。"
@@ -657,20 +652,10 @@
             "changes": "變更前",
             "open": "開啟PlayGuard時"
         },
-        "notes": {
-            "off": "任何拿到主機的人都能在此變更設定。顯示 PIN碼 時仍需輸入 PIN碼。",
-            "changes": "任何人都能檢視；只有家長能變更。重新鎖定時不會詢問。",
-            "open": "在輸入PIN碼前顯示鎖定畫面。重新鎖定時不會詢問。"
-        },
         "no_pin": "請先設定PIN碼（「設定或變更PIN碼」）。",
         "set": "用PIN碼保護PlayGuard：{}",
         "ask_again": "5分鐘後再次詢問PIN碼",
         "pauses": "我在PlayGuard中時暫停家長監護",
-        "again_on": {
-            "changes": "5分鐘後會再次詢問。",
-            "open": "離開PlayGuard 5分鐘後會再次顯示。"
-        },
-        "again_off": "輸入一次後，在關閉PlayGuard前都有效。",
         "locked_title": "PlayGuard已鎖定",
         "locked_body": "請輸入家長監護PIN碼以開啟。",
         "enter": "輸入PIN碼"
@@ -1027,7 +1012,7 @@
         "pin_confirm": "每次從HOME選單啟動{}時都詢問家長監護PIN碼嗎？PlayGuard會先開啟主機的PIN碼畫面，因此它的.nro必須留在原位置。從自製軟體選單啟動時，.nro仍然不需要PIN碼。",
         "pin_added": "{}會詢問PIN碼",
         "pin_removed": "{}不再詢問PIN碼",
-        "pin_no_pin": "請先設定家長監護PIN碼（保護 › 設定或變更PIN碼）：沒有PIN碼就無從詢問。",
+        "pin_no_pin": "請先設定家長監護PIN碼（保護 › PIN碼）：沒有PIN碼就無從詢問。",
         "reinstall_all": "全部重新安裝",
         "reinstall_all_confirm": "重新安裝PlayGuard建立的{}個轉發器嗎？每個都會使用其.nro目前的圖示和版本，以及此PlayGuard的PIN碼關卡；從HOME選單刪除的也會回來。",
         "reinstalled_n": "已重新安裝{}個轉發器",
@@ -1210,14 +1195,16 @@
         "refresh": "用此載入器重新製作轉發器",
         "refresh_confirm": "用此版本重新製作這些轉發器？{}：重新製作後，它們會用此版本的載入器啟動各自的Homebrew，受保護的會帶上它的徽章，並且都保留名稱、圖示和PIN碼規則。",
         "refresh_title": "用舊載入器製作的轉發器",
-        "refresh_detail": "{}：由舊版PlayGuard製作。重新製作後，它們會用此版本的載入器啟動各自的Homebrew。"
+        "refresh_detail": "{}：由舊版PlayGuard製作。重新製作後，它們會用此版本的載入器啟動各自的Homebrew。",
+        "title": "受保護的自製軟體",
+        "rules": "規則"
     },
     "hbmenu": {
         "section": "自製軟體選單",
         "cell": "鎖定自製軟體選單",
         "state_locked": "已鎖定",
         "state_open": "已開放",
-        "need_pin": "主機上的家長監護PIN碼（保護 › 設定或變更PIN碼）",
+        "need_pin": "主機上的家長監護PIN碼（保護 › PIN碼）",
         "need_patches": "轉發器需要的簽章修補（sys-patch：見 主機 › 遊戲修補）",
         "need_self": "HOME選單上PlayGuard的轉發器（上方）",
         "need_menu": "一個以PIN碼保護的sphaira或hbmenu轉發器（其他Homebrew，然後 以PIN碼保護）",
@@ -1235,9 +1222,9 @@
         "lifted_rescue": "依照RESCUE檔案的要求，復原 sysmodule 解除了鎖定。完成後請重新鎖定。",
         "lift_failed": "啟動時無法解鎖自製軟體選單",
         "lift_failed_detail": "復原 sysmodule 應當解鎖，但無法寫入override_config.ini：它可能仍處於鎖定狀態。請在這裡或從電腦解鎖。",
-        "open": "轉發器",
+        "open": "受保護的自製軟體",
         "gone": "有轉發器已不在HOME選單上",
-        "gone_detail": "在PlayGuard之外被刪除（主機設定 › 資料管理）：{}。可在轉發器中重新安裝，或將其忘記。",
+        "gone_detail": "在PlayGuard之外被刪除（主機設定 › 資料管理）：{}。可在「受保護的自製軟體」中重新安裝，或將其忘記。",
         "route": "自製軟體選單已鎖定，但缺少一條返回途徑",
         "route_detail": "缺少它，PlayGuard和自製軟體可能無法存取：",
         "sd_writers": "這些自製軟體會寫入SD卡且未受保護：{}。從HOME選單啟動時，它們可能修改鎖定檔案。",
@@ -1245,7 +1232,7 @@
         "protect_then_lock": "全部保護後鎖定",
         "lock_anyway": "不保護直接鎖定",
         "removed": "自製軟體選單的鎖定已被移除",
-        "removed_detail": "override_config.ini中已沒有鎖定：它在PlayGuard之外（電腦或自製軟體）被移除。請在轉發器中重新鎖定。",
+        "removed_detail": "override_config.ini中已沒有鎖定：它在PlayGuard之外（電腦或自製軟體）被移除。請在「受保護的自製軟體」中重新鎖定。",
         "check": "檢查自製軟體選單",
         "check_not_locked": "自製軟體選單未鎖定：相簿和按住R啟動的遊戲不需PIN碼即可開啟它。點「鎖定」查看還剩哪些步驟。",
         "check_file": "{}：{}",
@@ -1316,7 +1303,9 @@
         "verify_how": "退出PlayGuard，在HOME選單點{}的圖示啟動並輸入PIN碼：選單開啟後，PlayGuard就知道這條返回途徑可用。然後回到這裡。",
         "summary_doors": "無需PIN碼即可開啟：{}",
         "rescue_written": "寫於{}",
-        "rescue_print": "列印用：SD卡上的{}"
+        "rescue_print": "列印用：SD卡上的{}",
+        "menu_locked": "選單已鎖定",
+        "menu_open": "選單已開放"
     },
     "about": {
         "changelog_full": "完整更新列表",
@@ -1362,7 +1351,7 @@
         "fw_missing": "缺少{}個",
         "fw_put_back": "復原",
         "forwarders_lock_title": "自製軟體選單曾被鎖定",
-        "forwarders_lock": "製作此備份時它處於鎖定狀態。請在保護 › 轉發器中重新鎖定：先進行檢查。"
+        "forwarders_lock": "製作此備份時它處於鎖定狀態。請在保護 › 受保護的自製軟體中重新鎖定：先進行檢查。"
     },
     "full_backup": {
         "section": "完整備份",
@@ -2039,7 +2028,7 @@
         },
         "restrictions": {
             "choose": "選擇此級別",
-            "custom": "每項設定在下方選擇",
+            "custom": "各項設定由您選擇",
             "up_to": "至 {} 的軟體",
             "any_age": "所有年齡的軟體",
             "sns": "社群媒體",
@@ -2335,6 +2324,37 @@
         },
         "server_sharing": {
             "what": "由你選擇本機告訴伺服器什麼。同意之前需要輸入 PIN，停止時不需要。"
+        },
+        "restrictions": {
+            "what": "決定孩子不用PIN碼可以開啟和做什麼：依年齡預設的等級，或逐項選擇設定的「自訂」。分級機構和VR模式也在這裡。",
+            "limits": "這些設定與「系統設定 › 家長監護」相同。"
+        },
+        "pin": {
+            "what": "啟動受限制的遊戲或超過時間限制繼續遊玩時，主機要求輸入的號碼。可在此設定、變更或顯示，並選擇PlayGuard是否也要求輸入。"
+        },
+        "protect_app": {
+            "what": "誰可以變更PlayGuard中的設定：任何人（永不）、僅家長（變更前），或沒有PIN碼就無法進入（開啟PlayGuard時）。重新開啟家長監護從不要求PIN碼。"
+        },
+        "pin_ask_again": {
+            "what": "開啟時，輸入PIN碼5分鐘後，或離開PlayGuard 5分鐘後會再次要求輸入。關閉時，輸入一次即在關閉PlayGuard前都有效。"
+        },
+        "sns": {
+            "what": "沒有PIN碼，遊戲就無法再於社群網站發布截圖或訊息。"
+        },
+        "unlock": {
+            "what": "解除所有限制和遊玩時間限制，直到您重新開啟或主機重新啟動。"
+        },
+        "delete_all": {
+            "what": "從主機清除PIN碼、所有限制和遊玩時間限制。PIN碼以外的設定會先儲存到SD卡。"
+        },
+        "phone_app": {
+            "what": "Nintendo「家長監護」應用程式已與此主機連結。下次同步時，它可能覆寫在PlayGuard中所做的設定。可在此解除連結，離線也可以。"
+        },
+        "week_tries": {
+            "what": "過去七天內每個受保護的自製軟體被開啟、被拒絕或保持關閉的次數，以及PIN碼被拒絕的時間。"
+        },
+        "custom_level": {
+            "what": "年齡限制、在社群網站發文和與他人交流，逐項設定。僅在等級為「自訂」時有效。"
         }
     },
     "sections": {

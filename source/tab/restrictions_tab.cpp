@@ -10,6 +10,7 @@
 #include "action/rating_flow.hpp"
 #include "action/session_pause.hpp"
 #include "action/settings_facts.hpp"
+#include "activity/protection_screens.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
@@ -20,8 +21,6 @@ using namespace aurore::literals;
 
 namespace
 {
-const uint8_t AGES[] = { 0, 3, 4, 6, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18 };
-
 // The level in force: a check and the word, on teal. Said in words, not as
 // a ring: the teal ring is the focus's (a level focused is not the one in
 // force).
@@ -59,16 +58,17 @@ RestrictionsTab::RestrictionsTab()
         else row->addView(this->tiles.back().box);
     }
     cadran::kit::set_kicker(static_cast<aurore::Label*>(this->getView("rs_kicker")), "playguard/restrictions/section_level"_i18n);
-    this->list.apply({ { "rs_age", "calendar" }, { "rs_sns", "user" }, { "rs_comm", "phone" }, { "rs_vr", "eye" },
-                       { "rs_org", "flag" }, { "rs_blocked", "list" } });
+    this->list.apply({ { "rs_custom", "settings" }, { "rs_blocked", "list" }, { "rs_org", "flag" }, { "rs_vr", "eye" } });
     // What each setting does, on ZL or a touch on its mark (boreale-kit's).
-    setting_help::attach(age.getView(), "playguard/help/age");
-    setting_help::attach(comm.getView(), "playguard/help/communication");
+    setting_help::attach(custom_cell.getView(), "playguard/help/custom_level");
     setting_help::attach(org.getView(), "playguard/help/rating_org");
     setting_help::attach(blocked.getView(), "playguard/help/blocked_games");
     setting_help::attach(vr.getView(), "playguard/help/vr");
 
-    note->setSingleLine(false);
+    custom_cell->registerClickAction([this](aurore::View*) {
+        this->open_custom();
+        return true;
+    });
 
     blocked->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "restrictions: blocked games list opened (age limit {})", this->age_now);
@@ -76,42 +76,6 @@ RestrictionsTab::RestrictionsTab()
         return true;
     });
 
-    age->registerClickAction([this](aurore::View*) {
-        if (ui::refuse_read_only()) {
-            klog::info("tab", "restrictions: age change refused (read-only)");
-            return true;
-        }
-        klog::debug("tab", "restrictions: age picker opened (now {})", (int)this->shown.rating_age);
-        std::vector<std::string> names;
-        int selected = 0;
-        for (size_t i = 0; i < sizeof(AGES); i++) {
-            names.push_back(ui::age_text(AGES[i]));
-            if (AGES[i] == this->shown.rating_age) selected = (int)i;
-        }
-        ui::pick("playguard/restrictions/age"_i18n, names, selected, [this](int index) {
-            PctlCustomSettings s = this->shown;
-            const uint8_t before = s.rating_age;
-            s.rating_age = AGES[index];
-            // 0 is no limit: any other change from it is stricter.
-            const bool looser = before != 0 && (s.rating_age == 0 || s.rating_age > before);
-            klog::info("tab", "restrictions: age picked {} -> {} (looser {})", (int)before, (int)s.rating_age, looser);
-            this->write_custom(s, looser ? aurore::getStr("playguard/restrictions/confirm_age", ui::age_text(s.rating_age)) : "");
-        });
-        return true;
-    });
-
-    sns->init("playguard/restrictions/sns"_i18n, false, [this](bool on) {
-        klog::info("tab", "restrictions: social posts restriction {} -> {}", this->shown.sns_post_restriction, on);
-        PctlCustomSettings s = this->shown;
-        s.sns_post_restriction = on;
-        this->write_custom(s, on ? "" : "playguard/restrictions/confirm_sns_off"_i18n);
-    });
-    comm->init("playguard/restrictions/comm"_i18n, false, [this](bool on) {
-        klog::info("tab", "restrictions: free communication restriction {} -> {}", this->shown.free_communication_restriction, on);
-        PctlCustomSettings s = this->shown;
-        s.free_communication_restriction = on;
-        this->write_custom(s, on ? "" : "playguard/restrictions/confirm_comm_off"_i18n);
-    });
     org->registerClickAction([this](aurore::View*) {
         if (ui::refuse_read_only()) {
             klog::info("tab", "restrictions: rating organisation change refused (read-only)");
@@ -162,8 +126,6 @@ RestrictionsTab::RestrictionsTab()
         ui::notify_result(rc, "playguard/restrictions/saved"_i18n, "playguard/restrictions/save_err"_i18n);
         this->refresh();
     });
-    ui::guard_switch(sns);
-    ui::guard_switch(comm);
     ui::guard_switch(vr);
 }
 
@@ -262,9 +224,8 @@ RestrictionsTab::Tile RestrictionsTab::make_tile(uint32_t level, bool last)
     t.box->registerAction("playguard/cadran/restrictions/choose"_i18n, aurore::BUTTON_A, [this, level](aurore::View*) {
         klog::debug("tab", "restrictions: level tile {} pressed (in force {})", (int)level, this->st.safety_level_ok ? (int)this->st.safety_level : -1);
         if (this->st.safety_level_ok && this->st.safety_level == level) {
-            // Custom in force: its settings, the lines under the tiles.
-            aurore::View* first = level == PctlSafetyLevel_Custom ? this->getView("rs_age") : nullptr;
-            if (first && first->getVisibility() == aurore::Visibility::VISIBLE) aurore::Application::giveFocus(first);
+            // Custom in force: its settings, on their screen.
+            if (level == PctlSafetyLevel_Custom && this->st.settings_ok) this->open_custom();
             return true;
         }
         if (ui::refuse_read_only()) {
@@ -303,6 +264,10 @@ void RestrictionsTab::choose_level(int index)
             history_flow::record_failure("level", rc, before >= 0 ? std::vector<int>{ before } : std::vector<int>{}, { index });
         ui::notify_result(rc, "playguard/restrictions/saved"_i18n, "playguard/restrictions/save_err"_i18n);
         this->refresh();
+        // Custom chosen: its settings at once, as they are what it restricts. A
+        // frame later: the confirmation is closed by then.
+        if (R_SUCCEEDED(rc) && index == PctlSafetyLevel_Custom && this->st.settings_ok)
+            aurore::sync(ui::guarded(this->alive, [this]() { this->open_custom(); }));
     };
     // No restriction at all lifts every one: confirmed in coral.
     if (index == PctlSafetyLevel_None) ui::confirm_danger(body, "playguard/play_timer/confirm_set"_i18n, apply);
@@ -317,28 +282,10 @@ std::string RestrictionsTab::settings_text(const PctlCustomSettings& s) const
                                 { "playguard/restrictions/comm"_i18n, ui::yes_no(s.free_communication_restriction) } });
 }
 
-void RestrictionsTab::write_custom(const PctlCustomSettings& s, const std::string& loosens)
+void RestrictionsTab::open_custom()
 {
-    klog::debug("tab", "restrictions: custom write asked (loosens {}, age {}, sns {}, comm {})", !loosens.empty(), (int)s.rating_age,
-                s.sns_post_restriction, s.free_communication_restriction);
-    if (loosens.empty()) this->apply_custom(s);
-    else ui::confirm(pt_flow::with_link_note(loosens, &this->st), "playguard/play_timer/confirm_set"_i18n, [this, s]() { this->apply_custom(s); }, this->refresher());
-}
-
-void RestrictionsTab::apply_custom(const PctlCustomSettings& s)
-{
-    const bool had = this->st.settings_ok;
-    const std::vector<int> before = had ? history_flow::custom_values(this->st.settings) : std::vector<int>{};
-    const Result rc = pctl_set_custom_settings(&s);
-    if (R_FAILED(rc)) {
-        klog::error("tab", "restrictions: custom settings write failed, rc 0x{:x}", (unsigned)rc);
-        history_flow::record_failure("custom", rc, before, history_flow::custom_values(s));
-    } else {
-        klog::info("tab", "restrictions: custom settings written");
-        if (had) history_flow::record_values("custom", before, history_flow::custom_values(s));
-    }
-    ui::notify_result(rc, "playguard/restrictions/saved"_i18n, "playguard/restrictions/save_err"_i18n);
-    this->refresh();   // re-reads, so a refused change flips the switch back
+    klog::debug("tab", "restrictions: custom settings opened");
+    aurore::Application::pushActivity(new ProtectionScreen(ProtectionScreen::Kind::CUSTOM_LEVEL));
 }
 
 void RestrictionsTab::refresh()
@@ -353,23 +300,16 @@ void RestrictionsTab::refresh()
     if (this->st.safety_level_ok) cadran::set_pill(aurore::getStr("playguard/cadran/pill/level", ui::level_name(this->st.safety_level)), "shield");
     else cadran::set_pill("");
 
-    // Custom in force: its settings, editable, under the tiles. A preset's are
-    // in its tile, and only change with the level.
+    // Custom in force: the line to its settings. A preset's are in its tile, and
+    // only change with the level.
     settings_rules::Facts facts;
     settings_facts::controls(facts, this->st);
     const bool custom = settings_rules::applies(settings_rules::Setting::LevelDetails, facts);
     PctlCustomSettings preset = {};
     const bool preset_ok = !custom && this->st.safety_level_ok && this->st.safety_level != PctlSafetyLevel_Custom &&
                            R_SUCCEEDED(pctl_get_level_settings(this->st.safety_level, &preset));
-    for (aurore::View* v : { (aurore::View*)custom_header.getView(), (aurore::View*)age.getView(), (aurore::View*)sns.getView(),
-                             (aurore::View*)comm.getView() })
-        ui::set_visible(v, custom);
-    if (custom) {
-        this->shown = this->st.settings;
-        age->setDetailText(ui::age_text(this->shown.rating_age));
-        sns->setOn(this->shown.sns_post_restriction, false);
-        comm->setOn(this->shown.free_communication_restriction, false);
-    }
+    ui::set_visible(custom_cell.getView(), custom);
+    if (custom) custom_cell->setDetailText(ui::opens(ui::age_text(this->st.settings.rating_age)));
 
     ui::set_visible(vr.getView(), this->st.stereo_vision_ok);
     if (this->st.stereo_vision_ok) vr->setOn(this->st.stereo_vision_restricted, false);
@@ -385,9 +325,7 @@ void RestrictionsTab::refresh()
     ui::set_visible(blocked.getView(), counted);
     // Read-only: everything stays in sight, greyed; A says why nothing changes.
     const bool writable = !app::read_only();
-    for (aurore::DetailCell* c : { (aurore::DetailCell*)age.getView(), (aurore::DetailCell*)sns.getView(),
-                                 (aurore::DetailCell*)comm.getView(), (aurore::DetailCell*)vr.getView(),
-                                 (aurore::DetailCell*)org.getView() })
+    for (aurore::DetailCell* c : { (aurore::DetailCell*)vr.getView(), (aurore::DetailCell*)org.getView() })
         ui::show_writable(c, writable);
     this->list.sync();
     this->show_tiles(custom);

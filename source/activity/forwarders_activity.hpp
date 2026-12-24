@@ -1,12 +1,15 @@
-// ForwardersActivity — Console › Forwarders: the homebrew on the HOME menu as
-// games (NRO forwarders, core/forwarder.h), each with its icon. A on one:
-// its details, rename it, change its publisher, install it again, delete
-// it; one made by another app can be seen and deleted. Below: PlayGuard
-// itself on the HOME menu in one press, or another homebrew of /switch.
-// Above the list, whether the console can start them (its signature
-// patches), and a card: the homebrew menu locked or open, its ways back,
-// what opens it without the PIN, the rescue module. The list is rebuilt
-// after every change. Last, the homebrew menu locked (action/hbmenu_lock.hpp).
+// ForwardersActivity — Protection › Protected homebrew: a card first, the
+// homebrew menu locked or open, its ways back, what opens it without the PIN,
+// the rescue module (A: each a press away, and the forwarders made again);
+// then the homebrew on the HOME menu as games (NRO forwarders,
+// core/forwarder.h), each with its icon. A on one: its details, rename it,
+// change its publisher, install it again, delete it; one made by another app
+// can be seen and deleted. Below: PlayGuard itself on the HOME menu in one
+// press while it is not there, or another homebrew of /switch; the homebrew
+// menu locked (action/hbmenu_lock.hpp), every one protected, and the rules of
+// the protected ones (activity/protection_screens). Above it all, whether the
+// console can start them (its signature patches). The list is rebuilt after
+// every change.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -26,6 +29,7 @@ class ForwardersActivity : public aurore::Activity
     CONTENT_FROM_XML_RES("activity/forwarders.xml");
 
     void onContentAvailable() override;
+    void onResume() override;
 
   private:
     std::vector<forwarders_logic::Row> list_rows;
@@ -50,6 +54,7 @@ class ForwardersActivity : public aurore::Activity
     void show_self();
     // The lock's cell and the card at the top.
     void show_lock();
+    void show_rules();
     void load_icons();
     void actions(const forwarders_logic::Row& row);
     void details(const forwarders_logic::Row& row);
@@ -70,10 +75,6 @@ class ForwardersActivity : public aurore::Activity
     void pin(const forwarders_logic::Row& row, bool on);
     // Its icon: its .nro's, or a screenshot of the album.
     void pick_icon(const forwarders_logic::Row& row);
-    // The pause after refused PINs: its rule (forwarders_pickers::pause).
-    void pick_pause();
-    // How long the opening screen stays (forwarders_pickers::wait).
-    void pick_wait();
     // After a change: the list again, the focus on `id` when it is there.
     std::function<void(bool)> then_rebuild(uint64_t id = 0);
 
@@ -86,10 +87,6 @@ class ForwardersActivity : public aurore::Activity
     AURORE_BIND(aurore::Header,     lock_header, "fw_lock_header");
     AURORE_BIND(aurore::DetailCell, set_pin, "fw_set_pin");
     AURORE_BIND(aurore::DetailCell, lock_cell, "fw_lock");
-    AURORE_BIND(aurore::DetailCell, reinstall, "fw_reinstall");
     AURORE_BIND(aurore::DetailCell, protect_all, "fw_protect_all");
-    AURORE_BIND(aurore::DetailCell, lock_check, "fw_lock_check");
-    AURORE_BIND(aurore::DetailCell, pause_cell, "fw_pause");
-    AURORE_BIND(aurore::DetailCell, wait_cell, "fw_wait");
-    AURORE_BIND(aurore::DetailCell, week_cell, "fw_week");
+    AURORE_BIND(aurore::DetailCell, rules_cell, "fw_rules");
 };
