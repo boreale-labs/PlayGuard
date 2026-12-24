@@ -7,6 +7,7 @@
 #include <string_view>
 #include <utility>
 
+#include "action/agent_checks.hpp"
 #include "action/agent_manage_flow.hpp"
 #include "action/bundled_modules.hpp"
 #include "action/component_flow.hpp"
@@ -117,6 +118,7 @@ void install()
 {
     install_agent_hooks();
     component_flow::set({ component_flow::agent_entry(), rescue_entry(), component_flow::probe_entry() });
+    component_flow::set_more(agent_checks::more);
 }
 
 }   // namespace components_setup

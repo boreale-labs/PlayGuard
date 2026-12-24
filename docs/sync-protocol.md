@@ -59,7 +59,7 @@ and follows what the broker's CONNACK says: its keep-alive, its maximum
 packet size (a document larger than it is not published, and counted), and
 retained messages unavailable (the link needs them: it does not connect).
 A broker's reason codes and reason strings, in a refused CONNECT or
-SUBSCRIBE or a DISCONNECT it sends, are what *Remote access › Status* shows.
+SUBSCRIBE or a DISCONNECT it sends, are what *Home Assistant › Advanced › Status* shows.
 Orders arrive the same way in both versions; topic aliases are never used.
 
 Client ids: `pg-<id>-agent` for the agent, `pg-<id>-app` for PlayGuard
@@ -284,7 +284,7 @@ with the state. Every unknown value is `null`.
   `boreale-link`.
 - `latest` and `clock` (only in the agent's document, and only once its
   checks ran: they are on by default, `check_versions` and `check_clock` in
-  `sd:/config/boreale/agent.conf` (PlayGuard's *Remote access › Boréale agent*
+  `sd:/config/boreale/agent.conf` (PlayGuard's *Connections › Components*
   writes them, and `ntp_server`; a file that says 0 stays off); absent otherwise; a key added to schema 1):
   what the agent found out of the network, every 12 h and every 2 h.
   `latest` follows `publish_hardware`: `checked` (POSIX) and the newest
@@ -310,7 +310,7 @@ with the state. Every unknown value is `null`.
   Settings' console nickname. `region`: `jpn`, `usa`, `eur`, `aus`, `htk`
   (Hong Kong, Taiwan, Korea), `chn`. `system`: `sysmmc` or `emummc`.
 - `hardware.serial`: only when `sync.conf`'s `publish_serial` is on
-  (*Remote access › Published data › Publish the serial number*, on by
+  (*Home Assistant › Published data › Publish the serial number*, on by
   default; with `publish_hardware`); `null`
   otherwise. It is the console's own one, the number *Console › Serial
   number* shows: the system's when PRODINFO is not blanked, else the one in
@@ -737,7 +737,7 @@ The console keeps it as it came (at most 512 bytes; a larger one is
 ignored) in `nand/<system>/sync/integration.json`, written by whichever of
 PlayGuard and the agent holds the link. One of a newer `schema` is kept but
 not read (no version known). PlayGuard shows the version in
-*Remote access › Home Assistant* and in the report, and checks the
+*Connections › Home Assistant* and in the report, and checks the
 integration's latest release with its other updates (*Check for updates
 every day*, *Check for updates*), only once the integration is known: a
 newer one is in the notification bell, with what changed since (the
@@ -747,10 +747,10 @@ release's `CHANGELOG.md`) and the QR code that opens it in the Marketplace.
 
 | File | Written by | Content |
 |---|---|---|
-| `config/boreale/link.conf` | PlayGuard (*Remote access*), or another Boréale homebrew's screen; hand-editable | The broker's settings every Boréale homebrew of the console shares (boreale-link's `bl_link_conf`): `schema=1`, `enabled`, `host`, `port`, `tls`, `ca_file`, `mqtt_version`, `username`, `password`, `allow_anonymous`, `console_id`, `console_name`, `topic_prefix`, `discovery_prefix`, as in `sync.conf` (below). The one read for those keys; a broker key left in `sync.conf` is not read. Unknown keys kept, a newer `schema` never written over. |
+| `config/boreale/link.conf` | PlayGuard (*Connections › Home Assistant*), or another Boréale homebrew's screen; hand-editable | The broker's settings every Boréale homebrew of the console shares (boreale-link's `bl_link_conf`): `schema=1`, `enabled`, `host`, `port`, `tls`, `ca_file`, `mqtt_version`, `username`, `password`, `allow_anonymous`, `console_id`, `console_name`, `topic_prefix`, `discovery_prefix`, as in `sync.conf` (below). The one read for those keys; a broker key left in `sync.conf` is not read. Unknown keys kept, a newer `schema` never written over. |
 | `config/boreale/apps/playguard.conf` | PlayGuard, at each start when something changed | PlayGuard in the registry of the Boréale homebrews installed (boreale-link's `bl_app`), for the others to know it is there: `schema=1`, `name`, `version` (the app's full build: `1.4.0+<commit>` for a release, `1.5.0-dev.<pull request>+<commit>` for any other; the agent publishes it as `versions.app`), `nro` (from the SD card's root, kept when PlayGuard was started from elsewhere), `icon` (empty: the `.nro`'s own), `repo` (`boreale-labs/PlayGuard`). Unknown keys kept, a newer `schema` never written over. |
 | `config/boreale/notices/playguard.json` | PlayGuard, when its bell changes | PlayGuard's bell as the other Boréale homebrews read it (boreale-link's `bl_notices`): `schema=1`, `module`, `nro`, and each entry shown (`id`, `level` `todo` or `info`, `title` and `detail` in the console's language with `lang`, `updated`, `expires`, `route`: the tab where it is dealt with, one of Preferences › *Start on*'s). A click on one in another homebrew starts PlayGuard with `--open=<tab>`, which opens that tab (an unknown one: the usual start tab). Written only when an entry changed; unknown members kept, a newer `schema` never written over. |
-| `config/playguard/sync.conf` | PlayGuard (*Remote access*); hand-editable | The link's settings, `key=value`, one per line (below). Shared by every system on the SD card. PlayGuard's own keys only: the broker's are in `link.conf`. |
+| `config/playguard/sync.conf` | PlayGuard (*Connections › Home Assistant*); hand-editable | The link's settings, `key=value`, one per line (below). Shared by every system on the SD card. PlayGuard's own keys only: the broker's are in `link.conf`. |
 | `config/playguard/sync/ca.pem` | the user | Optional CA certificate for a private broker. |
 | `config/playguard/sync/profiles.txt` | PlayGuard, when the link starts and when the profiles change | `60,90,120,120,120,180,180=School week`: minutes Sunday first (65535 no limit), then the name. Shared, as the profiles are. |
 | `config/playguard/nand/<system>/sync/nro_state.txt` | PlayGuard, after every settings save (`config.json`, this system's `state.json`) once `sync.conf` exists, when read-only mode changes and when the serial number it publishes does | The extra-time record, the console lock and its saved limits, `relock_pending`, `extra_auto_restore`, the firmware choice (`fw_gate_*`), `pin_lock`, `read_only` and `firmware` (the one PlayGuard last ran on): what the agent must know to act on PlayGuard's behalf; and `serial`, the serial number PlayGuard read, only with `publish_serial`. The agent changes nothing when `read_only=1`, when the key is missing, or when the console's firmware is no longer `firmware` (a system update PlayGuard has not seen). A line break in a value is written as a space. |
@@ -814,7 +814,7 @@ batch clears them there and publishes them again under the new tree.
 
 The parental controls, the play timer and the link are always published.
 Everything is on by default, each with its key
-(*Remote access › Published data*, behind the PIN like every setting):
+(*Home Assistant › Published data*, behind the PIN like every setting):
 
 | Key | What | Where |
 |---|---|---|

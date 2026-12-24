@@ -37,6 +37,7 @@ bool applies(Setting s, const Facts& f)
         case Setting::AgentChecks: return f.agent;
         case Setting::PublishIcons: return f.games_sent;
         case Setting::PublishSerial: return f.hardware_sent;
+        case Setting::DiscoveryPrefix: return f.link && f.discovery;
 
         // The console refuses it while it does not follow the Internet's time.
         case Setting::SetClock: return f.internet_time;

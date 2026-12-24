@@ -1,7 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 // sync_id — the id the console goes by on the broker, worked out in one place
 // for everything PlayGuard publishes or shows: its own session, the icons'
-// connection, the system document and the Remote access screen. It is the
+// connection, the system document and the Home Assistant screen. It is the
 // agent's rule (bl_console_id.h): made from the NAND, link.conf's when the
 // NAND cannot be read. UI thread only.
 #pragma once

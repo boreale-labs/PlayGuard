@@ -38,7 +38,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
   as missing: the defaults are used, and the file is never written over;
   what is changed meanwhile lasts until PlayGuard closes. The same for
   `state.json`. A file without `schema` is read as `1`. For `sync.conf` and
-  `link.conf`, the *Remote access* screen says so on its status line.
+  `link.conf`, the *Home Assistant* screen says so at its top.
 - Some groups of keys are all-or-nothing: the [firmware choice](#firmware-not-supported-yet)
   and the [extra time of the day](#extra-time-today). One key refused, and the
   whole group is cleared.
@@ -224,7 +224,7 @@ over (unless that day's limit was changed since). All four keys go together.
 ### Scheduled profile
 
 *Play timer › Per-day limits › Profiles › Scheduled profile*: a profile for a period, set by
-an earlier version (a new one is Home Assistant's: *Connections › Remote access*). When the period begins, PlayGuard asks to put it in force (once a day, when it is
+an earlier version (a new one is Home Assistant's: *Connections › Home Assistant*). When the period begins, PlayGuard asks to put it in force (once a day, when it is
 opened); once it is over, to put back the limits it replaced. A period that
 went by with the profile never in force is forgotten. The six keys go
 together.

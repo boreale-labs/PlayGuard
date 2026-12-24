@@ -1,5 +1,5 @@
 // account_time — each user account's play time over the last 7 days, as
-// Remote access publishes it (action/sync_docs): the console's own figures,
+// The link to Home Assistant publishes it (action/sync_docs): the console's own figures,
 // with the homebrews given to an account added to its own. Worked out by the
 // code the agent runs (playstats_days, sync_owners_parse), from the same file,
 // so that Home Assistant sees the same time whichever of the two publishes.

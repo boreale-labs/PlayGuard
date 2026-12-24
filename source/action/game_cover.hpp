@@ -3,7 +3,7 @@
 // (activity/icon_sheet), kept as a small copy (util/game_covers), and shown
 // by every screen that draws the title through action/game_icons. What leaves
 // PlayGuard, or changes the console, keeps the title's own icon: the HOME
-// menu, the forwarders, Remote access. A homebrew's picture is its
+// menu, the forwarders, Home Assistant. A homebrew's picture is its
 // forwarders' together, as its name (action/game_rename). UI thread only,
 // but for read().
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).

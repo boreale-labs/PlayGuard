@@ -46,6 +46,7 @@ void link(settings_rules::Facts& f, const SyncConf& conf)
     f.orders        = conf.policy != SyncPolicy_Off;
     f.games_sent    = conf.publish_games;
     f.hardware_sent = conf.publish_hardware;
+    f.discovery     = conf.ha_discovery;
 }
 
 void agent(settings_rules::Facts& f)

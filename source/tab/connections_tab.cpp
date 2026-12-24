@@ -4,116 +4,151 @@
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <chrono>
 #include <memory>
+#include <string>
+#include <utility>
 
 #include "action/component_flow.hpp"
 #include "action/components_setup.hpp"
 #include "action/lantern_server_flow.hpp"
 #include "action/message_links.hpp"
-#include "action/pin_lock.hpp"
-#include "action/server_backup_flow.hpp"
-#include "action/server_sharing_flow.hpp"
 #include "action/sync_flow.hpp"
+#include "activity/lantern_server_activity.hpp"
+#include "activity/settings_activity.hpp"
 #include "activity/sync_activity.hpp"
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
+#include "util/component_install.hpp"
 #include "util/klog.hpp"
 #include "util/launcher.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
-#include "view/server_card.hpp"
+#include "util/sync_files.hpp"
 
 using namespace aurore::literals;
+using boreale_apps_logic::App;
+using settings_lines::Line;
+using settings_lines::Lines;
+
+namespace
+{
+constexpr const char* CALM = "cadran/text2";
+constexpr const char* TODO = "cadran/amber";
+constexpr const char* GOOD = "cadran/teal";
+
+void open_homebrew(const App& app)
+{
+    klog::debug("tab", "connections: homebrew {} pressed (nro '{}', can launch {})", app.module, app.nro, launcher::can_launch());
+    if (!app.nro.empty() && launcher::can_launch() && launcher::launch_nro(app.nro)) {
+        aurore::Logger::info("boreale: opens {} ({})", app.module, app.nro);
+        aurore::Application::quit();   // hbloader starts it as soon as PlayGuard exits
+        return;
+    }
+    klog::warn("tab", "connections: {} not launched from here, manual opening explained", app.module);
+    ui::info(aurore::getStr("playguard/boreale/open_manual", app.name));
+}
+
+// The other homebrews, each with its version: Pulka's own sign, a gamepad for the rest.
+void open_homebrews(const std::vector<App>& apps)
+{
+    klog::debug("tab", "connections: {} other homebrew(s) shown", apps.size());
+    Lines lines;
+    for (const App& app : apps)
+        lines.push_back(settings_lines::value("bo_" + app.module, app.module == "pulka" ? "shelf" : "gamepad", app.name, [version = app.version]() {
+            return version.empty() ? std::string() : aurore::getStr("playguard/cadran/about/version", version);
+        }, [app](std::function<void()>) { open_homebrew(app); }));
+    SettingsActivity::open({ .id = "homebrews", .title = "playguard/boreale/others"_i18n, .lines = std::move(lines) });
+}
+}   // namespace
 
 ConnectionsTab::ConnectionsTab()
-    : TabBase("xml/tab/connections.xml"), list(this)
+    : TabBase("xml/tab/connections.xml", false), list(this), rows(this->list.content(), this->menu())
 {
-    remote->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "connections: remote access screen opened");
-        aurore::Application::pushActivity(new SyncActivity());
-        return true;
-    });
-    components->registerClickAction([](aurore::View*) {
-        // The screen is the kit's, shared with the other apps; the PIN and the
-        // history are PlayGuard's (action/components_setup).
-        klog::debug("tab", "connections: components screen opened");
-        component_flow::open();
-        return true;
-    });
-    server_note->setSingleLine(false);
-    this->mark(server_backups.getView(), { "server_backup" });
-    server->registerClickAction([this](aurore::View*) {
-        klog::info("tab", "connections: Lantern server asked");
-        if (!pin_lock::confirm()) {
-            klog::info("tab", "connections: Lantern server refused: no PIN");
-            ui::refuse(pin_lock::refusal_text());
-            return true;
-        }
-        lantern_server_flow::manage(this->server_changed());
-        return true;
-    });
-    server_backups->registerClickAction([this](aurore::View*) {
-        klog::info("tab", "connections: encrypted backups asked");
-        server_backup_flow::open(this->server_changed());
-        return true;
-    });
-
-    server_messages->registerClickAction([this](aurore::View*) {
-        klog::info("tab", "connections: messages of the server asked");
-        message_links::open(this->server_changed());
-        return true;
-    });
-
-    // No PIN here: it is asked before a yes, not to look nor to stop.
-    server_sharing->registerClickAction([](aurore::View*) {
-        klog::info("tab", "connections: what is shared with the server asked");
-        server_sharing_flow::open();
-        return true;
-    });
-
-    // As Console's: tiles (actions: their words under the title), the components'
-    // in amber when one has something to do.
-    this->list.tiles({ { "bh_remote", "server" } }, false);
-    this->list.tiles({ { "bh_components", "bolt" } }, false);
-    this->list.apply({ { "bh_server", "server" }, { "bh_server_messages", "bell" }, { "bh_server_backups", "lock" }, { "bh_server_sharing", "eye" } });
+    this->list.apply(this->rows.icons());
+    this->mark(this->rows.cell("bh_server"), { "server_backup" });
     // The list again: built anew when the language changed, its words are to be
-    // read in the new one. Before the tile says anything.
+    // read in the new one. Before the line says anything.
     components_setup::install();
     // Read again every second while this tab is on top: coming back from the
     // components' screen shows what it just did.
     this->enable_auto_refresh(1000);
 }
 
+Lines ConnectionsTab::menu()
+{
+    Line homebrews = settings_lines::opens("bh_homebrews", "gamepad", "playguard/boreale/others"_i18n, [this]() {
+        std::vector<std::string> names;
+        for (const App& app : this->others) names.push_back(app.name);
+        return settings_lines::summary(names);
+    }, [this]() { open_homebrews(this->others); });
+    homebrews.applies = [this]() { return !this->others.empty(); };
+    return { settings_lines::opens("bh_remote", "home", "playguard/sync/title"_i18n, {}, []() { aurore::Application::pushActivity(new SyncActivity()); }),
+             settings_lines::opens("bh_server", "server", "playguard/server/title"_i18n, {}, []() { aurore::Application::pushActivity(new LanternServerActivity()); }),
+             // The kit's screen, shared with the other apps; the PIN and the history
+             // are PlayGuard's (action/components_setup).
+             settings_lines::opens("bh_components", "bolt", "kit/component/title"_i18n, {}, []() { component_flow::open(); }),
+             homebrews };
+}
+
+void ConnectionsTab::say(const char* row, const std::string& value, const char* color)
+{
+    aurore::DetailCell* cell = this->rows.cell(row);
+    ui::set_detail(cell, value);
+    cell->detail->setThemeColor("textColor", color);
+}
+
 void ConnectionsTab::refresh()
 {
     perf::Timed timed("Connections refresh");   // the diagnostic report's timings
     klog::verbose("tab", "connections: refresh");
-    remote->setDetailText(sync_flow::state_text());
+    cadran::set_pill("");
+    this->show_link();
     // The rest reads the SD card (the components' state, the homebrews' list) on the
     // UI thread: not every second, every three (and at once on the first call).
     if (!sd_gate.due(std::chrono::milliseconds(3000))) {
         aurore::Logger::verbose("connections: SD card not read again yet");
-        cadran::set_pill("");
         return;
     }
     aurore::Logger::verbose("connections: SD card read for the components and the homebrews");
-    // The components with something to say, in amber; else how the agent and the
-    // recovery module are.
-    std::string news, calm;
+    this->show_components();
+    bool              todo   = false;
+    const std::string server = LanternServerActivity::summary(todo);
+    // Its unread messages first: they are what one opens it for.
+    const std::string unread = !todo && message_links::shown() ? message_links::detail() : "";
+    this->say("bh_server", unread.empty() ? server : unread, todo ? TODO : CALM);
+    lantern_server_flow::look(this->server_changed());
+    message_links::look(this->server_changed());
+    this->read_homebrews();
+    this->rows.refresh();
+    this->list.sync();
+}
+
+// The link, in a word: green while it is up, amber when it should be and is not.
+void ConnectionsTab::show_link()
+{
+    const sync_flow::Status st = sync_flow::status();
+    const bool online = st.running && st.link.state == SyncLink_Online;
+    const bool going  = st.running && st.link.state == SyncLink_Connecting;
+    this->say("bh_remote", sync_flow::state_text(), online ? GOOD : st.enabled && !going ? TODO : CALM);
+}
+
+// The component with something to do, in amber (their names when there are
+// several); else those installed.
+void ConnectionsTab::show_components()
+{
+    std::vector<std::string> news, names, installed;
     for (const component_flow::Entry* e : component_flow::entries()) {
         const char*       color = nullptr;
-        const std::string text = e->title + ": " + component_flow::summary(*e, &color);
-        const bool        warn = color && std::string(color) == "cadran/amber";
-        klog::debug("tab", "connections: {} (to do: {})", text, warn);
-        if (e->component.developer_only && !warn) continue;
-        std::string& line = warn ? news : calm;
-        line += (line.empty() ? "" : " · ") + text;
+        const std::string text  = component_flow::summary(*e, &color);
+        const bool        warn  = color && std::string(color) == TODO;
+        klog::debug("tab", "connections: {}: {} (to do: {})", e->title, text, warn);
+        if (warn) {
+            names.push_back(e->title);
+            news.push_back(e->title + ": " + text);
+        }
+        if (!e->component.developer_only && component_install::state(paths::sd_root(), e->component).installed) installed.push_back(e->title);
     }
-    components->setDetailText(news.empty() ? calm : news);
-    ui::tile_tone(components, !news.empty());
-    this->show_server();
-    this->refresh_homebrews();
-    this->list.sync();
-    cadran::set_pill("");
+    if (!news.empty()) return this->say("bh_components", news.size() == 1 ? news.front() : settings_lines::summary(names), TODO);
+    this->say("bh_components", installed.empty() ? kit_text::str("component/not_installed") : settings_lines::summary(installed), CALM);
 }
 
 // refresh(), the server said again at once: it is read from the SD card.
@@ -125,70 +160,9 @@ std::function<void()> ConnectionsTab::server_changed()
     });
 }
 
-// The Lantern server, and what it offers: nothing is named that it has not
-// said it has.
-void ConnectionsTab::show_server()
-{
-    using lantern_server_flow::Answer;
-    const auto mine = lantern_server_flow::current();
-    const auto& heard = lantern_server_flow::seen();
-    const bool offered = server_backup_flow::shown();
-    const bool signed_out = mine && (mine->uid.empty() || heard.answer == Answer::SIGNED_OUT);
-    ui::set_detail(server, !mine ? "playguard/server/not_connected"_i18n
-                           : signed_out ? "playguard/server/signed_out"_i18n
-                                        : lantern_server_flow::name_of(*mine));
-    ui::set_visible(server_backups, offered);
-    const int64_t last = server_backup_flow::last();
-    server_backups->setDetailText(last > 0 ? server_card::ago(last) : "playguard/backup/tile_none"_i18n);
-    const bool messages = !signed_out && message_links::shown();
-    ui::set_visible(server_messages, messages);
-    server_messages->setDetailText(message_links::detail());
-    const bool sharing = !signed_out && heard.sharing != sharing::Offer::NONE;
-    ui::set_visible(server_sharing, sharing);
-    server_note->setText(!mine ? "playguard/server/connect_why"_i18n
-                         : offered ? "playguard/server/note_backups"_i18n
-                         : messages ? "playguard/server/note_messages"_i18n
-                         : sharing ? "playguard/server/note_sharing"_i18n
-                         : heard.answer == Answer::READ ? "playguard/server/note_nothing"_i18n
-                         : heard.answer == Answer::SILENT ? "playguard/server/note_silent"_i18n
-                         : signed_out ? "playguard/server/note_signed_out"_i18n
-                                      : "playguard/server/note_asking"_i18n);
-    klog::debug("tab", "connections: server {}, backups {}, messages {}", !mine ? "none" : signed_out ? "signed out" : "connected",
-                offered ? "shown" : "not shown", messages ? "shown" : "not shown");
-    lantern_server_flow::look(this->server_changed());
-    message_links::look(this->server_changed());
-}
-
 aurore::View* ConnectionsTab::create()
 {
     return new ConnectionsTab();
-}
-
-aurore::DetailCell* ConnectionsTab::homebrew_cell(const boreale_apps_logic::App& app)
-{
-    auto* cell = new aurore::DetailCell();
-    cell->setText(app.name);
-    std::string detail = app.version.empty() ? "" : aurore::getStr("playguard/cadran/about/version", app.version);
-    if (app.self) {
-        detail += (detail.empty() ? "" : " · ") + "playguard/boreale/this_app"_i18n;
-        cell->setDetailText(detail);
-        cell->setFocusable(false);
-        return cell;
-    }
-    cell->setDetailText(ui::opens(detail));
-    const std::string name = app.name, nro = app.nro, module = app.module;
-    cell->registerClickAction([name, nro, module](aurore::View*) {
-        klog::debug("tab", "connections: homebrew {} pressed (nro '{}', can launch {})", module, nro, launcher::can_launch());
-        if (!nro.empty() && launcher::can_launch() && launcher::launch_nro(nro)) {
-            aurore::Logger::info("boreale: opens {} ({})", module, nro);
-            aurore::Application::quit();   // hbloader starts it as soon as PlayGuard exits
-            return true;
-        }
-        klog::warn("tab", "connections: {} not launched from here, manual opening explained", module);
-        ui::info(aurore::getStr("playguard/boreale/open_manual", name));
-        return true;
-    });
-    return cell;
 }
 
 namespace
@@ -219,9 +193,9 @@ void ConnectionsTab::prefetch_apps(std::function<void()> done)
     });
 }
 
-void ConnectionsTab::refresh_homebrews()
+void ConnectionsTab::read_homebrews()
 {
-    std::vector<boreale_apps_logic::App> apps;
+    std::vector<App> apps;
     if (s_prefetched && std::chrono::steady_clock::now() - s_prefetched->at < std::chrono::seconds(30)) {
         apps = std::move(s_prefetched->apps);
         aurore::Logger::verbose("connections: list taken from the start-up reading");
@@ -229,44 +203,7 @@ void ConnectionsTab::refresh_homebrews()
         apps = boreale_apps_logic::installed(paths::sd_root());
     }
     s_prefetched.reset();   // used, or too old
-    // Built again only when it changed (each time the screen comes back,
-    // after a dialog too: the focus stays where it was).
-    std::string now;
-    for (const auto& app : apps) now += app.module + "\n" + app.name + "\n" + app.version + "\n" + app.nro + "\n";
-    if (now == this->seen) {
-        klog::verbose("tab", "connections: homebrew list unchanged ({} apps)", apps.size());
-        return;
-    }
-    klog::debug("tab", "connections: homebrew list changed, {} apps, rebuilt", apps.size());
-    this->seen = now;
-
-    // New cells in a new box, the focus moved to it, then the old one
-    // removed: Aurore would keep a pointer to a deleted focused cell.
-    auto* box = new aurore::Box(aurore::Axis::COLUMN);
-    box->setAlignItems(aurore::AlignItems::STRETCH);
-    aurore::View* first = nullptr;
-    std::vector<std::string> ids;
-    for (const auto& app : apps) {
-        aurore::DetailCell* c = this->homebrew_cell(app);
-        ids.push_back("bo_" + app.module);
-        c->setId(ids.back());
-        box->addView(c);
-        if (!first && c->isFocusable()) first = c;
-    }
-    // In a card, each with its sign: PlayGuard's and Pulka's own, a
-    // gamepad for the others.
-    std::vector<std::pair<const char*, const char*>> icons;
-    for (size_t i = 0; i < apps.size(); i++)
-        icons.push_back({ ids[i].c_str(), apps[i].module == "playguard" ? "shield"
-                                          : apps[i].module == "pulka" ? "shelf" : "gamepad" });
-    cadran::List(box, box).apply(icons);
-    aurore::View* old = this->homebrews->getChildren().empty() ? nullptr : this->homebrews->getChildren()[0];
-    this->homebrews->addView(box);
-    if (old) {
-        bool inside = false;
-        for (aurore::View* v = aurore::Application::getCurrentFocus(); v; v = v->hasParent() ? v->getParent() : nullptr)
-            inside |= v == old;
-        if (inside && first) aurore::Application::giveFocus(first);
-        this->homebrews->removeView(old);
-    }
+    std::erase_if(apps, [](const App& app) { return app.self; });
+    if (apps.size() != this->others.size()) klog::debug("tab", "connections: {} other homebrew(s), {} before", apps.size(), this->others.size());
+    this->others = std::move(apps);
 }

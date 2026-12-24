@@ -32,10 +32,10 @@ std::shared_ptr<const PlayStats> latest(const Key& key = "");
 // latest() as the Activity screens show it: a homebrew's titles as one, and
 // those a parent gave to this account (action/homebrews) in its figures. The
 // console's own figures stay latest()'s: the limits, the week's budget and the
-// archive read those (Remote access: account_days() for the accounts). Keep
+// archive read those (the link to Home Assistant: account_days() for the accounts). Keep
 // the pointer as long as anything points into it.
 std::shared_ptr<const PlayStats> shown(const Key& key = "");
-// Each account's time per day as Remote access publishes it, read with every
+// Each account's time per day as the link to Home Assistant publishes it, read with every
 // account's data: null until then, and while a homebrew given since is not
 // counted in it yet (a new read is then on its way).
 std::shared_ptr<const account_time::Days> account_days();

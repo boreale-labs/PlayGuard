@@ -1,7 +1,6 @@
 // sync_conf_edit — a change of a setting of sync.conf made from a screen of
-// Console › Remote access (the link's screen and "Published data"): the PIN
-// check of a console change, then the save off the UI thread, then the link
-// (and the agent) read the file again.
+// Connections › Home Assistant: the PIN check of a console change, then the
+// save off the UI thread, then the link (and the agent) read the file again.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -20,4 +19,7 @@ namespace sync_conf_edit
 // screen's copy of the settings, then draws them.
 bool commit(const SyncConf& current, const SyncConf& next, const ui::Weak& screen,
             std::function<void(const SyncConf&)> show);
+// The settings as they are, a change still on its way to the SD card included:
+// for a screen that opens, or is back on top, right after one. UI thread.
+SyncConf current();
 }   // namespace sync_conf_edit

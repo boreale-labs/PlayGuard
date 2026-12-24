@@ -18,7 +18,7 @@ namespace sync_worker
 
 // `text` with the broker's name as "<broker>": the lines logged go into the
 // session file, which a report sent online carries, and the reports are
-// public (the Remote access screen's own log keeps the name).
+// public (the Home Assistant screen's own log keeps the name).
 std::string without_broker(std::string text, const char* host)
 {
     const size_t n = std::strlen(host);

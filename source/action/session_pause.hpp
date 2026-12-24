@@ -43,7 +43,7 @@ bool active();
 // PIN is entered again.
 void stop();
 
-// A remote order (Console › Remote access) asked for a temporary unlock
+// A remote order (Connections › Home Assistant) asked for a temporary unlock
 // while the pause is on: the pause's unlock is the parent's from now on. It
 // stays as it is once PlayGuard is left, no longer recorded as one to undo
 // at the next start (session_pause_logic::on_remote).

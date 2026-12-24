@@ -204,7 +204,7 @@ document (the simulated console; the serial number only in sync-311, which
 sets publish_serial and leaves the network unpublished; sync turns it off,
 it is on by default) and the games
 document, describe the device as Nintendo's OLED model, show the link online
-in Console › Remote access with the Home Assistant integration's QR
+in Connections › Home Assistant with the Home Assistant integration's QR
 codes, keep the integration's version once it says it (integration.json),
 find its newer release (PLAYGUARD_SIM_HA_LATEST, its changelog) and show
 what changed, stop publishing the games once turned off (their document
@@ -221,7 +221,7 @@ The "agent" scenario runs with a simulated agent sysmodule
 was closed into the history with the agent's time, push the state, today's
 activity and the names, carry out the order the agent hands it
 (PLAYGUARD_SIM_AGENT_ORDER) and answer it, show "through the agent" in
-Console › Remote access, and close its session at exit.
+Connections › Home Assistant, and close its session at exit.
 
 The "agent-update" and "agent-rollback" scenarios start with an old agent
 on the simulated SD card (it speaks another protocol) and a new one carried
@@ -709,7 +709,7 @@ def put_agent():
 
 
 if SYNC:
-    put_agent()   # on the card, not running: its checks are on Remote access, the link is PlayGuard's
+    put_agent()   # on the card, not running: its checks are on Components, the link is PlayGuard's
 if AGENT or AGENT_UPDATE:
     shutil.rmtree(AGENT_DIR, ignore_errors=True)
 if AGENT:
@@ -2427,32 +2427,96 @@ if SYNC:
 
     shot("01_overview")        # Today after the remote change (1 h 30 every day)
     key("Down", steps("dashboard", "connections"))
-    key("Right")               # Remote access, the first line of Connections
+    key("Right")               # Home Assistant, the first line of Connections
     shot("02_connections")
     key("Return")
     shot("03_remote_access")   # the link online
     # The broker's settings are boreale-kit's screen (link.conf): the same host and port
-    # the link runs on, and back to Remote access.
-    go_to("Broker settings")
+    # the link runs on, and back to Home Assistant, on its line.
+    go_to("Connection")
     key("Return")
     pause(KEY_BEFORE)          # the kit's screen opened: its first row has the focus
     if focused() != "Connect to the broker":
         fail(f"the broker's settings did not open (the focus on {focused()!r})")
     shot("03_broker")
     key("Escape")
-    # Home Assistant › Connect to Home Assistant: the two QR codes (Marketplace, add the console).
+    pause(KEY_BEFORE)
+    if focused() != "Connection":
+        fail(f"B did not come back to the line it came from (the focus on {focused()!r})")
+    # Connect to Home Assistant: the two QR codes (Marketplace, add the console).
     go_to("Connect to Home Assistant")
     key("Return")
     wait_for("the Home Assistant links", lambda: logged("sync: Home Assistant integration links shown"), 10)
     shot("04_ha_links")
     key("Escape")
+    # The integration says which version runs (retained): kept on the SD card,
+    # its newer release found, and the same cell opens what changed since.
+    mqtt_pub(f"{BASE}/integration", json.dumps({"schema": 1, "version": "0.1.0", "homeassistant": "2026.10.1"}))
+    wait_for("the integration's newer release", lambda: logged("ha integration: 0.1.0 installed, 0.2.0 available"), 20)
+    wait_for("the integration's document kept", lambda: os.path.exists(integration_json), 10)
+    time.sleep(1.5)            # the cell's refresh (every second): "0.1.0 · 0.2.0 available"
+    shot("05_ha_cell")
+    key("Return")
+    wait_for("the integration's update screen", lambda: logged("ha integration: update screen ("), 10)
+    if logged("ha integration: update screen (0 lines"):
+        fail("the update screen has no changes")
+    shot("06_ha_update")
+    key("Escape")
+    # Orders received: what they may do; the play timer's line only while they do something.
+    go_to("Orders received", "Up")
+    key("Return")
+    pause(KEY_BEFORE)
+    shot("09_orders")
+    key("Escape")
+    # Advanced: the status in full, the journal, the id, the topics; the discovery's prefix
+    # only while the console introduces itself.
+    go_to("Advanced")
+    key("Return")
+    pause(KEY_BEFORE)
+    shot("10_advanced")
+    # Journal: its own screen (not a dialog), the lines of the link's log. Its
+    # times are the clock's, so the screen is not one of the references.
+    go_to("Log")
+    key("Return")
+    wait_for("the journal screen", lambda: logged("journal: "), 10)
+    if logged("journal: 0 of 0 lines"):
+        fail("the journal has no line")
+    time.sleep(0.5)
+    shot("08_journal")
+    key("Escape")
+    key("Escape")              # Advanced, then the link's lines again
+    # The integration removed: the document cleared, so is the file.
+    mqtt_pub(f"{BASE}/integration", "")
+    wait_for("the integration's document removed", lambda: not os.path.exists(integration_json), 10)
+    # What is published: the games turned off, their document goes from the
+    # broker and their entities from the discovery.
+    # (its own screen, "Published data", opened from its line)
+    go_to("Published data", "Up")
+    shot("07_published_line")   # the line and its count
+    key("Return")
+    pause(KEY_BEFORE)
+    shot("07_published")
+    go_to("Publish the games (the list, each one's play time)")
+    key("Return")
+    wait_for("publish_games saved off", lambda: "publish_games=0" in open(sync_conf).read(), 10)
+    wait_for("the games document cleared", lambda: mqtt_get(f"{MOD}/games", 1) is None, 20)
+    wait_for("the games' entities removed", lambda: (doc(f"homeassistant/device/boreale_{SYNC_ID}/config") or {})
+             .get("cmps", {}).get("playguard_games_installed") == {"p": "sensor"}, 20)
+    # The icons went with the games: each one cleared from the broker.
+    wait_for("publish_icons saved off", lambda: "publish_icons=0" in open(sync_conf).read(), 10)
+    shot("07_published_no_games")   # their icons' line gone with them
+    wait_for("the icons cleared", lambda: not icons(), 20)
+    key("Escape", 2)           # the link's lines, then Connections
     # Boréale agent: both checks on without agent.conf; the clock check turned
-    # off is saved (the time server with it), then on again. The section sits above Home Assistant's.
+    # off is saved (the time server with it), then on again. Under the agent, on Components.
     agent_conf = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "agent.conf")
 
     def agent_conf_text():
         return open(agent_conf).read() if os.path.exists(agent_conf) else ""
-    go_to("Compare the clock with a time server once a day", "Up")
+    go_to("Components")
+    key("Return")
+    pause(KEY_BEFORE)
+    go_to("Compare the clock with a time server once a day")
     shot("04_agent_checks")
     key("Return")
     wait_for("agent.conf: the clock check off", lambda: "check_clock=0\n" in agent_conf_text()
@@ -2461,7 +2525,7 @@ if SYNC:
     key("Return")
     wait_for("agent.conf: the clock check on again", lambda: "check_clock=1\n" in agent_conf_text(), 10)
     go_to("Time server", "Down")
-    shot("04_agent_time_server")   # the server and the note under the section
+    shot("04_agent_time_server")   # the server, PlayGuard's own
     # The same picker as the Clock tab (region, then server); the choice is PlayGuard's
     # own setting (config.json) and the agent's copy follows it.
     key("Return")
@@ -2476,52 +2540,6 @@ if SYNC:
     wait_for("agent.conf: the server PlayGuard uses", lambda: "ntp_server=fr.pool.ntp.org\n" in agent_conf_text(), 10)
     go_to("Time server", "Down")
     shot("04_agent_server_chosen")
-    go_to("Connect to Home Assistant", "Down")
-    # The integration says which version runs (retained): kept on the SD card,
-    # its newer release found, and the same cell opens what changed since.
-    mqtt_pub(f"{BASE}/integration", json.dumps({"schema": 1, "version": "0.1.0", "homeassistant": "2026.10.1"}))
-    wait_for("the integration's newer release", lambda: logged("ha integration: 0.1.0 installed, 0.2.0 available"), 20)
-    wait_for("the integration's document kept", lambda: os.path.exists(integration_json), 10)
-    time.sleep(1.5)            # the cell's refresh (every second): "0.1.0 · 0.2.0 available"
-    shot("05_ha_cell")
-    key("Return")
-    wait_for("the integration's update screen", lambda: logged("ha integration: update screen ("), 10)
-    if logged("ha integration: update screen (0 lines"):
-        fail("the update screen has no changes")
-    shot("06_ha_update")
-    key("Escape")
-    # Journal: its own screen (not a dialog), the lines of the link's log. Its
-    # times are the clock's, so the screen is not one of the references.
-    go_to("Log", "Up")
-    key("Return")
-    wait_for("the journal screen", lambda: logged("journal: "), 10)
-    if logged("journal: 0 of 0 lines"):
-        fail("the journal has no line")
-    time.sleep(0.5)
-    shot("08_journal")
-    key("Escape")
-    # The integration removed: the document cleared, so is the file.
-    mqtt_pub(f"{BASE}/integration", "")
-    wait_for("the integration's document removed", lambda: not os.path.exists(integration_json), 10)
-    # What is published: the games turned off, their document goes from the
-    # broker and their entities from the discovery.
-    # (its own screen, "Published data", opened from Remote access's line)
-    go_to("Published data")
-    shot("07_published_line")   # the line and its count on Remote access
-    key("Return")
-    pause(KEY_BEFORE)
-    shot("07_published")
-    go_to("Publish the games (the list, each one's play time)")
-    key("Return")
-    wait_for("publish_games saved off", lambda: "publish_games=0" in open(sync_conf).read(), 10)
-    wait_for("the games document cleared", lambda: mqtt_get(f"{MOD}/games", 1) is None, 20)
-    wait_for("the games' entities removed", lambda: (doc(f"homeassistant/device/boreale_{SYNC_ID}/config") or {})
-             .get("cmps", {}).get("playguard_games_installed") == {"p": "sensor"}, 20)
-    # The icons went with the games: each one cleared from the broker.
-    wait_for("publish_icons saved off", lambda: "publish_icons=0" in open(sync_conf).read(), 10)
-    shot("07_published_no_games")   # their icons' line gone with them
-    wait_for("the icons cleared", lambda: not icons(), 20)
-    key("Escape")
 
     def checked():
         try:
@@ -2548,7 +2566,7 @@ def wait_log(what, text, timeout=30):
 def open_component(title):
     """From the first tab: Connections › Components › `title`."""
     key("Down", steps("dashboard", "connections"))
-    key("Right")               # Remote access, the first line of Connections
+    key("Right")               # Home Assistant, the first line of Connections
     go_to("Components")
     shot("01_boreale")         # one line, what the components need under it
     key("Return")
@@ -2603,7 +2621,7 @@ if AGENT:
 
     shot("01_overview")        # Today after the order (1 h 30 every day)
     key("Down", steps("dashboard", "connections"))
-    key("Right")               # Remote access, the first line of Connections
+    key("Right")               # Home Assistant, the first line of Connections
     key("Return")
     shot("02_remote_access")   # online, through the agent
     # Quit the way a user does (B twice on the sidebar): the session must end.
@@ -3285,12 +3303,17 @@ if CADRAN:
         shot(f"{i:02d}_{tab}_end")
         key("Left")            # back to the sidebar
 
-    # Connections › the Boréale homebrews, listed: PlayGuard, then the made-up Lantern.
+    # Connections › Other Boréale homebrews: the made-up Lantern, PlayGuard not among them.
     key("Up", steps("connections", "about"))   # the sidebar, from About up to Connections
-    key("Right")               # its first line, Remote access
-    go_to("Lantern")           # past the server and the components
+    key("Right")               # its first line, Home Assistant
+    go_to("Other Boréale homebrews")
+    key("Return")
+    pause(KEY_BEFORE)
+    if focused() != "Lantern":
+        fail(f"the other homebrews did not open on Lantern (the focus on {focused()!r})")
     time.sleep(0.6)
     shot("10_homebrews")
+    key("Escape")
     key("Left")                # the sidebar
     key("Down", steps("connections", "about"))  # back on About, as the lines below expect
 
@@ -4325,7 +4348,10 @@ if SERVER_BACKUP:
     key("Right")
     go_to("Lantern server")
     shot("01_history")
-    key("Return")
+    key("Return")              # its screen: only how to connect one
+    pause(KEY_BEFORE)
+    shot("01_not_connected")
+    key("Return")              # Connect a server
     shot("02_connect")
     key("Return")              # Find on this network
     time.sleep(1.5)
@@ -4431,7 +4457,7 @@ if SERVER_BACKUP:
         fail("Stop erased the backup it was to keep")
     key("Escape")
     time.sleep(1)
-    go_to("Lantern server", "Up")
+    go_to("Connection", "Up")
     key("Return")
     time.sleep(1)
     before_leaving = kept()
@@ -4491,7 +4517,9 @@ if SERVER_MESSAGES:
     key("Down", steps("dashboard", "connections"))
     key("Right")
     go_to("Lantern server")
-    key("Return")
+    key("Return")              # its screen
+    pause(KEY_BEFORE)
+    key("Return")              # Connect a server
     key("Return")              # Find on this network
     time.sleep(1.5)
     key("Return")
@@ -4570,6 +4598,7 @@ if SERVER_MESSAGES:
     key("Escape")
     time.sleep(1)
     shot("11_connections_read")
+    key("Escape")              # the Lantern server's lines, then Connections
 
     def next_starts():
         """What the next starts show, everything unread again: the banner over Today, the poster, the banner over
@@ -4617,7 +4646,7 @@ if SERVER_MESSAGES:
         start("27_child", {"pin_lock": "open", "start_child": True}, most="poster")
         if [m for s in json.load(open(settings_file, encoding="utf-8"))["servers"].values() for m in s["told"]]:
             fail("a message came over the child screen")
-        start("28_no_messages", {"start_tab": "connections"}, mode="open", then=after("29_no_row", "Right", *["Down"] * 12))
+        start("28_no_messages", {"start_tab": "connections"}, mode="open", then=after("29_no_row", "Right", "Down", "Return"))
     finish(next_starts)
 if SERVER_SHARING:
     # What a server asks of the console: asked once after the sign-in, nothing sent before; all of it accepted,
@@ -4634,7 +4663,7 @@ if SERVER_SHARING:
             time.sleep(0.5)
         fail(f"{what}: the server has {told()!r}")
     def connect(question, accepted):
-        """Signs in from the line of the server, then accepts all it asks for; what it was then told."""
+        """Signs in from the server's screen, then accepts all it asks for; what it was then told."""
         key("Return")
         key("Return")          # Find on this network
         time.sleep(1.5)
@@ -4655,6 +4684,8 @@ if SERVER_SHARING:
     key("Down", steps("dashboard", "connections"))
     key("Right")
     go_to("Lantern server")
+    key("Return")              # its screen, on Connect a server
+    pause(KEY_BEFORE)
     kept = connect("01_question", "02_accepted")
     document = kept["document"]
     if sorted(document) != sorted(["schema", "consent", "uses", "history_days", "rankings_accounts", "app", "system", "play"]):
@@ -4697,7 +4728,7 @@ if SERVER_SHARING:
         if up:
             key("Escape")      # the setting
             time.sleep(1)
-            go_to("Lantern server", direction="Up")
+            go_to("Connection", direction="Up")
         key("Return")
         go_to("Disconnect this server", most=4)
         key("Return")

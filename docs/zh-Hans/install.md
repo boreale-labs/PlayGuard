@@ -42,8 +42,8 @@
 - **`previous_build.json`**、**`boot_check.json`** — 原地安装构建之后：被替换的构建名称（它本身作为 `playguard.nro.previous` 保留在 `.nro` 旁边），以及下次启动时的检查（第一个画面出现后删除）
 - **`rescue_report.txt`** — 恢复 sysmodule 执行操作后留下，直到 PlayGuard 在启动时显示它（无法读取的会被删除，PlayGuard 会提示）
 - **`rescue_nonce`** — 一个随机挑战值，恢复 sysmodule 会在报告中回应它，这样 PlayGuard 能区分它写的报告和手写的报告（[sysmodule/rescue/README.md](../../sysmodule/rescue/README.md)，英文）；每次启动都会生成新的
-- **`sync.conf`** — 只有在设置过 *远程访问* 之后才有：连接自身的设置（broker 的设置，包括密码，在 `sd:/config/boreale/link.conf` 中，与其他 Boréale 自制软件共用）；两者都从不出现在报告或上传内容中
-- **`sync/`** — 只在使用 *远程访问* 时才有：已保存的配置，供可选的代理程序使用（`profiles.txt`）；它为某一个系统读取和写入的内容位于该系统的 `nand/<system>/sync/` 中（记录、游戏名称、它所做的更改、它的事件）。sysMMC 和 emuMMC 共用 `sync.conf`，但在 Home Assistant 中是两个设备
+- **`sync.conf`** — 只有在设置过 *Home Assistant* 之后才有：连接自身的设置（broker 的设置，包括密码，在 `sd:/config/boreale/link.conf` 中，与其他 Boréale 自制软件共用）；两者都从不出现在报告或上传内容中
+- **`sync/`** — 只在使用 *Home Assistant* 时才有：已保存的配置，供可选的代理程序使用（`profiles.txt`）；它为某一个系统读取和写入的内容位于该系统的 `nand/<system>/sync/` 中（记录、游戏名称、它所做的更改、它的事件）。sysMMC 和 emuMMC 共用 `sync.conf`，但在 Home Assistant 中是两个设备
 - **`logs/`** — `reports/` 是已保存的诊断报告（从不包含 PIN 或序列号）；`crashes/` 每次崩溃一个文件（是什么让 PlayGuard 停止）；`uploads/` 每份在线发送的报告一个网络快捷方式（`.url`）；`play_timer/` 是开发者工具的游戏时间记录文件。保留多少份报告、崩溃文件和链接：*帮助与关于 › 帮助与诊断 › 日志与报告*（按数量、时间或大小；最新的一份始终保留）
 
 更多内容见 [packaging/README.md](../../packaging/README.md)（英文）。

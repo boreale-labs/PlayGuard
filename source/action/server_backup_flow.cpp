@@ -10,9 +10,9 @@
 #include "action/app_backup_flow.hpp"
 #include "action/full_backup_flow.hpp"
 #include "action/lantern_server_flow.hpp"
-#include "action/notice_sources.hpp"
 #include "action/notices.hpp"
 #include "action/pin_lock.hpp"
+#include "activity/lantern_server_activity.hpp"
 #include "lantern_kit/backup_choice.hpp"
 #include "lantern_kit/platform.hpp"
 #include "ui/play_ui.hpp"
@@ -72,7 +72,7 @@ void start()
         return;
     }
     app_backup_flow::start_daily(*server, app_of(nullptr),
-                                 { notices::open_label("playguard/tabs/connections"_i18n), []() { notice_sources::open_tab(ui::tab::connections, "bh_server_backups"); } },
+                                 { notices::open_label("playguard/server/title"_i18n), []() { aurore::Application::pushActivity(new LanternServerActivity("sv_backups")); } },
                                  []() { ui::refresh_shown_tab(); });
 }
 

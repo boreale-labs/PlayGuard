@@ -210,7 +210,7 @@ for lang, cat in sorted(catalogs.items()):
             if width > TAB_WIDTH:
                 errors.append(f"{lang}: tab name {k} \"{v}\" is {width} columns wide, more than {TAB_WIDTH}")
 
-# The menu paths the catalogs' texts cite ("Connections › Remote access") lead somewhere: they start at one of the sidebar's tabs
+# The menu paths the catalogs' texts cite ("Connections › Home Assistant") lead somewhere: they start at one of the sidebar's tabs
 # (playguard/tabs/, in that language) and every step after it is a label the
 # catalog has (a title, a section, a line). A screen that goes away takes its
 # strings with it (an unused key is an error), so a text that still sends the
@@ -235,7 +235,7 @@ def menu_path_errors(text, lang, labels, tab_re, where):
             last = i == len(steps) - 1
             if step in labels:
                 continue
-            # The last step may run into the sentence: "Connections › Remote access links it".
+            # The last step may run into the sentence: "Connections › Home Assistant links it".
             if last and any(step.startswith(l) and (len(step) == len(l) or not step[len(l)].isalnum()
                                                     or unicodedata.east_asian_width(step[len(l)]) in "WF")
                             for l in labels):

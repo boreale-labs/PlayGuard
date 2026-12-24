@@ -33,12 +33,12 @@ config/playguard/nand/<system>/watch.json     what PlayGuard last saw of the con
                                               limits, the user accounts), to tell what changed outside it (docs/config.md)
 config/playguard/nand/<system>/backups/*.json settings backups (never contain the PIN)
 config/playguard/nand/<system>/cache/         play data per account (activity_*.bin)
-config/playguard/nand/<system>/sync/          with Remote access: the records the optional agent needs (nro_state.txt),
+config/playguard/nand/<system>/sync/          with Home Assistant: the records the optional agent needs (nro_state.txt),
                                               the game names (names.txt), and what the agent wrote (agent_state.txt,
                                               agent_events.log)
-config/playguard/sync.conf               Remote access: the link's settings, the broker's password included (plain text;
+config/playguard/sync.conf               Home Assistant: the link's settings, the broker's password included (plain text;
                                          never in a report or an upload); shared by every system
-config/playguard/sync/profiles.txt       Remote access: the saved profiles, for the optional agent
+config/playguard/sync/profiles.txt       Home Assistant: the saved profiles, for the optional agent
 config/playguard/github_token            GitHub sign-in of the developer tools: the token in plain text,
                                          treat it as a password (Disconnect deletes it)
 config/playguard/rescue_report.txt       left by the recovery sysmodule, read at start-up

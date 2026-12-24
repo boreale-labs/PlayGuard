@@ -42,8 +42,8 @@ PlayGuard のインストール、アップデート、削除の方法と、Play
 - **`previous_build.json`**、**`boot_check.json`** — ビルドをその場でインストールしたあとに使います。置き換えたビルドの名前（そのビルドは `.nro` の隣に `playguard.nro.previous` として残ります）と、次回の起動のチェック（最初の画面が表示されると削除されます）
 - **`rescue_report.txt`** — リカバリー sysmodule が動作したあとに残すファイルです。PlayGuard が起動時に表示するまで残ります（PlayGuard が読み込めない場合は削除され、そのことを知らせます）
 - **`rescue_nonce`** — リカバリー sysmodule がレポートの中で答えるランダムなチャレンジです。これで PlayGuard は、sysmodule が書いたレポートと手で書かれたレポートを見分けられます（[sysmodule/rescue/README.md](../../sysmodule/rescue/README.md)、英語）。起動のたびに新しくなります
-- **`sync.conf`** — *リモートアクセス* を設定したあとにだけ作られます。接続自体の設定です（ブローカーの設定はパスワードも含めて `sd:/config/boreale/link.conf` にあり、ほかの Boréale homebrew と共有します）。どちらもレポートやアップロードには決して含まれません
-- **`sync/`** — *リモートアクセス* を使うときだけ作られます。オプションのエージェント用に保存したプリセット（`profiles.txt`）。エージェントが 1 つのシステムについて読み書きするものは、そのシステムの `nand/<system>/sync/` にあります（記録、ゲーム名、変更した内容、イベント）。sysMMC と emuMMC は `sync.conf` を共有しますが、Home Assistant では 2 つのデバイスになります
+- **`sync.conf`** — *Home Assistant* を設定したあとにだけ作られます。接続自体の設定です（ブローカーの設定はパスワードも含めて `sd:/config/boreale/link.conf` にあり、ほかの Boréale homebrew と共有します）。どちらもレポートやアップロードには決して含まれません
+- **`sync/`** — *Home Assistant* を使うときだけ作られます。オプションのエージェント用に保存したプリセット（`profiles.txt`）。エージェントが 1 つのシステムについて読み書きするものは、そのシステムの `nand/<system>/sync/` にあります（記録、ゲーム名、変更した内容、イベント）。sysMMC と emuMMC は `sync.conf` を共有しますが、Home Assistant では 2 つのデバイスになります
 - **`logs/`** — `reports/`：保存した診断レポート（暗証番号やシリアル番号は含みません）。`crashes/`：クラッシュごとに 1 ファイル（PlayGuard が止まった原因）。`uploads/`：オンラインで送信したレポートごとのインターネットショートカット（`.url`）。`play_timer/`：開発者ツールのプレイ時間記録ファイル。レポート、クラッシュファイル、リンクをいくつ残すかは *ヘルプと情報 › ヘルプと診断 › ログとレポート* で設定します（件数、日数、容量で指定。最新のものは必ず残ります）
 
 詳しくは [packaging/README.md](../../packaging/README.md)（英語）をご覧ください。

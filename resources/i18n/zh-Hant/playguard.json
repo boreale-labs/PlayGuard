@@ -453,14 +453,14 @@
         "rename": {
             "prompt": "在PlayGuard中顯示的名稱",
             "restore": "恢復原名稱",
-            "note": "只有PlayGuard顯示此名稱。HOME選單、主機資料和遠端存取仍使用原名稱。"
+            "note": "只有PlayGuard顯示此名稱。HOME選單、主機資料和Home Assistant仍使用原名稱。"
         },
         "picture": {
             "change": "更換圖片",
             "restore": "恢復原始圖示",
             "title": "在PlayGuard中顯示的圖片",
             "own_note": "主機上的圖示",
-            "note": "只有PlayGuard顯示此圖片。HOME選單、轉發器和遠端存取仍使用原始圖示。",
+            "note": "只有PlayGuard顯示此圖片。HOME選單、轉發器和Home Assistant仍使用原始圖示。",
             "save_err": "無法將圖片儲存到 SD 卡。"
         },
         "sessions": {
@@ -1212,11 +1212,6 @@
         "refresh_title": "用舊載入器製作的轉發器",
         "refresh_detail": "{}：由舊版PlayGuard製作。重新製作後，它們會用此版本的載入器啟動各自的Homebrew。"
     },
-    "hub": {
-        "section_link": "Link",
-        "section_homebrews": "Homebrews",
-        "section_modules": "選用模組"
-    },
     "hbmenu": {
         "section": "自製軟體選單",
         "cell": "鎖定自製軟體選單",
@@ -1637,18 +1632,17 @@
         "unknown": "系統小程式 ({})"
     },
     "sync": {
-        "title": "遠端存取",
-        "intro": "將這台主機連線到 MQTT broker（Home Assistant 的 Mosquitto 應用程式，或其他任何 broker）：Home Assistant 隨後會顯示它的狀態和遊玩時間，並可以向它傳送指令。連線在 PlayGuard 開啟期間運作，有 Boréale 代理程式（連線 › Boréale 代理程式）時則會一直運作，並為所有 Boréale Homebrews 保持連線。Broker 的設定儲存在 {} 中，其餘儲存在 {} 中。",
-        "section_status": "Home Assistant 連線 (MQTT)",
+        "title": "Home Assistant",
+        "off_title": "尚未連線",
+        "off_text": "在 Home Assistant 中查看遊玩時間，並從那裡向這台主機傳送指令。",
+        "connect": "連接這台主機",
+        "connection": "連線",
         "status": "狀態",
         "sync_now": "立即同步",
         "sync_now_done": "正在重新發布所有內容。",
         "not_running": "連線未在運作：請先開啟它並填寫 broker。",
         "log": "紀錄",
-        "section_broker": "Broker（MQTT）",
-        "broker": "代理伺服器設定",
         "none": "未設定",
-        "section_console": "本主機",
         "id": "主機 ID",
         "id_body": "主機在 broker 上的 ID：{}。它的主題以 {} 開頭。它由主機自行產生，絕不是序號。",
         "policy": "收到的指令",
@@ -1660,7 +1654,6 @@
         "timer_writes": "允許指令變更遊玩時間",
         "timer_writes_body": "這樣指令就能變更遊玩時間上限、就寢時間和延長時間。計時器正在倒數時，PlayGuard 會用已儲存的 PIN碼 暫時解除家長監護，寫入後再重新鎖定，與在此所做的變更相同。屆時任何能向你的 broker 發布訊息的人都能變更它們：請為 PlayGuard 設定專用的 broker 使用者。",
         "timer_writes_confirm": "允許",
-        "section_ha": "Home Assistant",
         "ha_connect": "連接到 Home Assistant",
         "ha_install_body": "用能開啟 Home Assistant 的手機掃描（My Home Assistant 會詢問一次它的位址）。1：在 Marketplace 中安裝 PlayGuard：主機隨後會自動出現。2：若沒有出現，請手動新增。",
         "ha_marketplace": "1. Marketplace 中的 PlayGuard",
@@ -1668,13 +1661,11 @@
         "ha_add": "2. 新增主機",
         "ha_add_caption": "主機 ID：{}",
         "ha_add_caption_none": "如果 Home Assistant 沒有提示新增",
-        "ha_connect_hint": "MQTT 與實體設定步驟",
         "discovery": "在 Home Assistant 中建立裝置（MQTT 探索）",
         "report": "發布所要求的診斷報告",
         "serial": "發布序號（僅傳送至 broker）",
         "published_data": "發布的資料",
         "published_count": "{}/{}",
-        "published_note": "家長監護設定一律會發布。關閉的項目會從 broker 清除，並從 Home Assistant 移除。",
         "publish_activity": "發布遊戲時間（今天、本週、每天）",
         "publish_games": "發布遊戲（清單、每款的遊戲時間）",
         "publish_icons": "發布遊戲圖示（已安裝和玩過的）",
@@ -1707,7 +1698,7 @@
         "status_agent": "代理程式 {} 負責維持連線：PlayGuard 把讀取到的內容交給它，並執行它轉交的指令。",
         "status_agent_read_only": "代理程式單獨執行時不會變更任何設定：PlayGuard 上次處於唯讀模式，或自 PlayGuard 上次執行以來韌體已變更。",
         "state_agent": "{} · 透過代理程式",
-        "state_agent_refused": "代理程式 {} 需要更新（連線 › Boréale 代理程式）",
+        "state_agent_refused": "代理程式 {} 需要更新（連線 › 元件）",
         "ask_body": "透過遠端連線收到一則指令：{}。\n\n要在這台主機上執行嗎？",
         "ask_confirm": "執行",
         "done": "遠端指令已執行：{}。",
@@ -1750,8 +1741,8 @@
             "unknown_entity": "未知指令",
             "invalid": "無效的值",
             "out_of_range": "數值超出範圍",
-            "policy_off": "指令遭拒絕（遠端存取）",
-            "timer_writes_disabled": "遠端變更遊玩時間已關閉（遠端存取）",
+            "policy_off": "指令遭拒絕（Home Assistant）",
+            "timer_writes_disabled": "遠端變更遊玩時間已關閉（Home Assistant）",
             "read_only": "唯讀模式",
             "not_confirmed": "未確認",
             "gated": "遊玩時間正在計時，且無法解除",
@@ -2119,7 +2110,7 @@
         "remove": "移除",
         "removed": "已移除排定的設定檔。",
         "soon": "透過 Home Assistant",
-        "soon_note": "PlayGuard 只在開啟時執行，因此無法在指定的日子自行切換設定檔。Home Assistant 可以：「連線 › 遠端存取」會將主機連線到它，再由自動化依據行事曆或學校假期選擇設定檔（它的「設定檔」選擇器）。"
+        "soon_note": "PlayGuard 只在開啟時執行，因此無法在指定的日子自行切換設定檔。Home Assistant 可以：「連線 › Home Assistant」會將主機連線到它，再由自動化依據行事曆或學校假期選擇設定檔（它的「設定檔」選擇器）。"
     },
     "sigpatch": {
         "set_aside": "將Sigpatch檔案移到一旁",
@@ -2129,10 +2120,13 @@
         "done": "Sigpatch檔案已移到一旁。請重新啟動主機，然後再試一次轉發器。"
     },
     "boreale": {
-        "this_app": "本應用程式",
+        "others": "其他 Boréale 自製軟體",
         "open_manual": "請從自製軟體選單開啟 {}。"
     },
     "kit": {
+        "link": {
+            "title": "連線"
+        },
         "about": {
             "support_body": "{0} 免費、開源且無廣告。如果它對你的家庭有幫助，可以支持它的開發：用手機掃描 QR 碼。"
         },
@@ -2182,16 +2176,14 @@
         "write_err": "無法將休息設定儲存到 SD 卡。"
     },
     "server": {
-        "section": "在你自己的伺服器上",
         "title": "Lantern 伺服器",
+        "off_title": "尚未連線",
+        "connect": "連接伺服器",
         "backups": "加密備份",
         "not_connected": "未連線",
         "signed_out": "請重新登入",
         "connect_why": "將 PlayGuard 連線到你自己的 Lantern 伺服器。該伺服器能為 PlayGuard 做的事會顯示在這裡。",
         "note_asking": "正在詢問伺服器能為 PlayGuard 做什麼…",
-        "note_backups": "傳送前先在此主機上加密：伺服器無法讀取。你同意後，PlayGuard 每天最多傳送一份，且僅在內容有變更時傳送。其中絕不包含 PIN 碼、你的伺服器及其存取權限。",
-        "note_messages": "管理此伺服器的人可以在這裡傳訊息給你，你也可以回覆。",
-        "note_sharing": "由你選擇本機告訴伺服器什麼。同意之前需要輸入 PIN，停止時不需要。",
         "note_nothing": "此伺服器目前沒有可供 PlayGuard 使用的功能。",
         "note_silent": "伺服器目前沒有回應。",
         "note_signed_out": "伺服器不再接受此主機的存取權限。請重新登入以繼續。",
@@ -2331,6 +2323,18 @@
         "clock": {
             "what": "遊玩時間限制依據網路時鐘計算。若網路時鐘不準確（例如主機從未連線至任天堂伺服器），可在此透過公用時間伺服器設定。",
             "limits": "變更時鐘會讓今天的遊玩時間重新計算：每日上限將再次全部可用。"
+        },
+        "published": {
+            "what": "家長監護設定一律會發布。關閉的項目會從 broker 清除，並從 Home Assistant 移除。"
+        },
+        "server_backups": {
+            "what": "傳送前先在此主機上加密：伺服器無法讀取。你同意後，PlayGuard 每天最多傳送一份，且僅在內容有變更時傳送。其中絕不包含 PIN 碼、你的伺服器及其存取權限。"
+        },
+        "server_messages": {
+            "what": "管理此伺服器的人可以在這裡傳訊息給你，你也可以回覆。"
+        },
+        "server_sharing": {
+            "what": "由你選擇本機告訴伺服器什麼。同意之前需要輸入 PIN，停止時不需要。"
         }
     },
     "sections": {

@@ -1,6 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/sync_conf_edit.hpp"
 
+#include <optional>
 #include <string>
 
 #include <aurore.hpp>
@@ -14,6 +15,14 @@ using namespace aurore::literals;
 
 namespace sync_conf_edit
 {
+namespace
+{
+std::optional<SyncConf> s_writing;   // the last change, until it is written
+unsigned                s_turn = 0;
+}   // namespace
+
+SyncConf current() { return s_writing ? *s_writing : sync_files::load(); }
+
 bool commit(const SyncConf& current, const SyncConf& next, const ui::Weak& screen,
             std::function<void(const SyncConf&)> show)
 {
@@ -24,12 +33,15 @@ bool commit(const SyncConf& current, const SyncConf& next, const ui::Weak& scree
         return false;
     }
     show(next);
+    s_writing           = next;
+    const unsigned turn = ++s_turn;
     // Written off the UI thread, then the link (and the agent) read it again.
-    ui::write_later("sync.conf", [screen, next, show]() {
+    ui::write_later("sync.conf", [screen, next, show, turn]() {
         std::string error;
         const bool saved = sync_files::save(next, &error);
-        aurore::sync([screen, saved, error, show]() {
-            const auto reread = ui::guarded(screen, [show]() { show(sync_files::load()); });
+        aurore::sync([screen, saved, error, show, turn]() {
+            if (turn == s_turn) s_writing.reset();
+            const auto reread = ui::guarded(screen, [show]() { show(sync_conf_edit::current()); });
             if (!saved) {
                 ui::error("playguard/sync/save_err"_i18n + " — " + error);
                 reread();

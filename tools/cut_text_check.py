@@ -5,7 +5,7 @@ normal text size and the larger one.
 
 For each language and size, starts the desktop build (build-desktop/playguard)
 on the tabs, shows Preferences' short screens and Help's Logs and reports, Play timer's
-short screens, every tab of the rail and, from About, its Developer screen (top to bottom), then, from Today, Stop for today:
+short screens, Connections' (the link on, the agent on the SD card), every tab of the rail and, from About, its Developer screen (top to bottom), then, from Today, Stop for today:
 its picker, the confirmation of the unlock it needs and the failure dialog
 of that unlock (PLAYGUARD_SIM_FAIL=unlock); then Show the child. It reads
 what PLAYGUARD_SIM_CUT_TEXT=1 gathered in the run folder's cut_text.txt
@@ -28,6 +28,7 @@ import glob
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -42,6 +43,9 @@ TABS = 9                # the rail: Today … About
 PREFS_LINES = 7          # Preferences' menu: Appearance … Sidebar
 TEXT_SIZE = 2            # the one of them that opens a list (from 0)
 TIMER_LINES = 7          # Play timer's lines: Per-day limits … Advanced (no pauses, the timer suspends)
+CONNECTIONS = 5          # the rail's tab (from 0)
+LINK_LINES = 6           # Home Assistant's lines, the link on: Connection … Advanced
+LINK_ACTIONS = (3, 4)    # those that open no screen: Sync now, the integration's codes
 TAB_WAIT_S = 1.3         # a tab drawn, then a sample (once a second)
 # The failure dialog's line in the log (ui::error), whatever the language:
 # the simulated service's refusal, as rc_text gives it.
@@ -202,6 +206,32 @@ def walk_ages():
         press("Up")
 
 
+def walk_connections():
+    """Connections' screens, the link on and its broker not answering: Home
+    Assistant and what its lines open, the Lantern server, the components with
+    the agent's checks; from Today on the rail, and back to it."""
+    for _ in range(CONNECTIONS):
+        press("Down")
+    press("Right")
+    press("Return")                     # Home Assistant
+    time.sleep(TAB_WAIT_S)
+    for line in range(LINK_LINES):
+        if line not in LINK_ACTIONS:
+            press("Return")
+            time.sleep(TAB_WAIT_S)
+            press("Escape")
+        press("Down")
+    press("Escape")
+    for _ in range(2):                  # the Lantern server, the components
+        press("Down")
+        press("Return")
+        time.sleep(TAB_WAIT_S)
+        press("Escape")
+    press("Left")
+    for _ in range(CONNECTIONS):
+        press("Up")
+
+
 def walk_shore():
     """The places of the "horizon" main screen, its settings, then its child screen."""
     press("r")                      # the week
@@ -239,6 +269,17 @@ def run(out, lang, size, look=None):
         f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": %d, "dev_mode": true, '
                 '"extra_auto_restore": false, "pin_pauses": false, "pin_ask_again": false%s}'
                 % (lang, size, 0 if look == CHOICE else 99, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "%s"}}' % (look or "boreale") if look != CHOICE else ""))
+    if not look:                        # Connections' screens with all their lines (walk_connections)
+        shared = os.path.join(data, "sd", "config", "boreale")
+        agent = os.path.join(data, "sd", "atmosphere", "contents", "4200000000504741")
+        os.makedirs(shared)
+        os.makedirs(agent)
+        with open(os.path.join(shared, "link.conf"), "w") as f:
+            f.write("schema=1\nenabled=1\nhost=127.0.0.1\nport=9\nallow_anonymous=1\n")
+        with open(os.path.join(agent, "exefs.nsp"), "wb") as f:
+            f.write(b"agent")
+        with open(os.path.join(agent, "version.txt"), "w") as f:
+            f.write("version=9.9.9\n")
     cuts = os.path.join(base, "run", "cut_text.txt")   # the app's working directory
     log = os.path.join(base, "app.log")
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", TZ="UTC", PLAYGUARD_SIM_NOW="1791475200",
@@ -260,7 +301,8 @@ def run(out, lang, size, look=None):
         cmd = (["stdbuf", "-oL", "-eL"] if shutil.which("stdbuf") else []) + [APP]
         if shutil.which("dbus-run-session"):
             cmd = ["dbus-run-session", "--"] + cmd
-        app = subprocess.Popen(cmd, cwd=os.path.join(base, "run"), env=env, stdout=lf, stderr=subprocess.STDOUT)
+        app = subprocess.Popen(cmd, cwd=os.path.join(base, "run"), env=env, stdout=lf, stderr=subprocess.STDOUT,
+                               start_new_session=True)
     try:
         for _ in range(60):
             time.sleep(0.5)
@@ -284,13 +326,17 @@ def run(out, lang, size, look=None):
             walk_prefs()
             walk_timer()
             walk_ages()
+            walk_connections()
             walk_tabs(lang, size, log)
     finally:
-        app.terminate()
-        try:
-            app.wait(5)
-        except subprocess.TimeoutExpired:
-            app.kill()
+        for how in (signal.SIGTERM, signal.SIGKILL):   # the D-Bus session and the app in it
+            try:
+                os.killpg(app.pid, how)
+                app.wait(5)
+            except subprocess.TimeoutExpired:
+                continue
+            except ProcessLookupError:
+                break
     if not look:                        # the journal, written whole once the app is closed
         journal = "".join(open(path, encoding="utf-8", errors="replace").read()
                           for path in glob.glob(os.path.join(data, "logs", "sessions", "*.txt")))
@@ -299,6 +345,12 @@ def run(out, lang, size, look=None):
                 sys.exit(f"{lang} {size}: Preferences' screen '{screen}' was not opened (see {data}/logs)")
         if "protection: age restrictions opened" not in journal:
             sys.exit(f"{lang} {size}: the age restrictions were not opened (see {data}/logs)")
+        for screen in ("link", "published", "orders", "advanced"):
+            if f"Home Assistant: screen '{screen}' opened" not in journal:
+                sys.exit(f"{lang} {size}: Home Assistant's screen '{screen}' was not opened (see {data}/logs)")
+        for logged_line in ("broker's settings opened", "Lantern server: screen opened"):
+            if logged_line not in journal:
+                sys.exit(f"{lang} {size}: no '{logged_line}' in the journal (see {data}/logs)")
         for screen in ("bedtime", "extra", "advanced"):
             if f"play timer: screen '{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Play timer's screen '{screen}' was not opened (see {data}/logs)")

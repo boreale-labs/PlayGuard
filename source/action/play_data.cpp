@@ -254,7 +254,7 @@ void owners_changed(const std::vector<Key>& keys)
     }
     reload_history();
     notify();
-    fetch(nullptr);   // the time per account Remote access publishes
+    fetch(nullptr);   // the time per account the link to Home Assistant publishes
 }
 
 std::shared_ptr<const activity_history::History> history(const Key& key)

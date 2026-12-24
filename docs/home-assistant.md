@@ -21,18 +21,18 @@ Assistant is the easy path.
 - Home Assistant **2026.5 or later** (the bedtime's `time` entities: an older
   one refuses the whole device), with the **MQTT** integration set up, and a broker: the
   **Mosquitto broker** app (Settings › Apps; an add-on in older Home Assistant) or any other MQTT broker,
-  in version 5.0 or 3.1.1 (EMQX, HiveMQ, NanoMQ, VerneMQ …): *Broker settings ›
+  in version 5.0 or 3.1.1 (EMQX, HiveMQ, NanoMQ, VerneMQ …): *Advanced ›
   MQTT version* is automatic (5.0, else 3.1.1).
 - A broker user for PlayGuard. With the Mosquitto app, any Home Assistant
   user can log in: create one named `playguard` (Settings › People › Users,
   "can only log in from the local network"), or add a login in the app's
   configuration.
 - The console on the same network as the broker, with a PlayGuard that has
-  *Connections › Remote access*.
+  *Connections › Home Assistant*.
 
 ## Set it up on the console
 
-1. Open PlayGuard › **Connections › Remote access › Broker settings**: the
+1. Open PlayGuard › **Connections › Home Assistant › Connect this console**: the
    screen is shared with the other Boréale homebrews, which read the same
    settings.
 2. **Broker address**: the IP address or name of the machine running the
@@ -45,8 +45,8 @@ Assistant is the easy path.
    Settings › System › Console Nickname), or *Nintendo Switch* when
    *Publish the versions and hardware* is off.
 5. Turn **Connect to the broker** on. The console gets a random id (8
-   characters, never the serial number), and **Status** (back on *Remote
-   access*) reads *Online* within a few seconds.
+   characters, never the serial number), and **Connection** (back on *Home
+   Assistant*) reads *Online* within a few seconds.
 
 Changing any of these asks for the PIN when *Protection › Protect PlayGuard with the PIN* is
 set to *Before a change*: the link can change the console.
@@ -60,7 +60,7 @@ same link while PlayGuard is closed, with the same settings:
 1. PlayGuard › **Connections › Components › Boréale agent › Install**
    (PlayGuard carries it; or extract `boreale-link.zip` from the release at
    the SD card's root). It starts at once, and at every boot.
-2. Nothing else to set up: it reads *Remote access*. Its **Status** then reads
+2. Nothing else to set up: it reads the same settings. **Connection** then reads
    *Online · through the agent*.
 3. When a newer agent is there (the one an update of PlayGuard carries, or a
    release on GitHub), *Connections › Components* offers it when it goes with this
@@ -106,7 +106,7 @@ device's info shows both), Last order, Network clock accurate, Export a diagnost
 report, User accounts, and the console's own but the free space, Battery,
 Charging and Docked.
 
-**Published data** (*Remote access › Published data*, behind the PIN):
+**Published data** (*Home Assistant › Published data*, behind the PIN):
 the parental controls and the play timer always are; the play time, the
 games, the games' icons, the console's state (battery, storage, dock), the network (IP address,
 Wi-Fi), the versions and hardware (model, firmware, Atmosphère) and the
@@ -126,7 +126,7 @@ ran gets its icon the next time PlayGuard is opened. Only games are listed
 (their names, icons, play time per game): a homebrew (a forwarder on the HOME
 menu, PlayGuard's own or another) counts in the play time as one total, the
 homebrews and forwarders as numbers in the games document, and the one in
-front is named in *Now playing*, game or homebrew. **The serial number** is only published once *Remote access › Published data › Publish
+front is named in *Now playing*, game or homebrew. **The serial number** is only published once *Home Assistant › Published data › Publish
 the serial number* is on (the default): it then goes to the broker, and
 never into a report. On a console whose PRODINFO is blanked, it is the real
 one, from Atmosphère's backup of it on the SD card. Its entity, and the
@@ -175,8 +175,8 @@ needs Home Assistant 2026.11 or later, which has the Marketplace built in
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=boreale-labs&repository=boreale-ha&category=integration)
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=boreale)
 
-From the console: **Remote access › Home Assistant › Connect to Home Assistant ›**
-(below the *Create the device in Home Assistant* switch) shows the same two links as QR codes, for a phone where Home
+From the console: **Connections › Home Assistant › Connect to Home Assistant ›**
+shows the same two links as QR codes, for a phone where Home
 Assistant opens (My Home Assistant asks once for its address). The first opens
 the repository in the Marketplace: *Install*; the console then shows up by
 itself in *Settings › Devices & services*. The second adds it
@@ -338,22 +338,22 @@ Entity ids depend on the console's name; check them on the device's page.
 - **sysMMC and emuMMC**: both use the same settings (set up once), but
   each has its own parental controls, so each is a device of its own in Home
   Assistant: the emuMMC's id differs from the console id by its first digit
-  (*Remote access › Console id* shows the one in use) and its name ends in
+  (*Home Assistant › Advanced › Console id* shows the one in use) and its name ends in
   *(emuMMC)*. An order reaches only the system it was sent to, when that
   system next runs.
 
 ## When it does not connect
 
-*Remote access › Status* says why, and *Log* opens a screen with the last lines, newest first (each with its time; filter by app, link or loop; a line in amber is a stop of the agent's loop; export to the SD card):
+*Home Assistant › Connection* says why; under *Advanced*, *Status* says it in full and *Log* opens a screen with the last lines, newest first (each with its time; filter by app, link or loop; a line in amber is a stop of the agent's loop; export to the SD card):
 
 | Status | What to check |
 |---|---|
-| *Incomplete: the broker's address is missing* | Fill in *Broker address* (*Remote access › Broker settings*). |
+| *Incomplete: the broker's address is missing* | Fill in *Broker address* (*Home Assistant › Connection*). |
 | *Not connected: cannot find …* | The name does not resolve: use the IP address. |
 | *Not connected: connect: Connection refused* / *no answer from the broker* | Wrong address or port, the broker is stopped, or a firewall is in the way. |
 | *Not connected: the broker refused the connection: bad user name or password* | The user name or password. |
 | *Not connected: the broker refused a subscription* | The user's access list (above). |
-| *Not connected: the broker does not speak this MQTT version* | *Broker settings › MQTT version* is set to one the broker does not take: set it back to *Automatic*. |
+| *Not connected: the broker does not speak this MQTT version* | *Advanced › MQTT version* is set to one the broker does not take: set it back to *Automatic*. |
 | *Not connected: the broker does not keep retained messages* | The broker (5.0) says it does not keep them; the link needs them: turn them on in its settings. |
 
 The console retries on its own: after 5 seconds, then twice as long each time,
@@ -366,7 +366,7 @@ console set up with a random id keeps its topics' form; the id it had is
 published as `identity.former_id` in the system document, so that the
 integration can attach the console it already knew. `link.conf` is not
 rewritten. If the console's id cannot be read, the stored one is used.
-PlayGuard and the agent use the same id, which *Remote access* shows. The
+PlayGuard and the agent use the same id, which *Home Assistant › Advanced* shows. The
 first time PlayGuard is opened after the change, it sends the games' icons
 again under the new id and clears what the broker kept under the old one,
 but for its `offline`. Nothing is removed from Home Assistant.

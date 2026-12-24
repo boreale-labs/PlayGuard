@@ -453,14 +453,14 @@
         "rename": {
             "prompt": "Name shown in PlayGuard",
             "restore": "Restore the original name",
-            "note": "Only PlayGuard shows this name. The HOME menu, the console's data and Remote access keep the original one."
+            "note": "Only PlayGuard shows this name. The HOME menu, the console's data and Home Assistant keep the original one."
         },
         "picture": {
             "change": "Change the picture",
             "restore": "Restore the original icon",
             "title": "Its picture in PlayGuard",
             "own_note": "The one the console has",
-            "note": "Only PlayGuard shows this picture. The HOME menu, the forwarders and Remote access keep the original icon.",
+            "note": "Only PlayGuard shows this picture. The HOME menu, the forwarders and Home Assistant keep the original icon.",
             "save_err": "The picture could not be saved to the SD card."
         },
         "sessions": {
@@ -1212,11 +1212,6 @@
         "refresh_title": "Forwarders made with an older loader",
         "refresh_detail": "{}: made by an older PlayGuard. Made again, they start their homebrew with this build's loader."
     },
-    "hub": {
-        "section_link": "Link",
-        "section_homebrews": "Homebrews",
-        "section_modules": "Optional modules"
-    },
     "hbmenu": {
         "section": "Homebrew menu",
         "cell": "Lock the homebrew menu",
@@ -1637,18 +1632,17 @@
         "unknown": "System applet ({})"
     },
     "sync": {
-        "title": "Remote access",
-        "intro": "Links this console to an MQTT broker (Home Assistant's Mosquitto app, or any other): Home Assistant then shows its state and play time, and can send it orders. The link runs while PlayGuard is open, or all the time with the Boréale agent (Connections › Boréale agent), which keeps it up for every Boréale homebrew. The broker's settings are kept in {}, the rest in {}.",
-        "section_status": "Home Assistant link (MQTT)",
+        "title": "Home Assistant",
+        "off_title": "Not connected yet",
+        "off_text": "Follow the play time from Home Assistant, and send this console orders from there.",
+        "connect": "Connect this console",
+        "connection": "Connection",
         "status": "Status",
         "sync_now": "Sync now",
         "sync_now_done": "Everything is being published again.",
         "not_running": "The link is not running: turn it on and fill in the broker first.",
         "log": "Log",
-        "section_broker": "Broker (MQTT)",
-        "broker": "Broker settings",
         "none": "Not set",
-        "section_console": "This console",
         "id": "Console id",
         "id_body": "The console's id on the broker: {}. Its topics start with {}. The console makes it itself, and it is never the serial number.",
         "policy": "Orders received",
@@ -1660,7 +1654,6 @@
         "timer_writes": "Orders may change the play timer",
         "timer_writes_body": "Orders may then change the play-time limits, bedtime and extra time. When the timer counts down, PlayGuard unlocks parental controls for a moment with the stored PIN, writes, and locks again, as for a change made here. Anyone who can publish to your broker could then change them: give PlayGuard a broker user of its own.",
         "timer_writes_confirm": "Allow",
-        "section_ha": "Home Assistant",
         "ha_connect": "Connect to Home Assistant",
         "ha_install_body": "Scan with a phone where Home Assistant opens (My Home Assistant asks once for its address). 1: Install PlayGuard from the Marketplace: the console then shows up by itself. 2: if it does not, add it.",
         "ha_marketplace": "1. PlayGuard in the Marketplace",
@@ -1668,13 +1661,11 @@
         "ha_add": "2. Add the console",
         "ha_add_caption": "Console id: {}",
         "ha_add_caption_none": "If Home Assistant does not offer it",
-        "ha_connect_hint": "MQTT and entities steps",
         "discovery": "Create the device in Home Assistant (MQTT discovery)",
         "report": "Publish the diagnostic reports asked for",
         "serial": "Publish the serial number (to the broker only)",
         "published_data": "Published data",
         "published_count": "{} of {}",
-        "published_note": "The parental controls are always published. What is turned off is cleared from the broker and removed from Home Assistant.",
         "publish_activity": "Publish the play time (today, the week, each day)",
         "publish_games": "Publish the games (the list, each one's play time)",
         "publish_icons": "Publish the games' icons (installed and played)",
@@ -1707,7 +1698,7 @@
         "status_agent": "The agent {} holds the link: PlayGuard passes it what it reads and carries out the orders it hands over.",
         "status_agent_read_only": "On its own, the agent changes nothing: PlayGuard was in read-only mode, or the firmware changed since PlayGuard last ran.",
         "state_agent": "{} · through the agent",
-        "state_agent_refused": "The agent {} needs an update (Connections › Boréale agent)",
+        "state_agent_refused": "The agent {} needs an update (Connections › Components)",
         "ask_body": "An order came through the remote link: {}.\n\nCarry it out on this console?",
         "ask_confirm": "Carry it out",
         "done": "Remote order done: {}.",
@@ -1750,8 +1741,8 @@
             "unknown_entity": "unknown order",
             "invalid": "invalid value",
             "out_of_range": "value out of range",
-            "policy_off": "orders are refused (Remote access)",
-            "timer_writes_disabled": "changing the play timer remotely is off (Remote access)",
+            "policy_off": "orders are refused (Home Assistant)",
+            "timer_writes_disabled": "changing the play timer remotely is off (Home Assistant)",
             "read_only": "read-only mode",
             "not_confirmed": "not confirmed",
             "gated": "the play timer is counting down and could not be unlocked",
@@ -2119,7 +2110,7 @@
         "remove": "Remove it",
         "removed": "Scheduled profile removed.",
         "soon": "With Home Assistant",
-        "soon_note": "PlayGuard runs only while it is open, so it cannot switch a profile on the right day by itself. Home Assistant can: Connections › Remote access links the console to it, and an automation picks the profile (its Profile select) from a calendar or the school holidays."
+        "soon_note": "PlayGuard runs only while it is open, so it cannot switch a profile on the right day by itself. Home Assistant can: Connections › Home Assistant links the console to it, and an automation picks the profile (its Profile select) from a calendar or the school holidays."
     },
     "sigpatch": {
         "set_aside": "Set the sigpatch files aside",
@@ -2129,10 +2120,13 @@
         "done": "The sigpatch files are set aside. Restart the console, then try the forwarder again."
     },
     "boreale": {
-        "this_app": "This app",
+        "others": "Other Boréale homebrews",
         "open_manual": "Open {} from the homebrew menu."
     },
     "kit": {
+        "link": {
+            "title": "Connection"
+        },
         "about": {
             "support_body": "{0} is free, open source and has no ads. If it helps your family, you can support its development: scan a code with your phone."
         },
@@ -2182,16 +2176,14 @@
         "write_err": "The pauses could not be saved to the SD card."
     },
     "server": {
-        "section": "On your own server",
         "title": "Lantern server",
+        "off_title": "Not connected yet",
+        "connect": "Connect a server",
         "backups": "Encrypted backups",
         "not_connected": "Not connected",
         "signed_out": "Sign in again",
         "connect_why": "Connect PlayGuard to your own Lantern server. What that server can do for PlayGuard shows here.",
         "note_asking": "Asking the server what it can do for PlayGuard…",
-        "note_backups": "Encrypted on this console before it leaves: the server cannot read it. Once you agree, PlayGuard sends one a day at most, when something changed. Never in it: the PIN, your servers and their accesses.",
-        "note_messages": "The people who run this server can write to you here, and you can answer.",
-        "note_sharing": "You choose what this console tells the server. The PIN is asked before a yes, never to stop.",
         "note_nothing": "This server has nothing for PlayGuard at the moment.",
         "note_silent": "The server does not answer at the moment.",
         "note_signed_out": "The server no longer takes this console's access. Sign in again to go on.",
@@ -2331,6 +2323,18 @@
         "clock": {
             "what": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
             "limits": "Changing the clock starts today's play time over: the whole daily limit is available again."
+        },
+        "published": {
+            "what": "The parental controls are always published. What is turned off is cleared from the broker and removed from Home Assistant."
+        },
+        "server_backups": {
+            "what": "Encrypted on this console before it leaves: the server cannot read it. Once you agree, PlayGuard sends one a day at most, when something changed. Never in it: the PIN, your servers and their accesses."
+        },
+        "server_messages": {
+            "what": "The people who run this server can write to you here, and you can answer."
+        },
+        "server_sharing": {
+            "what": "You choose what this console tells the server. The PIN is asked before a yes, never to stop."
         }
     },
     "sections": {

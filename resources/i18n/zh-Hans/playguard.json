@@ -453,14 +453,14 @@
         "rename": {
             "prompt": "在PlayGuard中显示的名称",
             "restore": "恢复原名称",
-            "note": "只有PlayGuard显示此名称。HOME菜单、主机数据和远程访问仍使用原名称。"
+            "note": "只有PlayGuard显示此名称。HOME菜单、主机数据和Home Assistant仍使用原名称。"
         },
         "picture": {
             "change": "更换图片",
             "restore": "恢复原始图标",
             "title": "在PlayGuard中显示的图片",
             "own_note": "主机上的图标",
-            "note": "只有PlayGuard显示此图片。HOME菜单、转发器和远程访问仍使用原始图标。",
+            "note": "只有PlayGuard显示此图片。HOME菜单、转发器和Home Assistant仍使用原始图标。",
             "save_err": "无法将图片保存到 SD 卡。"
         },
         "sessions": {
@@ -1212,11 +1212,6 @@
         "refresh_title": "用旧加载器制作的转发器",
         "refresh_detail": "{}：由旧版PlayGuard制作。重新制作后，它们将用此版本的加载器启动各自的Homebrew。"
     },
-    "hub": {
-        "section_link": "Link",
-        "section_homebrews": "Homebrews",
-        "section_modules": "可选模块"
-    },
     "hbmenu": {
         "section": "自制软件菜单",
         "cell": "锁定自制软件菜单",
@@ -1637,18 +1632,17 @@
         "unknown": "系统小程序 ({})"
     },
     "sync": {
-        "title": "远程访问",
-        "intro": "把这台主机连接到 MQTT broker（Home Assistant 的 Mosquitto 应用，或其他任何 broker）：Home Assistant 随后会显示它的状态和游戏时间，并可以向它发送指令。连接在 PlayGuard 打开期间运行，有 Boréale 代理（连接 › Boréale 代理）时则始终运行，并为所有 Boréale Homebrews 保持连接。Broker 的设置保存在 {} 中，其余保存在 {} 中。",
-        "section_status": "Home Assistant 连接 (MQTT)",
+        "title": "Home Assistant",
+        "off_title": "尚未连接",
+        "off_text": "在 Home Assistant 中查看游戏时间，并从那里向本主机发送指令。",
+        "connect": "连接本主机",
+        "connection": "连接",
         "status": "状态",
         "sync_now": "立即同步",
         "sync_now_done": "正在重新发布所有内容。",
         "not_running": "连接未运行：请先开启它并填写 broker。",
         "log": "日志",
-        "section_broker": "Broker（MQTT）",
-        "broker": "代理服务器设置",
         "none": "未设置",
-        "section_console": "本主机",
         "id": "主机 ID",
         "id_body": "主机在 broker 上的 ID：{}。它的主题以 {} 开头。它由主机自行生成，绝不是序列号。",
         "policy": "收到的指令",
@@ -1660,7 +1654,6 @@
         "timer_writes": "允许指令更改游戏时间",
         "timer_writes_body": "这样指令就可以更改游戏时间限制、就寝时间和加时。计时器正在计时时，PlayGuard 会用已保存的 PIN 暂时解除家长控制，写入后再重新锁定，与在这里所做的更改相同。届时任何能向你的 broker 发布消息的人都可以更改它们：请给 PlayGuard 一个专用的 broker 用户。",
         "timer_writes_confirm": "允许",
-        "section_ha": "Home Assistant",
         "ha_connect": "连接到 Home Assistant",
         "ha_install_body": "用能打开 Home Assistant 的手机扫描（My Home Assistant 会询问一次它的地址）。1：在 Marketplace 中安装 PlayGuard：主机随后会自动出现。2：如果没有出现，请手动添加。",
         "ha_marketplace": "1. Marketplace 中的 PlayGuard",
@@ -1668,13 +1661,11 @@
         "ha_add": "2. 添加主机",
         "ha_add_caption": "主机 ID：{}",
         "ha_add_caption_none": "如果 Home Assistant 没有提示添加",
-        "ha_connect_hint": "MQTT 与实体设置步骤",
         "discovery": "在 Home Assistant 中创建设备（MQTT 发现）",
         "report": "发布所请求的诊断报告",
         "serial": "发布序列号（仅发给 broker）",
         "published_data": "发布的数据",
         "published_count": "{}/{}",
-        "published_note": "家长控制始终会发布。关闭的项目会从 broker 清除，并从 Home Assistant 移除。",
         "publish_activity": "发布游戏时间（今天、本周、每天）",
         "publish_games": "发布游戏（列表、每款的游戏时间）",
         "publish_icons": "发布游戏图标（已安装和玩过的）",
@@ -1707,7 +1698,7 @@
         "status_agent": "代理程序 {} 负责维持连接：PlayGuard 把读取到的内容交给它，并执行它转交的指令。",
         "status_agent_read_only": "代理程序单独运行时不会更改任何内容：PlayGuard 上次处于只读模式，或者自 PlayGuard 上次运行以来系统版本已更改。",
         "state_agent": "{} · 经由代理程序",
-        "state_agent_refused": "代理程序 {} 需要更新（连接 › Boréale 代理）",
+        "state_agent_refused": "代理程序 {} 需要更新（连接 › 组件）",
         "ask_body": "通过远程连接收到一条指令：{}。\n\n要在这台主机上执行吗？",
         "ask_confirm": "执行",
         "done": "远程指令已执行：{}。",
@@ -1750,8 +1741,8 @@
             "unknown_entity": "未知指令",
             "invalid": "无效的值",
             "out_of_range": "数值超出范围",
-            "policy_off": "指令被拒绝（远程访问）",
-            "timer_writes_disabled": "远程更改游戏时间已关闭（远程访问）",
+            "policy_off": "指令被拒绝（Home Assistant）",
+            "timer_writes_disabled": "远程更改游戏时间已关闭（Home Assistant）",
             "read_only": "只读模式",
             "not_confirmed": "未确认",
             "gated": "游戏时间正在计时，且无法解除",
@@ -2119,7 +2110,7 @@
         "remove": "移除",
         "removed": "已移除计划的配置。",
         "soon": "通过 Home Assistant",
-        "soon_note": "PlayGuard 只在打开时运行，因此无法在指定的日子自行切换配置。Home Assistant 可以：“连接 › 远程访问”把主机连接到它，再由自动化根据日历或学校假期选择配置（它的“配置”选择器）。"
+        "soon_note": "PlayGuard 只在打开时运行，因此无法在指定的日子自行切换配置。Home Assistant 可以：“连接 › Home Assistant”把主机连接到它，再由自动化根据日历或学校假期选择配置（它的“配置”选择器）。"
     },
     "sigpatch": {
         "set_aside": "将签名补丁文件移到一旁",
@@ -2129,10 +2120,13 @@
         "done": "签名补丁文件已移到一旁。请重新启动主机，然后再试一次转发器。"
     },
     "boreale": {
-        "this_app": "本应用",
+        "others": "其他 Boréale 自制软件",
         "open_manual": "请从自制软件菜单打开 {}。"
     },
     "kit": {
+        "link": {
+            "title": "连接"
+        },
         "about": {
             "support_body": "{0} 免费、开源且无广告。如果它对你的家庭有帮助，可以支持它的开发：用手机扫描二维码。"
         },
@@ -2182,16 +2176,14 @@
         "write_err": "无法将休息设置保存到 SD 卡。"
     },
     "server": {
-        "section": "在你自己的服务器上",
         "title": "Lantern 服务器",
+        "off_title": "尚未连接",
+        "connect": "连接服务器",
         "backups": "加密备份",
         "not_connected": "未连接",
         "signed_out": "请重新登录",
         "connect_why": "将 PlayGuard 连接到你自己的 Lantern 服务器。该服务器能为 PlayGuard 做的事会显示在这里。",
         "note_asking": "正在询问服务器能为 PlayGuard 做什么…",
-        "note_backups": "发送前先在此主机上加密：服务器无法读取。你同意后，PlayGuard 每天最多发送一份，且仅在内容有变化时发送。其中绝不包含 PIN 码、你的服务器及其访问权限。",
-        "note_messages": "管理此服务器的人可以在这里给你留言，你也可以回复。",
-        "note_sharing": "由你选择本机告诉服务器什么。同意之前需要输入 PIN，停止时不需要。",
         "note_nothing": "此服务器目前没有可供 PlayGuard 使用的功能。",
         "note_silent": "服务器目前没有响应。",
         "note_signed_out": "服务器不再接受此主机的访问权限。请重新登录以继续。",
@@ -2331,6 +2323,18 @@
         "clock": {
             "what": "游戏时间依赖网络时钟。如果网络时钟不准确（主机从未连接任天堂服务器），可在此处通过公共时间服务器进行设置。",
             "limits": "更改时钟会让今天的游戏时间重新计算：每日限额将再次全部可用。"
+        },
+        "published": {
+            "what": "家长控制始终会发布。关闭的项目会从 broker 清除，并从 Home Assistant 移除。"
+        },
+        "server_backups": {
+            "what": "发送前先在此主机上加密：服务器无法读取。你同意后，PlayGuard 每天最多发送一份，且仅在内容有变化时发送。其中绝不包含 PIN 码、你的服务器及其访问权限。"
+        },
+        "server_messages": {
+            "what": "管理此服务器的人可以在这里给你留言，你也可以回复。"
+        },
+        "server_sharing": {
+            "what": "由你选择本机告诉服务器什么。同意之前需要输入 PIN，停止时不需要。"
         }
     },
     "sections": {

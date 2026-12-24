@@ -34,7 +34,7 @@ void ProfilesActivity::onContentAvailable()
     });
     // A profile for a period (holidays): offered when it begins, the limits
     // from before once it is over. PlayGuard acts only while it is open, so
-    // a new one is Home Assistant's (Console › Remote access: its profile
+    // a new one is Home Assistant's (Connections › Home Assistant: its profile
     // select, from an automation); one set by an earlier version can still
     // be changed or ended.
     schedule_note->setSingleLine(false);
@@ -63,7 +63,7 @@ void ProfilesActivity::show_schedule()
 {
     const std::string s = schedule_flow::summary();
     if (s.empty()) {
-        // A new one: through Home Assistant (Console › Remote access).
+        // A new one: through Home Assistant (Connections › Home Assistant).
         schedule->setDetailText("playguard/schedule/soon"_i18n);
         schedule->detail->setThemeColor("textColor", "cadran/text2");
         schedule_note->setText("playguard/schedule/soon_note"_i18n);
