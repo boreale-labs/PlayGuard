@@ -65,7 +65,7 @@ void MovedActivity::onContentAvailable()
         this->close_screen();
         return true;
     });
-    this->registerAction(aurore::getStr("hints/continue"), aurore::BUTTON_B, [this](aurore::View*) {
+    this->registerAction(aurore::getStr("kit/signin/continue"), aurore::BUTTON_B, [this](aurore::View*) {
         this->close_screen();
         return true;
     });

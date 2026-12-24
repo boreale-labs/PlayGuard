@@ -28,7 +28,7 @@
             <aurore:Box id="mv_column" width="auto" height="auto" axis="column" alignItems="stretch">
                 <aurore:Label text="@i18n/playguard/moved/intro" width="auto" height="auto" singleLine="false" fontSize="20" marginBottom="14" textColor="@theme/cadran/text2"/>
                 <aurore:Box id="mv_sections" width="auto" height="auto" axis="column" alignItems="stretch"/>
-                <aurore:Button id="mv_close" style="primary" text="@i18n/hints/continue" width="300" height="56" marginTop="18" marginLeft="4"/>
+                <aurore:Button id="mv_close" style="primary" text="@i18n/kit/signin/continue" width="300" height="56" marginTop="18" marginLeft="4"/>
             </aurore:Box>
 
         </aurore:Box>
