@@ -3561,15 +3561,18 @@ if HORIZON:
     key("p")
     key("Down", 7)             # Preferences, a line less above it
     key("Return")
-    go_to("Palette", "Right", most=4)  # Landscape: the shore keeps its own picture over the palette's
-    key("Return")
-    key("Down")                # under Default
+    go_to("Palette", "Right", most=4)
     key("Return")
     time.sleep(1)
+    shot("17_palettes")        # no Landscape: the shore has its own picture
+    key("Down")                # the first one, under Default
+    key("Return")
+    time.sleep(1)
+    chosen = json.load(open(config_file)).get("theme_file") or ""
+    if not chosen.startswith("builtin:"):
+        fail(f"the palette under Default is {chosen!r}, not one of Aurore's")
     key("Escape")
-    if logged("the theme has its own behind the screens"):
-        fail("the shore left its picture to the palette's")
-    shot("17_landscape_palette")
+    shot("17b_palette")        # its colours, the same shore
     key("p")
     key("Down", 7)
     key("Return")
@@ -3653,6 +3656,7 @@ if FIRSTLOOK:
     if look_saved() != ("mosaique", LANDSCAPE, "done"):
         fail(f"Mosaic and its palette were not saved: {look_saved()}")
     key("Escape")
+    wait_until("the path over", lambda: logged("path done, 2 step(s)"))
     time.sleep(1)
     shot("04_mosaic_home")
     tap(950, 520)              # Preferences
