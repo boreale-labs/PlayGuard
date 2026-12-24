@@ -1,4 +1,4 @@
-// CompanionActivity — Security › the companion phone app: linked or not, the
+// CompanionActivity — Protection › the companion phone app: linked or not, the
 // last sync, the block comparison, unlink.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once

@@ -71,7 +71,7 @@ SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/m
 RENDERER := $(if $(GL),-DAURORE_GRAPHICS=GL3,-DAURORE_GRAPHICS=DEKO3D)
 
 # The optional sysmodules first: the .nro carries them in its romfs, so
-# Boréale › Components can install them (CMakeLists.txt, cmake/bundle_sysmodules.cmake).
+# Connections › Components can install them (CMakeLists.txt, cmake/bundle_sysmodules.cmake).
 all: rescue agent
 	@cmake -B $(BUILD) -S . -DAURORE_PLATFORM=SWITCH $(RENDERER) $(CMAKE_ARGS)
 	@cmake --build $(BUILD) --target $(TARGET).nro -j $(JOBS)

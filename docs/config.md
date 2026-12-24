@@ -56,13 +56,13 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `effects` | string | `"auto"` (in full on the dock, lighter in hand: no background glow, no pulse of the child screen's ring, no movement at all while the console is off its dock, charging or not), `"full"` (the glow and every movement of the look, in hand too) or `"reduced"` (no decorative movement, the glow kept) | `"full"` | Preferences › Appearance › Visual effects |
 | `text_size` | string | `"auto"` (larger while the console is docked, on a TV), `"normal"`, `"large"` or `"largest"`; `"large"` draws every label 25 % bigger, the sidebar's too, and the header's and the footer's 15 to 20 %, at once (no restart) | `"auto"` | Preferences › Text size, the header's AA |
 | `rail` | string | the main screen's sidebar: `"auto"` (on its icons while a tab has the focus, open over the tab, which keeps its width, while the focus is on the sidebar), `"open"` (always open, the names beside the icons) or `"icons"` (always on its icons, the tab wider) | `"auto"` | Preferences › Sidebar |
-| `start_tab` | string | the tab shown at start-up: `"dashboard"` (Today), `"play_timer"`, `"activity"`, `"restrictions"`, `"security"` (Security), `"console"`, `"history"`, `"preferences"`, `"about"`; `"clock"` and `"tools"`, from before they became Console, read as `"console"` | `"dashboard"` | Preferences › At start-up |
-| `hidden_tabs` | array of strings | the sidebar tabs hidden (*Preferences › Sidebar*): any of `"play_timer"`, `"activity"`, `"restrictions"`, `"security"`, `"history"`, `"console"`, `"boreale"`, `"about"`; *Today* and *Preferences* cannot be hidden, and what is not in this list is ignored; a `start_tab` that is hidden starts on `"dashboard"` | `[]` | Preferences › Sidebar |
+| `start_tab` | string | the tab shown at start-up: `"dashboard"` (Today), `"activity"`, `"play_timer"`, `"protection"`, `"console"`, `"connections"`, `"backups"`, `"preferences"`, `"about"`. The ids of earlier versions (`"restrictions"`, `"security"`, `"history"`, `"boreale"`, `"clock"`, `"tools"`) are read as the section that has their settings now, and saved as it | `"dashboard"` | Preferences › At start-up |
+| `hidden_tabs` | array of strings | the sidebar tabs hidden (*Preferences › Sidebar*): any of `"activity"`, `"play_timer"`, `"protection"`, `"console"`, `"connections"`, `"backups"`, `"about"`; *Today* and *Preferences* cannot be hidden, and what is not in this list is ignored; a `start_tab` that is hidden starts on `"dashboard"`. The ids of earlier versions are read as for `start_tab`, but a section that brings several of them together is only hidden when all of them were | `[]` | Preferences › Sidebar |
 | `week_start` | integer | the first day of the week, `0` Sunday to `6` Saturday: the days of the play timer, the hours of the week and the bedtime runs follow it. Absent until chosen, it is the language's (CLDR): Sunday for English, Canadian French, Japanese, Korean, Portuguese, Chinese; Monday for German, Spanish, French, Italian, Dutch, Russian. A value that is not a day reads as absent. | absent | Preferences › Language and calendar (*The week starts on*) |
 | `advanced` | boolean | shows the play timer's debug-class actions | `false` | Play timer › Advanced |
-| `auto_relock` | boolean | turns parental controls back on right after a change that needed the temporary unlock | `true` | Security |
-| `pin_ask_again` | boolean | the PIN, once entered, holds 5 minutes instead of until PlayGuard closes: *Before a change* asks again after them, *To open PlayGuard* locks again after 5 minutes or more out of focus | `true` | Security (*Ask for the PIN again after 5 minutes*) |
-| `pin_pauses` | boolean | once the PIN is entered, parental controls are paused (unlocked temporarily) while PlayGuard is open and in focus, so the time spent in it does not take from the child's; they come back on as it is left. Off, entering the PIN changes nothing on the console | `true` | Security (*Pause parental controls while I'm in PlayGuard*) |
+| `auto_relock` | boolean | turns parental controls back on right after a change that needed the temporary unlock | `true` | Protection |
+| `pin_ask_again` | boolean | the PIN, once entered, holds 5 minutes instead of until PlayGuard closes: *Before a change* asks again after them, *To open PlayGuard* locks again after 5 minutes or more out of focus | `true` | Protection (*Ask for the PIN again after 5 minutes*) |
+| `pin_pauses` | boolean | once the PIN is entered, parental controls are paused (unlocked temporarily) while PlayGuard is open and in focus, so the time spent in it does not take from the child's; they come back on as it is left. Off, entering the PIN changes nothing on the console | `true` | Protection (*Pause parental controls while I'm in PlayGuard*) |
 | `onboarding_at_start` | boolean | *First steps* opens by itself at start-up while no PIN is set | `true` | First steps (*Show at start-up*) |
 | `clock_check` | boolean | measures the network clock at start-up and says in the bell when it is off (a to-do from a minute, an info from 5 s) | `true` | Play timer › Network clock |
 | `redraw_on_demand` | boolean | the screen is drawn when something changed (and at least once a second) instead of every frame: the same picture for a fraction of the work, so less heat and battery while PlayGuard is open. Off, every frame is drawn as before. Left as drawn every frame while *Frame statistics* is on, which measures frames | `true` | — (`config.json` only) |
@@ -78,18 +78,18 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `activity_account` | string | the account Activity shows when PlayGuard starts: `"last"` (the one shown last, `activity_account_last`), `""` every account, or one user account's uid as 32 upper-case hex digits; an account no longer on the console reads as every account | `"last"` | Activity (*Account by default*) |
 | `activity_account_last` | string | the account Activity showed last: `""` every account, or a uid as above | `""` | Activity (*Account*) |
 | `export_format` | integer | the last export format: `0` CSV, `1` JSON, `2` XLSX, `3` PDF | `0` | Activity › Export |
-| `backup_keep` | integer | backups kept after a new one: `0` (all of them), `5`, `10`, `20` | `0` | History |
-| `logs_keep` | integer | saved reports kept, crash files kept, session logs kept and links of reports sent online kept (`logs/reports/`, `logs/crashes/`, `logs/sessions/`, `logs/uploads/`, each on its own): the newest `5`, `10`, `20` or `50`; `0` all of them. A file goes when any of the three `logs_keep*` says so, at start-up and when one changes; the newest file of each folder always stays | `20` | About › Help & diagnostics › Logs and reports |
-| `logs_keep_days` | integer | the same, by age: those of the last `7`, `30`, `90` or `365` days (from the date in the file name); `0` no limit | `0` | About › Help & diagnostics › Logs and reports |
-| `logs_keep_mb` | integer | the same, by size: the newest that fit in `1`, `5` or `20` MB together; `0` no limit | `0` | About › Help & diagnostics › Logs and reports |
-| `log_level` | string | the level recorded in the journal: `"error"`, `"warn"`, `"info"`, `"debug"` or `"verbose"`. Debug and Verbose only count while developer mode is on (Info otherwise). The agent follows it through `agent.conf` | `"info"` | About › Help & diagnostics › Logs and reports |
-| `log_max_kb` | integer | size of one journal file before it rotates, in KB: `256`, `512`, `1024`, `1536` or `2048` | `512` | About › Help & diagnostics › Logs and reports |
-| `log_keep_files` | integer | rotated journal files kept: `1`, `2`, `3`, `5` or `10` | `3` | About › Help & diagnostics › Logs and reports |
+| `backup_keep` | integer | backups kept after a new one: `0` (all of them), `5`, `10`, `20` | `0` | Backups |
+| `logs_keep` | integer | saved reports kept, crash files kept, session logs kept and links of reports sent online kept (`logs/reports/`, `logs/crashes/`, `logs/sessions/`, `logs/uploads/`, each on its own): the newest `5`, `10`, `20` or `50`; `0` all of them. A file goes when any of the three `logs_keep*` says so, at start-up and when one changes; the newest file of each folder always stays | `20` | Help and about › Help & diagnostics › Logs and reports |
+| `logs_keep_days` | integer | the same, by age: those of the last `7`, `30`, `90` or `365` days (from the date in the file name); `0` no limit | `0` | Help and about › Help & diagnostics › Logs and reports |
+| `logs_keep_mb` | integer | the same, by size: the newest that fit in `1`, `5` or `20` MB together; `0` no limit | `0` | Help and about › Help & diagnostics › Logs and reports |
+| `log_level` | string | the level recorded in the journal: `"error"`, `"warn"`, `"info"`, `"debug"` or `"verbose"`. Debug and Verbose only count while developer mode is on (Info otherwise). The agent follows it through `agent.conf` | `"info"` | Help and about › Help & diagnostics › Logs and reports |
+| `log_max_kb` | integer | size of one journal file before it rotates, in KB: `256`, `512`, `1024`, `1536` or `2048` | `512` | Help and about › Help & diagnostics › Logs and reports |
+| `log_keep_files` | integer | rotated journal files kept: `1`, `2`, `3`, `5` or `10` | `3` | Help and about › Help & diagnostics › Logs and reports |
 | `extra_amounts` | array of 3 integers | the *Extra time today* choices, in minutes: `[15, 30, 60]`, `[10, 20, 30]`, `[30, 60, 90]` or `[5, 10, 15]` | `[15, 30, 60]` | Play timer |
 
 ## `pin_lock`
 
-*Security › Protect PlayGuard with the PIN*. A string:
+*Protection › Protect PlayGuard with the PIN*. A string:
 
 | Value | In the app | What it does |
 |---|---|---|
@@ -123,7 +123,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 
 ## Updates
 
-`update_via`, `update_daily` and `sphaira_entry` are set in *About › Updates*; *About › Check for updates* checks at once.
+`update_via`, `update_daily` and `sphaira_entry` are set in *Help and about › Updates*; *Help and about › Check for updates* checks at once.
 
 | Key | Type | Values | Default |
 |---|---|---|---|
@@ -157,16 +157,16 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 
 ## Developer
 
-Set in *About › Developer*, shown once developer mode is on.
+Set in *Help and about › Developer*, shown once developer mode is on.
 
 | Key | Type | Values | Default |
 |---|---|---|---|
-| `dev_mode` | boolean | the *About › Developer* screen (seven presses of Ⓨ on *About › Version* turn them on, *Developer mode* there turns them off) | `false` |
+| `dev_mode` | boolean | the *Help and about › Developer* screen (seven presses of Ⓨ on *Help and about › Version* turn them on, *Developer mode* there turns them off) | `false` |
 | `pt_log` | boolean | *Record the play timer* (`logs/play_timer/log.csv`) | `false` |
 | `dev_builds_order` | string | how *Install another build* orders the pull requests (A on their tab when it is shown): `"newest"` (the newest build first) or `"number"` (the highest number first); main's commits are always newest first | `"newest"` |
-| `crypto` | `auto`, `software`, `hardware` | `auto` | *About › Developer › Encryption (AES, SHA-256)*: what the sealed secrets (the GitHub sign-in) are encrypted and hashed with. The console's CPU has instructions for both: `auto` and `hardware` use them once they have answered known test values the way the portable code does (a CPU that fails them is left aside, said in the log); `software` never does. *Encryption benchmark* measures both in MB/s. |
-| `frame_stats` | boolean | *About › Developer › Frame statistics* (`logs/frame_stats.txt`: one line per second, the UI thread's time per frame and the late frames, to weigh one screen against another on the console) | `false` |
-| `cadran_glow` | boolean | *About › Developer › Background glow*: the screens' soft light behind the top left (or the child screen's ring); off, the frame statistics' mode says `docked-noglow` (`handheld-noglow`), to weigh what it costs | `true` |
+| `crypto` | `auto`, `software`, `hardware` | `auto` | *Help and about › Developer › Encryption (AES, SHA-256)*: what the sealed secrets (the GitHub sign-in) are encrypted and hashed with. The console's CPU has instructions for both: `auto` and `hardware` use them once they have answered known test values the way the portable code does (a CPU that fails them is left aside, said in the log); `software` never does. *Encryption benchmark* measures both in MB/s. |
+| `frame_stats` | boolean | *Help and about › Developer › Frame statistics* (`logs/frame_stats.txt`: one line per second, the UI thread's time per frame and the late frames, to weigh one screen against another on the console) | `false` |
+| `cadran_glow` | boolean | *Help and about › Developer › Background glow*: the screens' soft light behind the top left (or the child screen's ring); off, the frame statistics' mode says `docked-noglow` (`handheld-noglow`), to weigh what it costs | `true` |
 
 ## State kept between launches
 
@@ -186,7 +186,7 @@ stays in `config.json`.
 
 ### Block all games
 
-*Security › Block all games*: every day's limit set to 0, so the PIN is needed to
+*Protection › Block all games*: every day's limit set to 0, so the PIN is needed to
 play.
 
 | Key | Type | Values | Default |
@@ -224,7 +224,7 @@ over (unless that day's limit was changed since). All four keys go together.
 ### Scheduled profile
 
 *Play timer › Per-day limits › Profiles › Scheduled profile*: a profile for a period, set by
-an earlier version (a new one is Home Assistant's: *Boréale › Remote access*). When the period begins, PlayGuard asks to put it in force (once a day, when it is
+an earlier version (a new one is Home Assistant's: *Connections › Remote access*). When the period begins, PlayGuard asks to put it in force (once a day, when it is
 opened); once it is over, to put back the limits it replaced. A period that
 went by with the profile never in force is forgotten. The six keys go
 together.
@@ -253,7 +253,7 @@ version. The three keys go together.
 
 | Key | Type | Values | Default |
 |---|---|---|---|
-| `relock_pending` | boolean | set right before PlayGuard unlocks parental controls (for a change, or *Security › Unlock temporarily*), cleared once they are locked again (or *Quit, still unlocked* is chosen on quitting). Still `true` at start-up: the app stopped in between (or was closed from the HOME menu), so it locks again then | `false` |
+| `relock_pending` | boolean | set right before PlayGuard unlocks parental controls (for a change, or *Protection › Unlock temporarily*), cleared once they are locked again (or *Quit, still unlocked* is chosen on quitting). Still `true` at start-up: the app stopped in between (or was closed from the HOME menu), so it locks again then | `false` |
 
 ## Example
 

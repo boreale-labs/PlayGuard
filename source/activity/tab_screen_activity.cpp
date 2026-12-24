@@ -7,14 +7,13 @@
 #include "action/notices.hpp"
 #include "tab/about_tab.hpp"
 #include "tab/activity_tab.hpp"
-#include "tab/boreale_hub_tab.hpp"
+#include "tab/backups_tab.hpp"
+#include "tab/connections_tab.hpp"
 #include "tab/console_tab.hpp"
 #include "tab/dashboard_tab.hpp"
-#include "tab/history_tab.hpp"
 #include "tab/play_timer_tab.hpp"
 #include "tab/preferences_tab.hpp"
-#include "tab/restrictions_tab.hpp"
-#include "tab/security_tab.hpp"
+#include "tab/protection_tab.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
@@ -38,11 +37,10 @@ aurore::View* make_tab(int position)
     switch (position) {
         case ui::tab::play_timer: return new PlayTimerTab();
         case ui::tab::activity: return new ActivityTab();
-        case ui::tab::restrictions: return new RestrictionsTab();
-        case ui::tab::security: return new SecurityTab();
-        case ui::tab::history: return new HistoryTab();
+        case ui::tab::protection: return new ProtectionTab();
         case ui::tab::console: return new ConsoleTab();
-        case ui::tab::boreale: return new BorealeHubTab();
+        case ui::tab::connections: return new ConnectionsTab();
+        case ui::tab::backups: return new BackupsTab();
         case ui::tab::preferences: return new PreferencesTab();
         case ui::tab::about: return new AboutTab();
         default: return new DashboardTab();

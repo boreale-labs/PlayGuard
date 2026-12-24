@@ -36,13 +36,13 @@ static void test_tabs()
     for (const char* id : { "games", "sd_space", "sd_history", "data_history", "sys_hekate" }) CHECK(rules.tab_of(id) == "console");
     for (const char* id : { "pin_missing", "pin_weak", "pin_lock_off", "hbmenu_route", "forwarder_gone", "gate_remake", "gate_paused",
                             "forwarder_loader", "console_lock_long" })
-        CHECK(rules.tab_of(id) == "security");
-    for (const char* id : { "ha_integration", "agent_gone", "component_rescue" }) CHECK(rules.tab_of(id) == "boreale");
+        CHECK(rules.tab_of(id) == "protection");
+    for (const char* id : { "ha_integration", "agent_gone", "component_rescue" }) CHECK(rules.tab_of(id) == "connections");
     CHECK(rules.tab_of("unlocked") == "" && rules.tab_of("new") == "");
     for (const char* id : { "alarm_off", "not_counting", "clock", "clock_off", "over_limit" })
         CHECK(rules.tab_of(id) == "play_timer");
     CHECK(rules.tab_of("outside") == "dashboard" && rules.tab_of("extra_restore") == "dashboard");
-    CHECK(rules.tab_of("week") == "activity" && rules.tab_of("backup") == "history" && rules.tab_of("update") == "about");
+    CHECK(rules.tab_of("week") == "activity" && rules.tab_of("backup") == "backups" && rules.tab_of("update") == "about");
 }
 
 static void test_kinds_and_ignored()
@@ -73,7 +73,7 @@ static void test_order()
     std::string order;
     for (const auto& item : store.visible()) order += item.id + " ";
     CHECK(order == "outside clock pin_weak new_account week games sd_space sd_config sys_firmware ");
-    CHECK(store.tab_count("console") == 3 && store.tab_count("security") == 1 && store.tab_count("activity") == 0);
+    CHECK(store.tab_count("console") == 3 && store.tab_count("protection") == 1 && store.tab_count("activity") == 0);
 }
 
 static void test_week_print()

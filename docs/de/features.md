@@ -17,7 +17,7 @@ Die Screenshots zeigen das dunkle Design, die Voreinstellung von PlayGuard (auf 
 | **Einschränkungen** | **Spielzeit › Netzwerkuhr** |
 | ![Einschränkungen](../../images/screenshots/restrictions.png) | ![Netzwerkuhr](../../images/screenshots/clock.png) |
 | **Sicherheit** | **Optionen** |
-| ![Sicherheit](../../images/screenshots/security.png) | ![Optionen](../../images/screenshots/preferences.png) |
+| ![Sicherheit](../../images/screenshots/protection.png) | ![Optionen](../../images/screenshots/preferences.png) |
 
 ## Steuerung
 
@@ -348,7 +348,7 @@ Zeit pro Spiel **heute**, in den **letzten 7 Tagen** und **insgesamt**, aus dem 
 
 ## Einschränkungen — Kategorie, Altersfreigabe, Kommunikation
 
-*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **Die Einschränkungskategorie:** Kleinkinder, Kinder, Jugendliche und Nutzerdefiniert nebeneinander als Kacheln, jede mit dem, was sie einschränkt (ein korallenrotes Vorhängeschloss für eingeschränkt, sonst ein grünes Häkchen, und die installierten Spiele, die sie sperrt; Ⓐ legt sie fest; ist *Nutzerdefiniert* aktiv, führt Ⓐ zu seinen Einstellungen darunter); *Keine* darunter. Die geltende Kategorie zeigt *✓ Aktiv*; der Ring in Petrol steht nur dort, wo der Fokus ist. Was eine Kategorie einschränkt (Altersgrenze, Posten, Kommunikation), wird noch einmal gesagt, bevor sie festgelegt wird; *Keine* fragt in Korallenrot nach, da sie jede Einschränkung aufhebt.
 - **Die Einstellungen der Kategorie:** Altersfreigabe, Posten in sozialen Netzwerken, Kommunikation mit anderen. Bei einer vorgegebenen Kategorie sind es ihre eigenen: Eine davon zu ändern macht die Kategorie zu *Nutzerdefiniert*, ausgehend von den Einstellungen der vorgegebenen mit dieser Änderung, nach einer Nachfrage (die Einstellungen aufgelistet).
@@ -361,7 +361,7 @@ Zeit pro Spiel **heute**, in den **letzten 7 Tagen** und **insgesamt**, aus dem 
 
 ## Sicherheit — die Geheimzahl, Aufheben, das Homebrew-Menü, Smart-Geräte-App
 
-*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **Oben** drei Kacheln: die Geheimzahl, die Smart-Geräte-App (*Nintendo-App Altersbeschränkungen*) und das Homebrew-Menü, in denselben kompakten Kacheln wie oben in *Optionen* (der Name, darunter sein Zustand); Text und Rahmen der Kachel werden bernsteinfarben, wenn etwas zu tun ist (keine Geheimzahl; eine Smart-Geräte-App, die die Limits überschreiben würde); das Homebrew-Menü sagt *Offen* oder *Gesperrt* (offen ist ohne Forwarder in Ordnung).
 - **Geheimzahl ›**, ein eigener Bildschirm, enthält alles zur Geheimzahl: sie festlegen oder ändern (Geheimzahl-Bildschirm des Systems), sie anzeigen, PlayGuard damit schützen, erneut danach fragen, den Jugendschutz pausieren, solange Sie in PlayGuard sind.
@@ -452,7 +452,7 @@ Zwei Bestätigungen, unumkehrbar; vorher wird eine Sicherung der Einstellungen g
 
 ## Verlauf — was PlayGuard geändert hat, und die Sicherungen
 
-*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **Oben** als Kacheln, wie viele Änderungen aufgezeichnet sind und der Tag der letzten Sicherung, in denselben Kacheln wie oben in *Optionen*; die letzte Sicherung wird bernsteinfarben, wenn es keine gibt oder seit 30 Tagen keine.
 
@@ -522,7 +522,7 @@ Eine Zeile am Ende des Bildschirms öffnet *Alle Spiele* (jedes gespielte Spiel,
 
 ## Boréale — die Fernverbindung, die Komponenten, die anderen Homebrews
 
-*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 Was PlayGuard mit den anderen Boréale-Homebrews teilt, in einem eigenen Tab: *Fernzugriff*, *Komponenten* und *Boréale-Homebrews*.
 

@@ -2,7 +2,7 @@
 """Writes compat.json and compat-<SCHEMA>.json, published with every release
 next to playguard.nro.
 
-The app reads the one of the latest release (About › Check for updates, and
+The app reads the one of the latest release (Help and about › Check for updates, and
 the "firmware not supported yet" screen) to know whether updating would make
 the console's firmware supported. Values come from the sources, so they can
 never disagree with the build:

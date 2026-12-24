@@ -14,6 +14,7 @@
 #include "activity/shore_parts.hpp"
 #include "activity/tab_screen_activity.hpp"
 #include "app.hpp"
+#include "tab/restrictions_tab.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_summary.hpp"
 #include "util/config.hpp"
@@ -225,8 +226,8 @@ void Place::make_tiles()
     this->time_up = new Tile("time_up", "timer", [this]() { pt_flow::choose_time_up(this->now->pt, this->read_again); });
     this->tiles->addView(this->bed);
     this->tiles->addView(this->time_up);
-    this->age = new Tile("age", "shield", []() { ui::open_tab(ui::tab::restrictions); });
-    this->pin = new Tile("pin", "lock", []() { ui::open_tab(ui::tab::security); });
+    this->age = new Tile("age", "shield", []() { RestrictionsTab::open_screen(); });
+    this->pin = new Tile("pin", "lock", []() { ui::open_tab(ui::tab::protection); });
     this->tiles->addView(this->age);
     this->tiles->addView(this->pin);
 
@@ -355,8 +356,8 @@ void Place::show_tiles()
     }
     // What is set, then what that is
     this->time_up->set(pt_flow::time_up_text(pt), "playguard/play_timer/time_up"_i18n);
-    this->age->set(r.status.safety_level_ok ? ui::level_name(r.status.safety_level) : "cadran/common/unavailable"_i18n, "playguard/tabs/restrictions"_i18n);
-    this->pin->set(r.has_pin ? "playguard/cadran/today/pin_set"_i18n : "playguard/cadran/today/no_pin"_i18n, "playguard/tabs/security"_i18n);
+    this->age->set(r.status.safety_level_ok ? ui::level_name(r.status.safety_level) : "cadran/common/unavailable"_i18n, "playguard/restrictions/title"_i18n);
+    this->pin->set(r.has_pin ? "playguard/cadran/today/pin_set"_i18n : "playguard/cadran/today/no_pin"_i18n, "playguard/security/pin"_i18n);
     for (Tile* tile : { this->bed, this->time_up }) tile->setAlpha(app::read_only() || !pt.fw_supported ? shore_parts::OFF : 1);
 }
 }   // namespace

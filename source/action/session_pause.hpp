@@ -1,11 +1,11 @@
 // session_pause — parental controls paused while the parent is in PlayGuard.
 //
-// Only with Security › Pause parental controls while I'm in PlayGuard on
+// Only with Protection › Pause parental controls while I'm in PlayGuard on
 // (config pin_pauses, on by default; off, the PIN alone changes nothing).
 // Once the parent's PIN is entered (pin_lock::ask: the lock screen, the
 // first change, the child screen's way back…), PlayGuard unlocks parental
 // controls temporarily (pt_flow::unlock_temporarily, the same unlock as
-// Security › Unlock temporarily), so the time spent in it does not take
+// Protection › Unlock temporarily), so the time spent in it does not take
 // from the child's play time. It locks them again as soon as PlayGuard is
 // left: the HOME menu or sleep (out of focus), closing it (from the HOME
 // menu too: the exit waits), and while a screen meant for the child is open
@@ -14,7 +14,7 @@
 //
 // Only as an application (over a game or from its HOME icon: from the
 // album the time does not count), not in read-only mode, never without the
-// PIN, and never over an unlock it did not make (Security › Unlock
+// PIN, and never over an unlock it did not make (Protection › Unlock
 // temporarily stays as it is). The unlock is recorded as any other
 // (config relock_pending): should PlayGuard stop without locking, its next
 // start locks again, and a restart of the console does it by itself.

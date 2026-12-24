@@ -1,5 +1,5 @@
 // atlas_cover_flow — the covers from Atlas offered as a forwarder's icon
-// (Security › Forwarders › Change the icon: activity/icon_sheet), beside its
+// (Protection › Forwarders › Change the icon: activity/icon_sheet), beside its
 // own, PlayGuard's library, the album and the SD card's pictures. No screen
 // shows them in place of a title's icon. Nothing is asked of the network
 // until the parent asks for them, once a run, after reading what is sent:

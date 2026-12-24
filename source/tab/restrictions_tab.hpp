@@ -22,7 +22,8 @@ class RestrictionsTab : public TabBase
 {
   public:
     RestrictionsTab();
-    static aurore::View* create();
+    // On its own screen, from Protection.
+    static void open_screen();
 
   protected:
     void refresh() override;

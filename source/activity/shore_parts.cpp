@@ -138,7 +138,7 @@ void StateRow::open()
     if (ui::known_paused()) TitleState::open(TitleState::Kind::PAUSED);
     else if (this->now->unlocked) TitleState::open(TitleState::Kind::UNLOCKED);
     else if (app::read_only()) TitleState::open(TitleState::Kind::READ_ONLY);
-    else ui::open_tab(ui::tab::security);
+    else ui::open_tab(ui::tab::protection);
 }
 
 // ---- Glass, Tile

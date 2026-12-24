@@ -82,7 +82,7 @@ void at_start(const Scan& scanned)
     else if (cfg == config::Loaded::Stuck) add("data_config", true, "playguard/data_notice/config_stuck"_i18n);
 
     const history::Damage hist = scanned.hist;
-    // The same reading counts them for the History tab.
+    // The same reading counts them for the Backups tab.
     history_flow::counted(scanned.entries);
     if (hist == history::Damage::PutAside || s_history) add("data_history", false, "playguard/data_notice/history_reset"_i18n);
     else if (hist == history::Damage::Stuck) add("data_history", true, "playguard/data_notice/history_stuck"_i18n);

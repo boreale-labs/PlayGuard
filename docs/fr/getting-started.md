@@ -24,11 +24,11 @@ Ouvrez PlayGuard **par-dessus un jeu** (maintenez R en lançant un jeu, avec hbm
 
 - par-dessus un jeu, PlayGuard tourne en application, avec toute sa mémoire ; depuis l'album, il tourne en applet, avec moins ;
 - la console compte le temps passé dans PlayGuard comme celui de ce jeu, et l'attribue au compte choisi au lancement : celui d'un parent, pas d'un enfant ;
-- ce temps compte dans le temps de jeu de l'enfant, sauf si *Sécurité › Contrôle parental en pause dans PlayGuard* est activé (activé par défaut) : une fois le code PIN saisi, PlayGuard met alors le contrôle parental en pause tant que vous y êtes, et il revient dès que vous en sortez.
+- ce temps compte dans le temps de jeu de l'enfant, sauf si *Protection › Contrôle parental en pause dans PlayGuard* est activé (activé par défaut) : une fois le code PIN saisi, PlayGuard met alors le contrôle parental en pause tant que vous y êtes, et il revient dès que vous en sortez.
 
 ## 3. Suivre *Premiers pas*
 
-Au premier lancement, PlayGuard demande son apparence (*Horizon*, *Boréale* ou *Mosaïque*, à changer quand vous voulez dans *Préférences › Apparence*), puis le guide *Premiers pas* s'ouvre (plus tard : *À propos › Aide et diagnostic › Premiers pas*). *Aujourd'hui* montre les mêmes étapes dans une carte tant qu'elles ne sont pas faites (*1 sur 3*) :
+Au premier lancement, PlayGuard demande son apparence (*Horizon*, *Boréale* ou *Mosaïque*, à changer quand vous voulez dans *Préférences › Apparence*), puis le guide *Premiers pas* s'ouvre (plus tard : *Aide et à propos › Aide et diagnostic › Premiers pas*). *Aujourd'hui* montre les mêmes étapes dans une carte tant qu'elles ne sont pas faites (*1 sur 3*) :
 
 1. **Le code PIN.** Celui de la console elle-même, que le menu HOME demande pour lancer un jeu au-delà de la limite ou pour changer les réglages. Évitez 0000, 1234 ou 2580 : PlayGuard signale un code PIN que n'importe qui essaierait en premier.
 2. **Une limite quotidienne.** La même tous les jours, ou une pour la semaine et une pour le week-end. Changez un jour en particulier plus tard dans *Temps de jeu*.
@@ -36,7 +36,7 @@ Au premier lancement, PlayGuard demande son apparence (*Horizon*, *Boréale* ou 
 
 ## 4. Dissocier l'application mobile
 
-Encore associée à l'application *Contrôle parental* de Nintendo (ou une console d'occasion associée à celle de quelqu'un d'autre) ? *Sécurité › Dissocier l'application mobile*. Sinon, la prochaine synchronisation de l'application écrase ce que vous avez réglé dans PlayGuard. Cela fonctionne hors ligne.
+Encore associée à l'application *Contrôle parental* de Nintendo (ou une console d'occasion associée à celle de quelqu'un d'autre) ? *Protection › Dissocier l'application mobile*. Sinon, la prochaine synchronisation de l'application écrase ce que vous avez réglé dans PlayGuard. Cela fonctionne hors ligne.
 
 ## 5. Régler l'horloge réseau
 
@@ -50,7 +50,7 @@ Une console sans Internet : quand aucun serveur ne répond, PlayGuard propose de
 
 ## 7. Protéger PlayGuard lui-même
 
-*Sécurité › Protéger PlayGuard par le code PIN* :
+*Protection › Protéger PlayGuard par le code PIN* :
 
 - **Avant une modification** (par défaut) — tout le monde peut regarder, seul le parent modifie ;
 - **Pour ouvrir PlayGuard** — un écran verrouillé au lancement ;
@@ -73,14 +73,14 @@ Une console sans Internet : quand aucun serveur ne répond, PlayGuard propose de
 | Changer la limite d'un jour | *Temps de jeu › Limites par jour* : Ⓐ sur le jour, ↑/↓, puis **+** pour enregistrer. |
 | Passer de la période scolaire aux vacances | *Temps de jeu › Limites par jour › Profils*. |
 | Voir qui a joué à quoi | *Activité* : par jeu, par compte, aujourd'hui, 7 jours, depuis toujours ; export. |
-| Bloquer tous les jeux pour l'instant | *Sécurité › Bloquer tous les jeux*. Une fois désactivé, les limites précédentes reviennent. |
+| Bloquer tous les jeux pour l'instant | *Protection › Bloquer tous les jeux*. Une fois désactivé, les limites précédentes reviennent. |
 | Demander une pause après un temps de jeu | *Temps de jeu › Pauses pour les yeux* ([pauses pour les yeux](features.md#pauses-pour-les-yeux)). |
 | Plafonner toute la semaine | *Temps de jeu › Limite de la semaine ›* ([détails](features.md#limite-de-la-semaine)). |
 | Fixer un coucher, ou un par jour | *Temps de jeu › Coucher* (*Par jour* pour la semaine, le week-end ou un jour). |
-| Protéger un homebrew du menu HOME | *Sécurité › Forwarders ›* ([détails](features.md#forwarders)). |
-| Consulter le journal | *À propos › Aide et diagnostic › Journaux et rapports › Ouvrir le journal de l'app* (le niveau enregistré se règle en dessous). |
-| Annuler une modification | **ZR** *Annuler* juste après, ou *Historique › Historique des modifications* à tout moment. |
-| Garder une copie des réglages | *Historique › Sauvegarder les réglages* (jamais le code PIN). |
+| Protéger un homebrew du menu HOME | *Protection › Forwarders ›* ([détails](features.md#forwarders)). |
+| Consulter le journal | *Aide et à propos › Aide et diagnostic › Journaux et rapports › Ouvrir le journal de l'app* (le niveau enregistré se règle en dessous). |
+| Annuler une modification | **ZR** *Annuler* juste après, ou *Sauvegardes › Historique des modifications* à tout moment. |
+| Garder une copie des réglages | *Sauvegardes › Sauvegarder les réglages* (jamais le code PIN). |
 | Savoir ce qui demande votre attention | La cloche (Ⓨ) : ce qu'il faut faire en orange, ce qu'il faut savoir avec un « i ». |
 
 ## Ensuite

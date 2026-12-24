@@ -24,11 +24,11 @@ Abre PlayGuard **sobre un juego** (mantén presionado R al iniciar un juego, con
 
 - sobre un juego, PlayGuard se ejecuta como aplicación, con toda su memoria; desde el Álbum se ejecuta como applet, con menos;
 - la consola cuenta el tiempo que se pasa en PlayGuard como tiempo de ese juego y se lo asigna al usuario elegido al iniciarlo: el de un adulto, no el de un niño;
-- ese tiempo cuenta como tiempo de juego del niño, a menos que *Seguridad › Pausar el control parental mientras estoy en PlayGuard* esté activado (activado de forma predeterminada): entonces, una vez ingresado el PIN, PlayGuard pone en pausa el control parental mientras estás en él, y se reactiva al salir.
+- ese tiempo cuenta como tiempo de juego del niño, a menos que *Protección › Pausar el control parental mientras estoy en PlayGuard* esté activado (activado de forma predeterminada): entonces, una vez ingresado el PIN, PlayGuard pone en pausa el control parental mientras estás en él, y se reactiva al salir.
 
 ## 3. Sigue *Primeros pasos*
 
-En el primer inicio aparece la guía *Primeros pasos* (más adelante: *Información › Ayuda y diagnóstico › Primeros pasos*). *Hoy* muestra los mismos pasos como una tarjeta hasta que se completan (*1 de 3*):
+En el primer inicio aparece la guía *Primeros pasos* (más adelante: *Ayuda e info › Ayuda y diagnóstico › Primeros pasos*). *Hoy* muestra los mismos pasos como una tarjeta hasta que se completan (*1 de 3*):
 
 1. **El PIN.** El propio PIN de la consola, que el menú HOME pide para iniciar un juego después del límite o para cambiar la configuración. Evita 0000, 1234 o 2580: PlayGuard señala un PIN que cualquiera probaría primero.
 2. **Un límite diario.** El mismo todos los días, o uno entre semana y otro para el fin de semana. Cualquier día se puede cambiar después en *Tiempo de juego*.
@@ -36,7 +36,7 @@ En el primer inicio aparece la guía *Primeros pasos* (más adelante: *Informaci
 
 ## 4. Desvincular la app para celular
 
-¿Sigue vinculada a la app *Control parental* de Nintendo (o es una consola de segunda mano vinculada a la de otra persona)? *Seguridad › Desvincular la app para celular*. Si no, la próxima sincronización de la app sobrescribe lo que configures en PlayGuard. Funciona sin conexión.
+¿Sigue vinculada a la app *Control parental* de Nintendo (o es una consola de segunda mano vinculada a la de otra persona)? *Protección › Desvincular la app para celular*. Si no, la próxima sincronización de la app sobrescribe lo que configures en PlayGuard. Funciona sin conexión.
 
 ## 5. Ajustar el reloj de red
 
@@ -50,7 +50,7 @@ Una consola sin Internet: cuando ningún servidor responde, PlayGuard ofrece aju
 
 ## 7. Proteger el propio PlayGuard
 
-*Seguridad › Proteger PlayGuard con el PIN*:
+*Protección › Proteger PlayGuard con el PIN*:
 
 - **Antes de un cambio** (lo predeterminado): cualquiera puede mirar, solo el adulto cambia algo;
 - **Para abrir PlayGuard**: una pantalla de bloqueo al iniciar;
@@ -73,14 +73,14 @@ Una consola sin Internet: cuando ningún servidor responde, PlayGuard ofrece aju
 | Cambiar el límite de un día | *Tiempo de juego*: Ⓐ en el día, ↑/↓, y luego **+** para guardar. |
 | Pasar del período escolar a las vacaciones | *Tiempo de juego › Límites por día › Perfiles*. |
 | Ver quién jugó a qué | *Actividad*: por juego, por cuenta, hoy, 7 días, en total; exportación. |
-| Bloquear todos los juegos por ahora | *Seguridad › Bloquear todos los juegos*. Al desactivarlo, vuelven los límites anteriores. |
+| Bloquear todos los juegos por ahora | *Protección › Bloquear todos los juegos*. Al desactivarlo, vuelven los límites anteriores. |
 | Pedir un descanso tras un rato de juego | *Tiempo de juego › Pausas* ([pausas para los ojos](features.md#pausas-para-los-ojos)). |
 | Poner un tope a toda la semana | *Tiempo de juego › Límite semanal ›* ([detalles](features.md#límite-semanal)). |
 | Poner una hora de dormir, o una por día | *Tiempo de juego › Alarma de hora de dormir* (Ⓨ *Por día* para entre semana, el fin de semana o un solo día). |
-| Proteger un homebrew en el menú HOME | *Seguridad › Forwarders ›* ([detalles](features.md#forwarders)). |
-| Mirar el registro | *Información › Ayuda y diagnóstico › Registros y reportes › Abrir el registro de la app* (el nivel registrado se define abajo). |
-| Deshacer un cambio | **ZR** *Deshacer* justo después, o *Historial › Cambios hechos con PlayGuard* en cualquier momento. |
-| Guardar una copia de la configuración | *Historial › Respaldar la configuración* (nunca el PIN). |
+| Proteger un homebrew en el menú HOME | *Protección › Forwarders ›* ([detalles](features.md#forwarders)). |
+| Mirar el registro | *Ayuda e info › Ayuda y diagnóstico › Registros y reportes › Abrir el registro de la app* (el nivel registrado se define abajo). |
+| Deshacer un cambio | **ZR** *Deshacer* justo después, o *Respaldos › Cambios hechos con PlayGuard* en cualquier momento. |
+| Guardar una copia de la configuración | *Respaldos › Respaldar la configuración* (nunca el PIN). |
 | Saber qué requiere tu atención | La campana (Ⓨ): lo que hay que hacer en ámbar, lo que conviene saber con una “i”. |
 
 ## Siguiente

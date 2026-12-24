@@ -1,5 +1,5 @@
-// DevTab — About › Developer, a screen of its own (shown once enabled by seven
-// presses on About › Version), in sections: the two modes; how PlayGuard was
+// DevTab — Help and about › Developer, a screen of its own (shown once enabled by seven
+// presses on Help and about › Version), in sections: the two modes; how PlayGuard was
 // launched and its data folder; the reports (the diagnostic report, how many
 // are kept, clearing the cache and the log files); the measures (play-timer
 // recording, frame statistics, glow, encryption); the firmware and the builds

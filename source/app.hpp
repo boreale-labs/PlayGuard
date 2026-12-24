@@ -63,7 +63,7 @@ constexpr const char* HA_RELEASES_URL = "https://github.com/boreale-labs/boreale
 // After a change, call ui::on_mode_changed() to update what is on screen.
 void        set_read_only(bool on);
 
-// Developer mode: the developer tools at the end of About › Help & diagnostics, and the
+// Developer mode: the developer tools at the end of Help and about › Help & diagnostics, and the
 // full diagnostic of Play timer › Advanced.
 // Saved in the preferences, or on for this session only (firmware screen,
 // "read-only + developer mode").

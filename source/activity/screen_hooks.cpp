@@ -178,11 +178,10 @@ void share_look()
 
 // The screen names of the main screen's tabs, and their sidebar positions.
 const std::pair<const char*, int> TABS[] = {
-    { "tab/dashboard", ui::tab::dashboard },       { "tab/play_timer", ui::tab::play_timer },
-    { "tab/activity", ui::tab::activity },         { "tab/restrictions", ui::tab::restrictions },
-    { "tab/security", ui::tab::security },         { "tab/history", ui::tab::history },
-    { "tab/console", ui::tab::console },           { "tab/boreale_hub", ui::tab::boreale },
-    { "tab/preferences", ui::tab::preferences },
+    { "tab/dashboard", ui::tab::dashboard },       { "tab/activity", ui::tab::activity },
+    { "tab/play_timer", ui::tab::play_timer },     { "tab/protection", ui::tab::protection },
+    { "tab/console", ui::tab::console },           { "tab/connections", ui::tab::connections },
+    { "tab/backups", ui::tab::backups },           { "tab/preferences", ui::tab::preferences },
     { "tab/about", ui::tab::about },
     { "home", ui::tab::home },   // the main screen in tiles
 };
@@ -216,10 +215,11 @@ void install_screen_hooks()
         return -1;
     };
     h.settings_tab = []() { return ui::tab::preferences; };
-    // main.xml's order: Today | timer, activity, restrictions, security, history | console, boreale | preferences, about.
+    // By position, main.xml's order: a separator has none.
     h.rail_icons = []() {
-        return std::vector<std::string>{ "today", "", "timer", "activity", "shield", "lock",
-                                         "history", "", "chip", "sparkle", "", "settings", "info" };
+        std::vector<std::string> icons;
+        for (int position = 0; position <= ui::tab::about; position++) icons.push_back(ui::tab::icon(position));
+        return icons;
     };
     // The lines of PlayGuard's own screens that Cadran dresses, and their icons.
     h.screen_icons = []() {

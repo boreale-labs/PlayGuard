@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "Today",
-        "play_timer": "Play timer",
         "activity": "Activity",
-        "restrictions": "Restrictions",
-        "clock": "Network clock",
-        "security": "Security",
-        "history": "History",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "Play timer",
+        "protection": "Protection",
         "console": "Console",
+        "connections": "Connections",
+        "backups": "Backups",
         "preferences": "Preferences",
-        "about": "About"
+        "about": "Help and about",
+        "clock": "Network clock"
     },
     "hints": {
         "refresh": "Refresh",
@@ -65,7 +63,7 @@
         "risk_confirm": "Continue at my own risk",
         "remember": "Remember this choice for this firmware and this version",
         "note": "You can come back to this screen from Console › Compatibility.",
-        "update_toast": "PlayGuard {} supports firmware {}: About › Check for updates."
+        "update_toast": "PlayGuard {} supports firmware {}: Help and about › Check for updates."
     },
     "home": {
         "clock": "Clock",
@@ -73,7 +71,7 @@
         "left_of": "left of {}",
         "free_played": "played today · no limit",
         "left_today": "left today",
-        "all_settings": "All settings",
+        "all_settings": "Settings",
         "week": "Week",
         "rules": "Rules",
         "week_total": "{} in 7 days",
@@ -137,16 +135,6 @@
         "outside_clock": "The console clock was changed.",
         "outside_limits": "Limits were changed outside PlayGuard, e.g. by the companion app.",
         "outside_dismiss": "Dismiss this notice",
-        "moved_title": "Settings have moved",
-        "moved_clock": "The network clock is now in {}.",
-        "moved_forwarders": "Forwarders are now in {}.",
-        "moved_updates": "Update settings are now in {}.",
-        "moved_boreale": "Remote access, optional modules and Boréale homebrews are now in {}.",
-        "moved_logs": "Logs and reports are now in {}.",
-        "moved_console_lock": "\"Block all games\" is now in {}.",
-        "moved_day_limits": "The same limit every day, weekdays and weekend, and the profiles are now in {}.",
-        "moved_remove_limit": "Removing the limit is now in {}.",
-        "moved_dismiss": "Got it, hide this",
         "bonus_row": "Another day…",
         "bonus_planned_row": "{}: {} planned (remove…)",
         "bonus_day_title": "Extra time on which day?",
@@ -162,7 +150,7 @@
         "title": "First steps",
         "open": "First steps",
         "headline": "Three steps and the console is protected. A on a step does it.",
-        "all_done": "All set: the console is protected. Come back here any time from About › Help & diagnostics.",
+        "all_done": "All set: the console is protected. Come back here any time from Help and about › Help & diagnostics.",
         "section_steps": "Steps",
         "step_pin": "1. Set a parental-control PIN",
         "step_limit": "2. Choose a daily play-time limit",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "Allow play again at {} on every day with a bedtime alarm?",
         "bedtime_written": "Bedtime alarm changed.",
         "bedtime_err": "Could not change the bedtime alarm",
-        "bedtime_unknown": "PlayGuard does not find this console's bedtime alarm where it expects it in the play-timer settings, so it does not change it. Use the companion app, or send a diagnostic report (About › Help & diagnostics) so it can be supported.",
+        "bedtime_unknown": "PlayGuard does not find this console's bedtime alarm where it expects it in the play-timer settings, so it does not change it. Use the companion app, or send a diagnostic report (Help and about › Help & diagnostics) so it can be supported.",
         "bedtime_end_needs_alarm": "Turn on the bedtime alarm first.",
         "section_advanced": "Advanced",
         "section_extra": "Extra time",
@@ -262,7 +250,7 @@
         "confirm_uniform": "Set the limit to {} for every day?",
         "confirm_uniform_zero": "Set 0 minutes for every day?\n\nThat means no play at all. To turn the timer off instead, use \"Remove the play-time limit\".",
         "confirm_set": "Apply",
-        "remove_body": "Remove the play-time limit for every day?\n\nNo day will have a limit any more. To undo it: History › Changes made with PlayGuard.",
+        "remove_body": "Remove the play-time limit for every day?\n\nNo day will have a limit any more. To undo it: Backups › Changes made with PlayGuard.",
         "remove_confirm": "Remove",
         "gate": {
             "body": "The play timer is counting down, so parental controls are unlocked temporarily first, with the stored PIN (you don't need to remember it).",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "Age restrictions",
         "section_level": "Restriction level",
         "levels": {
             "0": "None",
@@ -647,7 +636,7 @@
         "banner_action": "Turn back on",
         "section_danger": "Danger zone",
         "delete": "Delete all parental controls…",
-        "delete_body": "Delete all parental controls?\n\nThis wipes the PIN, every restriction and the play-time limit. It cannot be undone, but a backup of the settings (not the PIN) is saved on the SD card first: History › Restore a backup.",
+        "delete_body": "Delete all parental controls?\n\nThis wipes the PIN, every restriction and the play-time limit. It cannot be undone, but a backup of the settings (not the PIN) is saved on the SD card first: Backups › Restore a backup.",
         "delete_body2": "Last check: delete everything now?",
         "delete_confirm": "Delete",
         "delete_confirm2": "Delete permanently",
@@ -694,7 +683,7 @@
         "off_body": "Unblock games? The previous play-time limits are put back.",
         "off_confirm": "Unblock games",
         "off_done": "Games unblocked.",
-        "blocks_change": "\"Block all games\" is on: every day's limit stays at 0. Turn it off in the Security tab first.",
+        "blocks_change": "\"Block all games\" is on: every day's limit stays at 0. Turn it off in the Protection tab first.",
         "state": "All games blocked"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "Ask for the parental-control PIN each time {} starts from the HOME menu? PlayGuard opens first, with the console's PIN screen, so its .nro must stay where it is. From the homebrew menu, the .nro still starts without the PIN.",
         "pin_added": "{} asks for the PIN",
         "pin_removed": "{} no longer asks for the PIN",
-        "pin_no_pin": "Set a parental-control PIN first (Security › Set or change the PIN): without one, there is nothing to ask for.",
+        "pin_no_pin": "Set a parental-control PIN first (Protection › Set or change the PIN): without one, there is nothing to ask for.",
         "reinstall_all": "Install them all again",
         "reinstall_all_confirm": "Install the {} forwarders PlayGuard made again? Each gets its .nro's icon and version as they are now, and the PIN's gate as this PlayGuard carries it; one deleted from the HOME menu comes back.",
         "reinstalled_n": "Installed again: {}",
@@ -1233,7 +1222,7 @@
         "cell": "Lock the homebrew menu",
         "state_locked": "Locked",
         "state_open": "Open",
-        "need_pin": "a parental-control PIN on the console (Security › Set or change the PIN)",
+        "need_pin": "a parental-control PIN on the console (Protection › Set or change the PIN)",
         "need_patches": "the signature patches forwarders need (sys-patch: see Console › Game patches)",
         "need_self": "PlayGuard's own forwarder on the HOME menu (above)",
         "need_menu": "a forwarder of sphaira or hbmenu protected with the PIN (Another homebrew, then Protect with the PIN)",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "The console already has these settings: nothing would change.",
         "restore_confirm": "Restore",
         "not_restored_advanced": "not restored: the advanced play-timer actions are off",
-        "no_pin_note": "No PIN is set on this console: the backup does not contain one. Set it afterwards in the Security tab.",
+        "no_pin_note": "No PIN is set on this console: the backup does not contain one. Set it afterwards in the Protection tab.",
         "restored": "Settings restored.",
         "restore_err": "Not restored: {}",
         "before_delete_err": "No backup could be saved first ({}).\n\nDelete everything anyway?",
@@ -1378,7 +1367,7 @@
         "fw_missing": "{} missing",
         "fw_put_back": "put them back",
         "forwarders_lock_title": "The homebrew menu was locked",
-        "forwarders_lock": "It was locked when this backup was made. Lock it again from Security › Forwarders: its checks come first."
+        "forwarders_lock": "It was locked when this backup was made. Lock it again from Protection › Forwarders: its checks come first."
     },
     "full_backup": {
         "section": "Full backup",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "Serial number and ids removed from earlier logs",
         "migrations_confirm": "Run",
         "migrations_done": "Migrations run again ({} steps). Entries moved: {}. The details are in the session log.",
-        "enabled": "Developer mode is on: see About › Developer.",
+        "enabled": "Developer mode is on: see Help and about › Developer.",
         "self_test": "Console self-test",
         "self_test_written": "Written to {}: paste it in the pull request.",
         "self_test_not_written": "Not written: {}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "Change history",
-        "tab_intro": "Every change to the settings, and their backups. What was played is in Activity.",
         "tile_changes": "Changes",
         "none": "Nothing recorded yet. Every change PlayGuard makes on the console (limits, restriction level, PIN, unlocks…) is listed here.",
         "note": "The newest {} changes, kept on the SD card in {}. A on a change shows it and, when possible, puts the previous value back.",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "Remote access",
-        "intro": "Links this console to an MQTT broker (Home Assistant's Mosquitto app, or any other): Home Assistant then shows its state and play time, and can send it orders. The link runs while PlayGuard is open, or all the time with the Boréale agent (Boréale › Boréale agent), which keeps it up for every Boréale homebrew. The broker's settings are kept in {}, the rest in {}.",
+        "intro": "Links this console to an MQTT broker (Home Assistant's Mosquitto app, or any other): Home Assistant then shows its state and play time, and can send it orders. The link runs while PlayGuard is open, or all the time with the Boréale agent (Connections › Boréale agent), which keeps it up for every Boréale homebrew. The broker's settings are kept in {}, the rest in {}.",
         "section_status": "Home Assistant link (MQTT)",
         "status": "Status",
         "sync_now": "Sync now",
@@ -1719,7 +1707,7 @@
         "status_agent": "The agent {} holds the link: PlayGuard passes it what it reads and carries out the orders it hands over.",
         "status_agent_read_only": "On its own, the agent changes nothing: PlayGuard was in read-only mode, or the firmware changed since PlayGuard last ran.",
         "state_agent": "{} · through the agent",
-        "state_agent_refused": "The agent {} needs an update (Boréale › Boréale agent)",
+        "state_agent_refused": "The agent {} needs an update (Connections › Boréale agent)",
         "ask_body": "An order came through the remote link: {}.\n\nCarry it out on this console?",
         "ask_confirm": "Carry it out",
         "done": "Remote order done: {}.",
@@ -2131,7 +2119,7 @@
         "remove": "Remove it",
         "removed": "Scheduled profile removed.",
         "soon": "With Home Assistant",
-        "soon_note": "PlayGuard runs only while it is open, so it cannot switch a profile on the right day by itself. Home Assistant can: Boréale › Remote access links the console to it, and an automation picks the profile (its Profile select) from a calendar or the school holidays."
+        "soon_note": "PlayGuard runs only while it is open, so it cannot switch a profile on the right day by itself. Home Assistant can: Connections › Remote access links the console to it, and an automation picks the profile (its Profile select) from a calendar or the school holidays."
     },
     "sigpatch": {
         "set_aside": "Set the sigpatch files aside",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "Delete the cache: {2}?\n\nThe game names and icons, the Activity's last figures and the development build list. {0} reads them again from the console when it needs them: at the next start, the Activity tab takes a moment longer.",
-            "clear_logs_body": "Delete the log files: {2}?\n\nThe crash files, the session logs (all but this run's), the saved diagnostic reports and the play-timer recording. Kept: the links of the reports sent online (the only way to remove them) and the play-timer block reference."
+            "clear_logs_body": "Delete the log files: {2}?\n\nThe crash files, the session logs (all but this run's), the saved diagnostic reports and the play-timer recording. Kept: the links of the reports sent online (the only way to remove them) and the play-timer block reference.",
+            "mode_off_body": "Turn developer mode off? Its tools leave Help and about › Developer and the play-timer recording stops. Seven presses of Y on Help and about › Version bring them back."
         },
         "error": {
             "not_confirmed": "the PIN was not entered, so nothing was changed",
-            "session_closed": "the system closed the parental-control session; try again"
+            "session_closed": "the system closed the parental-control session; try again",
+            "fw_unsupported": "not supported on this firmware: Help and about › Check for updates looks for a {0} that supports it",
+            "next_step": "If it happens again, send a report: Help and about › Help & diagnostics › Send a report online.",
+            "pt_not_understood": "the console's play-timer settings are in a format {0} does not understand, so nothing was changed. Send a report: Help and about › Help & diagnostics › Send a report online.",
+            "read_only": "read-only mode is on, so nothing was changed: turn it off in Help and about › Help & diagnostics › Developer › Read-only mode"
         },
         "init_error": {
             "headline": "Could not open the parental-control service.",
@@ -2182,7 +2175,7 @@
         "summary": "Every {}, {} pause",
         "blocked_suspend": "Pauses need “Warning only” (Play timer › When the time is up): the console would stop the game at each pause.",
         "blocked_alarm": "Turn on the “\"Time's up\" alarm” alarm (Play timer › Advanced): without it the console shows no message.",
-        "blocked_agent": "The Boréale agent applies the pauses, and it is not installed (Boréale › Components). Without it nothing reminds anyone to rest.",
+        "blocked_agent": "The Boréale agent applies the pauses, and it is not installed (Connections › Components). Without it nothing reminds anyone to rest.",
         "range": "Play in a row is 5 min to 4 h, a pause 1 min to 1 h, and shorter than the play.",
         "no_week": "The play timer’s week could not be read: the pauses cannot be set up yet.",
         "newer": "The pauses are kept in a file written by a newer PlayGuard: it is left as it is.",
@@ -2333,11 +2326,24 @@
             "what": "This uses a test command of the system. Use it only if you know why you need it."
         },
         "remove_limit": {
-            "what": "No day will have a limit any more. To undo it: History › Changes made with PlayGuard."
+            "what": "No day will have a limit any more. To undo it: Backups › Changes made with PlayGuard."
         },
         "clock": {
             "what": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
             "limits": "Changing the clock starts today's play time over: the whole daily limit is available again."
         }
+    },
+    "sections": {
+        "play_timer": "Limits, bedtime, breaks, clock",
+        "protection": "Age restrictions, PIN, homebrews",
+        "console": "Versions, installed games, storage",
+        "connections": "Home Assistant, Lantern server, agent",
+        "backups": "Save, restore, changes made",
+        "preferences": "Appearance, language, notifications",
+        "about": "Updates, help, logs"
+    },
+    "moved": {
+        "title": "Settings have moved",
+        "intro": "Seven sections now hold every setting. What you may look for is here:"
     }
 }

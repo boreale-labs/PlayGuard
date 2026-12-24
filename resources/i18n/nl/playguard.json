@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "Vandaag",
-        "play_timer": "Speeltijdtimer",
         "activity": "Activiteit",
-        "restrictions": "Beperkingen",
-        "clock": "Netwerkklok",
-        "security": "Beveiliging",
-        "history": "Geschiedenis",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "Speeltijdtimer",
+        "protection": "Bescherming",
         "console": "Console",
+        "connections": "Verbindingen",
+        "backups": "Back-ups",
         "preferences": "Voorkeuren",
-        "about": "Info"
+        "about": "Hulp en info",
+        "clock": "Netwerkklok"
     },
     "hints": {
         "refresh": "Vernieuwen",
@@ -65,7 +63,7 @@
         "risk_confirm": "Doorgaan op eigen risico",
         "remember": "Deze keuze onthouden voor deze firmware en deze versie",
         "note": "Je kunt via Console › Compatibiliteit naar dit scherm terugkeren.",
-        "update_toast": "PlayGuard {} ondersteunt firmware {}: Info › Op updates controleren."
+        "update_toast": "PlayGuard {} ondersteunt firmware {}: Hulp en info › Op updates controleren."
     },
     "home": {
         "clock": "Klok",
@@ -73,7 +71,7 @@
         "left_of": "over van {}",
         "free_played": "vandaag gespeeld · geen limiet",
         "left_today": "over vandaag",
-        "all_settings": "Alle instellingen",
+        "all_settings": "Instellingen",
         "week": "Week",
         "rules": "Regels",
         "week_total": "{} in 7 dagen",
@@ -137,16 +135,6 @@
         "outside_clock": "De klok van de console is gewijzigd.",
         "outside_limits": "De limieten zijn buiten PlayGuard gewijzigd, bijvoorbeeld via de app op de telefoon.",
         "outside_dismiss": "Deze melding verbergen",
-        "moved_title": "Instellingen zijn verplaatst",
-        "moved_clock": "De netwerkklok staat nu onder {}.",
-        "moved_forwarders": "De forwarders staan nu onder {}.",
-        "moved_updates": "De update-instellingen staan nu onder {}.",
-        "moved_boreale": "Toegang op afstand, optionele modules en Boréale-homebrews staan nu onder {}.",
-        "moved_logs": "Logboeken en rapporten staan nu onder {}.",
-        "moved_console_lock": "'Alle games blokkeren' staat nu onder {}.",
-        "moved_day_limits": "Elke dag dezelfde limiet, doordeweeks en weekend, en de profielen staan nu onder {}.",
-        "moved_remove_limit": "De limiet verwijderen staat nu onder {}.",
-        "moved_dismiss": "Begrepen, verberg dit",
         "bonus_row": "Een andere dag…",
         "bonus_planned_row": "{}: {} gepland (verwijderen…)",
         "bonus_day_title": "Extra tijd op welke dag?",
@@ -162,7 +150,7 @@
         "title": "Eerste stappen",
         "open": "Eerste stappen",
         "headline": "Drie stappen en de console is beschermd. Druk op A bij een stap om die uit te voeren.",
-        "all_done": "Alles is klaar: de console is beschermd. Je kunt hier altijd naar terugkeren via Info › Hulp en diagnose.",
+        "all_done": "Alles is klaar: de console is beschermd. Je kunt hier altijd naar terugkeren via Hulp en info › Hulp en diagnose.",
         "section_steps": "Stappen",
         "step_pin": "1. Een pincode voor ouderlijk toezicht instellen",
         "step_limit": "2. Een dagelijkse speeltijdlimiet kiezen",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "Weer spelen toestaan vanaf {} op elke dag met een bedtijdalarm?",
         "bedtime_written": "Bedtijdalarm gewijzigd.",
         "bedtime_err": "Kan het bedtijdalarm niet wijzigen",
-        "bedtime_unknown": "PlayGuard vindt het bedtijdalarm van deze console niet waar het dat verwacht in de speeltijdinstellingen, dus wijzigt het dit niet. Gebruik de app, of stuur een diagnoserapport (Info › Hulp en diagnose) zodat het ondersteund kan worden.",
+        "bedtime_unknown": "PlayGuard vindt het bedtijdalarm van deze console niet waar het dat verwacht in de speeltijdinstellingen, dus wijzigt het dit niet. Gebruik de app, of stuur een diagnoserapport (Hulp en info › Hulp en diagnose) zodat het ondersteund kan worden.",
         "bedtime_end_needs_alarm": "Zet eerst het bedtijdalarm aan.",
         "section_advanced": "Geavanceerd",
         "section_extra": "Extra tijd",
@@ -262,7 +250,7 @@
         "confirm_uniform": "De limiet voor elke dag instellen op {}?",
         "confirm_uniform_zero": "Elke dag 0 minuten instellen?\n\nDat betekent helemaal niet spelen. Gebruik \"Speeltijdlimiet verwijderen\" als je de timer wilt uitzetten.",
         "confirm_set": "Toepassen",
-        "remove_body": "De speeltijdlimiet voor elke dag verwijderen?\n\nGeen enkele dag heeft dan nog een limiet. Ongedaan maken: Geschiedenis › Wijzigingen via PlayGuard.",
+        "remove_body": "De speeltijdlimiet voor elke dag verwijderen?\n\nGeen enkele dag heeft dan nog een limiet. Ongedaan maken: Back-ups › Wijzigingen via PlayGuard.",
         "remove_confirm": "Verwijderen",
         "gate": {
             "body": "De speeltijdtimer telt af, dus het ouderlijk toezicht wordt eerst tijdelijk ontgrendeld met de opgeslagen pincode (je hoeft die niet te onthouden).",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "Leeftijdsbeperkingen",
         "section_level": "Beperkingsniveau",
         "levels": {
             "0": "Geen",
@@ -647,7 +636,7 @@
         "banner_action": "Weer inschakelen",
         "section_danger": "Gevarenzone",
         "delete": "Ouderlijk toezicht wissen…",
-        "delete_body": "Ouderlijk toezicht volledig verwijderen?\n\nHiermee worden de pincode, alle beperkingen en de speeltijdlimiet gewist. Dit kan niet ongedaan worden gemaakt, maar eerst wordt een back-up van de instellingen (zonder de pincode) op de SD-kaart opgeslagen: Geschiedenis › Back-up terugzetten.",
+        "delete_body": "Ouderlijk toezicht volledig verwijderen?\n\nHiermee worden de pincode, alle beperkingen en de speeltijdlimiet gewist. Dit kan niet ongedaan worden gemaakt, maar eerst wordt een back-up van de instellingen (zonder de pincode) op de SD-kaart opgeslagen: Back-ups › Back-up terugzetten.",
         "delete_body2": "Laatste controle: nu alles verwijderen?",
         "delete_confirm": "Verwijderen",
         "delete_confirm2": "Definitief verwijderen",
@@ -694,7 +683,7 @@
         "off_body": "Games deblokkeren? De vorige speeltijdlimieten worden teruggezet.",
         "off_confirm": "Games deblokkeren",
         "off_done": "Games gedeblokkeerd.",
-        "blocks_change": "'Alle games blokkeren' staat aan: de limiet van elke dag blijft 0. Schakel dit eerst uit op het tabblad Beveiliging.",
+        "blocks_change": "'Alle games blokkeren' staat aan: de limiet van elke dag blijft 0. Schakel dit eerst uit op het tabblad Bescherming.",
         "state": "Alle games geblokkeerd"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "Elke keer dat {} vanuit het HOME-menu start om de pincode van het ouderlijk toezicht vragen? PlayGuard opent eerst, met het pincodescherm van de console, dus zijn .nro moet blijven waar hij is. Vanuit het homebrewmenu start de .nro nog steeds zonder pincode.",
         "pin_added": "{} vraagt om de pincode",
         "pin_removed": "{} vraagt niet meer om de pincode",
-        "pin_no_pin": "Stel eerst een pincode voor ouderlijk toezicht in (Beveiliging › Pincode instellen of wijzigen): zonder pincode valt er niets te vragen.",
+        "pin_no_pin": "Stel eerst een pincode voor ouderlijk toezicht in (Bescherming › Pincode instellen of wijzigen): zonder pincode valt er niets te vragen.",
         "reinstall_all": "Alles opnieuw installeren",
         "reinstall_all_confirm": "De {} forwarders van PlayGuard opnieuw installeren? Elk krijgt het huidige pictogram en de huidige versie van zijn .nro, en de pincodepoort van deze PlayGuard; een uit het HOME-menu verwijderde komt terug.",
         "reinstalled_n": "{} forwarders opnieuw geïnstalleerd",
@@ -1233,7 +1222,7 @@
         "cell": "Homebrewmenu vergrendelen",
         "state_locked": "Vergrendeld",
         "state_open": "Open",
-        "need_pin": "een pincode voor ouderlijk toezicht op de console (Beveiliging › Pincode instellen of wijzigen)",
+        "need_pin": "een pincode voor ouderlijk toezicht op de console (Bescherming › Pincode instellen of wijzigen)",
         "need_patches": "de handtekeningpatches die forwarders nodig hebben (sys-patch: zie Console › Gamepatches)",
         "need_self": "de forwarder van PlayGuard in het HOME-menu (hierboven)",
         "need_menu": "een forwarder van sphaira of hbmenu beveiligd met de pincode (Andere homebrew, dan Beveiligen met de pincode)",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "De console heeft deze instellingen al: er zou niets veranderen.",
         "restore_confirm": "Terugzetten",
         "not_restored_advanced": "niet teruggezet: de geavanceerde speeltijdacties staan uit",
-        "no_pin_note": "Er is geen pincode ingesteld op deze console: de back-up bevat er geen. Stel deze daarna in op het tabblad Beveiliging.",
+        "no_pin_note": "Er is geen pincode ingesteld op deze console: de back-up bevat er geen. Stel deze daarna in op het tabblad Bescherming.",
         "restored": "Instellingen teruggezet.",
         "restore_err": "Niet teruggezet: {}",
         "before_delete_err": "Er kon vooraf geen back-up worden opgeslagen ({}).\n\nToch alles verwijderen?",
@@ -1378,7 +1367,7 @@
         "fw_missing": "{} ontbreken",
         "fw_put_back": "terugzetten",
         "forwarders_lock_title": "Het homebrewmenu was vergrendeld",
-        "forwarders_lock": "Het was vergrendeld toen deze back-up werd gemaakt. Vergrendel het opnieuw via Beveiliging › Forwarders: eerst komen de controles."
+        "forwarders_lock": "Het was vergrendeld toen deze back-up werd gemaakt. Vergrendel het opnieuw via Bescherming › Forwarders: eerst komen de controles."
     },
     "full_backup": {
         "section": "Volledige back-up",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "Serienummer en kenmerken uit eerdere logboeken verwijderd",
         "migrations_confirm": "Uitvoeren",
         "migrations_done": "Migraties opnieuw uitgevoerd ({} stappen). Verplaatste items: {}. De details staan in het sessielog.",
-        "enabled": "De ontwikkelaarsmodus staat aan: zie Info › Ontwikkelaar.",
+        "enabled": "De ontwikkelaarsmodus staat aan: zie Hulp en info › Ontwikkelaar.",
         "self_test": "Zelftest van de console",
         "self_test_written": "Opgeslagen in {}: plak het in de pull request.",
         "self_test_not_written": "Niet opgeslagen: {}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "Wijzigingsgeschiedenis",
-        "tab_intro": "Elke wijziging van de instellingen, en hun back-ups. Wat er gespeeld is, staat bij Activiteit.",
         "tile_changes": "Wijzigingen",
         "none": "Nog niets vastgelegd. Elke wijziging die PlayGuard op de console maakt (limieten, beperkingsniveau, pincode, ontgrendelingen…) wordt hier vermeld.",
         "note": "De {} nieuwste wijzigingen, bewaard op de SD-kaart in {}. Druk op A bij een wijziging om die te bekijken en, indien mogelijk, de vorige waarde terug te zetten.",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "Toegang op afstand",
-        "intro": "Koppelt deze console aan een MQTT-broker (de Mosquitto-app van Home Assistant, of een andere): Home Assistant toont dan de status en de speeltijd ervan, en kan er opdrachten naartoe sturen. De koppeling werkt zolang PlayGuard open is, of voortdurend met de Boréale-agent (Boréale › Boréale-agent), die haar in stand houdt voor alle Boréale-homebrews. De instellingen van de broker worden bewaard in {}, de rest in {}.",
+        "intro": "Koppelt deze console aan een MQTT-broker (de Mosquitto-app van Home Assistant, of een andere): Home Assistant toont dan de status en de speeltijd ervan, en kan er opdrachten naartoe sturen. De koppeling werkt zolang PlayGuard open is, of voortdurend met de Boréale-agent (Verbindingen › Boréale-agent), die haar in stand houdt voor alle Boréale-homebrews. De instellingen van de broker worden bewaard in {}, de rest in {}.",
         "section_status": "Home Assistant-verbinding (MQTT)",
         "status": "Status",
         "sync_now": "Nu synchroniseren",
@@ -1719,7 +1707,7 @@
         "status_agent": "De agent {} houdt de verbinding: PlayGuard geeft hem door wat het leest en voert de opdrachten uit die hij doorgeeft.",
         "status_agent_read_only": "Op zichzelf wijzigt de agent niets: PlayGuard stond in alleen-lezenmodus, of de firmware is veranderd sinds PlayGuard voor het laatst draaide.",
         "state_agent": "{} · via de agent",
-        "state_agent_refused": "De agent {} moet worden bijgewerkt (Boréale › Boréale-agent)",
+        "state_agent_refused": "De agent {} moet worden bijgewerkt (Verbindingen › Boréale-agent)",
         "ask_body": "Er kwam een opdracht binnen via de verbinding op afstand: {}.\n\nUitvoeren op deze console?",
         "ask_confirm": "Uitvoeren",
         "done": "Opdracht op afstand uitgevoerd: {}.",
@@ -2131,7 +2119,7 @@
         "remove": "Verwijderen",
         "removed": "Gepland profiel verwijderd.",
         "soon": "Met Home Assistant",
-        "soon_note": "PlayGuard draait alleen terwijl het open is, dus kan het niet zelf op de juiste dag van profiel wisselen. Home Assistant kan dat wel: Boréale › Toegang op afstand verbindt de console ermee, en een automatisering kiest het profiel (zijn keuzelijst Profiel) vanuit een agenda of de schoolvakanties."
+        "soon_note": "PlayGuard draait alleen terwijl het open is, dus kan het niet zelf op de juiste dag van profiel wisselen. Home Assistant kan dat wel: Verbindingen › Toegang op afstand verbindt de console ermee, en een automatisering kiest het profiel (zijn keuzelijst Profiel) vanuit een agenda of de schoolvakanties."
     },
     "sigpatch": {
         "set_aside": "De sigpatch-bestanden opzijzetten",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "Cache verwijderen: {2}?\n\nDe namen en pictogrammen van de games, de laatste cijfers van Activiteit en de lijst met ontwikkelbuilds. {0} leest ze opnieuw van de console wanneer nodig: bij de volgende start duurt het tabblad Activiteit iets langer.",
-            "clear_logs_body": "Logbestanden verwijderen: {2}?\n\nDe crashbestanden, de sessielogs (behalve die van deze sessie), de opgeslagen diagnoserapporten en de opname van de speeltijdtimer. Bewaard: de links van online verstuurde rapporten (de enige manier om ze te verwijderen) en de referentie van het speeltijdblok."
+            "clear_logs_body": "Logbestanden verwijderen: {2}?\n\nDe crashbestanden, de sessielogs (behalve die van deze sessie), de opgeslagen diagnoserapporten en de opname van de speeltijdtimer. Bewaard: de links van online verstuurde rapporten (de enige manier om ze te verwijderen) en de referentie van het speeltijdblok.",
+            "mode_off_body": "Ontwikkelaarsmodus uitschakelen? De tools verdwijnen uit Hulp en info › Ontwikkelaar en het vastleggen van de speeltijdtimer stopt. Zeven keer op Y drukken bij Hulp en info › Versie brengt ze terug."
         },
         "error": {
             "not_confirmed": "de pincode is niet ingevoerd, dus er is niets gewijzigd",
-            "session_closed": "het systeem heeft de sessie van ouderlijk toezicht gesloten; probeer het opnieuw"
+            "session_closed": "het systeem heeft de sessie van ouderlijk toezicht gesloten; probeer het opnieuw",
+            "fw_unsupported": "niet ondersteund op deze firmware: Hulp en info › Op updates controleren zoekt een {0} die hem ondersteunt",
+            "next_step": "Gebeurt dit opnieuw, verstuur dan een rapport: Hulp en info › Hulp en diagnose › Online versturen.",
+            "pt_not_understood": "de speeltijdinstellingen van de console hebben een indeling die {0} niet begrijpt, dus er is niets gewijzigd. Verstuur een rapport: Hulp en info › Hulp en diagnose › Online versturen.",
+            "read_only": "de alleen-lezenmodus staat aan, er is niets gewijzigd: zet hem uit via Hulp en info › Hulp en diagnose › Ontwikkelaar › Alleen-lezenmodus"
         },
         "init_error": {
             "headline": "Kan de dienst voor ouderlijk toezicht niet openen.",
@@ -2182,7 +2175,7 @@
         "summary": "Elke {}, {} pauze",
         "blocked_suspend": "Pauzes vereisen “Alleen waarschuwen” (Speeltijd › Als de tijd om is): de console zou het spel bij elke pauze stoppen.",
         "blocked_alarm": "Zet het alarm “Alarm \"Tijd is om\"” aan (Speeltijd › Geavanceerd): zonder dat toont de console geen bericht.",
-        "blocked_agent": "De Boréale-agent past de pauzes toe en is niet geïnstalleerd (Boréale › Onderdelen). Zonder hem herinnert niets aan rusten.",
+        "blocked_agent": "De Boréale-agent past de pauzes toe en is niet geïnstalleerd (Verbindingen › Onderdelen). Zonder hem herinnert niets aan rusten.",
         "range": "Speeltijd achter elkaar is 5 min tot 4 u, een pauze 1 min tot 1 u en korter dan het spelen.",
         "no_week": "De week van de timer kon niet worden gelezen: de pauzes kunnen nog niet worden ingesteld.",
         "newer": "De pauzes staan in een bestand van een nieuwere PlayGuard: het blijft ongewijzigd.",
@@ -2333,11 +2326,24 @@
             "what": "Hiervoor wordt een testopdracht van het systeem gebruikt. Gebruik dit alleen als je weet waarom je het nodig hebt."
         },
         "remove_limit": {
-            "what": "Geen enkele dag heeft dan nog een limiet. Ongedaan maken: Geschiedenis › Wijzigingen via PlayGuard."
+            "what": "Geen enkele dag heeft dan nog een limiet. Ongedaan maken: Back-ups › Wijzigingen via PlayGuard."
         },
         "clock": {
             "what": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
             "limits": "De klok wijzigen zet de speeltijd van vandaag terug op nul: de hele daglimiet is weer beschikbaar."
         }
+    },
+    "sections": {
+        "play_timer": "Limieten, bedtijd, pauzes, klok",
+        "protection": "Leeftijdsbeperkingen, pincode, homebrews",
+        "console": "Versies, geïnstalleerde games, opslag",
+        "connections": "Home Assistant, Lantern-server, agent",
+        "backups": "Opslaan, terugzetten, wijzigingen",
+        "preferences": "Uiterlijk, taal, meldingen",
+        "about": "Updates, hulp, logboeken"
+    },
+    "moved": {
+        "title": "Instellingen zijn verplaatst",
+        "intro": "Zeven onderdelen bevatten nu alle instellingen. Hier vindt u wat u zoekt:"
     }
 }

@@ -1,6 +1,6 @@
 // sync_orders — an order from the remote link (Home Assistant, MQTT) carried
 // out by PlayGuard while it runs, on the UI thread: with the link's policy
-// "ask", the usual confirmation first (and the PIN when Security asks for it
+// "ask", the usual confirmation first (and the PIN when Protection asks for it
 // before a change); with "auto", at once, the PIN check skipped (the broker
 // authenticated the sender). The console call itself is the shared
 // source/sync/sync_exec.c (the same gate, unlock and relock as a press on the

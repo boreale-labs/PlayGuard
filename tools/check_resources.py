@@ -210,7 +210,7 @@ for lang, cat in sorted(catalogs.items()):
             if width > TAB_WIDTH:
                 errors.append(f"{lang}: tab name {k} \"{v}\" is {width} columns wide, more than {TAB_WIDTH}")
 
-# The menu paths the catalogs' texts cite ("Boréale › Remote access") lead somewhere: they start at one of the sidebar's tabs
+# The menu paths the catalogs' texts cite ("Connections › Remote access") lead somewhere: they start at one of the sidebar's tabs
 # (playguard/tabs/, in that language) and every step after it is a label the
 # catalog has (a title, a section, a line). A screen that goes away takes its
 # strings with it (an unused key is an error), so a text that still sends the
@@ -235,7 +235,7 @@ def menu_path_errors(text, lang, labels, tab_re, where):
             last = i == len(steps) - 1
             if step in labels:
                 continue
-            # The last step may run into the sentence: "Boréale › Remote access links it".
+            # The last step may run into the sentence: "Connections › Remote access links it".
             if last and any(step.startswith(l) and (len(step) == len(l) or not step[len(l)].isalnum()
                                                     or unicodedata.east_asian_width(step[len(l)]) in "WF")
                             for l in labels):
@@ -425,6 +425,7 @@ DYNAMIC_KEYS = {
     "pin_lock/modes/": array_of("source/action/pin_lock_logic.cpp", "MODES"),
     "pin_lock/notes/": array_of("source/action/pin_lock_logic.cpp", "MODES"),
     "pin_lock/again_on/": [m for m in array_of("source/action/pin_lock_logic.cpp", "MODES") if m != "off"],   # pin_lock.cpp, note_text
+    "sections/": [t for t in array_of("source/util/config.hpp", "START_TABS") if t not in ("dashboard", "activity")],   # section_list.cpp
     "tabs/": array_of("source/util/config.hpp", "START_TABS") +
     re.findall(r'open_label\("(\w+)"\)', read(f"{ROOT}/source/action/notice_sources.cpp")) +
     re.findall(r'"tab/(\w+)"', read(f"{ROOT}/source/activity/screen_hooks.cpp")),   # a tab's screen name, for the way back

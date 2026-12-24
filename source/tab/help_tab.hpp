@@ -1,8 +1,8 @@
-// HelpTab — About › Help & diagnostics, a screen of its own: first steps,
+// HelpTab — Help and about › Help & diagnostics, a screen of its own: first steps,
 // sending a report online, and the diagnostic report (export, and the GitHub
 // account it is sent with, shown once signed in), then "Logs and reports", a
 // short screen of its own (boreale-kit). What is for developers is
-// in DevTab (About › Developer).
+// in DevTab (Help and about › Developer).
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 

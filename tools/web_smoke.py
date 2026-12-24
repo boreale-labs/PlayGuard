@@ -256,13 +256,13 @@ def run(fn):
 
 
 # desktop_smoke's tour of the tabs, each one in turn from the sidebar: the
-# preview comment's Today, Play timer, Activity and Console on the way.
+# preview comment's Today, Activity, Play timer and Console on the way.
 @scenario
 def tabs(new_page):
     page = new_page()
     if open_page(page, FIXED, "tabs"):
         shot(page, "overview")
-        for name in ["play_timer", "activity", "restrictions", "security", "history", "console", "boreale", "preferences", "about"]:
+        for name in ["activity", "play_timer", "protection", "console", "connections", "backups", "preferences", "about"]:
             steps(page, "down")
             shot(page, name if name in ("play_timer", "activity", "console") else f"tabs_{name}")
         if page.evaluate("document.body.dataset.playguard") != "ready":
@@ -281,13 +281,13 @@ def limit_reached(new_page):
         print("ok   limit_reached")
 
 
-# Security › Forwarders in use (PLAYGUARD_SIM_FORWARDERS): the card, the
+# Protection › Forwarders in use (PLAYGUARD_SIM_FORWARDERS): the card, the
 # groups and badges, then the steps to the lock.
 @scenario
 def forwarders(new_page):
     page = new_page()
-    if open_page(page, FIXED + "&forwarders=1&tab=security", "forwarders"):
-        steps(page, "right.down*5.a")   # Set PIN, then down to Forwarders, after the homebrew menu's lock
+    if open_page(page, FIXED + "&forwarders=1&tab=protection", "forwarders"):
+        steps(page, "right.down*5.a")   # Age restrictions, then down to Forwarders, after the homebrew menu's lock
         shot(page, "forwarders")
         print("ok   forwarders")
 
@@ -306,7 +306,7 @@ def alarm(new_page):
     page = new_page()
     if open_page(page, FIXED + "&alarm_only=1&restricted=1", "alarm"):
         shot(page, "alarm_overview_over")
-        steps(page, "down")
+        steps(page, "down*2")
         shot(page, "alarm_play_timer_over")
         print("ok   alarm")
 
@@ -317,7 +317,7 @@ def alarm(new_page):
 def unlock_error(new_page):
     page = new_page()
     if open_page(page, FIXED + "&fail=unlock&restricted=1&autosync_off=1&ntp=offline&network_offset=1411", "errors"):
-        steps(page, "down.right.up*12.down.a")   # Play timer (opens on the clock, to do) › up to the week › Per-day limits
+        steps(page, "down*2.right.up*12.down.a")   # Play timer (opens on the clock, to do) › up to the week › Per-day limits
         steps(page, "down.a")              # Same limit every day
         shot(page, "errors_picker")
         steps(page, "up.a.down.down.a")    # another limit, Profiles, Save: the change needs the unlock

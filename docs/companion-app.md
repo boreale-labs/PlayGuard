@@ -24,10 +24,10 @@ How the settings are stored on the console is in
 | "Extend today's play time" (+5 min … +1 h, added in 2.4.0 for +1 h); undo today's changes | *Extra time today*, *No more play today*; the usual limit comes back the next day | Amounts in *Play timer › Extra time*, including +5/+10/+15 |
 | Alarm only, or suspend the software, when the time is up | *Play timer › When the time is up* | Shown once a limit or a bedtime is set (see gap 1) |
 | Bedtime alarm and the time play is allowed again (2.1.0) | *Play timer › Bedtime* | Every day, or by day of the week; the time play is allowed again, one for every day (see gap 2) |
-| Restriction level, age rating, rating organisation, posting to social media, communicating with other players, VR mode (1.10.0) | *Restrictions* | |
+| Restriction level, age rating, rating organisation, posting to social media, communicating with other players, VR mode (1.10.0) | *Protection › Age restrictions* | |
 | Play history per game | *Activity* | Plus per user account, all-time totals and export (CSV, JSON, XLSX, PDF) |
-| Parental-controls PIN | *Security* | Plus showing the PIN (asked first) and a PIN to open PlayGuard itself; for a forgotten PIN, the recovery sysmodule |
-| Linking the app to a console | *Security › Unlink the companion app* | PlayGuard can only unlink, which is what a console kept offline needs |
+| Parental-controls PIN | *Protection* | Plus showing the PIN (asked first) and a PIN to open PlayGuard itself; for a forgotten PIN, the recovery sysmodule |
+| Linking the app to a console | *Protection › Unlink the companion app* | PlayGuard can only unlink, which is what a console kept offline needs |
 
 ## Missing
 

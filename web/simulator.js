@@ -829,8 +829,8 @@ const AFTER_MS = 400;
 // The tour (tour=1): the places of the home, or the tabs where the look has
 // them, then an hour of play.
 const TOUR_PLACES = 'w10.say:overview.w45.r.say:week.w45.r.say:rules.w50.l*2.say:time.w15.s:skip=3600.w45.say:end.w60';
-const TOUR = 'w10.say:overview.w45.down.say:play_timer.w45.down.say:activity.w45.down*3.say:console.w45' +
-             '.up*5.say:time.w15.s:skip=3600.w45.say:end.w60';
+const TOUR = 'w10.say:overview.w45.down.say:activity.w45.down.say:play_timer.w45.down*2.say:console.w45' +
+             '.up*4.say:time.w15.s:skip=3600.w45.say:end.w60';
 
 const tourSteps = () => ((current.get('look') ?? known.get('look')?.default) === 'horizon' ? TOUR_PLACES : TOUR);
 

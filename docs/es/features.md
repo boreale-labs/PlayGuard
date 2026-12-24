@@ -17,7 +17,7 @@ Las capturas muestran el tema oscuro, el predeterminado de PlayGuard (en inglés
 | **Restricciones** | **Tiempo de juego › Reloj de red** |
 | ![Restricciones](../../images/screenshots/restrictions.png) | ![Reloj de red](../../images/screenshots/clock.png) |
 | **Seguridad** | **Preferencias** |
-| ![Seguridad](../../images/screenshots/security.png) | ![Preferencias](../../images/screenshots/preferences.png) |
+| ![Seguridad](../../images/screenshots/protection.png) | ![Preferencias](../../images/screenshots/preferences.png) |
 
 ## Controles
 
@@ -348,7 +348,7 @@ Tiempo por juego **hoy**, en los **últimos 7 días** y **en total**, a partir d
 
 ## Restricciones — nivel, clasificación por edades, comunicación
 
-*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **El nivel de restricción:** Niños pequeños, Niños, Adolescentes y Personalizado, uno al lado de otro como mosaicos, cada uno con lo que restringe (un candado coral para lo restringido, una marca de verificación verde en los demás casos, y los juegos instalados que bloquea; Ⓐ lo aplica; en *Personalizado* ya en vigor, Ⓐ lleva a sus ajustes de abajo); *Ninguno* debajo. El nivel en vigor indica *✓ Actual*; el contorno turquesa solo está donde está el foco. Lo que restringe un nivel (límite de edad, publicaciones, comunicación) se vuelve a indicar antes de aplicarlo; *Ninguno* lo pregunta en coral, ya que levanta todas las restricciones.
 - **Los ajustes del nivel:** clasificación por edades, publicación en redes sociales, comunicación con otros usuarios. Con un nivel predefinido, son los suyos: cambiar uno convierte el nivel en *Personalizado*, a partir de los ajustes del nivel predefinido con ese cambio, tras preguntar (con los ajustes enumerados).
@@ -361,7 +361,7 @@ Tiempo por juego **hoy**, en los **últimos 7 días** y **en total**, a partir d
 
 ## Seguridad — el PIN, el desbloqueo, el menú homebrew, la aplicación móvil
 
-*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **Arriba**, tres mosaicos: el PIN, la aplicación móvil (*App Nintendo Control parental*) y el menú homebrew, con los mismos mosaicos compactos que arriba en *Preferencias* (el nombre, y su estado debajo); la lectura y el contorno del mosaico se vuelven ámbar cuando hay que intervenir (sin PIN; una aplicación móvil que sobrescribiría los límites); el menú homebrew indica *Abierto* o *Bloqueado* (abierto está bien sin forwarders).
 - **PIN ›**, una pantalla propia, reúne todo lo relativo al PIN: definirlo o cambiarlo (pantalla de PIN del sistema), mostrarlo, proteger PlayGuard con él, volver a pedirlo, pausar el control parental mientras estás en PlayGuard.
@@ -452,7 +452,7 @@ Dos confirmaciones, irreversible; antes se guarda una copia de seguridad de los 
 
 ## Historial — lo que ha cambiado PlayGuard, y las copias de seguridad
 
-*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **Arriba**, como mosaicos, los mismos que arriba en *Preferencias*, cuántos cambios hay registrados y el día de la última copia de seguridad; la última copia se vuelve ámbar cuando no hay ninguna o ninguna desde hace 30 días.
 
@@ -522,7 +522,7 @@ Una línea al final de la pantalla abre *Todos los juegos* (todos los juegos jug
 
 ## Boréale — el enlace remoto, los componentes y los demás homebrews
 
-*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[Pruébalo en el simulador ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 Lo que PlayGuard comparte con los demás homebrews de Boréale, en una pestaña propia: *Acceso remoto*, *Componentes* y *Homebrews*.
 

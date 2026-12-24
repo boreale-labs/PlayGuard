@@ -17,7 +17,7 @@ Le schermate mostrano il tema scuro, quello predefinito di PlayGuard (in inglese
 | **Limitazioni** | **Tempo di gioco › Orologio di rete** |
 | ![Limitazioni](../../images/screenshots/restrictions.png) | ![Orologio di rete](../../images/screenshots/clock.png) |
 | **Sicurezza** | **Preferenze** |
-| ![Sicurezza](../../images/screenshots/security.png) | ![Preferenze](../../images/screenshots/preferences.png) |
+| ![Sicurezza](../../images/screenshots/protection.png) | ![Preferenze](../../images/screenshots/preferences.png) |
 
 ## Comandi
 
@@ -348,7 +348,7 @@ Tempo per gioco **oggi**, negli **ultimi 7 giorni** e **in totale**, dal registr
 
 ## Limitazioni — livello, classificazione per età, comunicazione
 
-*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **Il livello limitazioni:** Bambino piccolo, Bambino, Adolescente e Personalizzato affiancati come tessere, ognuno con ciò che limita (un lucchetto corallo per ciò che è limitato, una spunta verde per il resto, e i giochi installati che blocca; Ⓐ lo imposta; con *Personalizzato* in vigore, Ⓐ porta alle sue impostazioni qui sotto); *Nessuno* sotto di esse. Il livello in vigore dice *✓ Attuale*; il contorno verde acqua è solo dove si trova il focus. Ciò che un livello limita (limite di età, pubblicazione, comunicazione) viene ripetuto prima di impostarlo; *Nessuno* lo chiede in corallo, perché toglie ogni limitazione.
 - **Le impostazioni del livello:** classificazione per età, pubblicazione sui social media, comunicazione con altri utenti. Con un livello predefinito sono le sue: cambiarne una rende il livello *Personalizzato*, dalle impostazioni del livello predefinito con quella modifica, dopo una domanda (con le impostazioni elencate).
@@ -361,7 +361,7 @@ Tempo per gioco **oggi**, negli **ultimi 7 giorni** e **in totale**, dal registr
 
 ## Sicurezza — il PIN, lo sblocco, il menu homebrew, l'app Filtro famiglia
 
-*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **In alto**, tre tessere: il PIN, l'app complementare (*App Nintendo Filtro famiglia*) e il menu homebrew, nelle stesse tessere compatte che stanno in alto in *Preferenze* (il nome, con lo stato sotto); la lettura e il contorno della tessera diventano ambra quando serve intervenire (nessun PIN; un'app Filtro famiglia che sovrascriverebbe i limiti); il menu homebrew dice *Aperto* o *Bloccato* (aperto va bene senza forwarder).
 - **PIN ›**, una schermata a parte, raccoglie tutto ciò che riguarda il PIN: impostarlo o cambiarlo (schermata PIN del sistema), mostrarlo, proteggere PlayGuard con esso, chiederlo di nuovo, mettere in pausa il filtro famiglia mentre sei in PlayGuard.
@@ -452,7 +452,7 @@ Due conferme, irreversibile; prima viene salvato un backup delle impostazioni.
 
 ## Cronologia — cosa ha cambiato PlayGuard, e i backup
 
-*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **In alto**, quante modifiche sono registrate e il giorno dell'ultimo backup come tessere, le stesse che stanno in alto in *Preferenze*; l'ultimo backup diventa ambra quando non ce n'è nessuno o nessuno da 30 giorni.
 
@@ -521,7 +521,7 @@ Una riga in fondo alla schermata apre *Tutti i giochi* (ogni gioco giocato, tutt
 
 ## Boréale — il collegamento remoto, i componenti, gli altri homebrew
 
-*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 Ciò che PlayGuard condivide con gli altri homebrew Boréale, in una scheda a parte: *Accesso remoto*, *Componenti* e *Homebrews*.
 

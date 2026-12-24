@@ -40,11 +40,12 @@
 #include "activity/home_tiles.hpp"
 #include "activity/loading_activity.hpp"
 #include "activity/look_activity.hpp"
+#include "activity/moved_activity.hpp"
 #include "activity/onboarding_activity.hpp"
 #include "activity/tab_screen_activity.hpp"
 #include "activity/whats_new_activity.hpp"
 #include "app.hpp"
-#include "tab/boreale_hub_tab.hpp"
+#include "tab/connections_tab.hpp"
 #include "tab/tab_base.hpp"
 #include "ui/play_ui.hpp"
 #include "util/appearance.hpp"
@@ -59,7 +60,7 @@
 
 using namespace aurore::literals;
 
-// Ten tabs and three separators do not fit the 720p sidebar at Aurore's
+// Nine tabs and two separators do not fit the 720p sidebar at Aurore's
 // sizes (70 px items, 30 px separators): the last tabs fell below the edge.
 // Tighter items there only; detail cells keep the shared 70 px.
 static void compact_sidebar(aurore::View* tab_frame)
@@ -71,7 +72,7 @@ static void compact_sidebar(aurore::View* tab_frame)
     list->setPaddingTop(10);
     list->setPaddingBottom(10);
     for (aurore::View* v : list->getChildren()) {
-        if (dynamic_cast<aurore::SidebarItem*>(v)) v->setHeight(46);
+        if (dynamic_cast<aurore::SidebarItem*>(v)) v->setHeight(52);
         else v->setHeight(16);   // a separator: its line is drawn at mid-height
     }
 }
@@ -440,18 +441,18 @@ bool look_to_choose()
 }
 
 // A new install: the look, then the first steps. An update from a version with
-// one look: what's new, the look, and the first steps while nothing is set up.
-// Without a look to choose, "What's new" comes later (support_flow::at_start).
+// one look: what's new, the look, where the settings went, and the first steps while
+// nothing is set up. Without those screens, "What's new" comes later (support_flow::at_start).
 void open_start_path()
 {
-    const bool look = look_to_choose(), steps = OnboardingActivity::wanted_at_start();
-    if (!look && !steps) return;
+    const bool look = look_to_choose(), moved = MovedActivity::wanted_at_start(), steps = OnboardingActivity::wanted_at_start();
+    if (!look && !moved && !steps) return;
     if (!ui::claim_start_screen("the first screens")) return;
     std::vector<start_path::Step> path;
-    if (look) {
-        if (support_flow::take_whats_new()) path.push_back({ "what's new", "kit/notices/whats_new", []() { return new WhatsNewActivity(); } });
-        path.push_back({ "look", "kit/prefs/appearance", []() { return new LookActivity(look_picture); } });
-    }
+    if ((look || moved) && support_flow::take_whats_new())
+        path.push_back({ "what's new", "kit/notices/whats_new", []() { return new WhatsNewActivity(); } });
+    if (look) path.push_back({ "look", "kit/prefs/appearance", []() { return new LookActivity(look_picture); } });
+    if (moved) path.push_back({ "moved", "playguard/home/all_settings", []() { return new MovedActivity(); } });
     if (steps) path.push_back({ "first steps", "playguard/onboarding/title", []() { return new OnboardingActivity(); } });
     aurore::sync([path]() { start_path::run(path); });
 }
@@ -530,10 +531,10 @@ void MainActivity::start_steps()
         hbmenu_lock::at_start([]() { aurore::Application::pushActivity(new ForwardersActivity()); });
         forwarder_flow::release_home_menu();
     } });
-    // The Boréale tab's list of homebrews, read now on a task of its own: its
+    // Connections' list of homebrews, read now on a task of its own: its
     // first refresh only copies it.
     steps->push_back({ "Start-up: homebrews list", nullptr, [](std::function<void()> finish) {
-        BorealeHubTab::prefetch_apps(std::move(finish));
+        ConnectionsTab::prefetch_apps(std::move(finish));
     } });
     steps->push_back({ "Start-up: DNS.mitm", []() { nintendo_dns::at_start(); } });
     steps->push_back({ "Start-up: reminders", [this]() {

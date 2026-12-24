@@ -1,5 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
-#include "tab/security_tab.hpp"
+#include "tab/protection_tab.hpp"
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_kit.hpp>
@@ -17,6 +17,7 @@
 #include "activity/forwarders_activity.hpp"
 #include "activity/pin_activity.hpp"
 #include "app.hpp"
+#include "tab/restrictions_tab.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
@@ -25,20 +26,25 @@
 
 using namespace aurore::literals;
 
-SecurityTab::SecurityTab()
-    : TabBase("xml/tab/security.xml"), list(this)
+ProtectionTab::ProtectionTab()
+    : TabBase("xml/tab/protection.xml"), list(this)
 {
     this->enable_auto_refresh(5000);
     // What the notification bell says is to do here, on its row.
     this->mark(pin.getView(), { "pin_missing", "pin_weak", "pin_lock_off" });
+    ages->registerClickAction([](aurore::View*) {
+        klog::debug("tab", "protection: age restrictions opened");
+        RestrictionsTab::open_screen();
+        return true;
+    });
     // The PIN and the companion phone app each have a screen of their own.
     pin->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "security: PIN screen opened (shown: {})", this->pin->detail->getFullText());
+        klog::debug("tab", "protection: PIN screen opened (shown: {})", this->pin->detail->getFullText());
         aurore::Application::pushActivity(new PinActivity());
         return true;
     });
     companion->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "security: companion screen opened");
+        klog::debug("tab", "protection: companion screen opened");
         aurore::Application::pushActivity(new CompanionActivity());
         return true;
     });
@@ -47,12 +53,12 @@ SecurityTab::SecurityTab()
     // itself (homebrew on the HOME menu, protected by the PIN).
     forwarders->setDetailText(ui::opens());
     forwarders->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "security: forwarders screen opened (from the Forwarders row)");
+        klog::debug("tab", "protection: forwarders screen opened (from the Forwarders row)");
         aurore::Application::pushActivity(new ForwardersActivity());
         return true;
     });
     hbmenu_lock->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "security: forwarders screen opened (from the homebrew menu lock, locked {})", this->hbmenu_locked);
+        klog::debug("tab", "protection: forwarders screen opened (from the homebrew menu lock, locked {})", this->hbmenu_locked);
         aurore::Application::pushActivity(new ForwardersActivity());
         return true;
     });
@@ -64,19 +70,19 @@ SecurityTab::SecurityTab()
         this->console_lock_cell->setOn(console_lock::active(), false);
         PtState fresh;   // read again: the tab's is up to 5 s old
         pctl_play_timer_query(&fresh);
-        klog::info("tab", "security: block all games {} -> {} asked", console_lock::active(), on);
+        klog::info("tab", "protection: block all games {} -> {} asked", console_lock::active(), on);
         console_lock::set(on, fresh, this->refresher());
     });
     unlock->registerClickAction([this](aurore::View*) {
         if (ui::refuse_read_only()) {
-            klog::info("tab", "security: temporary unlock refused (read-only)");
+            klog::info("tab", "protection: temporary unlock refused (read-only)");
             return true;
         }
-        klog::info("tab", "security: temporary unlock asked, confirmation shown");
+        klog::info("tab", "protection: temporary unlock asked, confirmation shown");
         ui::confirm("playguard/security/unlock_body"_i18n, "playguard/security/unlock_confirm"_i18n, [this]() {
             Result rc = pt_flow::unlock_temporarily();
-            if (R_SUCCEEDED(rc)) klog::info("tab", "security: temporary unlock done");
-            else klog::error("tab", "security: temporary unlock failed, rc 0x{:x}", (unsigned)rc);
+            if (R_SUCCEEDED(rc)) klog::info("tab", "protection: temporary unlock done");
+            else klog::error("tab", "protection: temporary unlock failed, rc 0x{:x}", (unsigned)rc);
             if (R_SUCCEEDED(rc)) history_flow::record_event("unlock");
             else history_flow::record_failure("unlock", rc);
             ui::notify_result(rc, "playguard/security/unlocked"_i18n, "playguard/security/unlock_err"_i18n);
@@ -87,16 +93,16 @@ SecurityTab::SecurityTab()
     // After a change PlayGuard made with a temporary unlock: on at once, or offered.
     ui::guard_switch(auto_relock);
     auto_relock->init("playguard/tools/auto_relock"_i18n, config::get().auto_relock, [](bool on) {
-        klog::info("tab", "security: auto relock {} -> {}", config::get().auto_relock, on);
+        klog::info("tab", "protection: auto relock {} -> {}", config::get().auto_relock, on);
         config::get().auto_relock = on;
         ui::save_config();
     });
     del->registerClickAction([this](aurore::View*) {
-        klog::info("tab", "security: delete-all asked (read-only {})", app::read_only());
+        klog::info("tab", "protection: delete-all asked (read-only {})", app::read_only());
         console_actions::delete_all("", this->refresher());
         return true;
     });
-    this->list.tiles({ { "sc_pin", "key" }, { "sc_companion", "phone" }, { "sc_hbmenu", "home" } }, false);
+    this->list.tiles({ { "sc_ages", "shield" }, { "sc_pin", "key" }, { "sc_companion", "phone" } }, false);
     this->list.apply({ { "sc_hbmenu_lock", "home" }, { "sc_forwarders", "home" }, { "sc_console_lock", "gamepad" }, { "sc_unlock", "unlock" },
                        { "sc_auto_relock", "refresh" }, { "sc_delete", "trash" } });
     this->mark(console_lock_cell.getView(), { "console_lock_long" });
@@ -108,23 +114,24 @@ SecurityTab::SecurityTab()
         danger->setAccent("cadran/coral_line");
 }
 
-void SecurityTab::willAppear(bool resetState)
+void ProtectionTab::willAppear(bool resetState)
 {
     this->hbmenu_locked = hbmenu_lock::locked();
-    klog::debug("tab", "security: homebrew menu locked {}", this->hbmenu_locked);
+    klog::debug("tab", "protection: homebrew menu locked {}", this->hbmenu_locked);
     TabBase::willAppear(resetState);
 }
 
-void SecurityTab::refresh()
+void ProtectionTab::refresh()
 {
     perf::Timed timed("PIN refresh");   // the diagnostic report's timings
     PctlStatus s;
     pctl_status_fetch(&s);
     ui::note_unlocked(s.temp_unlocked_ok, s.temp_unlocked);
-    klog::verbose("tab", "security: refresh (pin length {} ok {}, unlocked {} ok {}, paired {} ok {})", s.pin_length, s.pin_length_ok,
+    klog::verbose("tab", "protection: refresh (pin length {} ok {}, unlocked {} ok {}, paired {} ok {})", s.pin_length, s.pin_length_ok,
                   s.temp_unlocked, s.temp_unlocked_ok, s.pairing_active, s.pairing_active_ok);
     const std::string na = "cadran/common/unavailable"_i18n;
 
+    ui::set_detail(ages, s.safety_level_ok ? ui::level_name(s.safety_level) : na);
     if (!s.pin_length_ok) ui::set_detail(pin, na);
     else if (s.pin_length == 0) ui::set_detail(pin, "playguard/common/not_set"_i18n);
     else ui::set_detail(pin, "playguard/dashboard/pin_set"_i18n);   // not its length: it narrows a guess
@@ -135,17 +142,13 @@ void SecurityTab::refresh()
     // is not a check: the bell's own reason is on the tile, so its mark agrees.
     const bool pin_flagged = notices::count_of({ "pin_missing", "pin_weak", "pin_lock_off" }) > 0;
     ui::tile_tone(pin, s.pin_length_ok && !(s.pin_length && !pin_flagged));
-    // Open is how most consoles are, and fine without forwarders: no warning,
-    // only a check once it is locked.
     const std::string hb_state = this->hbmenu_locked ? "playguard/hbmenu/state_locked"_i18n : "playguard/hbmenu/state_open"_i18n;
-    ui::set_detail(hbmenu, hb_state);
-    ui::tile_tone(hbmenu, false);
     hbmenu_lock->setDetailText(ui::opens(hb_state));
 
     // Companion app: while linked, its next sync overwrites what is set here.
     const bool paired = s.pairing_active_ok && s.pairing_active;
     const bool syncs = pairing_state::syncs(s);
-    if (paired && !syncs) klog::warn("tab", "security: companion linked but its sync is blocked (DNS)");
+    if (paired && !syncs) klog::warn("tab", "protection: companion linked but its sync is blocked (DNS)");
     std::string linked = ui::bool_text(s.pairing_active_ok, s.pairing_active, "cadran/common/yes"_i18n, "cadran/common/no"_i18n);
     if (paired && !syncs) linked += " · " + "playguard/pairing/dns_blocked"_i18n;
     ui::set_detail(companion, linked);
@@ -179,7 +182,7 @@ void SecurityTab::refresh()
     else cadran::set_pill("");
 }
 
-aurore::View* SecurityTab::create()
+aurore::View* ProtectionTab::create()
 {
-    return new SecurityTab();
+    return new ProtectionTab();
 }

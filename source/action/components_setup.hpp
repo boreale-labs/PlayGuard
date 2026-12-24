@@ -12,7 +12,7 @@ namespace components_setup
 {
 
 // Hands the list over, in the current language: at start-up, and again each time
-// the Boréale tab is built (the language changed). Before any component_flow call.
+// the Connections tab is built (the language changed). Before any component_flow call.
 void install();
 
 }   // namespace components_setup

@@ -72,7 +72,7 @@ void start()
         return;
     }
     app_backup_flow::start_daily(*server, app_of(nullptr),
-                                 { notices::open_label("playguard/tabs/history"_i18n), []() { notice_sources::open_tab(ui::tab::history, "hs_server_backups"); } },
+                                 { notices::open_label("playguard/tabs/connections"_i18n), []() { notice_sources::open_tab(ui::tab::connections, "bh_server_backups"); } },
                                  []() { ui::refresh_shown_tab(); });
 }
 

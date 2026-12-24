@@ -120,7 +120,7 @@ void note_security(const PctlStatus& s, bool writable)
     // A linked phone app overwrites what is set here at its next sync (not
     // when Atmosphère's DNS blocks its server).
     toggle(pairing_state::syncs(s), "pairing", Level::Info, "playguard/notices/pairing"_i18n,
-           "playguard/notices/pairing_detail"_i18n, open_label("security"), []() { open_tab(ui::tab::security); }, "linked");
+           "playguard/notices/pairing_detail"_i18n, open_label("protection"), []() { open_tab(ui::tab::protection); }, "linked");
 
     const auto& cfg = config::get();
     const bool has_pin = s.pin_length_ok && s.pin_length > 0;
@@ -133,8 +133,8 @@ void note_security(const PctlStatus& s, bool writable)
     // The console lock on for a week or more.
     toggle(notice_rules::console_lock_long(cfg.console_lock, cfg.console_lock_since, ui::today_date()),
            "console_lock_long", Level::Info, aurore::getStr("playguard/notices/console_lock_long", cfg.console_lock_since),
-           "playguard/notices/console_lock_long_detail"_i18n, open_label("security"),
-           []() { open_tab(ui::tab::security, "sc_console_lock"); }, cfg.console_lock_since);
+           "playguard/notices/console_lock_long_detail"_i18n, open_label("protection"),
+           []() { open_tab(ui::tab::protection, "sc_console_lock"); }, cfg.console_lock_since);
 }
 
 // What the play timer counts on: its limits back to usual, its alarm, the
@@ -221,8 +221,8 @@ void note_agent()
     // The day in the text: marked as read, it is told again if the agent
     // comes back and goes another time.
     toggle(r.gone, "agent_gone", Level::Info, "playguard/notices/agent_gone"_i18n,
-           aurore::getStr("playguard/notices/agent_gone_detail", r.seen), open_label("boreale"),
-           []() { open_tab(ui::tab::boreale, "bh_components"); }, r.seen);
+           aurore::getStr("playguard/notices/agent_gone_detail", r.seen), open_label("connections"),
+           []() { open_tab(ui::tab::connections, "bh_components"); }, r.seen);
 }
 
 // The SD card: the settings backups, its free space.
@@ -296,13 +296,11 @@ void note_play_data(const PtState& pt)
 
 void start()
 {
-    static const char* const TABS[] = { "dashboard", "play_timer", "activity", "security", "history", "console", "boreale", "preferences", "about" };
-    static const int POSITIONS[] = { ui::tab::dashboard, ui::tab::play_timer, ui::tab::activity, ui::tab::security, ui::tab::history,
-                                     ui::tab::console, ui::tab::boreale, ui::tab::preferences, ui::tab::about };
     notices::Setup setup;
     setup.rules = notice_rules::table();
     // Each tab counts its own entries to do on a badge: where to look, without opening the list.
-    for (size_t i = 0; i < std::size(TABS); i++) setup.tabs.push_back({ POSITIONS[i], TABS[i] });
+    int n = 0;
+    for (const char* tab : config::START_TABS) setup.tabs.push_back({ ui::tab::of(n++), tab });
     // Preferences › Notifications: the system's news, the play summaries, the reminders.
     setup.kind_shown = [](const std::string& kind) {
         const auto& cfg = config::get();
@@ -361,8 +359,8 @@ void note_pin_strength(const PctlStatus& s)
     // A PIN harder to guess, or none: fixed, told again if a weak one comes back.
     // Ignored, it stays ignored for a PIN of the same length (`print`, never the PIN).
     toggle_or_resolve(known || s.pin_length == 0, known && weak, "pin_weak", Level::Action, "playguard/notices/pin_weak"_i18n,
-                      "playguard/notices/pin_weak_detail"_i18n, open_label("security"),
-                      []() { open_tab(ui::tab::security); }, std::to_string(s.pin_length));
+                      "playguard/notices/pin_weak_detail"_i18n, open_label("protection"),
+                      []() { open_tab(ui::tab::protection); }, std::to_string(s.pin_length));
 }
 
 void note_timer_stalled(bool stalled)

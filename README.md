@@ -34,16 +34,16 @@ PlayGuard writes the settings of the system's `pctl` service. The console enforc
 1. Install *PlayGuard* from the Homebrew App Store or sphaira's App Store, or extract `playguard.zip` from the [latest release](https://github.com/boreale-labs/PlayGuard/releases/latest) to the root of the SD card.
 2. Open the homebrew menu over a game (hold **R** while starting it, not in applet mode), with a parent's user, and start PlayGuard. *First steps* sets the PIN, a limit and the clock.
 
-If the console is still linked to Nintendo's [phone app](https://apps.apple.com/app/id1190074407), use *Security › Unlink the companion app*: its next sync would overwrite the settings.
+If the console is still linked to Nintendo's [phone app](https://apps.apple.com/app/id1190074407), use *Protection › Unlink the companion app*: its next sync would overwrite the settings.
 
 ## Features
 
 - **Play timer**: a limit for every day or per day of the week, a weekly budget, extra time, *Stop for today*, *Block all games*. When the time is up, the console suspends the game or only warns.
 - **Bedtime and breaks**: one bedtime or one per day, periodic pauses.
-- **Restrictions**: age rating, communication, PIN, temporary unlock.
+- **Protection**: age rating, communication, PIN, temporary unlock.
 - **Activity**: play time per day, game and account, with export, kept on the SD card.
 - **Forwarders**: PlayGuard and other homebrew on the HOME menu, behind the PIN if wanted.
-- **History and backups**: each change is logged and can be undone; settings are saved to one file.
+- **Backups and history**: each change is logged and can be undone; settings are saved to one file.
 - **Console tools**: NTP clock check, integrity check and repair of installed games, journal, diagnostic report.
 - **Remote link** (optional, off by default): MQTT over the local network, with Home Assistant discovery. [Guide](docs/home-assistant.md)
 - 15 languages, light and dark, [theme files](docs/themes.md).

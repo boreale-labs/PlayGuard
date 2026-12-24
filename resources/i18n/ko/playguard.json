@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "오늘",
-        "play_timer": "플레이 타이머",
         "activity": "플레이 기록",
-        "restrictions": "제한",
-        "clock": "네트워크 시계",
-        "security": "보안",
-        "history": "변경 기록",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "플레이 타이머",
+        "protection": "보호",
         "console": "본체",
+        "connections": "연결",
+        "backups": "백업",
         "preferences": "환경 설정",
-        "about": "정보"
+        "about": "도움말 및 정보",
+        "clock": "네트워크 시계"
     },
     "hints": {
         "refresh": "새로 고침",
@@ -65,7 +63,7 @@
         "risk_confirm": "본인 책임으로 계속하기",
         "remember": "이 펌웨어와 이 버전에서는 이 선택을 기억하기",
         "note": "본체 › 호환성에서 언제든지 이 화면으로 돌아올 수 있습니다.",
-        "update_toast": "PlayGuard {} 버전에서 펌웨어 {} 버전을 지원합니다: 정보 › 업데이트 확인."
+        "update_toast": "PlayGuard {} 버전에서 펌웨어 {} 버전을 지원합니다: 도움말 및 정보 › 업데이트 확인."
     },
     "home": {
         "clock": "시계",
@@ -73,7 +71,7 @@
         "left_of": "남음 (총 {})",
         "free_played": "오늘 플레이 · 제한 없음",
         "left_today": "오늘 남은 시간",
-        "all_settings": "모든 설정",
+        "all_settings": "설정",
         "week": "주간",
         "rules": "규칙",
         "week_total": "7일 동안 {}",
@@ -137,16 +135,6 @@
         "outside_clock": "본체 시계가 변경되었습니다.",
         "outside_limits": "PlayGuard 밖에서 제한이 변경되었습니다(예: 스마트폰 앱).",
         "outside_dismiss": "이 알림 닫기",
-        "moved_title": "설정 위치가 바뀌었습니다",
-        "moved_clock": "네트워크 시계는 이제 {}에 있습니다.",
-        "moved_forwarders": "포워더는 이제 {}에 있습니다.",
-        "moved_updates": "업데이트 설정은 이제 {}에 있습니다.",
-        "moved_boreale": "원격 접속, 선택 모듈, Boréale Homebrews는 이제 {}에 있습니다.",
-        "moved_logs": "로그 및 보고서는 이제 {}에 있습니다.",
-        "moved_console_lock": "'모든 소프트웨어 차단'은 이제 {}에 있습니다.",
-        "moved_day_limits": "매일 같은 제한, 평일과 주말, 프로필은 이제 {}에 있습니다.",
-        "moved_remove_limit": "제한 삭제는 이제 {}에 있습니다.",
-        "moved_dismiss": "확인, 숨기기",
         "bonus_row": "다른 날…",
         "bonus_planned_row": "{}: {} 예정 (취소…)",
         "bonus_day_title": "어느 날에 시간을 추가할까요?",
@@ -162,7 +150,7 @@
         "title": "시작하기",
         "open": "시작하기",
         "headline": "세 단계만 거치면 본체가 보호됩니다. 단계를 선택하고 A를 누르면 진행합니다.",
-        "all_done": "준비 완료: 본체가 보호되고 있습니다. 언제든지 정보 › 도움말 및 진단에서 이 화면으로 돌아올 수 있습니다.",
+        "all_done": "준비 완료: 본체가 보호되고 있습니다. 언제든지 도움말 및 정보 › 도움말 및 진단에서 이 화면으로 돌아올 수 있습니다.",
         "section_steps": "단계",
         "step_pin": "1. 자녀 보호 기능 PIN 설정",
         "step_limit": "2. 하루 플레이 시간 제한 선택",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "취침 알람이 있는 날에는 {}부터 다시 플레이할 수 있게 할까요?",
         "bedtime_written": "취침 알람을 변경했습니다.",
         "bedtime_err": "취침 알람을 변경할 수 없습니다",
-        "bedtime_unknown": "PlayGuard가 이 본체의 취침 알람을 플레이 타이머 설정의 예상 위치에서 찾지 못해 변경하지 않습니다. 앱을 사용하거나 진단 보고서(정보 › 도움말 및 진단)를 보내 지원에 도움을 주세요.",
+        "bedtime_unknown": "PlayGuard가 이 본체의 취침 알람을 플레이 타이머 설정의 예상 위치에서 찾지 못해 변경하지 않습니다. 앱을 사용하거나 진단 보고서(도움말 및 정보 › 도움말 및 진단)를 보내 지원에 도움을 주세요.",
         "bedtime_end_needs_alarm": "먼저 취침 알람을 켜 주세요.",
         "section_advanced": "고급",
         "section_extra": "추가 시간",
@@ -262,7 +250,7 @@
         "confirm_uniform": "모든 요일의 제한을 {}으로 설정하시겠습니까?",
         "confirm_uniform_zero": "모든 요일을 0분으로 설정하시겠습니까?\n\n전혀 플레이할 수 없게 됩니다. 타이머를 끄려면 \"플레이 시간 제한 해제\"를 사용하세요.",
         "confirm_set": "적용",
-        "remove_body": "모든 요일의 플레이 시간 제한을 해제하시겠습니까?\n\n어느 요일에도 제한이 남지 않습니다. 되돌리기: 변경 기록 › PlayGuard로 변경한 내용",
+        "remove_body": "모든 요일의 플레이 시간 제한을 해제하시겠습니까?\n\n어느 요일에도 제한이 남지 않습니다. 되돌리기: 백업 › PlayGuard로 변경한 내용",
         "remove_confirm": "해제",
         "gate": {
             "body": "플레이 타이머가 작동 중이므로, 저장된 PIN으로 먼저 자녀 보호 기능을 일시 해제합니다(PIN을 기억할 필요는 없습니다).",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "연령 제한",
         "section_level": "제한 레벨",
         "levels": {
             "0": "없음",
@@ -647,7 +636,7 @@
         "banner_action": "다시 켜기",
         "section_danger": "위험한 작업",
         "delete": "자녀 보호 기능 모두 삭제…",
-        "delete_body": "자녀 보호 기능을 모두 삭제하시겠습니까?\n\nPIN, 모든 제한, 플레이 시간 제한이 지워집니다. 되돌릴 수 없지만, 먼저 설정 백업(PIN 제외)을 SD 카드에 저장합니다: 변경 기록 › 백업 복원.",
+        "delete_body": "자녀 보호 기능을 모두 삭제하시겠습니까?\n\nPIN, 모든 제한, 플레이 시간 제한이 지워집니다. 되돌릴 수 없지만, 먼저 설정 백업(PIN 제외)을 SD 카드에 저장합니다: 백업 › 백업 복원.",
         "delete_body2": "마지막 확인: 지금 모두 삭제하시겠습니까?",
         "delete_confirm": "삭제",
         "delete_confirm2": "완전히 삭제",
@@ -694,7 +683,7 @@
         "off_body": "차단을 해제하시겠습니까? 이전 플레이 시간 제한으로 돌아갑니다.",
         "off_confirm": "차단 해제",
         "off_done": "차단을 해제했습니다.",
-        "blocks_change": "'모든 소프트웨어 차단'이 켜져 있습니다. 매일의 제한이 0으로 유지됩니다. 먼저 보안에서 끄세요.",
+        "blocks_change": "'모든 소프트웨어 차단'이 켜져 있습니다. 매일의 제한이 0으로 유지됩니다. 먼저 보호에서 끄세요.",
         "state": "모든 소프트웨어 차단됨"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "HOME 메뉴에서 {}을(를) 시작할 때마다 자녀 보호 PIN을 물을까요? PlayGuard가 먼저 본체의 PIN 화면으로 열리므로, 그 .nro는 지금 위치에 두어야 합니다. 홈브루 메뉴에서는 .nro가 여전히 PIN 없이 시작됩니다.",
         "pin_added": "{}이(가) PIN을 묻습니다",
         "pin_removed": "{}이(가) 더 이상 PIN을 묻지 않습니다",
-        "pin_no_pin": "먼저 자녀 보호 PIN을 설정하세요(보안 › PIN 설정 또는 변경). PIN이 없으면 물을 것이 없습니다.",
+        "pin_no_pin": "먼저 자녀 보호 PIN을 설정하세요(보호 › PIN 설정 또는 변경). PIN이 없으면 물을 것이 없습니다.",
         "reinstall_all": "모두 다시 설치",
         "reinstall_all_confirm": "PlayGuard가 만든 포워더 {}개를 다시 설치할까요? 각각 .nro의 현재 아이콘과 버전, 이 PlayGuard의 PIN 게이트를 받으며, HOME 메뉴에서 삭제된 것도 돌아옵니다.",
         "reinstalled_n": "포워더 {}개를 다시 설치했습니다",
@@ -1233,7 +1222,7 @@
         "cell": "Homebrew 메뉴 잠그기",
         "state_locked": "잠김",
         "state_open": "열림",
-        "need_pin": "본체의 자녀 보호 PIN (보안 › PIN 설정 또는 변경)",
+        "need_pin": "본체의 자녀 보호 PIN (보호 › PIN 설정 또는 변경)",
         "need_patches": "포워더에 필요한 서명 패치 (sys-patch: 본체 › 게임 패치 참고)",
         "need_self": "HOME 메뉴에 있는 PlayGuard의 포워더 (위)",
         "need_menu": "PIN으로 보호한 sphaira 또는 hbmenu 포워더 (다른 Homebrew → PIN으로 보호)",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "본체에 이미 같은 설정이 있습니다: 바뀌는 것이 없습니다.",
         "restore_confirm": "복원",
         "not_restored_advanced": "복원 안 됨: 플레이 타이머 고급 작업이 꺼져 있음",
-        "no_pin_note": "이 본체에는 PIN이 설정되어 있지 않으며 백업에도 PIN이 없습니다. 복원 후 보안에서 설정하세요.",
+        "no_pin_note": "이 본체에는 PIN이 설정되어 있지 않으며 백업에도 PIN이 없습니다. 복원 후 보호에서 설정하세요.",
         "restored": "설정을 복원했습니다.",
         "restore_err": "복원하지 못했습니다: {}",
         "before_delete_err": "먼저 백업을 저장할 수 없었습니다({}).\n\n그래도 모두 삭제하시겠습니까?",
@@ -1378,7 +1367,7 @@
         "fw_missing": "{}개 없음",
         "fw_put_back": "되돌리기",
         "forwarders_lock_title": "Homebrew 메뉴가 잠겨 있었습니다",
-        "forwarders_lock": "이 백업을 만들 때 잠겨 있었습니다. 보안 › 포워더에서 다시 잠그세요: 먼저 확인이 진행됩니다."
+        "forwarders_lock": "이 백업을 만들 때 잠겨 있었습니다. 보호 › 포워더에서 다시 잠그세요: 먼저 확인이 진행됩니다."
     },
     "full_backup": {
         "section": "전체 백업",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "이전 로그에서 일련번호와 ID 삭제",
         "migrations_confirm": "실행",
         "migrations_done": "마이그레이션을 다시 실행했습니다({}단계). 옮긴 항목: {}. 자세한 내용은 세션 로그에 있습니다.",
-        "enabled": "개발자 모드를 켰습니다: 정보 › 개발자를 확인하세요.",
+        "enabled": "개발자 모드를 켰습니다: 도움말 및 정보 › 개발자를 확인하세요.",
         "self_test": "본체 자체 테스트",
         "self_test_written": "{}에 저장했습니다: 풀 리퀘스트에 붙여 넣으세요.",
         "self_test_not_written": "저장하지 못함: {}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "변경 기록",
-        "tab_intro": "설정의 모든 변경과 그 백업입니다. 플레이한 기록은 '플레이 기록'에 있습니다.",
         "tile_changes": "변경",
         "none": "아직 기록이 없습니다. PlayGuard가 본체에서 변경한 모든 내용(제한, 제한 레벨, PIN, 일시 해제…)이 여기에 표시됩니다.",
         "note": "최근 변경 {}건이 SD 카드의 {}에 보관됩니다. 변경 내용에서 A를 누르면 자세히 보고, 가능하면 이전 값으로 되돌릴 수 있습니다.",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "원격 접속",
-        "intro": "이 본체를 MQTT 브로커(Home Assistant의 Mosquitto 앱 또는 다른 브로커)에 연결합니다. 그러면 Home Assistant에서 본체의 상태와 플레이 시간을 보고 명령을 보낼 수 있습니다. 연결은 PlayGuard가 열려 있는 동안 작동하며, Boréale 에이전트(Boréale › Boréale 에이전트)가 있으면 항상 작동하고 모든 Boréale Homebrews의 연결을 유지합니다. 브로커 설정은 {}에, 나머지는 {}에 저장됩니다.",
+        "intro": "이 본체를 MQTT 브로커(Home Assistant의 Mosquitto 앱 또는 다른 브로커)에 연결합니다. 그러면 Home Assistant에서 본체의 상태와 플레이 시간을 보고 명령을 보낼 수 있습니다. 연결은 PlayGuard가 열려 있는 동안 작동하며, Boréale 에이전트(연결 › Boréale 에이전트)가 있으면 항상 작동하고 모든 Boréale Homebrews의 연결을 유지합니다. 브로커 설정은 {}에, 나머지는 {}에 저장됩니다.",
         "section_status": "Home Assistant 연결 (MQTT)",
         "status": "상태",
         "sync_now": "지금 동기화",
@@ -1719,7 +1707,7 @@
         "status_agent": "연결은 에이전트 {}이(가) 유지합니다. PlayGuard는 읽은 내용을 에이전트에 넘기고, 에이전트가 넘긴 명령을 실행합니다.",
         "status_agent_read_only": "에이전트 혼자서는 아무것도 바꾸지 않습니다. PlayGuard가 읽기 전용 모드였거나, PlayGuard를 마지막으로 실행한 뒤 펌웨어가 바뀌었습니다.",
         "state_agent": "{} · 에이전트 경유",
-        "state_agent_refused": "에이전트 {} 업데이트 필요 (Boréale › Boréale 에이전트)",
+        "state_agent_refused": "에이전트 {} 업데이트 필요 (연결 › Boréale 에이전트)",
         "ask_body": "원격 연결로 명령이 왔습니다: {}.\n\n이 본체에서 실행할까요?",
         "ask_confirm": "실행",
         "done": "원격 명령을 실행했습니다: {}.",
@@ -2131,7 +2119,7 @@
         "remove": "삭제",
         "removed": "예약된 프로필을 삭제했습니다.",
         "soon": "Home Assistant로 가능",
-        "soon_note": "PlayGuard는 열려 있는 동안에만 실행되므로 정해진 날에 스스로 프로필을 바꿀 수 없습니다. Home Assistant는 할 수 있습니다. Boréale › 원격 접속으로 본체를 Home Assistant에 연결하면, 자동화가 캘린더나 방학 일정에 따라 프로필(본체의 \"프로필\" 선택 항목)을 고릅니다."
+        "soon_note": "PlayGuard는 열려 있는 동안에만 실행되므로 정해진 날에 스스로 프로필을 바꿀 수 없습니다. Home Assistant는 할 수 있습니다. 연결 › 원격 접속으로 본체를 Home Assistant에 연결하면, 자동화가 캘린더나 방학 일정에 따라 프로필(본체의 \"프로필\" 선택 항목)을 고릅니다."
     },
     "sigpatch": {
         "set_aside": "sigpatch 파일 치워 두기",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "캐시를 삭제할까요? ({2})\n\n게임 이름과 아이콘, 플레이 기록의 최근 수치, 개발 빌드 목록입니다. {0}가 필요할 때 본체에서 다시 읽습니다. 다음 시작 시 플레이 기록 탭이 조금 늦게 열립니다.",
-            "clear_logs_body": "로그 파일을 삭제할까요? ({2})\n\n충돌 파일, 세션 로그(현재 세션의 로그 제외), 저장된 진단 보고서, 플레이 타이머 기록입니다. 유지되는 것: 온라인으로 보낸 보고서의 링크(삭제하는 유일한 방법)와 플레이 타이머 블록 기준."
+            "clear_logs_body": "로그 파일을 삭제할까요? ({2})\n\n충돌 파일, 세션 로그(현재 세션의 로그 제외), 저장된 진단 보고서, 플레이 타이머 기록입니다. 유지되는 것: 온라인으로 보낸 보고서의 링크(삭제하는 유일한 방법)와 플레이 타이머 블록 기준.",
+            "mode_off_body": "개발자 모드를 끌까요? 도움말 및 정보 › 개발자 항목이 사라지고 플레이 타이머 기록이 멈춥니다. 도움말 및 정보 › 버전에서 Y를 일곱 번 누르면 다시 나타납니다."
         },
         "error": {
             "not_confirmed": "PIN을 입력하지 않아 아무것도 변경하지 않았습니다",
-            "session_closed": "시스템이 자녀 보호 기능 세션을 닫았습니다. 다시 시도하세요"
+            "session_closed": "시스템이 자녀 보호 기능 세션을 닫았습니다. 다시 시도하세요",
+            "fw_unsupported": "이 펌웨어에서는 지원되지 않습니다. 도움말 및 정보 › 업데이트 확인에서 지원하는 {0}를 찾을 수 있습니다",
+            "next_step": "다시 발생하면 보고서를 보내세요: 도움말 및 정보 › 도움말 및 진단 › 보고서 온라인으로 보내기.",
+            "pt_not_understood": "본체의 플레이 타이머 설정이 {0}가 이해할 수 없는 형식이어서 아무것도 변경하지 않았습니다. 보고서를 보내세요: 도움말 및 정보 › 도움말 및 진단 › 보고서 온라인으로 보내기.",
+            "read_only": "읽기 전용 모드가 켜져 있어 아무것도 바꾸지 않았습니다. 도움말 및 정보 › 도움말 및 진단 › 개발자 › 읽기 전용 모드에서 끄세요"
         },
         "init_error": {
             "headline": "자녀 보호 기능 서비스를 열 수 없습니다.",
@@ -2182,7 +2175,7 @@
         "summary": "{}마다, 휴식 {}",
         "blocked_suspend": "휴식에는 “알림만”이(가) 필요합니다(플레이 타이머 › 시간이 다 되면). 그렇지 않으면 본체가 휴식할 때마다 게임을 멈춥니다.",
         "blocked_alarm": "“\"시간 종료\" 알람” 알람을 켜세요(플레이 타이머 › 고급). 꺼져 있으면 본체가 메시지를 표시하지 않습니다.",
-        "blocked_agent": "휴식은 Boréale 에이전트가 적용하는데 설치되어 있지 않습니다(Boréale › 구성 요소). 없으면 쉬라고 알려 주지 않습니다.",
+        "blocked_agent": "휴식은 Boréale 에이전트가 적용하는데 설치되어 있지 않습니다(연결 › 구성 요소). 없으면 쉬라고 알려 주지 않습니다.",
         "range": "연속 플레이는 5분~4시간, 휴식은 1분~1시간이며 플레이 시간보다 짧아야 합니다.",
         "no_week": "타이머의 주를 읽을 수 없어 아직 휴식을 설정할 수 없습니다.",
         "newer": "휴식은 더 새로운 PlayGuard가 쓴 파일에 있습니다. 그대로 둡니다.",
@@ -2333,11 +2326,24 @@
             "what": "시스템의 테스트 명령을 사용합니다. 필요한 이유를 알고 있을 때만 사용하세요."
         },
         "remove_limit": {
-            "what": "어느 요일에도 제한이 남지 않습니다. 되돌리기: 변경 기록 › PlayGuard로 변경한 내용"
+            "what": "어느 요일에도 제한이 남지 않습니다. 되돌리기: 백업 › PlayGuard로 변경한 내용"
         },
         "clock": {
             "what": "플레이 타이머는 네트워크 시계를 기준으로 합니다. 시계가 정확하지 않으면(닌텐도 서버에 접속하지 않는 본체 등) 여기에서 공개 시간 서버로 맞추세요.",
             "limits": "시계를 바꾸면 오늘의 플레이 시간이 처음부터 다시 계산되어 하루 제한 시간 전체를 다시 쓸 수 있게 됩니다."
         }
+    },
+    "sections": {
+        "play_timer": "제한, 취침 시간, 휴식, 시계",
+        "protection": "연령 제한, PIN, Homebrew",
+        "console": "버전, 설치된 소프트웨어, 저장 공간",
+        "connections": "Home Assistant, Lantern 서버, 에이전트",
+        "backups": "저장, 복원, 변경 기록",
+        "preferences": "모양, 언어, 알림",
+        "about": "업데이트, 도움말, 로그"
+    },
+    "moved": {
+        "title": "설정 위치가 바뀌었습니다",
+        "intro": "이제 모든 설정이 일곱 항목에 모여 있습니다. 찾으시는 설정은 여기에 있습니다:"
     }
 }

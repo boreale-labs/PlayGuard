@@ -462,7 +462,7 @@ void RestrictionsTab::show_tiles(bool custom)
     }
 }
 
-aurore::View* RestrictionsTab::create()
+void RestrictionsTab::open_screen()
 {
-    return new RestrictionsTab();
+    ui::open_screen(new RestrictionsTab(), "playguard/restrictions/title"_i18n);
 }

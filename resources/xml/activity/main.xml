@@ -16,36 +16,30 @@
             <DashboardTab/>
         </aurore:Tab>
 
+        <aurore:Tab label="@i18n/playguard/tabs/activity">
+            <ActivityTab/>
+        </aurore:Tab>
+
         <aurore:Separator/>
 
         <aurore:Tab label="@i18n/playguard/tabs/play_timer">
             <PlayTimerTab/>
         </aurore:Tab>
 
-        <aurore:Tab label="@i18n/playguard/tabs/activity">
-            <ActivityTab/>
+        <aurore:Tab label="@i18n/playguard/tabs/protection">
+            <ProtectionTab/>
         </aurore:Tab>
-
-        <aurore:Tab label="@i18n/playguard/tabs/restrictions">
-            <RestrictionsTab/>
-        </aurore:Tab>
-
-        <aurore:Tab label="@i18n/playguard/tabs/security">
-            <SecurityTab/>
-        </aurore:Tab>
-
-        <aurore:Tab label="@i18n/playguard/tabs/history">
-            <HistoryTab/>
-        </aurore:Tab>
-
-        <aurore:Separator/>
 
         <aurore:Tab label="@i18n/playguard/tabs/console">
             <ConsoleTab/>
         </aurore:Tab>
 
-        <aurore:Tab label="@i18n/playguard/tabs/boreale">
-            <BorealeHubTab/>
+        <aurore:Tab label="@i18n/playguard/tabs/connections">
+            <ConnectionsTab/>
+        </aurore:Tab>
+
+        <aurore:Tab label="@i18n/playguard/tabs/backups">
+            <BackupsTab/>
         </aurore:Tab>
 
         <aurore:Separator/>

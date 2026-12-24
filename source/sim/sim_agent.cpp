@@ -1,7 +1,7 @@
 // The desktop build's agent_client: an agent simulated in the process, with
 // the agent's own command dispatch (sysmodule/agent/source/agent_core.c).
 // With PLAYGUARD_SIM_AGENT=running it runs as long as the simulated agent
-// module does (PLAYGUARD_SIM_MODULES=agent:running; Boréale › Components
+// module does (PLAYGUARD_SIM_MODULES=agent:running; Connections › Components
 // stops, starts and updates it): its exefs.nsp on the simulated SD card says
 // which agent it is, one holding "old agent" speaking another protocol and
 // one holding "broken agent" never answering. PLAYGUARD_SIM_AGENT_ORDER=

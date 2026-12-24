@@ -17,7 +17,7 @@ De schermafbeeldingen tonen het donkere thema, de standaard van PlayGuard (in he
 | **Beperkingen** | **Speeltijdtimer › Netwerkklok** |
 | ![Beperkingen](../../images/screenshots/restrictions.png) | ![Netwerkklok](../../images/screenshots/clock.png) |
 | **Beveiliging** | **Voorkeuren** |
-| ![Beveiliging](../../images/screenshots/security.png) | ![Voorkeuren](../../images/screenshots/preferences.png) |
+| ![Beveiliging](../../images/screenshots/protection.png) | ![Voorkeuren](../../images/screenshots/preferences.png) |
 
 ## Bediening
 
@@ -344,7 +344,7 @@ Tijd per game **vandaag**, in de **afgelopen 7 dagen** en **in totaal**, uit het
 
 ## Beperkingen — niveau, leeftijdsclassificatie, communicatie
 
-*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **Het beperkingsniveau:** Jong kind, Kind, Tiener en Aangepast naast elkaar als tegels, elk met wat het beperkt (een koraalrood hangslot voor beperkt, anders een groen vinkje, en de geïnstalleerde games die het blokkeert; Ⓐ stelt het in; geldt *Aangepast* al, dan gaat Ⓐ naar de instellingen eronder); *Geen* eronder. Het geldende niveau zegt *✓ Huidig*; de blauwgroene rand staat alleen waar de focus is. Wat een niveau beperkt (leeftijdsgrens, berichten plaatsen, communicatie), wordt nog eens gemeld voordat het wordt ingesteld; *Geen* vraagt het in koraalrood, omdat het elke beperking opheft.
 - **De instellingen van het niveau:** leeftijdsclassificatie, berichten plaatsen op sociale media, communicatie met anderen. Bij een vooraf ingesteld niveau zijn het diens eigen instellingen: er één wijzigen maakt het niveau *Aangepast*, vanuit de instellingen van dat niveau met die wijziging, na een vraag (met de instellingen op een rij).
@@ -357,7 +357,7 @@ Tijd per game **vandaag**, in de **afgelopen 7 dagen** en **in totaal**, uit het
 
 ## Beveiliging — de pincode, ontgrendelen, het homebrewmenu, smartphone-app
 
-*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **Bovenaan** drie tegels: de pincode, de smartphone-app (*App Nintendo Ouderlijk toezicht*) en het homebrewmenu, in dezelfde compacte tegels als bovenaan *Voorkeuren* (de naam, de staat eronder); de waarde en de rand van de tegel worden oranje als er iets moet gebeuren (geen pincode; een smartphone-app die de limieten zou overschrijven); het homebrewmenu zegt *Open* of *Vergrendeld* (open is prima zonder forwarders).
 - **Pincode ›**, een eigen scherm, bevat alles over de pincode: instellen of wijzigen (pincodescherm van het systeem), tonen, PlayGuard ermee beveiligen, er opnieuw om vragen, ouderlijk toezicht pauzeren zolang je in PlayGuard bent.
@@ -447,7 +447,7 @@ Twee bevestigingen, onomkeerbaar; eerst wordt een back-up van de instellingen op
 
 ## Geschiedenis — wat PlayGuard veranderde, en de back-ups
 
-*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **Bovenaan** als tegels, dezelfde als bovenaan *Voorkeuren*, hoeveel wijzigingen er zijn vastgelegd en de dag van de laatste back-up; de laatste back-up wordt oranje als er geen is of al 30 dagen geen.
 
@@ -517,7 +517,7 @@ Een regel onderaan het scherm opent *Alle games* (elke gespeelde game, alle acco
 
 ## Boréale — de verbinding op afstand, de onderdelen, de andere homebrews
 
-*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 Wat PlayGuard deelt met de andere Boréale-homebrews, op een eigen tabblad: *Toegang op afstand*, *Onderdelen* en *Boréale-homebrews*.
 

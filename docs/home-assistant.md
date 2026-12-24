@@ -28,11 +28,11 @@ Assistant is the easy path.
   "can only log in from the local network"), or add a login in the app's
   configuration.
 - The console on the same network as the broker, with a PlayGuard that has
-  *Boréale › Remote access*.
+  *Connections › Remote access*.
 
 ## Set it up on the console
 
-1. Open PlayGuard › **Boréale › Remote access › Broker settings**: the
+1. Open PlayGuard › **Connections › Remote access › Broker settings**: the
    screen is shared with the other Boréale homebrews, which read the same
    settings.
 2. **Broker address**: the IP address or name of the machine running the
@@ -48,7 +48,7 @@ Assistant is the easy path.
    characters, never the serial number), and **Status** (back on *Remote
    access*) reads *Online* within a few seconds.
 
-Changing any of these asks for the PIN when *Security › Protect PlayGuard with the PIN* is
+Changing any of these asks for the PIN when *Protection › Protect PlayGuard with the PIN* is
 set to *Before a change*: the link can change the console.
 
 ## Keep the link up when PlayGuard is closed
@@ -57,13 +57,13 @@ The **agent** is a small optional background module (an Atmosphère
 sysmodule, [`sysmodule/agent`](https://github.com/boreale-labs/boreale-link/blob/main/agent/README.md)) that holds the
 same link while PlayGuard is closed, with the same settings:
 
-1. PlayGuard › **Boréale › Components › Boréale agent › Install**
+1. PlayGuard › **Connections › Components › Boréale agent › Install**
    (PlayGuard carries it; or extract `boreale-link.zip` from the release at
    the SD card's root). It starts at once, and at every boot.
 2. Nothing else to set up: it reads *Remote access*. Its **Status** then reads
    *Online · through the agent*.
 3. When a newer agent is there (the one an update of PlayGuard carries, or a
-   release on GitHub), *Boréale › Components* offers it when it goes with this
+   release on GitHub), *Connections › Components* offers it when it goes with this
    PlayGuard, or says which PlayGuard it needs; the previous agent is put back
    if the new one does not answer.
 
@@ -152,7 +152,7 @@ first publishes them this way; the days before stay as Home Assistant has them.
 A forwarder made again under the same name goes on counting for the same
 account, once PlayGuard has been opened; a homebrew given to an account deleted
 from the console since is nobody's again.
-The agent needs to be as recent as this PlayGuard: *Boréale › Components*
+The agent needs to be as recent as this PlayGuard: *Connections › Components*
 updates it.
 
 ## The PlayGuard integration (optional)
@@ -186,7 +186,7 @@ Once installed, the integration tells the console which version runs (retained
 on `boreale/<id>/integration`, at each start of Home Assistant): the same
 line keeps its name and shows nothing of it until a newer one exists. PlayGuard checks
 the integration's latest release with its own updates (*Check for updates
-every day*, or *Check for updates* in About); a newer one is in the
+every day*, or *Check for updates* in Help and about); a newer one is in the
 notification bell and on that cell (*0.1.0 · 0.2.0 available*). *What's new*
 shows what changed since the installed version and the QR code that opens the
 integration in the Marketplace: *Update*, then restart Home Assistant. Nothing goes
@@ -209,13 +209,13 @@ limits, bedtime or extra time. With it, an order goes exactly like a change
 made on the console: when the timer counts down, PlayGuard unlocks parental
 controls for a moment with the stored PIN, writes, and locks again.
 
-With *Security › Pause parental controls while I'm in PlayGuard* on, parental
+With *Protection › Pause parental controls while I'm in PlayGuard* on, parental
 controls are paused while you are in PlayGuard: Home Assistant still sees the
 console as it is for the child. *Unlocked* turned on then keeps that unlock
 once PlayGuard is left; *Turn parental controls back on* ends the pause, as on
 the console.
 
-Every order is in the change history (*History › Changes made with PlayGuard*, "Remote
+Every order is in the change history (*Backups › Changes made with PlayGuard*, "Remote
 link"). Some things are **never** possible through the link: deleting
 parental controls, unlinking the phone app, and reading, setting or changing
 the PIN. Read-only mode (a firmware PlayGuard does not know yet) refuses every

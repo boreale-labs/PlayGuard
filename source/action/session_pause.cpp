@@ -57,7 +57,7 @@ void shown(bool unlocked)
 void pause()
 {
     perf::Timed timed("Pause while open");   // the diagnostic report's timings
-    // Never over an unlock PlayGuard did not make (Security › Unlock
+    // Never over an unlock PlayGuard did not make (Protection › Unlock
     // temporarily, an earlier run): that one stays the parent's.
     u32 pin_length = 0;
     bool unlocked = false;

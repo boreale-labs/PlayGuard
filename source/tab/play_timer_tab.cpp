@@ -98,8 +98,8 @@ Lines PlayTimerTab::lines()
         return week_on_top() ? std::string() : week_words::summary(this->week.saved());
     }, []() {
         klog::debug("tab", "play timer: per-day limits opened (all games blocked: {})", console_lock::active());
-        // Every day at 0 until Security puts the limits back: it is changed there.
-        if (console_lock::active()) ui::open_tab(ui::tab::security, "sc_console_lock");
+        // Every day at 0 until Protection puts the limits back: it is changed there.
+        if (console_lock::active()) ui::open_tab(ui::tab::protection, "sc_console_lock");
         else if (!ui::refuse_read_only()) aurore::Application::pushActivity(new PlayTimerPerDayActivity());
     });
     days.help    = "playguard/help/day_limits";
@@ -240,7 +240,7 @@ void PlayTimerTab::refresh()
     tone("pt_breaks", pauses_stopped(this->pt) || kept(this->facts.pauses_on) ? "cadran/amber" : "cadran/text2");
 
     this->list.sync();
-    // Blocked, every day is at 0: nothing to edit until Security unblocks the games.
+    // Blocked, every day is at 0: nothing to edit until Protection unblocks the games.
     const bool top_shown = fw_ok && week_on_top() && !console_lock::active();
     ui::set_visible(top.getView(), top_shown);
     ui::set_visible(week_editor.getView(), top_shown);   // where a link looks for it

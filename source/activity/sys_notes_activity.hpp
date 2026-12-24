@@ -1,4 +1,4 @@
-// SysNotesActivity — Console › Atmosphère, hekate or Firmware, or About ›
+// SysNotesActivity — Console › Atmosphère, hekate or Firmware, or Help and about ›
 // Release notes (PlayGuard's): the
 // release notes of the installed version, of each newer one and, in the
 // tabs left, of the older ones, a tab each (util/sys_notes.hpp's tabs(): at

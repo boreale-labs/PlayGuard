@@ -34,7 +34,7 @@ DashboardTab::Pill DashboardTab::make_pill(const std::string& text, const char* 
 
 void DashboardTab::build_pills()
 {
-    const std::pair<Pill*, int> to_tab[] = { { &this->compat_pill, ui::tab::console }, { &this->pairing_pill, ui::tab::security },
+    const std::pair<Pill*, int> to_tab[] = { { &this->compat_pill, ui::tab::console }, { &this->pairing_pill, ui::tab::protection },
                                              { &this->serial_pill, ui::tab::console } };
     for (const auto& [pill, tab] : to_tab) {
         *pill = this->make_pill("", "cadran/teal_fill");
@@ -62,7 +62,7 @@ void DashboardTab::build_pills()
         if (sync) body += "\n\n" + "playguard/cadran/today/dns_sync_note"_i18n;
         if (time)
             body += "\n\n" + aurore::getStr("playguard/cadran/today/dns_time_note",
-                                         "playguard/tabs/console"_i18n + " › " + "playguard/tabs/clock"_i18n);
+                                         "playguard/tabs/play_timer"_i18n + " › " + "playguard/tabs/clock"_i18n);
         ui::info(body);
         return true;
     });

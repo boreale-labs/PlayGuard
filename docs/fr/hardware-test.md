@@ -1,11 +1,11 @@
 <!-- translated from docs/hardware-test.md, sha256 fb6c1943d734 -->
 # Tester sur une console : forwarders et menu homebrew
 
-Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME de la console, son écran du code PIN, Atmosphère qui lit `override_config.ini`, le sysmodule de récupération au démarrage. À dérouler sur une console après une modification de *Sécurité › Forwarders* (les fichiers `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), en notant dans la pull request ce qui a été vérifié, et sur quels firmware et Atmosphère.
+Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME de la console, son écran du code PIN, Atmosphère qui lit `override_config.ini`, le sysmodule de récupération au démarrage. À dérouler sur une console après une modification de *Protection › Forwarders* (les fichiers `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), en notant dans la pull request ce qui a été vérifié, et sur quels firmware et Atmosphère.
 
 Avant de commencer : un code PIN sur la console, sys-patch (ou des fichiers sigpatch), sphaira dans `/switch/sphaira/`, un ordinateur avec un lecteur de carte SD à portée de main, et de préférence le sysmodule de récupération installé (`playguard-rescue.zip`). Utilisez une console que vous pouvez remettre dans son état d'origine.
 
-D'abord, *À propos › Développeur › Auto-test de la console* (mode développeur, [dépannage](troubleshooting.md#mode-développeur-examiner-un-nouveau-firmware)) : il vérifie ce que PlayGuard peut vérifier seul et écrit `config/playguard/self-test.md` ; collez-le dans la pull request. Les étapes ci-dessous sont ce qu'il ne peut pas vérifier : elles demandent une main sur la console.
+D'abord, *Aide et à propos › Développeur › Auto-test de la console* (mode développeur, [dépannage](troubleshooting.md#mode-développeur-examiner-un-nouveau-firmware)) : il vérifie ce que PlayGuard peut vérifier seul et écrit `config/playguard/self-test.md` ; collez-le dans la pull request. Les étapes ci-dessous sont ce qu'il ne peut pas vérifier : elles demandent une main sur la console.
 
 Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à cocher.
 
@@ -26,7 +26,7 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ *Demander le code PIN* activé pour sphaira, puis le lancer depuis le menu HOME : l'écran de la porte (à la manière de l'écran de chargement de PlayGuard, *Protégé par PlayGuard*, l'icône et le nom de sphaira, dans la langue et le thème de PlayGuard), puis l'écran du code PIN de la console.
 - ☐ Les *Préférences* de PlayGuard réglées sur une autre langue que celle de la console et sur le thème clair, puis sphaira relancé : la porte dans cette langue, sur le blanc du thème clair ; *Thème* sur *Console*, elle suit le thème de la console. B sur l'écran du code PIN : l'issue présentée comme l'écran de chargement, dans la même langue et le même thème.
 - ☐ L'interrupteur désactivé, puis ZR dans les 8 secondes : de nouveau protégé (le code PIN demandé d'abord pour le désactiver).
-- ☐ Le code PIN saisi : sphaira se lance. Dans PlayGuard : l'*Historique* a *Forwarder ouvert avec le code PIN*, et l'icône de sphaira porte une coche.
+- ☐ Le code PIN saisi : sphaira se lance. Dans PlayGuard : l'*Sauvegardes* a *Forwarder ouvert avec le code PIN*, et l'icône de sphaira porte une coche.
 - ☐ B sur l'écran du code PIN : retour au menu HOME, la porte disant *Code PIN non saisi*, puis *Refus aujourd'hui : 1* ; encore une fois : *Refus aujourd'hui : 2* pendant qu'il le demande.
 - ☐ Refusé cinq fois de suite (la pause par défaut) : la cinquième dit *Il redemandera à …* ; relancé avant, il dit qu'il est en pause et n'affiche jamais l'écran du code PIN. Dans PlayGuard : la cloche signale la pause ; *Lever la pause* (code PIN demandé) et il le redemande aussitôt.
 - ☐ *Horaires sans code PIN* incluant l'heure actuelle : il se lance sans code PIN, la porte le disant ; l'écran de la porte nomme les heures et montre un cadenas ouvert après *Protégé par PlayGuard*, la ligne de sphaira dans PlayGuard la même icône, *Détails* les heures.
@@ -62,19 +62,19 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 
 ## 5. Sauvegardes
 
-- ☐ *Historique › Essais de la semaine* : les refus de la section 2, par jour.
-- ☐ *Historique › Faire une sauvegarde* avec des forwarders créés : le fichier (`config/playguard/backups/`) a une partie `forwarders`.
+- ☐ *Sauvegardes › Essais de la semaine* : les refus de la section 2, par jour.
+- ☐ *Sauvegardes › Faire une sauvegarde* avec des forwarders créés : le fichier (`config/playguard/backups/`) a une partie `forwarders`.
 - ☐ Un forwarder supprimé dans les Paramètres, la sauvegarde restaurée : PlayGuard propose de le remettre ; une fois remis, il est sur le menu HOME, protégé comme avant.
-- ☐ *Historique › Sauvegarde complète › Tout sauvegarder dans un fichier* : un `.zip` dans `config/playguard/full_backups/`, qui s'ouvre sur un ordinateur et ne contient ni le code PIN ni un jeton.
+- ☐ *Sauvegardes › Sauvegarde complète › Tout sauvegarder dans un fichier* : un `.zip` dans `config/playguard/full_backups/`, qui s'ouvre sur un ordinateur et ne contient ni le code PIN ni un jeton.
 - ☐ Ce fichier restauré sur la même console : rien à changer. Avec `config/playguard/nand/` renommé avant (comme après une carte SD perdue), les comptes des homebrews, les noms, les images et l'historique de jeu reviennent, et *Depuis toujours* correspond aux chiffres de la console.
 - ☐ Ce fichier restauré sur une autre console : PlayGuard demande quel compte est lequel, demande le code PIN, et *Activité › Importer* retire l'historique de jeu d'un geste.
-- ☐ *Historique › Serveur Lantern*, avec un serveur qui garde les sauvegardes des applications : trouvé sur le réseau (ou son adresse saisie), la connexion approuvée depuis un téléphone, *Sauvegardes chiffrées* apparaît ; la phrase de récupération écrite et vérifiée, la sauvegarde envoyée, et visible sur la page du serveur sans rien de lisible dedans.
+- ☐ *Connexions › Serveur Lantern*, avec un serveur qui garde les sauvegardes des applications : trouvé sur le réseau (ou son adresse saisie), la connexion approuvée depuis un téléphone, *Sauvegardes chiffrées* apparaît ; la phrase de récupération écrite et vérifiée, la sauvegarde envoyée, et visible sur la page du serveur sans rien de lisible dedans.
 - ☐ Cette sauvegarde chiffrée restaurée sur la même console, puis sur une autre avec la phrase saisie. Le lendemain, PlayGuard démarré après avoir joué en envoie une de plus tout seul ; si rien n'a changé, aucune.
 - ☐ Une console connectée avant que son serveur garde les sauvegardes des applications est invitée à se reconnecter ; serveur éteint, PlayGuard démarre et se ferme aussi vite qu'avant.
-- ☐ Avec un serveur qui a des messages : *Historique › Messages* apparaît (une console connectée avant est invitée à se reconnecter, et la liste du serveur la montre alors une seule fois, avec PlayGuard et sa version). Un message envoyé depuis la page du serveur s'affiche en bandeau sur *Aujourd'hui* en moins de cinq minutes, dans la cloche, et se lit, se répond et se retire depuis son écran.
+- ☐ Avec un serveur qui a des messages : *Connexions › Messages* apparaît (une console connectée avant est invitée à se reconnecter, et la liste du serveur la montre alors une seule fois, avec PlayGuard et sa version). Un message envoyé depuis la page du serveur s'affiche en bandeau sur *Aujourd'hui* en moins de cinq minutes, dans la cloche, et se lit, se répond et se retire depuis son écran.
 - ☐ *Réglages des messages › Affichage, au plus › Plein écran* : un message demandé en plein écran s'ouvre une seule fois au démarrage de PlayGuard, avec son image et ses boutons ; avec le code PIN demandé à l'ouverture ou un démarrage sur l'écran enfant, jamais avant que le parent soit entré ; PlayGuard ouvert par-dessus un jeu, jamais.
 - ☐ Avec un serveur qui demande ce qu'une console peut partager : la question vient une seule fois après la connexion, ou au démarrage de PlayGuard ; *Non merci* et la quitter ne demandent pas le code PIN, *Tout activer* oui. La page du serveur montre alors la version et le modèle de la console, Atmosphère et les minutes par semaine, les mêmes que l'*Activité* pour une semaine entière, et rien des homebrews.
-- ☐ *Historique › Partage avec le serveur* : une chose éteinte disparaît de la page du serveur, puis tout, sans code PIN. Rien ne part avec PlayGuard ouvert par-dessus un jeu. *Déconnecter ce serveur* retire la console de la liste du serveur ; serveur éteint, PlayGuard se déconnecte quand même et dit que l'accès y est encore.
+- ☐ *Connexions › Partage avec le serveur* : une chose éteinte disparaît de la page du serveur, puis tout, sans code PIN. Rien ne part avec PlayGuard ouvert par-dessus un jeu. *Déconnecter ce serveur* retire la console de la liste du serveur ; serveur éteint, PlayGuard se déconnecte quand même et dit que l'accès y est encore.
 
 ## Ensuite
 

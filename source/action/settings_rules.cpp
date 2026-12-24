@@ -18,7 +18,7 @@ bool applies(Setting s, const Facts& f)
         // Only warning when the time is up, the alarm is all that says so: no
         // switch to turn it off (it is there while off, to turn it on).
         case Setting::Alarm: return f.advanced && (!(f.timer_read && f.configured && !f.suspends) || f.alarm_off);
-        // Blocked, every day is at 0: Security puts the limits back, this would forget them.
+        // Blocked, every day is at 0: Protection puts the limits back, this would forget them.
         case Setting::RemoveLimit: return f.timer_read && f.any_limit && !f.all_blocked;
 
         // Nothing gates play without a PIN; on, it is there to be turned off.

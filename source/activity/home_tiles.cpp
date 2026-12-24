@@ -7,6 +7,7 @@
 #include "action/notices.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_logic.hpp"
+#include "action/sync_flow.hpp"
 #include "activity/message_place.hpp"
 #include "app.hpp"
 #include "tab/clock_tab.hpp"
@@ -188,16 +189,13 @@ mosaic_home::MosaicHome* make(Now now)
     };
     add("activity", "activity", ui::tab::activity, []() { return state_or_to_do("activity", who_played()); });
     add("play_timer", "timer", ui::tab::play_timer, [now]() { return state_or_to_do("play_timer", today_limit(now->pt)); });
-    add("restrictions", "shield", ui::tab::restrictions, [now]() {
+    add("protection", "shield", ui::tab::protection, [now]() {
         const PctlStatus& s = now->status;
-        return state_or_to_do("restrictions", s.safety_level_ok ? ui::level_name(s.safety_level) : "");
-    });
-    add("security", "lock", ui::tab::security, [now]() {
-        if (!now->status.pin_length_ok) return state_or_to_do("security", "");
-        return now->has_pin ? state_or_to_do("security", "playguard/cadran/pill/pin_set"_i18n)
-                            : Says{ "playguard/cadran/pill/pin_none"_i18n, Tone::WARN };
+        if (s.pin_length_ok && !now->has_pin) return Says{ "playguard/cadran/pill/pin_none"_i18n, Tone::WARN };
+        return state_or_to_do("protection", s.safety_level_ok ? ui::level_name(s.safety_level) : "");
     });
     add("console", "gamepad", ui::tab::console, [now]() { return state_or_to_do("console", ui::hos_text(now->sys.hos_version)); });
+    add("connections", "server", ui::tab::connections, []() { return state_or_to_do("connections", sync_flow::state_text()); });
     add("preferences", "settings", ui::tab::preferences, []() { return state_or_to_do("preferences", language_spoken()); });
 
     setup.shortcuts.push_back({ "clock", "globe",
@@ -206,8 +204,7 @@ mosaic_home::MosaicHome* make(Now now)
                                                                       now->clock_inaccurate() ? "playguard/cadran/today/to_set"_i18n : "" };
                                 },
                                 []() { ClockTab::open_screen(); } });
-    setup.shortcuts.push_back(shortcut("history", "history", ui::tab::history));
-    setup.shortcuts.push_back(shortcut("boreale", "sparkle", ui::tab::boreale));
+    setup.shortcuts.push_back(shortcut("backups", "save", ui::tab::backups));
     setup.shortcuts.push_back(shortcut("about", "info", ui::tab::about));
     setup.shortcuts.push_back(mosaic_home::notices_shortcut());
     setup.status = [now]() { return status(*now); };
