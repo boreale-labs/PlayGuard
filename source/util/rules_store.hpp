@@ -1,9 +1,12 @@
 // rules_store — nand/<system>/rules.json on the SD card: read and written
 // whole through util/rules_file (which keeps the keys it does not know), for
-// the screens that set the play timer's local rules (the weekly budget now).
+// the screens that set the play timer's local rules (the weekly budget now) and
+// the orders from Home Assistant taken while PlayGuard is open. With it, the
+// agent's record of the limits the rules lowered (sync/rules_state.txt).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <cstdint>
 #include <string>
 
 #include "util/rules_file.hpp"
@@ -20,5 +23,17 @@ rules_file::Rules load();
 // Writes `r` over the file it was read from. False, with `error`, when the SD
 // card refused it or a later version wrote the file (never written over).
 bool save(const rules_file::Rules& r, std::string* error = nullptr);
+
+// nand/<system>/sync/rules_state.txt: the days whose limit is below the week
+// the parent set because of the rules. The agent raises only those again, so a
+// day PlayGuard lowers for a rule is added to it: else the day would stay low
+// once the rule allows more. Minutes, 1440 or more = no limit, Sunday first.
+std::string state_file();
+// The console now holds `held` on the days of `set` (bit 0 = Sunday) for the
+// rules `r`. False, with `error`, when it could not be written.
+bool record_held(const rules_file::Rules& r, const uint16_t held[7], uint8_t set, std::string* error = nullptr);
+// The days of `week` (what the console holds) that the rules lowered and
+// nothing changed since, as bits.
+uint8_t lowered(const uint16_t week[7]);
 
 }   // namespace rules_store
