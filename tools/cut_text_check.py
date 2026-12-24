@@ -367,9 +367,9 @@ def run(out, lang, size, look=None):
                     press("Escape")
                     time.sleep(TAB_WAIT_S)
         else:
-            walk_activity()
             walk_prefs()
             walk_timer()
+            walk_activity()
             walk_protection()
             walk_connections()
             walk_tabs(lang, size, log)
