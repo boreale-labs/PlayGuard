@@ -71,6 +71,7 @@
 #include "core/gate.h"
 #include "core/gate_nx.h"
 #include "core/platform.h"
+#include "core/local_time.h"
 #include "core/sim_env.h"
 #include "tab/about_tab.hpp"
 #include "tab/activity_tab.hpp"
@@ -509,6 +510,18 @@ void close_stats()
 #endif
 }
 
+#ifndef __SWITCH__
+// The time Aurore writes in the footer: the simulated console's (PLAYGUARD_SIM_NOW,
+// _START, _SKIP, or set on the network clock's screen), not the computer's.
+void follow_console_clock()
+{
+    u64 now = 0;
+    LocalTime local{};
+    time_local_now(&now, &local);
+    if (now) aurore::setSimulatedWallTime((int64_t)now);
+}
+#endif
+
 // A class name as the code spells it ("GamesActivity"), for the journal.
 std::string readable_type(const char* mangled)
 {
@@ -592,6 +605,9 @@ void trace_screens()
 // One frame; false once PlayGuard quits.
 bool run_frame()
 {
+#ifndef __SWITCH__
+    follow_console_clock();
+#endif
     if (!aurore::Application::mainLoop()) return false;
     led_flow::tick();   // the HOME light, looked at twice a second at most
     trace_screens();

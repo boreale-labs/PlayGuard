@@ -533,6 +533,8 @@ def evening(new_page):
         fail(f"evening: {hour} h in the browser, {start} h on the console")
     elif page.evaluate(ask)["now"] <= told["now"]:
         fail("evening: the console's clock stands still")
+    elif abs(told["footer"] - told["now"]) > 60:
+        fail(f"evening: the footer's clock is not the console's ({told})")
     elif told["left"] <= 0 or told["restricted"]:
         fail(f"evening: no time left to play ({told})")
     else:
