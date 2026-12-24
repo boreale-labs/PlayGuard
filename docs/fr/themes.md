@@ -120,7 +120,7 @@ ce que fixe chaque clé de la palette.
 | `playguard/loading/track` | Le cadran : le rail de l'arc |
 | `playguard/loading/line` | Le cadran : ses cercles et ses minutes, à pleine intensité (ils sont dessinés atténués) |
 | `playguard/ring/tip` | Le point de lumière au bout de l'anneau du minuteur |
-| `playguard/badge/ink` | Le « ! » sur le disque corail d'un jeu qui reste (*Console › Vérifier les jeux installés*, suppressions) |
+| `playguard/badge/ink` | Le « ! » sur le disque corail d'un jeu qui reste (*Console › Jeux installés*, suppressions) |
 
 Le fond et le texte de l'écran de chargement sont ceux du thème
 (`aurore/background`, `cadran/text2`), comme sur chaque écran, et son image de

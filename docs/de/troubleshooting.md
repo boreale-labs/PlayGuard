@@ -133,7 +133,7 @@ Alles liegt in `sd:/config/playguard/logs/`, als einfacher Text, den ein Compute
   Die Absturzdateien, die erfasst werden, während PlayGuard läuft, enden mit den letzten 80 vor dem Absturz protokollierten Zeilen.
 - `reports/`, `uploads/`, `play_timer/` — die gespeicherten Berichte, die Links der online gesendeten Berichte, die Spielzeit-Aufzeichnung.
 
-*Hilfe und Info › Hilfe & Diagnose › Protokolle und Berichte* legt fest, wie viele Berichte, Absturzdateien, Sitzungsprotokolle und Links aufbewahrt werden (jeder Ordner für sich; die neueste bleibt immer).
+*Hilfe und Info › Protokolle und Berichte* legt fest, wie viele Berichte, Absturzdateien, Sitzungsprotokolle und Links aufbewahrt werden (jeder Ordner für sich; die neueste bleibt immer).
 
 ## Entwicklermodus (eine neue Firmware untersuchen)
 
@@ -163,7 +163,7 @@ Drücken Sie siebenmal Ⓨ auf *Hilfe und Info › Version*; *Entwickler* ersche
 
 **Sicher zu lesen:** Alles, was von GitHub kommt, wird als einfacher Text angezeigt: Kein Link wird geöffnet, kein HTML oder Skript ausgeführt, und unsichtbare Zeichen, die einen Titel tarnen könnten (Rechts-nach-links-Umschaltungen, Zeichen ohne Breite, Steuerzeichen, ungültiges UTF-8), werden entfernt.
 
-**Anmelden.** Die Versionen brauchen nichts; die anderen sind die Artefakte des Build-Workflows, die GitHub nur angemeldeten Benutzern gibt. **GitHub-Konto** meldet Sie mit einem Code und einem QR-Code zum Scannen mit einem Handy an. Die einzigen angefragten Berechtigungen sind, die Dateien des Build-Workflows zu lesen (Actions) und Gists zu erstellen, für *Bericht senden…*; ansonsten kann das Token nur lesen, was öffentlich ist. Es wird in `github_token` aufbewahrt, nie mit einem Bericht gesendet, und *GitHub-Konto* meldet Sie ab. Angemeldet nimmt Ⓨ (*Suchen*) die Nummer eines Pull Requests (offen oder geschlossen) oder einen Commit (7 bis 40 Hexadezimalziffern) und findet seinen Build, nur aus einem Branch dieses Repositorys.
+**Anmelden.** Die Versionen brauchen nichts; die anderen sind die Artefakte des Build-Workflows, die GitHub nur angemeldeten Benutzern gibt. **GitHub-Konto** meldet Sie mit einem Code und einem QR-Code zum Scannen mit einem Handy an. Die einzigen angefragten Berechtigungen sind, die Dateien des Build-Workflows zu lesen (Actions) und Gists zu erstellen, für *Bericht senden…*; ansonsten kann das Token nur lesen, was öffentlich ist. Es wird in `sd:/config/boreale/github.json` aufbewahrt, nie mit einem Bericht gesendet, und *GitHub-Konto* meldet Sie ab. Angemeldet nimmt Ⓨ (*Suchen*) die Nummer eines Pull Requests (offen oder geschlossen) oder einen Commit (7 bis 40 Hexadezimalziffern) und findet seinen Build, nur aus einem Branch dieses Repositorys.
 
 **Installieren:** PlayGuard lädt den Build herunter, prüft ihn (Größe, die von GitHub erfasste SHA-256, den NRO-Header), setzt ihn an die Stelle seiner eigenen `.nro` und startet damit neu (vorher wird die Geheimzahl abgefragt, wann immer eine festgelegt ist). Sein Fenster sagt, bei welchem Schritt es ist, die Größe und Geschwindigkeit des Downloads und welchen Build er ersetzt; Abbrechen verschwindet, sobald der Build an seine Stelle gesetzt wird.
 

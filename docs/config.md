@@ -79,12 +79,12 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `activity_account_last` | string | the account Activity showed last: `""` every account, or a uid as above | `""` | Activity (*Account*) |
 | `export_format` | integer | the last export format: `0` CSV, `1` JSON, `2` XLSX, `3` PDF | `0` | Activity › Export |
 | `backup_keep` | integer | backups kept after a new one: `0` (all of them), `5`, `10`, `20` | `0` | Backups |
-| `logs_keep` | integer | saved reports kept, crash files kept, session logs kept and links of reports sent online kept (`logs/reports/`, `logs/crashes/`, `logs/sessions/`, `logs/uploads/`, each on its own): the newest `5`, `10`, `20` or `50`; `0` all of them. A file goes when any of the three `logs_keep*` says so, at start-up and when one changes; the newest file of each folder always stays | `20` | Help and about › Help & diagnostics › Logs and reports |
-| `logs_keep_days` | integer | the same, by age: those of the last `7`, `30`, `90` or `365` days (from the date in the file name); `0` no limit | `0` | Help and about › Help & diagnostics › Logs and reports |
-| `logs_keep_mb` | integer | the same, by size: the newest that fit in `1`, `5` or `20` MB together; `0` no limit | `0` | Help and about › Help & diagnostics › Logs and reports |
-| `log_level` | string | the level recorded in the journal: `"error"`, `"warn"`, `"info"`, `"debug"` or `"verbose"`. Debug and Verbose only count while developer mode is on (Info otherwise). The agent follows it through `agent.conf` | `"info"` | Help and about › Help & diagnostics › Logs and reports |
-| `log_max_kb` | integer | size of one journal file before it rotates, in KB: `256`, `512`, `1024`, `1536` or `2048` | `512` | Help and about › Help & diagnostics › Logs and reports |
-| `log_keep_files` | integer | rotated journal files kept: `1`, `2`, `3`, `5` or `10` | `3` | Help and about › Help & diagnostics › Logs and reports |
+| `logs_keep` | integer | saved reports kept, crash files kept, session logs kept and links of reports sent online kept (`logs/reports/`, `logs/crashes/`, `logs/sessions/`, `logs/uploads/`, each on its own): the newest `5`, `10`, `20` or `50`; `0` all of them. A file goes when any of the three `logs_keep*` says so, at start-up and when one changes; the newest file of each folder always stays | `20` | Help and about › Logs and reports |
+| `logs_keep_days` | integer | the same, by age: those of the last `7`, `30`, `90` or `365` days (from the date in the file name); `0` no limit | `0` | Help and about › Logs and reports |
+| `logs_keep_mb` | integer | the same, by size: the newest that fit in `1`, `5` or `20` MB together; `0` no limit | `0` | Help and about › Logs and reports |
+| `log_level` | string | the level recorded in the journal: `"error"`, `"warn"`, `"info"`, `"debug"` or `"verbose"`. Debug and Verbose only count while developer mode is on (Info otherwise). The agent follows it through `agent.conf` | `"info"` | Help and about › Logs and reports |
+| `log_max_kb` | integer | size of one journal file before it rotates, in KB: `256`, `512`, `1024`, `1536` or `2048` | `512` | Help and about › Logs and reports |
+| `log_keep_files` | integer | rotated journal files kept: `1`, `2`, `3`, `5` or `10` | `3` | Help and about › Logs and reports |
 | `extra_amounts` | array of 3 integers | the *Extra time today* choices, in minutes: `[15, 30, 60]`, `[10, 20, 30]`, `[30, 60, 90]` or `[5, 10, 15]` | `[15, 30, 60]` | Play timer |
 
 ## `pin_lock`
@@ -123,7 +123,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 
 ## Updates
 
-`update_via`, `update_daily` and `sphaira_entry` are set in *Help and about › Updates*; *Help and about › Check for updates* checks at once.
+`update_via`, `update_daily` and `sphaira_entry` are set in *Help and about › Updates*; *Help and about › Updates › Check for updates* checks at once.
 
 | Key | Type | Values | Default |
 |---|---|---|---|
@@ -159,9 +159,10 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 
 Set in *Help and about › Developer*, shown once developer mode is on.
 
+Developer mode itself (seven presses of Ⓨ on *Help and about › Version*, turned off by *Developer mode* there) is not in this file: one for every Boréale app of the console, it is in `sd:/config/boreale/developer.json` (`{"schema": 1, "on": true}`). The `dev_mode` key an earlier version kept here is handed over at the first start, then removed.
+
 | Key | Type | Values | Default |
 |---|---|---|---|
-| `dev_mode` | boolean | the *Help and about › Developer* screen (seven presses of Ⓨ on *Help and about › Version* turn them on, *Developer mode* there turns them off) | `false` |
 | `pt_log` | boolean | *Record the play timer* (`logs/play_timer/log.csv`) | `false` |
 | `dev_builds_order` | string | how *Install another build* orders the pull requests (A on their tab when it is shown): `"newest"` (the newest build first) or `"number"` (the highest number first); main's commits are always newest first | `"newest"` |
 | `crypto` | `auto`, `software`, `hardware` | `auto` | *Help and about › Developer › Encryption (AES, SHA-256)*: what the sealed secrets (the GitHub sign-in) are encrypted and hashed with. The console's CPU has instructions for both: `auto` and `hardware` use them once they have answered known test values the way the portable code does (a CPU that fails them is left aside, said in the log); `software` never does. *Encryption benchmark* measures both in MB/s. |
@@ -320,7 +321,6 @@ line; the order does not matter when it reads them:
   "notices_read": [],
   "summary_seen": "",
   "screens_seen": 2,
-  "dev_mode": false,
   "pt_log": false,
   "crypto": "auto",
   "frame_stats": false,

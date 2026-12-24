@@ -62,8 +62,8 @@
         "risk_body": "O firmware {} não foi verificado: alterar o controle dos pais ou o relógio pode se comportar de outra forma ou travar o console.\n\nConfira cada resultado e exporte um diagnóstico se algo parecer errado.",
         "risk_confirm": "Assumir o risco",
         "remember": "Lembrar esta escolha para este firmware e esta versão",
-        "note": "Você pode voltar a esta tela em Console › Compatibilidade.",
-        "update_toast": "O PlayGuard {} é compatível com o firmware {}: Ajuda e sobre › Procurar atualizações."
+        "note": "Você pode voltar a esta tela em Console › Informações › Compatibilidade.",
+        "update_toast": "O PlayGuard {} é compatível com o firmware {}: Ajuda e sobre › Atualizações › Procurar atualizações."
     },
     "home": {
         "clock": "Relógio",
@@ -250,7 +250,7 @@
         "confirm_uniform": "Definir o limite como {} para todos os dias?",
         "confirm_uniform_zero": "Definir 0 minutos para todos os dias?\n\nIsso significa não jogar nada. Para desativar o limite, use \"Remover o limite de tempo de jogo\".",
         "confirm_set": "Aplicar",
-        "remove_body": "Remover o limite de tempo de jogo de todos os dias?\n\nNenhum dia terá limite. Para desfazer: Backups › Alterações do PlayGuard.",
+        "remove_body": "Remover o limite de tempo de jogo de todos os dias?\n\nNenhum dia terá limite. Para desfazer: Backups › Histórico de alterações.",
         "remove_confirm": "Remover",
         "gate": {
             "body": "A contagem do tempo de jogo está em andamento, então o controle dos pais é desbloqueado temporariamente antes, com o PIN salvo (não é preciso lembrá-lo).",
@@ -718,7 +718,6 @@
         "backup_count": "{} no cartão SD",
         "start_tab": "Abrir em",
         "advanced": "Mostrar ações avançadas do tempo de jogo",
-        "section_console": "Console",
         "storage": "Armazenamento",
         "serial": "Número de série",
         "serial_how_system": "{}\n\nO número de série que o sistema informa: o Atmosphère não o oculta neste sistema.",
@@ -961,8 +960,8 @@
     "forwarders": {
         "set_pin": "Definir um PIN",
         "open": "Forwarders",
-        "patches_missing": "O console só abre um forwarder com patches de assinatura (sys-patch), e nenhum foi encontrado neste cartão SD: veja Console › Patches de jogos.",
-        "patches_unknown": "O console só abre um forwarder com patches de assinatura. O sys-patch está instalado, mas o registro dele não diz que aplicou os patches nesta inicialização: veja Console › Patches de jogos.",
+        "patches_missing": "O console só abre um forwarder com patches de assinatura (sys-patch), e nenhum foi encontrado neste cartão SD: veja Console › Informações › Patches de jogos.",
+        "patches_unknown": "O console só abre um forwarder com patches de assinatura. O sys-patch está instalado, mas o registro dele não diz que aplicou os patches nesta inicialização: veja Console › Informações › Patches de jogos.",
         "no_loader": "Esta compilação do PlayGuard não inclui o programa dos forwarders: instale uma versão publicada para adicionar um.",
         "section_list": "No menu HOME",
         "none": "Ainda não há nenhum forwarder no menu HOME.",
@@ -1191,7 +1190,7 @@
         "patches_incomplete": "O console só abre um forwarder com patches de assinatura, e o sys-patch {} não aplicou todos eles para este firmware (não aplicados: {}). Atualize o sys-patch e reinicie o console.",
         "patches_title": "Este forwarder ainda não iniciaria",
         "patches_anyway": "Adicionar mesmo assim (ele inicia assim que os patches estiverem no lugar)",
-        "patches_mixed": "O sys-patch está ativo, mas também há arquivos de sigpatch ({}) no cartão SD: uma causa conhecida de forwarders que não puderam ser iniciados. Deixe-os de lado (Console › Patches de jogos) e reinicie o console.",
+        "patches_mixed": "O sys-patch está ativo, mas também há arquivos de sigpatch ({}) no cartão SD: uma causa conhecida de forwarders que não puderam ser iniciados. Deixe-os de lado (Console › Informações › Patches de jogos) e reinicie o console.",
         "refresh": "Refazer os forwarders com este carregador",
         "refresh_confirm": "Refazer estes forwarders com esta versão? {}: depois de refeitos, eles abrem seu homebrew com o carregador dela, os protegidos exibem seu selo e todos mantêm o nome, o ícone e as regras de PIN.",
         "refresh_title": "Forwarders feitos com um carregador anterior",
@@ -1205,7 +1204,7 @@
         "state_locked": "Bloqueado",
         "state_open": "Aberto",
         "need_pin": "um PIN do controle dos pais no console (Proteção › PIN)",
-        "need_patches": "os patches de assinatura de que os forwarders precisam (sys-patch: veja Console › Patches de jogos)",
+        "need_patches": "os patches de assinatura de que os forwarders precisam (sys-patch: veja Console › Informações › Patches de jogos)",
         "need_self": "o forwarder do PlayGuard no menu HOME (acima)",
         "need_menu": "um forwarder do sphaira ou do hbmenu protegido com o PIN (Outro homebrew, depois Proteger com o PIN)",
         "open_doors": "Estes forwarders ainda iniciariam homebrew sem o PIN: {}. Proteja ou exclua esses forwarders.",
@@ -1331,7 +1330,6 @@
         "unreadable_console": "não foi possível ler as configurações",
         "none": "Nenhum backup no cartão SD ainda.",
         "tile_none": "Nenhum ainda",
-        "tile_last": "Último backup",
         "pick_title": "Restaurar um backup",
         "unreadable": "{} (ilegível)",
         "unreadable_file": "Não é possível ler este backup.",
@@ -1451,7 +1449,6 @@
         "migration_log_ids_detail": "Número de série e identificadores removidos dos registros anteriores",
         "migrations_confirm": "Executar",
         "migrations_done": "Migrações executadas de novo ({} etapas). Itens movidos: {}. Os detalhes estão no log de sessão.",
-        "enabled": "Modo de desenvolvedor ativado: veja Ajuda e sobre › Desenvolvedor.",
         "self_test": "Autoteste do console",
         "self_test_written": "Salvo em {}: cole no pull request.",
         "self_test_not_written": "Não salvo: {}",
@@ -1471,7 +1468,6 @@
     },
     "history": {
         "title": "Histórico de alterações",
-        "tile_changes": "Alterações",
         "none": "Nada registrado ainda. Toda alteração que o PlayGuard faz no console (limites, nível de restrição, PIN, desbloqueios…) aparece aqui.",
         "note": "As {} alterações mais recentes, salvas no cartão SD em {}. A em uma alteração a exibe e, quando possível, restaura o valor anterior.",
         "custom_value": "idade {}, publicações restritas: {}, comunicação restrita: {}",
@@ -1793,7 +1789,6 @@
     },
     "sys_notes": {
         "title": "Notas da versão · {}",
-        "hint": "Notas da versão",
         "behind": "{} ({} versões atrás)",
         "advice_wait": "As notas de {} {} ainda não mencionam o firmware {}: espere antes de atualizar o console, ou ele não vai mais iniciar.",
         "advice_update": "O firmware {} precisa de {} {} ou mais recente: atualize-o primeiro.",
@@ -2129,10 +2124,10 @@
         "error": {
             "not_confirmed": "o PIN não foi digitado, então nada foi alterado",
             "session_closed": "o sistema encerrou a sessão do controle dos pais; tente novamente",
-            "fw_unsupported": "não compatível com este firmware: Ajuda e sobre › Procurar atualizações procura um {0} compatível",
+            "fw_unsupported": "não compatível com este firmware: Ajuda e sobre › Atualizações › Procurar atualizações procura um {0} compatível",
             "next_step": "Se acontecer de novo, envie um relatório: Ajuda e sobre › Ajuda e diagnóstico › Enviar um relatório online.",
             "pt_not_understood": "as configurações de tempo de jogo do console estão em um formato que o {0} não entende, então nada foi alterado. Envie um relatório: Ajuda e sobre › Ajuda e diagnóstico › Enviar um relatório online.",
-            "read_only": "o modo somente leitura está ativado, nada foi alterado: desative-o em Ajuda e sobre › Ajuda e diagnóstico › Desenvolvedor › Modo somente leitura"
+            "read_only": "o modo somente leitura está ativado, nada foi alterado: desative-o em Ajuda e sobre › Desenvolvedor › Modo somente leitura"
         },
         "init_error": {
             "headline": "Não foi possível abrir o serviço de controle dos pais.",
@@ -2309,7 +2304,7 @@
             "what": "Isso usa um comando de teste do sistema. Use apenas se você souber por que precisa dele."
         },
         "remove_limit": {
-            "what": "Nenhum dia terá limite. Para desfazer: Backups › Alterações do PlayGuard."
+            "what": "Nenhum dia terá limite. Para desfazer: Backups › Histórico de alterações."
         },
         "clock": {
             "what": "O limite de tempo de jogo depende do relógio de rede. Quando ele está impreciso (console que nunca acessa os servidores da Nintendo), ajuste-o aqui com um servidor de horário público.",
@@ -2357,6 +2352,14 @@
         },
         "custom_level": {
             "what": "O limite de idade, as publicações em redes sociais e a comunicação, definidos um a um. Só contam enquanto o nível for Personalizado."
+        },
+        "backup_keep": {
+            "what": "Quantos backups das configurações ficam no cartão SD. Depois de cada novo backup, os mais antigos são excluídos.",
+            "limits": "Os backups completos não contam e nunca são excluídos."
+        },
+        "backup_restore": {
+            "what": "Coloca de volta o nível de restrição, as configurações personalizadas, o modo VR e os limites diários de um backup, depois de mostrar o que mudaria.",
+            "limits": "O PIN não está no backup: defina-o de novo em Proteção se ele foi removido."
         }
     },
     "sections": {
@@ -2371,5 +2374,9 @@
     "moved": {
         "title": "As configurações mudaram de lugar",
         "intro": "Sete seções reúnem agora todas as configurações. Veja onde encontrar as que você conhecia:"
+    },
+    "console": {
+        "versions": "Versões do sistema",
+        "info": "Informações"
     }
 }

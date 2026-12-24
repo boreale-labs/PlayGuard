@@ -554,7 +554,8 @@ jobs:
     name: desktop-smoke (${{ matrix.shard }})
     needs: [ meta, changes, desktop-build ]
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    # The languages' cut-text shards take about 19 minutes.
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:

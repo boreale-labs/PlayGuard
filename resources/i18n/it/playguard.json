@@ -62,8 +62,8 @@
         "risk_body": "Il firmware {} non è stato verificato: modificare il filtro famiglia o l'orologio potrebbe dare risultati diversi o bloccare la console.\n\nControlla ogni risultato ed esporta una diagnostica se qualcosa non va.",
         "risk_confirm": "Continua a mio rischio",
         "remember": "Ricorda questa scelta per questo firmware e questa versione",
-        "note": "Puoi tornare a questa schermata da Console › Compatibilità.",
-        "update_toast": "PlayGuard {} supporta il firmware {}: Aiuto e info › Cerca aggiornamenti."
+        "note": "Puoi tornare a questa schermata da Console › Informazioni › Compatibilità.",
+        "update_toast": "PlayGuard {} supporta il firmware {}: Aiuto e info › Aggiornamenti › Cerca aggiornamenti."
     },
     "home": {
         "clock": "Orologio",
@@ -250,7 +250,7 @@
         "confirm_uniform": "Vuoi impostare il limite a {} per tutti i giorni?",
         "confirm_uniform_zero": "Vuoi impostare 0 minuti per tutti i giorni?\n\nSignifica che non si potrà giocare affatto. Per disattivare invece il timer, usa \"Rimuovi il limite di tempo di gioco\".",
         "confirm_set": "Applica",
-        "remove_body": "Vuoi rimuovere il limite di tempo di gioco per tutti i giorni?\n\nNessun giorno avrà più un limite. Per annullare: Backup › Modifiche fatte da PlayGuard.",
+        "remove_body": "Vuoi rimuovere il limite di tempo di gioco per tutti i giorni?\n\nNessun giorno avrà più un limite. Per annullare: Backup › Cronologia delle modifiche.",
         "remove_confirm": "Rimuovi",
         "gate": {
             "body": "Il conteggio del tempo di gioco è in corso, quindi il filtro famiglia viene prima sbloccato temporaneamente con il PIN memorizzato (non devi ricordarlo).",
@@ -718,7 +718,6 @@
         "backup_count": "{} sulla scheda SD",
         "start_tab": "Scheda iniziale",
         "advanced": "Mostra le azioni avanzate del tempo di gioco",
-        "section_console": "Console",
         "storage": "Memoria",
         "serial": "Numero di serie",
         "serial_how_system": "{}\n\nIl numero di serie fornito dal sistema: Atmosphère non lo oscura su questo sistema.",
@@ -961,8 +960,8 @@
     "forwarders": {
         "set_pin": "Imposta un PIN",
         "open": "Forwarder",
-        "patches_missing": "La console avvia un forwarder solo con le patch delle firme (sys-patch), e su questa scheda SD non ne è stata trovata nessuna: vedi Console › Patch dei giochi.",
-        "patches_unknown": "La console avvia un forwarder solo con le patch delle firme. sys-patch è installato, ma il suo registro non dice che abbia applicato le patch a questo avvio: vedi Console › Patch dei giochi.",
+        "patches_missing": "La console avvia un forwarder solo con le patch delle firme (sys-patch), e su questa scheda SD non ne è stata trovata nessuna: vedi Console › Informazioni › Patch dei giochi.",
+        "patches_unknown": "La console avvia un forwarder solo con le patch delle firme. sys-patch è installato, ma il suo registro non dice che abbia applicato le patch a questo avvio: vedi Console › Informazioni › Patch dei giochi.",
         "no_loader": "Questa build di PlayGuard non contiene il programma dei forwarder: installa una versione pubblicata per aggiungerne uno.",
         "section_list": "Nel menu HOME",
         "none": "Ancora nessun forwarder nel menu HOME.",
@@ -1191,7 +1190,7 @@
         "patches_incomplete": "La console avvia un forwarder solo con le patch delle firme, e sys-patch {} non le ha applicate tutte per questo firmware (non applicate: {}). Aggiorna sys-patch, poi riavvia la console.",
         "patches_title": "Questo forwarder non si avvierebbe ancora",
         "patches_anyway": "Aggiungilo comunque (si avvierà quando le patch saranno a posto)",
-        "patches_mixed": "sys-patch è attivo, ma sulla scheda SD ci sono anche file sigpatch ({}): una causa nota di forwarder che non è stato possibile avviare. Mettili da parte (Console › Patch dei giochi), poi riavvia la console.",
+        "patches_mixed": "sys-patch è attivo, ma sulla scheda SD ci sono anche file sigpatch ({}): una causa nota di forwarder che non è stato possibile avviare. Mettili da parte (Console › Informazioni › Patch dei giochi), poi riavvia la console.",
         "refresh": "Rifai i forwarder con questo loader",
         "refresh_confirm": "Rifare questi forwarder con questa versione? {}: una volta rifatti, avviano il loro homebrew con il suo loader, quelli protetti portano il suo badge e tutti mantengono nome, icona e regole del PIN.",
         "refresh_title": "Forwarder creati con un loader precedente",
@@ -1205,7 +1204,7 @@
         "state_locked": "Bloccato",
         "state_open": "Aperto",
         "need_pin": "un PIN del filtro famiglia sulla console (Protezione › PIN)",
-        "need_patches": "le patch delle firme di cui hanno bisogno i forwarder (sys-patch: vedi Console › Patch dei giochi)",
+        "need_patches": "le patch delle firme di cui hanno bisogno i forwarder (sys-patch: vedi Console › Informazioni › Patch dei giochi)",
         "need_self": "il forwarder di PlayGuard nel menu HOME (sopra)",
         "need_menu": "un forwarder di sphaira o di hbmenu protetto con il PIN (Un altro homebrew, poi Proteggi con il PIN)",
         "open_doors": "Questi forwarder avvierebbero ancora homebrew senza PIN: {}. Proteggili o eliminali.",
@@ -1331,7 +1330,6 @@
         "unreadable_console": "impossibile leggere le impostazioni",
         "none": "Ancora nessun backup sulla scheda SD.",
         "tile_none": "Nessuno",
-        "tile_last": "Ultimo backup",
         "pick_title": "Ripristina un backup",
         "unreadable": "{} (illeggibile)",
         "unreadable_file": "Impossibile leggere questo backup.",
@@ -1451,7 +1449,6 @@
         "migration_log_ids_detail": "Numero di serie e identificativi rimossi dai log precedenti",
         "migrations_confirm": "Riesegui",
         "migrations_done": "Migrazioni rieseguite ({} passaggi). Elementi spostati: {}. I dettagli sono nel log di sessione.",
-        "enabled": "Modalità sviluppatore attiva: vedi Aiuto e info › Sviluppatore.",
         "self_test": "Autotest della console",
         "self_test_written": "Salvato in {}: incollalo nella pull request.",
         "self_test_not_written": "Non salvato: {}",
@@ -1471,7 +1468,6 @@
     },
     "history": {
         "title": "Cronologia delle modifiche",
-        "tile_changes": "Modifiche",
         "none": "Ancora nessuna registrazione. Ogni modifica che PlayGuard effettua sulla console (limiti, livello limitazioni, PIN, sblocchi…) viene elencata qui.",
         "note": "Le {} modifiche più recenti, conservate sulla scheda SD in {}. Premi A su una modifica per vederla e, se possibile, ripristinare il valore precedente.",
         "custom_value": "età {}, pubblicazioni limitate: {}, comunicazione limitata: {}",
@@ -1793,7 +1789,6 @@
     },
     "sys_notes": {
         "title": "Note di rilascio · {}",
-        "hint": "Note di rilascio",
         "behind": "{} ({} versioni indietro)",
         "advice_wait": "Le note di {} {} non menzionano ancora il firmware {}: aspetta prima di aggiornare la console, altrimenti non si avvierà più.",
         "advice_update": "Il firmware {} richiede {} {} o successivo: aggiornalo prima.",
@@ -2129,10 +2124,10 @@
         "error": {
             "not_confirmed": "il PIN non è stato inserito, quindi non è stato modificato nulla",
             "session_closed": "il sistema ha chiuso la sessione del filtro famiglia; riprova",
-            "fw_unsupported": "non supportato da questo firmware: Aiuto e info › Cerca aggiornamenti cerca un {0} che lo supporti",
+            "fw_unsupported": "non supportato da questo firmware: Aiuto e info › Aggiornamenti › Cerca aggiornamenti cerca un {0} che lo supporti",
             "next_step": "Se succede di nuovo, invia un rapporto: Aiuto e info › Aiuto e diagnostica › Invia un rapporto online.",
             "pt_not_understood": "le impostazioni del tempo di gioco della console sono in un formato che {0} non comprende, quindi non è stato modificato nulla. Invia un rapporto: Aiuto e info › Aiuto e diagnostica › Invia un rapporto online.",
-            "read_only": "la modalità sola lettura è attiva, non è stato cambiato nulla: disattivala in Aiuto e info › Aiuto e diagnostica › Sviluppatore › Modalità sola lettura"
+            "read_only": "la modalità sola lettura è attiva, non è stato cambiato nulla: disattivala in Aiuto e info › Sviluppatore › Modalità sola lettura"
         },
         "init_error": {
             "headline": "Impossibile aprire il servizio del filtro famiglia.",
@@ -2309,7 +2304,7 @@
             "what": "Questa funzione usa un comando di test del sistema. Usala solo se sai perché ti serve."
         },
         "remove_limit": {
-            "what": "Nessun giorno avrà più un limite. Per annullare: Backup › Modifiche fatte da PlayGuard."
+            "what": "Nessun giorno avrà più un limite. Per annullare: Backup › Cronologia delle modifiche."
         },
         "clock": {
             "what": "Il tempo di gioco si basa sull'orologio di rete. Quando non è preciso (console che non raggiunge mai i server Nintendo), puoi impostarlo qui da un server orario pubblico.",
@@ -2357,6 +2352,14 @@
         },
         "custom_level": {
             "what": "Il limite di età, la pubblicazione sui social media e la comunicazione, regolati uno per uno. Valgono solo finché il livello è Personalizzato."
+        },
+        "backup_keep": {
+            "what": "Quanti backup delle impostazioni restano sulla scheda SD. Dopo ogni nuovo backup, i più vecchi vengono eliminati.",
+            "limits": "I backup completi non contano e non vengono mai eliminati."
+        },
+        "backup_restore": {
+            "what": "Rimette il livello di restrizione, le impostazioni personalizzate, la modalità VR e i limiti giornalieri di un backup, dopo aver mostrato che cosa cambierebbe.",
+            "limits": "Il PIN non è nel backup: impostalo di nuovo in Protezione se è stato rimosso."
         }
     },
     "sections": {
@@ -2371,5 +2374,9 @@
     "moved": {
         "title": "Le impostazioni sono state spostate",
         "intro": "Sette sezioni raccolgono ora tutte le impostazioni. Ecco dove trovare quelle che conoscevi:"
+    },
+    "console": {
+        "versions": "Versioni del sistema",
+        "info": "Informazioni"
     }
 }

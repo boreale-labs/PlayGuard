@@ -65,9 +65,10 @@ void        set_read_only(bool on);
 
 // Developer mode: the developer tools at the end of Help and about › Help & diagnostics, and the
 // full diagnostic of Play timer › Advanced.
-// Saved in the preferences, or on for this session only (firmware screen,
-// "read-only + developer mode").
-// Saved off the UI thread, with ui::save_config's toasts.
+// Saved for every Boréale app of the console (boreale-kit's
+// util/developer_mode), or on for this session only (firmware screen,
+// "read-only + developer mode"). A toast says it (`saved_text`), or that it
+// could not be saved.
 void        set_dev_mode(bool on, bool persist, const std::string& saved_text = "", const std::string& failed_text = "");
 
 // False while the app is in the background (HOME menu, system PIN prompt …):

@@ -67,7 +67,7 @@ Non-goals:
   reached over plain `http://…:8123`, and a LAN broker has no public
   certificate: HTTP is not the transport for this.
 - **`config.json` is uploaded with every online report.** Credentials cannot
-  live in it (`github_token` is already a separate file for that reason).
+  live in it (the GitHub sign-in is already in a separate file for that reason).
 - **All pctl calls run on the UI thread**; nothing in the app runs in the
   background and no thread is joined at exit. The link adds the first
   long-lived thread, and must never call pctl from it.

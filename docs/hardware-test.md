@@ -25,7 +25,7 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ *Ask for the PIN* switched on for sphaira, then start it from the HOME menu: the gate's screen (as PlayGuard's loading screen, *Protected by PlayGuard*, sphaira's icon and name, in PlayGuard's language and theme), then the console's PIN screen.
 - ☐ PlayGuard's *Preferences* set to another language than the console's and to the light theme, then sphaira started again: the gate in that language, on the light theme's white; *Theme* on *System*, it follows the console's theme. B on the PIN screen: how it went laid out as the loading screen, in the same language and theme.
 - ☐ The switch turned off, then ZR within 8 seconds: protected again (the PIN asked first when turning it off).
-- ☐ The PIN entered: sphaira starts. In PlayGuard: *Backups* has *Forwarder opened with the PIN*, and sphaira's icon has a check.
+- ☐ The PIN entered: sphaira starts. In PlayGuard: *Backups › Change history* has *Forwarder opened with the PIN*, and sphaira's icon has a check.
 - ☐ B on the PIN screen: back to the HOME menu, the gate saying *PIN not entered*, then *Refused today: 1*; once more: *Refused today: 2* while it asks.
 - ☐ Refused five times in a row (the default pause): the fifth says *It asks again at …*; started again before then, it says it is paused and never shows the PIN screen. In PlayGuard: the bell has the pause; *Lift the pause* (the PIN asked) and it asks again at once.
 - ☐ *Hours without the PIN* now included: it starts without the PIN, the gate saying so; the gate's screen names the hours and shows an open padlock after *Protected by PlayGuard*, sphaira's row in PlayGuard the same icon, *Details* the hours.
@@ -61,8 +61,8 @@ Each step: what to do, then what must happen. ☐ is to tick.
 
 ## 5. Backups
 
-- ☐ *Backups › Tries this week*: the refusals of section 2, by day.
-- ☐ *Backups › Save a backup* with forwarders made: the file (`config/playguard/backups/`) has a `forwarders` part.
+- ☐ *Backups › Change history › Tries this week*: the refusals of section 2, by day.
+- ☐ *Backups › Back up the settings* with forwarders made: the file (`config/playguard/backups/`) has a `forwarders` part.
 - ☐ A forwarder deleted in System Settings, the backup restored: PlayGuard offers to put it back; once put back, it is on the HOME menu, protected as it was.
 - ☐ *Backups › Full backup › Save everything in one file*: a `.zip` in `config/playguard/full_backups/`, which opens on a computer and holds neither the PIN nor a token.
 - ☐ That file restored on the same console: nothing to change. With `config/playguard/nand/` renamed first (as after a lost SD card), the homebrews' accounts, the names, the pictures and the play history come back, and *All time* matches the console's own figures.

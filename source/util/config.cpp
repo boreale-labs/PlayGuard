@@ -557,7 +557,9 @@ bool snapshot(Snapshot& snap)
     j["advanced"]        = s_config.advanced;
     j["auto_relock"]     = s_config.auto_relock;
     j["extra_auto_restore"] = s_config.extra_auto_restore;
-    j["dev_mode"]        = s_config.dev_mode;
+    // Kept only while it could not be handed over (config.hpp).
+    if (s_config.dev_mode) j["dev_mode"] = true;
+    else j.erase("dev_mode");
     j["pt_log"]          = s_config.pt_log;
     j["crypto"]          = s_config.crypto;
     j["frame_stats"]     = s_config.frame_stats;

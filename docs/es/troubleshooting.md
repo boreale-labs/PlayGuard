@@ -133,7 +133,7 @@ Todo está en `sd:/config/playguard/logs/`, en texto plano que un ordenador pued
   Los archivos de cierres capturados mientras PlayGuard se ejecuta terminan con las últimas 80 líneas registradas antes del cierre.
 - `reports/`, `uploads/`, `play_timer/` — los informes guardados, los enlaces de los informes enviados en línea, la grabación del temporizador de juego.
 
-*Ayuda e info › Ayuda y diagnóstico › Registros e informes* define cuántos informes, archivos de cierres, registros de sesión y enlaces se conservan (cada carpeta por separado; el más reciente siempre se queda).
+*Ayuda e info › Registros e informes* define cuántos informes, archivos de cierres, registros de sesión y enlaces se conservan (cada carpeta por separado; el más reciente siempre se queda).
 
 ## Modo desarrollador (investigar un firmware nuevo)
 
@@ -163,7 +163,7 @@ Pulsa Ⓨ siete veces en *Ayuda e info › Versión*; *Desarrollador* aparece en
 
 **Sin riesgo al leer:** todo lo que viene de GitHub se muestra como texto plano: no se abre ningún enlace, no se ejecuta ningún HTML ni script, y se eliminan los caracteres invisibles que podrían disfrazar un título (inversiones de derecha a izquierda, caracteres de ancho cero, caracteres de control, UTF-8 no válido).
 
-**Iniciar sesión.** Las versiones publicadas no necesitan nada; las demás son los artefactos del workflow de compilación, que GitHub solo entrega a usuarios con sesión iniciada. **Cuenta de GitHub** inicia sesión con un código y un código QR para escanear con un móvil. Los únicos permisos que se piden son leer los archivos del workflow de compilación (Actions) y crear gists, para *Enviar un informe…*; por lo demás, el token solo puede leer lo que es público. Se guarda en `github_token`, nunca se envía con un informe, y *Cuenta de GitHub* cierra la sesión. Con la sesión iniciada, Ⓨ (*Buscar*) acepta el número de una pull request (abierta o cerrada) o un commit (de 7 a 40 dígitos hexadecimales) y encuentra su compilación, solo desde una rama de este repositorio.
+**Iniciar sesión.** Las versiones publicadas no necesitan nada; las demás son los artefactos del workflow de compilación, que GitHub solo entrega a usuarios con sesión iniciada. **Cuenta de GitHub** inicia sesión con un código y un código QR para escanear con un móvil. Los únicos permisos que se piden son leer los archivos del workflow de compilación (Actions) y crear gists, para *Enviar un informe…*; por lo demás, el token solo puede leer lo que es público. Se guarda en `sd:/config/boreale/github.json`, nunca se envía con un informe, y *Cuenta de GitHub* cierra la sesión. Con la sesión iniciada, Ⓨ (*Buscar*) acepta el número de una pull request (abierta o cerrada) o un commit (de 7 a 40 dígitos hexadecimales) y encuentra su compilación, solo desde una rama de este repositorio.
 
 **Instalar:** PlayGuard descarga la compilación, la comprueba (tamaño, el SHA-256 que registra GitHub, la cabecera NRO), la pone en lugar de su propio `.nro` y se reinicia con ella (antes se pide el PIN siempre que haya uno definido). Su ventana indica en qué paso está, el tamaño y la velocidad de la descarga, y qué compilación sustituye; Cancelar desaparece en cuanto la compilación se está poniendo en su lugar.
 

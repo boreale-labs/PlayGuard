@@ -26,7 +26,7 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ *Demander le code PIN* activé pour sphaira, puis le lancer depuis le menu HOME : l'écran de la porte (à la manière de l'écran de chargement de PlayGuard, *Protégé par PlayGuard*, l'icône et le nom de sphaira, dans la langue et le thème de PlayGuard), puis l'écran du code PIN de la console.
 - ☐ Les *Préférences* de PlayGuard réglées sur une autre langue que celle de la console et sur le thème clair, puis sphaira relancé : la porte dans cette langue, sur le blanc du thème clair ; *Thème* sur *Console*, elle suit le thème de la console. B sur l'écran du code PIN : l'issue présentée comme l'écran de chargement, dans la même langue et le même thème.
 - ☐ L'interrupteur désactivé, puis ZR dans les 8 secondes : de nouveau protégé (le code PIN demandé d'abord pour le désactiver).
-- ☐ Le code PIN saisi : sphaira se lance. Dans PlayGuard : l'*Sauvegardes* a *Forwarder ouvert avec le code PIN*, et l'icône de sphaira porte une coche.
+- ☐ Le code PIN saisi : sphaira se lance. Dans PlayGuard : *Sauvegardes › Historique des modifications* a *Forwarder ouvert avec le code PIN*, et l'icône de sphaira porte une coche.
 - ☐ B sur l'écran du code PIN : retour au menu HOME, la porte disant *Code PIN non saisi*, puis *Refus aujourd'hui : 1* ; encore une fois : *Refus aujourd'hui : 2* pendant qu'il le demande.
 - ☐ Refusé cinq fois de suite (la pause par défaut) : la cinquième dit *Il redemandera à …* ; relancé avant, il dit qu'il est en pause et n'affiche jamais l'écran du code PIN. Dans PlayGuard : la cloche signale la pause ; *Lever la pause* (code PIN demandé) et il le redemande aussitôt.
 - ☐ *Horaires sans code PIN* incluant l'heure actuelle : il se lance sans code PIN, la porte le disant ; l'écran de la porte nomme les heures et montre un cadenas ouvert après *Protégé par PlayGuard*, la ligne de sphaira dans PlayGuard la même icône, *Détails* les heures.
@@ -62,8 +62,8 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 
 ## 5. Sauvegardes
 
-- ☐ *Sauvegardes › Essais de la semaine* : les refus de la section 2, par jour.
-- ☐ *Sauvegardes › Faire une sauvegarde* avec des forwarders créés : le fichier (`config/playguard/backups/`) a une partie `forwarders`.
+- ☐ *Sauvegardes › Historique des modifications › Essais de la semaine* : les refus de la section 2, par jour.
+- ☐ *Sauvegardes › Sauvegarder les réglages* avec des forwarders créés : le fichier (`config/playguard/backups/`) a une partie `forwarders`.
 - ☐ Un forwarder supprimé dans les Paramètres, la sauvegarde restaurée : PlayGuard propose de le remettre ; une fois remis, il est sur le menu HOME, protégé comme avant.
 - ☐ *Sauvegardes › Sauvegarde complète › Tout sauvegarder dans un fichier* : un `.zip` dans `config/playguard/full_backups/`, qui s'ouvre sur un ordinateur et ne contient ni le code PIN ni un jeton.
 - ☐ Ce fichier restauré sur la même console : rien à changer. Avec `config/playguard/nand/` renommé avant (comme après une carte SD perdue), les comptes des homebrews, les noms, les images et l'historique de jeu reviennent, et *Depuis toujours* correspond aux chiffres de la console.

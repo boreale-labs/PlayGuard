@@ -62,8 +62,8 @@
         "risk_body": "Le firmware {} n'a pas été vérifié : modifier le contrôle parental ou l'horloge peut se comporter différemment ou planter la console.\n\nVérifiez chaque résultat et exportez un diagnostic en cas de doute.",
         "risk_confirm": "Continuer à mes risques",
         "remember": "Mémoriser ce choix pour ce firmware et cette version",
-        "note": "Vous pouvez revenir à cet écran depuis Console › Compatibilité.",
-        "update_toast": "PlayGuard {} prend en charge le firmware {} : Aide et à propos › Rechercher une mise à jour."
+        "note": "Vous pouvez revenir à cet écran depuis Console › Informations › Compatibilité.",
+        "update_toast": "PlayGuard {} prend en charge le firmware {} : Aide et à propos › Mises à jour › Rechercher une mise à jour."
     },
     "home": {
         "clock": "Horloge",
@@ -718,7 +718,6 @@
         "backup_count": "{} sur la carte SD",
         "start_tab": "Ouvrir sur",
         "advanced": "Afficher les actions avancées du temps de jeu",
-        "section_console": "Console",
         "storage": "Stockage",
         "serial": "Numéro de série",
         "serial_how_system": "{}\n\nLe numéro de série que donne le système : Atmosphère ne le masque pas sur ce système.",
@@ -961,8 +960,8 @@
     "forwarders": {
         "set_pin": "Définir un code PIN",
         "open": "Forwarders",
-        "patches_missing": "La console ne lance un forwarder qu'avec des patchs de signature (sys-patch), et aucun n'a été trouvé sur cette carte SD : voir Console › Patchs de jeux.",
-        "patches_unknown": "La console ne lance un forwarder qu'avec des patchs de signature. sys-patch est installé, mais son journal ne dit pas qu'il a patché ce démarrage : voir Console › Patchs de jeux.",
+        "patches_missing": "La console ne lance un forwarder qu'avec des patchs de signature (sys-patch), et aucun n'a été trouvé sur cette carte SD : voir Console › Informations › Patchs de jeux.",
+        "patches_unknown": "La console ne lance un forwarder qu'avec des patchs de signature. sys-patch est installé, mais son journal ne dit pas qu'il a patché ce démarrage : voir Console › Informations › Patchs de jeux.",
         "no_loader": "Cette version de PlayGuard n'embarque pas le programme des forwarders : installez une version publiée pour en ajouter.",
         "section_list": "Sur le menu HOME",
         "none": "Aucun forwarder sur le menu HOME pour l'instant.",
@@ -1191,7 +1190,7 @@
         "patches_incomplete": "La console ne lance un forwarder qu'avec des patchs de signature, et sys-patch {} ne les a pas tous appliqués pour ce firmware (non appliqués : {}). Mettez sys-patch à jour, puis redémarrez la console.",
         "patches_title": "Ce forwarder ne démarrerait pas encore",
         "patches_anyway": "L'ajouter quand même (il démarrera une fois les patchs en place)",
-        "patches_mixed": "sys-patch est actif, mais des fichiers sigpatches ({}) sont aussi sur la carte SD : une cause connue de forwarders qui ne démarrent pas (« Le logiciel n'a pas pu être démarré »). Mettez-les de côté (Console › Patchs de jeux), puis redémarrez la console.",
+        "patches_mixed": "sys-patch est actif, mais des fichiers sigpatches ({}) sont aussi sur la carte SD : une cause connue de forwarders qui ne démarrent pas (« Le logiciel n'a pas pu être démarré »). Mettez-les de côté (Console › Informations › Patchs de jeux), puis redémarrez la console.",
         "refresh": "Refaire les forwarders avec ce chargeur",
         "refresh_confirm": "Refaire ces forwarders avec cette version ? {} : refaits, ils démarrent leur homebrew avec son chargeur, les protégés portent son badge, et tous gardent leur nom, leur icône et leurs règles de code PIN.",
         "refresh_title": "Des forwarders faits avec un ancien chargeur",
@@ -1205,7 +1204,7 @@
         "state_locked": "Verrouillé",
         "state_open": "Ouvert",
         "need_pin": "un code PIN parental sur la console (Protection › Code PIN)",
-        "need_patches": "les patchs de signature dont les forwarders ont besoin (sys-patch : voir Console › Patchs de jeux)",
+        "need_patches": "les patchs de signature dont les forwarders ont besoin (sys-patch : voir Console › Informations › Patchs de jeux)",
         "need_self": "le forwarder de PlayGuard sur le menu HOME (plus haut)",
         "need_menu": "un forwarder de sphaira ou de hbmenu protégé par le code PIN (Un autre homebrew, puis Protéger par le code PIN)",
         "open_doors": "Ces forwarders lanceraient encore des homebrews sans le code PIN : {}. Protégez-les ou supprimez-les.",
@@ -1331,7 +1330,6 @@
         "unreadable_console": "les réglages n'ont pas pu être lus",
         "none": "Aucune sauvegarde sur la carte SD pour l'instant.",
         "tile_none": "Aucune",
-        "tile_last": "Dernière sauvegarde",
         "pick_title": "Restaurer une sauvegarde",
         "unreadable": "{} (illisible)",
         "unreadable_file": "Cette sauvegarde est illisible.",
@@ -1451,7 +1449,6 @@
         "migration_log_ids_detail": "Numéro de série et identifiants retirés des anciens journaux",
         "migrations_confirm": "Rejouer",
         "migrations_done": "Migrations rejouées ({} étapes). Éléments déplacés : {}. Le détail est dans le journal de session.",
-        "enabled": "Mode développeur activé : voir Aide et à propos › Développeur.",
         "self_test": "Auto-test de la console",
         "self_test_written": "Écrit dans {} : à coller dans la pull request.",
         "self_test_not_written": "Non écrit : {}",
@@ -1471,7 +1468,6 @@
     },
     "history": {
         "title": "Historique des modifications",
-        "tile_changes": "Modifications",
         "none": "Rien d'enregistré pour l'instant. Chaque modification faite par PlayGuard sur la console (limites, niveau de restriction, code PIN, déverrouillages…) apparaît ici.",
         "note": "Les {} dernières modifications, gardées sur la carte SD dans {}. A sur une modification l'affiche et, si possible, remet la valeur précédente.",
         "custom_value": "âge {}, publication restreinte : {}, communication restreinte : {}",
@@ -1793,7 +1789,6 @@
     },
     "sys_notes": {
         "title": "Notes de version · {}",
-        "hint": "Notes de version",
         "behind": "{} ({} versions de retard)",
         "advice_wait": "Les notes de {} {} ne mentionnent pas encore le firmware {} : attendez avant de mettre la console à jour, sinon elle ne démarrera plus.",
         "advice_update": "Le firmware {} demande {} {} ou plus récent : mettez-le d'abord à jour.",
@@ -2129,10 +2124,10 @@
         "error": {
             "not_confirmed": "le code PIN n'a pas été saisi, rien n'a été modifié",
             "session_closed": "le système a fermé la session du contrôle parental ; réessayez",
-            "fw_unsupported": "non pris en charge par ce firmware : Aide et à propos › Rechercher une mise à jour cherche un {0} qui le prend en charge",
+            "fw_unsupported": "non pris en charge par ce firmware : Aide et à propos › Mises à jour › Rechercher une mise à jour cherche un {0} qui le prend en charge",
             "next_step": "Si cela se reproduit, envoyez un rapport : Aide et à propos › Aide et diagnostic › Envoyer un rapport en ligne.",
             "pt_not_understood": "les réglages du temps de jeu de la console sont dans un format que {0} ne comprend pas, rien n'a été modifié. Envoyez un rapport : Aide et à propos › Aide et diagnostic › Envoyer un rapport en ligne.",
-            "read_only": "le mode lecture seule est activé, rien n'a été modifié : désactivez-le dans Aide et à propos › Aide et diagnostic › Développeur › Mode lecture seule"
+            "read_only": "le mode lecture seule est activé, rien n'a été modifié : désactivez-le dans Aide et à propos › Développeur › Mode lecture seule"
         },
         "init_error": {
             "headline": "Impossible d'ouvrir le service du contrôle parental.",
@@ -2357,6 +2352,14 @@
         },
         "custom_level": {
             "what": "L'âge limite, les publications sur les réseaux sociaux et la communication, réglés un par un. Ils ne comptent que si le niveau est Personnalisé."
+        },
+        "backup_keep": {
+            "what": "Combien de sauvegardes des réglages restent sur la carte SD. Après chaque nouvelle, les plus anciennes sont supprimées.",
+            "limits": "Les sauvegardes complètes ne comptent pas et ne sont jamais supprimées."
+        },
+        "backup_restore": {
+            "what": "Remet le niveau de restriction, les réglages personnalisés, le mode VR et les limites par jour d'une sauvegarde, après avoir montré ce qui changerait.",
+            "limits": "Le code PIN n'est pas dans une sauvegarde : définissez-le de nouveau dans Protection s'il a été supprimé."
         }
     },
     "sections": {
@@ -2371,5 +2374,9 @@
     "moved": {
         "title": "Les réglages ont bougé",
         "intro": "Sept rubriques rassemblent maintenant tous les réglages. Voici où retrouver ceux que vous connaissiez :"
+    },
+    "console": {
+        "versions": "Versions du système",
+        "info": "Informations"
     }
 }

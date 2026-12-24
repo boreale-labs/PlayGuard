@@ -4,11 +4,12 @@
 #include <aurore/cadran/ui/cadran_frame.hpp>
 
 #include "action/sys_notes_flow.hpp"
+#include "activity/about_screens.hpp"
+#include "activity/onboarding_activity.hpp"
+#include "activity/prefs_screens.hpp"
 #include "app.hpp"
 #include "kit_text.hpp"
 #include "tab/dev_tab.hpp"
-#include "tab/help_tab.hpp"
-#include "ui/inline_box.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
@@ -42,21 +43,37 @@ about_rows::Hooks hooks()
     h.release_pr = app::release_pr;   // "RC #n" on the version line of a release pull request build
     h.turn_dev_mode_on = []() {
         klog::info("tab", "about: developer mode turned on (was {})", app::dev_mode());
-        app::set_dev_mode(true, true, "playguard/dev/enabled"_i18n,
-                          "playguard/dev/enabled"_i18n + " " + kit_text::str("toast/config_err"));
+        const std::string on = kit_text::str("dev/on_all");
+        app::set_dev_mode(true, true, on, on + " " + kit_text::str("toast/config_err"));
     };
-    h.open_help = []() {
-        klog::debug("tab", "about: help opened");
-        ui::open_screen(new HelpTab(), kit_text::str("prefs/help"));
-    };
-    h.open_dev = []() {
+    return h;
+}
+
+// "1.6.0 available", from the last update check.
+std::string newer_release()
+{
+    const sys_notes_flow::Status s = sys_notes_flow::status(sys_notes::Which::PlayGuard);
+    return s.newer ? aurore::getStr("playguard/tools/tile_newer", s.latest) : "";
+}
+
+settings_lines::Lines menu()
+{
+    settings_lines::Line help = about_screens::help_line([]() {
+        return settings_lines::Lines{ settings_lines::opens("hp_first_steps", "sparkle", "playguard/onboarding/open"_i18n, {}, []() {
+            klog::info("tab", "help: guide opened again");
+            aurore::Application::pushActivity(new OnboardingActivity());
+        }) };
+    });
+    settings_lines::Line dev = settings_lines::opens(about_rows::ID_DEV, "code", "playguard/dev/section"_i18n, {}, []() {
         klog::debug("tab", "about: developer section opened (developer mode {})", app::dev_mode());
         ui::open_screen(new DevTab(), "playguard/dev/section"_i18n);
-    };
+    });
+    dev.applies = app::dev_mode;
     // The credits besides the kit's (the developer, the interface, the family, the licence, the source).
-    h.credits = { { "playguard/about/credit_upstream"_i18n, "playguard/about/credit_upstream_value"_i18n },
-                  { "playguard/about/credit_fixes"_i18n, "anbingxi" } };
-    return h;
+    const about_rows::Credits credits = { { "playguard/about/credit_upstream"_i18n, "playguard/about/credit_upstream_value"_i18n },
+                                          { "playguard/about/credit_fixes"_i18n, "anbingxi" } };
+    return { about_screens::updates_line(newer_release), help, prefs_screens::logs_line(), dev,
+             about_screens::credits_line(credits), about_screens::support_line() };
 }
 }   // namespace
 
@@ -64,29 +81,20 @@ AboutTab::AboutTab()
     : TabBase("xml/tab/about.xml", false), list(this), about(hooks())
 {
     aurore::Box* column = this->list.content();
-    // The hero first, then the updates (the XML's box), Help, the credits and Support.
     about.add_hero(column);
-    updates = updates_rows::add(updates_box, this->refresher());
-    ui::inline_box(updates_box);   // its lines join the column, so that the list dresses them as the others
-    about.add_help(column);
-    about.add_credits(column);
-    about.add_support(column);
+    this->rows = std::make_unique<settings_rows::Rows>(column, menu());
     auto* made_in_france = new MadeInFrance();
     made_in_france->setMarginTop(32);
     made_in_france->setMarginBottom(8);
     column->addView(made_in_france);
-
-    std::vector<std::pair<const char*, const char*>> icons;
-    for (const auto& i : about_rows::ICONS) icons.emplace_back(i.id, i.icon);
-    for (const auto& i : updates_rows::ICONS) icons.emplace_back(i.id, i.icon);
-    this->list.apply(icons);
+    this->list.apply(this->rows->icons());
 }
 
 void AboutTab::refresh()
 {
     klog::verbose("tab", "about: refresh");
-    updates_rows::refresh(updates);
     about.refresh();
+    this->rows->refresh();
     this->list.sync();
     cadran::set_pill("");
 }

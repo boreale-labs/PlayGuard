@@ -62,8 +62,8 @@
         "risk_body": "Firmware {} has not been checked: changing parental controls or the clock may behave differently or crash the console.\n\nCheck every result, and export a diagnostic if anything looks wrong.",
         "risk_confirm": "Continue at my own risk",
         "remember": "Remember this choice for this firmware and this version",
-        "note": "You can come back to this screen from Console › Compatibility.",
-        "update_toast": "PlayGuard {} supports firmware {}: Help and about › Check for updates."
+        "note": "You can come back to this screen from Console › Information › Compatibility.",
+        "update_toast": "PlayGuard {} supports firmware {}: Help and about › Updates › Check for updates."
     },
     "home": {
         "clock": "Clock",
@@ -250,7 +250,7 @@
         "confirm_uniform": "Set the limit to {} for every day?",
         "confirm_uniform_zero": "Set 0 minutes for every day?\n\nThat means no play at all. To turn the timer off instead, use \"Remove the play-time limit\".",
         "confirm_set": "Apply",
-        "remove_body": "Remove the play-time limit for every day?\n\nNo day will have a limit any more. To undo it: Backups › Changes made with PlayGuard.",
+        "remove_body": "Remove the play-time limit for every day?\n\nNo day will have a limit any more. To undo it: Backups › Change history.",
         "remove_confirm": "Remove",
         "gate": {
             "body": "The play timer is counting down, so parental controls are unlocked temporarily first, with the stored PIN (you don't need to remember it).",
@@ -718,7 +718,6 @@
         "backup_count": "{} on the SD card",
         "start_tab": "Start on",
         "advanced": "Show advanced play-timer actions",
-        "section_console": "Console",
         "storage": "Storage",
         "serial": "Serial number",
         "serial_how_system": "{}\n\nThe serial number the system gives: Atmosphère does not blank it on this system.",
@@ -961,8 +960,8 @@
     "forwarders": {
         "set_pin": "Set a PIN",
         "open": "Forwarders",
-        "patches_missing": "The console starts a forwarder only with signature patches (sys-patch), and none were found on this SD card: see Console › Game patches.",
-        "patches_unknown": "The console starts a forwarder only with signature patches. sys-patch is installed, but its log does not say it patched this boot: see Console › Game patches.",
+        "patches_missing": "The console starts a forwarder only with signature patches (sys-patch), and none were found on this SD card: see Console › Information › Game patches.",
+        "patches_unknown": "The console starts a forwarder only with signature patches. sys-patch is installed, but its log does not say it patched this boot: see Console › Information › Game patches.",
         "no_loader": "This build of PlayGuard does not carry the forwarders' program: install a release to add one.",
         "section_list": "On the HOME menu",
         "none": "No forwarder on the HOME menu yet.",
@@ -1191,7 +1190,7 @@
         "patches_incomplete": "The console starts a forwarder only with signature patches, and sys-patch {} did not apply all of them for this firmware (not patched: {}). Update sys-patch, then restart the console.",
         "patches_title": "This forwarder would not start yet",
         "patches_anyway": "Add it anyway (it starts once the patches are in place)",
-        "patches_mixed": "sys-patch is active, but sigpatch files ({}) are on the SD card too: a known cause of forwarders that could not be started. Set them aside (Console › Game patches), then restart the console.",
+        "patches_mixed": "sys-patch is active, but sigpatch files ({}) are on the SD card too: a known cause of forwarders that could not be started. Set them aside (Console › Information › Game patches), then restart the console.",
         "refresh": "Make the forwarders again with this loader",
         "refresh_confirm": "Make these forwarders again with this version? {}: made again, they start their homebrew with its loader, the protected ones show its badge, and all keep their name, icon and PIN rules.",
         "refresh_title": "Forwarders made with an older loader",
@@ -1205,7 +1204,7 @@
         "state_locked": "Locked",
         "state_open": "Open",
         "need_pin": "a parental-control PIN on the console (Protection › PIN)",
-        "need_patches": "the signature patches forwarders need (sys-patch: see Console › Game patches)",
+        "need_patches": "the signature patches forwarders need (sys-patch: see Console › Information › Game patches)",
         "need_self": "PlayGuard's own forwarder on the HOME menu (above)",
         "need_menu": "a forwarder of sphaira or hbmenu protected with the PIN (Another homebrew, then Protect with the PIN)",
         "open_doors": "These forwarders would still start homebrew without the PIN: {}. Protect them or delete them.",
@@ -1331,7 +1330,6 @@
         "unreadable_console": "the settings could not be read",
         "none": "No backup on the SD card yet.",
         "tile_none": "None yet",
-        "tile_last": "Last backup",
         "pick_title": "Restore a backup",
         "unreadable": "{} (unreadable)",
         "unreadable_file": "This backup cannot be read.",
@@ -1451,7 +1449,6 @@
         "migration_log_ids_detail": "Serial number and ids removed from earlier logs",
         "migrations_confirm": "Run",
         "migrations_done": "Migrations run again ({} steps). Entries moved: {}. The details are in the session log.",
-        "enabled": "Developer mode is on: see Help and about › Developer.",
         "self_test": "Console self-test",
         "self_test_written": "Written to {}: paste it in the pull request.",
         "self_test_not_written": "Not written: {}",
@@ -1471,7 +1468,6 @@
     },
     "history": {
         "title": "Change history",
-        "tile_changes": "Changes",
         "none": "Nothing recorded yet. Every change PlayGuard makes on the console (limits, restriction level, PIN, unlocks…) is listed here.",
         "note": "The newest {} changes, kept on the SD card in {}. A on a change shows it and, when possible, puts the previous value back.",
         "custom_value": "age {}, posting restricted: {}, communication restricted: {}",
@@ -1793,7 +1789,6 @@
     },
     "sys_notes": {
         "title": "Release notes · {}",
-        "hint": "Release notes",
         "behind": "{} ({} versions behind)",
         "advice_wait": "{} {} does not mention firmware {} in its notes yet: wait before updating the console, or it will no longer start.",
         "advice_update": "Firmware {} needs {} {} or later: update it first.",
@@ -2129,10 +2124,10 @@
         "error": {
             "not_confirmed": "the PIN was not entered, so nothing was changed",
             "session_closed": "the system closed the parental-control session; try again",
-            "fw_unsupported": "not supported on this firmware: Help and about › Check for updates looks for a {0} that supports it",
+            "fw_unsupported": "not supported on this firmware: Help and about › Updates › Check for updates looks for a {0} that supports it",
             "next_step": "If it happens again, send a report: Help and about › Help & diagnostics › Send a report online.",
             "pt_not_understood": "the console's play-timer settings are in a format {0} does not understand, so nothing was changed. Send a report: Help and about › Help & diagnostics › Send a report online.",
-            "read_only": "read-only mode is on, so nothing was changed: turn it off in Help and about › Help & diagnostics › Developer › Read-only mode"
+            "read_only": "read-only mode is on, so nothing was changed: turn it off in Help and about › Developer › Read-only mode"
         },
         "init_error": {
             "headline": "Could not open the parental-control service.",
@@ -2309,7 +2304,7 @@
             "what": "This uses a test command of the system. Use it only if you know why you need it."
         },
         "remove_limit": {
-            "what": "No day will have a limit any more. To undo it: Backups › Changes made with PlayGuard."
+            "what": "No day will have a limit any more. To undo it: Backups › Change history."
         },
         "clock": {
             "what": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
@@ -2357,6 +2352,14 @@
         },
         "custom_level": {
             "what": "The age limit, posting to social media and communicating with others, each set on its own. They only count while the level is Custom."
+        },
+        "backup_keep": {
+            "what": "How many settings backups stay on the SD card. After each new one, the oldest are deleted.",
+            "limits": "The full backups are not counted and are never deleted."
+        },
+        "backup_restore": {
+            "what": "Puts back the restriction level, the custom settings, VR mode and the daily limits of a backup, after showing what would change.",
+            "limits": "The PIN is not in a backup: set it again in Protection if it was removed."
         }
     },
     "sections": {
@@ -2371,5 +2374,9 @@
     "moved": {
         "title": "Settings have moved",
         "intro": "Seven sections now hold every setting. What you may look for is here:"
+    },
+    "console": {
+        "versions": "System versions",
+        "info": "Information"
     }
 }

@@ -11,9 +11,11 @@
 #include "bl_notices.h"
 #include "core/platform.h"
 #include "core/sim_env.h"
+#include "kit_text.hpp"
 #include "ui/play_ui.hpp"
 #include "util/app_build.hpp"
 #include "util/config.hpp"
+#include "util/developer_mode.hpp"
 #include "util/pctl_ops_c.hpp"
 
 #ifndef APP_VERSION
@@ -181,7 +183,7 @@ bool in_focus()
 bool read_only()            { return core_read_only(); }
 void set_read_only(bool on) { core_set_read_only(on); }
 
-bool dev_mode() { return s_dev_session || config::get().dev_mode; }
+bool dev_mode() { return s_dev_session || developer_mode::on(); }
 
 void set_dev_mode(bool on, bool persist, const std::string& saved_text, const std::string& failed_text)
 {
@@ -191,8 +193,9 @@ void set_dev_mode(bool on, bool persist, const std::string& saved_text, const st
         aurore::Logger::info("developer mode: {}{}", on ? "on" : "off", persist || !on ? "" : " (this session)");
     s_dev_session = on;
     if (persist || !on) {
-        config::get().dev_mode = on;
-        ui::save_config(saved_text, failed_text);
+        // One file for every Boréale app of the console, a few bytes: written here.
+        if (!developer_mode::set(on)) ui::notify(failed_text.empty() ? kit_text::str("toast/config_err") : failed_text, ui::Toast::Refused);
+        else if (!saved_text.empty()) ui::notify(saved_text, ui::Toast::Done);
     }
     // Debug and Verbose are developer levels: they go with the mode.
     log_prefs_flow::apply();

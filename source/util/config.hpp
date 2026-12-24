@@ -36,7 +36,10 @@ struct Config : kit_settings::Settings
     // The look, the update settings, the logs kept, the time server (ntp_server, custom_servers) and the support reminder: kit_settings::Settings.
     bool advanced = false;             // show debug-class play-timer actions
     bool auto_relock = true;           // lock again right after a change that needed an unlock
-    bool dev_mode = false;             // developer tools (7 presses on Help and about > Version)
+    // The developer mode an earlier version kept here: main() hands it over to
+    // util/developer_mode (every Boréale app's), and it goes from the file.
+    // Remove it in the second release after 1.5.0 (suivi.md of plans/playguard).
+    bool dev_mode = false;
     bool pt_log = false;               // Developer › record the play timer (action/pt_log_flow)
     std::string start_tab = "dashboard";   // tab shown at start-up (main.xml order: START_TABS)
     std::vector<std::string> hidden_tabs;   // sidebar tabs the parent hid (Preferences › Sidebar): ids of HIDEABLE_TABS

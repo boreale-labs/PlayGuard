@@ -1,13 +1,15 @@
-// BackupsTab — the settings backups and what PlayGuard changed: how many
-// changes are recorded and the last backup as tiles, then the backups'
-// actions, the settings' and the full one. The encrypted ones a Lantern server
-// keeps are with the server (tab/connections_tab).
+// BackupsTab — the settings backups and what PlayGuard changed, a line each:
+// the changes, a backup saved now (the last one's day at the end), one
+// restored, the full backup (a short screen: saved in one file, restored from
+// it) and how many are kept. The encrypted ones a Lantern server keeps are
+// with the server (activity/lantern_server_activity).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
 #include <aurore/cadran/ui/cadran_list.hpp>
 
 #include "tab/tab_base.hpp"
+#include "view/settings_rows.hpp"
 
 class BackupsTab : public TabBase
 {
@@ -19,12 +21,8 @@ class BackupsTab : public TabBase
     void refresh() override;
 
   private:
-    cadran::List list;
-    AURORE_BIND(aurore::DetailCell, changes,        "hs_changes");
-    AURORE_BIND(aurore::DetailCell, last_backup,    "hs_last_backup");
-    AURORE_BIND(aurore::DetailCell, backup_save,    "hs_backup_save");
-    AURORE_BIND(aurore::DetailCell, backup_restore, "hs_backup_restore");
-    AURORE_BIND(aurore::DetailCell, backup_keep,    "hs_backup_keep");
-    AURORE_BIND(aurore::DetailCell, full_save,      "hs_full_save");
-    AURORE_BIND(aurore::DetailCell, full_restore,   "hs_full_restore");
+    cadran::List        list;
+    settings_rows::Rows rows;
+
+    settings_lines::Lines menu();
 };

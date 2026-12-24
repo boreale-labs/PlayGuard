@@ -28,6 +28,7 @@
 #include "action/sys_update_flow.hpp"
 #include "action/upload_flow.hpp"
 #include "activity/companion_activity.hpp"
+#include "activity/console_screens.hpp"
 #include "activity/onboarding_activity.hpp"
 #include "activity/pin_activity.hpp"
 #include "app.hpp"
@@ -194,20 +195,20 @@ void note_timer(const PtState& pt, Result accuracy_rc, bool accurate, bool writa
 void note_system(const SysInfo& si)
 {
     toggle(sysinfo_compat(&si) != SysCompat_Ok, "compat", Level::Info, "playguard/notices/compat"_i18n,
-           ui::fw_text(si) + " · " + ui::compat_text(si), open_label("console"), []() { open_tab(ui::tab::console); },
+           ui::fw_text(si) + " · " + ui::compat_text(si), open_label("console"), []() { console_screens::open_info("cn_compat"); },
            std::format("{} {}", si.hos_version, (int)sysinfo_compat(&si)));
     toggle(ui::serial_warning(si), "serial", Level::Info, "playguard/notices/serial"_i18n,
-           "playguard/notices/serial_detail"_i18n, open_label("console"), []() { open_tab(ui::tab::console); }, "shown");
+           "playguard/notices/serial_detail"_i18n, open_label("console"), []() { console_screens::open_info("cn_serial"); }, "shown");
     const patches::Report& report = ui::patch_report();
     bool warn = false;
     toggle(ui::patches_warning(report), "patches", Level::Action, "playguard/notices/patches"_i18n,
            ui::patches_text(report) + "\n" + ui::patches_note(report, si, &warn), open_label("console"),
-           []() { open_tab(ui::tab::console); });
+           []() { console_screens::open_info("cn_patches"); });
 
     // The other system (sysMMC / emuMMC) has parental controls of its own.
     const std::string other = ui::other_storage_note(si);
     toggle(!other.empty(), "other_system", Level::Info, "playguard/notices/other_system"_i18n, other, open_label("console"),
-           []() { open_tab(ui::tab::console); }, sysinfo_storage(&si) == SysStorage_EmuMMC ? "sysMMC" : "emuMMC");
+           []() { console_screens::open_info("cn_storage"); }, sysinfo_storage(&si) == SysStorage_EmuMMC ? "sysMMC" : "emuMMC");
 }
 
 // The agent that was on the SD card and is not any more, though it was not

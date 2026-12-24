@@ -769,6 +769,12 @@ static void test_schema()
     std::string text;
     CHECK(paths::read_file(paths::config_file(), text));
     CHECK(text.find("\"later_setting\"") != std::string::npos && text.find("\"dev_mode\": true") != std::string::npos);
+    // The developer mode handed over to every Boréale app (main()): the key goes.
+    config::get().dev_mode = false;
+    CHECK(save_config());
+    CHECK(paths::read_file(paths::config_file(), text) && text.find("dev_mode") == std::string::npos);
+    config::get().dev_mode = true;
+    CHECK(save_config());
     CHECK(text.find("\"schema\": 1") != std::string::npos);
     CHECK(paths::read_file(paths::state_file(), text) && text.find("\"later_state\"") != std::string::npos);
     config::load();

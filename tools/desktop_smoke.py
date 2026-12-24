@@ -30,7 +30,7 @@ way, the list must be kept (opened again at once) and X fetch it again.
 The "update" scenario starts with Check for updates every day on and a
 simulated release 1.1.0 (PLAYGUARD_SIM_LATEST, its notes and playguard.nro
 in PLAYGUARD_SIM_DEV_BUILDS): its screen must come up at start-up; Later ›
-1 week must postpone it; Help and about › Check for updates must show it again;
+1 week must postpone it; Help and about › Updates must show it again;
 Update must ask how to update (none chosen yet), then, in PlayGuard, put
 the release in place of the simulated playguard.nro and hand it to hbloader.
 
@@ -328,6 +328,27 @@ config_file = os.path.join(run_dir, "playguard_data", "config.json")
 # What belongs to the simulated system (a sysMMC: util/nand.hpp): its history,
 # watch.json, backups and play-data cache.
 nand_dir = os.path.join(run_dir, "playguard_data", "nand", "sysmmc")
+# What every Boréale app of the console shares (boreale-kit): the GitHub
+# sign-in and the developer mode.
+github_file = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "github.json")
+developer_file = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "developer.json")
+own_github_token = os.path.join(run_dir, "playguard_data", "github_token")
+if os.path.exists(developer_file):
+    os.remove(developer_file)   # off, or as config.json says: handed over at start
+
+
+def github_sign_out():
+    for path in (github_file, own_github_token):
+        if os.path.exists(path):
+            os.remove(path)
+
+
+def github_sign_in():
+    """The token as an earlier PlayGuard kept it for itself: the first reading moves it to the shared file."""
+    github_sign_out()
+    os.makedirs(os.path.dirname(own_github_token), exist_ok=True)
+    with open(own_github_token, "w") as f:
+        f.write("ghu_smoke")
 
 
 def with_look(config, look="boreale"):
@@ -432,9 +453,7 @@ if DEVBUILD:
     env.setdefault("PLAYGUARD_SIM_DEV_BUILDS_DELAY", "600")
     sim = os.path.join(run_dir, "sim_github")
     os.makedirs(sim, exist_ok=True)
-    token_file = os.path.join(run_dir, "playguard_data", "github_token")
-    if os.path.exists(token_file):
-        os.remove(token_file)   # starts signed out
+    github_sign_out()   # starts signed out
     kept_list = os.path.join(run_dir, "playguard_data", "cache", "dev_builds.json")
     if os.path.exists(kept_list):
         os.remove(kept_list)    # and with no list kept from an earlier run
@@ -789,9 +808,7 @@ if MODULES:
         os.remove(history)
 if not GATE and not ERRORS and not DEVBUILD and not UPDATE and not SYNC and not AGENT and not AGENT_UPDATE and not MODULES:
     env.setdefault("PLAYGUARD_SIM_PASTE", "https://gist.github.com/smoke/ab12")   # what GitHub answers
-    github_token = os.path.join(run_dir, "playguard_data", "github_token")
-    if os.path.exists(github_token):
-        os.remove(github_token)   # signed out: Send a report online offers to sign in first
+    github_sign_out()   # Send a report online offers to sign in first
 if ALARM or CADRANSTATES:
     # "When the time is up" on a warning only, today's limit passed: the
     # console does not restrict, and its time left reads below 0.
@@ -1913,13 +1930,8 @@ if GATE:
     key("Right")
     key("y", 7)
     shot("04_dev_enabled")
-    # The developer tools have their own entry in About, Developer:
-    # press like a hand.
-    key("Left")
-    key("Right")
-    key_to_end("Down", hold=0.15) # its last line: the funding QR codes
-    key("Up", 2)               # past Credits: Developer
-    shot("04b_about_help_dev")  # Help, then Developer (only with developer mode)
+    go_to("Developer")         # its line is there only with developer mode
+    shot("04b_about_help_dev")
     key("Return")
     shot("05_dev_top")         # the modes, the system, the reports
     key_to_end("Down", hold=0.15) # down to its last cell
@@ -2049,8 +2061,8 @@ if GATE:
         cfg = json.load(open(config_file))
     except (OSError, ValueError) as e:
         fail(f"no config saved: {e}")
-    if cfg.get("dev_mode") is not True:
-        fail("developer mode was not saved")
+    if not os.path.exists(developer_file) or json.load(open(developer_file)).get("on") is not True or "dev_mode" in cfg:
+        fail("developer mode was not saved for every Boréale app in " + developer_file)
     if cfg.get("fw_gate_choice"):
         fail("a firmware choice was remembered without the box ticked")
     finish()
@@ -2059,10 +2071,7 @@ if DEVBUILD:
     key("Down", steps("dashboard", "about"))
     key("Right")
     key("y", 7)
-    key("Left")
-    key("Right")
-    key_to_end("Down", hold=0.15) # its last line: the funding QR codes
-    key("Up", 2)               # past Credits: Developer
+    go_to("Developer")
     key("Return")
     key_to_end("Down", hold=0.15) # down to its last cell (Run the migrations again)
     key("Up", 12)              # the firmware cells, the measures, the reports' cells, up to Install another build (under the modes)
@@ -2073,8 +2082,8 @@ if DEVBUILD:
     key("Return")
     shot("02_github_code")     # the code and its QR code (the simulated GitHub approves at once)
     time.sleep(4)
-    if not os.path.exists(token_file):
-        fail("no GitHub token saved in " + token_file)
+    if not os.path.exists(github_file) or not json.load(open(github_file)).get("token"):
+        fail("no GitHub token saved in " + github_file)
     shot("03_dev_builds")      # the same screen filled: the tabs, the release, how old the list is
     key("Up")                  # the tabs
     key("Right")               # main
@@ -2166,10 +2175,11 @@ if UPDATE:
     # The simulated console date is 2026-10-08.
     if cfg.get("update_snooze_version") != "1.1.0" or cfg.get("update_snooze_until") != "2026-10-15":
         fail("Later › 1 week was not saved: " + repr({k: v for k, v in cfg.items() if k.startswith("update")}))
-    # Help and about › Check for updates shows it again, postponed or not.
+    # Help and about › Updates › Check for updates shows it again, postponed or not.
     key("Down", steps("dashboard", "about"))
     key("Right")
-    key("Down")                # Check for updates
+    open_prefs("Updates")      # its first line, Check for updates
+    shot("02b_updates")
     key("Return")
     time.sleep(2)
     if sum("update: offering 1.1.0" in l for l in open(os.path.join(OUT, "app.log"), errors="replace")) < 2:
@@ -3440,14 +3450,18 @@ if CADRAN:
     shot("17g_notifications")
     key("Escape")
     key("Left")                # the sidebar
-    # Help and about › Help › Logs and reports: the level recorded, then this run's
+    # Help and about › Logs and reports: the level recorded, then this run's
     # journal as a terminal (its lines are the clock's, so it is not a
     # reference).
     key("Down", steps("preferences", "about"))
     key("Right")
-    go_to("Help & diagnostics", most=40)
-    key("Return")
-    time.sleep(0.6)
+    shot("17k_about")
+    open_prefs("Updates")
+    shot("17l_updates")
+    key("Escape")
+    open_prefs("Help & diagnostics")
+    shot("17m_help")
+    key("Escape")
     open_prefs("Logs and reports")
     shot("17j_logs")
     go_to("Level recorded")
@@ -3467,7 +3481,7 @@ if CADRAN:
     key("Up", 3)
     time.sleep(0.5)
     shot("17d_journal_up")
-    key("Escape", 3)           # the logs, Help, About
+    key("Escape", 2)           # the logs, About
     key("Left")                # the sidebar
     key("Up", steps("preferences", "about"))
 
@@ -3760,10 +3774,7 @@ if CADRANLARGE:
     key("Down", steps("preferences", "about"))
     key("Right")
     shot("07_about")
-    key_to_end("Down", hold=0.15) # its last line: the funding QR codes
-    key("Up", 2)               # past Credits: Help & diagnostics
-    key("Return")
-    time.sleep(0.6)
+    open_prefs("Help & diagnostics")
     shot("08_help")            # its title after where it opened from
     key("Escape")
     key("Left")
@@ -4056,9 +4067,12 @@ if SYSNOTES:
         fail(f"no {what} in 30 s")
     wait_logged("release notes: lists kept", "release lists from the start-up check")
     key("Down", steps("dashboard", "console"))
-    key("Right")               # Network clock
-    shot("01_tools_console")   # the tiles: 2 versions behind, and 23.0.1 needs hekate 6.5.4 first
-    go_to("Firmware", direction="Up")   # the first of the system's tiles, above the tools
+    key("Right")
+    shot("01_tools_console")   # System versions says in amber which have news
+    key("Up")                  # from Installed games, which the bell marks
+    open_prefs("System versions")
+    shot("01b_versions")       # the firmware 2 versions behind, and 23.0.1 needs hekate 6.5.4 first
+    go_to("Firmware")
     key("Return")
     wait_logged("release notes: firmware fetched", "firmware notes")
     shot("02_firmware_next")   # the closest newer one, 23.0.0: security fixes, parental controls changed
@@ -4069,25 +4083,24 @@ if SYSNOTES:
     key("Return")
     shot("03_firmware_installed")
     key("Escape")
-    key("Right")               # Atmosphère
+    key("Down")                # Atmosphère
     key("Return")
     # Its list came with the start-up check, today: shown, not fetched again.
     wait_logged("release notes: atmosphere opened", "Atmosphère notes")
     shot("04_atmosphere")
     key("Escape")
-    key("Right")               # hekate
+    key("Down")                # hekate
     key("Return")
     wait_logged("release notes: hekate opened", "hekate notes")
     shot("05_hekate")
     key("Escape")
-    key("Right")               # sys-patch
+    key("Down")                # sys-patch
     key("Return")
     wait_logged("release notes: syspatch opened", "sys-patch notes")
     shot("05_syspatch")        # 1.6.3.0, newer than the installed 1.6.2.3
     # PlayGuard's own, from Help and about › Version (its first line): the closest
     # newer one first.
-    key("Escape")
-    key("Down")                # off the tiles' row
+    key("Escape", 2)           # System versions, Console
     key("Left")
     key("Down", steps("console", "about"))
     key("Right")
@@ -4129,8 +4142,12 @@ if SYSNOTES:
 if AGENTLATEST:
     time.sleep(3)
     key("Down", steps("dashboard", "console"))
-    key("Right")               # Network clock
-    shot("01_tools_console")   # the tiles, from latest.conf: Atmosphère 1.12.2, hekate 6.5.5, firmware 23.0.1
+    key("Right")
+    shot("01_tools_console")
+    key("Up")                  # from Installed games, which the bell marks
+    open_prefs("System versions")
+    shot("01b_versions")       # from latest.conf: Atmosphère 1.12.2, hekate 6.5.5, firmware 23.0.1
+    key("Escape")
     if logged("system update check"):
         fail("PlayGuard checked for updates itself with the agent's reading less than a day old")
     # The clocks the agent compared: 4 s ahead, which the bell does not tell and
@@ -4149,7 +4166,10 @@ if LATESTKEPT:
     time.sleep(3)
     key("Down", steps("dashboard", "console"))
     key("Right")
-    shot("01_console_kept")    # the tiles from the cache: Atmosphère 1.12.2, firmware 23.5.0 in amber
+    shot("01_console_kept")
+    key("Up")                  # from Installed games, which the bell marks
+    open_prefs("System versions")
+    shot("01b_versions_kept")  # from the cache: Atmosphère 1.12.2, firmware 23.5.0 in amber
     if logged("system update check"):
         fail("PlayGuard checked for updates itself with its own check less than a day old")
     finish()
@@ -4234,6 +4254,7 @@ if FULL_BACKUP:
         return sorted(n for n in os.listdir(full_dir) if n.startswith(prefix)) if os.path.isdir(full_dir) else []
     key("Down", steps("dashboard", "backups"))
     key("Right")
+    open_prefs("Full backup")
     go_to("Restore from a file…")
     shot("01_history")
     key("Return")              # none yet: said, with the folder
@@ -4349,7 +4370,7 @@ if FULL_BACKUP:
     if config.get("extra_amounts") != [10, 20, 30] or config.get("games_grid") is not False:
         fail("the settings were not put back")
     # Seen in Activity: the total with the other console's part.
-    key("Escape")
+    key("Escape", 2)           # the result, Full backup
     key("Left")
     key("Up", steps("activity", "backups"))
     key("Right")
@@ -5461,7 +5482,7 @@ if not GAMES:
     # Settings backup (Backups): save one, open the list and the restore summary (cancelled).
     key("Left")                # back to the sidebar
     key("Down", steps("play_timer", "backups"))
-    key("Right")               # Changes made with PlayGuard, under the tiles
+    key("Right")
     go_to("Back up the settings")
     backups = os.path.join(nand_dir, "backups")
     before = len(os.listdir(backups)) if os.path.isdir(backups) else 0
@@ -5499,7 +5520,7 @@ if not GAMES:
                 return True
             time.sleep(0.25)
         return False
-    go_to("Changes", "Up")
+    go_to("Change history", "Up")
     key("Return")
     shot("27_history")
     if not history_listed("2 of 2 changes"):
@@ -5536,9 +5557,7 @@ def saved_reports():
 saved = saved_reports()
 key("Down", steps("dashboard", "about"))
 key("Right")
-key_to_end("Down", hold=0.15) # its last line: the funding QR codes
-key("Up", 2)               # past Credits: Help & diagnostics
-key("Return")
+open_prefs("Help & diagnostics")
 # Send a report online is Help & diagnostics' first line (boreale-kit's order; First steps follows it)
 key("Return")
 if saved:                  # reports saved by an earlier local run: this report is the first choice
@@ -5548,7 +5567,7 @@ key("Escape")              # not now
 if upload_count() != uploads_before:
     fail("a report was sent while signed out of GitHub")
 # Signed in: what goes to the secret gist, then its link and QR codes.
-open(github_token, "w").write("ghu_smoke")
+github_sign_in()
 key("Return")              # Send a report online (still focused)
 if saved_reports():
     key("Return")          # this report, the first choice
@@ -5559,7 +5578,7 @@ shot("27_upload_link")
 if upload_count() != uploads_before + 1:
     fail("the gist link was not recorded in " + uploads)
 key("Return")              # OK
-os.remove(github_token)
+github_sign_out()
 
 # Installed games: the simulated console's broken games in four sections
 # (fixed here, to check, to reinstall, firmware or SD card), the fixes of the
@@ -5570,8 +5589,8 @@ os.remove(github_token)
 key("Escape")              # back to About
 key("Left")                # back to the sidebar
 key("Up", steps("console", "about"))
-key("Right")               # Network clock, the first tool
-key("Right")               # Check the installed games, the tile beside it
+key("Right")
+go_to("Installed games")
 os.remove(games_cache)     # made by the start-up check: this screen's first check, game by game
 key("Return")
 time.sleep(0.8)
@@ -5687,7 +5706,7 @@ with open(lists[-1], encoding="utf-8") as f:
     if "Ocean Explorer" not in f.read():
         fail("the saved list does not name Ocean Explorer: " + lists[-1])
 # The same list to a secret gist (signed in): its link and QR code.
-open(github_token, "w").write("ghu_smoke")
+github_sign_in()
 uploads_before = upload_count()
 key("Right")               # Send the list online, next to it
 key("Return")
@@ -5698,7 +5717,7 @@ shot("27_games_send_link")
 if upload_count() != uploads_before + 1:
     fail("the gist link of the list was not recorded in " + uploads)
 key("Return")              # OK
-os.remove(github_token)
+github_sign_out()
 key("Right")               # Remove these 3 games, last
 key("Return")
 shot("27_games_remove_all")
@@ -5718,7 +5737,7 @@ exports = os.path.join(run_dir, "playguard_data", "exports")
 def pdfs():
     return {f for f in (os.listdir(exports) if os.path.isdir(exports) else []) if f.endswith(".pdf")}
 pdfs_before = pdfs()   # the run folder is kept between local runs
-key("Left", 2)             # past Network clock, the tile left of the games': back to the sidebar
+key("Left")                # back to the sidebar
 key("Up", steps("activity", "console"))
 key("Right")               # Every account, the first chip
 go_to("All games")
