@@ -118,7 +118,9 @@ Write rules_with(const std::string& text, const Settings& s, const uint16_t (&we
     rules_file::Rules r = rules_file::parse(text);
     if (r.newer) return { Write::Status::Newer, "" };
     const bool had = r.valid;
-    if (!had) {
+    // Turned on over a file whose rules are off (a weekly limit removed): its
+    // week is from the last time they were on.
+    if (!had || (on && !r.active)) {
         if (!on) return {};   // nothing to turn off
         if (!week_ok) return { Write::Status::NoWeek, "" };
         // Started from the console's week, keeping the keys of a file that was
@@ -129,7 +131,10 @@ Write rules_with(const std::string& text, const Settings& s, const uint16_t (&we
     }
     const uint16_t interval = on ? static_cast<uint16_t>(s.interval_min) : 0;
     const uint16_t pause = on ? static_cast<uint16_t>(s.pause_min) : 0;
-    if (had && interval == r.breaks_interval_min && pause == r.breaks_pause_min) return {};
+    // On while a rule is: a week nothing applies would hold the limits down.
+    const bool was_active = r.active;
+    r.active = on || (r.active && r.week_budget_min > 0);
+    if (had && r.active == was_active && interval == r.breaks_interval_min && pause == r.breaks_pause_min) return {};
     r.breaks_interval_min = interval;
     r.breaks_pause_min = pause;
     return { Write::Status::Ok, rules_file::format(r) };

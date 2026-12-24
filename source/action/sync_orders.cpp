@@ -130,6 +130,18 @@ bool save_records(void*, const SyncRecords* r)
     return ui::save_config_now();
 }
 
+// The limits an order gives, kept in rules.json too while its rules are on:
+// else the agent would lower them back to the old week within a minute.
+bool take_days(void* ctx, uint16_t days[7], uint8_t mask)
+{
+    return week_budget_flow::take_order_days(*static_cast<week_budget_flow::OrderDays*>(ctx), days, mask);
+}
+
+void days_done(void* ctx, bool written)
+{
+    week_budget_flow::order_days_done(*static_cast<week_budget_flow::OrderDays*>(ctx), written);
+}
+
 // One line per order result: Info when it was applied, Warning when the order
 // was refused or failed, Info when the parent declined it here.
 void log_result(const Order& o, const SyncOutcome& out)
@@ -181,7 +193,10 @@ SyncOutcome execute(const Order& o, bool remote_timer_writes)
     ctx.rec = &rec;
     ctx.profile_days = profile_days;
     ctx.save_records = save_records;
-    ctx.ctx = nullptr;
+    week_budget_flow::OrderDays given;
+    ctx.ctx = &given;
+    ctx.take_days = take_days;
+    ctx.days_done = days_done;
 
     PtState before{};
     if (kind == SyncIntent_Bedtime || kind == SyncIntent_BedtimeEnd || kind == SyncIntent_BedtimeEnabled)

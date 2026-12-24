@@ -187,7 +187,7 @@ static const char *today = "2026-10-05";   // a Monday
 
 static SyncExecCtx ctx_with(bool timer_writes)
 {
-    SyncExecCtx c = { timer_writes, 1, today, &rec, NULL, NULL, NULL };
+    SyncExecCtx c = { .remote_timer_writes = timer_writes, .weekday = 1, .today = today, .rec = &rec };
     return c;
 }
 
@@ -701,6 +701,101 @@ static void test_records_saved_first(void)
     CHECK(saved.calls == 0);
 }
 
+// The host keeps an order's days as the parent's week before the console
+// changes (rules.json), and says what the rules leave of them.
+static struct {
+    int calls, done;
+    bool refuse, written;
+    unsigned mask, cmds_before;
+    u16 days[7];
+    u16 cap;      // what the rules leave of any day
+} week;
+
+static bool take_days(void *ctx, u16 days[7], u8 mask)
+{
+    (void)ctx;
+    week.calls++;
+    week.mask = mask;
+    memcpy(week.days, days, sizeof(week.days));
+    week.cmds_before = model.n_cmds;
+    if (week.refuse) return false;
+    for (int d = 0; d < 7; d++)
+        if ((mask & (1u << d)) && days[d] > week.cap) days[d] = week.cap;
+    return true;
+}
+
+static void days_done(void *ctx, bool written)
+{
+    (void)ctx;
+    week.done++;
+    week.written = written;
+}
+
+static void run_week(const char *entity, const char *payload, SyncOutcome *out)
+{
+    SyncExecCtx c = ctx_with(true);
+    c.take_days = take_days;
+    c.days_done = days_done;
+    SyncIntent in = order(entity, payload);
+    memset(&week, 0, sizeof(week));
+    week.cap = 90;
+    sync_exec(&in, &c, out);
+    CHECK(model.refs == 0);
+}
+
+static void test_days_taken_first(void)
+{
+    SyncOutcome out;
+    u16 d[7];
+    // One day given: kept as asked before anything is sent, written as held.
+    start_saving();
+    run_week("limit_tue", "100", &out);
+    days_now(d);
+    CHECK(out.applied && week.calls == 1 && week.mask == 1u << 2 && week.days[2] == 100 && week.cmds_before == 0);
+    CHECK(week.done == 1 && week.written && d[2] == 90 && d[3] == 120);
+    // Every order that gives limits goes through it.
+    const char *const orders[][2] = { { "limit_uniform", "200" }, { "limits_week", "200,200,200,200,200,200,200" },
+                                      { "remove_limit", "PRESS" } };
+    for (unsigned i = 0; i < 3; i++) {
+        start_saving();
+        run_week(orders[i][0], orders[i][1], &out);
+        days_now(d);
+        CHECK(out.applied && week.calls == 1 && week.mask == 0x7F && week.written);
+        for (int k = 0; k < 7; k++) CHECK(d[k] == 90);
+    }
+    start_saving();
+    run_week("max_screentime_today", "200", &out);
+    CHECK(out.applied && week.mask == 1u << 1);
+    // Extra time and "no more play" change today only, not the parent's week.
+    start_saving();
+    run_week("add_bonus_time_30", "PRESS", &out);
+    CHECK(out.applied && week.calls == 0);
+    // A limit given to that day replaces the extra time: nothing to put back tomorrow.
+    run_week("limit_mon", "80", &out);
+    days_now(d);
+    CHECK(out.applied && d[1] == 80 && rec.extra_weekday == -1);
+
+    // Not saved: refused, nothing sent, the limits as they were.
+    start_saving();
+    {
+        SyncExecCtx c = ctx_with(true);
+        c.take_days = take_days;
+        c.days_done = days_done;
+        SyncIntent in = order("limit_tue", "100");
+        memset(&week, 0, sizeof(week));
+        week.refuse = true;
+        sync_exec(&in, &c, &out);
+    }
+    days_now(d);
+    CHECK(!out.applied && out.rc == NXM_RC_NOT_SAVED && week.done == 0 && model.n_cmds == 0 && d[2] == 120);
+
+    // The console refuses the write: the host is told, to put its week back.
+    start_saving();
+    model.fail_command = 195101;
+    run_week("limit_tue", "100", &out);
+    CHECK(!out.applied && week.done == 1 && !week.written);
+}
+
 int main(void)
 {
     test_limit_with_unlock();
@@ -712,5 +807,6 @@ int main(void)
     test_alarm_and_bedtime();
     test_profiles_and_unlock();
     test_records_saved_first();
+    test_days_taken_first();
     return CHECK_DONE("sync_exec: all tests passed");
 }

@@ -12,7 +12,9 @@
 #include "ui/play_ui.hpp"
 #include "util/date.hpp"
 #include "util/klog.hpp"
+#include "util/config.hpp"
 #include "util/rules_store.hpp"
+#include "util/sync_files.hpp"
 #include "util/week_start.hpp"
 
 using namespace aurore::literals;
@@ -90,6 +92,22 @@ bool differs(const PtState& pt, const std::array<uint16_t, 7>& days)
     return false;
 }
 
+// The console now holds `week` on the days of `set` for the rules `r`: the ones
+// below the parent's are the rules', for the agent to raise again later.
+void record_held(const rules_file::Rules& r, const std::array<uint16_t, 7>& week, uint8_t set)
+{
+    std::string error;
+    if (!rules_store::record_held(r, week.data(), set, &error))
+        klog::warn("limits", "the days the rules lowered were not recorded: {}", error);
+}
+
+// The days a write of held() settles: all of them under a budget (its plan
+// covers the week), else the ones given.
+uint8_t settled(const rules_file::Rules& r, uint8_t set)
+{
+    return r.week_budget_min > 0 ? week_budget_logic::EVERY_DAY : set;
+}
+
 // rules.json, then the limits when they differ, through the write gate.
 void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<uint16_t, 7>& days,
            const std::string& confirm_label, std::function<void()> done)
@@ -108,6 +126,8 @@ void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<u
         Result rc = 0;
         if (differs(pt, shown)) rc = pt_flow::write_days(shown.data(), "week_budget");
         if (differs(pt, shown)) aurore::Logger::info("week budget: limits written, result 0x{:08X}", (unsigned)rc);
+        // The console lock's zeros are not the rules' own.
+        if (R_SUCCEEDED(rc) && !config::get().console_lock) record_held(rules, shown, week_budget_logic::EVERY_DAY);
         pt_flow::finish_write(rc, did_unlock, "playguard/week_budget/saved"_i18n, "playguard/play_timer/write_err"_i18n,
                               done ? done : []() {});
     }, shown.data(), false, "");
@@ -140,6 +160,20 @@ PtState as_set(const PtState& pt)
     return out;
 }
 
+std::array<uint16_t, 7> parent_week(const PtState& pt)
+{
+    std::array<uint16_t, 7> out{};
+    const SyncRecords rec = sync_files::records_from(config::get());
+    sync_exec_parent_week(&pt, &rec, out.data());
+    for (auto& d : out) d = wire(d);
+    // Rules just turned off, their days not put back yet: the file still has them.
+    const rules_file::Rules r = rules_store::load();
+    const uint8_t low = r.valid ? rules_store::lowered(out.data()) : 0;
+    for (int d = 0; d < 7; d++)
+        if (low & (1u << d)) out[d] = r.nominal[d];
+    return out;
+}
+
 std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t set)
 {
     std::array<uint16_t, 7> out{};
@@ -166,6 +200,7 @@ Result write_days(const uint16_t days[7], uint8_t set, const std::string& source
     }
     klog::info("limits", "rules.json takes the days given by {} (set 0x{:x}, budget {} min)", source, (unsigned)set, r.week_budget_min);
     const Result rc = pt_flow::write_days(week.data(), source, detail);
+    if (R_SUCCEEDED(rc)) record_held(r, week, settled(r, set));
     // The console kept its limits: so does the week the parent set.
     if (R_FAILED(rc) && !rules_store::save(was, &error)) klog::error("limits", "rules.json not put back: {}", error);
     return rc;
@@ -181,9 +216,50 @@ Result clear_days(const std::string& source)
     if (R_FAILED(rc) || !r.valid || !r.active) return rc;
     week_budget_logic::take_days(r.nominal, none, week_budget_logic::EVERY_DAY);
     std::string error;
-    if (rules_store::save(r, &error)) return rc;
+    if (rules_store::save(r, &error)) {
+        std::array<uint16_t, 7> week;
+        week.fill(PT_DAY_NOLIMIT);
+        record_held(r, week, week_budget_logic::EVERY_DAY);
+        return rc;
+    }
     klog::error("limits", "limits removed, but rules.json was not saved: {}", error);
     return NXM_RC_NOT_SAVED;
+}
+
+bool take_order_days(OrderDays& o, uint16_t days[7], uint8_t set)
+{
+    o = {};
+    o.was = rules_store::load();
+    o.set = set;
+    if (!o.was.valid || !o.was.active) return true;   // no rule holds the console: as given
+    PtState pt;
+    pctl_play_timer_query(&pt);
+    const std::array<uint16_t, 7> week = held(pt, days, set);
+    o.now = o.was;
+    week_budget_logic::take_days(o.now.nominal, days, set);
+    std::string error;
+    if (!rules_store::save(o.now, &error)) {
+        klog::error("limits", "order's days refused: rules.json not saved ({})", error);
+        return false;
+    }
+    o.taken = true;
+    for (int d = 0; d < 7; d++)
+        if ((set & (1u << d)) && wire(week[d]) < wire(days[d])) days[d] = week[d];
+    std::copy(days, days + 7, o.held.begin());
+    klog::info("limits", "rules.json takes the days of an order (set 0x{:x}, budget {} min)", (unsigned)set, o.now.week_budget_min);
+    return true;
+}
+
+void order_days_done(const OrderDays& o, bool written)
+{
+    if (!o.taken) return;
+    if (written) {
+        record_held(o.now, o.held, o.set);
+        return;
+    }
+    // The console kept its limits: so does the week the parent set.
+    std::string error;
+    if (!rules_store::save(o.was, &error)) klog::error("limits", "rules.json not put back: {}", error);
 }
 
 std::string note(const PtState& pt)
@@ -208,19 +284,21 @@ void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done)
         ui::error("playguard/week_budget/save_err"_i18n, "rules.json was written by a newer version");
         return;
     }
-    // The week the parent set: rules.json's while it is on, else what the
-    // console holds now.
+    // The week the parent set: rules.json's while it is on, else the
+    // console's (without the console lock's zeros or today's extra time).
     const bool had = r.valid && r.active;
     aurore::Logger::info("week budget: set to {} min a week ({})", minutes, had ? "rules.json already on" : "rules.json created");
     if (!had) {
         r.valid = true;
-        for (int d = 0; d < 7; d++) r.nominal[d] = wire(pt.day_min[d]);
+        std::ranges::copy(parent_week(pt), r.nominal);
     }
     r.week_budget_min = minutes;
     r.week_first_day = ui::week_first();
     // Another rule (the pauses) keeps the file on when the budget goes.
     r.active = minutes > 0 || (r.breaks_interval_min > 0 && r.breaks_pause_min > 0);
-    const auto days = week_to_hold(pt, minutes, r.nominal);
+    auto days = week_to_hold(pt, minutes, r.nominal);
+    // Block all games stays on: the agent holds the week once it is lifted.
+    if (config::get().console_lock) std::copy(pt.day_min, pt.day_min + 7, days.begin());
     apply(pt, r, days, minutes > 0 ? "playguard/week_budget/apply"_i18n : "playguard/week_budget/remove"_i18n, done);
 }
 
@@ -259,7 +337,7 @@ SyncOutcome take_order(const SyncIntent& in, bool remote_timer_writes)
     uint16_t week[7] = {};
     const bool week_ok = pt.fw_supported && pt.valid;
     if (week_ok)
-        for (int d = 0; d < 7; d++) week[d] = wire(pt.day_min[d]);
+        std::ranges::copy(parent_week(pt), week);
     // Read again here: the agent may have rewritten the file since.
     const auto res = week_budget_logic::order(rules_store::load(), in.minutes, week, week_ok, ui::week_first());
     out.source = "remote_week_budget";

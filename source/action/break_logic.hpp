@@ -67,8 +67,9 @@ OrderResult apply_pause(Settings& s, int minutes);
 // rules.json with the pauses set to `s`: what to write, or why nothing is.
 // `text` is the file as read ("" when there is none), `week` the console's
 // limits (Sunday first, 1440 = none) when `week_ok`: a file that is not there
-// (or not readable) is started from it, as the nominal week, only when the
-// pauses are being turned on. Every other key stays as it was, a newer
+// (or not readable), or whose rules are off, is started from it, as the nominal
+// week, only when the pauses are being turned on. The rules stay on (`active`)
+// while the pauses or a weekly budget are. Every other key stays as it was, a newer
 // version's too; a newer schema is never written over.
 struct Write
 {
