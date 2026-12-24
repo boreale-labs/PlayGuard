@@ -114,6 +114,13 @@ bool applies(Setting s, const SyncConf& conf)
     return settings_rules::applies(s, facts);
 }
 
+bool discovery_from_ha(const SyncConf& conf)
+{
+    settings_rules::Facts facts;
+    settings_facts::link(facts, conf);
+    return settings_rules::discovery_from_ha(facts);
+}
+
 // What the kit's screen of the broker's settings asks of PlayGuard, once.
 void install_broker_hooks()
 {
@@ -284,9 +291,17 @@ Lines SyncActivity::advanced_lines()
         if (!device.empty()) ui::info(aurore::getStr("playguard/sync/id_body", device, std::format("{}/{}", this->conf.topic_prefix, device)));
     });
     Line discovery = settings_lines::toggle("sy_discovery", "home", "playguard/sync/discovery"_i18n, [this]() { return this->conf.ha_discovery; }, [this](bool on) {
-        SyncConf next = this->conf;
-        next.ha_discovery = on;
-        this->commit(next);
+        const auto write = [this, on]() {
+            SyncConf next = this->conf;
+            next.ha_discovery = on;
+            this->commit(next);
+        };
+        if (!discovery_from_ha(this->conf)) return write();
+        // Greyed: where it is chosen. Still possible here, for an integration
+        // that went without a word (Home Assistant installed again).
+        klog::info("sync", "discovery: Home Assistant's integration decides, change here offered");
+        this->refresh();   // the switch as saved, and grey again
+        ui::confirm("playguard/sync/discovery_from_ha"_i18n, "playguard/sync/discovery_anyway"_i18n, write);
     });
     discovery.help = "playguard/help/discovery";
     // The broker's own, the kit's; the prefix Home Assistant looks under only
@@ -378,6 +393,8 @@ void SyncActivity::refresh()
         this->refresh_status();
     }
     this->rows->refresh();
+    // Decided in Home Assistant: in sight, greyed (A says where).
+    if (aurore::DetailCell* cell = this->rows->cell("sy_discovery")) ui::show_writable(cell, !discovery_from_ha(this->conf));
 }
 
 void SyncActivity::refresh_status()

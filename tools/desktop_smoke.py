@@ -206,6 +206,7 @@ it is on by default) and the games
 document, describe the device as Nintendo's OLED model, show the link online
 in Connections › Home Assistant with the Home Assistant integration's QR
 codes, keep the integration's version once it says it (integration.json),
+grey the discovery it decides on (Advanced) and say where to change it,
 find its newer release (PLAYGUARD_SIM_HA_LATEST, its changelog) and show
 what changed, stop publishing the games once turned off (their document
 cleared, their entities removed), and leave "offline" behind at exit. It
@@ -2473,10 +2474,16 @@ if SYNC:
     go_to("Advanced")
     key("Return")
     pause(KEY_BEFORE)
-    shot("10_advanced")
+    shot("10_advanced")        # the integration is there: the discovery greyed
+    go_to("Create the device in Home Assistant (MQTT discovery)")
+    key("Return")
+    wait_for("who decides on the discovery", lambda: logged("discovery: Home Assistant's integration decides"), 10)
+    pause(KEY_BEFORE)
+    shot("11_discovery_from_ha")
+    key("Escape")
     # Journal: its own screen (not a dialog), the lines of the link's log. Its
     # times are the clock's, so the screen is not one of the references.
-    go_to("Log")
+    go_to("Log", "Up")
     key("Return")
     wait_for("the journal screen", lambda: logged("journal: "), 10)
     if logged("journal: 0 of 0 lines"):

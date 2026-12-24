@@ -48,6 +48,7 @@ struct Facts
     bool games_sent   = true;    // the games are published
     bool hardware_sent = true;   // the console's hardware is
     bool discovery    = true;    // the console introduces itself to Home Assistant
+    bool integration  = false;   // the integration is there (Home Assistant said its version)
     // The console's clock.
     bool internet_time = true;   // System Settings' "Synchronize clock via Internet"
 };
@@ -85,6 +86,10 @@ enum class Setting
 
 // Whether the setting has any effect, or is worth showing to be undone.
 bool applies(Setting s, const Facts& f);
+
+// Whether Home Assistant decides if the console introduces itself: the
+// integration turns it on or off after its own option, over what is chosen here.
+bool discovery_from_ha(const Facts& f);
 
 // A setting the Boréale agent carries out (the weekly limit, the pauses).
 enum class Agent

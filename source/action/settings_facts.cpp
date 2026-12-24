@@ -5,6 +5,7 @@
 
 #include "action/breaks_flow.hpp"
 #include "action/console_lock.hpp"
+#include "action/ha_update_flow.hpp"
 #include "action/pt_logic.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
@@ -47,6 +48,7 @@ void link(settings_rules::Facts& f, const SyncConf& conf)
     f.games_sent    = conf.publish_games;
     f.hardware_sent = conf.publish_hardware;
     f.discovery     = conf.ha_discovery;
+    f.integration   = !ha_update_flow::installed().empty();
 }
 
 void agent(settings_rules::Facts& f)

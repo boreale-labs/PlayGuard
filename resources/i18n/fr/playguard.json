@@ -1662,6 +1662,8 @@
         "ha_add_caption": "Identifiant de la console : {}",
         "ha_add_caption_none": "Si Home Assistant ne la propose pas",
         "discovery": "Créer l'appareil dans Home Assistant (découverte MQTT)",
+        "discovery_from_ha": "Home Assistant en décide : l'intégration l'active ou le désactive selon son option « Remplacer l'appareil Home Assistant d'origine de la console ». Changez-la là-bas, dans les réglages de l'intégration.",
+        "discovery_anyway": "Changer ici quand même",
         "report": "Publier les rapports de diagnostic demandés",
         "serial": "Publier le numéro de série (vers le broker seulement)",
         "published_data": "Données publiées",

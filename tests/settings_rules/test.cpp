@@ -99,6 +99,15 @@ void test_link_and_clock()
     CHECK(!with(Setting::PublishSerial, &Facts::hardware_sent, false));
     CHECK(!with(Setting::DiscoveryPrefix, &Facts::discovery, false));
     CHECK(!with(Setting::SetClock, &Facts::internet_time, false));
+
+    // The integration decides on the discovery, while the link reaches it.
+    Facts f;
+    CHECK(!settings_rules::discovery_from_ha(f));
+    f.integration = true;
+    CHECK(settings_rules::discovery_from_ha(f));
+    CHECK(settings_rules::applies(Setting::DiscoveryPrefix, f));
+    f.link = false;
+    CHECK(!settings_rules::discovery_from_ha(f));
 }
 
 void test_agent()
