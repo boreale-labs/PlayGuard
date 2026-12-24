@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 2a2b5242466d -->
+<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
 # Solução de problemas
 
 Como voltar a ter acesso a um console bloqueado, os problemas comuns, relatar um bug e o modo de desenvolvedor. Volte ao [README](../../README.md).
@@ -133,7 +133,7 @@ Tudo fica em `sd:/config/playguard/logs/`, em texto simples que um computador ab
   Os arquivos de falha capturados enquanto o PlayGuard roda terminam com as últimas 80 linhas registradas antes da falha.
 - `reports/`, `uploads/`, `play_timer/` — os relatórios salvos, os links dos relatórios enviados online, a gravação do temporizador.
 
-*Preferências › Registros* define quantos relatórios, arquivos de falha, logs de sessão e links são mantidos (cada pasta separadamente; o mais recente sempre fica).
+*Sobre › Ajuda e diagnóstico › Registros e relatórios* define quantos relatórios, arquivos de falha, logs de sessão e links são mantidos (cada pasta separadamente; o mais recente sempre fica).
 
 ## Modo de desenvolvedor (investigar um novo firmware)
 

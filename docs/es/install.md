@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 0aa309aae3cf -->
+<!-- translated from docs/install.md, sha256 59845afdd1f5 -->
 # Instalación
 
 Cómo instalar, actualizar y desinstalar PlayGuard, y qué escribe en la tarjeta SD. Una vez instalado: [guía de inicio](getting-started.md). Volver al [README](../../README.md).
@@ -9,7 +9,7 @@ Elige una opción:
 
 - **Homebrew App Store** / **App Store de sphaira** (el mismo catálogo) — Busca *PlayGuard* e instálalo. Las nuevas versiones se detectan automáticamente, tras una revisión: a menudo unos días después que en GitHub. PlayGuard sabe que se instaló desde ahí y recomienda actualizarlo desde la tienda.
 - **Manual** — Descarga `playguard.zip` de la [última versión](https://github.com/boreale-labs/PlayGuard/releases/latest) y extráelo en la **raíz** de la tarjeta SD. La aplicación queda en `sd:/switch/playguard/` y sus archivos en `sd:/config/playguard/`.
-- **sphaira › GitHub** — El zip de la versión ya contiene la entrada (`/config/sphaira/github/playguard.json`): tras una primera instalación, actualiza desde *GitHub* en sphaira. Si se instaló de otra forma (la Homebrew App Store no incluye la entrada), PlayGuard la escribe al iniciarse cuando sphaira está en la tarjeta SD, así que sphaira ofrece cada versión en cuanto está en GitHub; *Preferencias › Entrada en el menú GitHub de sphaira* (activada de forma predeterminada) lo desactiva y la elimina.
+- **sphaira › GitHub** — El zip de la versión ya contiene la entrada (`/config/sphaira/github/playguard.json`): tras una primera instalación, actualiza desde *GitHub* en sphaira. Si se instaló de otra forma (la Homebrew App Store no incluye la entrada), PlayGuard la escribe al iniciarse cuando sphaira está en la tarjeta SD, así que sphaira ofrece cada versión en cuanto está en GitHub; *Acerca de › Entrada en el menú GitHub de sphaira* (activada de forma predeterminada) lo desactiva y la elimina.
 
 El **sysmodule de recuperación** opcional se instala desde PlayGuard (*Boréale › Componentes*), o a mano desde su propia descarga (`playguard-rescue.zip`): extráelo también en la raíz de la tarjeta SD y reinicia la consola. Queda en `atmosphere/contents/4200000000505247/` y solo actúa cuando un archivo `RESCUE` se lo pide; consulta [¿Consola bloqueada?](troubleshooting.md#consola-bloqueada).
 
@@ -44,6 +44,6 @@ Todos están en `sd:/config/playguard/` (la aplicación en sí se queda en `sd:/
 - **`rescue_nonce`** — Un desafío aleatorio al que el sysmodule de recuperación responde en su informe, para que PlayGuard distinga un informe escrito por él de uno escrito a mano ([sysmodule/rescue/README.md](../../sysmodule/rescue/README.md), en inglés); uno nuevo en cada inicio
 - **`sync.conf`** — Solo una vez configurado el *Acceso remoto*: los ajustes propios del enlace (los del broker, contraseña incluida, están en `sd:/config/boreale/link.conf`, compartido con los demás homebrews de Boréale); ninguno de los dos aparece nunca en un informe ni en un envío en línea
 - **`sync/`** — Solo con el *Acceso remoto*: los perfiles guardados, para el agente opcional (`profiles.txt`); lo que lee y escribe para un sistema está en el `nand/<sistema>/sync/` de ese sistema (registros, nombres de los juegos, lo que ha cambiado, sus eventos). Una sysMMC y una emuMMC comparten `sync.conf`, pero son dos dispositivos en Home Assistant
-- **`logs/`** — `reports/`, los informes de diagnóstico guardados (nunca contienen el PIN ni el número de serie); `crashes/`, un archivo por cierre inesperado (lo que hizo que PlayGuard se detuviera); `uploads/`, un acceso directo de Internet (`.url`) por informe enviado en línea; `play_timer/`, los archivos del temporizador de las herramientas de desarrollador. Cuántos informes, archivos de cierres y enlaces se conservan: *Preferencias › Registros* (por número, antigüedad o tamaño; el más reciente siempre se queda)
+- **`logs/`** — `reports/`, los informes de diagnóstico guardados (nunca contienen el PIN ni el número de serie); `crashes/`, un archivo por cierre inesperado (lo que hizo que PlayGuard se detuviera); `uploads/`, un acceso directo de Internet (`.url`) por informe enviado en línea; `play_timer/`, los archivos del temporizador de las herramientas de desarrollador. Cuántos informes, archivos de cierres y enlaces se conservan: *Acerca de › Ayuda y diagnóstico › Registros e informes* (por número, antigüedad o tamaño; el más reciente siempre se queda)
 
 Más detalles en [packaging/README.md](../../packaging/README.md) (en inglés).

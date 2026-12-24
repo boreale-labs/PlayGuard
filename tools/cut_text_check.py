@@ -4,7 +4,7 @@ of the child screen is cut short ("…"), in the console's 15 languages, at the
 normal text size and the larger one.
 
 For each language and size, starts the desktop build (build-desktop/playguard)
-on the tabs, shows every tab of the rail and, from About, its Developer screen (top to bottom), then, from Today, Stop for today:
+on the tabs, shows Preferences' short screens and Help's Logs and reports, every tab of the rail and, from About, its Developer screen (top to bottom), then, from Today, Stop for today:
 its picker, the confirmation of the unlock it needs and the failure dialog
 of that unlock (PLAYGUARD_SIM_FAIL=unlock); then Show the child. It reads
 what PLAYGUARD_SIM_CUT_TEXT=1 gathered in the run folder's cut_text.txt
@@ -23,6 +23,7 @@ Usage: tools/cut_text_check.py <out-dir> [language ...]
 tests/cut_text/allowed.txt: one cut a line, "<language> <size> <screen> <text>"
 separated by tabs, "*" for any language or size; "#" starts a comment.
 """
+import glob
 import os
 import re
 import shutil
@@ -37,6 +38,8 @@ SIZES = ("normal", "large")
 HOME_LOOKS = ("mosaique", "horizon")   # the appearances with a main screen of their own
 CHOICE = "choice"          # as after an update, nothing set up: the look asked, then the first steps
 TABS = 10                # the rail: Today … About
+PREFS_LINES = 7          # Preferences' menu: Appearance … Sidebar
+TEXT_SIZE = 2            # the one of them that opens a list (from 0)
 TAB_WAIT_S = 1.3         # a tab drawn, then a sample (once a second)
 # The failure dialog's line in the log (ui::error), whatever the language:
 # the simulated service's refusal, as rc_text gives it.
@@ -133,6 +136,38 @@ def walk_tabs(lang, size, log):
     time.sleep(TAB_WAIT_S + 0.5)    # its entrance, then a sample
 
 
+def walk_prefs():
+    """Preferences' short screens (PREFS_LINES of its menu open one), then Help's
+    Logs and reports; from Today on the rail, and back to it."""
+    for _ in range(TABS - 2):
+        press("Down")
+    press("Right")
+    for line in range(PREFS_LINES):
+        if line != TEXT_SIZE:           # a list, not a screen
+            press("Return")
+            time.sleep(TAB_WAIT_S)
+            press("Escape")
+        press("Down")
+    press("Left")
+    press("Down")                       # About: Help, its last line but Developer and Credits
+    press("Right")
+    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
+    time.sleep(TAB_WAIT_S)              # a slow machine is still scrolling
+    for _ in range(3):
+        press("Up")
+    press("Return")
+    time.sleep(TAB_WAIT_S)
+    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 12, check=False)
+    time.sleep(TAB_WAIT_S)
+    press("Return")                     # its last line: Logs and reports
+    time.sleep(TAB_WAIT_S)
+    press("Escape")
+    press("Escape")
+    press("Left")
+    for _ in range(TABS - 1):
+        press("Up")
+
+
 def walk_shore():
     """The places of the "horizon" main screen, then its child screen."""
     press("r")                      # the week
@@ -163,7 +198,7 @@ def run(out, lang, size, look=None):
     data = os.path.join(base, "run", "playguard_data")
     os.makedirs(data)
     with open(os.path.join(data, "config.json"), "w") as f:
-        f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": 1, "dev_mode": true, '
+        f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": 99, "dev_mode": true, '
                 '"extra_auto_restore": false, "pin_pauses": false, "pin_ask_again": false%s}'
                 % (lang, size, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "%s"}}' % (look or "boreale") if look != CHOICE else ""))
     cuts = os.path.join(base, "run", "cut_text.txt")   # the app's working directory
@@ -207,6 +242,7 @@ def run(out, lang, size, look=None):
                 press("Escape")         # the look kept: the first steps
                 time.sleep(TAB_WAIT_S)
         else:
+            walk_prefs()
             walk_tabs(lang, size, log)
     finally:
         app.terminate()
@@ -214,6 +250,12 @@ def run(out, lang, size, look=None):
             app.wait(5)
         except subprocess.TimeoutExpired:
             app.kill()
+    if not look:                        # the journal, written whole once the app is closed
+        journal = "".join(open(path, encoding="utf-8", errors="replace").read()
+                          for path in glob.glob(os.path.join(data, "logs", "sessions", "*.txt")))
+        for screen in ("look", "language", "start", "controllers", "notices", "sidebar", "logs"):
+            if f"screen 'pf_screen_{screen}' opened" not in journal:
+                sys.exit(f"{lang} {size}: Preferences' screen '{screen}' was not opened (see {data}/logs)")
     found = []
     if os.path.exists(cuts):
         with open(cuts, encoding="utf-8") as f:

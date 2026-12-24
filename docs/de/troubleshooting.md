@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 2a2b5242466d -->
+<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
 # Fehlerbehebung
 
 Wieder Zugang zu einer gesperrten Konsole bekommen, die häufigen Probleme, einen Fehler melden, und der Entwicklermodus. Zurück zum [README](../../README.md).
@@ -133,7 +133,7 @@ Alles liegt in `sd:/config/playguard/logs/`, als einfacher Text, den ein Compute
   Die Absturzdateien, die erfasst werden, während PlayGuard läuft, enden mit den letzten 80 vor dem Absturz protokollierten Zeilen.
 - `reports/`, `uploads/`, `play_timer/` — die gespeicherten Berichte, die Links der online gesendeten Berichte, die Spielzeit-Aufzeichnung.
 
-*Optionen › Protokolle* legt fest, wie viele Berichte, Absturzdateien, Sitzungsprotokolle und Links aufbewahrt werden (jeder Ordner für sich; die neueste bleibt immer).
+*Info › Hilfe & Diagnose › Protokolle und Berichte* legt fest, wie viele Berichte, Absturzdateien, Sitzungsprotokolle und Links aufbewahrt werden (jeder Ordner für sich; die neueste bleibt immer).
 
 ## Entwicklermodus (eine neue Firmware untersuchen)
 

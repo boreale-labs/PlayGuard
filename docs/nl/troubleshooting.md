@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 2a2b5242466d -->
+<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
 # Problemen oplossen
 
 Weer toegang krijgen tot een vergrendelde console, de veelvoorkomende problemen, een bug melden, en de ontwikkelaarsmodus. Terug naar de [README](../../README.md).
@@ -133,7 +133,7 @@ Alles staat in `sd:/config/playguard/logs/`, als platte tekst die een computer k
   De crashbestanden die worden opgevangen terwijl PlayGuard draait, eindigen met de laatste 80 regels die vóór de crash zijn gelogd.
 - `reports/`, `uploads/`, `play_timer/` — de opgeslagen rapporten, de links van de online verstuurde rapporten, de opname van de speeltijdtimer.
 
-*Voorkeuren › Logboeken* stelt in hoeveel rapporten, crashbestanden, sessielogs en links er bewaard blijven (elke map apart; het nieuwste blijft altijd).
+*Info › Hulp en diagnose › Logboeken en rapporten* stelt in hoeveel rapporten, crashbestanden, sessielogs en links er bewaard blijven (elke map apart; het nieuwste blijft altijd).
 
 ## Ontwikkelaarsmodus (een nieuwe firmware onderzoeken)
 

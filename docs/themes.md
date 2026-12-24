@@ -51,7 +51,7 @@ has the exact days.
    `config/playguard/themes/` (make the folder if it is not there). In the
    simulator on a computer, the folder is `playguard_data/themes/`, next to
    the data PlayGuard keeps there.
-3. *Preferences › Palette* lists it under its `name`, after the palettes that
+3. *Preferences › Appearance › Palette* lists it under its `name`, after the palettes that
    come with PlayGuard. Choose it: every screen takes it at once.
 
 A file with a mistake PlayGuard cannot read past (a missing included file or
@@ -252,7 +252,7 @@ own: snow in winter and at Christmas, petals in spring, leaves in autumn,
 embers at Halloween, confetti for the New Year, hearts on Valentine's Day,
 gold sparkles for the Lunar New Year (`particles = none` in a file built on
 one takes them away). **Particles move only when the look may move**: with
-*Preferences › Visual effects* at *Reduced motion*, or at *Automatic* with the
+*Preferences › Appearance › Visual effects* at *Reduced motion*, or at *Automatic* with the
 console in hand, there are none at all, only the palette. After a minute
 without a button pressed they fade out and stop, until the next press.
 
@@ -265,7 +265,7 @@ drifting behind the screens, and a preview for the palette list. To install
 it, copy the whole `dusk` folder into `config/playguard/themes/` (on a
 computer, `playguard_data/themes/`), so that the file is
 `config/playguard/themes/dusk/theme.theme`, then choose *Dusk* in
-*Preferences › Palette*. Its pictures are drawn by
+*Preferences › Appearance › Palette*. Its pictures are drawn by
 [`tools/make_example_theme.py`](../tools/make_example_theme.py), and weigh
 about 100 KB together.
 

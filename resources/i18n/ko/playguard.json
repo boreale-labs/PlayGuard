@@ -142,6 +142,7 @@
         "moved_forwarders": "포워더는 이제 {}에 있습니다.",
         "moved_updates": "업데이트 설정은 이제 {}에 있습니다.",
         "moved_boreale": "원격 접속, 선택 모듈, Boréale Homebrews는 이제 {}에 있습니다.",
+        "moved_logs": "로그 및 보고서는 이제 {}에 있습니다.",
         "moved_dismiss": "확인, 숨기기",
         "bonus_row": "다른 날…",
         "bonus_planned_row": "{}: {} 예정 (취소…)",
@@ -748,13 +749,6 @@
         "backup_keep_all": "전체",
         "backup_keep_n": "최근 {}개",
         "backup_count": "SD 카드에 {}개",
-        "logs_keep": "보관할 보고서",
-        "logs_keep_all": "전체",
-        "logs_keep_n": "최근 {}개",
-        "logs_keep_days": "보고서 삭제 기간",
-        "logs_days_never": "삭제 안 함",
-        "logs_days_n": "{}일",
-        "logs_keep_mb": "보고서 공간",
         "start_tab": "시작 탭",
         "advanced": "플레이 타이머 고급 작업 표시",
         "section_console": "본체",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "한 주의 시작 요일",
         "start_child": "자녀 화면에서 시작",
+        "start_child_short": "자녀 화면",
         "section_tabs": "사이드바 탭",
-        "tabs_note": "오늘과 환경설정은 항상 표시됩니다. 숨긴 탭도 설정은 유지되며, 알림으로 열면 다음 시작 때까지 표시됩니다.",
-        "section_notices": "알림",
         "notices_system": "Atmosphère, hekate, 펌웨어 새 버전",
         "notices_summary": "이번 주 플레이 시간",
-        "notices_reminders": "알림: 백업, 본체의 두 번째 시스템, 소프트웨어 차단",
-        "section_logs": "로그"
+        "notices_reminders": "알림: 백업, 본체의 두 번째 시스템, 소프트웨어 차단"
     },
     "backup": {
         "saved": "설정을 백업했습니다: {}",
@@ -2297,15 +2289,15 @@
             "what": "연속으로 여러 번 거부되면 보호된 홈브류가 한동안 PIN을 묻지 않습니다. 여러 번 시도해 알아내지 못하게 하기 위해서입니다.",
             "practice": "PIN 화면을 닫는 것도 거부로 셉니다. 어떤 홈브류가 일시 정지되었는지 알림에 표시되며, PIN으로 해제할 수 있습니다."
         },
-        "reports": {
-            "what": "{}의 진단 보고서, 충돌 파일, 세션 로그, 온라인으로 보낸 보고서의 링크에 각각 따로, 시작할 때와 제한을 바꿀 때 적용됩니다. 가장 최근 것은 항상 남습니다."
-        },
         "settings_backup": {
             "what": "제한 레벨, 사용자 설정, VR 모드, 하루 플레이 시간 제한을 SD 카드에 저장합니다. PIN은 저장하지 않습니다. 폴더: {}"
         },
         "start_child": {
             "what": "PlayGuard가 자녀 화면에서 열립니다. 오늘 남은 시간만 보이고 바꿀 수 있는 것은 없습니다.",
             "practice": "PIN을 입력하면 A로 부모 화면이 열립니다. 시작할 때의 확인은 들어올 때까지 기다립니다."
+        },
+        "tabs": {
+            "what": "오늘과 환경설정은 항상 표시됩니다. 숨긴 탭도 설정은 유지되며, 알림으로 열면 다음 시작 때까지 표시됩니다."
         },
         "time_up": {
             "what": "하루 제한이나 취침 시간이 되었을 때 본체가 하는 동작입니다.",

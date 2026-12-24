@@ -17,7 +17,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `PLAYGUARD_SIM_TAB_RACE=1` | A read of the play data ending as each tab opens, the tab it replaces not freed yet (the smoke test's `alarm` scenario): the header's pill must still be the new tab's |
 | `PLAYGUARD_SIM_NO_DAILY=1` | *Check for updates every day* off unless the settings file says otherwise (it is on by default): the smoke scenarios keep the update checks to the ones they ask for |
 | `PLAYGUARD_SIM_AMS_GIT=1a2b3c4d` | Not the console: the revision of the running Atmosphère build, as the kit reads it (the restart notice and the report compare it with the one on the card); none by default |
-| `PLAYGUARD_SIM_BATTERY_LOW=1` | Not the console: the controllers' battery is low, so the HOME light (Preferences › Controller light) holds back from lighting up |
+| `PLAYGUARD_SIM_BATTERY_LOW=1` | Not the console: the controllers' battery is low, so the HOME light (Preferences › Controllers and sleep) holds back from lighting up |
 | `PLAYGUARD_SIM_KAIHEN=1` | Not the console: a Switch 2 under kaiHEN, no Atmosphère (the kit's platform detection) |
 | `PLAYGUARD_SIM_KEEP_AWAKE_FAIL=1` | Not the console: the system refuses to turn the automatic sleep off (a system older than 5.0.0), to see the journal say so once |
 | `PLAYGUARD_SIM_HOME_BLOCK_FAIL=1` | Not the console: the system refuses to block the HOME button during a critical write (applet mode, a system that is too old), to see the journal say so once while the exit is still held back |

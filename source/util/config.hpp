@@ -39,7 +39,7 @@ struct Config : kit_settings::Settings
     bool dev_mode = false;             // developer tools (7 presses on About > Version)
     bool pt_log = false;               // Developer › record the play timer (action/pt_log_flow)
     std::string start_tab = "dashboard";   // tab shown at start-up (main.xml order: START_TABS)
-    std::vector<std::string> hidden_tabs;   // sidebar tabs the parent hid (Preferences › Tabs in the sidebar): ids of HIDEABLE_TABS
+    std::vector<std::string> hidden_tabs;   // sidebar tabs the parent hid (Preferences › Sidebar): ids of HIDEABLE_TABS
     std::vector<int> extra_amounts = { 15, 30, 60 };   // "Extra time today" choices, minutes
     // Preferences › The week starts on: 0 Sunday to 6 Saturday, or -1 until
     // chosen (the day CLDR gives the language: util/week_start). Not in the
@@ -150,7 +150,7 @@ struct Config : kit_settings::Settings
 constexpr int    SCHEMA             = 1;    // "schema" in config.json
 // The layout of the tabs: rises when settings move to another tab, so that
 // Today tells those who knew the previous one (config::Config::screens_seen).
-constexpr int    SCREENS_LAYOUT     = 1;
+constexpr int    SCREENS_LAYOUT     = 2;   // 1: 1.4.0; 2: the logs in Help
 // The languages PlayGuard is translated into, after "system" (the console's
 // own): Aurore's Cadran's (ui::LANGUAGES), each with
 // resources/i18n/<code>/playguard.json here. tools/check_resources.py checks
@@ -173,7 +173,7 @@ constexpr const char* HIDEABLE_TABS[] = { "play_timer", "activity", "restriction
 // What extra_amounts may be (the Play timer tab's picker offers these sets).
 constexpr int EXTRA_SETS[][3] = { { 15, 30, 60 }, { 10, 20, 30 }, { 30, 60, 90 }, { 5, 10, 15 } };
 constexpr int BACKUP_KEEP[]   = { 0, 5, 10, 20 };
-// What About › Help & diagnostics offers for the reports and crash files kept.
+// What Logs and reports (boreale-kit) offers for the reports and crash files kept.
 constexpr int LOGS_KEEP[]      = { 0, 5, 10, 20, 50 };
 constexpr int LOGS_KEEP_DAYS[] = { 0, 7, 30, 90, 365 };
 constexpr int LOGS_KEEP_MB[]   = { 0, 1, 5, 20 };

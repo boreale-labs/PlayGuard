@@ -78,7 +78,7 @@ Una console senza Internet: quando nessun server risponde, PlayGuard propone inv
 | Limitare l'intera settimana | *Tempo di gioco › Limite settimanale ›* ([dettagli](features.md#limite-settimanale)). |
 | Impostare Sogni d'oro, o uno per ogni giorno | *Tempo di gioco › Sogni d'oro* (Ⓨ *Per giorno* per i giorni feriali, il weekend o un solo giorno). |
 | Proteggere un homebrew nel menu HOME | *Sicurezza › Forwarder ›* ([dettagli](features.md#forwarder)). |
-| Consultare il registro | *Preferenze › Apri il registro dell'app* (il livello registrato si imposta sotto). |
+| Consultare il registro | *Informazioni › Aiuto e diagnostica › Registri e rapporti › Apri il registro dell'app* (il livello registrato si imposta sotto). |
 | Annullare una modifica | **ZR** *Annulla* subito dopo, o *Cronologia › Modifiche fatte da PlayGuard* in qualsiasi momento. |
 | Conservare una copia delle impostazioni | *Cronologia › Esegui il backup delle impostazioni* (mai il PIN). |
 | Sapere cosa richiede la tua attenzione | La campanella (Ⓨ): ciò che va fatto in ambra, ciò che è bene sapere con una "i". |

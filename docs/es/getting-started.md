@@ -78,7 +78,7 @@ Una consola sin Internet: cuando ningún servidor responde, PlayGuard ofrece aju
 | Poner un tope a toda la semana | *Tiempo de juego › Límite semanal ›* ([detalles](features.md#límite-semanal)). |
 | Poner una hora de dormir, o una por día | *Tiempo de juego › Alarma de hora de dormir* (Ⓨ *Por día* para entre semana, el fin de semana o un día). |
 | Proteger un homebrew del menú HOME | *Seguridad › Forwarders ›* ([detalles](features.md#forwarders)). |
-| Consultar el registro | *Preferencias › Abrir el registro de la app* (el nivel registrado se elige debajo). |
+| Consultar el registro | *Acerca de › Ayuda y diagnóstico › Registros e informes › Abrir el registro de la app* (el nivel registrado se elige debajo). |
 | Deshacer un cambio | **ZR** *Deshacer* justo después, o *Historial › Cambios hechos con PlayGuard* en cualquier momento. |
 | Guardar una copia de los ajustes | *Historial › Hacer una copia de los ajustes* (nunca el PIN). |
 | Saber qué requiere tu atención | La campana (Ⓨ): lo que hay que hacer en ámbar, lo que conviene saber con una «i». |

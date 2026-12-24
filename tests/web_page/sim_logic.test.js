@@ -76,7 +76,7 @@ test('the variables and config.json PlayGuard starts with', () => {
   const { env, config } = L.startEnvironment(values, known, 'fr', 'light');
   // The page's language and theme, not the URL's: the page already chose.
   // The look the page opens in, where the URL names none.
-  assert.deepEqual(config, { language: 'fr', theme: 'light', screens_seen: 1, start_tab: 'console', look_extra: look('horizon') });
+  assert.deepEqual(config, { language: 'fr', theme: 'light', screens_seen: 99, start_tab: 'console', look_extra: look('horizon') });
   assert.equal(env.PLAYGUARD_SIM_UNLOCKED, '1');
   assert.equal(env.PLAYGUARD_SIM_RESTRICTED, undefined);
   assert.equal(env.PLAYGUARD_SIM_FW, '20.5.0');

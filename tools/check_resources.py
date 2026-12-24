@@ -629,6 +629,8 @@ for text in code_text.values():
     all_ids |= set(re.findall(r'setId\("([^"]+)"\)', text)) | set(re.findall(r'\bid="([^"]+)"', text))
     # A tab's own helpers that make a line and give it its id: detail(column, "pf_rail", ...), toggle(column, "pf_intro", ...).
     all_ids |= set(re.findall(r'\b(?:detail|toggle|notice_toggle|tab_toggle)\(\w+, "([^"]+)"', text))
+    # A short screen's lines, said as data (boreale-kit's util/settings_lines): their id comes first.
+    all_ids |= set(re.findall(r'\b(?:settings_lines::(?:value|toggle|opens)|notice_line)\("([^"]+)"', text))
 for path in sorted(set(glob.glob(f"{ROOT}/source/tab/*.cpp")) | set(glob.glob(f"{ROOT}/source/**/cadran_*.cpp", recursive=True))):
     for i in sorted(set(re.findall(r'"([a-z]+_[a-z0-9_]+)"', read(path)))):
         if i.split("_")[0] in id_prefixes and i not in all_ids:

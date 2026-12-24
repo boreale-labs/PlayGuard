@@ -83,18 +83,18 @@ unlocked: "Turn back on" first on Today, the header's pill saying so. The
 "hiddentabs" one starts with Activity, History and Boréale hidden (Start on:
 History, so Today opens): the sidebar without them and without the separator
 of Console's group left empty, the arrows skipping them, then Preferences ›
-Tabs in the sidebar. The
+Sidebar. The
 "help" one opens the help of a setting on Play timer: the "?" after its
 name, the popup from ZL and from a touch on the mark (the line not pressed),
 closed by OK, B and ZL. The
 "mosaic" one wears the Mosaic appearance: the main screen in tiles, the keys
 and a touch opening tabs on screens of their own and B coming back to the
-tile left, a tab hidden in Preferences losing its place, then Boréale chosen
+tile left, no Sidebar in Preferences (the tiles have none), then Boréale chosen
 again: the sidebar, on the line it was chosen from. The
 "horizon" one wears the Horizon appearance: Today on the shore, an amount of
 extra time previewed on its line, the places beside it with L and R, B coming
-back to Today, every tab in the sheet of +, one hidden in Preferences losing
-its place, then Boréale chosen again. The
+back to Today, every tab in the sheet of +, one hidden in the sidebar
+included, then Boréale chosen again: the sidebar, without it. The
 "firstlook" one is a new install, nothing chosen and no PIN: the look asked
 first, then the first steps, then the three looks changed for one another in
 Preferences, each with its palette. The "upgrade140" one starts on the
@@ -860,10 +860,10 @@ if HIDDENTABS:
     json.dump({"schema": 1, "hidden_tabs": ["activity", "history", "boreale"], "start_tab": "history"}, open(config_file, "w"))
 if MOSAIC:
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
-    json.dump({"schema": 1, "look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}}, open(config_file, "w"))
-if HORIZON:
+    json.dump({"schema": 1, "hidden_tabs": ["activity"], "look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}}, open(config_file, "w"))
+if HORIZON:   # as the tiles, with a tab hidden in the sidebar, which neither look has
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
-    json.dump({"schema": 1, "look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, open(config_file, "w"))
+    json.dump({"schema": 1, "hidden_tabs": ["activity"], "look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, open(config_file, "w"))
 if FIRSTLOOK:
     env.setdefault("PLAYGUARD_SIM_NOT_SET_UP", "1")
     if os.path.exists(config_file):
@@ -1300,7 +1300,7 @@ elif os.path.exists(config_file):
     try:
         seeded = json.load(open(config_file))
         if isinstance(seeded, dict) and "screens_seen" not in seeded and not UPGRADE140:
-            seeded["screens_seen"] = 1
+            seeded["screens_seen"] = 99   # whatever the layout: no "Settings have moved" card
             json.dump(seeded, open(config_file, "w"))
     except ValueError:
         pass   # a damaged file on purpose: left as it is
@@ -1310,7 +1310,7 @@ elif os.path.exists(config_file):
 if not FIRSTLOOK and not UPGRADE140:
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     try:
-        seeded = json.load(open(config_file)) if os.path.exists(config_file) else {"schema": 1, "screens_seen": 1}
+        seeded = json.load(open(config_file)) if os.path.exists(config_file) else {"schema": 1, "screens_seen": 99}
         if isinstance(seeded, dict):
             json.dump(with_look(seeded), open(config_file, "w"))
     except ValueError:
@@ -1450,6 +1450,12 @@ def focused():
     return last.replace("\u00a0", " ") if last is not None else None
 
 
+def focus_moves():
+    """How many times the focus moved so far."""
+    log.flush()
+    return sum("focus: " in l for l in open(os.path.join(OUT, "app.log"), errors="replace"))
+
+
 def go_to(label, direction="Down", most=25):
     """Presses `direction` until the line `label` has the focus (its words, in
     English), `most` times at most: a list or a sheet whose lines move keeps
@@ -1461,6 +1467,20 @@ def go_to(label, direction="Down", most=25):
         key(direction)
     if focused() != label:
         fail(f"no line {label!r} reached with {direction} (the focus on {focused()!r})")
+
+
+def open_prefs(line, tapped=False):
+    """From Preferences' menu, opens the short screen of `line` (its words, in
+    English): the focus on its first line. `tapped`: the menu was opened with
+    a touch."""
+    go_to(line)
+    if tapped:                 # after a touch, the first button only shows the focus again
+        key("Up")
+        go_to(line)
+    moves = focus_moves()
+    key("Return")
+    wait_until(f"Preferences' screen {line!r}", lambda: focus_moves() > moves)
+    time.sleep(0.6)            # its entrance over
 
 
 def tap(x, y):
@@ -3149,8 +3169,8 @@ if MOVED:
         seen = json.load(open(config_file)).get("screens_seen")
     except (OSError, ValueError) as e:
         fail(f"no config.json written: {e}")
-    if seen != 1:
-        fail(f"screens_seen is {seen!r} after the card was dismissed, not 1")
+    if seen != 2:              # config::SCREENS_LAYOUT
+        fail(f"screens_seen is {seen!r} after the card was dismissed, not 2")
     finish()
 if OUTSIDE:
     def log_text():
@@ -3304,14 +3324,47 @@ if CADRAN:
     # Preferences › Text size: its three choices.
     key("Left", 3)
     key("Down", steps("restrictions", "preferences"))
-    key("Right")               # Language, the first tile
-    key("Right", 3)            # Text size, after Theme and Palette
-    key("Return")
-    shot("17_text_size")
+    key("Right")               # Appearance, the first line
+    shot("17_preferences")
+    open_prefs("Language and calendar")
+    shot("17h_language")
     key("Escape")
-    # Preferences › Logs: the level recorded, then this run's journal as a
-    # terminal (its lines are the clock's, so it is not a reference).
-    go_to("Level recorded", most=40)
+    go_to("Text size")
+    key("Return")
+    shot("17_text_size")       # its four choices
+    key("Escape")
+    # At start-up › Start on: the tabs as a grid of tiles; down keeps the
+    # column. The child screen first, the tab is not asked, and is back after.
+    open_prefs("At start-up")
+    shot("17e_start_up")
+    go_to("Start on the child screen", "Up")
+    key("Return")
+    shot("17i_start_on_child")
+    key("Return")
+    go_to("Start on")
+    key("Return")
+    key("Down")                # PIN, under Today
+    key("Right", 2)            # Preferences
+    shot("17_start_on")
+    key("Escape", 2)
+    open_prefs("Controllers and sleep")
+    shot("17f_controllers")
+    key("Escape")
+    open_prefs("Notifications")
+    shot("17g_notifications")
+    key("Escape")
+    key("Left")                # the sidebar
+    # About › Help › Logs and reports: the level recorded, then this run's
+    # journal as a terminal (its lines are the clock's, so it is not a
+    # reference).
+    key("Down", steps("preferences", "about"))
+    key("Right")
+    go_to("Help & diagnostics", most=40)
+    key("Return")
+    time.sleep(0.6)
+    open_prefs("Logs and reports")
+    shot("17j_logs")
+    go_to("Level recorded")
     key("Return")
     shot("17a_log_level")      # Error, Warning, Info (Debug and Verbose only in developer mode)
     key("Escape")
@@ -3328,16 +3381,9 @@ if CADRAN:
     key("Up", 3)
     time.sleep(0.5)
     shot("17d_journal_up")
-    key("Escape")
-    # Start on: the tabs as a grid of tiles; down keeps the column. Its line
-    # sits above the intro's, below the shared look's.
-    go_to("Start on", "Up", most=40)
-    key("Return")
-    key("Down")                # PIN, under Today
-    key("Right", 2)            # Preferences
-    shot("17_start_on")
-    key("Escape")
+    key("Escape", 3)           # the logs, Help, About
     key("Left")                # the sidebar
+    key("Up", steps("preferences", "about"))
 
     # Console › Network clock: both clocks large.
     key("Left", 3)
@@ -3377,8 +3423,9 @@ if CADRAN:
     # the line it was on, no restart.
     key("Left")
     key("Down", steps("activity", "preferences"))
-    key("Right")               # Language, the first tile
-    key("Right")               # Theme
+    key("Right")               # Appearance, the first line
+    open_prefs("Appearance")
+    go_to("Theme")
     key("Return")
     key("Up")                  # Light, above Dark
     key("Return")
@@ -3387,7 +3434,7 @@ if CADRAN:
     # Preferences › Palette, applied at once too: the presets listed, then
     # Amethyst (it styles both variants: still light), then PlayGuard's own
     # colours again.
-    key("Right")               # Palette, after Theme
+    go_to("Palette", "Up", most=6)
     key("Return")
     time.sleep(1)
     shot("21a_palettes")       # Default, then Aurore's presets
@@ -3406,29 +3453,30 @@ if CADRAN:
     shot("21c_landscape_light")
     if json.load(open(config_file)).get("theme_file") != "@res/themes/landscape/theme.theme":
         fail("the palette was not set to Landscape")
-    go_to("Theme", "Left", most=4)
+    go_to("Theme", "Down", most=4)
     key("Return")
     key("Down")                # Dark, under Light
     key("Return")
     time.sleep(1)
     shot("21d_landscape_dark")
-    key("Right")
+    go_to("Palette", "Up", most=4)
     key("Return")
     time.sleep(1)
     shot("21e_landscape_picker")
     key("Escape")
-    go_to("Theme", "Left", most=4)
+    go_to("Theme", "Down", most=4)
     key("Return")
     key("Up")                  # Light again
     key("Return")
     time.sleep(1)
-    key("Right")
+    go_to("Palette", "Up", most=4)
     key("Return")
     go_to("Default", "Up")
     key("Return")
     time.sleep(1)
-    go_to("Language", "Left", most=4)
-    key("Return")
+    key("Escape")
+    open_prefs("Language and calendar")
+    key("Return")              # Language
     go_to("Français (France)")
     key("Return")
     time.sleep(1)
@@ -3472,7 +3520,8 @@ if HIDDENTABS:
     key("Down", 3)             # Security, Console, Preferences
     key("Right")
     shot("03_preferences")
-    go_to("History")           # past the app's lines, in Tabs in the sidebar
+    open_prefs("Sidebar")
+    go_to("History")
     shot("04_tabs_section")
     key("Return")              # History shown again: it joins the sidebar at once
     shot("05_history_shown")
@@ -3505,12 +3554,10 @@ if MOSAIC:
     shot("06_restrictions")
     key("Escape")
     tap(950, 520)              # Preferences
-    go_to("History")           # in Tabs in the sidebar, past the app's lines
-    key("Return")              # hidden
-    key("Escape")
-    shot("07_history_hidden")  # no shortcut to it, the focus on Preferences
-    key("Return")
-    go_to("Appearance")
+    time.sleep(1)
+    shot("07_preferences")     # no Sidebar: the tiles have none
+    open_prefs("Appearance", tapped=True)
+    go_to("Appearance", "Up")
     key("Return")
     key("Up")                  # its choices: Boréale above Mosaic
     key("Return")
@@ -3565,14 +3612,11 @@ if HORIZON:
     shot("15_all_tabs")
     key("Down", 8)             # Preferences
     key("Return")
-    go_to("Activity")          # in Tabs in the sidebar, past the app's lines
-    key("Return")              # hidden
-    key("Escape")
-    shot("16_activity_hidden") # its place gone
-    key("p")
-    key("Down", 7)             # Preferences, a line less above it
-    key("Return")
-    go_to("Palette", "Right", most=4)
+    time.sleep(1)
+    shot("16_preferences")     # no Sidebar: the shore has none
+    open_prefs("Appearance")
+    shot("16b_appearance")
+    go_to("Palette", most=6)
     key("Return")
     time.sleep(1)
     shot("17_palettes")        # no Landscape: the shore has its own picture
@@ -3582,18 +3626,20 @@ if HORIZON:
     chosen = json.load(open(config_file)).get("theme_file") or ""
     if not chosen.startswith("builtin:"):
         fail(f"the palette under Default is {chosen!r}, not one of Aurore's")
-    key("Escape")
+    key("Escape", 2)
     shot("17b_palette")        # its colours, the same shore
     key("p")
-    key("Down", 7)
+    key("Down", 8)
     key("Return")
-    go_to("Appearance")
+    time.sleep(1)
+    open_prefs("Appearance")
+    go_to("Appearance", "Up")
     key("Return")
     key("Up", 2)               # its choices: Boréale above Mosaic and Horizon
     key("Return")
     time.sleep(1)              # every screen made again
     shot("18_sidebar")
-    for needle in ("horizon: 3 places, 'today' first", "place 'activity'", "place 'play_timer'", "-> [210 120 120 120 120 120 180]", "week: written", "horizon: 2 places, 'today' first"):
+    for needle in ("horizon: 3 places, 'today' first", "all the tabs: 10 in the sheet", "place 'activity'", "place 'play_timer'", "-> [210 120 120 120 120 120 180]", "week: written"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
     finish()
@@ -3671,8 +3717,10 @@ if FIRSTLOOK:
     time.sleep(1)
     shot("04_mosaic_home")
     tap(950, 520)              # Preferences
+    time.sleep(1)
+    open_prefs("Appearance", tapped=True)
     def wear(name, steps, look, palette):
-        go_to("Appearance")
+        go_to("Appearance", "Up")   # the short screen is back after a change, on this line
         key("Return")
         key("Up" if steps < 0 else "Down", abs(steps))
         key("Return")

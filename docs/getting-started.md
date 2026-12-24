@@ -77,7 +77,7 @@ A console without Internet: when no server answers, PlayGuard offers to set the 
 | Cap the whole week | *Play timer › Weekly limit ›* ([details](features.md#weekly-limit)). |
 | Set a bedtime, or one per day | *Play timer › Bedtime alarm* (Ⓨ *By day* for weekdays, the weekend or one day). |
 | Protect a homebrew on the HOME menu | *Security › Forwarders ›* ([details](features.md#forwarders)). |
-| Look at the journal | *Preferences › Open the app's journal* (the level recorded is set below it). |
+| Look at the journal | *About › Help & diagnostics › Logs and reports › Open the app's journal* (the level recorded is set below it). |
 | Undo a change | **ZR** *Undo* right after it, or *History › Changes made with PlayGuard* any time. |
 | Keep a copy of the settings | *History › Back up the settings* (never the PIN). |
 | Know what needs you | The bell (Ⓨ): what to do in amber, what to know with an "i". |

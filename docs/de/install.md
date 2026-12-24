@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 0aa309aae3cf -->
+<!-- translated from docs/install.md, sha256 59845afdd1f5 -->
 # Installation
 
 Wie Sie PlayGuard installieren, aktualisieren und entfernen, und was es auf die SD-Karte schreibt. Nach der Installation: [Einstieg](getting-started.md). Zurück zum [README](../../README.md).
@@ -9,7 +9,7 @@ Wählen Sie eine Möglichkeit:
 
 - **Homebrew App Store** / **App Store von sphaira** (derselbe Katalog) — Suchen Sie nach *PlayGuard* und installieren Sie es. Neue Versionen werden automatisch übernommen, nach einer Prüfung: oft ein paar Tage nach GitHub. PlayGuard weiß, dass es von dort installiert wurde, und empfiehlt, über den Store zu aktualisieren.
 - **Manuell** — Laden Sie `playguard.zip` aus der [neuesten Version](https://github.com/boreale-labs/PlayGuard/releases/latest) herunter und entpacken Sie es ins **Hauptverzeichnis** der SD-Karte. Die App landet in `sd:/switch/playguard/`, ihre Dateien in `sd:/config/playguard/`.
-- **sphaira › GitHub** — Das Zip der Version enthält den Eintrag bereits (`/config/sphaira/github/playguard.json`): Nach einer ersten Installation aktualisieren Sie in sphaira über *GitHub*. Auf andere Weise installiert (der Homebrew App Store lässt den Eintrag weg), schreibt PlayGuard ihn beim Start, wenn sphaira auf der SD-Karte ist, sodass sphaira jede Version anbietet, sobald sie auf GitHub ist; *Optionen › Eintrag im GitHub-Menü von sphaira* (standardmäßig an) schaltet das aus und entfernt ihn.
+- **sphaira › GitHub** — Das Zip der Version enthält den Eintrag bereits (`/config/sphaira/github/playguard.json`): Nach einer ersten Installation aktualisieren Sie in sphaira über *GitHub*. Auf andere Weise installiert (der Homebrew App Store lässt den Eintrag weg), schreibt PlayGuard ihn beim Start, wenn sphaira auf der SD-Karte ist, sodass sphaira jede Version anbietet, sobald sie auf GitHub ist; *Info › Eintrag im GitHub-Menü von sphaira* (standardmäßig an) schaltet das aus und entfernt ihn.
 
 Das optionale **Wiederherstellungs-Sysmodul** wird in PlayGuard installiert (*Boréale › Komponenten*) oder von Hand aus seinem eigenen Download (`playguard-rescue.zip`): Entpacken Sie es ebenfalls ins Hauptverzeichnis der SD-Karte und starten Sie dann die Konsole neu. Es landet in `atmosphere/contents/4200000000505247/` und wirkt nur, wenn eine Datei `RESCUE` es verlangt — siehe [Ausgesperrt?](troubleshooting.md#ausgesperrt).
 
@@ -44,6 +44,6 @@ Alle in `sd:/config/playguard/` (die App selbst bleibt in `sd:/switch/playguard/
 - **`rescue_nonce`** — Eine zufällige Aufgabe, die das Wiederherstellungs-Sysmodul in seinem Bericht beantwortet, damit PlayGuard einen Bericht, den es geschrieben hat, von einem von Hand geschriebenen unterscheiden kann ([sysmodule/rescue/README.md](../../sysmodule/rescue/README.md), auf Englisch); bei jedem Start eine neue
 - **`sync.conf`** — Nur, wenn *Fernzugriff* eingerichtet wurde: die eigenen Einstellungen der Verbindung (die des Brokers, Passwort eingeschlossen, stehen in `sd:/config/boreale/link.conf`, gemeinsam mit den anderen Boréale-Homebrews); keine von beiden ist je in einem Bericht oder einem Upload
 - **`sync/`** — Nur mit *Fernzugriff*: die gespeicherten Profile für den optionalen Agenten (`profiles.txt`); was er für ein System liest und schreibt, liegt in `nand/<system>/sync/` dieses Systems (Datensätze, Spielnamen, was er geändert hat, seine Ereignisse). Eine sysMMC und eine emuMMC teilen sich `sync.conf`, sind in Home Assistant aber zwei Geräte
-- **`logs/`** — `reports/` die gespeicherten Diagnoseberichte (enthalten nie die Geheimzahl oder die Seriennummer); `crashes/` eine Datei pro Absturz (was PlayGuard zum Anhalten gebracht hat); `uploads/` eine Internetverknüpfung (`.url`) pro online gesendetem Bericht; `play_timer/` die Spielzeit-Dateien der Entwicklerwerkzeuge. Wie viele Berichte, Absturzdateien und Links aufbewahrt werden: *Optionen › Protokolle* (nach Anzahl, Alter oder Größe; die neueste bleibt immer)
+- **`logs/`** — `reports/` die gespeicherten Diagnoseberichte (enthalten nie die Geheimzahl oder die Seriennummer); `crashes/` eine Datei pro Absturz (was PlayGuard zum Anhalten gebracht hat); `uploads/` eine Internetverknüpfung (`.url`) pro online gesendetem Bericht; `play_timer/` die Spielzeit-Dateien der Entwicklerwerkzeuge. Wie viele Berichte, Absturzdateien und Links aufbewahrt werden: *Info › Hilfe & Diagnose › Protokolle und Berichte* (nach Anzahl, Alter oder Größe; die neueste bleibt immer)
 
 Mehr in [packaging/README.md](../../packaging/README.md) (auf Englisch).

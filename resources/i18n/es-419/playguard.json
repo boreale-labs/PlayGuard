@@ -142,6 +142,7 @@
         "moved_forwarders": "Los forwarders ahora están en {}.",
         "moved_updates": "Los ajustes de actualización ahora están en {}.",
         "moved_boreale": "El acceso remoto, los módulos opcionales y los homebrews de Boréale ahora están en {}.",
+        "moved_logs": "Los registros y reportes ahora están en {}.",
         "moved_dismiss": "Entendido, ocultar",
         "bonus_row": "Otro día…",
         "bonus_planned_row": "{}: {} previsto (quitar…)",
@@ -748,13 +749,6 @@
         "backup_keep_all": "Todos",
         "backup_keep_n": "Los {} más recientes",
         "backup_count": "{} en la tarjeta SD",
-        "logs_keep": "Reportes conservados",
-        "logs_keep_all": "Todos",
-        "logs_keep_n": "Los {} más recientes",
-        "logs_keep_days": "Borrar reportes después de",
-        "logs_days_never": "Nunca",
-        "logs_days_n": "{} días",
-        "logs_keep_mb": "Espacio para reportes",
         "start_tab": "Abrir en",
         "advanced": "Mostrar acciones avanzadas del temporizador",
         "section_console": "Consola",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "La semana empieza el",
         "start_child": "Iniciar en la pantalla del niño",
+        "start_child_short": "Pantalla del niño",
         "section_tabs": "Pestañas de la barra lateral",
-        "tabs_note": "Hoy y Preferencias siempre se quedan. Una pestaña oculta conserva sus ajustes, y una notificación que la abre la muestra hasta el próximo inicio.",
-        "section_notices": "Notificaciones",
         "notices_system": "Versiones de Atmosphère, hekate y firmware",
         "notices_summary": "El tiempo de juego de la semana",
-        "notices_reminders": "Avisos: copias, segundo sistema de la consola, juegos bloqueados",
-        "section_logs": "Registros"
+        "notices_reminders": "Avisos: copias, segundo sistema de la consola, juegos bloqueados"
     },
     "backup": {
         "saved": "Respaldo de la configuración guardado: {}",
@@ -2297,15 +2289,15 @@
             "what": "Tras varios rechazos seguidos, un homebrew protegido deja de pedir el PIN durante un rato, para que no se pueda averiguar probando.",
             "practice": "Cerrar la pantalla del PIN cuenta como un rechazo. Las notificaciones dicen qué homebrew está en pausa, y puedes levantarla con el PIN."
         },
-        "reports": {
-            "what": "Se aplica a los reportes de diagnóstico, a los archivos de fallo, a los registros de sesión y a los enlaces de los reportes enviados en línea en {}, cada uno por separado, al iniciar y al cambiar un límite. El más reciente siempre se conserva."
-        },
         "settings_backup": {
             "what": "Guarda el nivel de restricción, los ajustes personalizados, el modo RV y los límites diarios de tiempo de juego en la tarjeta SD; el PIN no se guarda. Carpeta: {}"
         },
         "start_child": {
             "what": "PlayGuard se abre en la pantalla del niño: el tiempo que queda hoy y nada que se pueda cambiar.",
             "practice": "A abre las pantallas de los padres, una vez introducido el PIN. Las comprobaciones del inicio esperan a que entres."
+        },
+        "tabs": {
+            "what": "Hoy y Preferencias siempre se quedan. Una pestaña oculta conserva sus ajustes, y una notificación que la abre la muestra hasta el próximo inicio."
         },
         "time_up": {
             "what": "Lo que hace la consola al llegar al límite del día o a la hora de dormir.",

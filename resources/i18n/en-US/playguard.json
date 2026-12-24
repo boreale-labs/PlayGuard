@@ -142,6 +142,7 @@
         "moved_forwarders": "Forwarders are now in {}.",
         "moved_updates": "Update settings are now in {}.",
         "moved_boreale": "Remote access, optional modules and Boréale homebrews are now in {}.",
+        "moved_logs": "Logs and reports are now in {}.",
         "moved_dismiss": "Got it, hide this",
         "bonus_row": "Another day…",
         "bonus_planned_row": "{}: {} planned (remove…)",
@@ -748,13 +749,6 @@
         "backup_keep_all": "All",
         "backup_keep_n": "The {} newest",
         "backup_count": "{} on the SD card",
-        "logs_keep": "Reports kept",
-        "logs_keep_all": "All",
-        "logs_keep_n": "The {} newest",
-        "logs_keep_days": "Delete reports after",
-        "logs_days_never": "Never",
-        "logs_days_n": "{} days",
-        "logs_keep_mb": "Space for reports",
         "start_tab": "Start on",
         "advanced": "Show advanced play-timer actions",
         "section_console": "Console",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "The week starts on",
         "start_child": "Start on the child screen",
+        "start_child_short": "Child screen",
         "section_tabs": "Tabs in the sidebar",
-        "tabs_note": "Today and Preferences always stay. A hidden tab keeps its settings, and a notification that opens one shows it until the next start.",
-        "section_notices": "Notifications",
         "notices_system": "Atmosphère, hekate and firmware releases",
         "notices_summary": "The week's play time",
-        "notices_reminders": "Reminders: backups, the console's second system, blocked games",
-        "section_logs": "Logs"
+        "notices_reminders": "Reminders: backups, the console's second system, blocked games"
     },
     "backup": {
         "saved": "Settings backed up: {}",
@@ -2297,15 +2289,15 @@
             "what": "After several refusals in a row, a protected homebrew stops asking for the PIN for a while, so that it cannot be found by trying.",
             "practice": "Closing the PIN screen counts as a refusal. The notifications say which homebrew is paused, and you can lift the pause with the PIN."
         },
-        "reports": {
-            "what": "Applies to the diagnostic reports, the crash files, the session logs and the links of the reports sent online in {}, each on its own, at start-up and when a limit changes. The newest one always stays."
-        },
         "settings_backup": {
             "what": "Saves the restriction level, the custom settings, VR mode and the daily play-time limits on the SD card; the PIN is not saved. Folder: {}"
         },
         "start_child": {
             "what": "PlayGuard opens on the child's screen: the time left today, and nothing that can be changed.",
             "practice": "A opens the parent's screens, once the PIN is entered. The start-up checks wait for you to come in."
+        },
+        "tabs": {
+            "what": "Today and Preferences always stay. A hidden tab keeps its settings, and a notification that opens one shows it until the next start."
         },
         "time_up": {
             "what": "What the console does once the day's limit, or the bedtime, is reached.",

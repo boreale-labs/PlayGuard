@@ -78,7 +78,7 @@ Een console zonder internet: als geen enkele server antwoordt, biedt PlayGuard a
 | De hele week te begrenzen | *Speeltijdtimer › Weeklimiet ›* ([details](features.md#weeklimiet)). |
 | Een bedtijd in te stellen, of één per dag | *Speeltijdtimer › Bedtijdalarm* (Ⓨ *Per dag* voor doordeweeks, het weekend of één dag). |
 | Een homebrew in het HOME-menu te beveiligen | *Beveiliging › Forwarders ›* ([details](features.md#forwarders)). |
-| Het logboek te bekijken | *Voorkeuren › Logboek van de app openen* (het opgenomen niveau stel je eronder in). |
+| Het logboek te bekijken | *Info › Hulp en diagnose › Logboeken en rapporten › Logboek van de app openen* (het opgenomen niveau stel je eronder in). |
 | Een wijziging ongedaan te maken | **ZR** *Ongedaan maken* er direct na, of *Geschiedenis › Wijzigingen via PlayGuard* op elk moment. |
 | Een kopie van de instellingen te bewaren | *Geschiedenis › Back-up van de instellingen maken* (nooit de pincode). |
 | Te weten wat je aandacht vraagt | De bel (Ⓨ): wat te doen is in oranje, wat je moet weten met een "i". |

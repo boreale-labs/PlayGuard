@@ -2,9 +2,9 @@
 
 <!-- About › Help & diagnostics, for the person asking for help: the first
      steps, sending a report online, and the diagnostic report (export, and the
-     GitHub account it is sent with). What only a developer needs (modes,
-     the launch mode and data folder, how many reports are kept, the
-     developer tools) is in About › Developer (dev.xml). -->
+     GitHub account it is sent with), and the way to Logs and reports. What only
+     a developer needs (modes, the launch mode and data folder, the developer
+     tools) is in About › Developer (dev.xml). -->
 
 <aurore:Box
     width="auto"

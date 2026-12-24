@@ -57,9 +57,9 @@ class MainActivity : public aurore::Activity
     // It reads the console again then.
     static void refresh_home();
 
-    // Preferences › Tabs in the sidebar: shows or hides the sidebar's tabs as
-    // config hidden_tabs says, at once (the tiles and the shore: once back on them); nothing
-    // when no main screen is open.
+    // Preferences › Sidebar: shows or hides the sidebar's tabs as
+    // config hidden_tabs says, at once. The tiles and the shore hide
+    // none: they have no sidebar, nor its settings. Nothing when no main screen is open.
     static void apply_hidden_tabs();
 
     // Preferences › Start on the child screen: the first screen is this one
@@ -86,12 +86,10 @@ class MainActivity : public aurore::Activity
     std::shared_ptr<overview::Reading> reading;
     aurore::RepeatingTimer             home_timer;
     int                                play_listener = 0;
-    bool                               home_stale    = false;   // tabs hidden or shown meanwhile
     bool          has_home() const { return this->tiles || this->shore; }
     aurore::View* make_home();
     void          start_home();
     void          read_home();
-    void          remake_home();
     void          open_place(const std::string& place, const std::string& row);
 
     // Midnight while the app is open: what start-up does for a new day

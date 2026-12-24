@@ -1,117 +1,42 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "tab/preferences_tab.hpp"
 
+#include <aurore/cadran/ui/cadran_frame.hpp>
+#include <format>
+#include <functional>
+#include <iterator>
+#include <string>
+#include <utility>
 #include <vector>
 
-#include <aurore/cadran/ui/cadran_frame.hpp>
-
-#include <functional>
-
-#include "action/log_prefs_flow.hpp"
-#include "activity/log_activity.hpp"
-#include "action/log_prune_flow.hpp"
 #include "action/notices.hpp"
 #include "action/sidebar_logic.hpp"
 #include "activity/main_activity.hpp"
+#include "activity/prefs_screens.hpp"
 #include "ui/play_ui.hpp"
-#include "kit_text.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
-#include "util/paths.hpp"
-#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
+using settings_lines::Line;
+using settings_lines::Lines;
 
 namespace
 {
-template <size_t N>
-int index_of(const char* const (&list)[N], const std::string& value)
-{
-    for (size_t i = 0; i < N; i++)
-        if (value == list[i]) return (int)i;
-    return 0;
-}
-
 std::string tab_name(const std::string& tab)
 {
     return aurore::getStr("playguard/tabs/" + tab);
 }
 
-// The limits of the reports and crash files kept (config logs_keep*).
-std::string keep_text(int n)
+int start_index()
 {
-    return n == 0 ? "playguard/tools/logs_keep_all"_i18n : aurore::getStr("playguard/tools/logs_keep_n", n);
-}
-std::string days_text(int n)
-{
-    return n == 0 ? "playguard/tools/logs_days_never"_i18n : aurore::getStr("playguard/tools/logs_days_n", n);
-}
-std::string mb_text(int n)
-{
-    return n == 0 ? "playguard/common/no_limit"_i18n : kit_text::str("dev/size_mb", n);
+    for (size_t i = 0; i < std::size(config::START_TABS); i++)
+        if (config::get().start_tab == config::START_TABS[i]) return (int)i;
+    return 0;
 }
 
-// A picker over `values` for `field`; the limits apply at once.
-template <size_t N>
-void pick_limit(const std::string& title, const int (&values)[N], int& field, std::string (*text)(int),
-                std::function<void()> done)
-{
-    std::vector<std::string> labels;
-    int selected = 0;
-    for (size_t i = 0; i < N; i++) {
-        labels.push_back(text(values[i]));
-        if (values[i] == field) selected = (int)i;
-    }
-    ui::pick(title, labels, selected, [&values, &field, done, title](int i) {
-        klog::info("tab", "prefs: limit '{}' {} -> {}", title, field, values[i]);
-        field = values[i];
-        ui::save_config();
-        log_prune_flow::run();
-        done();
-    });
-}
-}   // namespace
-
-namespace
-{
-aurore::DetailCell* detail(aurore::Box* column, const char* id, const std::string& title, std::function<void()> act,
-                           bool opens = false)
-{
-    auto* cell = new aurore::DetailCell();
-    cell->setId(id);
-    cell->setText(title);
-    if (opens) cell->setOpens(true);
-    const std::string name = id;
-    cell->registerClickAction([act, name](aurore::View*) {
-        klog::debug("tab", "prefs: tap {}", name);
-        act();
-        return true;
-    });
-    column->addView(cell);
-    return cell;
-}
-
-aurore::BooleanCell* toggle(aurore::Box* column, const char* id, const std::string& title, bool on, std::function<void(bool)> set)
-{
-    auto* cell = new aurore::BooleanCell();
-    cell->setId(id);
-    const std::string name = id;
-    cell->init(title, on, [name, set = std::move(set)](bool now) {
-        klog::info("tab", "prefs: switch {} -> {}", name, now);
-        set(now);
-    });
-    column->addView(cell);
-    return cell;
-}
-
-void header(aurore::Box* column, const std::string& title)
-{
-    auto* h = new aurore::Header();
-    h->setTitle(title);
-    h->setMarginTop(24);
-    h->setMarginBottom(8);
-    column->addView(h);
-}
+std::string start_name() { return tab_name(config::START_TABS[start_index()]); }
+std::string week_start_name() { return ui::day_name(ui::week_first()); }
 
 // The two switches of the intro and the shared look live in PlayGuard's config.
 prefs_rows::Hooks prefs_hooks()
@@ -135,160 +60,116 @@ prefs_rows::Hooks prefs_hooks()
     return h;
 }
 
-// A notification kind of the bell (action/notices): its switch, saved at once.
-aurore::BooleanCell* notice_toggle(aurore::Box* column, const char* id, const std::string& title, bool config::Config::*field)
+// Language and calendar. The week's first day: the days of the play timer, the week of
+// the hours and the bedtime runs start there. Until one is chosen it is the language's.
+Lines calendar_lines()
 {
-    return toggle(column, id, title, config::get().*field, [field](bool on) {
+    return { settings_lines::value("pf_week_start", "calendar", "playguard/prefs/week_start"_i18n, week_start_name, [](std::function<void()> after) {
+        std::vector<std::string> labels;
+        for (int d = 0; d < 7; d++) labels.push_back(ui::day_name(d));
+        ui::pick("playguard/prefs/week_start"_i18n, labels, ui::week_first(), [after = std::move(after)](int d) {
+            klog::info("tab", "prefs: week start {} -> {}", config::get().week_start, d);
+            config::get().week_start = d;
+            ui::save_config();
+            after();
+        });
+    }) };
+}
+
+// At start-up: the child screen, or the tab PlayGuard opens on (kept, and not shown, while
+// the child screen comes first).
+Lines start_lines()
+{
+    Line child = settings_lines::toggle("pf_start_child", "timer", "playguard/prefs/start_child"_i18n, []() { return config::get().start_child; }, [](bool on) {
+        klog::info("tab", "prefs: start on the child {} -> {}", config::get().start_child, on);
+        config::get().start_child = on;
+        ui::save_config();
+    });
+    child.help = "playguard/help/start_child";
+    Line tab = settings_lines::value("pf_start_tab", "home", "playguard/tiles/start_tab"_i18n, start_name, [](std::function<void()> after) {
+        std::vector<std::string> labels;
+        for (const char* t : config::START_TABS) labels.push_back(tab_name(t));
+        // Each tab's icon, as the sidebar draws it (ui/cadran_frame.cpp).
+        const std::vector<std::string> icons = { "today", "timer",   "activity", "shield", "lock",
+                                                 "history", "chip", "sparkle", "settings", "info" };
+        static_assert(std::size(config::START_TABS) == 10, "an icon for each tab");
+        ui::pick_grid("playguard/tools/start_tab"_i18n, labels, icons, start_index(), [after = std::move(after)](int i) {
+            klog::info("tab", "prefs: start tab '{}' -> '{}'", config::get().start_tab, config::START_TABS[i]);
+            config::get().start_tab = config::START_TABS[i];
+            ui::save_config();
+            after();
+        });
+    });
+    tab.applies = []() { return !config::get().start_child; };
+    return { child, tab };
+}
+
+// A notification kind of the bell (action/notices): its switch, saved at once.
+Line notice_line(const char* id, const char* icon, const std::string& title, bool config::Config::*field)
+{
+    return settings_lines::toggle(id, icon, title, [field]() { return config::get().*field; }, [field](bool on) {
         config::get().*field = on;
         ui::save_config();
         notices::apply_preferences();
     });
 }
 
-// A sidebar tab's switch (config hidden_tabs): on, the tab is shown; the change shows at
-// once. The tabs keep their data, and the bell still counts what they hold.
-aurore::BooleanCell* tab_toggle(aurore::Box* column, const char* id, const char* tab)
+Lines notice_lines()
 {
-    const std::string name = tab;
-    return toggle(column, id, tab_name(name), !sidebar_logic::is_hidden(config::get().hidden_tabs, name), [name](bool shown) {
-        klog::info("tab", "prefs: sidebar tab '{}' {}", name, shown ? "shown" : "hidden");
-        config::get().hidden_tabs = sidebar_logic::set_hidden(MainActivity::SIDEBAR, config::get().hidden_tabs, name, !shown);
-        klog::debug("tab", "prefs: {} tab(s) hidden", config::get().hidden_tabs.size());
-        ui::save_config();
-        MainActivity::apply_hidden_tabs();
-    });
+    return { notice_line("pf_notices_system", "chip", "playguard/prefs/notices_system"_i18n, &config::Config::notices_system),
+             notice_line("pf_notices_summary", "calendar", "playguard/prefs/notices_summary"_i18n, &config::Config::notices_summary),
+             notice_line("pf_notices_reminders", "bell", "playguard/prefs/notices_reminders"_i18n, &config::Config::notices_reminders) };
+}
+
+// The sidebar's tabs (config hidden_tabs): each one shown or hidden, at once. They keep
+// their data, and the bell still counts what they hold.
+Lines tab_lines()
+{
+    static constexpr const char* ICONS[] = { "timer", "activity", "shield", "lock", "history", "chip", "sparkle", "info" };
+    static_assert(std::size(ICONS) == std::size(config::HIDEABLE_TABS), "an icon for each tab that can be hidden");
+    Lines out;
+    for (size_t i = 0; i < std::size(config::HIDEABLE_TABS); i++) {
+        const std::string name = config::HIDEABLE_TABS[i];
+        out.push_back(settings_lines::toggle(std::format("pf_tab_{}", name), ICONS[i], tab_name(name), [name]() { return !sidebar_logic::is_hidden(config::get().hidden_tabs, name); }, [name](bool shown) {
+            klog::info("tab", "prefs: sidebar tab '{}' {}", name, shown ? "shown" : "hidden");
+            config::get().hidden_tabs = sidebar_logic::set_hidden(MainActivity::SIDEBAR, config::get().hidden_tabs, name, !shown);
+            klog::debug("tab", "prefs: {} tab(s) hidden", config::get().hidden_tabs.size());
+            ui::save_config();
+            MainActivity::apply_hidden_tabs();
+        }));
+    }
+    // Once for all of them, on the first.
+    out.front().help       = "playguard/help/tabs";
+    out.front().help_title = "playguard/prefs/section_tabs"_i18n;
+    return out;
+}
+
+Lines menu()
+{
+    prefs_screens::App app;
+    app.hooks         = prefs_hooks();
+    app.calendar      = calendar_lines;
+    app.start         = start_lines;
+    app.notices       = notice_lines;
+    app.tabs          = tab_lines;
+    app.calendar_says = week_start_name;
+    app.start_says    = []() { return config::get().start_child ? "playguard/prefs/start_child_short"_i18n : start_name(); };
+    return prefs_screens::menu(std::move(app));
 }
 }   // namespace
 
 PreferencesTab::PreferencesTab()
-    : TabBase("xml/tab/preferences.xml", false), list(this), rows(prefs_hooks())
+    : TabBase("xml/tab/preferences.xml", false), list(this), rows(this->list.content(), menu())
 {
-    aurore::Box* column = this->list.content();
-    // The app: language, theme, palette, text size, effects and the shared look (boreale-kit's) ...
-    rows.add_look(column);
-    // ... PlayGuard's own lines among them: the sidebar and the tabs it starts on, ...
-    week_start = detail(column, "pf_week_start", "playguard/prefs/week_start"_i18n, [this]() {
-        // The week's first day: the days of the play timer, the week of the hours
-        // and the bedtime runs start there. Until one is chosen it is the language's.
-        std::vector<std::string> labels;
-        for (int d = 0; d < 7; d++) labels.push_back(ui::day_name(d));
-        ui::pick("playguard/prefs/week_start"_i18n, labels, ui::week_first(), [this](int d) {
-            klog::info("tab", "prefs: week start {} -> {}", config::get().week_start, d);
-            config::get().week_start = d;
-            ui::save_config();
-            this->refresh();
-        });
-    });
-    // The main screen's sidebar: open, on its icons, or folding by itself.
-    rail = detail(column, "pf_rail", aurore::getStr("cadran/prefs/rail"), [this]() { ui::pick_rail(this->refresher()); });
-    start_tab = detail(column, "pf_start_tab", "playguard/tiles/start_tab"_i18n, [this]() {
-        std::vector<std::string> labels;
-        for (const char* t : config::START_TABS) labels.push_back(tab_name(t));
-        // Each tab's icon, as the sidebar draws it (ui/cadran_frame.cpp).
-        const std::vector<std::string> icons = { "today", "timer",   "activity", "shield", "lock",
-                                                 "history", "chip", "sparkle", "settings", "info" };
-        static_assert(sizeof(config::START_TABS) / sizeof(config::START_TABS[0]) == 10, "an icon for each tab");
-        ui::pick_grid("playguard/tools/start_tab"_i18n, labels, icons, index_of(config::START_TABS, config::get().start_tab), [this](int i) {
-            klog::info("tab", "prefs: start tab '{}' -> '{}'", config::get().start_tab, config::START_TABS[i]);
-            config::get().start_tab = config::START_TABS[i];
-            ui::save_config();
-            this->refresh();
-        });
-    });
-    start_child = toggle(column, "pf_start_child", "playguard/prefs/start_child"_i18n, config::get().start_child, [](bool on) {
-        klog::info("tab", "prefs: start on the child {} -> {}", config::get().start_child, on);
-        config::get().start_child = on;
-        ui::save_config();
-    });
-    setting_help::attach(start_child, "playguard/help/start_child");
-    // ... then the intro, the seasonal decor and the monthly support reminder (boreale-kit's).
-    rows.add_reminders(column);
     rows.set_on_change(this->refresher());
-
-    // The sidebar's tabs: each one shown or hidden (Today and Preferences stay). The change
-    // shows at once; the tabs keep their data and the bell still counts what they hold.
-    header(column, "playguard/prefs/section_tabs"_i18n);
-    static_assert(sizeof(config::HIDEABLE_TABS) / sizeof(config::HIDEABLE_TABS[0]) == 8, "a switch for each tab that can be hidden");
-    tab_cells = {
-        tab_toggle(column, "pf_tab_play_timer", "play_timer"),   tab_toggle(column, "pf_tab_activity", "activity"),
-        tab_toggle(column, "pf_tab_restrictions", "restrictions"), tab_toggle(column, "pf_tab_security", "security"),
-        tab_toggle(column, "pf_tab_history", "history"),         tab_toggle(column, "pf_tab_console", "console"),
-        tab_toggle(column, "pf_tab_boreale", "boreale"),         tab_toggle(column, "pf_tab_about", "about"),
-    };
-    auto* tabs_note = new aurore::Label();
-    tabs_note->setSingleLine(false);
-    tabs_note->setText("playguard/prefs/tabs_note"_i18n);
-    tabs_note->setFontSize(20);
-    tabs_note->setMarginTop(10);
-    tabs_note->setMarginBottom(6);
-    tabs_note->setThemeColor("textColor", "cadran/text3");
-    column->addView(tabs_note);
-
-    // The notification bell's kinds of entries (action/notices).
-    header(column, "playguard/prefs/section_notices"_i18n);
-    notices_system = notice_toggle(column, "pf_notices_system", "playguard/prefs/notices_system"_i18n, &config::Config::notices_system);
-    notices_summary = notice_toggle(column, "pf_notices_summary", "playguard/prefs/notices_summary"_i18n, &config::Config::notices_summary);
-    notices_reminders = notice_toggle(column, "pf_notices_reminders", "playguard/prefs/notices_reminders"_i18n, &config::Config::notices_reminders);
-    rows.add_notices(column);   // the ignored ones said again, the other homebrews' (boreale-kit's)
-
-    // Logs: what the journals record and how their files rotate (action/log_prefs_flow), and how
-    // many reports are kept (the newest always stays).
-    header(column, "playguard/prefs/section_logs"_i18n);
-    detail(column, "pf_log_open", "kit/log/open"_i18n, []() {
-        aurore::Application::pushActivity(new LogActivity(LogActivity::Source::App));
-    }, true);
-    log_level = detail(column, "pf_log_level", "kit/log/recorded"_i18n, [this]() { log_prefs_flow::pick_level(this->refresher()); });
-    log_max_kb = detail(column, "pf_log_max_kb", "kit/log/max_kb"_i18n, [this]() { log_prefs_flow::pick_max_kb(this->refresher()); });
-    log_keep_files = detail(column, "pf_log_keep_files", "kit/log/keep_files"_i18n, [this]() { log_prefs_flow::pick_keep_files(this->refresher()); });
-    logs_keep = detail(column, "pf_logs_keep", "playguard/tools/logs_keep"_i18n, [this]() {
-        pick_limit("playguard/tools/logs_keep"_i18n, config::LOGS_KEEP, config::get().logs_keep, keep_text, this->refresher());
-    });
-    logs_days = detail(column, "pf_logs_days", "playguard/tools/logs_keep_days"_i18n, [this]() {
-        pick_limit("playguard/tools/logs_keep_days"_i18n, config::LOGS_KEEP_DAYS, config::get().logs_keep_days, days_text, this->refresher());
-    });
-    logs_mb = detail(column, "pf_logs_mb", "playguard/tools/logs_keep_mb"_i18n, [this]() {
-        pick_limit("playguard/tools/logs_keep_mb"_i18n, config::LOGS_KEEP_MB, config::get().logs_keep_mb, mb_text, this->refresher());
-    });
-    // Once for the journals, once for the reports: the first line of each.
-    setting_help::attach(log_level, "kit/setting_help/log", "kit/log/title"_i18n);
-    setting_help::attach(logs_keep, "playguard/help/reports", "", paths::logs_dir());
-
-    std::vector<std::pair<const char*, const char*>> tiles;
-    for (const auto& i : prefs_rows::TILES) tiles.emplace_back(i.id, i.icon);
-    this->list.tiles(tiles, false);
-    std::vector<std::pair<const char*, const char*>> icons = { { "pf_week_start", "calendar" }, { "pf_rail", "rail-auto" },
-        { "pf_start_tab", "home" }, { "pf_start_child", "timer" }, { "pf_notices_system", "chip" }, { "pf_notices_summary", "calendar" },
-        { "pf_tab_play_timer", "timer" }, { "pf_tab_activity", "activity" }, { "pf_tab_restrictions", "shield" },
-        { "pf_tab_security", "lock" }, { "pf_tab_history", "history" }, { "pf_tab_console", "chip" },
-        { "pf_tab_boreale", "sparkle" }, { "pf_tab_about", "info" },
-        { "pf_notices_reminders", "bell" },
-        { "pf_log_open", "list" }, { "pf_log_level", "list" }, { "pf_log_max_kb", "save" }, { "pf_log_keep_files", "folder" },
-        { "pf_logs_keep", "folder" }, { "pf_logs_days", "calendar" }, { "pf_logs_mb", "save" } };
-    for (const auto& i : prefs_rows::ICONS) icons.emplace_back(i.id, i.icon);
-    this->list.apply(icons);
+    this->list.apply(rows.icons());
 }
 
 void PreferencesTab::refresh()
 {
     const auto& cfg = config::get();
-    klog::verbose("tab", "prefs: refresh (start tab {}, week start {}, log level {})", cfg.start_tab, cfg.week_start,
-                  log_prefs_flow::level_index());
+    klog::verbose("tab", "prefs: refresh (start tab {}, on the child {}, week start {})", cfg.start_tab, cfg.start_child, cfg.week_start);
     rows.refresh();
-    rail->setDetailText(ui::rail_name());
-    week_start->setDetailText(ui::day_name(ui::week_first()));
-    start_tab->setDetailText(tab_name(config::START_TABS[index_of(config::START_TABS, cfg.start_tab)]));
-    start_child->setOn(cfg.start_child, false);
-    for (size_t i = 0; i < tab_cells.size(); i++)
-        tab_cells[i]->setOn(!sidebar_logic::is_hidden(cfg.hidden_tabs, config::HIDEABLE_TABS[i]), false);
-    notices_system->setOn(cfg.notices_system, false);
-    notices_summary->setOn(cfg.notices_summary, false);
-    notices_reminders->setOn(cfg.notices_reminders, false);
-    log_level->setDetailText(log_prefs_flow::level_label(log_prefs_flow::level_index()));
-    log_max_kb->setDetailText(log_prefs_flow::size_text(cfg.log_max_kb));
-    log_keep_files->setDetailText(std::to_string(cfg.log_keep_files));
-    logs_keep->setDetailText(keep_text(cfg.logs_keep));
-    logs_days->setDetailText(days_text(cfg.logs_keep_days));
-    logs_mb->setDetailText(mb_text(cfg.logs_keep_mb));
     this->list.sync();
     cadran::set_pill("");
 }

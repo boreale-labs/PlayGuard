@@ -17,7 +17,6 @@
 #include "action/notices.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
-#include "action/sidebar_logic.hpp"
 #include "activity/cadran_child_activity.hpp"
 #include "activity/message_place.hpp"
 #include "activity/shore_parts.hpp"
@@ -52,11 +51,6 @@ constexpr int   DAY         = 24 * 60;
 constexpr int   MORNING     = 6 * 60;     // where the line begins with no bedtime set
 constexpr float ACTIONS_TOP = 530, NEXT_TOP = 596;
 constexpr float COVER       = 56;
-
-bool shown(const std::string& tab)
-{
-    return !sidebar_logic::is_hidden(config::get().hidden_tabs, tab);
-}
 
 std::string tab_name(const std::string& tab)
 {
@@ -436,8 +430,8 @@ std::string place_of(int position, const std::string& row)
     switch (position) {
         case ui::tab::home:
         case ui::tab::dashboard: return TODAY;
-        case ui::tab::activity: return shown("activity") ? "activity" : "";
-        case ui::tab::play_timer: return shown("play_timer") ? "play_timer" : "";
+        case ui::tab::activity: return "activity";
+        case ui::tab::play_timer: return "play_timer";
         default: return "";
     }
 }
@@ -457,16 +451,11 @@ horizon_home::HorizonHome* make(Now now, Hooks hooks)
                              },
                              [today]() { today->refresh(); } });
     const auto away = [on_place = hooks.on_place]() { on_place(false); };
-    std::function<void(int)> on_day;
-    std::optional<shore_rules::Rules> rules;
-    if (shown("play_timer")) {
-        rules  = shore_rules::make(now, away, today_again);
-        on_day = [today, show = rules->on_day](int day) {
-            if (today->home && today->home->show_place("play_timer")) show(day);
-        };
-    }
-    if (shown("activity")) setup.places.push_back(shore_week::place(now, away, on_day));
-    if (rules) setup.places.push_back(std::move(rules->place));
+    shore_rules::Rules rules = shore_rules::make(now, away, today_again);
+    setup.places.push_back(shore_week::place(now, away, [today, show = rules.on_day](int day) {
+        if (today->home && today->home->show_place("play_timer")) show(day);
+    }));
+    setup.places.push_back(std::move(rules.place));
     auto* home  = new horizon_home::HorizonHome(std::move(setup));
     today->home = home;
     home->addView(new MessagePlace(*home, scene::SIDES, scene::BAR), 1);   // over the landscape, before the bar
@@ -500,7 +489,6 @@ void open_all_tabs()
     auto* column = new mosaic::Column();
     std::vector<int> positions;
     for (const Entry& tab : TABS) {
-        if (!shown(tab.id)) continue;
         const int count = notices::tab_count(tab.id);
         column->add(tab_name(tab.id), count > 0 ? std::to_string(count) : "", mosaic::Column::Lead::ICON, tab.icon);
         positions.push_back(tab.position);

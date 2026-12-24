@@ -142,6 +142,7 @@
         "moved_forwarders": "Les forwarders sont maintenant dans {}.",
         "moved_updates": "Les réglages de mise à jour sont maintenant dans {}.",
         "moved_boreale": "L'accès à distance, les modules facultatifs et les homebrews Boréale sont maintenant dans {}.",
+        "moved_logs": "Les journaux et rapports sont maintenant dans {}.",
         "moved_dismiss": "Compris, masquer",
         "bonus_row": "Un autre jour…",
         "bonus_planned_row": "{} : {} prévu (retirer…)",
@@ -748,13 +749,6 @@
         "backup_keep_all": "Toutes",
         "backup_keep_n": "Les {} plus récentes",
         "backup_count": "{} sur la carte SD",
-        "logs_keep": "Rapports conservés",
-        "logs_keep_all": "Tous",
-        "logs_keep_n": "Les {} plus récents",
-        "logs_keep_days": "Supprimer les rapports après",
-        "logs_days_never": "Jamais",
-        "logs_days_n": "{} jours",
-        "logs_keep_mb": "Place pour les rapports",
         "start_tab": "Ouvrir sur",
         "advanced": "Afficher les actions avancées du temps de jeu",
         "section_console": "Console",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "La semaine commence le",
         "start_child": "Démarrer sur l'écran enfant",
+        "start_child_short": "Écran enfant",
         "section_tabs": "Onglets de la barre latérale",
-        "tabs_note": "Aujourd'hui et Préférences restent toujours. Un onglet masqué garde ses réglages, et une notification qui en ouvre un l'affiche jusqu'au prochain démarrage.",
-        "section_notices": "Notifications",
         "notices_system": "Versions d'Atmosphère, de hekate et du firmware",
         "notices_summary": "Le temps de jeu de la semaine",
-        "notices_reminders": "Rappels : sauvegardes, second système de la console, jeux bloqués",
-        "section_logs": "Journaux"
+        "notices_reminders": "Rappels : sauvegardes, second système de la console, jeux bloqués"
     },
     "backup": {
         "saved": "Réglages sauvegardés : {}",
@@ -2297,15 +2289,15 @@
             "what": "Après plusieurs refus d'affilée, un homebrew protégé ne demande plus le code PIN pendant un moment : on ne peut pas le trouver à force d'essais.",
             "practice": "Fermer l'écran du code PIN compte comme un refus. Les notifications disent quel homebrew est en pause, et vous pouvez lever la pause avec le code PIN."
         },
-        "reports": {
-            "what": "S'applique aux rapports de diagnostic, aux fichiers de plantage, aux journaux de session et aux liens des rapports envoyés en ligne dans {}, chacun de son côté, au démarrage et quand une limite change. Le plus récent est toujours gardé."
-        },
         "settings_backup": {
             "what": "Enregistre le niveau de restriction, les réglages personnalisés, le mode VR et les limites de temps de jeu sur la carte SD ; le code PIN n'est pas sauvegardé. Dossier : {}"
         },
         "start_child": {
             "what": "PlayGuard s'ouvre sur l'écran de l'enfant : le temps qu'il reste aujourd'hui, et rien à modifier.",
             "practice": "A ouvre les écrans du parent, une fois le code PIN saisi. Les vérifications du démarrage attendent votre entrée."
+        },
+        "tabs": {
+            "what": "Aujourd'hui et Préférences restent toujours. Un onglet masqué garde ses réglages, et une notification qui en ouvre un l'affiche jusqu'au prochain démarrage."
         },
         "time_up": {
             "what": "Ce que fait la console une fois la limite du jour, ou l'heure du coucher, atteinte.",

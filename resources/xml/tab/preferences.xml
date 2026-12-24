@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- Preferences: only what sets PlayGuard itself up, built by PreferencesTab
-     (its lines are in code, in this order): the app (boreale-kit's language,
-     theme, palette and text size as tiles, then the effects and the look
-     shared with the other homebrews; PlayGuard's week start, sidebar and start
-     tabs; boreale-kit's intro, seasonal decor and monthly support reminder),
-     the messages it shows (the kinds of notifications), the logs (what the
-     journals record, how their files rotate and how many reports are kept). A
-     setting that shapes one feature sits with it (extra time in Play timer,
-     relocking in Security, the clock check in Console › Network clock); the
-     change history and backups have their tab, how it updates, the first steps
-     and Help & diagnostics are in About. -->
+<!-- Preferences: only what sets PlayGuard itself up, a menu of short screens
+     built by PreferencesTab (its lines are in code). A setting that shapes one
+     feature sits with it (extra time in Play timer, relocking in Security, the
+     clock check in Network clock); the logs are in About › Help. -->
 
 <aurore:Box
     width="auto"

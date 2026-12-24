@@ -69,19 +69,26 @@ void DashboardTab::build_outside_card(aurore::Box* column, int at)
 void DashboardTab::build_moved_card(aurore::Box* column, int at)
 {
     namespace kit = cadran::kit;
-    // Once, after the update that regrouped the screens: where the four
-    // settings a parent used to look for elsewhere are now. The paths are
-    // built from the tabs' own names, so they follow a rename. Ⓐ dismisses it.
+    // Once, after an update that moved settings: where those a parent used to
+    // look for elsewhere are now, only the ones moved since the layout they
+    // were last told about. The paths are built from the screens' own names,
+    // so they follow a rename. Ⓐ dismisses it.
     auto path = [](std::initializer_list<const char*> keys) {
         std::string out;
         for (const char* k : keys) out += (out.empty() ? "" : " › ") + aurore::getStr(k);
         return out;
     };
-    const std::string lines[4] = {
-        aurore::getStr("playguard/dashboard/moved_clock", path({ "playguard/tabs/play_timer", "playguard/play_timer/section_reliability" })),
-        aurore::getStr("playguard/dashboard/moved_forwarders", path({ "playguard/tabs/security", "playguard/forwarders/open" })),
-        aurore::getStr("playguard/dashboard/moved_updates", path({ "playguard/tabs/about", "playguard/tools/section_update" })),
-        aurore::getStr("playguard/dashboard/moved_boreale", path({ "playguard/tabs/boreale" })),
+    struct Moved
+    {
+        int         layout;   // the config::SCREENS_LAYOUT it moved in
+        std::string line;
+    };
+    const Moved lines[] = {
+        { 1, aurore::getStr("playguard/dashboard/moved_clock", path({ "playguard/tabs/play_timer", "playguard/play_timer/section_reliability" })) },
+        { 1, aurore::getStr("playguard/dashboard/moved_forwarders", path({ "playguard/tabs/security", "playguard/forwarders/open" })) },
+        { 1, aurore::getStr("playguard/dashboard/moved_updates", path({ "playguard/tabs/about", "playguard/tools/section_update" })) },
+        { 1, aurore::getStr("playguard/dashboard/moved_boreale", path({ "playguard/tabs/boreale" })) },
+        { 2, aurore::getStr("playguard/dashboard/moved_logs", path({ "playguard/tabs/about", "kit/prefs/help" })) },
     };
     auto* card = kit::card(true, false);
     card->setAxis(aurore::Axis::ROW);
@@ -102,7 +109,8 @@ void DashboardTab::build_moved_card(aurore::Box* column, int at)
     text->addView(kit::label("playguard/dashboard/moved_title"_i18n, 18, "cadran/teal"));
     auto* rows = new aurore::Box(aurore::Axis::COLUMN);
     rows->setMarginTop(6);
-    for (const std::string& line : lines) {
+    for (const auto& [layout, line] : lines) {
+        if (layout <= config::get().screens_seen) continue;
         auto* row = new aurore::Box(aurore::Axis::ROW);
         row->setAlignItems(aurore::AlignItems::FLEX_START);
         row->setMarginTop(4);

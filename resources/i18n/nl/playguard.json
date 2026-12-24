@@ -142,6 +142,7 @@
         "moved_forwarders": "De forwarders staan nu onder {}.",
         "moved_updates": "De update-instellingen staan nu onder {}.",
         "moved_boreale": "Toegang op afstand, optionele modules en Boréale-homebrews staan nu onder {}.",
+        "moved_logs": "Logboeken en rapporten staan nu onder {}.",
         "moved_dismiss": "Begrepen, verberg dit",
         "bonus_row": "Een andere dag…",
         "bonus_planned_row": "{}: {} gepland (verwijderen…)",
@@ -748,13 +749,6 @@
         "backup_keep_all": "Alle",
         "backup_keep_n": "De {} nieuwste",
         "backup_count": "{} op de SD-kaart",
-        "logs_keep": "Bewaarde rapporten",
-        "logs_keep_all": "Alle",
-        "logs_keep_n": "De {} nieuwste",
-        "logs_keep_days": "Rapporten verwijderen na",
-        "logs_days_never": "Nooit",
-        "logs_days_n": "{} dagen",
-        "logs_keep_mb": "Ruimte voor rapporten",
         "start_tab": "Starttabblad",
         "advanced": "Geavanceerde speeltijdacties tonen",
         "section_console": "Console",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "De week begint op",
         "start_child": "Starten op het kindscherm",
+        "start_child_short": "Kindscherm",
         "section_tabs": "Tabbladen in de zijbalk",
-        "tabs_note": "Vandaag en Voorkeuren blijven altijd staan. Een verborgen tabblad behoudt zijn instellingen en een melding die het opent, toont het tot de volgende start.",
-        "section_notices": "Meldingen",
         "notices_system": "Nieuwe versies van Atmosphère, hekate en firmware",
         "notices_summary": "De speeltijd van de week",
-        "notices_reminders": "Herinneringen: back-ups, tweede systeem, games op slot",
-        "section_logs": "Logboeken"
+        "notices_reminders": "Herinneringen: back-ups, tweede systeem, games op slot"
     },
     "backup": {
         "saved": "Back-up van instellingen gemaakt: {}",
@@ -2297,15 +2289,15 @@
             "what": "Na meerdere weigeringen achter elkaar vraagt een beschermde homebrew een tijdje niet meer om de pincode, zodat die niet door proberen te vinden is.",
             "practice": "Het pincodescherm sluiten telt als een weigering. De meldingen zeggen welke homebrew gepauzeerd is, en met de pincode hef je de pauze op."
         },
-        "reports": {
-            "what": "Geldt voor de diagnoserapporten, de crashbestanden, de sessielogs en de links van de online verstuurde rapporten in {}, elk apart, bij het starten en wanneer een limiet verandert. Het nieuwste blijft altijd staan."
-        },
         "settings_backup": {
             "what": "Slaat het beperkingsniveau, de aangepaste instellingen, de VR-modus en de dagelijkse speeltijdlimieten op de SD-kaart op; de pincode wordt niet opgeslagen. Map: {}"
         },
         "start_child": {
             "what": "PlayGuard opent op het scherm van het kind: de tijd die vandaag over is, en niets om te wijzigen.",
             "practice": "Met A open je de schermen van de ouder, na het invoeren van de pincode. De controles bij het starten wachten tot je binnen bent."
+        },
+        "tabs": {
+            "what": "Vandaag en Voorkeuren blijven altijd staan. Een verborgen tabblad behoudt zijn instellingen en een melding die het opent, toont het tot de volgende start."
         },
         "time_up": {
             "what": "Wat de console doet zodra de daglimiet of de bedtijd is bereikt.",
