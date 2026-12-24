@@ -24,18 +24,18 @@ Mosquitto de Home Assistant est le plus simple.
   plus ancien refuse tout l'appareil), avec l'intégration **MQTT** configurée, et un broker : le
   application **Mosquitto broker** (Paramètres › Applications ; un module complémentaire dans un Home Assistant plus ancien) ou tout
   autre broker MQTT, en version 5.0 ou 3.1.1 (EMQX, HiveMQ, NanoMQ, VerneMQ…) :
-  *Réglages du broker › Version de MQTT* est automatique (5.0, sinon 3.1.1).
+  *Avancé › Version de MQTT* est automatique (5.0, sinon 3.1.1).
 - Un utilisateur du broker pour PlayGuard. Avec l'application Mosquitto, tout
   utilisateur de Home Assistant peut se connecter : créez-en un nommé
   `playguard` (Paramètres › Personnes › Utilisateurs, « connexion depuis le
   réseau local uniquement »), ou ajoutez un identifiant dans la configuration
   de l'application.
 - La console sur le même réseau que le broker, avec une version de PlayGuard
-  qui a *Console › Accès à distance*.
+  qui a *Connexions › Home Assistant*.
 
 ## Le configurer sur la console
 
-1. Ouvrez PlayGuard › **Console › Accès à distance › Réglages du broker** :
+1. Ouvrez PlayGuard › **Connexions › Home Assistant › Connecter cette console** :
    l'écran est partagé avec les autres homebrews Boréale, qui lisent les
    mêmes réglages.
 2. **Adresse du broker** : l'adresse IP ou le nom de la machine du broker
@@ -49,8 +49,8 @@ Mosquitto de Home Assistant est le plus simple.
    de la console › Console › Surnom), ou *Nintendo Switch* quand *Publier les
    versions et le matériel* est désactivé.
 5. Activez **Se connecter au broker**. La console reçoit un identifiant
-   aléatoire (8 caractères, jamais le numéro de série), et **État** (de retour
-   sur *Accès à distance*) affiche *En ligne* en quelques secondes.
+   aléatoire (8 caractères, jamais le numéro de série), et **Connexion** (de retour
+   sur *Home Assistant*) affiche *En ligne* en quelques secondes.
 
 Changer l'un de ces réglages demande le code PIN quand *Protection › Protéger PlayGuard par le
 code PIN* vaut *Avant un changement* : le lien peut modifier la console.
@@ -65,7 +65,7 @@ même lien quand PlayGuard est fermé, avec les mêmes réglages :
    Installer** (PlayGuard le contient ; ou extrayez `boreale-link.zip` de
    la release à la racine de la carte SD). Il démarre aussitôt, puis à chaque
    démarrage.
-2. Rien d'autre à régler : il lit *Accès à distance*. Son **État** affiche
+2. Rien d'autre à régler : il lit les mêmes réglages. **Connexion** affiche
    alors *En ligne · par l'agent*.
 3. Quand un agent plus récent existe (celui que contient une mise à jour de
    PlayGuard, ou une version sur GitHub), *Connections › Composants* le propose s'il
@@ -113,7 +113,7 @@ chaque jour, Âge de classification, Dernier ordre, Horloge réseau exacte, Expo
 diagnostic, Comptes utilisateurs, et celles de la console sauf l'espace libre,
 Batterie, En charge et Sur le dock.
 
-**Données publiées** (*Accès à distance › Données publiées*, derrière le
+**Données publiées** (*Home Assistant › Données publiées*, derrière le
 code PIN) : le contrôle parental et le minuteur le sont toujours ; le temps de
 jeu, les jeux, les icônes des jeux, l'état de la console (batterie, stockage, dock), le réseau
 (adresse IP, Wi-Fi), les versions et le matériel (modèle, firmware,
@@ -135,7 +135,7 @@ listés (leurs noms, icônes, temps de jeu par jeu) : un homebrew (un forwarder
 du menu HOME, celui de PlayGuard ou un autre) compte dans le temps de jeu en un
 seul total, les homebrews et les forwarders en nombres dans le document des
 jeux, et celui au premier plan est nommé dans *En cours de jeu*, jeu ou
-homebrew. **Le numéro de série** n'est publié qu'une fois *Accès à distance ›
+homebrew. **Le numéro de série** n'est publié qu'une fois *Home Assistant ›
 Données publiées › Publier le numéro de série* activé (activé par défaut) : il part alors vers
 le broker, et jamais dans un rapport. Sur une console dont le PRODINFO est
 masqué, c'est le vrai, tiré de la sauvegarde qu'Atmosphère en garde sur la
@@ -189,8 +189,8 @@ n'est plus nécessaire.
 [![Ouvrez votre instance Home Assistant et ouvrez un dépôt dans la Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=boreale-labs&repository=boreale-ha&category=integration)
 [![Ouvrez votre instance Home Assistant et commencez à configurer une nouvelle intégration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=boreale)
 
-Depuis la console : **Accès à distance › Home Assistant › Connecter à Home Assistant ›**
-(sous l'interrupteur *Créer l'appareil dans Home Assistant*) affiche les deux mêmes liens en QR codes, pour
+Depuis la console : **Connexions › Home Assistant › Connecter à Home Assistant ›**
+affiche les deux mêmes liens en QR codes, pour
 un téléphone où Home Assistant s'ouvre (My Home Assistant demande une fois son
 adresse). Le premier ouvre le dépôt dans la Marketplace : *Installer* ; la console
 apparaît alors d'elle-même dans *Paramètres › Appareils et services*. Le second l'ajoute à la main sinon,
@@ -359,26 +359,26 @@ la page de l'appareil.
 - **sysMMC et emuMMC** : les deux utilisent les mêmes réglages (réglés une
   fois), mais chacun a son propre contrôle parental, donc chacun est un
   appareil distinct dans Home Assistant : l'identifiant de l'emuMMC diffère de
-  celui de la console par son premier chiffre (*Accès à distance ›
+  celui de la console par son premier chiffre (*Home Assistant › Avancé ›
   Identifiant de la console* montre celui utilisé) et son nom se termine par
   *(emuMMC)*. Un ordre n'atteint que le système auquel il a été envoyé, quand
   ce système démarre.
 
 ## Quand la connexion échoue
 
-*Accès à distance › État* dit pourquoi, et *Journal* ouvre un écran avec les dernières
+*Home Assistant › Connexion* dit pourquoi ; sous *Avancé*, *État* le dit en entier et *Journal* ouvre un écran avec les dernières
 lignes (en anglais), les plus récentes en haut (chacune avec son heure ; filtre par
 application, lien ou boucle ; une ligne ambre est un arrêt de la boucle de l'agent ;
 export sur la carte SD) :
 
 | État | À vérifier |
 |---|---|
-| *Incomplet : l'adresse du broker manque* | Renseignez *Adresse du broker* (*Réglages du broker*). |
+| *Incomplet : l'adresse du broker manque* | Renseignez *Adresse du broker* (*Home Assistant › Connexion*). |
 | *Non connecté : cannot find …* | Le nom n'est pas résolu : utilisez l'adresse IP. |
 | *Non connecté : connect: Connection refused* / *no answer from the broker* | Mauvaise adresse ou mauvais port, broker arrêté, ou pare-feu. |
 | *Non connecté : the broker refused the connection: bad user name or password* | Le nom d'utilisateur ou le mot de passe. |
 | *Non connecté : the broker refused a subscription* | La liste d'accès de l'utilisateur (plus haut). |
-| *Non connecté : the broker does not speak this MQTT version* | *Version de MQTT* est réglée sur une version que le broker refuse : remettez *Automatique*. |
+| *Non connecté : the broker does not speak this MQTT version* | *Avancé › Version de MQTT* est réglée sur une version que le broker refuse : remettez *Automatique*. |
 | *Non connecté : the broker does not keep retained messages* | Le broker (5.0) dit ne pas garder les messages retenus ; le lien en a besoin : activez-les dans ses réglages. |
 
 La console réessaie d'elle-même : après 5 secondes, puis deux fois plus
@@ -393,8 +393,8 @@ identifiant aléatoire garde la forme de ses topics ; l'identifiant qu'elle avai
 est publié dans `identity.former_id` du document système, pour que l'intégration
 rattache la console qu'elle connaissait. `link.conf` n'est pas réécrit. Si
 l'identifiant de la console est illisible, celui qui est stocké sert.
-PlayGuard et l'agent utilisent le même identifiant, celui qu'affiche *Accès à
-distance*. À la première ouverture de PlayGuard après le changement, il renvoie
+PlayGuard et l'agent utilisent le même identifiant, celui qu'affiche *Home Assistant ›
+Avancé*. À la première ouverture de PlayGuard après le changement, il renvoie
 les icônes des jeux sous le nouvel identifiant et efface ce que le broker
 gardait sous l'ancien, sauf son `offline`. Rien n'est retiré de Home Assistant.
 

@@ -2,7 +2,7 @@
 // version Home Assistant runs, as the integration says it on the broker
 // (docs/sync-protocol.md; kept in sync_files::integration_file() by the link
 // that got it, PlayGuard's or the agent's), and its newer releases: in the
-// notification bell and on Remote access, with what changed since the
+// notification bell and on its screen, with what changed since the
 // installed one and the QR code that opens it in the Marketplace
 // (activity/ha_update_activity). The newest release is the agent's reading
 // (latest.conf) while it is fresh; else PlayGuard checks for itself, with its

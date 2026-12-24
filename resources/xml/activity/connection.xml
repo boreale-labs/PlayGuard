@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Connections › Home Assistant, Lantern server: what to say first (not
+     connected yet, or what stands in the way), then the lines. Both filled by
+     source/activity/sync_activity.cpp and lantern_server_activity.cpp. -->
+
+<aurore:AppletFrame
+    iconInterpolation="linear">
+
+    <ScrollView
+        title=" "
+        icon="@res/img/app_icon.png"
+        width="auto"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        grow="1.0">
+
+        <aurore:Box
+            width="auto"
+            height="auto"
+            axis="column"
+            alignItems="stretch"
+            paddingTop="20"
+            paddingRight="72"
+            paddingBottom="28"
+            paddingLeft="72">
+
+            <aurore:Label id="cn_title" text="" fontSize="28" marginTop="8" marginBottom="8" textColor="@theme/cadran/text" visibility="gone"/>
+            <aurore:Label id="cn_text" text="" fontSize="20" marginBottom="24" textColor="@theme/cadran/text2" visibility="gone"/>
+            <aurore:Box id="cn_lines" width="auto" height="auto" axis="column" alignItems="stretch"/>
+
+        </aurore:Box>
+
+    </ScrollView>
+
+</aurore:AppletFrame>

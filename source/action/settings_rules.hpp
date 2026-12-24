@@ -47,6 +47,7 @@ struct Facts
     bool orders       = true;    // the orders are not all refused
     bool games_sent   = true;    // the games are published
     bool hardware_sent = true;   // the console's hardware is
+    bool discovery    = true;    // the console introduces itself to Home Assistant
     // The console's clock.
     bool internet_time = true;   // System Settings' "Synchronize clock via Internet"
 };
@@ -71,12 +72,13 @@ enum class Setting
     PhoneApp,
     // Restrictions
     LevelDetails,      // the age and the two restrictions of the Custom level
-    // Remote access
-    Link,              // everything but the broker's settings and how to connect
+    // Home Assistant
+    Link,              // everything but how to connect
     OrdersTimer,       // "Orders may change the play time"
     AgentChecks,
     PublishIcons,
     PublishSerial,
+    DiscoveryPrefix,   // where Home Assistant looks for what introduces itself
     // Clock
     SetClock,
 };

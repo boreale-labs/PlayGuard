@@ -42,8 +42,8 @@ PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드
 - **`previous_build.json`**, **`boot_check.json`** — 빌드를 그 자리에 설치한 뒤에 쓰입니다. 교체된 빌드의 이름(`.nro` 옆에 `playguard.nro.previous`로 보관)과 다음 시작 확인용 파일(첫 화면이 뜨면 삭제)입니다
 - **`rescue_report.txt`** — 복구 sysmodule이 작동한 뒤 남기는 파일로, PlayGuard가 시작할 때 표시할 때까지 남아 있습니다(읽을 수 없는 파일은 삭제되고 PlayGuard가 알려 줍니다)
 - **`rescue_nonce`** — 복구 sysmodule이 보고서 안에서 답하는 무작위 확인 값입니다. 이것으로 PlayGuard는 sysmodule이 쓴 보고서와 직접 손으로 쓴 보고서를 구별합니다([sysmodule/rescue/README.md](../../sysmodule/rescue/README.md), 영어). 시작할 때마다 새로 만들어집니다
-- **`sync.conf`** — *원격 접속*을 설정한 뒤에만 생깁니다. 연결 자체의 설정입니다(브로커 설정은 비밀번호를 포함해 다른 Boréale 홈브루와 함께 쓰는 `sd:/config/boreale/link.conf`에 있습니다). 어느 것도 보고서나 업로드에는 절대 들어가지 않습니다
-- **`sync/`** — *원격 접속*을 쓸 때만 생깁니다. 선택 사항인 에이전트를 위한 저장된 프로필(`profiles.txt`)이 있으며, 에이전트가 한 시스템에 대해 읽고 쓰는 것은 그 시스템의 `nand/<system>/sync/`에 있습니다(기록, 게임 이름, 바꾼 내용, 이벤트). sysMMC와 emuMMC는 `sync.conf`를 함께 쓰지만 Home Assistant에서는 서로 다른 두 기기입니다
+- **`sync.conf`** — *Home Assistant*를 설정한 뒤에만 생깁니다. 연결 자체의 설정입니다(브로커 설정은 비밀번호를 포함해 다른 Boréale 홈브루와 함께 쓰는 `sd:/config/boreale/link.conf`에 있습니다). 어느 것도 보고서나 업로드에는 절대 들어가지 않습니다
+- **`sync/`** — *Home Assistant*를 쓸 때만 생깁니다. 선택 사항인 에이전트를 위한 저장된 프로필(`profiles.txt`)이 있으며, 에이전트가 한 시스템에 대해 읽고 쓰는 것은 그 시스템의 `nand/<system>/sync/`에 있습니다(기록, 게임 이름, 바꾼 내용, 이벤트). sysMMC와 emuMMC는 `sync.conf`를 함께 쓰지만 Home Assistant에서는 서로 다른 두 기기입니다
 - **`logs/`** — `reports/`는 저장한 진단 보고서(PIN이나 시리얼 번호는 절대 들어가지 않습니다), `crashes/`는 충돌할 때마다 남는 파일(PlayGuard가 멈춘 원인), `uploads/`는 온라인으로 보낸 보고서마다 하나씩 만드는 인터넷 바로 가기(`.url`), `play_timer/`는 개발자 도구의 플레이 타이머 파일입니다. 보고서, 충돌 파일, 링크를 몇 개 보관할지는 *도움말 및 정보 › 도움말 및 진단 › 로그 및 보고서*에서 정합니다(개수, 기간, 크기 기준. 가장 최근 것은 항상 남습니다)
 
 자세한 내용은 [packaging/README.md](../../packaging/README.md)(영어)를 참고하세요.

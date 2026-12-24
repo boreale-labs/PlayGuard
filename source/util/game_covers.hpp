@@ -4,7 +4,7 @@
 // {"picture": "sdmc:/…", "x": 50, "original": "<the title's own name>"}}},
 // and beside it one small copy of each, covers/<16 hex>.jpg, the only one the
 // screens read: the picture itself can be moved or deleted. Shown by
-// PlayGuard alone: nothing is written to the console, and Remote access keeps
+// PlayGuard alone: nothing is written to the console, and Home Assistant keeps
 // the icon. No UI, no console calls: host-tested (tests/game_covers).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once

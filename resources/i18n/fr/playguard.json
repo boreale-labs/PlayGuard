@@ -453,14 +453,14 @@
         "rename": {
             "prompt": "Nom affiché dans PlayGuard",
             "restore": "Rétablir le nom d'origine",
-            "note": "PlayGuard est seul à afficher ce nom. Le menu HOME, les données de la console et Accès à distance gardent le nom d'origine."
+            "note": "PlayGuard est seul à afficher ce nom. Le menu HOME, les données de la console et Home Assistant gardent le nom d'origine."
         },
         "picture": {
             "change": "Changer l'image",
             "restore": "Rétablir l'icône d'origine",
             "title": "Son image dans PlayGuard",
             "own_note": "Celle de la console",
-            "note": "PlayGuard est seul à afficher cette image. Le menu HOME, les forwarders et Accès à distance gardent l'icône d'origine.",
+            "note": "PlayGuard est seul à afficher cette image. Le menu HOME, les forwarders et Home Assistant gardent l'icône d'origine.",
             "save_err": "L'image n'a pas pu être enregistrée sur la carte SD."
         },
         "sessions": {
@@ -1212,11 +1212,6 @@
         "refresh_title": "Des forwarders faits avec un ancien chargeur",
         "refresh_detail": "{} : faits par un PlayGuard plus ancien. Refaits, ils lancent leur homebrew avec le chargeur de cette version."
     },
-    "hub": {
-        "section_link": "Lien",
-        "section_homebrews": "Homebrews",
-        "section_modules": "Modules facultatifs"
-    },
     "hbmenu": {
         "section": "Menu homebrew",
         "cell": "Verrouiller le menu homebrew",
@@ -1637,18 +1632,17 @@
         "unknown": "Applet système ({})"
     },
     "sync": {
-        "title": "Accès à distance",
-        "intro": "Relie cette console à un broker MQTT (l'application Mosquitto de Home Assistant, ou un autre) : Home Assistant affiche alors son état et son temps de jeu, et peut lui envoyer des ordres. Le lien fonctionne tant que PlayGuard est ouvert, ou en permanence avec l'agent Boréale (Connexions › Agent Boréale), qui la garde pour tous les homebrews Boréale. Les réglages du broker sont gardés dans {}, le reste dans {}.",
-        "section_status": "Lien Home Assistant (MQTT)",
+        "title": "Home Assistant",
+        "off_title": "Pas encore connecté",
+        "off_text": "Suivez le temps de jeu depuis Home Assistant, et envoyez de là des ordres à cette console.",
+        "connect": "Connecter cette console",
+        "connection": "Connexion",
         "status": "État",
         "sync_now": "Synchroniser maintenant",
         "sync_now_done": "Tout est republié.",
         "not_running": "Le lien ne fonctionne pas : activez-le et renseignez d'abord le broker.",
         "log": "Journal",
-        "section_broker": "Broker (MQTT)",
-        "broker": "Réglages du broker",
         "none": "Non défini",
-        "section_console": "Cette console",
         "id": "Identifiant de la console",
         "id_body": "L'identifiant de la console sur le broker : {}. Ses topics commencent par {}. La console le crée elle-même, et ce n'est jamais le numéro de série.",
         "policy": "Ordres reçus",
@@ -1660,7 +1654,6 @@
         "timer_writes": "Les ordres peuvent changer le temps de jeu",
         "timer_writes_body": "Les ordres pourront alors changer les limites de temps de jeu, l'heure du coucher et le temps en plus. Quand le minuteur décompte, PlayGuard déverrouille un instant le contrôle parental avec le code PIN enregistré, écrit, puis reverrouille, comme pour un changement fait ici. Toute personne qui peut publier sur votre broker pourrait alors les changer : donnez à PlayGuard un utilisateur du broker qui lui est propre.",
         "timer_writes_confirm": "Autoriser",
-        "section_ha": "Home Assistant",
         "ha_connect": "Connecter à Home Assistant",
         "ha_install_body": "Scannez avec un téléphone où Home Assistant s'ouvre (My Home Assistant demande une fois son adresse). 1 : installez PlayGuard depuis la Marketplace : la console apparaît alors d'elle-même. 2 : sinon, ajoutez-la.",
         "ha_marketplace": "1. PlayGuard dans la Marketplace",
@@ -1668,13 +1661,11 @@
         "ha_add": "2. Ajouter la console",
         "ha_add_caption": "Identifiant de la console : {}",
         "ha_add_caption_none": "Si Home Assistant ne la propose pas",
-        "ha_connect_hint": "Étapes MQTT et entités",
         "discovery": "Créer l'appareil dans Home Assistant (découverte MQTT)",
         "report": "Publier les rapports de diagnostic demandés",
         "serial": "Publier le numéro de série (vers le broker seulement)",
         "published_data": "Données publiées",
         "published_count": "{} sur {}",
-        "published_note": "Le contrôle parental est toujours publié. Ce qui est désactivé est effacé du broker et retiré de Home Assistant.",
         "publish_activity": "Publier le temps de jeu (aujourd'hui, la semaine, chaque jour)",
         "publish_games": "Publier les jeux (la liste, le temps de jeu de chacun)",
         "publish_icons": "Publier les icônes des jeux (installés et joués)",
@@ -1707,7 +1698,7 @@
         "status_agent": "L'agent {} tient le lien : PlayGuard lui passe ce qu'il lit et exécute les ordres qu'il lui transmet.",
         "status_agent_read_only": "Seul, l'agent ne change rien : PlayGuard était en mode lecture seule, ou le firmware a changé depuis le dernier lancement de PlayGuard.",
         "state_agent": "{} · par l'agent",
-        "state_agent_refused": "L'agent {} doit être mis à jour (Connexions › Agent Boréale)",
+        "state_agent_refused": "L'agent {} doit être mis à jour (Connexions › Composants)",
         "ask_body": "Un ordre est arrivé par le lien à distance : {}.\n\nL'exécuter sur cette console ?",
         "ask_confirm": "Exécuter",
         "done": "Ordre à distance exécuté : {}.",
@@ -1750,8 +1741,8 @@
             "unknown_entity": "ordre inconnu",
             "invalid": "valeur invalide",
             "out_of_range": "valeur hors limites",
-            "policy_off": "les ordres sont refusés (Accès à distance)",
-            "timer_writes_disabled": "le changement du temps de jeu à distance est désactivé (Accès à distance)",
+            "policy_off": "les ordres sont refusés (Home Assistant)",
+            "timer_writes_disabled": "le changement du temps de jeu à distance est désactivé (Home Assistant)",
             "read_only": "mode lecture seule",
             "not_confirmed": "non confirmé",
             "gated": "le minuteur décompte et n'a pas pu être déverrouillé",
@@ -2119,7 +2110,7 @@
         "remove": "La retirer",
         "removed": "Profil programmé retiré.",
         "soon": "Avec Home Assistant",
-        "soon_note": "PlayGuard ne tourne que lorsqu'il est ouvert, il ne peut donc pas changer de profil le bon jour tout seul. Home Assistant le peut : Connexions › Accès à distance y relie la console, et une automatisation choisit le profil (son sélecteur Profil) depuis un agenda ou les vacances scolaires."
+        "soon_note": "PlayGuard ne tourne que lorsqu'il est ouvert, il ne peut donc pas changer de profil le bon jour tout seul. Home Assistant le peut : Connexions › Home Assistant y relie la console, et une automatisation choisit le profil (son sélecteur Profil) depuis un agenda ou les vacances scolaires."
     },
     "sigpatch": {
         "set_aside": "Mettre les sigpatches de côté",
@@ -2129,10 +2120,13 @@
         "done": "Les fichiers sigpatches sont mis de côté. Redémarrez la console, puis relancez le forwarder."
     },
     "boreale": {
-        "this_app": "Cette app",
+        "others": "Autres homebrews Boréale",
         "open_manual": "Ouvrez {} depuis le menu des homebrews."
     },
     "kit": {
+        "link": {
+            "title": "Connexion"
+        },
         "about": {
             "support_body": "{0} est gratuit, libre et sans publicité. S'il aide votre famille, vous pouvez soutenir son développement : scannez un code avec votre téléphone."
         },
@@ -2182,16 +2176,14 @@
         "write_err": "Les pauses n’ont pas pu être enregistrées sur la carte SD."
     },
     "server": {
-        "section": "Sur votre propre serveur",
         "title": "Serveur Lantern",
+        "off_title": "Pas encore connecté",
+        "connect": "Connecter un serveur",
         "backups": "Sauvegardes chiffrées",
         "not_connected": "Non connecté",
         "signed_out": "À reconnecter",
         "connect_why": "Connectez PlayGuard à votre propre serveur Lantern. Ce que ce serveur peut faire pour PlayGuard s'affiche ici.",
         "note_asking": "PlayGuard demande au serveur ce qu'il peut faire pour lui…",
-        "note_backups": "Chiffrée sur cette console avant de partir : le serveur ne peut pas la lire. Une fois votre accord donné, PlayGuard en envoie une par jour au plus, quand quelque chose a changé. Jamais dedans : le code PIN, vos serveurs et leurs accès.",
-        "note_messages": "Ceux qui gèrent ce serveur peuvent vous écrire ici, et vous pouvez leur répondre.",
-        "note_sharing": "Vous choisissez ce que cette console dit au serveur. Le code PIN est demandé avant un oui, jamais pour arrêter.",
         "note_nothing": "Ce serveur ne propose rien à PlayGuard pour le moment.",
         "note_silent": "Le serveur ne répond pas pour le moment.",
         "note_signed_out": "Le serveur n'accepte plus l'accès de cette console. Reconnectez-vous pour continuer.",
@@ -2331,6 +2323,18 @@
         "clock": {
             "what": "La limite de temps de jeu s'appuie sur l'horloge réseau. Quand elle est imprécise (console qui n'atteint jamais les serveurs de Nintendo), réglez-la ici depuis un serveur de temps public.",
             "limits": "Changer l'horloge remet à zéro le temps de jeu du jour : toute la limite quotidienne redevient disponible."
+        },
+        "published": {
+            "what": "Le contrôle parental est toujours publié. Ce qui est désactivé est effacé du broker et retiré de Home Assistant."
+        },
+        "server_backups": {
+            "what": "Chiffrée sur cette console avant de partir : le serveur ne peut pas la lire. Une fois votre accord donné, PlayGuard en envoie une par jour au plus, quand quelque chose a changé. Jamais dedans : le code PIN, vos serveurs et leurs accès."
+        },
+        "server_messages": {
+            "what": "Ceux qui gèrent ce serveur peuvent vous écrire ici, et vous pouvez leur répondre."
+        },
+        "server_sharing": {
+            "what": "Vous choisissez ce que cette console dit au serveur. Le code PIN est demandé avant un oui, jamais pour arrêter."
         }
     },
     "sections": {

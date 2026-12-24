@@ -2,7 +2,7 @@
 // screen in Activity, kept in util/game_names' file, shown by every screen
 // that names a title (play_data::game_name, play_data::installed_name) and by
 // the exports of what they show. What leaves PlayGuard or is kept as a record
-// keeps the title's own name: the console, the forwarders, Remote access, the
+// keeps the title's own name: the console, the forwarders, Home Assistant, the
 // change history and the day-by-day log. A homebrew's name is its forwarders'
 // together, the ones made again later included, and two homebrews given the
 // same name show as one. UI thread only.

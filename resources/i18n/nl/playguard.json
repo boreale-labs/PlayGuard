@@ -453,14 +453,14 @@
         "rename": {
             "prompt": "Naam in PlayGuard",
             "restore": "Oorspronkelijke naam herstellen",
-            "note": "Alleen PlayGuard toont deze naam. Het HOME-menu, de gegevens van de console en Toegang op afstand houden de oorspronkelijke."
+            "note": "Alleen PlayGuard toont deze naam. Het HOME-menu, de gegevens van de console en Home Assistant houden de oorspronkelijke."
         },
         "picture": {
             "change": "Afbeelding wijzigen",
             "restore": "Oorspronkelijk pictogram herstellen",
             "title": "Afbeelding in PlayGuard",
             "own_note": "Dat van de console",
-            "note": "Alleen PlayGuard toont deze afbeelding. Het HOME-menu, de forwarders en Toegang op afstand houden het oorspronkelijke pictogram.",
+            "note": "Alleen PlayGuard toont deze afbeelding. Het HOME-menu, de forwarders en Home Assistant houden het oorspronkelijke pictogram.",
             "save_err": "De afbeelding kon niet op de SD-kaart worden opgeslagen."
         },
         "sessions": {
@@ -1212,11 +1212,6 @@
         "refresh_title": "Forwarders gemaakt met een oudere loader",
         "refresh_detail": "{}: gemaakt door een oudere PlayGuard. Opnieuw gemaakt starten ze hun homebrew met de loader van deze build."
     },
-    "hub": {
-        "section_link": "Link",
-        "section_homebrews": "Homebrews",
-        "section_modules": "Optionele modules"
-    },
     "hbmenu": {
         "section": "Homebrewmenu",
         "cell": "Homebrewmenu vergrendelen",
@@ -1637,18 +1632,17 @@
         "unknown": "Systeemapplet ({})"
     },
     "sync": {
-        "title": "Toegang op afstand",
-        "intro": "Koppelt deze console aan een MQTT-broker (de Mosquitto-app van Home Assistant, of een andere): Home Assistant toont dan de status en de speeltijd ervan, en kan er opdrachten naartoe sturen. De koppeling werkt zolang PlayGuard open is, of voortdurend met de Boréale-agent (Verbindingen › Boréale-agent), die haar in stand houdt voor alle Boréale-homebrews. De instellingen van de broker worden bewaard in {}, de rest in {}.",
-        "section_status": "Home Assistant-verbinding (MQTT)",
+        "title": "Home Assistant",
+        "off_title": "Nog niet verbonden",
+        "off_text": "Volg de speeltijd in Home Assistant en stuur van daaruit opdrachten naar deze console.",
+        "connect": "Deze console verbinden",
+        "connection": "Verbinding",
         "status": "Status",
         "sync_now": "Nu synchroniseren",
         "sync_now_done": "Alles wordt opnieuw gepubliceerd.",
         "not_running": "De verbinding werkt niet: zet hem aan en vul eerst de broker in.",
         "log": "Logboek",
-        "section_broker": "Broker (MQTT)",
-        "broker": "Broker-instellingen",
         "none": "Niet ingesteld",
-        "section_console": "Deze console",
         "id": "Console-ID",
         "id_body": "De id van de console op de broker: {}. De topics beginnen met {}. De console maakt de id zelf aan; het is nooit het serienummer.",
         "policy": "Ontvangen opdrachten",
@@ -1660,7 +1654,6 @@
         "timer_writes": "Opdrachten mogen de speeltijdtimer wijzigen",
         "timer_writes_body": "Opdrachten mogen dan de speeltijdlimieten, de bedtijd en de extra tijd wijzigen. Als de speeltijdtimer aftelt, ontgrendelt PlayGuard het ouderlijk toezicht even met de opgeslagen pincode, schrijft, en vergrendelt weer, zoals bij een wijziging die hier is gemaakt. Iedereen die naar je broker kan publiceren, zou ze dan kunnen wijzigen: geef PlayGuard een eigen brokergebruiker.",
         "timer_writes_confirm": "Toestaan",
-        "section_ha": "Home Assistant",
         "ha_connect": "Verbinden met Home Assistant",
         "ha_install_body": "Scan met een telefoon waarop Home Assistant opent (My Home Assistant vraagt één keer om het adres). 1: installeer PlayGuard via de Marketplace: de console verschijnt dan vanzelf. 2: zo niet, voeg hem toe.",
         "ha_marketplace": "1. PlayGuard in de Marketplace",
@@ -1668,13 +1661,11 @@
         "ha_add": "2. Console toevoegen",
         "ha_add_caption": "Console-ID: {}",
         "ha_add_caption_none": "Als Home Assistant hem niet aanbiedt",
-        "ha_connect_hint": "Stappen voor MQTT en entiteiten",
         "discovery": "Het apparaat aanmaken in Home Assistant (MQTT-discovery)",
         "report": "De gevraagde diagnoserapporten publiceren",
         "serial": "Het serienummer publiceren (alleen naar de broker)",
         "published_data": "Gepubliceerde gegevens",
         "published_count": "{} van {}",
-        "published_note": "Het ouderlijk toezicht wordt altijd gepubliceerd. Wat is uitgeschakeld, wordt van de broker gewist en uit Home Assistant verwijderd.",
         "publish_activity": "De speeltijd publiceren (vandaag, de week, elke dag)",
         "publish_games": "De games publiceren (de lijst, de speeltijd van elke game)",
         "publish_icons": "De pictogrammen van de games publiceren (geïnstalleerd en gespeeld)",
@@ -1707,7 +1698,7 @@
         "status_agent": "De agent {} houdt de verbinding: PlayGuard geeft hem door wat het leest en voert de opdrachten uit die hij doorgeeft.",
         "status_agent_read_only": "Op zichzelf wijzigt de agent niets: PlayGuard stond in alleen-lezenmodus, of de firmware is veranderd sinds PlayGuard voor het laatst draaide.",
         "state_agent": "{} · via de agent",
-        "state_agent_refused": "De agent {} moet worden bijgewerkt (Verbindingen › Boréale-agent)",
+        "state_agent_refused": "De agent {} moet worden bijgewerkt (Verbindingen › Onderdelen)",
         "ask_body": "Er kwam een opdracht binnen via de verbinding op afstand: {}.\n\nUitvoeren op deze console?",
         "ask_confirm": "Uitvoeren",
         "done": "Opdracht op afstand uitgevoerd: {}.",
@@ -1750,8 +1741,8 @@
             "unknown_entity": "onbekende opdracht",
             "invalid": "ongeldige waarde",
             "out_of_range": "waarde buiten bereik",
-            "policy_off": "opdrachten worden geweigerd (Toegang op afstand)",
-            "timer_writes_disabled": "de speeltijdtimer op afstand wijzigen staat uit (Toegang op afstand)",
+            "policy_off": "opdrachten worden geweigerd (Home Assistant)",
+            "timer_writes_disabled": "de speeltijdtimer op afstand wijzigen staat uit (Home Assistant)",
             "read_only": "alleen-lezenmodus",
             "not_confirmed": "niet bevestigd",
             "gated": "de speeltijdtimer telt af en kon niet worden ontgrendeld",
@@ -2119,7 +2110,7 @@
         "remove": "Verwijderen",
         "removed": "Gepland profiel verwijderd.",
         "soon": "Met Home Assistant",
-        "soon_note": "PlayGuard draait alleen terwijl het open is, dus kan het niet zelf op de juiste dag van profiel wisselen. Home Assistant kan dat wel: Verbindingen › Toegang op afstand verbindt de console ermee, en een automatisering kiest het profiel (zijn keuzelijst Profiel) vanuit een agenda of de schoolvakanties."
+        "soon_note": "PlayGuard draait alleen terwijl het open is, dus kan het niet zelf op de juiste dag van profiel wisselen. Home Assistant kan dat wel: Verbindingen › Home Assistant verbindt de console ermee, en een automatisering kiest het profiel (zijn keuzelijst Profiel) vanuit een agenda of de schoolvakanties."
     },
     "sigpatch": {
         "set_aside": "De sigpatch-bestanden opzijzetten",
@@ -2129,10 +2120,13 @@
         "done": "De sigpatch-bestanden zijn opzijgezet. Start de console opnieuw op en probeer de forwarder daarna nog eens."
     },
     "boreale": {
-        "this_app": "Deze app",
+        "others": "Andere Boréale-homebrews",
         "open_manual": "Open {} via het homebrewmenu."
     },
     "kit": {
+        "link": {
+            "title": "Verbinding"
+        },
         "about": {
             "support_body": "{0} is gratis, open source en zonder advertenties. Helpt het je gezin, dan kun je de ontwikkeling steunen: scan een code met je telefoon."
         },
@@ -2182,16 +2176,14 @@
         "write_err": "De pauzes konden niet op de SD-kaart worden opgeslagen."
     },
     "server": {
-        "section": "Op je eigen server",
         "title": "Lantern-server",
+        "off_title": "Nog niet verbonden",
+        "connect": "Een server verbinden",
         "backups": "Versleutelde back-ups",
         "not_connected": "Niet verbonden",
         "signed_out": "Meld je opnieuw aan",
         "connect_why": "Verbind PlayGuard met je eigen Lantern-server. Wat die server voor PlayGuard kan doen, staat dan hier.",
         "note_asking": "De server wordt gevraagd wat hij voor PlayGuard kan doen…",
-        "note_backups": "Versleuteld op deze console voordat hij vertrekt: de server kan hem niet lezen. Als je akkoord gaat, verstuurt PlayGuard er hooguit één per dag, als er iets veranderd is. Nooit erin: de pincode, je servers en hun toegang.",
-        "note_messages": "Wie deze server beheert, kan je hier schrijven, en je kunt antwoorden.",
-        "note_sharing": "U kiest wat deze console aan de server vertelt. De pincode wordt gevraagd vóór een ja, nooit om te stoppen.",
         "note_nothing": "Deze server heeft op dit moment niets voor PlayGuard.",
         "note_silent": "De server antwoordt op dit moment niet.",
         "note_signed_out": "De server accepteert de toegang van deze console niet meer. Meld je opnieuw aan om door te gaan.",
@@ -2331,6 +2323,18 @@
         "clock": {
             "what": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
             "limits": "De klok wijzigen zet de speeltijd van vandaag terug op nul: de hele daglimiet is weer beschikbaar."
+        },
+        "published": {
+            "what": "Het ouderlijk toezicht wordt altijd gepubliceerd. Wat is uitgeschakeld, wordt van de broker gewist en uit Home Assistant verwijderd."
+        },
+        "server_backups": {
+            "what": "Versleuteld op deze console voordat hij vertrekt: de server kan hem niet lezen. Als je akkoord gaat, verstuurt PlayGuard er hooguit één per dag, als er iets veranderd is. Nooit erin: de pincode, je servers en hun toegang."
+        },
+        "server_messages": {
+            "what": "Wie deze server beheert, kan je hier schrijven, en je kunt antwoorden."
+        },
+        "server_sharing": {
+            "what": "U kiest wat deze console aan de server vertelt. De pincode wordt gevraagd vóór een ja, nooit om te stoppen."
         }
     },
     "sections": {

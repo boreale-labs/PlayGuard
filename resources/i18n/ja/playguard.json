@@ -453,14 +453,14 @@
         "rename": {
             "prompt": "PlayGuardで表示する名前",
             "restore": "元の名前に戻す",
-            "note": "この名前はPlayGuardでのみ表示されます。HOMEメニュー、本体のデータ、リモートアクセスでは元の名前のままです。"
+            "note": "この名前はPlayGuardでのみ表示されます。HOMEメニュー、本体のデータ、Home Assistantでは元の名前のままです。"
         },
         "picture": {
             "change": "画像を変更",
             "restore": "元のアイコンに戻す",
             "title": "PlayGuardで表示する画像",
             "own_note": "本体のアイコン",
-            "note": "この画像はPlayGuardでのみ表示されます。HOMEメニュー、フォワーダー、リモートアクセスでは元のアイコンのままです。",
+            "note": "この画像はPlayGuardでのみ表示されます。HOMEメニュー、フォワーダー、Home Assistantでは元のアイコンのままです。",
             "save_err": "画像をSDカードに保存できませんでした。"
         },
         "sessions": {
@@ -1212,11 +1212,6 @@
         "refresh_title": "古いローダーで作成されたフォワーダー",
         "refresh_detail": "{}：以前のPlayGuardで作成されました。作り直すと、このビルドのローダーでHomebrewを起動します。"
     },
-    "hub": {
-        "section_link": "Link",
-        "section_homebrews": "Homebrews",
-        "section_modules": "追加モジュール"
-    },
     "hbmenu": {
         "section": "Homebrewメニュー",
         "cell": "Homebrewメニューをロック",
@@ -1637,18 +1632,17 @@
         "unknown": "システムアプレット ({})"
     },
     "sync": {
-        "title": "リモートアクセス",
-        "intro": "この本体を MQTT ブローカー（Home Assistant の Mosquitto アプリ、またはほかのもの）に接続します。Home Assistant で本体の状態とプレイ時間を表示し、本体に指示を送れるようになります。接続は PlayGuard を開いている間、または Boréale エージェント（接続 › Boréale エージェント）があれば常に動作し、すべての Boréale Homebrew の接続を保ちます。ブローカーの設定は {} に、その他は {} に保存されます。",
-        "section_status": "Home Assistant 接続 (MQTT)",
+        "title": "Home Assistant",
+        "off_title": "まだ接続していません",
+        "off_text": "Home Assistantでプレイ時間を確認し、そこからこの本体に指示を送れます。",
+        "connect": "この本体を接続",
+        "connection": "接続",
         "status": "状態",
         "sync_now": "今すぐ同期",
         "sync_now_done": "すべてを送信し直しています。",
         "not_running": "接続が動作していません。先に接続をオンにして、ブローカーを入力してください。",
         "log": "ログ",
-        "section_broker": "ブローカー（MQTT）",
-        "broker": "ブローカーの設定",
         "none": "未設定",
-        "section_console": "この本体",
         "id": "本体 ID",
         "id_body": "ブローカー上の本体の ID：{}。トピックは {} で始まります。本体が自分で作る ID で、シリアル番号が使われることはありません。",
         "policy": "受け取った指示",
@@ -1660,7 +1654,6 @@
         "timer_writes": "指示でプレイ時間を変更できる",
         "timer_writes_body": "指示で、プレイ時間の上限、おやすみアラーム、時間の延長を変更できるようになります。カウント中は、ここで行う変更と同じく、PlayGuard が保存されている暗証番号でみまもり設定を少しの間解除し、書き込んでから再びロックします。ブローカーに送信できる人なら誰でも変更できるようになるため、PlayGuard 専用のブローカーユーザーを用意してください。",
         "timer_writes_confirm": "許可する",
-        "section_ha": "Home Assistant",
         "ha_connect": "Home Assistant に接続",
         "ha_install_body": "Home Assistant を開けるスマホで読み取ってください（My Home Assistant が一度だけアドレスを尋ねます）。1：Marketplace で PlayGuard をインストールします。本体は自動で表示されます。2：表示されない場合は追加してください。",
         "ha_marketplace": "1. Marketplace の PlayGuard",
@@ -1668,13 +1661,11 @@
         "ha_add": "2. 本体を追加",
         "ha_add_caption": "本体 ID：{}",
         "ha_add_caption_none": "Home Assistant が提案しない場合",
-        "ha_connect_hint": "MQTT とエンティティの手順",
         "discovery": "Home Assistant にデバイスを作成（MQTT 自動検出）",
         "report": "求められた診断レポートを送信する",
         "serial": "シリアル番号を送信する（ブローカーのみ）",
         "published_data": "送信するデータ",
         "published_count": "{}/{}",
-        "published_note": "みまもり設定は常に送信されます。オフにした情報はブローカーから消去され、Home Assistant から削除されます。",
         "publish_activity": "プレイ時間を送信する（今日、今週、毎日）",
         "publish_games": "ソフトを送信する（一覧、それぞれのプレイ時間）",
         "publish_icons": "ソフトのアイコンを送信する（インストール済み・プレイ済み）",
@@ -1707,7 +1698,7 @@
         "status_agent": "接続はエージェント {} が保っています。PlayGuard は読み取った内容をエージェントに渡し、エージェントから渡された指示を実行します。",
         "status_agent_read_only": "エージェントだけでは何も変更しません。PlayGuard が閲覧のみモードだったか、PlayGuard を前回起動してからファームウェアが変わりました。",
         "state_agent": "{} · エージェント経由",
-        "state_agent_refused": "エージェント {} の更新が必要です（接続 › Boréale エージェント）",
+        "state_agent_refused": "エージェント {} の更新が必要です（接続 › コンポーネント）",
         "ask_body": "リモート接続から指示が届きました：{}。\n\nこの本体で実行しますか？",
         "ask_confirm": "実行する",
         "done": "リモートの指示を実行しました：{}。",
@@ -1750,8 +1741,8 @@
             "unknown_entity": "不明な指示",
             "invalid": "無効な値",
             "out_of_range": "値が範囲外",
-            "policy_off": "指示を拒否する設定（リモートアクセス）",
-            "timer_writes_disabled": "リモートでのプレイ時間の変更がオフ（リモートアクセス）",
+            "policy_off": "指示を拒否する設定（Home Assistant）",
+            "timer_writes_disabled": "リモートでのプレイ時間の変更がオフ（Home Assistant）",
             "read_only": "閲覧のみモード",
             "not_confirmed": "未確認",
             "gated": "プレイ時間のカウント中で、一時解除できなかった",
@@ -2119,7 +2110,7 @@
         "remove": "取り消す",
         "removed": "予約したプリセットを取り消しました。",
         "soon": "Home Assistant で対応",
-        "soon_note": "PlayGuard は開いている間しか動かないため、決まった日に自分でプリセットを切り替えることはできません。Home Assistant ならできます。「接続 › リモートアクセス」で本体を Home Assistant に接続し、オートメーションがカレンダーや学校の休みをもとにプリセット（本体の「プリセット」セレクト）を選びます。"
+        "soon_note": "PlayGuard は開いている間しか動かないため、決まった日に自分でプリセットを切り替えることはできません。Home Assistant ならできます。「接続 › Home Assistant」で本体を Home Assistant に接続し、オートメーションがカレンダーや学校の休みをもとにプリセット（本体の「プリセット」セレクト）を選びます。"
     },
     "sigpatch": {
         "set_aside": "sigpatchファイルを退避する",
@@ -2129,10 +2120,13 @@
         "done": "sigpatchファイルを退避しました。本体を再起動してから、もう一度フォワーダーを試してください。"
     },
     "boreale": {
-        "this_app": "このアプリ",
+        "others": "ほかのBoréale homebrew",
         "open_manual": "Homebrew メニューから {} を開いてください。"
     },
     "kit": {
+        "link": {
+            "title": "接続"
+        },
         "about": {
             "support_body": "{0}は無料・オープンソースで、広告はありません。ご家族の役に立っていれば、開発を応援できます：スマートフォンでコードを読み取ってください。"
         },
@@ -2182,16 +2176,14 @@
         "write_err": "休憩をSDカードに保存できませんでした。"
     },
     "server": {
-        "section": "自分のサーバー",
         "title": "Lanternサーバー",
+        "off_title": "まだ接続していません",
+        "connect": "サーバーに接続",
         "backups": "暗号化バックアップ",
         "not_connected": "未接続",
         "signed_out": "もう一度サインイン",
         "connect_why": "PlayGuardを自分のLanternサーバーにつなぎます。そのサーバーがPlayGuardのためにできることが、ここに表示されます。",
         "note_asking": "サーバーにできることを問い合わせています…",
-        "note_backups": "送る前にこの本体で暗号化するので、サーバーは中身を読めません。同意すると、変更があったときに1日1回まで送ります。PINコード、サーバーとそのアクセス権は決して含まれません。",
-        "note_messages": "このサーバーを運営している人からのメッセージをここで読み、返信できます。",
-        "note_sharing": "この本体がサーバーに伝える内容を選べます。PINが必要なのは同意するときだけで、停止するときは不要です。",
         "note_nothing": "現在、このサーバーにはPlayGuard向けの機能がありません。",
         "note_silent": "現在、サーバーが応答しません。",
         "note_signed_out": "サーバーがこの本体のアクセス権を受け付けなくなりました。続けるには、もう一度サインインしてください。",
@@ -2331,6 +2323,18 @@
         "clock": {
             "what": "プレイ時間の制限はネットワーク時計を基準にしています。時計が不正確な場合（任天堂のサーバーに接続しない本体など）は、ここで公開タイムサーバーを使って合わせてください。",
             "limits": "時計を変更すると、今日のプレイ時間がリセットされ、1日の上限がすべて使えるようになります。"
+        },
+        "published": {
+            "what": "みまもり設定は常に送信されます。オフにした情報はブローカーから消去され、Home Assistant から削除されます。"
+        },
+        "server_backups": {
+            "what": "送る前にこの本体で暗号化するので、サーバーは中身を読めません。同意すると、変更があったときに1日1回まで送ります。PINコード、サーバーとそのアクセス権は決して含まれません。"
+        },
+        "server_messages": {
+            "what": "このサーバーを運営している人からのメッセージをここで読み、返信できます。"
+        },
+        "server_sharing": {
+            "what": "この本体がサーバーに伝える内容を選べます。PINが必要なのは同意するときだけで、停止するときは不要です。"
         }
     },
     "sections": {

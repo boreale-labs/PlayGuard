@@ -5,7 +5,7 @@
 // there (play_data::shown, util/homebrew_view), whatever it was called or
 // however often its forwarder was made again. Nothing is written to the
 // console, and the limits, the week's budget and the archive keep the console's
-// own figures; Remote access adds it to the account's time (util/account_time).
+// own figures; the link to Home Assistant adds it to the account's time (util/account_time).
 // UI thread only.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
@@ -39,7 +39,7 @@ activity_history::Homebrews for_history(const play_data::Key& account);
 // reads it alone: an account deleted from the console has nothing any more,
 // and a forwarder made again under the same name goes with the others.
 void settle();
-// homebrew_owners.json as it is now (settled), for Remote access's time per account
+// homebrew_owners.json as it is now (settled), for the link to Home Assistant's time per account
 // (util/account_time), "" when nobody was given one. The first call with a
 // homebrew given notes `today` ("YYYY-MM-DD") as the day it counts from there.
 std::string owners_text(const std::string& today);

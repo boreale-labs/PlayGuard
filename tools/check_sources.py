@@ -52,6 +52,7 @@ ACTION_SCREENS = {
     "source/action/notice_sources.cpp": {"activity/onboarding_activity.hpp",           # what the bell's entries open:
                                   "tab/clock_tab.hpp"},                         # First steps, the network clock
     "source/action/profile_flow.cpp": {"activity/profiles_activity.hpp"},       # the profiles' screen
+    "source/action/server_backup_flow.cpp": {"activity/lantern_server_activity.hpp"},   # what the backup's notice opens
     "source/action/sys_notes_flow.cpp": {"activity/sys_notes_activity.hpp"},    # the release notes' screen
 }
 

@@ -1,7 +1,7 @@
 # Remote link design: the optional MQTT agent and Home Assistant
 
 **Status: phases A, B0, B and C implemented** (the C core in `library/boreale-link/modules/playguard/sync/`,
-PlayGuard's autonomous mode and its *Remote access* screen, CI against a
+PlayGuard's autonomous mode and its *Home Assistant* screen, CI against a
 local Mosquitto; the optional modules screen; the agent sysmodule, its
 `pg:agent` service, PlayGuard's agent mode and the agent's update from
 PlayGuard with its roll-back, with a simulated agent in CI;

@@ -97,6 +97,7 @@ void test_link_and_clock()
     CHECK(with(Setting::AgentChecks, &Facts::link, false));   // the agent checks without the link too
     CHECK(!with(Setting::PublishIcons, &Facts::games_sent, false));
     CHECK(!with(Setting::PublishSerial, &Facts::hardware_sent, false));
+    CHECK(!with(Setting::DiscoveryPrefix, &Facts::discovery, false));
     CHECK(!with(Setting::SetClock, &Facts::internet_time, false));
 }
 

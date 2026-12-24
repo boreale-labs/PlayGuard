@@ -453,14 +453,14 @@
         "rename": {
             "prompt": "In PlayGuard angezeigter Name",
             "restore": "Ursprünglichen Namen wiederherstellen",
-            "note": "Nur PlayGuard zeigt diesen Namen. Das HOME-Menü, die Daten der Konsole und Fernzugriff behalten den ursprünglichen."
+            "note": "Nur PlayGuard zeigt diesen Namen. Das HOME-Menü, die Daten der Konsole und Home Assistant behalten den ursprünglichen."
         },
         "picture": {
             "change": "Bild ändern",
             "restore": "Original-Symbol wiederherstellen",
             "title": "Sein Bild in PlayGuard",
             "own_note": "Das der Konsole",
-            "note": "Nur PlayGuard zeigt dieses Bild. Das HOME-Menü, die Forwarder und Fernzugriff behalten das Original-Symbol.",
+            "note": "Nur PlayGuard zeigt dieses Bild. Das HOME-Menü, die Forwarder und Home Assistant behalten das Original-Symbol.",
             "save_err": "Das Bild konnte nicht auf der SD-Karte gespeichert werden."
         },
         "sessions": {
@@ -1212,11 +1212,6 @@
         "refresh_title": "Mit einem älteren Loader erstellte Forwarder",
         "refresh_detail": "{}: von einem älteren PlayGuard erstellt. Neu erstellt starten sie ihre Homebrew-App mit dem Loader dieses Builds."
     },
-    "hub": {
-        "section_link": "Link",
-        "section_homebrews": "Homebrews",
-        "section_modules": "Optionale Module"
-    },
     "hbmenu": {
         "section": "Homebrew-Menü",
         "cell": "Homebrew-Menü sperren",
@@ -1637,18 +1632,17 @@
         "unknown": "Systemanwendung ({})"
     },
     "sync": {
-        "title": "Fernzugriff",
-        "intro": "Verbindet diese Konsole mit einem MQTT-Broker (der Mosquitto-App von Home Assistant oder einem anderen): Home Assistant zeigt dann ihren Status und ihre Spielzeit an und kann ihr Befehle senden. Die Verbindung läuft, solange PlayGuard geöffnet ist, oder ständig mit dem Boréale-Agenten (Verbindungen › Boréale-Agent), der sie für alle Boréale-Homebrews aufrechterhält. Die Einstellungen des Brokers werden in {} gespeichert, die übrigen in {}.",
-        "section_status": "Home-Assistant-Verbindung (MQTT)",
+        "title": "Home Assistant",
+        "off_title": "Noch nicht verbunden",
+        "off_text": "Spielzeit in Home Assistant verfolgen und von dort Befehle an diese Konsole senden.",
+        "connect": "Diese Konsole verbinden",
+        "connection": "Verbindung",
         "status": "Status",
         "sync_now": "Jetzt synchronisieren",
         "sync_now_done": "Alles wird erneut veröffentlicht.",
         "not_running": "Die Verbindung läuft nicht: Schalten Sie sie ein und tragen Sie zuerst den Broker ein.",
         "log": "Protokoll",
-        "section_broker": "Broker (MQTT)",
-        "broker": "Broker-Einstellungen",
         "none": "Nicht festgelegt",
-        "section_console": "Diese Konsole",
         "id": "Konsolen-ID",
         "id_body": "Die ID der Konsole beim Broker: {}. Die Topics der Konsole beginnen mit {}. Die Konsole erzeugt die ID selbst; sie ist nie die Seriennummer.",
         "policy": "Empfangene Befehle",
@@ -1660,7 +1654,6 @@
         "timer_writes": "Befehle dürfen die Spielzeit ändern",
         "timer_writes_body": "Befehle dürfen dann die Spielzeitlimits, die Schlafenszeit und die Zusatzzeit ändern. Wenn die Spielzeit gezählt wird, hebt PlayGuard die Altersbeschränkungen mit der gespeicherten Geheimzahl kurz auf, schreibt und aktiviert sie wieder, wie bei einer hier vorgenommenen Änderung. Jeder, der an Ihren Broker veröffentlichen kann, könnte sie dann ändern: Geben Sie PlayGuard einen eigenen Broker-Benutzer.",
         "timer_writes_confirm": "Zulassen",
-        "section_ha": "Home Assistant",
         "ha_connect": "Mit Home Assistant verbinden",
         "ha_install_body": "Scannen Sie mit einem Smartphone, auf dem sich Home Assistant öffnet (My Home Assistant fragt einmal nach seiner Adresse). 1: Installieren Sie PlayGuard aus dem Marketplace: Die Konsole erscheint dann von selbst. 2: Falls nicht, fügen Sie sie hinzu.",
         "ha_marketplace": "1. PlayGuard im Marketplace",
@@ -1668,13 +1661,11 @@
         "ha_add": "2. Konsole hinzufügen",
         "ha_add_caption": "Konsolen-ID: {}",
         "ha_add_caption_none": "Falls Home Assistant sie nicht anbietet",
-        "ha_connect_hint": "MQTT- und Entitäten-Schritte",
         "discovery": "Das Gerät in Home Assistant anlegen (MQTT-Discovery)",
         "report": "Angeforderte Diagnoseberichte veröffentlichen",
         "serial": "Die Seriennummer veröffentlichen (nur an den Broker)",
         "published_data": "Veröffentlichte Daten",
         "published_count": "{} von {}",
-        "published_note": "Die Altersbeschränkungen werden immer veröffentlicht. Was ausgeschaltet ist, wird vom Broker gelöscht und aus Home Assistant entfernt.",
         "publish_activity": "Die Spielzeit veröffentlichen (heute, die Woche, jeder Tag)",
         "publish_games": "Die Spiele veröffentlichen (die Liste, die Spielzeit jedes Spiels)",
         "publish_icons": "Die Symbole der Spiele veröffentlichen (installierte und gespielte)",
@@ -1707,7 +1698,7 @@
         "status_agent": "Der Agent {} hält die Verbindung: PlayGuard gibt ihm weiter, was es liest, und führt die Befehle aus, die er übergibt.",
         "status_agent_read_only": "Allein ändert der Agent nichts: PlayGuard war im Schreibschutzmodus, oder die Firmware hat sich seit dem letzten Start von PlayGuard geändert.",
         "state_agent": "{} · über den Agenten",
-        "state_agent_refused": "Der Agent {} muss aktualisiert werden (Verbindungen › Boréale-Agent)",
+        "state_agent_refused": "Der Agent {} muss aktualisiert werden (Verbindungen › Komponenten)",
         "ask_body": "Ein Befehl kam über die Fernverbindung: {}.\n\nAuf dieser Konsole ausführen?",
         "ask_confirm": "Ausführen",
         "done": "Fernbefehl ausgeführt: {}.",
@@ -1750,8 +1741,8 @@
             "unknown_entity": "unbekannter Befehl",
             "invalid": "ungültiger Wert",
             "out_of_range": "Wert außerhalb des Bereichs",
-            "policy_off": "Befehle werden abgelehnt (Fernzugriff)",
-            "timer_writes_disabled": "Ändern der Spielzeit aus der Ferne ist aus (Fernzugriff)",
+            "policy_off": "Befehle werden abgelehnt (Home Assistant)",
+            "timer_writes_disabled": "Ändern der Spielzeit aus der Ferne ist aus (Home Assistant)",
             "read_only": "Schreibschutzmodus",
             "not_confirmed": "nicht bestätigt",
             "gated": "die Spielzeit wird gezählt, und die Sperre ließ sich nicht aufheben",
@@ -2119,7 +2110,7 @@
         "remove": "Entfernen",
         "removed": "Geplantes Profil entfernt.",
         "soon": "Mit Home Assistant",
-        "soon_note": "PlayGuard läuft nur, während es geöffnet ist, und kann daher nicht von selbst am richtigen Tag das Profil wechseln. Home Assistant kann es: Verbindungen › Fernzugriff verbindet die Konsole damit, und eine Automatisierung wählt das Profil (seine Auswahl „Profil“) nach einem Kalender oder den Schulferien."
+        "soon_note": "PlayGuard läuft nur, während es geöffnet ist, und kann daher nicht von selbst am richtigen Tag das Profil wechseln. Home Assistant kann es: Verbindungen › Home Assistant verbindet die Konsole damit, und eine Automatisierung wählt das Profil (seine Auswahl „Profil“) nach einem Kalender oder den Schulferien."
     },
     "sigpatch": {
         "set_aside": "Die Sigpatch-Dateien beiseitelegen",
@@ -2129,10 +2120,13 @@
         "done": "Die Sigpatch-Dateien sind beiseitegelegt. Starten Sie die Konsole neu und versuchen Sie den Forwarder dann erneut."
     },
     "boreale": {
-        "this_app": "Diese App",
+        "others": "Andere Boréale-Homebrews",
         "open_manual": "Öffnen Sie {} über das Homebrew-Menü."
     },
     "kit": {
+        "link": {
+            "title": "Verbindung"
+        },
         "about": {
             "support_body": "{0} ist kostenlos, quelloffen und werbefrei. Wenn es Ihrer Familie hilft, können Sie die Entwicklung unterstützen: Scannen Sie einen Code mit Ihrem Smartphone."
         },
@@ -2182,16 +2176,14 @@
         "write_err": "Die Pausen konnten nicht auf der SD-Karte gespeichert werden."
     },
     "server": {
-        "section": "Auf Ihrem eigenen Server",
         "title": "Lantern-Server",
+        "off_title": "Noch nicht verbunden",
+        "connect": "Server verbinden",
         "backups": "Verschlüsselte Sicherungen",
         "not_connected": "Nicht verbunden",
         "signed_out": "Neu anmelden",
         "connect_why": "Verbinden Sie PlayGuard mit Ihrem eigenen Lantern-Server. Was dieser Server für PlayGuard tun kann, steht dann hier.",
         "note_asking": "PlayGuard fragt den Server, was er für PlayGuard tun kann…",
-        "note_backups": "Wird auf dieser Konsole verschlüsselt, bevor sie gesendet wird: Der Server kann sie nicht lesen. Nach Ihrer Zustimmung sendet PlayGuard höchstens eine pro Tag, wenn sich etwas geändert hat. Nie enthalten: die PIN, Ihre Server und deren Zugänge.",
-        "note_messages": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten.",
-        "note_sharing": "Sie entscheiden, was diese Konsole dem Server mitteilt. Die PIN wird vor einem Ja verlangt, nie zum Beenden.",
         "note_nothing": "Dieser Server bietet PlayGuard derzeit nichts an.",
         "note_silent": "Der Server antwortet derzeit nicht.",
         "note_signed_out": "Der Server akzeptiert den Zugang dieser Konsole nicht mehr. Melden Sie sich neu an, um fortzufahren.",
@@ -2331,6 +2323,18 @@
         "clock": {
             "what": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
             "limits": "Das Ändern der Uhrzeit setzt die heutige Spielzeit zurück: Das ganze Tageslimit steht wieder zur Verfügung."
+        },
+        "published": {
+            "what": "Die Altersbeschränkungen werden immer veröffentlicht. Was ausgeschaltet ist, wird vom Broker gelöscht und aus Home Assistant entfernt."
+        },
+        "server_backups": {
+            "what": "Wird auf dieser Konsole verschlüsselt, bevor sie gesendet wird: Der Server kann sie nicht lesen. Nach Ihrer Zustimmung sendet PlayGuard höchstens eine pro Tag, wenn sich etwas geändert hat. Nie enthalten: die PIN, Ihre Server und deren Zugänge."
+        },
+        "server_messages": {
+            "what": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten."
+        },
+        "server_sharing": {
+            "what": "Sie entscheiden, was diese Konsole dem Server mitteilt. Die PIN wird vor einem Ja verlangt, nie zum Beenden."
         }
     },
     "sections": {

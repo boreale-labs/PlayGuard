@@ -3,37 +3,35 @@
 
 #include <cstring>
 #include <format>
-#include <string>
+#include <utility>
 #include <vector>
 
-#include <aurore/cadran/ui/cadran_kit.hpp>
+#include <aurore/cadran/ui/cadran_list.hpp>
 
 #include "action/ha_update_flow.hpp"
-#include "action/ntp_pick_flow.hpp"
 #include "action/pin_lock.hpp"
 #include "action/settings_facts.hpp"
 #include "action/sync_conf_edit.hpp"
 #include "action/sync_flow.hpp"
 #include "activity/link_conf_activity.hpp"
 #include "activity/log_activity.hpp"
-#include "activity/published_activity.hpp"
-#include "bl_agent_conf.h"
 #include "bl_net.h"
+#include "core/platform.h"
 #include "ui/play_ui.hpp"
-#include "util/config.hpp"
-#include "util/paths.hpp"
+#include "util/klog.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/sync_files.hpp"
 #include "view/ha_links.hpp"
 
-#include "core/platform.h"
-#include "util/klog.hpp"
-#include "view/setting_help.hpp"
-
 using namespace aurore::literals;
+using settings_lines::Line;
+using settings_lines::Lines;
+using settings_rules::Setting;
 
 namespace
 {
+using After = std::function<void()>;
+
 const SyncPolicy POLICIES[] = { SyncPolicy_Ask, SyncPolicy_Auto, SyncPolicy_Off };
 
 std::string policy_text(SyncPolicy p)
@@ -66,323 +64,13 @@ std::string problem_text(const SyncConf& c)
     if (!c.username[0] && !c.allow_anonymous) return "playguard/sync/problem_user"_i18n;
     return p;
 }
-}   // namespace
 
-void SyncActivity::onResume()
+// How the link stands, in a line, and its colour's theme key.
+std::string status_text(const SyncConf& conf, const char*& color)
 {
-    klog::verbose("sync", "SyncActivity: resumed");
-    if (this->broker_opened || this->published_opened) {
-        // Back from the broker's or the published data's screen: their
-        // settings may have changed.
-        this->broker_opened = false;
-        this->published_opened = false;
-        this->conf = sync_files::load();
-        this->agent = sync_files::load_agent();
-        this->refresh();
-    }
-    ui::keep_focus(this);   // after a dialog whose opener went (ui.hpp)
-}
-
-void SyncActivity::onContentAvailable()
-{
-    klog::debug("sync", "SyncActivity: opened");
-    intro->setSingleLine(false);
-    agent_note->setSingleLine(false);
-    this->conf = sync_files::load();
-    this->agent = sync_files::load_agent();
-
-    broker->registerClickAction([this](aurore::View*) {
-        klog::debug("sync", "tap: broker");
-        // The screen is the kit's, shared with the other Boréale homebrews;
-        // the PIN and what follows a change are PlayGuard's, through its hooks.
-        SyncActivity::install_broker_hooks();
-        this->broker_opened = true;
-        aurore::Application::pushActivity(new LinkConfActivity());
-        return true;
-    });
-
-    policy->registerClickAction([this](aurore::View*) {
-        klog::debug("sync", "tap: policy");
-        std::vector<std::string> labels;
-        int selected = 0;
-        for (size_t i = 0; i < 3; i++) {
-            labels.push_back(policy_text(POLICIES[i]));
-            if (POLICIES[i] == conf.policy) selected = (int)i;
-        }
-        ui::pick("playguard/sync/policy"_i18n, labels, selected, [this](int index) {
-            SyncConf next = this->conf;
-            next.policy = POLICIES[index];
-            this->commit(next);
-        });
-        return true;
-    });
-
-    timer->init("playguard/sync/timer_writes"_i18n, conf.remote_timer_writes, [this](bool on) {
-        if (!on) {
-            SyncConf next = this->conf;
-            next.remote_timer_writes = false;
-            if (!this->commit(next)) timer->setOn(this->conf.remote_timer_writes, false);
-            return;
-        }
-        // Back off until the parent confirms: the switch shows what is saved.
-        timer->setOn(false, false);
-        ui::confirm("playguard/sync/timer_writes_body"_i18n, "playguard/sync/timer_writes_confirm"_i18n, [this]() {
-            SyncConf next = this->conf;
-            next.remote_timer_writes = true;
-            this->commit(next);
-        }, nullptr, true);
-    });
-
-    discovery->init("playguard/sync/discovery"_i18n, conf.ha_discovery, [this](bool on) {
-        SyncConf next = this->conf;
-        next.ha_discovery = on;
-        if (!this->commit(next)) discovery->setOn(this->conf.ha_discovery, false);
-    });
-
-    // The agent's own checks (agent.conf), on unless its file says 0: the
-    // same PIN check as the link's settings, since they let it reach the network.
-    agent_versions->init("playguard/sync/agent_versions"_i18n, agent.check_versions, [this](bool on) {
-        sync_files::AgentSettings next = this->agent;
-        next.check_versions = on;
-        if (!this->commit_agent(next)) agent_versions->setOn(this->agent.check_versions, false);
-    });
-    agent_clock->init("playguard/sync/agent_clock"_i18n, agent.check_clock, [this](bool on) {
-        sync_files::AgentSettings next = this->agent;
-        next.check_clock = on;
-        if (!this->commit_agent(next)) agent_clock->setOn(this->agent.check_clock, false);
-    });
-    // The agent starts from the server PlayGuard uses (region default included).
-    ntp_pick::follow_agent(ntp_pick::current_server(), ui::guarded(this->alive, [this]() {
-        this->agent = sync_files::load_agent();
-        this->refresh();
-    }));
-    // The time server is PlayGuard's own (Tools › Clock); the agent follows it.
-    agent_ntp->registerClickAction([this](aurore::View*) {
-        klog::debug("sync", "tap: agent_ntp");
-        if (!pin_lock::allow_change()) {
-            ui::notify(pin_lock::refusal_text());
-            return true;
-        }
-        ntp_pick::pick_server(ui::guarded(this->alive, [this]() {
-            this->agent = sync_files::load_agent();
-            this->refresh();
-        }));
-        return true;
-    });
-
-    // No setting changes here: shown whatever the link's state (the integration
-    // is installed before the link works), without the PIN check. Once the
-    // integration said which version Home Assistant runs: that version, and
-    // its newer release's screen.
-    this->refresh_ha_install();
-    ha_install->registerClickAction([this](aurore::View*) {
-        klog::debug("sync", "tap: ha_install");
-        if (!ha_update_flow::newer().empty()) {
-            ha_update_flow::open();
-            return true;
-        }
-        ha_links::show(sync_flow::device_id());
-        return true;
-    });
-
-    // What is published beside the parental controls: its own screen.
-    published->registerClickAction([this](aurore::View*) {
-        klog::debug("sync", "tap: published");
-        this->published_opened = true;
-        aurore::Application::pushActivity(new PublishedActivity());
-        return true;
-    });
-
-    // What each setting does, on ZL or a touch on its mark (boreale-kit's).
-    setting_help::attach(policy.getView(), "playguard/help/orders");
-    setting_help::attach(agent_versions.getView(), "playguard/help/agent_checks", "playguard/sync/section_agent"_i18n);
-    setting_help::attach(discovery.getView(), "playguard/help/discovery");
-
-    status->registerClickAction([this](aurore::View*) {
-        klog::debug("sync", "tap: status");
-        const sync_flow::Status st = sync_flow::status();
-        std::string text = this->status_line;
-        const SyncStatus& l = st.link;
-        if (st.agent) {
-            text += "\n\n" + aurore::getStr("playguard/sync/status_agent", st.agent_version);
-            if (st.agent_read_only) text += "\n" + "playguard/sync/status_agent_read_only"_i18n;
-        }
-        if (st.running) {
-            text += "\n\n" + aurore::getStr("playguard/sync/status_counts", (int)l.publishes, (int)l.orders,
-                                          (int)l.rejected, (int)st.pending);
-            if (l.protocol)
-                text += "\n" + aurore::getStr("playguard/sync/status_protocol", l.protocol == MQTT_V5 ? "5.0" : "3.1.1");
-            if (l.last_result[0]) text += "\n" + aurore::getStr("playguard/sync/status_last", l.last_result);
-            if (l.error[0]) text += "\n" + aurore::getStr("playguard/sync/status_error", l.error);
-        }
-        ui::info(text);
-        return true;
-    });
-
-    sync_now->registerClickAction([](aurore::View*) {
-        klog::debug("sync", "tap: sync_now");
-        if (!sync_flow::status().running) {
-            ui::notify("playguard/sync/not_running"_i18n);
-            return true;
-        }
-        sync_flow::sync_now();
-        ui::notify("playguard/sync/sync_now_done"_i18n);
-        return true;
-    });
-
-    log->registerClickAction([](aurore::View*) {
-        klog::debug("sync", "tap: log");
-        aurore::Application::pushActivity(new LogActivity());
-        return true;
-    });
-
-    id->registerClickAction([this](aurore::View*) {
-        klog::debug("sync", "tap: id");
-        // This system's (an emuMMC is a device of its own), as it is on the broker.
-        const std::string device = sync_flow::device_id();
-        if (device.empty()) return true;
-        ui::info(aurore::getStr("playguard/sync/id_body", device, std::format("{}/{}", conf.topic_prefix, device)));
-        return true;
-    });
-
-    this->refresh();
-    this->status_timer.setCallback([this]() { this->refresh_status(); });
-    this->status_timer.start(1000);
-}
-
-SyncActivity::~SyncActivity()
-{
-    *alive = false;
-}
-
-bool SyncActivity::commit(SyncConf next)
-{
-    return sync_conf_edit::commit(this->conf, next, this->alive, [this](const SyncConf& shown) {
-        this->conf = shown;
-        this->refresh();
-    });
-}
-
-bool SyncActivity::commit_agent(const sync_files::AgentSettings& next)
-{
-    if (!pin_lock::allow_change()) {
-        klog::info("sync", "agent setting change refused by the PIN gate");
-        ui::notify(pin_lock::refusal_text());
-        this->refresh();
-        return false;
-    }
-    klog::info("sync", "agent settings changed");
-    this->agent = next;
-    this->refresh();
-    const ui::Weak screen = this->alive;
-    ui::write_later("agent.conf", [screen, next, this]() {
-        std::string error;
-        const bool saved = sync_files::save_agent(next, &error);
-        aurore::sync([screen, saved, error, this]() {
-            if (!saved) ui::error("playguard/sync/save_err"_i18n + " — " + error);
-            // What is on the card, saved or not.
-            ui::guarded(screen, [this]() {
-                this->agent = sync_files::load_agent();
-                this->refresh();
-            })();
-        });
-    }, "agent.conf");
-    return true;
-}
-
-void SyncActivity::install_broker_hooks()
-{
-    static bool done = false;
-    if (done) return;
-    done = true;
-    LinkConfActivity::Hooks& h = LinkConfActivity::hooks();
-    // The link can change the console: the same PIN as a console change.
-    h.allowed = []() {
-        if (pin_lock::allow_change()) return true;
-        ui::notify(pin_lock::refusal_text());
-        return false;
-    };
-    // The broker's settings were saved: the console gets its id once the link
-    // is on, then the link (and the agent) read the settings again.
-    h.changed = []() {
-        uint8_t random[4] = { 0, 0, 0, 0 };
-        const bool have_random = platform_random(random, sizeof(random));
-        ui::write_later("sync.conf", [random, have_random]() {
-            SyncConf c = sync_files::load();
-            std::string error;
-            const bool needs_id = c.enabled && !sync_conf_id_valid(c.console_id);
-            const bool no_random = needs_id && !have_random;
-            bool failed = false;
-            if (needs_id && have_random) {
-                sync_files::ensure_id(c, random);
-                failed = !sync_files::save(c, &error);
-            }
-            aurore::sync([no_random, failed, error]() {
-                if (no_random) ui::error("playguard/sync/no_random"_i18n);
-                else if (failed) ui::error("playguard/sync/save_err"_i18n + " — " + error);
-                sync_files::export_nro_state();
-                sync_flow::reload();
-            });
-        }, "sync.conf");
-    };
-}
-
-void SyncActivity::refresh()
-{
-    klog::verbose("sync", "SyncActivity: refresh");
-    intro->setText(aurore::getStr("playguard/sync/intro", sync_files::link_file(), sync_files::conf_file()));
-    const char* color = nullptr;
-    broker->setDetailText(LinkConfActivity::summary(&color));
-    broker->detail->setThemeColor("textColor", color);
-    policy->setDetailText(policy_text(conf.policy));
-    timer->setOn(conf.remote_timer_writes, false);
-    discovery->setOn(conf.ha_discovery, false);
-    agent_versions->setOn(agent.check_versions, false);
-    agent_clock->setOn(agent.check_clock, false);
-    agent_ntp->setDetailText(ntp_pick::current_server());
-    // Off, the link has its broker to set, how to connect and what it says;
-    // the rest would act on nothing, and is as it was once it is on.
-    using settings_rules::Setting;
-    settings_rules::Facts facts;
-    settings_facts::link(facts, conf);
-    settings_facts::agent(facts);
-    const bool on = settings_rules::applies(Setting::Link, facts);
-    for (aurore::View* v : { (aurore::View*)sync_now.getView(), (aurore::View*)log.getView(), (aurore::View*)published.getView(),
-                             (aurore::View*)console_header.getView(), (aurore::View*)id.getView(), (aurore::View*)policy.getView(),
-                             (aurore::View*)discovery.getView() })
-        ui::set_visible(v, on);
-    ui::set_visible(timer.getView(), settings_rules::applies(Setting::OrdersTimer, facts));
-    // The checks are the agent's: without it, nothing makes them.
-    const bool checks = settings_rules::applies(Setting::AgentChecks, facts);
-    for (aurore::View* v : { (aurore::View*)agent_header.getView(), (aurore::View*)agent_versions.getView(),
-                             (aurore::View*)agent_clock.getView(), (aurore::View*)agent_ntp.getView() })
-        ui::set_visible(v, checks);
-    ui::set_visible(agent_note.getView(), checks && sync_files::agent_written_by_newer());
-    klog::debug("sync", "shown: link {}, orders {}, agent {}", facts.link, facts.orders, facts.agent);
-    published->setDetailText(PublishedActivity::summary(conf));
-    const std::string device = sync_flow::device_id();
-    id->setDetailText(!device.empty() ? device : "playguard/sync/none"_i18n);
-    this->refresh_status();
-}
-
-void SyncActivity::refresh_ha_install()
-{
-    // An action row, whatever the state: its chevron says it opens a screen (the
-    // steps, or the newer integration's release when there is one).
-    const std::string installed = ha_update_flow::installed();
-    const std::string newer = installed.empty() ? std::string() : ha_update_flow::newer();
-    ha_install->setText("playguard/sync/ha_connect"_i18n);
-    ha_install->setDetailText((newer.empty() ? "playguard/sync/ha_connect_hint"_i18n
-                                             : aurore::getStr("playguard/tools/available", installed, newer)));
-    ha_install->detail->setThemeColor("textColor", newer.empty() ? "cadran/text2" : "cadran/amber");
-}
-
-void SyncActivity::refresh_status()
-{
-    this->refresh_ha_install();
     const sync_flow::Status st = sync_flow::status();
     std::string text;
-    const char* color = "cadran/text2";
+    color = "cadran/text2";
     if (sync_files::written_by_newer()) {
         text = "playguard/sync/state_newer"_i18n;
         color = "cadran/amber";
@@ -416,8 +104,317 @@ void SyncActivity::refresh_status()
         }
         if (st.agent) text = aurore::getStr("playguard/sync/state_agent", text);
     }
-    if (text == this->status_line) return;
-    this->status_line = text;
-    status->setDetailText(text);
-    status->detail->setThemeColor("textColor", color);
+    return text;
+}
+
+bool applies(Setting s, const SyncConf& conf)
+{
+    settings_rules::Facts facts;
+    settings_facts::link(facts, conf);
+    return settings_rules::applies(s, facts);
+}
+
+// What the kit's screen of the broker's settings asks of PlayGuard, once.
+void install_broker_hooks()
+{
+    static bool done = false;
+    if (done) return;
+    done = true;
+    LinkConfActivity::Hooks& h = LinkConfActivity::hooks();
+    // The link can change the console: the same PIN as a console change.
+    h.allowed = []() {
+        if (pin_lock::allow_change()) return true;
+        ui::notify(pin_lock::refusal_text());
+        return false;
+    };
+    h.advanced_elsewhere = true;   // with PlayGuard's own, on Advanced
+    // The broker's settings were saved: the console gets its id once the link
+    // is on, then the link (and the agent) read the settings again.
+    h.changed = []() {
+        uint8_t random[4] = { 0, 0, 0, 0 };
+        const bool have_random = platform_random(random, sizeof(random));
+        ui::write_later("sync.conf", [random, have_random]() {
+            SyncConf c = sync_files::load();
+            std::string error;
+            const bool needs_id = c.enabled && !sync_conf_id_valid(c.console_id);
+            const bool no_random = needs_id && !have_random;
+            bool failed = false;
+            if (needs_id && have_random) {
+                sync_files::ensure_id(c, random);
+                failed = !sync_files::save(c, &error);
+            }
+            aurore::sync([no_random, failed, error]() {
+                if (no_random) ui::error("playguard/sync/no_random"_i18n);
+                else if (failed) ui::error("playguard/sync/save_err"_i18n + " — " + error);
+                sync_files::export_nro_state();
+                sync_flow::reload();
+            });
+        }, "sync.conf");
+    };
+}
+
+void open_broker()
+{
+    install_broker_hooks();
+    aurore::Application::pushActivity(new LinkConfActivity());
+}
+
+const char* id_of(SyncActivity::Kind kind)
+{
+    switch (kind) {
+        case SyncActivity::Kind::PUBLISHED: return "published";
+        case SyncActivity::Kind::ORDERS: return "orders";
+        case SyncActivity::Kind::ADVANCED: return "advanced";
+        case SyncActivity::Kind::LINK: break;
+    }
+    return "link";
+}
+
+std::function<void()> opens_screen(SyncActivity::Kind kind)
+{
+    return [kind]() { aurore::Application::pushActivity(new SyncActivity(kind)); };
+}
+}   // namespace
+
+Lines SyncActivity::link_lines()
+{
+    const auto on = [this]() { return applies(Setting::Link, this->conf); };
+    Line connect    = settings_lines::opens("sy_connect", "bolt", "playguard/sync/connect"_i18n, {}, open_broker);
+    connect.applies = [on]() { return !on(); };
+    Line broker     = settings_lines::opens("sy_broker", "bolt", "playguard/sync/connection"_i18n, [this]() { return this->status_line; }, open_broker);
+    broker.applies  = on;
+    Line published    = settings_lines::opens("sy_published", "upload", "playguard/sync/published_data"_i18n, [this]() {
+        // What is not on its screen is not counted either.
+        const settings_lines::Count of = settings_lines::switches(this->published_lines());
+        return aurore::getStr("playguard/sync/published_count", (int)of.on, (int)of.total);
+    }, opens_screen(Kind::PUBLISHED));
+    published.applies = on;
+    Line orders    = settings_lines::opens("sy_orders", "download", "playguard/sync/policy"_i18n, [this]() { return policy_text(this->conf.policy); }, opens_screen(Kind::ORDERS));
+    orders.help    = "playguard/help/orders";
+    orders.applies = on;
+    Line now    = settings_lines::value("sy_sync_now", "refresh", "playguard/sync/sync_now"_i18n, {}, [](const After&) {
+        if (!sync_flow::status().running) return ui::notify("playguard/sync/not_running"_i18n);
+        sync_flow::sync_now();
+        ui::notify("playguard/sync/sync_now_done"_i18n);
+    });
+    now.applies = on;
+    // No setting changes here: shown whatever the link's state (the integration is
+    // installed before the link works), without the PIN check. Once the integration
+    // said which version Home Assistant runs, and there is a newer one: its screen.
+    Line install = settings_lines::opens("sy_ha_install", "home", "playguard/sync/ha_connect"_i18n, []() {
+        const std::string newer = ha_update_flow::newer();
+        return newer.empty() ? std::string() : aurore::getStr("playguard/tools/available", ha_update_flow::installed(), newer);
+    }, []() {
+        if (!ha_update_flow::newer().empty()) ha_update_flow::open();
+        else ha_links::show(sync_flow::device_id());
+    });
+    Line advanced    = settings_lines::opens("sy_advanced", "settings", "playguard/play_timer/section_advanced"_i18n, {}, opens_screen(Kind::ADVANCED));
+    advanced.applies = on;
+    return { connect, broker, published, orders, now, install, advanced };
+}
+
+Lines SyncActivity::published_lines()
+{
+    const auto flag = [this](const char* id, const char* icon, const char* name, bool SyncConf::*field) {
+        return settings_lines::toggle(id, icon, aurore::getStr(name), [this, field]() { return this->conf.*field; }, [this, field](bool now) {
+            SyncConf next = this->conf;
+            next.*field = now;
+            if (settings_rules::fallback(next)) klog::info("sync", "the games are not published any more: nor are their icons");
+            this->commit(next);
+        });
+    };
+    Line activity       = flag("pb_activity", "activity", "playguard/sync/publish_activity", &SyncConf::publish_activity);
+    activity.help       = "playguard/help/published";
+    activity.help_title = "playguard/sync/published_data"_i18n;
+    // The games' icons go with the games, the serial number with the hardware.
+    Line icons     = flag("pb_icons", "eye", "playguard/sync/publish_icons", &SyncConf::publish_icons);
+    icons.applies  = [this]() { return applies(Setting::PublishIcons, this->conf); };
+    Line serial    = flag("pb_serial", "tag", "playguard/sync/serial", &SyncConf::publish_serial);
+    serial.applies = [this]() { return applies(Setting::PublishSerial, this->conf); };
+    return { activity,
+             flag("pb_games", "gamepad", "playguard/sync/publish_games", &SyncConf::publish_games),
+             icons,
+             flag("pb_console", "server", "playguard/sync/publish_console", &SyncConf::publish_console),
+             flag("pb_network", "globe", "playguard/sync/publish_network", &SyncConf::publish_network),
+             flag("pb_hardware", "chip", "playguard/sync/publish_hardware", &SyncConf::publish_hardware),
+             serial,
+             flag("pb_report", "info", "playguard/sync/report", &SyncConf::publish_report) };
+}
+
+Lines SyncActivity::orders_lines()
+{
+    Line policy = settings_lines::value("sy_policy", "download", "playguard/sync/policy"_i18n, [this]() { return policy_text(this->conf.policy); }, [this](const After&) {
+        std::vector<std::string> labels;
+        int selected = 0;
+        for (size_t i = 0; i < std::size(POLICIES); i++) {
+            labels.push_back(policy_text(POLICIES[i]));
+            if (POLICIES[i] == this->conf.policy) selected = (int)i;
+        }
+        ui::pick("playguard/sync/policy"_i18n, labels, selected, [this](int index) {
+            SyncConf next = this->conf;
+            next.policy = POLICIES[index];
+            this->commit(next);
+        });
+    });
+    policy.help = "playguard/help/orders";
+    Line timer  = settings_lines::toggle("sy_timer", "timer", "playguard/sync/timer_writes"_i18n, [this]() { return this->conf.remote_timer_writes; }, [this](bool on) {
+        const auto write = [this, on]() {
+            SyncConf next = this->conf;
+            next.remote_timer_writes = on;
+            this->commit(next);
+        };
+        // On once the parent confirms: until then the switch shows what is saved.
+        if (on) ui::confirm("playguard/sync/timer_writes_body"_i18n, "playguard/sync/timer_writes_confirm"_i18n, write, nullptr, true);
+        else write();
+    });
+    timer.applies = [this]() { return applies(Setting::OrdersTimer, this->conf); };
+    return { policy, timer };
+}
+
+Lines SyncActivity::advanced_lines()
+{
+    Line status = settings_lines::value("sy_status", "info", "playguard/sync/status"_i18n, {}, [this](const After&) { this->show_status(); });
+    Line log    = settings_lines::opens("sy_log", "list", "playguard/sync/log"_i18n, {}, []() { aurore::Application::pushActivity(new LogActivity()); });
+    Line id     = settings_lines::value("sy_id", "tag", "playguard/sync/id"_i18n, []() {
+        const std::string device = sync_flow::device_id();
+        return device.empty() ? "playguard/sync/none"_i18n : device;
+    }, [this](const After&) {
+        // This system's (an emuMMC is a device of its own), as it is on the broker.
+        const std::string device = sync_flow::device_id();
+        if (!device.empty()) ui::info(aurore::getStr("playguard/sync/id_body", device, std::format("{}/{}", this->conf.topic_prefix, device)));
+    });
+    Line discovery = settings_lines::toggle("sy_discovery", "home", "playguard/sync/discovery"_i18n, [this]() { return this->conf.ha_discovery; }, [this](bool on) {
+        SyncConf next = this->conf;
+        next.ha_discovery = on;
+        this->commit(next);
+    });
+    discovery.help = "playguard/help/discovery";
+    // The broker's own, the kit's; the prefix Home Assistant looks under only
+    // while the console introduces itself there.
+    install_broker_hooks();
+    Lines out = { status, log, id };
+    for (Line& line : LinkConfActivity::advanced_lines()) {
+        if (line.id == "lc_discovery_prefix") {
+            out.push_back(discovery);
+            line.applies = [this]() { return applies(Setting::DiscoveryPrefix, this->conf); };
+        }
+        out.push_back(std::move(line));
+    }
+    return out;
+}
+
+void SyncActivity::onContentAvailable()
+{
+    klog::info("sync", "Home Assistant: screen '{}' opened", id_of(this->kind));
+    this->conf = sync_conf_edit::current();
+    std::string name;
+    Lines       wanted;
+    switch (this->kind) {
+        case Kind::LINK:
+            name   = "playguard/sync/title"_i18n;
+            wanted = this->link_lines();
+            break;
+        case Kind::PUBLISHED:
+            name   = "playguard/sync/published_data"_i18n;
+            wanted = this->published_lines();
+            break;
+        case Kind::ORDERS:
+            name   = "playguard/sync/policy"_i18n;
+            wanted = this->orders_lines();
+            break;
+        case Kind::ADVANCED:
+            name   = "playguard/play_timer/section_advanced"_i18n;
+            wanted = this->advanced_lines();
+            break;
+    }
+    if (auto* frame = dynamic_cast<aurore::AppletFrame*>(this->getContentView())) frame->setTitle(name);
+    title->setText("playguard/sync/off_title"_i18n);
+    text->setSingleLine(false);
+    this->rows = std::make_unique<settings_rows::Rows>(lines.getView(), std::move(wanted));
+    // A line of the kit's saved the broker's settings: they are part of `conf`.
+    this->rows->set_on_change([this]() {
+        this->conf = sync_conf_edit::current();
+        this->refresh();
+    });
+    cadran::List(lines, lines).apply(this->rows->icons());
+    this->refresh();
+    if (aurore::View* first = lines->getDefaultFocus()) aurore::Application::giveFocus(first);
+    if (this->kind != Kind::LINK) return;
+    this->status_timer.setCallback([this]() { this->refresh_status(); });
+    this->status_timer.start(1000);
+}
+
+void SyncActivity::onResume()
+{
+    aurore::Activity::onResume();
+    klog::verbose("sync", "Home Assistant: screen '{}' resumed", id_of(this->kind));
+    if (this->rows) {
+        // Back from a screen behind one of the lines: its settings may have changed.
+        this->conf = sync_conf_edit::current();
+        this->refresh();
+    }
+    ui::keep_focus(this);   // after a dialog whose opener went (ui.hpp)
+}
+
+void SyncActivity::commit(SyncConf next)
+{
+    sync_conf_edit::commit(this->conf, next, this->alive, [this](const SyncConf& shown) {
+        this->conf = shown;
+        this->refresh();
+    });
+}
+
+void SyncActivity::refresh()
+{
+    klog::verbose("sync", "Home Assistant: screen '{}' refreshed (link {}, orders {})", id_of(this->kind), this->conf.enabled, sync_policy_name(this->conf.policy));
+    if (this->kind == Kind::LINK) {
+        const bool newer = sync_files::written_by_newer();
+        const bool off   = !applies(Setting::Link, this->conf);
+        ui::set_visible(title.getView(), off && !newer);
+        ui::set_visible(text.getView(), off || newer);
+        text->setText(newer ? "playguard/sync/state_newer"_i18n : "playguard/sync/off_text"_i18n);
+        text->setThemeColor("textColor", newer ? "cadran/amber" : "cadran/text2");
+        this->status_line.clear();
+        this->refresh_status();
+    }
+    this->rows->refresh();
+}
+
+void SyncActivity::refresh_status()
+{
+    const char*       color = nullptr;
+    const std::string now   = status_text(this->conf, color);
+    if (aurore::DetailCell* cell = this->rows->cell("sy_ha_install")) {
+        const std::string newer = ha_update_flow::newer();
+        cell->setDetailText(newer.empty() ? std::string() : aurore::getStr("playguard/tools/available", ha_update_flow::installed(), newer));
+        cell->detail->setThemeColor("textColor", "cadran/amber");
+    }
+    if (now == this->status_line) return;
+    klog::debug("sync", "Home Assistant: {}", now);
+    this->status_line = now;
+    aurore::DetailCell* cell = this->rows->cell("sy_broker");
+    cell->setDetailText(now);
+    cell->detail->setThemeColor("textColor", color);
+}
+
+// The status in full: who holds the link, what went through, the last error.
+void SyncActivity::show_status()
+{
+    const char* color = nullptr;
+    std::string all   = status_text(this->conf, color);
+    const sync_flow::Status st = sync_flow::status();
+    const SyncStatus& l = st.link;
+    if (st.agent) {
+        all += "\n\n" + aurore::getStr("playguard/sync/status_agent", st.agent_version);
+        if (st.agent_read_only) all += "\n" + "playguard/sync/status_agent_read_only"_i18n;
+    }
+    if (st.running) {
+        all += "\n\n" + aurore::getStr("playguard/sync/status_counts", (int)l.publishes, (int)l.orders,
+                                      (int)l.rejected, (int)st.pending);
+        if (l.protocol)
+            all += "\n" + aurore::getStr("playguard/sync/status_protocol", l.protocol == MQTT_V5 ? "5.0" : "3.1.1");
+        if (l.last_result[0]) all += "\n" + aurore::getStr("playguard/sync/status_last", l.last_result);
+        if (l.error[0]) all += "\n" + aurore::getStr("playguard/sync/status_error", l.error);
+    }
+    ui::info(all);
 }

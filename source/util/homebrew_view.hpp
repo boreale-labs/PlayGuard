@@ -4,7 +4,7 @@
 // another app) as one line, and in one account's figures the homebrews given
 // to it (util/play_owners). Only what is shown: the read itself, the archive
 // on the SD card, the play timer, and the week's budget keep the console's own
-// figures (Remote access: util/account_time). Pure: host-tested
+// figures (the link to Home Assistant: util/account_time). Pure: host-tested
 // (tests/homebrew_view).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
