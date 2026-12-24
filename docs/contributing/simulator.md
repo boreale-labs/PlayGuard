@@ -78,7 +78,8 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `PLAYGUARD_SIM_NOW=<POSIX seconds>` | A frozen console time (with `TZ=` for its time zone), the footer's clock with it |
 | `PLAYGUARD_SIM_START=<POSIX seconds>` | The console time PlayGuard starts at, which then runs (`PLAYGUARD_SIM_NOW` wins) |
 | `PLAYGUARD_SIM_STILL_FOCUS=1` | Not the console: the focus highlight without its moving glow, the loading screen's ring still, every movement of the look drawn at its end (`effects::motion()`: no entrance, no pulse, no slide), and the footer's hints never greyed while a screen or a dialog opens or closes (Aurore patch `0014`), for screenshots that compare |
-| `PLAYGUARD_SIM_NO_FESTIVE=1` | Not the console: no Christmas decor (the kit draws a garland and firs from 1 to 28 December), so screenshots that compare do not change with the date |
+| `PLAYGUARD_SIM_NO_FESTIVE=1` | Not the console: no seasonal decor (the feasts of the year in the landscape of Horizon, a garland and firs from 1 to 28 December in the other looks), so screenshots that compare do not change with the date |
+| `PLAYGUARD_SIM_NO_MOVED=1` | Not the console: no *Settings have moved* screen at start-up when the preferences are older than it, so what is measured is the screen under it (the draw budget) |
 | `PLAYGUARD_SIM_VERSION=1.0.0:1a2b3c4` | Not the console: the version and commit the header's badge shows (`1.0.0:` for a release), not the build's own, for screenshots that compare |
 | `PLAYGUARD_SIM_RELEASE_PR=653` | Not the console: with `PLAYGUARD_SIM_VERSION`, a build of release pull request #653 (the header's `RC #653` and the "release candidate" line of Developer) |
 | `PLAYGUARD_SIM_HOLD_LOADING=1` | Not the console: the start-up stops on the loading screen, at its last step (the `loading` smoke scenario's screenshot) |

@@ -409,7 +409,7 @@ env.setdefault("PLAYGUARD_SIM_NOW", "1791489600" if BEDTIME else "1791475200")
 env.setdefault("TZ", "UTC")
 # And the focus highlight without its moving glow (ui/cadran_frame.cpp).
 env.setdefault("PLAYGUARD_SIM_STILL_FOCUS", "1")
-# And no Christmas decor, whatever the date of the run.
+# And no seasonal decor, whatever the date of the run.
 env.setdefault("PLAYGUARD_SIM_NO_FESTIVE", "1")
 env["PLAYGUARD_SIM_FOCUS_LOG"] = "1"     # each line focused, by its words (go_to())
 # Aurore writes there, on every loop, its number and whether the screen has
@@ -1166,7 +1166,7 @@ if SYSNOTES or AGENTLATEST or LATESTKEPT:
               open(os.path.join(sim_notes, "syspatch.json"), "w"))
     # PlayGuard's own releases, as its release workflow writes their pages:
     # 1.0.0 runs (the simulated version), 1.1.0 is out.
-    def playguard_notes(v, highlight, change):
+    def playguard_notes(v, highlight, change, others=""):
         return (f"## [{v}](https://github.com/boreale-labs/PlayGuard/compare/v1.0.0...v{v}) \u00b7 2026-10-14\n\n"
                 f"<p>\u2b07\ufe0f <a href=\"https://github.com/boreale-labs/PlayGuard/releases/download/v{v}/playguard.zip\">"
                 "<b>Download playguard.zip</b></a> (2.4 MB)</p>\n\n<hr>\n\n### \U0001f31f Highlights\n\n"
@@ -1175,11 +1175,13 @@ if SYSNOTES or AGENTLATEST or LATESTKEPT:
                 "<!-- console: Summary written automatically. -->\n\n<hr>\n\n"
                 f"<details>\n<summary><b>Every change in {v}</b> (1 change)</summary>\n\n### \U0001f680 Features\n\n"
                 f"* **play-timer:** {change} ([#134](https://github.com/boreale-labs/PlayGuard/issues/134)) "
-                "([cc4b958](https://github.com/boreale-labs/PlayGuard/commit/cc4b958acba7017bb8b178c192d99a1448f66063))\n\n"
-                "</details>\n\n## \U0001f4e6 Install\n\n1. **New install**: download `playguard.zip`.\n")
+                "([cc4b958](https://github.com/boreale-labs/PlayGuard/commit/cc4b958acba7017bb8b178c192d99a1448f66063))\n"
+                f"{others}\n</details>\n\n## \U0001f4e6 Install\n\n1. **New install**: download `playguard.zip`.\n")
     pg = "boreale-labs/PlayGuard"
     json.dump([release(pg, "v1.1.0", "2026-10-14T22:31:37Z",
-                       playguard_notes("1.1.0", "When time is up", "choose what the console does when the time is up")),
+                       playguard_notes("1.1.0", "When time is up", "choose what the console does when the time is up",
+                                       # Enough parts of the app for the chips that lead to each
+                                       "".join(f"* **{part}:** a change :robot: in it\n" for part in ("activity", "backup", "clock", "forwarders", "home")))),
                release(pg, "v1.0.0", "2026-10-12T20:17:06Z",
                        playguard_notes("1.0.0", "Play-time limit", "the same every day or one per day"))],
               open(os.path.join(sim_notes, "playguard.json"), "w"))
@@ -4107,8 +4109,12 @@ if SYSNOTES:
     key("Return")
     wait_logged("release notes: playguard fetched", "PlayGuard notes")
     shot("06_playguard_next")  # 1.1.0, newer: its highlights and changes, not its download or install lines
-    key("Left")                # the installed one's tab
-    key("Return")
+    key("Down")                # the first chip of its parts
+    shot("06b_playguard_chips")
+    key("Return")              # A: its card
+    key("Down")
+    shot("06c_playguard_part")
+    key("l")                   # L from a chip, which goes with these notes: the installed one's tab
     shot("07_playguard_installed")
 
     def check_cache():

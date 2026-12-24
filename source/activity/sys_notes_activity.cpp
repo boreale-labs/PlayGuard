@@ -114,10 +114,6 @@ void SysNotesActivity::onContentAvailable()
         });
         tab_list->addView(b);
     }
-    // The notes take the focus (with no highlight) so the stick and the
-    // D-pad scroll them.
-    notes->setFocusable(true);
-    notes->setHideHighlight(true);
     tab_l->setText(aurore::Hint::getKeyIcon(aurore::BUTTON_LB, true));
     tab_r->setText(aurore::Hint::getKeyIcon(aurore::BUTTON_RB, true));
     this->getContentView()->registerAction("", aurore::BUTTON_RB, [this](aurore::View*) {
@@ -220,7 +216,11 @@ void SysNotesActivity::fill()
 
     mark->clearViews();
     tags->clearViews();
+    // The focus may be on one of the notes' own chips, which go with them.
+    bool in_notes = false;
+    for (aurore::View* v = focus; v && !in_notes; v = v->getParent()) in_notes = v == notes.getView();
     notes->clearViews();
+    notes->setFocusable(false);
     const bool fetching = sys_notes_flow::fetching(this->which);
     // PlayGuard's own: laid out as in About and on "What's new" (its
     // highlights as cards, then the lists); the installed version's are in
@@ -283,6 +283,9 @@ void SysNotesActivity::fill()
         ui::set_visible(empty.getView(), !any);
     }
     ui::set_visible(notes.getView(), !notes->getChildren().empty());
+    // The stick and the D-pad scroll the notes: from chip to chip when they
+    // have some, else on the notes as a whole (with no highlight).
+    release_notes::take_focus(notes);
 
     // The firmware: what updating to the chosen version needs first.
     const std::string need = this->which == Which::Firmware && !newer_version.empty()
@@ -319,10 +322,11 @@ void SysNotesActivity::fill()
     checked->setText(when.empty() ? " " : when);
 
     // The focus follows the chosen tab, and is never left on a view that went.
-    aurore::View* target = this->focus_target();
-    const bool focus_gone = !focus || focus->getVisibility() != aurore::Visibility::VISIBLE ||
+    const bool notes_stay = in_notes && !tabs_came && notes->getVisibility() == aurore::Visibility::VISIBLE;
+    aurore::View* target = notes_stay ? notes.getView() : this->focus_target();
+    const bool focus_gone = !focus || in_notes || focus->getVisibility() != aurore::Visibility::VISIBLE ||
                             (focus->getParent() == tab_list.getView() && tabs_go);
-    if (target && (focus_gone || focus->getParent() == tab_list.getView() || (tabs_came && (focus == online.getView() || focus == notes.getView()))))
+    if (target && (focus_gone || focus->getParent() == tab_list.getView() || (tabs_came && focus == online.getView())))
         aurore::Application::giveFocus(target);
     aurore::Application::getGlobalHintsUpdateEvent()->fire();
 }

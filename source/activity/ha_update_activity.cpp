@@ -24,10 +24,7 @@ void HaUpdateActivity::onContentAvailable()
     const auto lines = ha_update_flow::changes();
     changes->setTitle(aurore::getStr("playguard/ha_update/changes", installed));
     release_notes::fill(notes, lines);
-    // Nothing else to focus: the notes take it (with no highlight), so the
-    // stick and the D-pad scroll them.
-    notes->setFocusable(true);
-    notes->setHideHighlight(true);
+    release_notes::take_focus(notes);
     note->setSingleLine(false);
     note->setText(aurore::getStr(lines.empty() ? "playguard/ha_update/no_notes" : "playguard/ha_update/note",
                                std::string(app::HA_RELEASES_URL)));
