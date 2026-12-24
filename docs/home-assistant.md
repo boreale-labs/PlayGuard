@@ -81,7 +81,9 @@ history, with its time, the next time PlayGuard opens.
 
 Settings › Devices & services › MQTT: a device with the console's name,
 created by MQTT discovery (turn *Create the device in Home Assistant* off to
-handle the topics yourself). It is the console as Nintendo names it, its model
+handle the topics yourself; with the Home Assistant integration it is greyed,
+the integration's option *Replace the console's own Home Assistant device*
+decides). It is the console as Nintendo names it, its model
 (*Nintendo Switch – OLED Model*, HEG-001) and its system as its firmware
 (*23.0.1 · Atmosphère 1.12.1*); PlayGuard is where it comes from.
 

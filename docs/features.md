@@ -527,7 +527,7 @@ What links this console to something else, a line each with its state at the end
 - **Published data**: what goes to the broker beside the parental controls, a switch each (play time, games and their icons, the console, the network, the hardware, the serial number, the diagnostic reports).
 - **Orders received**: ask on the console, carry them out, or refuse them; and whether they may change the play timer (on by default).
 - **Sync now**: everything is published again.
-- **Advanced**: the status in full, the log (a screen of its own: filter, export), the console's id, the MQTT version, the topics' prefix, Home Assistant's discovery and, while it is on, its prefix.
+- **Advanced**: the status in full, the log (a screen of its own: filter, export), the console's id, the MQTT version, the topics' prefix, Home Assistant's discovery (greyed once the Home Assistant integration is there: its own option decides, A says which) and, while it is on, its prefix.
 
 ### On your own server
 

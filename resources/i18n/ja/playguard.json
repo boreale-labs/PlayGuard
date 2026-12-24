@@ -1651,6 +1651,8 @@
         "ha_add_caption": "本体 ID：{}",
         "ha_add_caption_none": "Home Assistant が提案しない場合",
         "discovery": "Home Assistant にデバイスを作成（MQTT 自動検出）",
+        "discovery_from_ha": "これはHome Assistantが決めます。統合の「本体自身の Home Assistant デバイスを置き換える」の設定に合わせて、オンまたはオフになります。統合の設定で変更してください。",
+        "discovery_anyway": "ここで変更する",
         "report": "求められた診断レポートを送信する",
         "serial": "シリアル番号を送信する（ブローカーのみ）",
         "published_data": "送信するデータ",

@@ -528,7 +528,7 @@ Ce qui relie cette console à autre chose, une ligne chacun avec son état au bo
 - **Données publiées** : ce qui part vers le broker en plus du contrôle parental, un interrupteur chacun (temps de jeu, jeux et leurs icônes, console, réseau, matériel, numéro de série, rapports de diagnostic).
 - **Ordres reçus** : demander sur la console, les exécuter ou les refuser ; et s'ils peuvent changer le temps de jeu (activé par défaut).
 - **Synchroniser maintenant** : tout est republié.
-- **Avancé** : l'état en entier, le journal (un écran à part : filtre, export), l'identifiant de la console, la version de MQTT, le préfixe des topics, la découverte Home Assistant et, quand elle est active, son préfixe.
+- **Avancé** : l'état en entier, le journal (un écran à part : filtre, export), l'identifiant de la console, la version de MQTT, le préfixe des topics, la découverte Home Assistant (grisée dès que l'intégration Home Assistant est là : c'est son option qui décide, A dit laquelle) et, quand elle est active, son préfixe.
 
 ### Sur votre propre serveur
 

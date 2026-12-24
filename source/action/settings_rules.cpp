@@ -45,6 +45,11 @@ bool applies(Setting s, const Facts& f)
     return true;
 }
 
+bool discovery_from_ha(const Facts& f)
+{
+    return f.link && f.integration;
+}
+
 Agent agent_state(bool set, const Facts& f)
 {
     return f.agent ? Agent::Works : set ? Agent::Kept : Agent::Install;

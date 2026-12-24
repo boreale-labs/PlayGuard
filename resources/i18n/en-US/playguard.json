@@ -1651,6 +1651,8 @@
         "ha_add_caption": "Console id: {}",
         "ha_add_caption_none": "If Home Assistant does not offer it",
         "discovery": "Create the device in Home Assistant (MQTT discovery)",
+        "discovery_from_ha": "Home Assistant decides this: the integration turns it on or off by its own option, “Replace the console's own Home Assistant device”. Change it there, in the integration's settings.",
+        "discovery_anyway": "Change here anyway",
         "report": "Publish the diagnostic reports asked for",
         "serial": "Publish the serial number (to the broker only)",
         "published_data": "Published data",

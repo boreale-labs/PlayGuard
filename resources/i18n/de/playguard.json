@@ -1651,6 +1651,8 @@
         "ha_add_caption": "Konsolen-ID: {}",
         "ha_add_caption_none": "Falls Home Assistant sie nicht anbietet",
         "discovery": "Das Gerät in Home Assistant anlegen (MQTT-Discovery)",
+        "discovery_from_ha": "Das entscheidet Home Assistant: Die Integration schaltet es nach ihrer Option „Das eigene Home-Assistant-Gerät der Konsole ersetzen“ ein oder aus. Ändere es dort, in den Einstellungen der Integration.",
+        "discovery_anyway": "Trotzdem hier ändern",
         "report": "Angeforderte Diagnoseberichte veröffentlichen",
         "serial": "Die Seriennummer veröffentlichen (nur an den Broker)",
         "published_data": "Veröffentlichte Daten",
