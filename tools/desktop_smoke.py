@@ -699,8 +699,18 @@ if SYNC:
     if os.path.exists(history):
         os.remove(history)   # the remote change must be the only entry
 AGENT_DIR = os.path.join(run_dir, "playguard_data", "sd", "atmosphere", "contents", "4200000000504741")
+
+
+def put_agent():
+    """The Boréale agent on the SD card, made up: it holds the weekly limit and gives the pauses."""
+    os.makedirs(os.path.join(AGENT_DIR, "flags"), exist_ok=True)
+    open(os.path.join(AGENT_DIR, "exefs.nsp"), "wb").write(b"PFS0" + b"made-up agent" * 64)
+    open(os.path.join(AGENT_DIR, "version.txt"), "w").write("version=9.9.9\n")
+
+
+if SYNC:
+    put_agent()   # on the card, not running: its checks are on Remote access, the link is PlayGuard's
 if AGENT or AGENT_UPDATE:
-    import shutil
     shutil.rmtree(AGENT_DIR, ignore_errors=True)
 if AGENT:
     # The simulated agent holds the link (it says it is online, no broker),
@@ -749,7 +759,6 @@ if AGENT_UPDATE:
 RESCUE_DIR = os.path.join(run_dir, "playguard_data", "sd", "atmosphere", "contents", "4200000000505247")
 if MODULES:
     import hashlib
-    import shutil
     # What a Switch build carries in its romfs (cmake/bundle_sysmodules.cmake).
     bundle = os.path.join(OUT, "bundle")
     nsp = b"PFS0" + b"made-up recovery module" * 64
@@ -873,6 +882,8 @@ CONFIG_140 = os.path.join(ROOT, "tests", "config", "playguard-1.4.0.json")
 if UPGRADE140:
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     shutil.copy(CONFIG_140, config_file)
+if WEEK_BUDGET:
+    shutil.rmtree(AGENT_DIR, ignore_errors=True)
 if BREAKS:
     # The timer only warns at the limit (the pauses need it), no rules.json yet
     # and no agent on the card: the screen says so until the agent is there.
@@ -2498,10 +2509,9 @@ if SYNC:
     wait_for("the games document cleared", lambda: mqtt_get(f"{MOD}/games", 1) is None, 20)
     wait_for("the games' entities removed", lambda: (doc(f"homeassistant/device/boreale_{SYNC_ID}/config") or {})
              .get("cmps", {}).get("playguard_games_installed") == {"p": "sensor"}, 20)
-    # The icons turned off: each one cleared from the broker.
-    go_to("Publish the games' icons (installed and played)")
-    key("Return")
+    # The icons went with the games: each one cleared from the broker.
     wait_for("publish_icons saved off", lambda: "publish_icons=0" in open(sync_conf).read(), 10)
+    shot("07_published_no_games")   # their icons' line gone with them
     wait_for("the icons cleared", lambda: not icons(), 20)
     key("Escape")
 
@@ -3317,15 +3327,14 @@ if CADRAN:
     key("Return")
     shot("16_level_confirm")
     key("Escape")
-    # A setting of the preset in force changed: the level would become
-    # Custom from it, asked first; cancelled, the switch back as it was.
-    go_to("Restrict posting to social media")
+    # Custom, whose own settings come back: listed in the question, cancelled.
+    key("Right")
     key("Return")
-    shot("16_to_custom")
+    shot("16_custom_confirm")
     key("Escape")
 
     # Preferences › Text size: its three choices.
-    key("Left", 3)
+    key("Left", 5)
     key("Down", steps("restrictions", "preferences"))
     key("Right")               # Appearance, the first line
     shot("17_preferences")
@@ -3849,11 +3858,14 @@ if BREAKS:
     key("Down", steps("dashboard", "play_timer"))
     key("Right")
     go_to("Eye-care pauses", "Up")   # the tab opens on the clock's line, in amber
-    shot("01_timer_line")       # Play timer, the line for the pauses: off
+    shot("01_timer_line")       # Play timer, the line for the pauses: no agent to give them, it offers to install it
+    put_agent()
+    time.sleep(6)               # Play timer reads the console again every 5 s
     key("Return")
     shot("02_off")              # the screen: off, no length to choose
     key("Return")               # Remind me after
     shot("03_picker")           # Off, 30, 45, 60, 90, Other…
+    shutil.rmtree(AGENT_DIR)    # gone since: said once the pauses are on
     key("Down", 2)              # 45 min
     key("Return")
     time.sleep(1)
@@ -3869,9 +3881,7 @@ if BREAKS:
     if rules()["breaks"] != {"interval": 45, "pause": 10}:
         fail("the pause is not 10 min in rules.json: %r" % (rules(),))
     # The agent rewrites the key on an order from Home Assistant, and is installed.
-    os.makedirs(os.path.join(AGENT_DIR, "flags"), exist_ok=True)
-    open(os.path.join(AGENT_DIR, "exefs.nsp"), "wb").write(b"PFS0" + b"made-up agent" * 64)
-    open(os.path.join(AGENT_DIR, "version.txt"), "w").write("version=9.9.9\n")
+    put_agent()
     r = rules()
     r["breaks"] = {"interval": 60, "pause": 15}
     json.dump(r, open(rules_file, "w"))
@@ -5041,6 +5051,14 @@ if WEEK_BUDGET:
     key("Down", steps("dashboard", "play_timer"))
     key("Right")               # the first line marked to do
     go_to("Weekly limit", "Up")
+    shot("00_no_agent")        # nothing would hold the week: the line offers to install the agent
+    key("Return")
+    wait_until("the components for the agent", lambda: logged("play timer: the agent is not installed, components opened"))
+    time.sleep(1)
+    shot("00_components")
+    key("Escape")
+    put_agent()
+    time.sleep(6)              # Play timer reads the console again every 5 s
     shot("01_play_timer_line")
     key("Return")
     time.sleep(1)
@@ -5064,6 +5082,38 @@ if WEEK_BUDGET:
     if not logged("session pause: parental controls paused"):
         fail("the PIN entered for the budget did not pause parental controls")
     shot("06_play_timer_week")
+    # Today's limit changed from Today while the budget applies: the week the
+    # parent set takes it (rules.json), or the agent would lower it again within a minute.
+    nominal = rules["nominal"]
+    key("Left")
+    key("Up", steps("dashboard", "play_timer"))
+    key("Right")
+    key("Down")                # from the extra time to the actions under it
+    go_to("Today's limit…", "Right")
+    key("Return")
+    key("Down")                # the next quick limit
+    key("Return")
+    shot("06a_today_confirm")  # the day that changes, what the weekly limit leaves
+    key("Right")
+    key("Return")
+    wait_until("today's limit in the week the parent set", lambda: sum(a != b for a, b in zip(rules_json()["nominal"], nominal)) == 1)
+    nominal = rules_json()["nominal"]
+    key("Left", 3)             # back over the actions to the sidebar
+    key("Down", steps("dashboard", "play_timer"))
+    key("Right")
+    # Without the agent: the budget kept, said not to be applied; only it or Off is offered.
+    shutil.rmtree(AGENT_DIR)
+    time.sleep(6)
+    go_to("Weekly limit", "Up")   # the tab opens on the clock's line, in amber
+    shot("06b_kept_no_agent")
+    key("Return")
+    time.sleep(1)
+    shot("06c_screen_no_agent")
+    key("Return")
+    shot("06d_pick_no_agent")
+    key("Escape", 2)
+    put_agent()
+    time.sleep(6)
     key("Return")              # Weekly limit again
     key("Return")              # the picker
     key("Up", 4)               # Off
@@ -5075,6 +5125,8 @@ if WEEK_BUDGET:
     if written != 2:
         fail("the limits were not written twice: the budget's week, then the nominal one")
     rules = rules_json()
+    if rules and rules.get("nominal") != nominal:
+        fail("the week the parent set changed with the budget: " + repr(rules))
     if rules and (rules.get("week_budget_min") or rules.get("active")):
         fail("rules.json still holds the budget: " + repr(rules))
     finish()

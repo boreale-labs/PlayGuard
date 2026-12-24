@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "action/pt_flow.hpp"
+#include "action/week_budget_flow.hpp"
 #include "activity/profiles_activity.hpp"
 #include "ui/play_text.hpp"
 #include "ui/play_ui.hpp"
@@ -20,25 +21,30 @@ namespace profile_flow
 void apply(const profiles::Profile& p, std::function<void()> after)
 {
     const std::array<uint16_t, 7> days = p.days;
-    // Already the console's limits: nothing to write, nothing to ask.
+    // Already the week in force: nothing to write, nothing to ask.
     PtState live;
     pctl_play_timer_query(&live);
     klog::debug("profile", "apply \"{}\": console limits {}", p.name, live.valid ? "read" : "unreadable");
-    if (live.valid && std::equal(days.begin(), days.end(), live.day_min)) {
+    if (live.valid && std::ranges::equal(days, week_budget_flow::as_set(live).day_min)) {
         klog::info("profile", "\"{}\" already in force: nothing to write", p.name);
         ui::notify(aurore::getStr("playguard/play_timer/profile_already", p.name));
         return;
     }
-    // The week as the profile sets it is drawn under the question.
-    pt_flow::confirm_write(aurore::getStr("playguard/play_timer/profile_apply", p.name),
+    // The week as the profile sets it (a weekly limit may lower some days) is
+    // drawn under the question.
+    const std::array<uint16_t, 7> held = week_budget_flow::held(live, days.data(), week_budget_logic::EVERY_DAY);
+    std::string body = aurore::getStr("playguard/play_timer/profile_apply", p.name);
+    if (held != days)
+        if (const std::string note = week_budget_flow::note(live); !note.empty()) body += "\n\n" + note;
+    pt_flow::confirm_write(body,
                            "playguard/play_timer/confirm_set"_i18n, [days, name = p.name, after](bool did_unlock) {
                                klog::debug("profile", "\"{}\" confirmed{}: writing the week", name, did_unlock ? " (unlocked for it)" : "");
-                               Result rc = pt_flow::write_days(days.data(), "profile", name);
+                               Result rc = week_budget_flow::write_days(days.data(), week_budget_logic::EVERY_DAY, "profile", name);
                                if (R_SUCCEEDED(rc)) klog::info("profile", "\"{}\" put in force", name);
                                else klog::error("profile", "\"{}\" not written: rc 0x{:X}", name, (unsigned)rc);
                                pt_flow::finish_write(rc, did_unlock, "playguard/play_timer/written_days"_i18n,
                                                      "playguard/play_timer/write_err"_i18n, after);
-                           }, days.data());
+                           }, held.data());
 }
 
 void pick(std::function<void()> after)
@@ -46,7 +52,7 @@ void pick(std::function<void()> after)
     const std::vector<profiles::Profile> all = profiles::list();
     PtState live;
     pctl_play_timer_query(&live);
-    const std::string current = live.valid ? profiles::match(live.day_min) : "";
+    const std::string current = live.valid ? profiles::match(week_budget_flow::as_set(live).day_min) : "";
     klog::debug("profile", "picker: {} profile(s), in force: {}", all.size(), current.empty() ? "none of them" : "\"" + current + "\"");
     std::vector<std::string> labels, details;
     int selected = -1;

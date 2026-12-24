@@ -1,0 +1,139 @@
+// Host tests for source/action/settings_rules.cpp: which settings apply, what is
+// left to choose, and what a value that does not go with the others becomes.
+#include "check.h"
+
+#include <cstring>
+
+#include "action/settings_rules.hpp"
+
+using namespace settings_rules;
+
+namespace
+{
+// `s` with one fact changed from the defaults (everything read, set and on).
+bool with(Setting s, bool Facts::*fact, bool value)
+{
+    Facts f;
+    f.*fact = value;
+    return applies(s, f);
+}
+
+void test_nothing_known_hides_nothing()
+{
+    const Facts f;
+    for (int s = 0; s <= (int)Setting::SetClock; s++) CHECK(applies((Setting)s, f) || (Setting)s == Setting::Alarm);
+}
+
+void test_timer()
+{
+    for (Setting s : { Setting::DayLimits, Setting::WeekLimit, Setting::TimeUp, Setting::Pauses, Setting::BlockAll })
+        CHECK(!with(s, &Facts::timer, false));
+    CHECK(!with(Setting::WeekLimit, &Facts::all_blocked, true));
+    CHECK(with(Setting::DayLimits, &Facts::all_blocked, true));   // it says they are blocked
+    CHECK(!with(Setting::RemoveLimit, &Facts::all_blocked, true));
+    CHECK(!with(Setting::RemoveLimit, &Facts::any_limit, false));
+    CHECK(!with(Setting::BedtimeEnd, &Facts::any_bedtime, false));
+    CHECK(!with(Setting::TimeUp, &Facts::configured, false));
+    CHECK(!with(Setting::TimeUp, &Facts::timer_read, false));
+}
+
+void test_pauses_and_alarm()
+{
+    Facts f;
+    f.suspends = true;
+    CHECK(!applies(Setting::Pauses, f));
+    f.pauses_on = true;   // set: shown, to say why they do nothing
+    CHECK(applies(Setting::Pauses, f));
+    f = {};
+    f.suspends = true;
+    f.configured = false;   // nothing suspends anything yet
+    CHECK(applies(Setting::Pauses, f));
+
+    f = {};
+    CHECK(!applies(Setting::Alarm, f));   // only a warning: the alarm stays
+    f.alarm_off = true;
+    CHECK(applies(Setting::Alarm, f));    // to turn it back on
+    f = {};
+    f.suspends = true;
+    CHECK(applies(Setting::Alarm, f));
+    f.advanced = false;
+    CHECK(!applies(Setting::Alarm, f));
+}
+
+void test_pin()
+{
+    Facts f;
+    f.no_pin    = true;
+    f.pin_known = false;
+    for (Setting s : { Setting::BlockAll, Setting::ProtectApp, Setting::AskAgain, Setting::LockMenu, Setting::ProtectHomebrew,
+                       Setting::HomebrewPin })
+        CHECK(!applies(s, f));
+    // What is on stays in sight, to be turned off.
+    f.all_blocked = f.menu_locked = true;
+    CHECK(applies(Setting::BlockAll, f));
+    CHECK(applies(Setting::LockMenu, f));
+    // Not read: nothing is hidden, but nothing new is offered that blocks play.
+    f = {};
+    f.pin_known = false;
+    CHECK(applies(Setting::ProtectApp, f));
+    CHECK(applies(Setting::LockMenu, f));
+    CHECK(!applies(Setting::BlockAll, f));
+
+    CHECK(!with(Setting::AskAgain, &Facts::protects, false));
+    CHECK(with(Setting::ProtectApp, &Facts::protects, false));
+    CHECK(!with(Setting::HomebrewPin, &Facts::pin_homebrew, false));
+    CHECK(with(Setting::ProtectHomebrew, &Facts::pin_homebrew, false));
+    CHECK(!with(Setting::PhoneApp, &Facts::no_phone_app, true));
+    CHECK(!with(Setting::LevelDetails, &Facts::custom_level, false));
+}
+
+void test_link_and_clock()
+{
+    CHECK(!with(Setting::Link, &Facts::link, false));
+    CHECK(!with(Setting::OrdersTimer, &Facts::link, false));
+    CHECK(!with(Setting::OrdersTimer, &Facts::orders, false));
+    CHECK(with(Setting::Link, &Facts::orders, false));
+    CHECK(!with(Setting::AgentChecks, &Facts::agent, false));
+    CHECK(with(Setting::AgentChecks, &Facts::link, false));   // the agent checks without the link too
+    CHECK(!with(Setting::PublishIcons, &Facts::games_sent, false));
+    CHECK(!with(Setting::PublishSerial, &Facts::hardware_sent, false));
+    CHECK(!with(Setting::SetClock, &Facts::internet_time, false));
+}
+
+void test_agent()
+{
+    Facts f;
+    CHECK(agent_state(false, f) == Agent::Works && agent_state(true, f) == Agent::Works);
+    CHECK(week_limit_choices({ 180, 300 }, 600, f) == std::vector<uint16_t>({ 180, 300 }));
+    f.agent = false;
+    CHECK(agent_state(false, f) == Agent::Install);
+    CHECK(agent_state(true, f) == Agent::Kept);
+    // The limit set is never dropped, only kept or turned off by the parent.
+    CHECK(week_limit_choices({ 180, 300 }, 600, f) == std::vector<uint16_t>({ 600 }));
+    CHECK(week_limit_choices({ 180, 300 }, 0, f).empty());
+}
+
+void test_fallback()
+{
+    SyncConf c;
+    std::memset(&c, 0, sizeof(c));
+    c.publish_games = c.publish_icons = c.publish_serial = true;
+    CHECK(!fallback(c) && c.publish_icons);
+    c.publish_games = false;
+    CHECK(fallback(c) && !c.publish_icons);
+    CHECK(c.publish_serial && !c.publish_games);   // the rest as it was
+    CHECK(!fallback(c));                           // once
+}
+}   // namespace
+
+int main()
+{
+    test_nothing_known_hides_nothing();
+    test_timer();
+    test_pauses_and_alarm();
+    test_pin();
+    test_link_and_clock();
+    test_agent();
+    test_fallback();
+    CHECK_DONE("settings_rules");
+}

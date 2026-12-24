@@ -12,6 +12,7 @@
 #include "action/pairing_state.hpp"
 #include "action/pt_flow.hpp"
 #include "action/session_pause.hpp"
+#include "action/settings_facts.hpp"
 #include "activity/companion_activity.hpp"
 #include "activity/forwarders_activity.hpp"
 #include "activity/pin_activity.hpp"
@@ -153,13 +154,17 @@ void SecurityTab::refresh()
     const bool writable = !app::read_only();
     const bool has_pin  = s.pin_length_ok && s.pin_length > 0;
     const bool unlocked = s.temp_unlocked_ok && s.temp_unlocked;
-    // Nothing gates play without a PIN, nor on a firmware without the play
-    // timer; on, it stays in sight to be turned off.
-    const bool blocked = console_lock::active();
     PtState timer;
     pctl_play_timer_query(&timer);
-    ui::set_visible(console_lock_cell.getView(), blocked || (has_pin && timer.fw_supported));
-    console_lock_cell->setOn(blocked, false);
+    using settings_rules::Setting;
+    settings_rules::Facts facts;
+    settings_facts::controls(facts, s);
+    facts.timer       = timer.fw_supported;
+    facts.menu_locked = this->hbmenu_locked;
+    ui::set_visible(console_lock_cell.getView(), settings_rules::applies(Setting::BlockAll, facts));
+    console_lock_cell->setOn(facts.all_blocked, false);
+    ui::set_visible(hbmenu_lock.getView(), settings_rules::applies(Setting::LockMenu, facts));
+    ui::set_visible(companion.getView(), settings_rules::applies(Setting::PhoneApp, facts));
     // Read-only: the actions stay in sight, greyed (A says why).
     ui::set_visible(unlock.getView(), has_pin && !unlocked);
     for (aurore::DetailCell* c : { (aurore::DetailCell*)unlock.getView(), (aurore::DetailCell*)auto_relock.getView(),

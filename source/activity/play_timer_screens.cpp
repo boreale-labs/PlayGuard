@@ -7,9 +7,10 @@
 
 #include <aurore/cadran/ui/cadran_list.hpp>
 
-#include "action/console_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
+#include "action/settings_facts.hpp"
+#include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
@@ -19,6 +20,7 @@
 using namespace aurore::literals;
 using settings_lines::Line;
 using settings_lines::Lines;
+using settings_rules::Setting;
 
 namespace
 {
@@ -44,11 +46,6 @@ bool layout_ok(const PtState& pt)
     return pt_logic::bedtime_layout_ok(pt, ui::today_weekday());
 }
 
-bool any_bedtime(const PtState& pt)
-{
-    return layout_ok(pt) ? std::ranges::any_of(pt.bed, [](const PtBedtime& b) { return b.on; }) : pt.bedtime_valid && pt.bedtime_enabled;
-}
-
 // When play is allowed again: the time the days with a bedtime share, else that it varies; what the
 // console reports for today when the block is not read as expected.
 std::string end_text(const PtState& pt)
@@ -62,11 +59,6 @@ std::string end_text(const PtState& pt)
         else if (b.end_hour != first->end_hour || b.end_minute != first->end_minute) return "playguard/play_timer/bedtime_varies"_i18n;
     }
     return first ? date::hh_mm(first->end_hour, first->end_minute) : "";
-}
-
-bool any_limit(const PtState& pt)
-{
-    return pt.valid && std::ranges::any_of(pt.day_min, [](uint16_t m) { return m != PT_DAY_NOLIMIT; });
 }
 
 const char* id_of(PlayTimerScreen::Kind kind)
@@ -83,7 +75,9 @@ const char* id_of(PlayTimerScreen::Kind kind)
 std::string PlayTimerScreen::bedtime_says(const PtState& pt)
 {
     if (!layout_ok(pt) && !pt.bedtime_valid) return "cadran/common/unavailable"_i18n;
-    if (!any_bedtime(pt)) return "playguard/common/off"_i18n;
+    settings_rules::Facts now;
+    settings_facts::timer(now, pt);
+    if (!now.any_bedtime) return "playguard/common/off"_i18n;
     if (!layout_ok(pt)) return date::hh_mm(pt.bedtime_hour, pt.bedtime_minute);
     PtBedtime same;
     if (!pt_logic::bedtime_uniform(pt, &same)) return pt_flow::bedtime_days_text(pt);
@@ -95,24 +89,30 @@ std::string PlayTimerScreen::extra_says()
     return amounts_text(config::EXTRA_SETS[extra_set_index(config::get().extra_amounts)]);
 }
 
+// What applies now is action/settings_rules' to say, from what refresh() read.
+std::function<bool()> PlayTimerScreen::when(Setting s)
+{
+    return [this, s]() { return settings_rules::applies(s, this->facts); };
+}
+
 Lines PlayTimerScreen::bedtime_lines()
 {
     Line start = settings_lines::value("bt_start", "moon", "playguard/play_timer/section_bedtime"_i18n, [this]() {
         PtBedtime same;
-        if (!any_bedtime(this->pt)) return this->pt.bedtime_valid || layout_ok(this->pt) ? "playguard/common/off"_i18n : "cadran/common/unavailable"_i18n;
+        if (!this->facts.any_bedtime) return this->pt.bedtime_valid || layout_ok(this->pt) ? "playguard/common/off"_i18n : "cadran/common/unavailable"_i18n;
         if (!layout_ok(this->pt)) return date::hh_mm(this->pt.bedtime_hour, this->pt.bedtime_minute);
         return pt_logic::bedtime_uniform(this->pt, &same) ? date::hh_mm(same.hour, same.minute) : "playguard/play_timer/bedtime_varies"_i18n;
     }, [this](After) { pt_flow::choose_bedtime(this->pt, this->refresher()); });
     start.help = "playguard/help/bedtime";
     // The same picker's "By day", in sight: a child's Friday is not a Monday.
     Line days = settings_lines::value("bt_days", "calendar", "playguard/play_timer/bedtime_by_day"_i18n, [this]() {
-        return any_bedtime(this->pt) && layout_ok(this->pt) && !pt_logic::bedtime_uniform(this->pt, nullptr) ? pt_flow::bedtime_days_text(this->pt) : std::string();
+        return this->facts.any_bedtime && layout_ok(this->pt) && !pt_logic::bedtime_uniform(this->pt, nullptr) ? pt_flow::bedtime_days_text(this->pt) : std::string();
     }, [this](After) { pt_flow::choose_bedtime_days(this->pt, this->refresher()); });
     days.help = "playguard/help/bedtime";
     Line end = settings_lines::value("bt_end", "today", "playguard/play_timer/bedtime_reset"_i18n, [this]() { return end_text(this->pt); },
                                      [this](After) { pt_flow::choose_bedtime_end(this->pt, this->refresher()); });
     end.help    = "playguard/help/bedtime_end";
-    end.applies = [this]() { return any_bedtime(this->pt); };
+    end.applies = this->when(Setting::BedtimeEnd);
     return { start, days, end };
 }
 
@@ -155,22 +155,17 @@ Lines PlayTimerScreen::advanced_lines()
                                         [this]() { return !(this->pt.alarm_disabled_valid && this->pt.alarm_disabled); },
                                         [this](bool on) { pt_flow::set_alarm(on, "", this->refresher()); });
     alarm.help = "playguard/help/alarm";
-    // Only warning when the time is up: the alarm is all that says so, no
-    // switch to turn it off (it stays while off, to turn it on).
-    alarm.applies = [this, shown]() {
-        return shown() && (!pt_flow::alarm_must_stay(this->pt) || (this->pt.alarm_disabled_valid && this->pt.alarm_disabled));
-    };
+    alarm.applies = this->when(Setting::Alarm);
     Line pause = settings_lines::value("pa_pause", "pause", "playguard/play_timer/pause"_i18n, {}, [this](After) { pt_flow::set_countdown(false, this->refresher()); });
     pause.help       = "playguard/help/countdown";
     pause.applies    = shown;
     Line resume      = settings_lines::value("pa_resume", "timer", "playguard/play_timer/resume"_i18n, {}, [this](After) { pt_flow::set_countdown(true, this->refresher()); });
     resume.applies   = shown;
-    // Every day at 0 for "Block all games": Security puts the limits back, this would forget them.
     Line remove      = settings_lines::value("pa_remove", "trash", "playguard/cadran/week/remove"_i18n, {}, [this](After) {
         if (!ui::refuse_read_only()) this->remove_limit();
     });
     remove.help    = "playguard/help/remove_limit";
-    remove.applies = [this]() { return any_limit(this->pt) && !console_lock::active(); };
+    remove.applies = this->when(Setting::RemoveLimit);
     return { show, alarm, pause, resume, remove };
 }
 
@@ -216,6 +211,8 @@ void PlayTimerScreen::onResume()
 void PlayTimerScreen::refresh()
 {
     pctl_play_timer_query(&this->pt);
+    this->facts = {};
+    settings_facts::timer(this->facts, this->pt);
     klog::verbose("tab", "play timer: screen '{}' refreshed (valid {}, firmware ok {})", id_of(this->kind), this->pt.valid, this->pt.fw_supported);
     this->rows->refresh();
     // Read-only: what writes stays in sight, greyed (A says why).
@@ -230,7 +227,7 @@ void PlayTimerScreen::remove_limit()
     klog::info("tab", "play timer: limit removal asked");
     pt_flow::confirm_write("playguard/play_timer/remove_body"_i18n, "playguard/play_timer/remove_confirm"_i18n,
                            [again = this->refresher()](bool did_unlock) {
-                               const Result rc = pt_flow::clear_days("remove");
+                               const Result rc = week_budget_flow::clear_days("remove");
                                if (R_FAILED(rc)) klog::error("tab", "play timer: limit removal failed, rc 0x{:x}", (unsigned)rc);
                                else klog::info("tab", "play timer: limit removed (unlocked for it: {})", did_unlock);
                                pt_flow::finish_write(rc, did_unlock, "playguard/play_timer/removed"_i18n,

@@ -111,6 +111,14 @@ Plan plan(const Input& in);
 // The minutes the rule takes off a day, 0 when it does not.
 int taken_off_min(const Plan& p, const Input& in, int weekday);
 
+// The weekdays a change of the limits is about: bit d is weekday d (0 Sunday).
+constexpr uint8_t EVERY_DAY = 0x7F;
+
+// The week the parent set (`nominal`, wire minutes) once they gave the days of
+// `set` the limits `days`: the other days as they were. rules.json has to hold
+// it while its rules are on: the agent brings any limit above it back down.
+void take_days(uint16_t nominal[7], const uint16_t days[7], uint8_t set);
+
 // An order from Home Assistant (`week_budget`: minutes, 0 = none) as the
 // agent takes it (boreale-link, exec_week_budget): rules.json's `week_budget_min`
 // only, every other key as it was.

@@ -11,6 +11,7 @@
 #include "action/ha_update_flow.hpp"
 #include "action/ntp_pick_flow.hpp"
 #include "action/pin_lock.hpp"
+#include "action/settings_facts.hpp"
 #include "action/sync_conf_edit.hpp"
 #include "action/sync_flow.hpp"
 #include "activity/link_conf_activity.hpp"
@@ -339,7 +340,25 @@ void SyncActivity::refresh()
     agent_versions->setOn(agent.check_versions, false);
     agent_clock->setOn(agent.check_clock, false);
     agent_ntp->setDetailText(ntp_pick::current_server());
-    ui::set_visible(agent_note.getView(), sync_files::agent_written_by_newer());
+    // Off, the link has its broker to set, how to connect and what it says;
+    // the rest would act on nothing, and is as it was once it is on.
+    using settings_rules::Setting;
+    settings_rules::Facts facts;
+    settings_facts::link(facts, conf);
+    settings_facts::agent(facts);
+    const bool on = settings_rules::applies(Setting::Link, facts);
+    for (aurore::View* v : { (aurore::View*)sync_now.getView(), (aurore::View*)log.getView(), (aurore::View*)published.getView(),
+                             (aurore::View*)console_header.getView(), (aurore::View*)id.getView(), (aurore::View*)policy.getView(),
+                             (aurore::View*)discovery.getView() })
+        ui::set_visible(v, on);
+    ui::set_visible(timer.getView(), settings_rules::applies(Setting::OrdersTimer, facts));
+    // The checks are the agent's: without it, nothing makes them.
+    const bool checks = settings_rules::applies(Setting::AgentChecks, facts);
+    for (aurore::View* v : { (aurore::View*)agent_header.getView(), (aurore::View*)agent_versions.getView(),
+                             (aurore::View*)agent_clock.getView(), (aurore::View*)agent_ntp.getView() })
+        ui::set_visible(v, checks);
+    ui::set_visible(agent_note.getView(), checks && sync_files::agent_written_by_newer());
+    klog::debug("sync", "shown: link {}, orders {}, agent {}", facts.link, facts.orders, facts.agent);
     published->setDetailText(PublishedActivity::summary(conf));
     const std::string device = sync_flow::device_id();
     id->setDetailText(!device.empty() ? device : "playguard/sync/none"_i18n);

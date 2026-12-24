@@ -153,6 +153,17 @@ void seed_sample(const std::string& sd_root)
         forwarders::save(m);
     }
 }
+
+// PLAYGUARD_SIM_AGENT_INSTALLED: the Boréale agent on the SD card, as its
+// component leaves it (it runs only with PLAYGUARD_SIM_MODULES).
+void seed_agent(const std::string& sd_root)
+{
+    static const unsigned char NSP[] = "PFS0 made-up agent";
+    static const unsigned char VERSION[] = "version=9.9.9\n";
+    const std::string contents = sd_root + "/atmosphere/contents/4200000000504741";
+    write_file(contents + "/exefs.nsp", NSP, sizeof(NSP) - 1);
+    write_file(contents + "/version.txt", VERSION, sizeof(VERSION) - 1);
+}
 }   // namespace
 
 void seed(const std::string& sd_root)
@@ -166,6 +177,7 @@ void seed(const std::string& sd_root)
         (void)paths::atomic_write(path, std::string(nro.begin(), nro.end()));
     }
     if (sim_env_flag("PLAYGUARD_SIM_FORWARDERS")) seed_sample(sd_root);
+    if (sim_env_flag("PLAYGUARD_SIM_AGENT_INSTALLED")) seed_agent(sd_root);
 }
 
 }   // namespace sim_homebrew

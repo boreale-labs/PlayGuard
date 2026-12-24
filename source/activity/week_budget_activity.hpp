@@ -8,6 +8,7 @@
 
 #include <aurore.hpp>
 
+#include "action/settings_rules.hpp"
 #include "util/pctl_ops_c.hpp"
 
 class WeekBudgetActivity : public aurore::Activity
@@ -16,16 +17,19 @@ class WeekBudgetActivity : public aurore::Activity
     CONTENT_FROM_XML_RES("activity/week_budget.xml");
 
     void onContentAvailable() override;
+    void onResume() override;
     ~WeekBudgetActivity() override;
 
   private:
     PtState pt = {};
+    settings_rules::Facts facts;   // whether the agent is there to hold the week
     int play_listener = -1;
 
     void refresh();
     void pick_budget();
 
     AURORE_BIND(aurore::DetailCell, budget, "wb_budget");
+    AURORE_BIND(aurore::DetailCell, agent,  "wb_agent");
     AURORE_BIND(aurore::Label,      status, "wb_status");
     AURORE_BIND(aurore::Label,      lowered, "wb_lowered");
 };

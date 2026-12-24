@@ -182,6 +182,8 @@
         "not_ams": "Atmosphère non détecté"
     },
     "play_timer": {
+        "needs_agent": "Installer l’agent",
+        "not_applied": "{} · non appliqué",
         "fw_too_old": "Le temps de jeu demande le firmware 21.0.0 ou plus récent. Les autres onglets fonctionnent.",
         "fw_too_old_short": "Demande le firmware 21.0.0+",
         "state": {
@@ -311,6 +313,7 @@
         "section_breaks": "Pauses"
     },
     "week_budget": {
+        "blocked_agent": "C’est l’agent Boréale qui fait respecter cette limite sur la semaine, et il n’est pas installé. Le réglage est gardé, mais rien ne l’applique.",
         "title": "Limite de la semaine",
         "budget": "Temps de jeu de la semaine",
         "pick": "Limite de la semaine",
@@ -508,7 +511,6 @@
         "age_value": "Jusqu'à {} ans",
         "sns": "Restreindre les publications sur les réseaux sociaux",
         "comm": "Restreindre la communication avec d'autres joueurs",
-        "custom_only": "En modifier un fait passer au niveau « Personnalisé », à partir de ces réglages.",
         "section_other": "Autres",
         "section_rating": "Classification",
         "vr": "Restreindre le mode VR",
@@ -540,9 +542,7 @@
         "blocked_value": "{} sur {}",
         "blocked_title": "{} les classe au-dessus de {} ans",
         "blocked_none": "{} : aucun jeu installé n'est classé au-dessus de {} ans.",
-        "blocked_no_age": "Ce niveau ne limite pas les jeux selon l'âge.",
-        "section_level_settings": "Réglages de ce niveau",
-        "to_custom": "Le niveau de restriction deviendra « Personnalisé », à partir des réglages de « {} » avec ce changement :"
+        "blocked_no_age": "Ce niveau ne limite pas les jeux selon l'âge."
     },
     "clock": {
         "section_now": "Horloges",
@@ -985,6 +985,7 @@
         "remove_corrupt_one": "Supprimer le jeu corrompu"
     },
     "forwarders": {
+        "set_pin": "Définir un code PIN",
         "open": "Forwarders",
         "patches_missing": "La console ne lance un forwarder qu'avec des patchs de signature (sys-patch), et aucun n'a été trouvé sur cette carte SD : voir Console › Patchs de jeux.",
         "patches_unknown": "La console ne lance un forwarder qu'avec des patchs de signature. sys-patch est installé, mais son journal ne dit pas qu'il a patché ce démarrage : voir Console › Patchs de jeux.",

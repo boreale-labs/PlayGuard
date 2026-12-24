@@ -1,6 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "activity/published_activity.hpp"
 
+#include "action/settings_facts.hpp"
 #include "action/sync_conf_edit.hpp"
 #include "ui/play_ui.hpp"
 #include "util/sync_files.hpp"
@@ -17,13 +18,28 @@ constexpr bool SyncConf::* const FLAGS[] = {
     &SyncConf::publish_console,  &SyncConf::publish_network,  &SyncConf::publish_hardware,
     &SyncConf::publish_serial,   &SyncConf::publish_report,
 };
+
+// The games' icons go with the games, the serial number with the hardware.
+bool shown(const SyncConf& conf, bool SyncConf::*flag)
+{
+    settings_rules::Facts facts;
+    settings_facts::link(facts, conf);
+    if (flag == &SyncConf::publish_icons) return settings_rules::applies(settings_rules::Setting::PublishIcons, facts);
+    if (flag == &SyncConf::publish_serial) return settings_rules::applies(settings_rules::Setting::PublishSerial, facts);
+    return true;
+}
 }   // namespace
 
 std::string PublishedActivity::summary(const SyncConf& conf)
 {
-    int on = 0;
-    for (bool SyncConf::*flag : FLAGS) on += (conf.*flag) ? 1 : 0;
-    return aurore::getStr("playguard/sync/published_count", on, (int)std::size(FLAGS));
+    // What is not on the screen is not counted either.
+    int on = 0, of = 0;
+    for (bool SyncConf::*flag : FLAGS) {
+        if (!shown(conf, flag)) continue;
+        of++;
+        on += (conf.*flag) ? 1 : 0;
+    }
+    return aurore::getStr("playguard/sync/published_count", on, of);
 }
 
 void PublishedActivity::onContentAvailable()
@@ -53,6 +69,7 @@ PublishedActivity::~PublishedActivity()
 
 bool PublishedActivity::commit(SyncConf next)
 {
+    if (settings_rules::fallback(next)) klog::info("published", "the games are not published any more: nor are their icons");
     return sync_conf_edit::commit(this->conf, next, this->alive, [this](const SyncConf& shown) {
         this->conf = shown;
         this->refresh();
@@ -62,8 +79,10 @@ bool PublishedActivity::commit(SyncConf next)
 void PublishedActivity::refresh()
 {
     klog::verbose("published", "PublishedActivity: refresh");
-    for (const Item& p : this->items()) p.cell->setOn(conf.*p.flag, false);
-    serial->setVisibility(conf.publish_hardware ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
+    for (const Item& p : this->items()) {
+        p.cell->setOn(conf.*p.flag, false);
+        ui::set_visible(p.cell, shown(conf, p.flag));
+    }
     note->setText("playguard/sync/published_note"_i18n);
 }
 

@@ -11,7 +11,9 @@
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/date.hpp"
+#include "util/klog.hpp"
 #include "util/rules_store.hpp"
+#include "util/week_start.hpp"
 
 using namespace aurore::literals;
 
@@ -127,6 +129,70 @@ bool active()
 {
     const rules_file::Rules r = rules_store::load();
     return r.valid && r.active && r.week_budget_min > 0;
+}
+
+PtState as_set(const PtState& pt)
+{
+    PtState out = pt;
+    const rules_file::Rules r = rules_store::load();
+    if (!pt.valid || !r.valid || !r.active || r.week_budget_min == 0) return out;
+    for (int d = 0; d < 7; d++) out.day_min[d] = to_console(r.nominal[d]);
+    return out;
+}
+
+std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t set)
+{
+    std::array<uint16_t, 7> out{};
+    std::copy(days, days + 7, out.begin());
+    rules_file::Rules r = rules_store::load();
+    if (!r.valid || !r.active || r.week_budget_min == 0) return out;
+    week_budget_logic::take_days(r.nominal, days, set);
+    return week_to_hold(pt, r.week_budget_min, r.nominal);
+}
+
+Result write_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail)
+{
+    const rules_file::Rules was = rules_store::load();
+    if (!was.valid || !was.active) return pt_flow::write_days(days, source, detail);
+    PtState pt;
+    pctl_play_timer_query(&pt);
+    const std::array<uint16_t, 7> week = held(pt, days, set);
+    rules_file::Rules r = was;
+    week_budget_logic::take_days(r.nominal, days, set);
+    std::string error;
+    if (!rules_store::save(r, &error)) {
+        klog::error("limits", "days not written by {}: rules.json not saved ({})", source, error);
+        return NXM_RC_NOT_SAVED;
+    }
+    klog::info("limits", "rules.json takes the days given by {} (set 0x{:x}, budget {} min)", source, (unsigned)set, r.week_budget_min);
+    const Result rc = pt_flow::write_days(week.data(), source, detail);
+    // The console kept its limits: so does the week the parent set.
+    if (R_FAILED(rc) && !rules_store::save(was, &error)) klog::error("limits", "rules.json not put back: {}", error);
+    return rc;
+}
+
+Result clear_days(const std::string& source)
+{
+    uint16_t none[7];
+    std::fill(none, none + 7, PT_DAY_NOLIMIT);
+    if (active()) return write_days(none, week_budget_logic::EVERY_DAY, source);
+    const Result rc = pt_flow::clear_days(source);
+    rules_file::Rules r = rules_store::load();
+    if (R_FAILED(rc) || !r.valid || !r.active) return rc;
+    week_budget_logic::take_days(r.nominal, none, week_budget_logic::EVERY_DAY);
+    std::string error;
+    if (rules_store::save(r, &error)) return rc;
+    klog::error("limits", "limits removed, but rules.json was not saved: {}", error);
+    return NXM_RC_NOT_SAVED;
+}
+
+std::string note(const PtState& pt)
+{
+    const Status s = status(pt);
+    if (s.budget_min == 0 || !s.plan.active || !s.played_ok) return "";
+    return "playguard/week_budget/title"_i18n + " · " +
+           (s.plan.exhausted ? aurore::getStr("playguard/week_budget/none_left", ui::day_name(week_start::day_at(0, ui::week_first())))
+                             : aurore::getStr("playguard/week_budget/left", ui::fmt_minutes(s.plan.left_min)));
 }
 
 void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done)

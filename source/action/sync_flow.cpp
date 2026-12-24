@@ -22,6 +22,7 @@
 #include <aurore/cadran/ui/hooks.hpp>
 
 #include "action/breaks_flow.hpp"
+#include "action/settings_rules.hpp"
 #include "action/week_budget_flow.hpp"
 #include "action/game_scan.hpp"
 #include "action/ha_update_flow.hpp"
@@ -336,7 +337,7 @@ void build_state()
         s.week = &week_view;
     }
     // The profile in effect: the saved one whose seven limits are the timer's.
-    const std::string profile_now = pt.fw_supported && pt.valid ? profiles::match(pt.day_min) : "";
+    const std::string profile_now = pt.fw_supported && pt.valid ? profiles::match(week_budget_flow::as_set(pt).day_min) : "";
     s.profile_now = profile_now.empty() ? nullptr : profile_now.c_str();
 
     std::string doc(16384, '\0');
@@ -737,13 +738,28 @@ void apply_conf()
     s_shared->read_only = app::read_only();
     wake(*s_shared);
 }
+
+// The settings as saved, what no longer goes together put right
+// (action/settings_rules) and saved so: a file from before, or a backup's.
+SyncConf load_conf()
+{
+    SyncConf conf = sync_files::load();
+    if (!settings_rules::fallback(conf) || sync_files::written_by_newer()) return conf;
+    klog::info("sync", "sync.conf: the icons were published without the games, turned off");
+    ui::write_later("sync.conf", []() {
+        SyncConf now = sync_files::load();   // changed since, maybe
+        std::string error;
+        if (settings_rules::fallback(now) && !sync_files::save(now, &error)) klog::warn("sync", "sync.conf not put right: {}", error);
+    }, "sync.conf");
+    return conf;
+}
 }   // namespace
 
 void start()
 {
     if (s_started) return;
     s_started = true;
-    s_conf = sync_files::load();
+    s_conf = load_conf();
     refresh_link();
     // The agent session ends: the orders held for it are dropped, and an answer
     // from before never reaches the next session.
@@ -776,7 +792,7 @@ void stop()
 void reload()
 {
     const SyncConf was = s_conf;
-    s_conf = sync_files::load();
+    s_conf = load_conf();
     refresh_link();
     s_dirty = true;
     if (s_started) apply_conf();

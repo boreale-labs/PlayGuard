@@ -54,10 +54,8 @@ class RestrictionsTab : public TabBase
     cadran::List list;
     std::vector<Tile> tiles;
     PctlStatus st = {};   // what the last refresh read
-    // The settings the lines under the tiles show: Custom's in force, else
-    // the preset's, a change made from them (it then makes the level Custom).
+    // Custom's settings, which the lines under the tiles show while it is in force.
     PctlCustomSettings shown = {};
-    bool custom_now = false;   // the level in force is Custom
     int age_now = -1;     // the age the level in force restricts to (0 none), -1 unknown
 
     Tile make_tile(uint32_t level, bool last);
@@ -65,13 +63,10 @@ class RestrictionsTab : public TabBase
     // preset restricts, then sets it.
     void choose_level(int level);
     // `loosens`: what the change allows; asked first when not empty (B or
-    // Cancel puts the switch back). Tightening applies at once. Under a
-    // preset, it is asked first in any case: the level becomes Custom, from
-    // the preset's settings with this change.
+    // Cancel puts the switch back). Tightening applies at once.
     void write_custom(const PctlCustomSettings& s, const std::string& loosens = "");
-    // Writes them; `to_custom`: sets the level to Custom first (1036 applies
-    // only there), back to the one before when the settings are refused.
-    void apply_custom(const PctlCustomSettings& s, bool to_custom);
+    // Writes them (1036 applies only while the level is Custom).
+    void apply_custom(const PctlCustomSettings& s);
     // "Restrict software by age rating: Up to 12 years (PEGI)" and the two others.
     std::string settings_text(const PctlCustomSettings& s) const;
     void show_tiles(bool custom);
@@ -80,7 +75,6 @@ class RestrictionsTab : public TabBase
     AURORE_BIND(aurore::DetailCell,  age,           "rs_age");
     AURORE_BIND(aurore::BooleanCell, sns,           "rs_sns");
     AURORE_BIND(aurore::BooleanCell, comm,          "rs_comm");
-    AURORE_BIND(aurore::Label,       custom_note,   "rs_custom_note");
     AURORE_BIND(aurore::BooleanCell, vr,            "rs_vr");
     AURORE_BIND(aurore::DetailCell,  org,           "rs_org");
     AURORE_BIND(aurore::DetailCell,  blocked,       "rs_blocked");

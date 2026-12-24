@@ -12,11 +12,13 @@
 #include <aurore/cadran/view/cadran_icon.hpp>
 
 #include "action/atlas_cover_flow.hpp"
+#include "action/console_actions.hpp"
 #include "action/forwarder_flow.hpp"
 #include "action/forwarders_text.hpp"
 #include "action/game_icons.hpp"
 #include "action/hbmenu_lock.hpp"
 #include "action/homebrews.hpp"
+#include "action/settings_facts.hpp"
 #include "activity/forwarders_pickers.hpp"
 #include "activity/icon_sheet.hpp"
 #include "app.hpp"
@@ -199,8 +201,15 @@ void ForwardersActivity::onContentAvailable()
     });
     ui::show_writable(reinstall, !app::read_only());
     ui::show_writable(protect_all, !app::read_only());
-    cadran::List(this->getContentView(), true)
-        .apply({ { "fw_self", "home" }, { "fw_other", "plus" }, { "fw_reinstall", "refresh" }, { "fw_lock", "lock" },
+    set_pin->setDetailText(ui::opens());
+    set_pin->registerClickAction([this](aurore::View*) {
+        klog::debug("forwarders", "tap: set_pin");
+        console_actions::set_pin("", ui::guarded(this->alive, [this]() { this->rebuild(); }));
+        return true;
+    });
+    ui::show_writable(set_pin, !app::read_only());
+    this->dressed = std::make_unique<cadran::List>(this->getContentView(), true);
+    this->dressed->apply({ { "fw_self", "home" }, { "fw_other", "plus" }, { "fw_reinstall", "refresh" }, { "fw_set_pin", "key" }, { "fw_lock", "lock" },
                  { "fw_protect_all", "shield" }, { "fw_pause", "timer" }, { "fw_wait", "bolt" }, { "fw_week", "calendar" }, { "fw_lock_check", "eye" } });
     // What each line does, on ZL or a touch on its mark (boreale-kit's).
     setting_help::attach(self_cell.getView(), "playguard/help/forwarder", "playguard/forwarders/open"_i18n);
@@ -335,6 +344,22 @@ void ForwardersActivity::show_lock()
         ui::set_visible(summary.getView(), false);
         return;
     }
+    // Without a PIN nothing here asks for one: the way to set it, and no lock but one to undo.
+    using settings_rules::Setting;
+    settings_rules::Facts facts;
+    PctlStatus controls;
+    pctl_status_fetch(&controls);
+    settings_facts::controls(facts, controls);
+    facts.menu_locked  = on;
+    facts.pin_homebrew = std::ranges::any_of(this->list_rows, [](const Row& r) { return r.pin; });
+    klog::debug("forwarders", "lines: no PIN {}, menu locked {}, a homebrew asks for the PIN {}", facts.no_pin, on, facts.pin_homebrew);
+    ui::set_visible(set_pin.getView(), facts.no_pin);
+    ui::set_visible(lock_cell.getView(), settings_rules::applies(Setting::LockMenu, facts));
+    for (aurore::View* v : { (aurore::View*)protect_all.getView(), (aurore::View*)lock_check.getView() })
+        ui::set_visible(v, settings_rules::applies(Setting::ProtectHomebrew, facts));
+    for (aurore::View* v : { (aurore::View*)pause_cell.getView(), (aurore::View*)wait_cell.getView(), (aurore::View*)week_cell.getView() })
+        ui::set_visible(v, settings_rules::applies(Setting::HomebrewPin, facts));
+    this->dressed->sync();
     // The ways back: PlayGuard's own, the menus seen working, those not started yet.
     const forwarders_logic::LockCheck& c = s.check;
     std::string routes;

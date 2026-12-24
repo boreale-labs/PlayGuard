@@ -118,7 +118,8 @@ code PIN) : le contrôle parental et le minuteur le sont toujours ; le temps de
 jeu, les jeux, les icônes des jeux, l'état de la console (batterie, stockage, dock), le réseau
 (adresse IP, Wi-Fi), les versions et le matériel (modèle, firmware,
 Atmosphère) et les rapports de diagnostic ont chacun leur interrupteur,
-tous activés par défaut. Ce que vous désactivez est effacé du
+tous activés par défaut. Les icônes vont avec les jeux : ceux-ci désactivés, elles
+ne sont plus publiées non plus. Ce que vous désactivez est effacé du
 broker et ses entités quittent Home Assistant (l'intégration ci-dessous
 suit aussi) ; réactivé, elles reviennent.
 
@@ -218,7 +219,8 @@ l'intégration n'est pas installée.
   l'ordre (le broker a déjà vérifié qui l'envoie).
 - **Les refuser** : Home Assistant ne fait que regarder.
 
-**Les ordres peuvent changer le temps de jeu** est activé par défaut. Sans
+**Les ordres peuvent changer le temps de jeu** (absent tant que les ordres sont
+refusés) est activé par défaut. Sans
 lui (désactivé), le lien peut observer, reverrouiller la console et changer les
 restrictions, mais pas les limites, l'heure du coucher ni le temps en plus.
 Avec lui, un ordre se passe exactement comme un changement fait sur la

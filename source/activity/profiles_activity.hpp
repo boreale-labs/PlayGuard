@@ -21,7 +21,8 @@ class ProfilesActivity : public aurore::Activity
     void onResume() override;
 
   private:
-    PtState live = {};
+    PtState live = {};   // the week in force, as the parent set it
+    void read_live();
     // A profile saved from the limits editor pushed above this screen: the
     // list is rebuilt once this screen is back on top. Rebuilding sooner
     // would delete the cell Aurore gives the focus back to on its return.

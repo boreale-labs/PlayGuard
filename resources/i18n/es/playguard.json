@@ -182,6 +182,8 @@
         "not_ams": "Atmosphère no detectado"
     },
     "play_timer": {
+        "needs_agent": "Instalar el agente",
+        "not_applied": "{} · no se aplica",
         "fw_too_old": "El temporizador de juego requiere el firmware 21.0.0 o posterior. Las demás pestañas siguen funcionando.",
         "fw_too_old_short": "Requiere firmware 21.0.0+",
         "state": {
@@ -311,6 +313,7 @@
         "section_breaks": "Pausas"
     },
     "week_budget": {
+        "blocked_agent": "El agente Boréale hace respetar este límite semanal y no está instalado. El ajuste se conserva, pero nada lo aplica.",
         "title": "Límite semanal",
         "budget": "Tiempo de juego de la semana",
         "pick": "Límite semanal",
@@ -508,7 +511,6 @@
         "age_value": "Hasta {} años",
         "sns": "Restringir publicaciones en redes sociales",
         "comm": "Restringir la comunicación con otros usuarios",
-        "custom_only": "Cambiar uno de ellos pasa al nivel «Personalizado», a partir de estos ajustes.",
         "section_other": "Otros",
         "section_rating": "Clasificación por edad",
         "vr": "Restringir el modo RV",
@@ -540,9 +542,7 @@
         "blocked_value": "{} de {}",
         "blocked_title": "{} los clasifica por encima de {}",
         "blocked_none": "{}: ningún juego instalado está clasificado por encima de {}.",
-        "blocked_no_age": "Este nivel no restringe los juegos por edad.",
-        "section_level_settings": "Ajustes de este nivel",
-        "to_custom": "El nivel de restricción pasará a «Personalizado», a partir de los ajustes de «{}» con este cambio:"
+        "blocked_no_age": "Este nivel no restringe los juegos por edad."
     },
     "clock": {
         "section_now": "Relojes",
@@ -985,6 +985,7 @@
         "remove_corrupt_one": "Quitar el juego dañado"
     },
     "forwarders": {
+        "set_pin": "Definir un PIN",
         "open": "Forwarders",
         "patches_missing": "La consola solo abre un forwarder con parches de firma (sys-patch), y no se ha encontrado ninguno en esta tarjeta SD: consulta Consola › Parches de juegos.",
         "patches_unknown": "La consola solo abre un forwarder con parches de firma. sys-patch está instalado, pero su registro no dice que haya aplicado los parches en este arranque: consulta Consola › Parches de juegos.",

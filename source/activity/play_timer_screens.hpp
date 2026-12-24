@@ -16,6 +16,7 @@
 #include <memory>
 #include <string>
 
+#include "action/settings_rules.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "view/settings_rows.hpp"
 
@@ -42,12 +43,14 @@ class PlayTimerScreen : public aurore::Activity
   private:
     Kind    kind;
     PtState pt = {};
+    settings_rules::Facts facts;   // what its lines depend on, read with it
     std::unique_ptr<settings_rows::Rows> rows;
     ui::Alive alive = ui::make_alive();
 
     settings_lines::Lines bedtime_lines();
     settings_lines::Lines extra_lines();
     settings_lines::Lines advanced_lines();
+    std::function<bool()> when(settings_rules::Setting s);   // whether it applies now
     void refresh();
     // refresh(), once a flow is over: nothing if the screen is gone by then.
     std::function<void()> refresher() { return ui::guarded(this->alive, [this]() { this->refresh(); }); }

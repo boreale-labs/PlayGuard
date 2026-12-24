@@ -9,6 +9,7 @@
 
 #include "action/profile_flow.hpp"
 #include "action/schedule_flow.hpp"
+#include "action/week_budget_flow.hpp"
 #include "activity/play_timer_perday_activity.hpp"
 #include "ui/play_ui.hpp"
 #include "util/perf.hpp"
@@ -45,14 +46,14 @@ void ProfilesActivity::onContentAvailable()
         }
         schedule_flow::choose([this]() {
             // The profile put in force, or the limits back: the list's mark too.
-            pctl_play_timer_query(&this->live);
+            this->read_live();
             this->rebuild();
             this->show_schedule();
             aurore::Application::giveFocus(schedule);
         });
         return true;
     });
-    pctl_play_timer_query(&this->live);
+    this->read_live();
     cadran::List(this->getContentView(), true).apply({ { "pf_save", "save" }, { "pf_new", "plus" }, { "pf_schedule", "calendar" } });
     this->show_schedule();   // after the list's look: its colour stays
     this->rebuild();
@@ -125,12 +126,20 @@ void ProfilesActivity::actions(const profiles::Profile& p)
     }, false);
 }
 
+void ProfilesActivity::read_live()
+{
+    pctl_play_timer_query(&this->live);
+    // The week the parent set: a weekly limit lowers the console's, which is
+    // no profile's, nor one to save.
+    this->live = week_budget_flow::as_set(this->live);
+}
+
 void ProfilesActivity::apply(const profiles::Profile& p)
 {
     const std::string file = p.file;
     klog::info("profiles", "profile '{}' applied to the play timer", p.name);
     profile_flow::apply(p, [this, file]() {
-        pctl_play_timer_query(&this->live);
+        this->read_live();
         this->rebuild(file);
     });
 }
@@ -230,7 +239,7 @@ void ProfilesActivity::ask_name(const std::string& initial, const std::string& e
 
 void ProfilesActivity::save_current()
 {
-    pctl_play_timer_query(&this->live);
+    this->read_live();
     if (!this->live.valid) {
         ui::refuse(NXM_RC_STATE_UNKNOWN);
         return;
@@ -248,7 +257,7 @@ void ProfilesActivity::save_current()
 void ProfilesActivity::create()
 {
     // From the current limits when they can be read, else from no limit.
-    pctl_play_timer_query(&this->live);
+    this->read_live();
     std::array<uint16_t, 7> days;
     for (int i = 0; i < 7; i++) days[i] = this->live.valid ? this->live.day_min[i] : PT_DAY_NOLIMIT;
     this->ask_name("", "", [this, days](std::string name) {

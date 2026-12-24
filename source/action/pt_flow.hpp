@@ -38,7 +38,8 @@ void confirm_write(const std::string& body, const std::string& confirm_label,
 
 // Writes the seven limits (pctl_play_timer_set_days) and records the change
 // in the history with `source` ("uniform", "profile" …) and `detail` (a
-// profile's name). Every limit write of the app goes through here.
+// profile's name). Every limit write of the app goes through here; the week a
+// parent sets, through week_budget_flow::write_days.
 Result write_days(const uint16_t days[7], const std::string& source, const std::string& detail = "");
 // Removes the play-time limit (pctl_play_timer_clear), recorded the same way.
 Result clear_days(const std::string& source);

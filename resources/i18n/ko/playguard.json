@@ -182,6 +182,8 @@
         "not_ams": "Atmosphère 감지 안 됨"
     },
     "play_timer": {
+        "needs_agent": "에이전트 설치",
+        "not_applied": "{} · 적용 안 됨",
         "fw_too_old": "플레이 타이머를 사용하려면 펌웨어 21.0.0 이상이 필요합니다. 다른 탭은 그대로 사용할 수 있습니다.",
         "fw_too_old_short": "펌웨어 21.0.0 이상 필요",
         "state": {
@@ -311,6 +313,7 @@
         "section_breaks": "휴식"
     },
     "week_budget": {
+        "blocked_agent": "이 주간 제한은 Boréale 에이전트가 적용하는데, 설치되어 있지 않습니다. 설정은 유지되지만 적용되지 않습니다.",
         "title": "주간 제한",
         "budget": "이번 주 플레이 시간",
         "pick": "주간 제한",
@@ -508,7 +511,6 @@
         "age_value": "{}세까지",
         "sns": "SNS 게시 제한",
         "comm": "다른 사람과의 커뮤니케이션 제한",
-        "custom_only": "하나를 변경하면 이 설정을 바탕으로 \"사용자 설정\" 레벨이 됩니다.",
         "section_other": "기타",
         "section_rating": "등급 분류",
         "vr": "VR 모드 제한",
@@ -540,9 +542,7 @@
         "blocked_value": "{} / {}",
         "blocked_title": "{} 기준 {}세 초과",
         "blocked_none": "{}: {}세를 초과하는 설치된 게임이 없습니다.",
-        "blocked_no_age": "이 제한 수준은 연령으로 게임을 제한하지 않습니다.",
-        "section_level_settings": "이 레벨의 설정",
-        "to_custom": "제한 레벨이 \"{}\"의 설정에 이 변경을 더한 \"사용자 설정\"이 됩니다:"
+        "blocked_no_age": "이 제한 수준은 연령으로 게임을 제한하지 않습니다."
     },
     "clock": {
         "section_now": "시계",
@@ -985,6 +985,7 @@
         "remove_corrupt_one": "손상된 게임 삭제"
     },
     "forwarders": {
+        "set_pin": "PIN 설정",
         "open": "포워더",
         "patches_missing": "본체는 서명 패치(sys-patch)가 있어야 포워더를 실행하는데, 이 SD 카드에서 찾지 못했습니다. 본체 › 게임 패치를 확인하세요.",
         "patches_unknown": "본체는 서명 패치가 있어야 포워더를 실행합니다. sys-patch가 설치되어 있지만, 이번 부팅에서 패치했는지 로그에 나와 있지 않습니다. 본체 › 게임 패치를 확인하세요.",

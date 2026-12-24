@@ -53,6 +53,8 @@ class SyncActivity : public aurore::Activity
     // by its date. False when refused (the settings on screen go back).
     bool commit_agent(const sync_files::AgentSettings& next);
     AURORE_BIND(aurore::Label,       intro,     "sy_intro");
+    AURORE_BIND(aurore::Header,      console_header, "sy_console_header");
+    AURORE_BIND(aurore::Header,      agent_header, "sy_agent_header");
     AURORE_BIND(aurore::DetailCell,  broker,    "sy_broker");
     AURORE_BIND(aurore::DetailCell,  policy,    "sy_policy");
     AURORE_BIND(aurore::BooleanCell, timer,     "sy_timer");

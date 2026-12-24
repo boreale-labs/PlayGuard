@@ -9,12 +9,15 @@
 
 #include "action/break_logic.hpp"
 #include "action/breaks_flow.hpp"
+#include "action/component_flow.hpp"
+#include "action/components_setup.hpp"
 #include "action/console_lock.hpp"
 #include "action/outside_watch.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
 #include "action/session_pause.hpp"
+#include "action/settings_facts.hpp"
 #include "action/week_budget_flow.hpp"
 #include "activity/play_timer_breaks_activity.hpp"
 #include "activity/play_timer_perday_activity.hpp"
@@ -65,7 +68,29 @@ bool pauses_stopped(const PtState& pt)
 
 Lines PlayTimerTab::lines()
 {
-    const auto fw_ok = [this]() { return this->pt.fw_supported; };
+    // What applies now is action/settings_rules' to say, from what refresh() read.
+    using settings_rules::Agent;
+    using settings_rules::Setting;
+    const auto when  = [this](Setting s) { return [this, s]() { return settings_rules::applies(s, this->facts); }; };
+    const auto fw_ok = when(Setting::DayLimits);
+    // The agent holds the week and gives the pauses: without it, the line offers to install it, or
+    // says that what is set is not applied.
+    const auto of_agent = [this](bool set, const std::string& value) {
+        switch (settings_rules::agent_state(set, this->facts)) {
+            case Agent::Install: return "playguard/play_timer/needs_agent"_i18n;
+            case Agent::Kept: return aurore::getStr("playguard/play_timer/not_applied", value);
+            case Agent::Works: break;
+        }
+        return value;
+    };
+    // True when A was for the components' screen: nothing set, nothing to carry it out.
+    const auto agent_first = [this](bool set) {
+        if (settings_rules::agent_state(set, this->facts) != Agent::Install) return false;
+        klog::info("tab", "play timer: the agent is not installed, components opened");
+        components_setup::install();
+        component_flow::open();
+        return true;
+    };
     // The days, and what fills them at once: the same limit every day, weekdays and weekend, the profiles.
     Line days = settings_lines::opens("pt_days", "calendar", "playguard/play_timer/perday/title"_i18n, [this]() {
         if (console_lock::active()) return "playguard/console_lock/state"_i18n;
@@ -79,15 +104,16 @@ Lines PlayTimerTab::lines()
     });
     days.help    = "playguard/help/day_limits";
     days.applies = fw_ok;
-    Line budget  = settings_lines::opens("pt_week_budget", "timer", "playguard/week_budget/title"_i18n, [this]() {
-        const week_budget_flow::Status now = week_budget_flow::status(this->pt);
-        return now.budget_min > 0 ? ui::fmt_played(now.budget_min) : "playguard/common/off"_i18n;
-    }, []() {
+    Line budget  = settings_lines::opens("pt_week_budget", "timer", "playguard/week_budget/title"_i18n, [this, of_agent]() {
+        const uint16_t now = week_budget_flow::status(this->pt).budget_min;
+        return of_agent(now > 0, now > 0 ? ui::fmt_played(now) : "playguard/common/off"_i18n);
+    }, [agent_first]() {
+        if (agent_first(week_budget_flow::active())) return;
         klog::debug("tab", "play timer: week budget screen opened");
         if (!ui::refuse_read_only()) aurore::Application::pushActivity(new WeekBudgetActivity());
     });
     budget.help    = "playguard/help/week_budget";
-    budget.applies = [this]() { return this->pt.fw_supported && !console_lock::active(); };
+    budget.applies = when(Setting::WeekLimit);
     const auto opens_screen = [](PlayTimerScreen::Kind kind) {
         return [kind]() { aurore::Application::pushActivity(new PlayTimerScreen(kind)); };
     };
@@ -95,21 +121,20 @@ Lines PlayTimerTab::lines()
                                         [this]() { return PlayTimerScreen::bedtime_says(this->pt); }, opens_screen(PlayTimerScreen::Kind::BEDTIME));
     bed.help    = "playguard/help/bedtime";
     bed.applies = fw_ok;
-    // Only with something set (pt_configured), the only time the choice means anything.
     Line time_up    = settings_lines::value("pt_time_up", "bell", "playguard/play_timer/time_up"_i18n, [this]() { return pt_flow::time_up_text(this->pt); },
                                             [this](std::function<void()>) { pt_flow::choose_time_up(this->pt, this->refresher()); });
     time_up.help    = "playguard/help/time_up";
-    time_up.applies = [this]() { return this->pt.fw_supported && this->pt.valid && pt_configured(this->pt.block); };
+    time_up.applies = when(Setting::TimeUp);
     // The pauses are a setting of the agent's rules.json: the line shows what is set.
-    Line breaks = settings_lines::opens("pt_breaks", "eye", "playguard/breaks/title"_i18n, []() {
+    Line breaks = settings_lines::opens("pt_breaks", "eye", "playguard/breaks/title"_i18n, [of_agent]() {
         const break_logic::Settings set = breaks_flow::load();
-        return set.enabled ? aurore::getStr("playguard/breaks/summary", ui::fmt_played(set.interval_min), ui::fmt_played(set.pause_min))
-                           : "playguard/common/off"_i18n;
-    }, []() { aurore::Application::pushActivity(new PlayTimerBreaksActivity()); });
+        return of_agent(set.enabled, set.enabled ? aurore::getStr("playguard/breaks/summary", ui::fmt_played(set.interval_min), ui::fmt_played(set.pause_min))
+                                                 : "playguard/common/off"_i18n);
+    }, [agent_first]() {
+        if (!agent_first(breaks_flow::load().enabled)) aurore::Application::pushActivity(new PlayTimerBreaksActivity());
+    });
     breaks.help = "playguard/help/breaks";
-    // Suspending the game at the end stops it at each pause: not offered then ("When the
-    // time is up" says so), unless they are set, to say why they do nothing.
-    breaks.applies = [this]() { return this->pt.fw_supported && (!pauses_stopped(this->pt) || breaks_flow::load().enabled); };
+    breaks.applies = when(Setting::Pauses);
     Line extra    = settings_lines::opens("pt_extra", "plus", "playguard/play_timer/section_extra"_i18n, &PlayTimerScreen::extra_says, opens_screen(PlayTimerScreen::Kind::EXTRA));
     extra.help    = "playguard/help/extra_amounts";
     extra.applies = fw_ok;
@@ -198,6 +223,9 @@ void PlayTimerTab::refresh()
     ui::set_visible(fw_note.getView(), !fw_ok);
     this->week.read(this->pt);
 
+    this->facts = {};
+    settings_facts::timer(this->facts, this->pt);
+    settings_facts::agent(this->facts);
     rows.refresh();
     // Read-only: the lines that write at once stay in sight, greyed (A says why).
     ui::show_writable(rows.cell("pt_time_up"), fw_ok && !app::read_only());
@@ -206,7 +234,10 @@ void PlayTimerTab::refresh()
     const Clock clock = read_clock();
     tone("pt_clock", !clock.known ? "cadran/text3" : clock.ok ? "cadran/teal" : "cadran/amber");
     tone("pt_days", console_lock::active() ? "cadran/amber" : "cadran/text2");
-    tone("pt_breaks", pauses_stopped(this->pt) ? "cadran/amber" : "cadran/text2");
+    // Set, and nothing carries it out.
+    const auto kept = [this](bool set) { return settings_rules::agent_state(set, this->facts) == settings_rules::Agent::Kept; };
+    tone("pt_week_budget", kept(week_budget_flow::active()) ? "cadran/amber" : "cadran/text2");
+    tone("pt_breaks", pauses_stopped(this->pt) || kept(this->facts.pauses_on) ? "cadran/amber" : "cadran/text2");
 
     this->list.sync();
     // Blocked, every day is at 0: nothing to edit until Security unblocks the games.

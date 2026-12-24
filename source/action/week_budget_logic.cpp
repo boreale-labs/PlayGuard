@@ -192,6 +192,12 @@ int taken_off_min(const Plan& p, const Input& in, int weekday)
     return std::max(0, nominal - static_cast<int>(p.effective[weekday]));
 }
 
+void take_days(uint16_t nominal[7], const uint16_t days[7], uint8_t set)
+{
+    for (int d = 0; d < 7; d++)
+        if (set & (1u << d)) nominal[d] = std::min<uint16_t>(days[d], NOLIMIT);
+}
+
 OrderResult order(const rules_file::Rules& current, uint16_t minutes, const uint16_t console_week[7], bool week_ok,
                   int first_day)
 {

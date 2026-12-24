@@ -182,6 +182,8 @@
         "not_ams": "Atmosphère nicht erkannt"
     },
     "play_timer": {
+        "needs_agent": "Agent installieren",
+        "not_applied": "{} · nicht angewendet",
         "fw_too_old": "Die Spielzeitbegrenzung erfordert Firmware 21.0.0 oder neuer. Die anderen Tabs funktionieren weiterhin.",
         "fw_too_old_short": "Erfordert Firmware 21.0.0+",
         "state": {
@@ -311,6 +313,7 @@
         "section_breaks": "Pausen"
     },
     "week_budget": {
+        "blocked_agent": "Der Boréale-Agent sorgt dafür, dass diese Wochengrenze eingehalten wird, und er ist nicht installiert. Die Einstellung bleibt erhalten, aber nichts wendet sie an.",
         "title": "Wochenlimit",
         "budget": "Spielzeit der Woche",
         "pick": "Wochenlimit",
@@ -508,7 +511,6 @@
         "age_value": "Bis {} Jahre",
         "sns": "Posten in sozialen Netzwerken sperren",
         "comm": "Kommunikation mit anderen Nutzern sperren",
-        "custom_only": "Wird eine davon geändert, gilt die Kategorie „Nutzerdefiniert“, ausgehend von diesen Einstellungen.",
         "section_other": "Sonstiges",
         "section_rating": "Alterseinstufung",
         "vr": "VR-Modus (3D-Sicht) sperren",
@@ -540,9 +542,7 @@
         "blocked_value": "{} von {}",
         "blocked_title": "{} stuft sie über {} ein",
         "blocked_none": "{}: Kein installiertes Spiel ist über {} eingestuft.",
-        "blocked_no_age": "Diese Stufe beschränkt Spiele nicht nach Alter.",
-        "section_level_settings": "Einstellungen dieser Kategorie",
-        "to_custom": "Die Kategorie wird „Nutzerdefiniert“, ausgehend von den Einstellungen von „{}“ mit dieser Änderung:"
+        "blocked_no_age": "Diese Stufe beschränkt Spiele nicht nach Alter."
     },
     "clock": {
         "section_now": "Uhren",
@@ -985,6 +985,7 @@
         "remove_corrupt_one": "Beschädigtes Spiel entfernen"
     },
     "forwarders": {
+        "set_pin": "Geheimzahl festlegen",
         "open": "Forwarder",
         "patches_missing": "Die Konsole startet einen Forwarder nur mit Signatur-Patches (sys-patch), und auf dieser SD-Karte wurden keine gefunden: siehe Konsole › Spiel-Patches.",
         "patches_unknown": "Die Konsole startet einen Forwarder nur mit Signatur-Patches. sys-patch ist installiert, aber sein Protokoll sagt nicht, dass es diesen Start gepatcht hat: siehe Konsole › Spiel-Patches.",

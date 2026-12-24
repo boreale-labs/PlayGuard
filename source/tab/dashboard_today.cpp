@@ -10,6 +10,7 @@
 #include "action/overview.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
+#include "action/week_budget_flow.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "util/profiles.hpp"
@@ -107,7 +108,7 @@ void DashboardTab::show_profile()
     // Once there is a profile: the one in force by its name, else the list.
     const bool any = profiles::count() > 0 && this->pt.fw_supported && this->pt.valid;
     if (any) {
-        const std::string current = profiles::match(this->pt.day_min);
+        const std::string current = profiles::match(week_budget_flow::as_set(this->pt).day_min);
         const std::string text = current.empty() ? "playguard/cadran/today/profiles"_i18n : current;
         if (profile->getText() != text) {
             if (current.empty()) klog::debug("tab", "today: profile button now the list, no saved profile in force");
