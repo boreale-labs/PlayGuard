@@ -27,7 +27,9 @@
             paddingLeft="@style/aurore/sidebar/padding_left">
 
             <aurore:Header id="hu_header" marginBottom="8"/>
-            <aurore:Box width="auto" height="auto" axis="row" alignItems="center">
+            <!-- The page opens on this row, without a frame: the first change is often cut by the
+                 bottom of the screen, and its frame would go over the button hints. -->
+            <aurore:Box width="auto" height="auto" axis="row" alignItems="center" focusable="true" hideHighlight="true">
                 <aurore:Label id="hu_body" text="" fontSize="20" grow="1.0" shrink="1.0" marginRight="24"/>
                 <aurore:Box id="hu_qr" width="auto" height="auto" shrink="0.0"/>
             </aurore:Box>
