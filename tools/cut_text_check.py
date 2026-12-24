@@ -115,15 +115,16 @@ def walk_tabs(lang, size, log):
         key("Down")
         time.sleep(TAB_WAIT_S)
     # About, last of the rail (dev_mode in the config): under the hero, what
-    # Updates, Help & diagnostics, Logs and reports and Developer open, each
-    # down to its last line.
+    # Updates, Help & diagnostics, Logs and reports and Developer open, the
+    # last one down to its last line.
     press("Right")
-    for _ in range(ABOUT_LINES):
+    for line in range(ABOUT_LINES):
         press("Down")
         press("Return")
         time.sleep(TAB_WAIT_S)
-        subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
-        time.sleep(TAB_WAIT_S)
+        if line == ABOUT_LINES - 1:     # Developer, the only one longer than the screen
+            subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
+            time.sleep(TAB_WAIT_S)
         press("Escape")
     press("Left")
     # Today's hero: Extra time, then Stop for today below it.
