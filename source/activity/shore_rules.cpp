@@ -87,7 +87,7 @@ class Place : public std::enable_shared_from_this<Place>
 
     Now                   now;
     std::function<void()> read_again;
-    WeekEdit              edit;
+    WeekEdit&             edit = console_week();   // the Play timer tab's too
     uint32_t              played[7] = {};
     bool                  played_ok = false;
     int                   listener  = 0;

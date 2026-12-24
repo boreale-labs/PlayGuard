@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
+<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
 # Dépannage
 
 Reprendre la main sur une console bloquée, les problèmes courants, signaler un bug, et le mode développeur. Retour au [README](../../README.md).
@@ -25,7 +25,7 @@ Le module doit suivre la version de PlayGuard : à chaque mise à jour de PlayGu
 
 ### Menu homebrew verrouillé
 
-*Protection › Homebrews protégés › Verrouiller le menu homebrew* empêche l'album et un jeu lancé avec R d'ouvrir le menu homebrew. Si le forwarder de PlayGuard et le menu protégé ont tous deux disparu (supprimés dans les Paramètres, ou sur l'autre système : le verrou est sur la carte SD, lu par sysMMC comme par emuMMC) :
+*Protection › Homebrews protégés › Menu homebrew › Verrouiller le menu homebrew* empêche l'album et un jeu lancé avec R d'ouvrir le menu homebrew. Si le forwarder de PlayGuard et le menu protégé ont tous deux disparu (supprimés dans les Paramètres, ou sur l'autre système : le verrou est sur la carte SD, lu par sysMMC comme par emuMMC) :
 
 - **Depuis un ordinateur :** supprimez `atmosphere/config/override_config.ini` sur la carte SD (ou remettez `config/playguard/override_config.ini.backup`, le fichier d'origine), puis redémarrez la console.
 - **Avec le sysmodule de récupération installé** (facultatif) : déposez un fichier vide `config/playguard/RESCUE` sur la carte SD et redémarrez ; le sysmodule lève le verrou au démarrage, et PlayGuard le signale à l'ouverture suivante. Une mise à jour d'Atmosphère depuis le verrouillage le lève de la même façon.

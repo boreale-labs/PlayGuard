@@ -40,7 +40,7 @@ std::string when_text(uint64_t posix)
     const std::string text = time_text(posix);   // "2026-10-07 14:00:12"
     if (text.size() < 16) return text;
     const std::string day = text.substr(0, 10);
-    if (day.substr(0, 4) != today_date().substr(0, 4)) return day;
+    if (day.substr(0, 4) != today_date().substr(0, 4)) return day_text(day);
     return cadran::kit::short_date(day) + " · " + text.substr(11, 5);
 }
 

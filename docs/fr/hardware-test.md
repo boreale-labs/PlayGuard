@@ -1,4 +1,4 @@
-<!-- translated from docs/hardware-test.md, sha256 8787c2532e0a -->
+<!-- translated from docs/hardware-test.md, sha256 dd9a55222673 -->
 # Tester sur une console : forwarders et menu homebrew
 
 Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME de la console, son écran du code PIN, Atmosphère qui lit `override_config.ini`, le sysmodule de récupération au démarrage. À dérouler sur une console après une modification de *Protection › Homebrews protégés* (les fichiers `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), en notant dans la pull request ce qui a été vérifié, et sur quels firmware et Atmosphère.
@@ -29,7 +29,7 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ Le code PIN saisi : sphaira se lance. Dans PlayGuard : *Sauvegardes › Historique des modifications* a *Forwarder ouvert avec le code PIN*, et l'icône de sphaira porte une coche.
 - ☐ B sur l'écran du code PIN : retour au menu HOME, la porte disant *Code PIN non saisi*, puis *Refus aujourd'hui : 1* ; encore une fois : *Refus aujourd'hui : 2* pendant qu'il le demande.
 - ☐ Refusé cinq fois de suite (la pause par défaut) : la cinquième dit *Il redemandera à …* ; relancé avant, il dit qu'il est en pause et n'affiche jamais l'écran du code PIN. Dans PlayGuard : la cloche signale la pause ; *Lever la pause* (code PIN demandé) et il le redemande aussitôt.
-- ☐ *Horaires sans code PIN* incluant l'heure actuelle : il se lance sans code PIN, la porte le disant ; l'écran de la porte nomme les heures et montre un cadenas ouvert après *Protégé par PlayGuard*, la ligne de sphaira dans PlayGuard la même icône, *Détails* les heures.
+- ☐ *Horaires sans code PIN* incluant l'heure actuelle : il se lance sans code PIN, la porte le disant ; l'écran de la porte nomme les heures et montre un cadenas ouvert après *Protégé par PlayGuard*, la ligne de sphaira dans PlayGuard dit *Code PIN, avec ses propres règles*, *Détails* les heures.
 - ☐ *Heures où il ne s'ouvre jamais* incluant l'heure actuelle : la porte dit *Pas à cette heure-ci* et les heures, même avec un code PIN sur la console ; en dehors, le code PIN de nouveau.
 - ☐ En pause, puis l'horloge de la console avancée d'un jour dans les Paramètres de la console (*Synchroniser l'horloge via Internet* désactivé) : toujours en pause, disant quand il redemande, comme avant.
 - ☐ *Horaires sans code PIN* incluant l'heure actuelle, sur une console dont l'horloge réseau n'a jamais été réglée (jamais connectée) : le code PIN demandé quand même, la porte disant *Pas d'horaires libres : horloge réseau illisible* ; l'horloge réseau réglée (*Régler l'horloge réseau sur l'horloge de la console*), il se lance sans code PIN.

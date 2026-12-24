@@ -106,7 +106,8 @@ Lines PlayTimerScreen::bedtime_lines()
     start.help = "playguard/help/bedtime";
     // The same picker's "By day", in sight: a child's Friday is not a Monday.
     Line days = settings_lines::value("bt_days", "calendar", "playguard/play_timer/bedtime_by_day"_i18n, [this]() {
-        return this->facts.any_bedtime && layout_ok(this->pt) && !pt_logic::bedtime_uniform(this->pt, nullptr) ? pt_flow::bedtime_days_text(this->pt) : std::string();
+        if (!this->facts.any_bedtime || !layout_ok(this->pt)) return std::string();
+        return pt_logic::bedtime_uniform(this->pt, nullptr) ? "playguard/forwarders/hours_every_day"_i18n : pt_flow::bedtime_days_text(this->pt);
     }, [this](After) { pt_flow::choose_bedtime_days(this->pt, this->refresher()); });
     days.help = "playguard/help/bedtime";
     Line end = settings_lines::value("bt_end", "today", "playguard/play_timer/bedtime_reset"_i18n, [this]() { return end_text(this->pt); },

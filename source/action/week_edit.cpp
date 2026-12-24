@@ -5,6 +5,8 @@
 #include <array>
 #include <initializer_list>
 
+#include <aurore/cadran/ui/cadran_modal.hpp>
+
 #include "action/pt_flow.hpp"
 #include "action/week_budget_flow.hpp"
 #include "ui/play_ui.hpp"
@@ -62,11 +64,24 @@ std::string minutes(const uint16_t v[7])
 
 }   // namespace week_words
 
+WeekEdit& console_week()
+{
+    static WeekEdit week;
+    return week;
+}
+
 void WeekEdit::read(const PtState& now)
 {
-    // The changes not saved yet stay over a new read, as in the per-day editor.
-    const bool keep = this->changes();
-    this->pt        = now;
+    // The changes not saved yet stay over a new read, as in the per-day editor;
+    // the other days follow the console's (a profile applied, a parent's order).
+    const int kept = this->changed();
+    this->pt       = now;
+    if (!now.valid) {
+        klog::verbose("tab", "week: the timer could not be read");
+        return;
+    }
+    bool edited[7];
+    for (int d = 0; d < 7; d++) edited[d] = this->days[d] != this->base[d];
     // While a weekly budget applies the console holds the week it lowered:
     // the editor shows and saves the week the parent set (rules.json's).
     const week_budget_flow::Status budget = week_budget_flow::status(this->pt);
@@ -74,8 +89,9 @@ void WeekEdit::read(const PtState& now)
     for (int d = 0; d < 7; d++)
         this->base[d] = this->budget_on ? (budget.nominal[d] >= 1440 ? PT_DAY_NOLIMIT : budget.nominal[d]) : this->pt.day_min[d];
     klog::verbose("tab", "week: read [{}] (budget {} min, rules on {}, unsaved changes kept {})", week_words::minutes(this->base),
-                  (int)budget.budget_min, budget.rules_on, keep);
-    if (this->pt.valid && !keep) std::ranges::copy(this->base, this->days);
+                  (int)budget.budget_min, budget.rules_on, kept);
+    for (int d = 0; d < 7; d++)
+        if (!edited[d]) this->days[d] = this->base[d];
 }
 
 void WeekEdit::start(const uint16_t week[7])
@@ -94,14 +110,21 @@ int WeekEdit::changed() const
     return count;
 }
 
-std::string WeekEdit::changes_text() const
+std::string WeekEdit::count_text() const
 {
     const int count = this->changed();
-    if (!count) return "";
+    return !count      ? ""
+           : count == 1 ? "playguard/play_timer/perday/unsaved_count_one"_i18n
+                        : aurore::getStr("playguard/play_timer/perday/unsaved_count", count);
+}
+
+std::string WeekEdit::changes_text() const
+{
+    if (!this->changes()) return "";
     int first = 0;   // from the week's first day
     while (this->days[week_start::day_at(first, ui::week_first())] == this->base[week_start::day_at(first, ui::week_first())]) first++;
     const int day = week_start::day_at(first, ui::week_first());
-    return (count == 1 ? "playguard/play_timer/perday/unsaved_count_one"_i18n : aurore::getStr("playguard/play_timer/perday/unsaved_count", count)) + " · " +
+    return this->count_text() + " · " +
            aurore::getStr("playguard/cadran/week/first_change", ui::day_short(day), week_words::limit(this->base[day]), week_words::limit(this->days[day]));
 }
 
@@ -190,4 +213,32 @@ void WeekEdit::discard(std::function<void()> then)
         std::ranges::copy(this->base, this->days);
         then();
     }, nullptr, true);
+}
+
+void WeekEdit::ask_before_leaving(std::function<void()> leave)
+{
+    if (!this->changes()) {
+        leave();
+        return;
+    }
+    klog::info("tab", "week: leaving with {} day(s) not saved, asked", this->changed());
+    auto* dialog = ui::dialog(aurore::getStr("playguard/play_timer/perday/leave_body", this->changes_text()));
+    dialog->addButton("playguard/play_timer/perday/leave_without"_i18n, [this, leave]() {
+        klog::info("tab", "week: left without saving [{}]", week_words::minutes(this->days));
+        std::ranges::copy(this->base, this->days);
+        leave();
+    });
+    // Saved, the console says so: read again, nothing is left to save. Refused
+    // or failed, the changes are still there, and so is the screen.
+    dialog->addButton("playguard/play_timer/perday/section_save"_i18n, [this, leave]() {
+        this->save([this, leave]() {
+            PtState now;
+            pctl_play_timer_query(&now);
+            this->read(now);
+            if (now.valid && !this->changes()) leave();
+        });
+    });
+    cadran::style_dialog(dialog, cadran::Emphasis::PRIMARY);
+    if (aurore::View* save = dialog->getView("aurore/dialog/button2")) dialog->setLastFocusedView(save);
+    dialog->open();
 }

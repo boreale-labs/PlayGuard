@@ -1,21 +1,24 @@
 // GameActivity — one game of the Activity tab on its own screen: icon and
-// name, the last seven days as bars, today / 7 days / all time, launches,
-// first and last play, its age rating (and whether the level in force blocks
-// it), and the all-time play time of each user account (read in the
-// background when the screen opens: a few requests for this game only), with
-// the time no account holds. Its sessions have a screen of their own
-// (activity/game_sessions_activity). Its name can be changed for PlayGuard's
-// screens (action/game_rename), its picture too (action/game_cover), and a
-// homebrew says who plays it, and asks
-// (action/homebrews).
+// name, when it was played, its launches, its age rating (and whether the level
+// in force blocks it); the last seven days as bars, today / 7 days / all time.
+// Then a line for each thing behind it, a screen each: its sessions
+// (activity/game_sessions_activity), the months of the archive, the all-time
+// play time of each user account (read in the background when the screen opens:
+// a few requests for this game only) with the time no account holds, and its
+// name and picture in PlayGuard (activity/game_look_activity). A homebrew says
+// who plays it, and asks (action/homebrews).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
 #include <aurore.hpp>
+#include <aurore/cadran/ui/cadran_list.hpp>
+#include <aurore/cadran/view/cadran_digits.hpp>
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "action/play_data.hpp"
+#include "activity/game_list_activity.hpp"
 #include "util/activity_history.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "view/play_days.hpp"
@@ -35,20 +38,24 @@ class GameActivity : public aurore::Activity
                  play_data::Key account, std::shared_ptr<const activity_history::History> history = nullptr);
 
     void onContentAvailable() override;
+    void onResume() override;
     ~GameActivity() override;
 
   private:
-    // The accounts' figures, once read (an error `accounts_rc` when there are none).
+    // The accounts' figures, or why there are none.
+    struct Accounts
+    {
+        GameListActivity::Lines lines;
+        std::string note;
+    };
+    Accounts accounts_figures() const;
     void show_accounts();
-    void show_months();
+    GameListActivity::Lines months() const;
     // Who plays it: a homebrew no account has a figure for, on a console with
     // accounts to choose from.
     void show_owner();
-    // Its name, chosen or its own, and the lines to change it (action/game_rename).
-    void show_name();
-
-    // Its picture, chosen or its own icon, and the lines to change it (action/game_cover).
-    void show_picture();
+    void show_look();
+    void show_played();
 
     GameStat game;
     std::shared_ptr<const PlayStats> stats;
@@ -59,8 +66,10 @@ class GameActivity : public aurore::Activity
     bool no_account = false;   // the console has no account's figure for it
     std::vector<AccountPlay> by_account;
     Result accounts_rc = 0;
-    bool rename_ready = false;  // the lines that rename it have their actions
-    bool picture_ready = false; // those of its picture too
+    bool accounts_read = false; // or failed: by_account and accounts_rc say which
+    bool look_opened = false;   // its name and picture may have changed under the screen open now
+    GameListActivity::Lines month_list;
+    std::unique_ptr<cadran::List> dressed;
     bool owner_ready = false;   // the line asking who plays it is up
     int  listener = 0;          // play_data::listen(): who plays it changed
     std::shared_ptr<bool> alive = std::make_shared<bool>(true);   // guards the accounts' read
@@ -68,24 +77,16 @@ class GameActivity : public aurore::Activity
     AURORE_BIND(aurore::Image,      icon,     "ga_icon");
     AURORE_BIND(aurore::Label,      name,     "ga_name");
     AURORE_BIND(aurore::DetailCell, owner,    "ga_owner");
-    AURORE_BIND(aurore::DetailCell, rename,   "ga_rename");
-    AURORE_BIND(aurore::DetailCell, restore,  "ga_restore");
-    AURORE_BIND(aurore::Label,      rename_note, "ga_rename_note");
-    AURORE_BIND(aurore::DetailCell, picture,  "ga_picture");
-    AURORE_BIND(aurore::DetailCell, picture_restore, "ga_picture_restore");
-    AURORE_BIND(aurore::Label,      picture_note, "ga_picture_note");
-    AURORE_BIND(PlayDaysView,     days,     "ga_days");
-    AURORE_BIND(aurore::DetailCell, today,    "ga_today");
-    AURORE_BIND(aurore::DetailCell, week,     "ga_week");
-    AURORE_BIND(aurore::DetailCell, total,    "ga_total");
-    AURORE_BIND(aurore::DetailCell, launches, "ga_launches");
-    AURORE_BIND(aurore::DetailCell, first,    "ga_first");
-    AURORE_BIND(aurore::DetailCell, last,     "ga_last");
+    AURORE_BIND(aurore::Label,      last,     "ga_last");
+    AURORE_BIND(aurore::Label,      first,    "ga_first");
+    AURORE_BIND(aurore::Label,      rating,   "ga_rating");
+    AURORE_BIND(PlayDaysView,       days,     "ga_days");
+    AURORE_BIND(CadranDigits,       today,    "ga_today");
+    AURORE_BIND(CadranDigits,       week,     "ga_week");
+    AURORE_BIND(CadranDigits,       total,    "ga_total");
+    AURORE_BIND(aurore::Label,      total_sub, "ga_total_sub");
     AURORE_BIND(aurore::DetailCell, sessions, "ga_sessions");
-    AURORE_BIND(aurore::DetailCell, rating,   "ga_rating");
-    AURORE_BIND(aurore::Header,     months_header, "ga_months_header");
-    AURORE_BIND(aurore::Box,        months,   "ga_months");
-    AURORE_BIND(aurore::Header,     accounts_header, "ga_accounts_header");
-    AURORE_BIND(aurore::Box,        accounts, "ga_accounts");
-    AURORE_BIND(aurore::Label,      accounts_note, "ga_accounts_note");
+    AURORE_BIND(aurore::DetailCell, months_cell, "ga_months");
+    AURORE_BIND(aurore::DetailCell, accounts, "ga_accounts");
+    AURORE_BIND(aurore::DetailCell, look,     "ga_look");
 };

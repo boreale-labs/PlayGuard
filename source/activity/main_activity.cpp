@@ -34,6 +34,7 @@
 #include "action/start_path.hpp"
 #include "action/support_flow.hpp"
 #include "action/update_flow.hpp"
+#include "action/week_edit.hpp"
 #include "activity/forwarders_activity.hpp"
 #include "activity/cadran_child_activity.hpp"
 #include "activity/home_shore.hpp"
@@ -322,7 +323,8 @@ void MainActivity::onContentAvailable()
         const aurore::Time now = aurore::getCPUTimeUsec();
         if (last_press && now - last_press < 2000000) {
             last_press = 0;
-            quit_or_relock();
+            // The week's changes not saved yet, wherever they were made: asked first.
+            console_week().ask_before_leaving([]() { quit_or_relock(); });
             return true;
         }
         last_press = now;

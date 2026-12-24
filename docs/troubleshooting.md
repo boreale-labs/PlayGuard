@@ -24,7 +24,7 @@ The module must follow PlayGuard's version: with each PlayGuard update, extract 
 
 ### Homebrew menu locked
 
-*Protection › Protected homebrew › Lock the homebrew menu* keeps the album and a game started with R from opening the homebrew menu. If PlayGuard's forwarder and the protected menu are both gone (deleted in System Settings, or on the other system: the lock is on the SD card, read by sysMMC and emuMMC both):
+*Protection › Protected homebrew › Homebrew menu › Lock the homebrew menu* keeps the album and a game started with R from opening the homebrew menu. If PlayGuard's forwarder and the protected menu are both gone (deleted in System Settings, or on the other system: the lock is on the SD card, read by sysMMC and emuMMC both):
 
 - **From a computer:** delete `atmosphere/config/override_config.ini` on the SD card (or put back `config/playguard/override_config.ini.backup`, the file as it was), then restart the console.
 - **With the recovery sysmodule installed** (optional): drop an empty `config/playguard/RESCUE` file on the SD card and restart; the sysmodule lifts the lock at boot, and PlayGuard says so at its next start. An update of Atmosphère since it was locked lifts it the same way.

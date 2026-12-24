@@ -133,7 +133,7 @@ bool known_paused();
 void install_palette();
 
 // A moment of the console's: "Wed 7 Oct · 14:00" this year, its date alone
-// ("2025-10-07") before; "—" for 0. In a screen: a file keeps time_text().
+// ("7 October 2025") before; "—" for 0. In a screen: a file keeps time_text().
 std::string when_text(uint64_t posix);
 
 }   // namespace ui

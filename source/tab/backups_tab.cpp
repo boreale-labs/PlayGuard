@@ -77,7 +77,10 @@ BackupsTab::BackupsTab()
 
 Lines BackupsTab::menu()
 {
-    Line changes = settings_lines::opens("hs_changes", "history", "playguard/history/title"_i18n, []() { return std::to_string(history_flow::count()); }, []() {
+    Line changes = settings_lines::opens("hs_changes", "history", "playguard/history/title"_i18n, []() {
+        const size_t kept = history_flow::count();
+        return kept ? std::to_string(kept) : std::string();
+    }, []() {
         klog::debug("tab", "backups: changes list opened ({} entries)", history_flow::count());
         aurore::Application::pushActivity(new HistoryActivity());
     });

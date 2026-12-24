@@ -237,7 +237,7 @@ void SysNotesActivity::fill()
             release_notes::current(&date);
             mark->addView(tag_view({ "", accent, "check" }, 18));
             header->setTitle(title_of(this->which) + " " + mine);
-            header->setSubtitle(date);
+            header->setSubtitle(ui::day_text(date));
             release_notes::fill_release(notes, lines);
         }
         const bool english = text::starts_with(live_prefs::locale(), "en");
@@ -265,7 +265,7 @@ void SysNotesActivity::fill()
         if (!mine.empty() && (int)this->shown[this->tab] != installed_at && this->tab >= newer_from) newer_version = r.version;
 
         header->setTitle(title_of(this->which) + " " + r.version);
-        header->setSubtitle(r.date);
+        header->setSubtitle(ui::day_text(r.date));
         ui::set_visible(header.getView(), true);
         // Notes as published: in English, said when the console is not.
         const bool english = text::starts_with(live_prefs::locale(), "en");

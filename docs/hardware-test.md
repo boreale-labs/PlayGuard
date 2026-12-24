@@ -28,7 +28,7 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ The PIN entered: sphaira starts. In PlayGuard: *Backups › Change history* has *Forwarder opened with the PIN*, and sphaira's icon has a check.
 - ☐ B on the PIN screen: back to the HOME menu, the gate saying *PIN not entered*, then *Refused today: 1*; once more: *Refused today: 2* while it asks.
 - ☐ Refused five times in a row (the default pause): the fifth says *It asks again at …*; started again before then, it says it is paused and never shows the PIN screen. In PlayGuard: the bell has the pause; *Lift the pause* (the PIN asked) and it asks again at once.
-- ☐ *Hours without the PIN* now included: it starts without the PIN, the gate saying so; the gate's screen names the hours and shows an open padlock after *Protected by PlayGuard*, sphaira's row in PlayGuard the same icon, *Details* the hours.
+- ☐ *Hours without the PIN* now included: it starts without the PIN, the gate saying so; the gate's screen names the hours and shows an open padlock after *Protected by PlayGuard*, sphaira's row in PlayGuard says *PIN, with its own rules*, *Details* the hours.
 - ☐ *Hours it never opens* now included: the gate says *Not at this time* and the hours, even with a PIN on the console; outside them, the PIN again.
 - ☐ Paused, then the console clock set a day forward in System Settings (*Synchronize Clock via Internet* off): still paused, saying when it asks again as before.
 - ☐ *Hours without the PIN* now included, on a console whose network clock was never set (one never online): the PIN asked all the same, the gate saying *No free hours: the network clock cannot be read*; the network clock set (*Set the network clock to the console clock*), it starts without the PIN.

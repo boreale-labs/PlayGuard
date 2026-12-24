@@ -46,8 +46,8 @@ Mosquitto de Home Assistant est le plus simple.
    connecter sans nom d'utilisateur*.
 4. **Nom de la console** : le nom de l'appareil dans Home Assistant (*Salon*,
    *Switch de Léa*…). Laissé vide, c'est le surnom de la console (Paramètres
-   de la console › Console › Surnom), ou *Nintendo Switch* quand *Publier les
-   versions et le matériel* est désactivé.
+   de la console › Console › Surnom), ou *Nintendo Switch* quand *Versions et
+   matériel* est désactivé.
 5. Activez **Se connecter au broker**. La console reçoit un identifiant
    aléatoire (8 caractères, jamais le numéro de série), et **Connexion** (de retour
    sur *Home Assistant*) affiche *En ligne* en quelques secondes.
@@ -136,7 +136,7 @@ du menu HOME, celui de PlayGuard ou un autre) compte dans le temps de jeu en un
 seul total, les homebrews et les forwarders en nombres dans le document des
 jeux, et celui au premier plan est nommé dans *En cours de jeu*, jeu ou
 homebrew. **Le numéro de série** n'est publié qu'une fois *Home Assistant ›
-Données publiées › Publier le numéro de série* activé (activé par défaut) : il part alors vers
+Données publiées › Numéro de série* activé (activé par défaut) : il part alors vers
 le broker, et jamais dans un rapport. Sur une console dont le PRODINFO est
 masqué, c'est le vrai, tiré de la sauvegarde qu'Atmosphère en garde sur la
 carte SD. Son entité, et le nom du réseau Wi-Fi, sont désactivés dans Home
@@ -189,7 +189,7 @@ n'est plus nécessaire.
 [![Ouvrez votre instance Home Assistant et ouvrez un dépôt dans la Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=boreale-labs&repository=boreale-ha&category=integration)
 [![Ouvrez votre instance Home Assistant et commencez à configurer une nouvelle intégration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=boreale)
 
-Depuis la console : **Connexions › Home Assistant › Connecter à Home Assistant ›**
+Depuis la console : **Connexions › Home Assistant › Intégration Home Assistant ›**
 affiche les deux mêmes liens en QR codes, pour
 un téléphone où Home Assistant s'ouvre (My Home Assistant demande une fois son
 adresse). Le premier ouvre le dépôt dans la Marketplace : *Installer* ; la console

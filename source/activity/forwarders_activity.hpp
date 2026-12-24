@@ -1,13 +1,11 @@
-// ForwardersActivity — Protection › Protected homebrew: a card first, the
-// homebrew menu locked or open, its ways back, what opens it without the PIN,
-// the rescue module (A: each a press away, and the forwarders made again);
-// then the homebrew on the HOME menu as games (NRO forwarders,
+// ForwardersActivity — Protection › Protected homebrew: the homebrew on the
+// HOME menu as games (NRO forwarders,
 // core/forwarder.h), each with its icon. A on one: its details, rename it,
 // change its publisher, install it again, delete it; one made by another app
 // can be seen and deleted. Below: PlayGuard itself on the HOME menu in one
-// press while it is not there, or another homebrew of /switch; the homebrew
-// menu locked (action/hbmenu_lock.hpp), every one protected, and the rules of
-// the protected ones (activity/protection_screens). Above it all, whether the
+// press while it is not there, or another homebrew of /switch; then two lines,
+// each a screen: the homebrew menu and its lock (activity/homebrew_menu_activity)
+// and the rules of the protected ones (activity/protection_screens). Above it all, whether the
 // console can start them (its signature patches). The list is rebuilt after
 // every change.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
@@ -41,19 +39,18 @@ class ForwardersActivity : public aurore::Activity
     void rebuild(uint64_t focus_id = 0, aurore::View* keep = nullptr);
     // The same, now (rebuild waits for the dialogs over the screen to close).
     void build(uint64_t focus_id = 0, aurore::View* keep = nullptr);
-    // A on the card: what it says, each a press away.
-    void fixes();
     // Deleted, then ZR a few seconds to put it back.
     void remove_with_undo(const forwarders_logic::Row& row);
     // ZR for a few seconds runs `undo` (as the change history's).
     void offer_undo(std::function<void()> undo);
     void withdraw_undo();
+    bool menu_opened = false;   // the homebrew menu's screen is over this one
     aurore::ActionIdentifier undo_action = 0;
     size_t                 undo_timer = 0;
     void show_patches();
     void show_self();
-    // The lock's cell and the card at the top.
-    void show_lock();
+    // The lines under the list: the PIN to set, the homebrew menu, the rules.
+    void show_lines();
     void show_rules();
     void load_icons();
     void actions(const forwarders_logic::Row& row);
@@ -79,14 +76,12 @@ class ForwardersActivity : public aurore::Activity
     std::function<void(bool)> then_rebuild(uint64_t id = 0);
 
     AURORE_BIND(aurore::Label,      warning,   "fw_patches");
-    AURORE_BIND(aurore::Box,        summary,   "fw_summary");
     AURORE_BIND(aurore::Box,        list,      "fw_list");
     AURORE_BIND(aurore::Label,      empty,     "fw_empty");
     AURORE_BIND(aurore::DetailCell, self_cell, "fw_self");
     AURORE_BIND(aurore::DetailCell, other,     "fw_other");
     AURORE_BIND(aurore::Header,     lock_header, "fw_lock_header");
     AURORE_BIND(aurore::DetailCell, set_pin, "fw_set_pin");
-    AURORE_BIND(aurore::DetailCell, lock_cell, "fw_lock");
-    AURORE_BIND(aurore::DetailCell, protect_all, "fw_protect_all");
+    AURORE_BIND(aurore::DetailCell, menu_cell, "fw_menu");
     AURORE_BIND(aurore::DetailCell, rules_cell, "fw_rules");
 };
