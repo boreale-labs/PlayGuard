@@ -14,7 +14,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md). The host tests themsel
   - `startchild` — *Preferences › At start-up › Start on the child screen* with that PIN on: the child screen first, no PIN until Ⓐ opens PlayGuard.
   - `startchildunlocked` — the same with parental controls unlocked temporarily: the child screen offers to lock them again as it opens.
   - `loading` — the loading screen, the start-up held at its last step.
-  - `startgate` — the start with forwarders made and a gate slow to work out (`PLAYGUARD_SIM_GATE_MS=600`): the main screen does not freeze for it. No screenshot.
+  - `startgate` — the start with forwarders made and a gate slow to work out (`PLAYGUARD_SIM_GATE_MS=600`): the main screen does not freeze for it, and the gate's log is taken on the way. No screenshot.
   - `library` — a large library in *Activity › All games* (its first 50 covers, then *Show every game*, then the list; the letters typed going to a game, in both).
   - `devbuild` — signing in to a simulated GitHub and installing a pull request's build in place out of its artifact.
   - `update` — a newer release found at start-up by *Check for updates every day*, postponed, shown again by *Help and about › Updates › Check for updates*, then installed in place.

@@ -185,7 +185,9 @@ other scenario waits for the first screen after it, at least 2 s later (the
 intro), but "lock" and "startchild", which turn the intro off in config.json.
 
 The "startgate" scenario starts with forwarders made and a gate slow to work
-out (PLAYGUARD_SIM_GATE_MS): the freeze watch must have nothing to tell.
+out (PLAYGUARD_SIM_GATE_MS): the freeze watch must have nothing to tell. The
+gate's log of the day's refusals is taken on the way: told in the bell, counted
+in the week's tries, gone from the SD card.
 
 The "sync" scenario starts a local Mosquitto (needs mosquitto and
 mosquitto-clients) and sets the remote link up in an earlier version's
@@ -1263,6 +1265,14 @@ if STARTGATE:
     # watch allows: the main screen must not wait for it (check_freezes).
     env["PLAYGUARD_SIM_FORWARDERS"] = "1"
     env["PLAYGUARD_SIM_GATE_MS"] = "600"
+    # Five refusals of today in the gate's log: read with the gate, off the
+    # main thread, then told (the day's, and more than the week before).
+    os.makedirs(data_dir, exist_ok=True)
+    for f in ("history.json", "gate_tally.json"):   # an earlier run's
+        if os.path.exists(os.path.join(nand_dir, f)):
+            os.remove(os.path.join(nand_dir, f))
+    open(os.path.join(data_dir, "gate_log.txt"), "w").write(
+        "".join(time.strftime("%Y-%m-%d", time.gmtime(int(env["PLAYGUARD_SIM_NOW"]))) + " 00:0%d\trefused\tsdmc:/switch/sphaira/sphaira.nro\n" % m for m in range(5)))
 if ROLLBACK:
     # A build installed in place whose last start never reached its first
     # screen, the build before it kept: the start-up screen offers it before
@@ -5251,6 +5261,17 @@ if STARTGATE:
     wait_until("start-up check of the forwarders", lambda: logged("start-up steps over"), 15)
     if not logged("hbmenu lock: 3 forwarder(s) to make again"):
         fail("the forwarders made with another loader were not told")
+    wait_until("the gate's log taken off the card", lambda: not os.path.exists(os.path.join(data_dir, "gate_log.txt")), 10)
+    tally = list(json.load(open(os.path.join(nand_dir, "gate_tally.json")))["days"].values())
+    if len(tally) != 1 or [c.get("refused") for c in tally[0].values()] != [5]:
+        fail("the day's refusals are not in the week's tries: " + repr(tally))
+    refused = [e for e in json.load(open(os.path.join(nand_dir, "history.json")))["entries"] if e["kind"] == "gate_refused"]
+    if len(refused) != 1 or "5 times" not in refused[0]["detail"]:
+        fail("the day's refusals are not one line of the history: " + repr(refused))
+    bell = os.path.join(data_dir, "sd", "config", "boreale", "notices", "playguard.json")
+    def told():
+        return {n["id"] for n in json.load(open(bell))["notices"]} if os.path.exists(bell) else set()
+    wait_until("the refusals and their climb in the bell", lambda: {"gate_refusals", "gate_climb"} <= told(), 10)
     finish()
 if STARTCHILD:
     time.sleep(1)
