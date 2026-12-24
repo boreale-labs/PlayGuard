@@ -1647,6 +1647,8 @@
         "ha_add_caption": "主机 ID：{}",
         "ha_add_caption_none": "如果 Home Assistant 没有提示添加",
         "discovery": "在 Home Assistant 中创建设备（MQTT 发现）",
+        "discovery_from_ha": "这由 Home Assistant 决定：集成会按照自己的选项“取代主机自身的 Home Assistant 设备”将其开启或关闭。请在集成的设置中更改。",
+        "discovery_anyway": "仍在此处更改",
         "report": "发布所请求的诊断报告",
         "serial": "发布序列号（仅发给 broker）",
         "published_data": "发布的数据",
