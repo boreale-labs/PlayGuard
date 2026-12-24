@@ -143,6 +143,9 @@
         "moved_updates": "Die Update-Einstellungen finden Sie jetzt unter {}.",
         "moved_boreale": "Fernzugriff, optionale Module und Boréale-Homebrews finden Sie jetzt unter {}.",
         "moved_logs": "Protokolle und Berichte finden Sie jetzt unter {}.",
+        "moved_console_lock": "„Alle Spiele sperren“ finden Sie jetzt unter {}.",
+        "moved_day_limits": "Das gleiche Limit für jeden Tag, Wochentage und Wochenende sowie die Profile finden Sie jetzt unter {}.",
+        "moved_remove_limit": "„Limit entfernen“ finden Sie jetzt unter {}.",
         "moved_dismiss": "Verstanden, ausblenden",
         "bonus_row": "Ein anderer Tag…",
         "bonus_planned_row": "{}: {} geplant (entfernen…)",
@@ -192,8 +195,6 @@
         "quick": "Jeden Tag gleiches Limit",
         "quick_title": "Tägliches Limit für alle Tage",
         "quick_title_varies": "Tägliches Limit für alle Tage (derzeit unterschiedlich)",
-        "split": "Wochentage und Wochenende",
-        "today_link": "Zusatzzeit oder heute nicht mehr spielen",
         "profile_save": "Als Profil speichern…",
         "profile_new": "Neues Profil…",
         "profile_name": "Profilname",
@@ -228,7 +229,6 @@
         "profile_action_edit": "Limits bearbeiten…",
         "profile_action_rename": "Umbenennen…",
         "profile_edit_title": "Profil: {}",
-        "section_reliability": "Zuverlässigkeit",
         "section_bedtime": "Gute-Nacht-Alarm",
         "bedtime_reset": "Spielen wieder erlaubt ab",
         "bedtime_title": "Gute-Nacht-Alarm, jeden Tag",
@@ -257,7 +257,6 @@
         "resume_body": "Heutigen Countdown fortsetzen?",
         "pause_confirm": "Pausieren",
         "resume_confirm": "Fortsetzen",
-        "diag": "Vollständige Diagnose exportieren",
         "confirm_uniform": "Limit für alle Tage auf {} setzen?",
         "confirm_uniform_zero": "0 Minuten für alle Tage festlegen?\n\nDas bedeutet: überhaupt kein Spielen. Um den Timer stattdessen auszuschalten, verwenden Sie „Spielzeitlimit entfernen“.",
         "confirm_set": "Anwenden",
@@ -279,8 +278,6 @@
             "section_presets": "Schnell ausfüllen",
             "weekdays": "Montag bis Freitag festlegen…",
             "weekend": "Samstag und Sonntag festlegen…",
-            "copy_today_body": "Das Limit von {} ({}) für alle Tage verwenden?",
-            "copy_today_confirm": "Kopieren",
             "revert": "Änderungen verwerfen",
             "section_save": "Speichern",
             "save": "Diese Limits speichern",
@@ -294,8 +291,7 @@
             "no_changes": "Nichts zu speichern.",
             "nothing_to_discard": "Keine Änderungen zu verwerfen.",
             "discard_body": "Nicht gespeicherte Änderungen verwerfen?",
-            "discard_confirm": "Verwerfen",
-            "already_same": "Alle Tage haben bereits dieses Limit."
+            "discard_confirm": "Verwerfen"
         },
         "written_uniform": "Limit angewendet: {} täglich.",
         "written_days": "Limits pro Tag angewendet.",
@@ -691,17 +687,15 @@
         "enter": "Geheimzahl eingeben"
     },
     "console_lock": {
-        "section": "Alle Spiele sperren",
         "title": "Alle Spiele sperren",
-        "note_on": "Das Limit jedes Tages ist 0: Zum Spielen wird die Geheimzahl benötigt. Beim Ausschalten werden die vorherigen Limits wiederhergestellt.",
-        "needs_pin": "Legen Sie zuerst eine Geheimzahl für die Altersbeschränkungen fest: Ohne sie verhindert nichts das Starten eines Spiels.",
         "on_body": "Alle Spiele sperren? Das Spielzeitlimit jedes Tages wird auf 0 gesetzt, sodass zum Starten eines Spiels die Geheimzahl nötig ist. Die aktuellen Limits werden gespeichert und beim Ausschalten wiederhergestellt.",
         "on_confirm": "Alle Spiele sperren",
         "on_done": "Alle Spiele gesperrt.",
         "off_body": "Spiele freigeben? Die vorherigen Spielzeitlimits werden wiederhergestellt.",
         "off_confirm": "Spiele freigeben",
         "off_done": "Spiele freigegeben.",
-        "blocks_change": "„Alle Spiele sperren“ ist aktiv: Das Limit jedes Tages bleibt bei 0. Deaktivieren Sie es zuerst im Tab „Spielzeit“."
+        "blocks_change": "„Alle Spiele sperren“ ist aktiv: Das Limit jedes Tages bleibt bei 0. Deaktivieren Sie es zuerst im Tab „Sicherheit“.",
+        "state": "Alle Spiele gesperrt"
     },
     "rescue": {
         "title": "Wiederherstellung",
@@ -736,7 +730,6 @@
         "games": "Installierte Spiele",
         "weekdays": "Montag bis Freitag…",
         "weekend": "Wochenende…",
-        "copy_today": "{} auf alle kopieren",
         "start_tab": "Start-Tab"
     },
     "tools": {
@@ -2247,7 +2240,8 @@
             "what": "Beschränkt Nachrichten, Spitznamen und Bilder, die in Spielen mit anderen ausgetauscht werden. Jedes Spiel setzt es auf seine Weise um."
         },
         "console_lock": {
-            "what": "Setzt das Limit jedes Tages auf 0, sodass zum Starten eines Spiels die Geheimzahl nötig ist – eine einfache Sperre, ohne Altersfreigaben oder Kommunikationsbeschränkungen einzuschalten. Sie verhindert das Starten von Spielen, nicht das HOME-Menü oder die Systemeinstellungen. Erfordert eine Geheimzahl auf der Konsole."
+            "what": "Setzt das Limit jedes Tages auf 0, sodass zum Starten eines Spiels die Geheimzahl nötig ist – eine einfache Sperre, ohne Altersfreigaben oder Kommunikationsbeschränkungen einzuschalten. Sie verhindert das Starten von Spielen, nicht das HOME-Menü oder die Systemeinstellungen. Erfordert eine Geheimzahl auf der Konsole.",
+            "practice": "Die aktuellen Limits werden gespeichert und beim Ausschalten wiederhergestellt."
         },
         "discovery": {
             "what": "Die Konsole meldet sich selbst bei Home Assistant, das ihr Gerät und ihre Entitäten ohne weiteres Zutun anlegt.",
@@ -2320,6 +2314,29 @@
         "clock_start": {
             "what": "Beim Öffnen vergleicht PlayGuard die Netzwerkuhr mit einem Zeitserver. Es gibt nur Bescheid: Die Uhr wird nie von selbst gestellt.",
             "practice": "Ab 5 Sekunden Abweichung erscheint ein Eintrag in den Benachrichtigungen, ab einer Minute auch eine Meldung beim Start. Ohne Internet wird nichts gemeldet."
+        },
+        "day_limits": {
+            "what": "Wie lange die Konsole an jedem Tag genutzt werden kann. Stellen Sie jeden Tag einzeln ein oder mehrere auf einmal: jeden Tag, Montag bis Freitag, das Wochenende.",
+            "practice": "Ein Profil speichert eine ganze Woche unter einem Namen, um sie auf einmal wieder einzustellen: Schule, Ferien …"
+        },
+        "bedtime_end": {
+            "what": "Nach der Schlafenszeit wartet die Konsole bis zu dieser Uhrzeit, bevor wieder gespielt werden darf. Sie gilt für alle Tage, die eine Schlafenszeit haben."
+        },
+        "alarm": {
+            "what": "Die Meldung, die die Konsole zeigt, wenn das Tageslimit oder die Schlafenszeit erreicht ist. Ausgeschaltet kündigt nichts das Ende an: Unterbricht die Konsole das Spiel, dann ohne Vorwarnung."
+        },
+        "extra_amounts": {
+            "what": "Die Zeiten, die zur Auswahl stehen, wenn Sie heute Zusatzzeit geben. Eine andere Dauer lässt sich immer eingeben."
+        },
+        "countdown": {
+            "what": "Dies nutzt einen Testbefehl des Systems. Verwenden Sie ihn nur, wenn Sie wissen, wozu Sie ihn brauchen."
+        },
+        "remove_limit": {
+            "what": "Kein Tag hat dann noch ein Limit. Rückgängig machen: Verlauf › Änderungen durch PlayGuard."
+        },
+        "clock": {
+            "what": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
+            "limits": "Das Ändern der Uhrzeit setzt die heutige Spielzeit zurück: Das ganze Tageslimit steht wieder zur Verfügung."
         }
     }
 }

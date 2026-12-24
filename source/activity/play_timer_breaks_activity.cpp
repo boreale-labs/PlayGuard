@@ -60,10 +60,11 @@ void PlayTimerBreaksActivity::refresh()
     // Read from the file each time: the agent may have rewritten it since.
     const break_logic::Settings s = breaks_flow::load();
     ui::set_detail(interval, s.enabled ? ui::fmt_played(s.interval_min) : "playguard/common/off"_i18n);
-    ui::set_detail(pause, s.enabled ? ui::fmt_played(s.pause_min) : "—");
+    ui::set_detail(pause, ui::fmt_played(s.pause_min));
+    ui::set_visible(pause.getView(), s.enabled);   // no pause to size while they are off
     const bool writable = !app::read_only();
     ui::show_writable(interval, writable);
-    ui::show_writable(pause, writable && s.enabled);
+    ui::show_writable(pause, writable);
 
     // What keeps the pauses from working, most to least obvious.
     std::string why;

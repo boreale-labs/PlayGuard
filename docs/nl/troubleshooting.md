@@ -49,7 +49,7 @@ PlayGuard kan niet helpen: het heeft Atmosphère nodig. De master-key-procedure 
 
 - **De app op de telefoon is nog gekoppeld.** De volgende synchronisatie overschrijft wat PlayGuard heeft ingesteld: *Beveiliging › Smartphone-app ontkoppelen*.
 - **Een ander hulpmiddel, of een profiel.** *Vandaag* toont een oranje kaart voor limieten die afwijken van wat PlayGuard het laatst zag, en *Geschiedenis › Wijzigingen via PlayGuard* toont elke wijziging die buiten PlayGuard is gezien. Ⓐ op een wijziging zet de vorige waarde terug.
-- **Een gepland profiel** dat is toegepast, of teruggezet zodra zijn periode voorbij was (*Speeltijdtimer › Profielen › Gepland profiel*).
+- **Een gepland profiel** dat is toegepast, of teruggezet zodra zijn periode voorbij was (*Speeltijdtimer › Limieten per dag › Profielen › Gepland profiel*).
 
 ### Het kind speelde langer dan de limiet
 

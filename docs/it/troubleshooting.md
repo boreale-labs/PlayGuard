@@ -49,7 +49,7 @@ PlayGuard non può aiutare: richiede Atmosphère. La procedura della master key 
 
 - **L'app Filtro famiglia è ancora collegata.** La sua prossima sincronizzazione sovrascrive ciò che PlayGuard ha impostato: *Sicurezza › Scollega l'app Filtro famiglia*.
 - **Un altro strumento, o un profilo.** *Oggi* mostra un riquadro ambra per i limiti diversi da quelli che PlayGuard ha visto per ultimi, e *Cronologia › Modifiche fatte da PlayGuard* elenca ogni modifica vista fuori da PlayGuard. Ⓐ su una di esse rimette il valore precedente.
-- **Un profilo programmato** messo in vigore, o rimesso com'era una volta finito il suo periodo (*Tempo di gioco › Profili › Profilo programmato*).
+- **Un profilo programmato** messo in vigore, o rimesso com'era una volta finito il suo periodo (*Tempo di gioco › Limiti per giorno › Profili › Profilo programmato*).
 
 ### Il bambino ha giocato oltre il limite
 

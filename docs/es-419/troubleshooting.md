@@ -49,7 +49,7 @@ PlayGuard no puede ayudar: necesita Atmosphère. El procedimiento de la clave ma
 
 - **La app para celular sigue vinculada.** Su próxima sincronización sobrescribe lo que configuró PlayGuard: *Seguridad › Desvincular la app para celular*.
 - **Otra herramienta, o un perfil.** *Hoy* muestra una tarjeta ámbar para los límites distintos de los que PlayGuard vio la última vez, y *Historial › Cambios hechos con PlayGuard* enumera cada cambio visto fuera de PlayGuard. Ⓐ en uno restablece el valor anterior.
-- **Un perfil programado** que se aplicó, o que se revirtió al terminar su período (*Tiempo de juego › Perfiles › Perfil programado*).
+- **Un perfil programado** que se aplicó, o que se revirtió al terminar su período (*Tiempo de juego › Límites por día › Perfiles › Perfil programado*).
 
 ### El niño jugó más allá del límite
 

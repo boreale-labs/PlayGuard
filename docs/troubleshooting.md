@@ -48,7 +48,7 @@ PlayGuard cannot help: it needs Atmosphère. Nintendo support's master-key proce
 
 - **The phone app is still linked.** Its next sync overwrites what PlayGuard set: *Security › Unlink the companion app*.
 - **Another tool, or a profile.** *Today* shows an amber card for limits that differ from the ones PlayGuard last saw, and *History › Changes made with PlayGuard* lists each change seen outside PlayGuard. Ⓐ on one puts the previous value back.
-- **A scheduled profile:** put in force when its period began, or the limits it replaced put back once it ended (*Play timer › Profiles › Scheduled profile*).
+- **A scheduled profile:** put in force when its period began, or the limits it replaced put back once it ended (*Play timer › Per-day limits › Profiles › Scheduled profile*).
 
 ### The child played past the limit
 

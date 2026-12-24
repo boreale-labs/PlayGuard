@@ -143,6 +143,9 @@
         "moved_updates": "Le impostazioni degli aggiornamenti ora sono in {}.",
         "moved_boreale": "Accesso remoto, moduli opzionali e homebrew Boréale ora sono in {}.",
         "moved_logs": "I registri e i rapporti ora sono in {}.",
+        "moved_console_lock": "«Blocca tutti i giochi» ora è in {}.",
+        "moved_day_limits": "Lo stesso limite ogni giorno, i giorni feriali e il fine settimana, e i profili ora sono in {}.",
+        "moved_remove_limit": "La rimozione del limite ora è in {}.",
         "moved_dismiss": "Ho capito, nascondi",
         "bonus_row": "Un altro giorno…",
         "bonus_planned_row": "{}: {} previsto (togli…)",
@@ -192,8 +195,6 @@
         "quick": "Stesso limite ogni giorno",
         "quick_title": "Limite giornaliero per tutti i giorni",
         "quick_title_varies": "Limite giornaliero per tutti i giorni (ora i giorni differiscono)",
-        "split": "Settimana e weekend",
-        "today_link": "Tempo extra o basta giocare oggi",
         "profile_save": "Salva come profilo…",
         "profile_new": "Nuovo profilo…",
         "profile_name": "Nome del profilo",
@@ -228,7 +229,6 @@
         "profile_action_edit": "Modifica i limiti…",
         "profile_action_rename": "Rinomina…",
         "profile_edit_title": "Profilo: {}",
-        "section_reliability": "Affidabilità",
         "section_bedtime": "Sogni d'oro",
         "bedtime_reset": "Si può giocare di nuovo dalle",
         "bedtime_title": "Sogni d'oro, ogni giorno",
@@ -257,7 +257,6 @@
         "resume_body": "Vuoi riprendere il conteggio di oggi?",
         "pause_confirm": "Metti in pausa",
         "resume_confirm": "Riprendi",
-        "diag": "Esporta una diagnostica completa",
         "confirm_uniform": "Vuoi impostare il limite a {} per tutti i giorni?",
         "confirm_uniform_zero": "Vuoi impostare 0 minuti per tutti i giorni?\n\nSignifica che non si potrà giocare affatto. Per disattivare invece il timer, usa \"Rimuovi il limite di tempo di gioco\".",
         "confirm_set": "Applica",
@@ -279,8 +278,6 @@
             "section_presets": "Compilazione rapida",
             "weekdays": "Imposta da lunedì a venerdì…",
             "weekend": "Imposta sabato e domenica…",
-            "copy_today_body": "Vuoi usare il limite di {} ({}) per tutti i giorni?",
-            "copy_today_confirm": "Copia",
             "revert": "Annulla le modifiche",
             "section_save": "Salva",
             "save": "Salva questi limiti",
@@ -294,8 +291,7 @@
             "no_changes": "Niente da salvare.",
             "nothing_to_discard": "Nessuna modifica da annullare.",
             "discard_body": "Vuoi annullare le modifiche non salvate?",
-            "discard_confirm": "Annulla modifiche",
-            "already_same": "Tutti i giorni hanno già questo limite."
+            "discard_confirm": "Annulla modifiche"
         },
         "written_uniform": "Limite applicato: {} ogni giorno.",
         "written_days": "Limiti per giorno applicati.",
@@ -691,17 +687,15 @@
         "enter": "Inserisci il PIN"
     },
     "console_lock": {
-        "section": "Blocca tutti i giochi",
         "title": "Blocca tutti i giochi",
-        "note_on": "Il limite di ogni giorno è 0: serve il PIN per giocare. Disattivandolo vengono ripristinati i limiti precedenti.",
-        "needs_pin": "Prima imposta un PIN del filtro famiglia: senza, nulla impedisce di avviare un gioco.",
         "on_body": "Vuoi bloccare tutti i giochi? Il limite di tempo di gioco di ogni giorno passa a 0, quindi servirà il PIN per avviare un gioco. I limiti attuali vengono salvati e ripristinati quando lo disattivi.",
         "on_confirm": "Blocca tutti i giochi",
         "on_done": "Tutti i giochi sono bloccati.",
         "off_body": "Vuoi sbloccare i giochi? Vengono ripristinati i limiti di tempo di gioco precedenti.",
         "off_confirm": "Sblocca i giochi",
         "off_done": "Giochi sbloccati.",
-        "blocks_change": "«Blocca tutti i giochi» è attivo: il limite di ogni giorno resta a 0. Disattivalo prima nella scheda Tempo di gioco."
+        "blocks_change": "«Blocca tutti i giochi» è attivo: il limite di ogni giorno resta a 0. Disattivalo prima nella scheda Sicurezza.",
+        "state": "Tutti i giochi bloccati"
     },
     "rescue": {
         "title": "Recupero",
@@ -736,7 +730,6 @@
         "games": "Giochi installati",
         "weekdays": "Da lunedì a venerdì…",
         "weekend": "Fine settimana…",
-        "copy_today": "Copia {} su tutti",
         "start_tab": "All'avvio"
     },
     "tools": {
@@ -2247,7 +2240,8 @@
             "what": "Limita messaggi, soprannomi e immagini scambiati con altri giocatori nei giochi che lo prevedono. Ogni gioco lo applica a modo suo."
         },
         "console_lock": {
-            "what": "Imposta a 0 il limite di ogni giorno, così serve il PIN per avviare un gioco: un blocco leggero, senza attivare le limitazioni per età o di comunicazione. Blocca l'avvio dei giochi, non il menu HOME né le impostazioni di sistema. Richiede un PIN sulla console."
+            "what": "Imposta a 0 il limite di ogni giorno, così serve il PIN per avviare un gioco: un blocco leggero, senza attivare le limitazioni per età o di comunicazione. Blocca l'avvio dei giochi, non il menu HOME né le impostazioni di sistema. Richiede un PIN sulla console.",
+            "practice": "I limiti attuali vengono salvati e ripristinati quando lo disattivi."
         },
         "discovery": {
             "what": "La console si presenta a Home Assistant, che crea il suo dispositivo e le sue entità senza nulla da scrivere.",
@@ -2320,6 +2314,29 @@
         "clock_start": {
             "what": "All'apertura, PlayGuard confronta l'orologio di rete con un server orario. Avvisa soltanto: non regola mai l'orologio da solo.",
             "practice": "Da 5 secondi di differenza, una voce nelle notifiche; da un minuto, anche un messaggio all'avvio. Senza Internet non dice nulla."
+        },
+        "day_limits": {
+            "what": "Per quanto tempo si può usare la console ogni giorno. Imposta ogni giorno da solo o più giorni insieme: tutti i giorni, dal lunedì al venerdì, il fine settimana.",
+            "practice": "Un profilo conserva un'intera settimana con un nome, per rimetterla in un colpo solo: scuola, vacanze…"
+        },
+        "bedtime_end": {
+            "what": "Dopo l'ora di andare a letto, la console aspetta quest'ora prima di permettere di nuovo il gioco. La stessa ora vale per tutti i giorni che hanno un'ora di andare a letto."
+        },
+        "alarm": {
+            "what": "Il messaggio che la console mostra quando si raggiunge il limite del giorno o l'ora di andare a letto. Disattivato, nulla lo annuncia: se la console sospende il gioco, lo fa senza preavviso."
+        },
+        "extra_amounts": {
+            "what": "Le durate proposte ogni volta che dai tempo extra oggi. Se ne può sempre inserire un'altra."
+        },
+        "countdown": {
+            "what": "Questa funzione usa un comando di test del sistema. Usala solo se sai perché ti serve."
+        },
+        "remove_limit": {
+            "what": "Nessun giorno avrà più un limite. Per annullare: Cronologia › Modifiche fatte da PlayGuard."
+        },
+        "clock": {
+            "what": "Il tempo di gioco si basa sull'orologio di rete. Quando non è preciso (console che non raggiunge mai i server Nintendo), puoi impostarlo qui da un server orario pubblico.",
+            "limits": "Cambiare l'orologio azzera il tempo di gioco di oggi: l'intero limite giornaliero torna disponibile."
         }
     }
 }

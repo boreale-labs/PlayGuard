@@ -38,9 +38,9 @@ const RUNS = [
   // Its week, then Monday edited and raised by 15 minutes (the documentation's
   // "Play timer › editing a day").
   { tab: 'play_timer', screens: [['play_timer', 'ArrowRight', TOP],
-    ['per_day', 'ArrowDown', 'ArrowRight', 'Enter', 'ArrowUp']] },
+    ['per_day', 'ArrowRight', 'Enter', 'ArrowUp']] },
   // Play timer's Network clock line.
-  { tab: 'play_timer', screens: [['clock', 'ArrowRight', TOP, ...Array(7).fill('ArrowDown'), 'Enter']] },
+  { tab: 'play_timer', screens: [['clock', 'ArrowRight', TOP, ...Array(6).fill('ArrowDown'), 'Enter']] },
   // The tab, then its first game card (under the accounts' chips), its own
   // screen: the documentation's "A game".
   { tab: 'activity', screens: [['activity', 'ArrowRight'], ['activity_game', 'ArrowDown', 'Enter']] },
@@ -53,10 +53,10 @@ const RUNS = [
   // the agent installed), Activity's Whole history. The first one
   // ends with a toast over it. Without one of them the tours leave the scene
   // out: not a reason to lose the hours of the others.
-  { tour: true, tab: 'play_timer', screens: [['week_budget', 'ArrowRight', TOP, ...Array(4).fill('ArrowDown'), 'Enter', 'Enter',
+  { tour: true, tab: 'play_timer', screens: [['week_budget', 'ArrowRight', TOP, ...Array(2).fill('ArrowDown'), 'Enter', 'Enter',
     ...Array(4).fill('ArrowDown'), 'Enter', 'ArrowRight', 'Enter', TOAST_GONE]] },
   { tour: true, tab: 'play_timer', params: { alarm_only: '1' }, agent: true, screens: [['breaks', 'ArrowRight', TOP,
-    ...Array(9).fill('ArrowDown'), 'Enter', 'Enter', 'ArrowDown', 'ArrowDown', 'Enter']] },
+    ...Array(5).fill('ArrowDown'), 'Enter', 'Enter', 'ArrowDown', 'ArrowDown', 'Enter']] },
   { tour: true, tab: 'activity', screens: [['activity_history', ...Array(6).fill('ArrowRight'), 'ArrowLeft', 'ArrowLeft', 'Enter',
     TOP, ...Array(5).fill('ArrowDown'), 'Enter']] },
 ];

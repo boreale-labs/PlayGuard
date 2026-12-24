@@ -49,7 +49,7 @@ O PlayGuard não pode ajudar: precisa do Atmosphère. O procedimento da chave me
 
 - **A aplicação móvel continua associada.** A sua próxima sincronização substitui o que o PlayGuard definiu: *Segurança › Desvincular a aplicação móvel*.
 - **Outra ferramenta, ou um perfil.** *Hoje* mostra um cartão âmbar para limites diferentes dos que o PlayGuard viu da última vez, e *Histórico › Alterações do PlayGuard* lista cada alteração vista fora do PlayGuard. Ⓐ numa delas repõe o valor anterior.
-- **Um perfil agendado** posto em vigor, ou reposto quando o seu período terminou (*Tempo de jogo › Perfis › Perfil agendado*).
+- **Um perfil agendado** posto em vigor, ou reposto quando o seu período terminou (*Tempo de jogo › Limites por dia › Perfis › Perfil agendado*).
 
 ### A criança jogou para além do limite
 

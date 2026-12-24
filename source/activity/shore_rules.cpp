@@ -150,7 +150,7 @@ void Place::make(scene::Canvas& canvas)
     more->getChildren().back()->setId("home/all_rules");
     more->getChildren().back()->registerClickAction([](aurore::View*) {
         klog::info("home", "rules: the whole Play timer tab opened");
-        TabScreenActivity::open(ui::tab::play_timer, WEEK);
+        TabScreenActivity::open(ui::tab::play_timer, "pt_days");
         return true;
     });
 

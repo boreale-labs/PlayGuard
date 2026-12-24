@@ -71,9 +71,9 @@ Una consola sin Internet: cuando ningún servidor responde, PlayGuard ofrece aju
 | Dar más tiempo otro día | *Hoy › Tiempo extra › Otro día…* |
 | Terminar por hoy | *Hoy › Terminar por hoy*: ahora, o dentro de 5 minutos para guardar. |
 | Cambiar el límite de un día | *Tiempo de juego*: Ⓐ en el día, ↑/↓, y luego **+** para guardar. |
-| Pasar del curso escolar a las vacaciones | *Tiempo de juego › Perfiles*. |
+| Pasar del curso escolar a las vacaciones | *Tiempo de juego › Límites por día › Perfiles*. |
 | Ver quién ha jugado a qué | *Actividad*: por juego, por cuenta, hoy, 7 días, desde siempre; exportación. |
-| Bloquear todos los juegos por ahora | *Tiempo de juego › Bloquear todos los juegos*. Al desactivarlo, vuelven los límites anteriores. |
+| Bloquear todos los juegos por ahora | *Seguridad › Bloquear todos los juegos*. Al desactivarlo, vuelven los límites anteriores. |
 | Pedir una pausa tras un rato de juego | *Tiempo de juego › Pausas* ([pausas para la vista](features.md#pausas-para-la-vista)). |
 | Poner un tope a toda la semana | *Tiempo de juego › Límite semanal ›* ([detalles](features.md#límite-semanal)). |
 | Poner una hora de dormir, o una por día | *Tiempo de juego › Alarma de hora de dormir* (Ⓨ *Por día* para entre semana, el fin de semana o un día). |

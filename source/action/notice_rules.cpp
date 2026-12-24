@@ -29,7 +29,7 @@ notice_logic::Rules table()
         { .id = "over_limit", .tab = "play_timer", .kind = KIND_SUMMARY },
         { .id = "week", .tab = "activity", .kind = KIND_SUMMARY },
         { .id = "clock_off", .tab = "play_timer" },
-        { .id = "console_lock_long", .tab = "play_timer", .kind = KIND_REMINDERS },
+        { .id = "console_lock_long", .tab = "security", .kind = KIND_REMINDERS },
         { .id = "backup", .tab = "history", .kind = KIND_REMINDERS },
         { .id = "server_backup", .tab = "history", .ignorable = true },
         { .id = "messages.", .tab = "history" },

@@ -71,9 +71,9 @@ Una console senza Internet: quando nessun server risponde, PlayGuard propone inv
 | Dare più tempo in un altro giorno | *Oggi › Tempo extra › Un altro giorno…* |
 | Fermare il gioco per oggi | *Oggi › Basta per oggi*: adesso, o tra 5 minuti per salvare. |
 | Cambiare il limite di un giorno | *Tempo di gioco*: Ⓐ sul giorno, ↑/↓, poi **+** per salvare. |
-| Passare dal periodo scolastico alle vacanze | *Tempo di gioco › Profili*. |
+| Passare dal periodo scolastico alle vacanze | *Tempo di gioco › Limiti per giorno › Profili*. |
 | Vedere chi ha giocato a cosa | *Attività*: per gioco, per utente, oggi, 7 giorni, da sempre; esportazione. |
-| Bloccare tutti i giochi per ora | *Tempo di gioco › Blocca tutti i giochi*. Una volta disattivato, i limiti precedenti tornano. |
+| Bloccare tutti i giochi per ora | *Sicurezza › Blocca tutti i giochi*. Una volta disattivato, i limiti precedenti tornano. |
 | Chiedere una pausa dopo un periodo di gioco | *Tempo di gioco › Pause* ([pause per gli occhi](features.md#pause-per-gli-occhi)). |
 | Limitare l'intera settimana | *Tempo di gioco › Limite settimanale ›* ([dettagli](features.md#limite-settimanale)). |
 | Impostare Sogni d'oro, o uno per ogni giorno | *Tempo di gioco › Sogni d'oro* (Ⓨ *Per giorno* per i giorni feriali, il weekend o un solo giorno). |

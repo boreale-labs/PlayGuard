@@ -581,7 +581,7 @@ schema refuses an entity it does not know (`command_rejected`, reason
 | `console_lock` | `ON` / `OFF` | | yes | 0 minutes every day (`ON`), saving the limits; `OFF` puts them back (or removes the limit when none were saved). |
 | `add_bonus_time` | integer | 5–180 | yes | Extra minutes today, 24 h at most; the usual limit comes back the next day, as in PlayGuard. Refused without a limit today or under the console lock. |
 | `add_bonus_time_15`, `_30`, `_60` | `PRESS` | | yes | The same, 15 / 30 / 60 minutes. |
-| `stop_today` | `PRESS` | | yes | 0 minutes today; the next day PlayGuard offers to put the usual limit back (or does it, with *Play timer › Put the limit back by itself after "No more play today"*). |
+| `stop_today` | `PRESS` | | yes | 0 minutes today; the next day PlayGuard offers to put the usual limit back (or does it, with *Play timer › Extra time › Put the limit back by itself after "No more play today"*). |
 | `parental_controls` | `LOCK` / `UNLOCK` | | `UNLOCK` only | `UNLOCK` unlocks parental controls temporarily with the stored PIN; `LOCK` locks again (1007), always allowed, never asked. While PlayGuard's own pause is on (*Pause parental controls while I'm in PlayGuard*), the state shows the console as for the child; `UNLOCK` keeps the pause's unlock once PlayGuard is left, `LOCK` ends the pause. |
 | `unlocked`, `lock_now` | `ON` / `OFF`, `PRESS` | | `ON` only | What the lock replaced, still taken (an integration that sends them): `ON` is `UNLOCK`, `OFF` and `PRESS` are `LOCK`. |
 | `play_timer_alarm` | `ON` / `OFF` | | yes | `OFF` = the "time's up" alarm disabled (1953); refused (`alarm_needed`) while the console only warns when the time is up. |

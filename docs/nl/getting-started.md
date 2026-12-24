@@ -71,9 +71,9 @@ Een console zonder internet: als geen enkele server antwoordt, biedt PlayGuard a
 | Op een andere dag meer tijd te geven | *Vandaag › Extra tijd › Een andere dag…* |
 | Te stoppen voor vandaag | *Vandaag › Stoppen voor vandaag*: nu, of over 5 minuten om op te slaan. |
 | De limiet van één dag te wijzigen | *Speeltijdtimer*: Ⓐ op de dag, ↑/↓, dan **+** om op te slaan. |
-| Te wisselen tussen schooltijd en vakantie | *Speeltijdtimer › Profielen*. |
+| Te wisselen tussen schooltijd en vakantie | *Speeltijdtimer › Limieten per dag › Profielen*. |
 | Te zien wie wat speelde | *Activiteit*: per game, per account, vandaag, 7 dagen, altijd; exporteren. |
-| Voorlopig alle games te blokkeren | *Speeltijdtimer › Alle games blokkeren*. Zet je het uit, dan komen de vorige limieten terug. |
+| Voorlopig alle games te blokkeren | *Beveiliging › Alle games blokkeren*. Zet je het uit, dan komen de vorige limieten terug. |
 | Een pauze te vragen na een tijd spelen | *Speeltijdtimer › Pauzes* ([pauzes voor de ogen](features.md#pauzes-voor-de-ogen)). |
 | De hele week te begrenzen | *Speeltijdtimer › Weeklimiet ›* ([details](features.md#weeklimiet)). |
 | Een bedtijd in te stellen, of één per dag | *Speeltijdtimer › Bedtijdalarm* (Ⓨ *Per dag* voor doordeweeks, het weekend of één dag). |

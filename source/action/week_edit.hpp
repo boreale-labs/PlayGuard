@@ -18,6 +18,8 @@ class WeekEdit
   public:
     // The timer as just read: its week, the changes not saved yet kept over it.
     void read(const PtState& pt);
+    // A week that is not the console's (a saved profile's), as it is now: no budget applies to it.
+    void start(const uint16_t days[7]);
 
     const uint16_t* pending() const { return this->days; }   // as it will be, 0 = Sunday
     const uint16_t* saved() const { return this->base; }     // as it is

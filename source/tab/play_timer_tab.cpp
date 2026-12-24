@@ -2,9 +2,7 @@
 #include "tab/play_timer_tab.hpp"
 
 #include <algorithm>
-#include <array>
-#include <format>
-#include <vector>
+#include <chrono>
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_kit.hpp>
@@ -18,64 +16,121 @@
 #include "action/pt_logic.hpp"
 #include "action/session_pause.hpp"
 #include "action/week_budget_flow.hpp"
-#include "activity/play_timer_advanced_activity.hpp"
 #include "activity/play_timer_breaks_activity.hpp"
 #include "activity/play_timer_perday_activity.hpp"
-#include "activity/profiles_activity.hpp"
+#include "activity/play_timer_screens.hpp"
 #include "activity/week_budget_activity.hpp"
 #include "app.hpp"
 #include "tab/clock_tab.hpp"
 #include "ui/play_ui.hpp"
-#include "util/config.hpp"
+#include "util/appearance.hpp"
 #include "util/date.hpp"
 #include "util/klog.hpp"
 #include "util/perf.hpp"
 #include "util/profiles.hpp"
-#include "view/setting_help.hpp"
 
 using namespace aurore::literals;
 
+using settings_lines::Line;
+using settings_lines::Lines;
+
 namespace
 {
-// "+15 min / +30 min / +1 h"
-std::string amounts_text(const int (&set)[3])
+// The week as the editor, on top of the lines: with a sidebar only. The other looks
+// have the days on their own screen, one line down (and Horizon in its Rules).
+bool week_on_top()
 {
-    std::string text;
-    for (int m : set) text += (text.empty() ? "+" : " / +") + ui::fmt_limit((uint16_t)m);
-    return text;
+    return appearance::has_sidebar(aurore::Application::getProfileId());
 }
 
-int extra_set_index(const std::vector<int>& amounts)
+// The network clock decides whether the limit counts right.
+struct Clock
 {
-    for (size_t i = 0; i < sizeof(config::EXTRA_SETS) / sizeof(config::EXTRA_SETS[0]); i++)
-        if (amounts == std::vector<int>(std::begin(config::EXTRA_SETS[i]), std::end(config::EXTRA_SETS[i]))) return (int)i;
-    return 0;
+    bool known = false, ok = false;
+};
+
+Clock read_clock()
+{
+    Clock c;
+    c.known = R_SUCCEEDED(time_network_accuracy(&c.ok));
+    return c;
 }
 
+// The pauses set but stopped by the timer (it suspends the game at each one).
+bool pauses_stopped(const PtState& pt)
+{
+    return pt.valid && pt_configured(pt.block) && breaks_flow::blocked_now(pt) == break_logic::Block::SuspendMode;
+}
 }   // namespace
 
-PlayTimerTab::PlayTimerTab()
-    : TabBase("xml/tab/play_timer.xml"), list(this)
+Lines PlayTimerTab::lines()
 {
-    namespace kit = cadran::kit;
+    const auto fw_ok = [this]() { return this->pt.fw_supported; };
+    // The days, and what fills them at once: the same limit every day, weekdays and weekend, the profiles.
+    Line days = settings_lines::opens("pt_days", "calendar", "playguard/play_timer/perday/title"_i18n, [this]() {
+        if (console_lock::active()) return "playguard/console_lock/state"_i18n;
+        if (!this->pt.valid) return "cadran/common/unavailable"_i18n;
+        return week_on_top() ? std::string() : week_words::summary(this->week.saved());
+    }, []() {
+        klog::debug("tab", "play timer: per-day limits opened (all games blocked: {})", console_lock::active());
+        // Every day at 0 until Security puts the limits back: it is changed there.
+        if (console_lock::active()) ui::open_tab(ui::tab::security, "sc_console_lock");
+        else if (!ui::refuse_read_only()) aurore::Application::pushActivity(new PlayTimerPerDayActivity());
+    });
+    days.help    = "playguard/help/day_limits";
+    days.applies = fw_ok;
+    Line budget  = settings_lines::opens("pt_week_budget", "timer", "playguard/week_budget/title"_i18n, [this]() {
+        const week_budget_flow::Status now = week_budget_flow::status(this->pt);
+        return now.budget_min > 0 ? ui::fmt_played(now.budget_min) : "playguard/common/off"_i18n;
+    }, []() {
+        klog::debug("tab", "play timer: week budget screen opened");
+        if (!ui::refuse_read_only()) aurore::Application::pushActivity(new WeekBudgetActivity());
+    });
+    budget.help    = "playguard/help/week_budget";
+    budget.applies = [this]() { return this->pt.fw_supported && !console_lock::active(); };
+    const auto opens_screen = [](PlayTimerScreen::Kind kind) {
+        return [kind]() { aurore::Application::pushActivity(new PlayTimerScreen(kind)); };
+    };
+    Line bed    = settings_lines::opens("pt_bedtime", "moon", "playguard/play_timer/section_bedtime"_i18n,
+                                        [this]() { return PlayTimerScreen::bedtime_says(this->pt); }, opens_screen(PlayTimerScreen::Kind::BEDTIME));
+    bed.help    = "playguard/help/bedtime";
+    bed.applies = fw_ok;
+    // Only with something set (pt_configured), the only time the choice means anything.
+    Line time_up    = settings_lines::value("pt_time_up", "bell", "playguard/play_timer/time_up"_i18n, [this]() { return pt_flow::time_up_text(this->pt); },
+                                            [this](std::function<void()>) { pt_flow::choose_time_up(this->pt, this->refresher()); });
+    time_up.help    = "playguard/help/time_up";
+    time_up.applies = [this]() { return this->pt.fw_supported && this->pt.valid && pt_configured(this->pt.block); };
+    // The pauses are a setting of the agent's rules.json: the line shows what is set.
+    Line breaks = settings_lines::opens("pt_breaks", "eye", "playguard/breaks/title"_i18n, []() {
+        const break_logic::Settings set = breaks_flow::load();
+        return set.enabled ? aurore::getStr("playguard/breaks/summary", ui::fmt_played(set.interval_min), ui::fmt_played(set.pause_min))
+                           : "playguard/common/off"_i18n;
+    }, []() { aurore::Application::pushActivity(new PlayTimerBreaksActivity()); });
+    breaks.help = "playguard/help/breaks";
+    // Suspending the game at the end stops it at each pause: not offered then ("When the
+    // time is up" says so), unless they are set, to say why they do nothing.
+    breaks.applies = [this]() { return this->pt.fw_supported && (!pauses_stopped(this->pt) || breaks_flow::load().enabled); };
+    Line extra    = settings_lines::opens("pt_extra", "plus", "playguard/play_timer/section_extra"_i18n, &PlayTimerScreen::extra_says, opens_screen(PlayTimerScreen::Kind::EXTRA));
+    extra.help    = "playguard/help/extra_amounts";
+    extra.applies = fw_ok;
+    Line clock    = settings_lines::opens("pt_clock", "globe", "playguard/tabs/clock"_i18n, []() {
+        const Clock now = read_clock();
+        return !now.known ? "cadran/common/unavailable"_i18n : now.ok ? "playguard/dashboard/clock_ok"_i18n : "playguard/dashboard/clock_bad"_i18n;
+    }, []() { ClockTab::open_screen(); });
+    clock.help       = "playguard/help/clock";
+    Line advanced    = settings_lines::opens("pt_advanced", "settings", "playguard/play_timer/section_advanced"_i18n, {}, opens_screen(PlayTimerScreen::Kind::ADVANCED));
+    advanced.applies = fw_ok;
+    return { days, budget, bed, time_up, breaks, extra, clock, advanced };
+}
+
+PlayTimerTab::PlayTimerTab()
+    : TabBase("xml/tab/play_timer.xml"), list(this), rows(this->list.content(), this->lines())
+{
     static_cast<aurore::Box*>(this->getView("pt_week_card"))->addView(aurore::View::createFromXMLResource("view/cadran_week_card.xml"));
     // The keys and the bars' key on two lines when the text is larger.
-    kit::wrap(this->getView("cpt_keys_idle"));
-    kit::wrap(this->getView("pt_chips"));
-    this->list.apply({ { "pt_split", "calendar" }, { "pt_week_budget", "timer" }, { "pt_today", "today" }, { "pt_console_lock", "gamepad" }, { "pt_clock", "globe" },
-                       { "pt_bedtime_reset", "moon" }, { "pt_breaks", "eye" }, { "pt_extra_amounts", "plus" },
-                       { "pt_extra_auto", "refresh" }, { "pt_advanced", "settings" }, { "pt_remove", "trash" } });
-    // What each setting does, on ZL or a touch on its mark (boreale-kit's).
-    setting_help::attach(time_up_chip.getView(), "playguard/help/time_up", "playguard/play_timer/time_up_title"_i18n);
-    setting_help::attach(bed_chip.getView(), "playguard/help/bedtime", "playguard/play_timer/section_bedtime"_i18n);
-    setting_help::attach(bedtime_reset.getView(), "playguard/help/bedtime");
-    setting_help::attach(week_budget.getView(), "playguard/help/week_budget");
-    setting_help::attach(console_lock_cell.getView(), "playguard/help/console_lock");
-    setting_help::attach(breaks_cell.getView(), "playguard/help/breaks");
-    setting_help::attach(extra_auto.getView(), "playguard/help/extra_auto");
-    // Removing the limit: last, apart, in coral (as Security's "Delete all").
-    if (cadran::Card* danger = this->list.card_of("pt_remove"))
-        danger->setAccent("cadran/coral_line");
+    cadran::kit::wrap(this->getView("cpt_keys_idle"));
+    rows.set_on_change(this->refresher());
+    this->list.apply(rows.icons());
 
     // The week: edited here, saved together (+ or Save), as in the per-day editor.
     week_editor->set_can_edit([this]() { return this->week.may_edit(); });
@@ -113,135 +168,12 @@ PlayTimerTab::PlayTimerTab()
         return true;
     });
 
-    // The chips.
-    profile_chip->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: profiles screen opened ({} saved)", profiles::count());
-        aurore::Application::pushActivity(new ProfilesActivity());
-        return true;
-    });
-    uniform_chip->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "play timer: uniform limit chip pressed");
-        if (ui::refuse_read_only()) return true;
-        pt_flow::choose_uniform_limit(this->pt, this->refresher());
-        return true;
-    });
-    bed_chip->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "play timer: bedtime chip pressed");
-        pt_flow::choose_bedtime(this->pt, this->refresher());
-        return true;
-    });
-    time_up_chip->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "play timer: time-up chip pressed");
-        pt_flow::choose_time_up(this->pt, this->refresher());
-        return true;
-    });
-    // The network clock's state, next to the bedtime: the limit counts on it.
-    clock_chip->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: clock screen opened (from the chip)");
-        ClockTab::open_screen();
-        return true;
-    });
-    remove_cell->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "play timer: remove-limit pressed");
-        if (!ui::refuse_read_only()) this->remove_limit();
-        return true;
-    });
-
     fw_note->setSingleLine(false);
-    // The "time's up" alarm is a switch of Advanced.
-    this->mark(advanced.getView(), { "alarm_off" });
+    // What the notification bell says is to do here, on its line: the clock,
+    // and the "time's up" alarm, a switch of Advanced.
+    this->mark(rows.cell("pt_clock"), { "clock" });
+    this->mark(rows.cell("pt_advanced"), { "alarm_off" });
     this->enable_auto_refresh(5000);
-
-    // Extra time and no more play today are Today's: a line to it.
-    ui::set_detail(today, ui::opens("playguard/tabs/dashboard"_i18n));
-    today->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: went to Today");
-        ui::open_tab(ui::tab::dashboard);
-        return true;
-    });
-    // The network clock decides whether the limit counts right: its screen
-    // (ClockTab), with the count of what the bell says is to do about it.
-    this->mark(clock_cell.getView(), { "clock" });
-    clock_cell->setDetailText(ui::opens());
-    clock_cell->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: clock screen opened (from the row)");
-        ClockTab::open_screen();
-        return true;
-    });
-    // Every day's limit at 0 (action/console_lock), the previous ones back
-    // when it is turned off.
-    this->mark(console_lock_cell.getView(), { "console_lock_long" });
-    console_lock_note->setSingleLine(false);
-    console_lock_cell->registerClickAction([this](aurore::View*) {
-        if (ui::refuse_read_only()) return true;
-        PtState fresh;   // read again: the tab's is up to 5 s old
-        pctl_play_timer_query(&fresh);
-        klog::info("tab", "play timer: console lock {} -> {} asked (firmware supported {})", console_lock::active(), !console_lock::active(),
-                   fresh.fw_supported);
-        if (!fresh.fw_supported) {
-            klog::warn("tab", "play timer: console lock refused, firmware not supported");
-            ui::error("", NXM_RC_FW_UNSUPPORTED);
-            return true;
-        }
-        PctlStatus s;
-        pctl_status_fetch(&s);
-        if (!(s.pin_length_ok && s.pin_length > 0)) {   // nothing gates play without a PIN
-            klog::info("tab", "play timer: console lock refused, no PIN set");
-            ui::info("playguard/console_lock/needs_pin"_i18n);
-            return true;
-        }
-        console_lock::set(!console_lock::active(), fresh, this->refresher());
-        return true;
-    });
-    ui::set_detail(split, ui::opens());
-    split->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: week split opened");
-        if (ui::refuse_read_only()) return true;
-        aurore::Application::pushActivity(PlayTimerPerDayActivity::week_split());
-        return true;
-    });
-    week_budget->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: week budget screen opened");
-        if (ui::refuse_read_only()) return true;
-        aurore::Application::pushActivity(new WeekBudgetActivity());
-        return true;
-    });
-    bedtime_reset->registerClickAction([this](aurore::View*) {
-        klog::debug("tab", "play timer: bedtime end chooser opened");
-        pt_flow::choose_bedtime_end(this->pt, this->refresher());
-        return true;
-    });
-
-    // The extra-time settings: PlayGuard's own, kept with the actions they shape.
-    ui::guard_switch(extra_auto);
-    extra_amounts->registerClickAction([this](aurore::View*) {
-        if (ui::refuse_read_only()) return true;
-        std::vector<std::string> labels;
-        for (const auto& set : config::EXTRA_SETS) labels.push_back(amounts_text(set));
-        ui::pick("playguard/tools/extra_amounts"_i18n, labels, extra_set_index(config::get().extra_amounts), [this](int i) {
-            klog::info("tab", "play timer: extra amounts set {} -> {}", extra_set_index(config::get().extra_amounts), i);
-            config::get().extra_amounts.assign(std::begin(config::EXTRA_SETS[i]), std::end(config::EXTRA_SETS[i]));
-            ui::save_config();
-            this->refresh();
-        });
-        return true;
-    });
-    extra_auto->init("playguard/tools/extra_auto"_i18n, config::get().extra_auto_restore, [](bool on) {
-        klog::info("tab", "play timer: extra time auto restore {} -> {}", config::get().extra_auto_restore, on);
-        config::get().extra_auto_restore = on;
-        ui::save_config();
-    });
-    breaks_cell->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: breaks screen opened");
-        aurore::Application::pushActivity(new PlayTimerBreaksActivity());
-        return true;
-    });
-    ui::set_detail(advanced, ui::opens());
-    advanced->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "play timer: advanced screen opened");
-        aurore::Application::pushActivity(new PlayTimerAdvancedActivity());
-        return true;
-    });
 }
 
 void PlayTimerTab::refresh()
@@ -263,63 +195,24 @@ void PlayTimerTab::refresh()
     if (klog::enabled(session_log::DEBUG))   // the week is only formatted when the line is written
         klog::debug("tab", "play timer: console read (valid {}, firmware ok {}, enabled {}, limits {}, bedtime {})", this->pt.valid, fw_ok,
                     this->pt.enabled, this->pt.valid ? week_words::minutes(this->pt.day_min) : std::string("n/a"), this->pt.bedtime_valid);
-    const bool writable = fw_ok && !app::read_only();
-
     ui::set_visible(fw_note.getView(), !fw_ok);
-    for (aurore::View* v : { (aurore::View*)limit_header.getView(), (aurore::View*)split.getView(), (aurore::View*)week_budget.getView(),
-                           (aurore::View*)today.getView(),
-                           (aurore::View*)lock_header.getView(), (aurore::View*)console_lock_cell.getView() })
-        ui::set_visible(v, fw_ok);
-    // When the time is up: only with something set (pt_configured), the
-    // only time the choice means anything.
-    ui::set_visible(time_up_chip.getView(), fw_ok && this->pt.valid && pt_configured(this->pt.block));
-    const int wd = ui::today_weekday();
-    // Read-only: the actions that write stay in sight, greyed (A says why).
-    for (aurore::DetailCell* c : { (aurore::DetailCell*)split.getView(), (aurore::DetailCell*)week_budget.getView(), (aurore::DetailCell*)console_lock_cell.getView(),
-                                 (aurore::DetailCell*)bedtime_reset.getView(),
-                                 (aurore::DetailCell*)extra_amounts.getView(), (aurore::DetailCell*)extra_auto.getView() })
-        ui::show_writable(c, writable);
-    const bool locked = console_lock::active();
-    ui::set_detail(console_lock_cell, locked ? "playguard/common/on"_i18n : "playguard/common/off"_i18n);
-    console_lock_cell->detail->setThemeColor("textColor", locked ? "cadran/amber" : "cadran/text2");
-    ui::set_visible(console_lock_note.getView(), fw_ok && locked);   // what is in force; the rest is in its help
-    for (aurore::View* v : { (aurore::View*)bedtime_header.getView(), (aurore::View*)bedtime_reset.getView() })
-        ui::set_visible(v, fw_ok);
-    // The pauses are a setting of the agent's rules.json: the line shows what is set.
-    const break_logic::Settings pauses = breaks_flow::load();
-    ui::set_detail(breaks_cell, pauses.enabled ? aurore::getStr("playguard/breaks/summary", ui::fmt_played(pauses.interval_min),
-                                                              ui::fmt_played(pauses.pause_min))
-                                              : "playguard/common/off"_i18n);
-    for (aurore::View* v : { (aurore::View*)breaks_header.getView(), (aurore::View*)breaks_cell.getView(),
-                           (aurore::View*)extra_header.getView(), (aurore::View*)extra_amounts.getView(),
-                           (aurore::View*)extra_auto.getView(), (aurore::View*)advanced.getView(),
-                           (aurore::View*)remove_cell.getView() })
-        ui::set_visible(v, fw_ok);
-    ui::show_writable(remove_cell, writable, "cadran/coral", "cadran/text2");
-    const auto& cfg = config::get();
-    ui::set_detail(extra_amounts, amounts_text(config::EXTRA_SETS[extra_set_index(cfg.extra_amounts)]));
-    extra_auto->setOn(cfg.extra_auto_restore, false);
-
-    // When play is allowed again after bedtime, every day, once the console's
-    // answer confirms where the bedtime is (pt_logic::bedtime_layout_ok);
-    // else what the console reports for today.
-    const std::string na = "cadran/common/unavailable"_i18n;
-    PtBedtime same;
-    if (pt_logic::bedtime_layout_ok(this->pt, wd)) {
-        const bool uniform = pt_logic::bedtime_uniform(this->pt, &same);
-        ui::set_detail(bedtime_reset, uniform && same.on ? date::hh_mm(same.end_hour, same.end_minute)
-                                      : uniform ? "—" : "playguard/play_timer/bedtime_varies"_i18n);
-    } else {
-        ui::set_detail(bedtime_reset, this->pt.bedtime_reset_valid
-            ? date::hh_mm(this->pt.bedtime_reset_hour, this->pt.bedtime_reset_minute) : na);
-    }
-
     this->week.read(this->pt);
-    const week_budget_flow::Status budget = week_budget_flow::status(this->pt);
-    ui::set_detail(week_budget, budget.budget_min > 0 ? ui::fmt_played(budget.budget_min) : "playguard/common/off"_i18n);
+
+    rows.refresh();
+    // Read-only: the lines that write at once stay in sight, greyed (A says why).
+    ui::show_writable(rows.cell("pt_time_up"), fw_ok && !app::read_only());
+    // A line's state in its colour.
+    const auto tone = [this](const char* line, const char* color) { this->rows.cell(line)->detail->setThemeColor("textColor", color); };
+    const Clock clock = read_clock();
+    tone("pt_clock", !clock.known ? "cadran/text3" : clock.ok ? "cadran/teal" : "cadran/amber");
+    tone("pt_days", console_lock::active() ? "cadran/amber" : "cadran/text2");
+    tone("pt_breaks", pauses_stopped(this->pt) ? "cadran/amber" : "cadran/text2");
 
     this->list.sync();
-    ui::set_visible(top.getView(), this->pt.fw_supported);
+    // Blocked, every day is at 0: nothing to edit until Security unblocks the games.
+    const bool top_shown = fw_ok && week_on_top() && !console_lock::active();
+    ui::set_visible(top.getView(), top_shown);
+    ui::set_visible(week_editor.getView(), top_shown);   // where a link looks for it
     if (!this->pt.fw_supported) cadran::set_pill("playguard/play_timer/fw_too_old_short"_i18n, "alert", cadran::Tone::WARN);
     else if (!this->pt.valid || !pt_configured(this->pt.block)) cadran::set_pill("playguard/cadran/pill/timer_none"_i18n, "timer");
     else if (this->pt.enabled_valid && this->pt.enabled) cadran::set_pill("playguard/cadran/pill/timer_on"_i18n, "timer");
@@ -387,21 +280,11 @@ void PlayTimerTab::show_played_key(int day)
 void PlayTimerTab::rerender()
 {
     const PtState& timer = this->pt;
-    cadran::kit::set_kicker(kicker, "playguard/play_timer/week_title"_i18n);
+    // The profile these limits are, beside the title.
+    const std::string profile = timer.valid ? profiles::match(this->week.pending()) : "";
+    cadran::kit::set_kicker(kicker, "playguard/play_timer/week_title"_i18n + (profile.empty() ? "" : " · " + profile));
     summary->setText(timer.valid ? week_words::summary(this->week.pending()) : "cadran/common/unavailable"_i18n);
     if (timer.valid) week_editor->show(this->week.pending(), this->week.saved());
-
-    // The profile these limits are, else the one the console's are or how
-    // many are saved.
-    const std::string profile = timer.valid ? profiles::match(this->week.pending()) : "";
-    const std::string current = timer.valid ? profiles::match(timer.day_min) : "";
-    const size_t count = current.empty() ? profiles::count() : 0;
-    const std::string saved = !current.empty() ? current
-                              : count == 1 ? "playguard/play_timer/profiles_count_one"_i18n
-                              : count ? aurore::getStr("playguard/play_timer/profiles_count", (int)count) : "";
-    if (!profile.empty()) profile_name->setText(aurore::getStr("playguard/cadran/week/profile", profile));
-    else if (!saved.empty() && !this->week.changes()) profile_name->setText("playguard/play_timer/profiles"_i18n + " · " + saved);
-    else profile_name->setText("playguard/play_timer/profiles"_i18n);
 
     const int changed = this->week.changed();
     klog::verbose("tab", "play timer: rerender, {} unsaved day(s), profile '{}'", changed, profile);
@@ -437,48 +320,11 @@ void PlayTimerTab::rerender()
     if (changed) this->updateActionHint(aurore::BUTTON_START, aurore::getStr("playguard/play_timer/perday/save_hint", changed));
     aurore::Application::getGlobalHintsUpdateEvent()->fire();
 
-    // Bedtime: the time and when play is allowed again, every day.
-    PtBedtime same;
-    std::string start = "—", end;
-    if (pt_logic::bedtime_layout_ok(timer, ui::today_weekday())) {
-        if (!pt_logic::bedtime_uniform(timer, &same)) start = pt_flow::bedtime_days_text(timer);
-        else if (!same.on) start = "playguard/common/off"_i18n;
-        else {
-            start = date::hh_mm(same.hour, same.minute);
-            end = date::hh_mm(same.end_hour, same.end_minute);
-        }
-    } else if (timer.bedtime_valid) {
-        start = timer.bedtime_enabled ? date::hh_mm(timer.bedtime_hour, timer.bedtime_minute) : "playguard/common/off"_i18n;
-    }
     // Each day's under the week, when they differ.
     std::string beds[7];
     if (pt_logic::bedtime_layout_ok(timer, ui::today_weekday()) && timer.valid && !pt_logic::bedtime_uniform(timer, nullptr))
         for (int d = 0; d < 7; d++) beds[d] = timer.bed[d].on ? date::hh_mm(timer.bed[d].hour, timer.bed[d].minute) : "—";
     week_editor->show_bedtimes(beds);
-    bed_value->setText(start);
-    bed_end->setText(end);
-    bed_arrow->setVisibility(end.empty() ? aurore::Visibility::GONE : aurore::Visibility::VISIBLE);
-    bed_end->setVisibility(end.empty() ? aurore::Visibility::GONE : aurore::Visibility::VISIBLE);
-    time_up_value->setText(pt_flow::time_up_text(timer));
-    bool network_ok = false;
-    const bool clock_known = R_SUCCEEDED(time_network_accuracy(&network_ok));
-    clock_chip_value->setText(!clock_known ? "cadran/common/unavailable"_i18n
-                              : network_ok ? "playguard/dashboard/clock_ok"_i18n : "playguard/dashboard/clock_bad"_i18n);
-    clock_chip_value->setThemeColor("textColor", !clock_known ? "cadran/text3" : network_ok ? "cadran/teal" : "cadran/amber");
-}
-
-void PlayTimerTab::remove_limit()
-{
-    klog::info("tab", "play timer: limit removal asked");
-    pt_flow::confirm_write("playguard/play_timer/remove_body"_i18n, "playguard/play_timer/remove_confirm"_i18n,
-                           [this](bool did_unlock) {
-                               Result rc = pt_flow::clear_days("remove");
-                               if (R_FAILED(rc)) klog::error("tab", "play timer: limit removal failed, rc 0x{:x}", (unsigned)rc);
-                               else klog::info("tab", "play timer: limit removed (unlocked for it: {})", did_unlock);
-                               pt_flow::finish_write(rc, did_unlock, "playguard/play_timer/removed"_i18n,
-                                                     "playguard/play_timer/remove_err"_i18n,
-                                                     this->refresher());
-                           }, nullptr, true);
 }
 
 aurore::View* PlayTimerTab::create()

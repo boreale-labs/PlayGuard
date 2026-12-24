@@ -30,6 +30,7 @@
             <aurore:DetailCell id="sc_companion" title="@i18n/playguard/pairing/tile"/>
             <aurore:DetailCell id="sc_hbmenu" focusable="false" title="@i18n/playguard/hbmenu/section"/>
             <aurore:Header id="sc_actions_header" title="@i18n/playguard/security/section_actions" marginTop="24" marginBottom="8"/>
+            <aurore:BooleanCell id="sc_console_lock"/>
             <aurore:DetailCell id="sc_unlock" title="@i18n/playguard/security/unlock"/>
             <aurore:BooleanCell id="sc_auto_relock"/>
             <aurore:Header id="sc_hb_header" title="@i18n/playguard/hbmenu/section" marginTop="24" marginBottom="8"/>

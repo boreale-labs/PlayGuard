@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- Per-day play-time limits: the week chart is the editor (←/→ pick a day,
-     A changes it); edits are staged in `pending[]` and written together by
-     "Save" (also +). B leaves (asking first when something is unsaved). -->
+     A changes it), then the quick fills and the saved profiles; edits are
+     staged and written together by "Save" (also +). B leaves (asking first
+     when something is unsaved). -->
 
 <aurore:AppletFrame
     iconInterpolation="linear">
@@ -36,14 +37,15 @@
 
             <aurore:Header title="@i18n/playguard/play_timer/perday/section_presets" marginTop="16" marginBottom="8"/>
 
+            <aurore:DetailCell id="pt_every_day" title="@i18n/playguard/play_timer/quick"/>
             <aurore:DetailCell id="pt_weekdays" title="@i18n/playguard/tiles/weekdays"/>
             <aurore:DetailCell id="pt_weekend"  title="@i18n/playguard/tiles/weekend"/>
-            <aurore:DetailCell id="pt_copy_today"/>
-            <aurore:DetailCell id="pt_revert"   title="@i18n/playguard/play_timer/perday/revert"/>
+            <aurore:DetailCell id="pt_profiles" opens="true" title="@i18n/playguard/play_timer/profiles"/>
 
             <aurore:Header title="@i18n/playguard/play_timer/perday/section_save" marginTop="16" marginBottom="8"/>
 
             <aurore:DetailCell id="pt_save" title="@i18n/playguard/play_timer/perday/save"/>
+            <aurore:DetailCell id="pt_revert" title="@i18n/playguard/play_timer/perday/revert"/>
 
         </aurore:Box>
 

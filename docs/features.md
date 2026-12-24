@@ -181,7 +181,7 @@ Today's play time starting over on the same day (a clock change does that), the 
 
 ### Settings have moved
 
-After an update that regrouped the screens, the first time Today opens a teal card says where four settings are now: the network clock (Play timer › Reliability), the forwarders (Security › Forwarders), the update settings (About › Updates), and remote access, the components and the Boréale homebrews (the Boréale tab). Ⓐ dismisses it for good; a first install never shows it.
+After an update that regrouped the screens, the first time Today opens a teal card says where the settings that moved are now: the network clock (Play timer), the forwarders (Security › Forwarders), the update settings (About › Updates), remote access, the components and the Boréale homebrews (the Boréale tab), the logs and reports (About › Help & diagnostics), *Block all games* (Security), the same limit every day, weekdays and weekend, and the profiles (Play timer › Per-day limits), and removing the limit (Play timer › Advanced). Only the ones moved since the version you had are listed. Ⓐ dismisses it for good; a first install never shows it.
 
 ### At the limit
 
@@ -193,7 +193,7 @@ The console shows "Time's up", then suspends the game (no "continue") or only wa
 - **No more play today**: limit 0 for today only, *now* or *in 5 minutes* when the time played is known (the limit then becomes the time played + 5 min, time to save). At the lock the console's "Time's up" comes up, and unsaved progress may be lost — the confirmation says so.
 - **The next day** — at start-up, or at midnight if the app is open — PlayGuard puts the usual limit back:
   - after extra time, by itself, with no question and no PIN (it only lowers the limit, as turning parental controls back on does), unlocking for a moment if the timer is counting and locking again at once. It waits while it cannot write (read-only mode, a firmware it does not support, *Block all games* on) and, a week later on the same day, while the lower limit would stop the game in progress (then the next day). To keep more time on a day, change that day's limit;
-  - after *No more play today*, it asks whether to keep 0 or put the limit back (through the PIN, as any change that raises a limit), or puts it back as any change (*Play timer › Put the limit back by itself after "No more play today"*); "no limit" to put back is always asked.
+  - after *No more play today*, it asks whether to keep 0 or put the limit back (through the PIN, as any change that raises a limit), or puts it back as any change (*Play timer › Extra time › Put the limit back by itself after "No more play today"*); "no limit" to put back is always asked.
 - **Extra time on another day** (*Extra time › Another day…*, at the end of its list): tomorrow or one of the five days after, each listed with its limit, then the amount. That day's limit is raised now, for that date only, and put back by itself (it only lowers the limit) the next time PlayGuard is opened once the day is over — not on a console PlayGuard is not opened on, where the next same day keeps it too. One at a time: the list then offers to remove it (its limit back at once). A change of that day's limit meanwhile (the week, a profile…) wins: nothing is put back.
 
 ### The child screen
@@ -235,21 +235,27 @@ In larger text, Today still fits on one screen: the line above the headline says
 - Above the week, in amber, a limit reached and what the console does then, or the console not counting play time.
 - `0` minutes means *no play that day*; *Remove the play-time limit* turns the timer off.
 
-### Chips and quick settings
+### The rules, one line each
 
-**Chips** above and below the week open their choices at once: the profiles (how many are saved), the same limit every day, the bedtime alarm and *When the time is up*. *Remove the limit* is the tab's last line, apart (History undoes it).
+Each line says what is set and opens its own short screen; what has no effect now is not shown. With a sidebar (*Boréale*, *Native*) the week comes first, above the lines; the other looks have it in *Per-day limits*, and *Horizon* in its *Rules* too.
 
-- **Same limit every day:** a quick list or an exact duration (*Enter a duration…*: ↑/↓ by 15 min, by the hour once held, Ⓛ/Ⓡ by 5 min).
-- **Weekdays and weekend ›:** the editor, asking for Monday–Friday then for the weekend.
-- **Extra time or no more play today ›** opens *Today*, where both are. What the console does at the limit is in the help of *When the time is up*. While parental controls are temporarily unlocked, play time *may* not be counted: that is still open ([docs](parental-controls.md#still-open)).
-- Every confirmation lists the days that change, before → after.
+- **Per-day limits ›** the week, edited as above, with its quick fills: *Same limit every day*, *Monday to Friday…*, *Weekend…* (a quick list or an exact duration, *Enter a duration…*), and the **profiles**. Nothing is written before *Save*. While *Block all games* is on, the line says so and opens *Security*, where it is turned off.
+- **Weekly limit ›** a budget for the whole week ([below](#weekly-limit)).
+- **Bedtime ›** the alarm, by day of the week, and when play is allowed again ([below](#bedtime-alarm)).
+- **When the time is up**: suspend the software or only warn; shown once a limit or a bedtime is set. What each does is in its help. Choosing *Suspend the software* while the eye-care pauses are on says that they will stop working.
+- **Eye-care pauses ›** ([below](#eye-care-pauses)): not shown while the timer suspends the software, unless they are on (in amber: they do nothing then).
+- **Extra time ›** the amounts offered, and the usual limit put back.
+- **Network clock ›** and whether it is accurate, as the limits count on it ([below](#network-clock)).
+- **Advanced ›** the debug-class actions, and *Remove the limit* (History undoes it).
+
+Every confirmation lists the days that change, before → after. While parental controls are temporarily unlocked, play time *may* not be counted: that is still open ([docs](parental-controls.md#still-open)).
 
 ### Eye-care pauses
 
-*Play timer › Pauses* asks for a break after a stretch of play in a row (*Remind me after*: off, 30, 45, 60 or 90 min, or another duration from 5 min to 4 h), for a break that counts from a minimum length (*A pause lasts at least*: 5, 10 or 15 min, or another from 1 min to 1 h, always shorter than the stretch). A typical day: two hours in four blocks of 30 minutes, 5 minutes apart. In developer mode the lists add short values (2, 5 and 10 min for the stretch, 1 and 2 min for the pause) and *Other…* takes a stretch from 2 min, to try the pauses without waiting; the console holds its limits in whole minutes, so nothing under a minute.
+*Play timer › Eye-care pauses* asks for a break after a stretch of play in a row (*Remind me after*: off, 30, 45, 60 or 90 min, or another duration from 5 min to 4 h), for a break that counts from a minimum length (*A pause lasts at least*: 5, 10 or 15 min, or another from 1 min to 1 h, always shorter than the stretch). A typical day: two hours in four blocks of 30 minutes, 5 minutes apart. In developer mode the lists add short values (2, 5 and 10 min for the stretch, 1 and 2 min for the pause) and *Other…* takes a stretch from 2 min, to try the pauses without waiting; the console holds its limits in whole minutes, so nothing under a minute.
 
 - **How it works.** The console has one limit per day and nothing can be drawn over a game, so the reminder is the console's own *time's up* message: the Boréale agent sets the day's limit to the end of the current block, then back once a pause was taken or the game went on past it (another reminder comes one stretch later). A pause is the play time not moving for at least the pause's length, whatever the reason: the HOME menu, sleep or the console turned off. Time in sleep does not count as play, so a rest in sleep costs nothing. The day's real limit, when it comes first, is the limit as usual.
-- **Needs *When the time is up › Warning only*,** or the console would stop the game at every reminder (the screen is greyed with that reason), and the *time's up* alarm on (*Play timer › Advanced*), or the console shows no message. The agent has to be installed (*Boréale › Components*): PlayGuard does not run while the console is played.
+- **Needs *When the time is up › Warning only*,** or the console would stop the game at every reminder (the screen says so), and the *time's up* alarm on (*Play timer › Advanced*), or the console shows no message. The agent has to be installed (*Boréale › Components*): PlayGuard does not run while the console is played.
 - **The Nintendo Switch Parental Controls app sees the limit change** at each block: about one write per block, four for two hours in blocks of 30 minutes.
 - **Where it is kept:** in `rules.json` of the system's folder (`breaks`, [formats](contributing/formats.md)), read again every time, so a change made from Home Assistant (*Pause interval*, *Pause length*) is the one shown. The first time, the file is started from the console's current week as the week the parent set.
 
@@ -259,24 +265,16 @@ In larger text, Today still fits on one screen: the line above the headline says
 - Any name, in any script (*École*, *周末*, *Выходные* …) — a name without Latin letters gets a file name of its own, and two names that would map to the same file are caught.
 - **Scheduled profile** (*Profiles › Scheduled profile*): *With Home Assistant*. PlayGuard runs only while it is open, so it cannot switch a profile on the right day by itself: Home Assistant does, from a calendar or the school holidays, once *Boréale › Remote access* links the console to it (an automation that sets its *Profile* select; [the Home Assistant guide](home-assistant.md)). A profile scheduled with an earlier version is still offered when its period begins, and the line still changes, removes or ends it.
 
-### Block all games
-
-*Block all games*, under the week's settings: one switch that sets every day's limit to 0, so a PIN is needed to start a game — a light block without age ratings or communication limits.
-
-- It blocks starting games, not the HOME menu, and needs a PIN.
-- The previous limits come back when it is turned off.
-- While it is on, *extra time* and *no more play today* are refused, and limits set another way (a profile, a backup, the history…) replace it.
-
 ### Bedtime alarm
 
 - The alarm time (16:00 to 23:45, or *Off*) and when play is allowed again (05:00 to 09:00), the same every day, set with the stick: up and down a quarter of an hour, L and R an hour.
-- Or, with Ⓨ *By day* in the alarm's dialog, Monday to Friday, the weekend or one day, the other days keeping theirs (each set of days listed with its time). When the days differ, the tab says *Varies by day*, and the week on *Play timer* shows each day's alarm under its name.
+- Or, with *By day* (Ⓨ in the alarm's dialog too), Monday to Friday, the weekend or one day, the other days keeping theirs (each set of days listed with its time). When the days differ, the line gives each set of days, and the week on *Play timer* shows each day's alarm under its name.
 - Its place in the play-timer settings, worked out from the companion app's settings, is verified on a console (22.0.0); PlayGuard still changes it only once the console reports what PlayGuard reads there, checks the console's answer after the change and puts the previous settings back if it differs.
 
 ### Extra time settings and Advanced
 
 - **Extra time:** the amounts offered (+15/+30/+1 h, +10/+20/+30 min …) and putting the usual limit back without asking after *No more play today* (extra time always comes back without asking). Either is done the next time PlayGuard is opened, from the next day on: a console it is not opened on keeps the limit of that day.
-- **Advanced ›**, a screen of its own: the switch for the debug-class actions and, while it is on, the "time's up" alarm on/off and pause / resume the countdown. The same switch lets a backup or the history put the alarm back. With *When the time is up › Warning only*, that alarm is all that says the time is up: it has no switch and stays on. PlayGuard turns it on when you choose *Warning only*, and by itself if it finds it off (it says so, and the history keeps it).
+- **Advanced ›**, a screen of its own: *Remove the limit*, last and apart, once a day has one; the switch for the debug-class actions and, while it is on, the "time's up" alarm on/off and pause / resume the countdown. The same switch lets a backup or the history put the alarm back. With *When the time is up › Warning only*, that alarm is all that says the time is up: it has no switch and stays on. PlayGuard turns it on when you choose *Warning only*, and by itself if it finds it off (it says so, and the history keeps it).
 
 ### Weekly limit
 
@@ -296,7 +294,7 @@ In larger text, Today still fits on one screen: the line above the headline says
 - **Console and network clocks**, time zone, accuracy. When Atmosphère's DNS redirection (`atmosphere/hosts`) sends Nintendo's time server (`aauth-lp1.ndas.srv.nintendo.net`) elsewhere, the console can no longer set its network clock itself: this screen, the bell's entry and *Today*'s card say so and point to the measurement below.
 - **Pick a public NTP server** (≈ 50 built in, by region, or your own).
 - **Measure** against 3 servers (median; an amber warning when they disagree): a dialog shows the result — how far the network clock is ahead or behind, in large, the servers' time beside the network clock's, each server's answer — and sets the network clock from there. A measurement stays usable for 2 minutes, with a countdown under *Set the network clock*. The confirmation says it: changing the clock starts today's play time over, so the whole limit is available again.
-- **A network-clock check at start-up**, on by default (*Network clock › Check the network clock at start-up*): a to-do in the bell and a toast when it is a minute or more off, only an info in the bell from 5 s; it never sets the clock. *Network clock* shows that same reading on opening, with no need to measure again: under the network clock, how far it is from the time server it names (*4 s ahead compared with fr.pool.ntp.org*), amber from 5 s, and on the right that server's own time, ticking beside it (a dash until it is measured). The console clock follows the network clock while *Synchronize Clock via Internet* is on: they are then one card, *Console*. With it off, or when they differ, each has its own. *Not synced* is something else: the console's own word that its network clock was not set by Nintendo's server nor by PlayGuard, however close it is. *Play timer* also shows the clock's state in a chip beside *Bedtime*.
+- **A network-clock check at start-up**, on by default (*Network clock › Check the network clock at start-up*): a to-do in the bell and a toast when it is a minute or more off, only an info in the bell from 5 s; it never sets the clock. *Network clock* shows that same reading on opening, with no need to measure again: under the network clock, how far it is from the time server it names (*4 s ahead compared with fr.pool.ntp.org*), amber from 5 s, and on the right that server's own time, ticking beside it (a dash until it is measured). The console clock follows the network clock while *Synchronize Clock via Internet* is on: they are then one card, *Console*. With it off, or when they differ, each has its own. *Not synced* is something else: the console's own word that its network clock was not set by Nintendo's server nor by PlayGuard, however close it is. *Play timer › Network clock* also says whether it is accurate.
 
 #### No server answers
 
@@ -372,6 +370,14 @@ Time per game **today**, in the **last 7 days** and **in all**, from the console
 - **PIN ›**, a screen of its own, holds everything about the PIN: set or change it (system PIN screen), show it, protect PlayGuard with it, ask it again, pause parental controls while you are in PlayGuard.
 - **Show the PIN** (*Security › PIN*): after a warning and the PIN itself, asked every time; recorded in the history, then a new PIN is offered.
 - **Unlock temporarily**, and whether PlayGuard turns them back on by itself right after a change that needed the unlock (on by default).
+
+### Block all games
+
+*Security › Block all games*: one switch that sets every day's limit to 0, so a PIN is needed to start a game — a light block without age ratings or communication limits.
+
+- It blocks starting games, not the HOME menu, and needs a PIN: without one, or before firmware 21.0.0, it is not shown.
+- The previous limits come back when it is turned off.
+- While it is on, *extra time* and *no more play today* are refused, and limits set another way (a profile, a backup, the history…) replace it.
 
 ### Protect PlayGuard with the PIN
 

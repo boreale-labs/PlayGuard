@@ -78,6 +78,15 @@ void WeekEdit::read(const PtState& now)
     if (this->pt.valid && !keep) std::ranges::copy(this->base, this->days);
 }
 
+void WeekEdit::start(const uint16_t week[7])
+{
+    this->pt        = {};
+    this->pt.valid  = true;
+    this->budget_on = false;
+    std::copy_n(week, 7, this->base);
+    std::copy_n(week, 7, this->days);
+}
+
 int WeekEdit::changed() const
 {
     int count = 0;

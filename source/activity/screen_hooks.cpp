@@ -233,9 +233,6 @@ void install_screen_hooks()
             { "fg_remember", "save" }, { "fg_quit", "stop" },
             // Recovery
             { "rc_reset_pin", "key" }, { "rc_delete", "trash" }, { "rc_continue", "chevron-right" },
-            // The play timer's Advanced
-            { "pa_show", "eye" }, { "pa_alarm", "bell" }, { "pa_pause", "pause" }, { "pa_resume", "today" },
-            { "pa_diag", "code" },
             // A game
             { "ga_today", "today" }, { "ga_week", "calendar" }, { "ga_total", "history" },
             { "ga_launches", "gamepad" }, { "ga_first", "flag" }, { "ga_last", "timer" }, { "ga_rating", "shield" },

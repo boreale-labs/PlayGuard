@@ -143,6 +143,9 @@
         "moved_updates": "De update-instellingen staan nu onder {}.",
         "moved_boreale": "Toegang op afstand, optionele modules en Boréale-homebrews staan nu onder {}.",
         "moved_logs": "Logboeken en rapporten staan nu onder {}.",
+        "moved_console_lock": "'Alle games blokkeren' staat nu onder {}.",
+        "moved_day_limits": "Elke dag dezelfde limiet, doordeweeks en weekend, en de profielen staan nu onder {}.",
+        "moved_remove_limit": "De limiet verwijderen staat nu onder {}.",
         "moved_dismiss": "Begrepen, verberg dit",
         "bonus_row": "Een andere dag…",
         "bonus_planned_row": "{}: {} gepland (verwijderen…)",
@@ -192,8 +195,6 @@
         "quick": "Elke dag dezelfde limiet",
         "quick_title": "Daglimiet voor elke dag",
         "quick_title_varies": "Daglimiet voor elke dag (dagen verschillen nu)",
-        "split": "Doordeweeks en weekend",
-        "today_link": "Extra tijd of vandaag niet meer spelen",
         "profile_save": "Opslaan als profiel…",
         "profile_new": "Nieuw profiel…",
         "profile_name": "Profielnaam",
@@ -228,7 +229,6 @@
         "profile_action_edit": "Limieten bewerken…",
         "profile_action_rename": "Hernoemen…",
         "profile_edit_title": "Profiel: {}",
-        "section_reliability": "Betrouwbaarheid",
         "section_bedtime": "Bedtijd",
         "bedtime_reset": "Weer spelen vanaf",
         "bedtime_title": "Bedtijdalarm, elke dag",
@@ -257,7 +257,6 @@
         "resume_body": "Het aftellen van vandaag hervatten?",
         "pause_confirm": "Pauzeren",
         "resume_confirm": "Hervatten",
-        "diag": "Een volledige diagnose exporteren",
         "confirm_uniform": "De limiet voor elke dag instellen op {}?",
         "confirm_uniform_zero": "Elke dag 0 minuten instellen?\n\nDat betekent helemaal niet spelen. Gebruik \"Speeltijdlimiet verwijderen\" als je de timer wilt uitzetten.",
         "confirm_set": "Toepassen",
@@ -279,8 +278,6 @@
             "section_presets": "Snel invullen",
             "weekdays": "Maandag t/m vrijdag instellen…",
             "weekend": "Zaterdag en zondag instellen…",
-            "copy_today_body": "De limiet voor {} ({}) voor elke dag gebruiken?",
-            "copy_today_confirm": "Kopiëren",
             "revert": "Wijzigingen negeren",
             "section_save": "Opslaan",
             "save": "Deze limieten opslaan",
@@ -294,8 +291,7 @@
             "no_changes": "Niets om op te slaan.",
             "nothing_to_discard": "Geen wijzigingen om te negeren.",
             "discard_body": "De niet-opgeslagen wijzigingen negeren?",
-            "discard_confirm": "Negeren",
-            "already_same": "Elke dag heeft deze limiet al."
+            "discard_confirm": "Negeren"
         },
         "written_uniform": "Limiet toegepast: {} elke dag.",
         "written_days": "Limieten per dag toegepast.",
@@ -691,17 +687,15 @@
         "enter": "Pincode invoeren"
     },
     "console_lock": {
-        "section": "Alle games blokkeren",
         "title": "Alle games blokkeren",
-        "note_on": "De limiet van elke dag is 0: de pincode is nodig om te spelen. Uitschakelen zet de vorige limieten terug.",
-        "needs_pin": "Stel eerst een pincode voor ouderlijk toezicht in: zonder pincode houdt niets het starten van een game tegen.",
         "on_body": "Alle games blokkeren? De speeltijdlimiet van elke dag wordt 0, zodat de pincode nodig is om een game te starten. De huidige limieten worden bewaard en komen terug als u dit uitschakelt.",
         "on_confirm": "Alle games blokkeren",
         "on_done": "Alle games geblokkeerd.",
         "off_body": "Games deblokkeren? De vorige speeltijdlimieten worden teruggezet.",
         "off_confirm": "Games deblokkeren",
         "off_done": "Games gedeblokkeerd.",
-        "blocks_change": "'Alle games blokkeren' staat aan: de limiet van elke dag blijft 0. Schakel dit eerst uit op het tabblad Speeltijdtimer."
+        "blocks_change": "'Alle games blokkeren' staat aan: de limiet van elke dag blijft 0. Schakel dit eerst uit op het tabblad Beveiliging.",
+        "state": "Alle games geblokkeerd"
     },
     "rescue": {
         "title": "Herstel",
@@ -736,7 +730,6 @@
         "games": "Games",
         "weekdays": "Maandag t/m vrijdag…",
         "weekend": "Weekend…",
-        "copy_today": "{} naar elke dag",
         "start_tab": "Starttabblad"
     },
     "tools": {
@@ -2247,7 +2240,8 @@
             "what": "Beperkt de berichten, bijnamen en afbeeldingen die met andere spelers worden uitgewisseld in spellen die dat bieden. Elk spel past het op zijn eigen manier toe."
         },
         "console_lock": {
-            "what": "Zet de limiet van elke dag op 0, zodat de pincode nodig is om een game te starten: een lichte vergrendeling, zonder leeftijds- of communicatiebeperkingen in te schakelen. Hiermee wordt het starten van games geblokkeerd, niet het HOME-menu of de systeeminstellingen. Vereist een pincode op de console."
+            "what": "Zet de limiet van elke dag op 0, zodat de pincode nodig is om een game te starten: een lichte vergrendeling, zonder leeftijds- of communicatiebeperkingen in te schakelen. Hiermee wordt het starten van games geblokkeerd, niet het HOME-menu of de systeeminstellingen. Vereist een pincode op de console.",
+            "practice": "De huidige limieten worden bewaard en komen terug als u dit uitschakelt."
         },
         "discovery": {
             "what": "De console meldt zichzelf bij Home Assistant, dat het apparaat en de entiteiten aanmaakt zonder dat je iets hoeft te schrijven.",
@@ -2320,6 +2314,29 @@
         "clock_start": {
             "what": "Bij het openen vergelijkt PlayGuard de netwerkklok met een tijdserver. Het meldt alleen: de klok wordt nooit vanzelf ingesteld.",
             "practice": "Vanaf 5 seconden verschil verschijnt er een melding in de lijst; vanaf een minuut ook een bericht bij het opstarten. Zonder internet wordt er niets gemeld."
+        },
+        "day_limits": {
+            "what": "Hoe lang de console elke dag gebruikt mag worden. Stel elke dag apart in, of meerdere tegelijk: elke dag, maandag tot en met vrijdag, het weekend.",
+            "practice": "Een profiel bewaart een hele week onder een naam, om die in één keer terug te zetten: school, vakantie…"
+        },
+        "bedtime_end": {
+            "what": "Na de bedtijd wacht de console tot dit tijdstip voordat er weer gespeeld mag worden. Hetzelfde tijdstip geldt voor alle dagen met een bedtijd."
+        },
+        "alarm": {
+            "what": "Het bericht dat de console toont als de daglimiet of de bedtijd is bereikt. Uit: niets kondigt het aan, en als de console de game onderbreekt, gebeurt dat zonder waarschuwing."
+        },
+        "extra_amounts": {
+            "what": "De hoeveelheden die u kunt kiezen als u vandaag extra tijd geeft. Een andere duur kan altijd worden ingevoerd."
+        },
+        "countdown": {
+            "what": "Hiervoor wordt een testopdracht van het systeem gebruikt. Gebruik dit alleen als je weet waarom je het nodig hebt."
+        },
+        "remove_limit": {
+            "what": "Geen enkele dag heeft dan nog een limiet. Ongedaan maken: Geschiedenis › Wijzigingen via PlayGuard."
+        },
+        "clock": {
+            "what": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
+            "limits": "De klok wijzigen zet de speeltijd van vandaag terug op nul: de hele daglimiet is weer beschikbaar."
         }
     }
 }
