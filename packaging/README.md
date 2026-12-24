@@ -20,7 +20,7 @@ config/playguard/logs/reports/report_<date>.txt   diagnostic reports (never cont
 config/playguard/logs/crashes/crash_<date>.txt    one file per crash
 config/playguard/logs/sessions/session_<date>.txt everything logged during one run
 config/playguard/logs/uploads/upload_<date>.url   one per report sent online: an Internet shortcut to its gist
-                                         (all four pruned as About › Help & diagnostics says: number, age, size)
+                                         (all four pruned as Help and about › Help & diagnostics says: number, age, size)
 config/playguard/logs/play_timer/log.csv          Help & diagnostics › Developer › Record the play timer (log.old.csv: the previous one)
 config/playguard/logs/play_timer/block.json       Help & diagnostics › Developer › Compare the play-timer block (reference)
 config/playguard/config.json.bad         a config.json that could not be read, kept aside rather than overwritten (.bad.1: the
@@ -46,7 +46,7 @@ config/playguard/rescue_nonce            the challenge the recovery sysmodule an
 ```
 
 The optional sysmodules (`playguard-rescue.zip` and `boreale-link.zip`, separate downloads; PlayGuard also
-installs them from *Boréale › Components*) are extracted at the root of the SD card too:
+installs them from *Connections › Components*) are extracted at the root of the SD card too:
 
 ```
 atmosphere/contents/4200000000505247/exefs.nsp          the recovery sysmodule (see sysmodule/rescue/README.md)
@@ -67,4 +67,4 @@ Installed from PlayGuard, each folder also has a `version.txt` (the build it is)
 | sphaira › GitHub | Reads [`sphaira/playguard.json`](sphaira/playguard.json): downloads the `playguard.nro` asset of the latest release into `/switch/playguard/`. |
 | Manual | Extract the zip at the SD card root. |
 
-Release assets are produced by `.github/workflows/build.yml`, called by `release-please.yml` when a release PR is merged: `playguard.nro`, `playguard.zip`, `playguard-rescue.zip` and `boreale-link.zip` (the optional sysmodules, which the `.nro` also carries and installs from *Boréale › Components*), `playguard-rescue.nsp` and `playguard-rescue.json` (the recovery sysmodule on its own and its manifest, see [`sysmodule/rescue/README.md`](../sysmodule/rescue/README.md#the-manifest)), `compat.json` and `compat-1.json` (the version and the newest checked firmware, read by the app's update check from `releases/latest/download/compat-1.json`, or `compat.json` (schema 1 forever, for the versions before) when it is missing), `build-info.txt` (the commit, the submodules and the devkitPro image and packages used), `SHA256SUMS.txt`. The Switch job runs in the `devkitpro/devkita64` image pinned by digest in `build.yml` (`run.sh` reads it there for local builds, and `toolchain-watch.yml` opens an issue once a month when Docker Hub's `latest` moved on), so a release can be rebuilt with the same toolchain; it fails on a libnx older than 4.12.0 or an `.nro` without libnx's `LNY2` marker (`library/boreale-kit/tools/check_nro.py`). The job refuses to publish when the tag differs from the version in `CMakeLists.txt` (which is also the NACP version the stores display).
+Release assets are produced by `.github/workflows/build.yml`, called by `release-please.yml` when a release PR is merged: `playguard.nro`, `playguard.zip`, `playguard-rescue.zip` and `boreale-link.zip` (the optional sysmodules, which the `.nro` also carries and installs from *Connections › Components*), `playguard-rescue.nsp` and `playguard-rescue.json` (the recovery sysmodule on its own and its manifest, see [`sysmodule/rescue/README.md`](../sysmodule/rescue/README.md#the-manifest)), `compat.json` and `compat-1.json` (the version and the newest checked firmware, read by the app's update check from `releases/latest/download/compat-1.json`, or `compat.json` (schema 1 forever, for the versions before) when it is missing), `build-info.txt` (the commit, the submodules and the devkitPro image and packages used), `SHA256SUMS.txt`. The Switch job runs in the `devkitpro/devkita64` image pinned by digest in `build.yml` (`run.sh` reads it there for local builds, and `toolchain-watch.yml` opens an issue once a month when Docker Hub's `latest` moved on), so a release can be rebuilt with the same toolchain; it fails on a libnx older than 4.12.0 or an `.nro` without libnx's `LNY2` marker (`library/boreale-kit/tools/check_nro.py`). The job refuses to publish when the tag differs from the version in `CMakeLists.txt` (which is also the NACP version the stores display).

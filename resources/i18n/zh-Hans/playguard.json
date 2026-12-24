@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "今天",
-        "play_timer": "游戏时间",
         "activity": "游玩记录",
-        "restrictions": "限制",
-        "clock": "网络时钟",
-        "security": "安全",
-        "history": "历史记录",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "游戏时间",
+        "protection": "保护",
         "console": "主机",
+        "connections": "连接",
+        "backups": "备份",
         "preferences": "偏好设置",
-        "about": "关于"
+        "about": "帮助与关于",
+        "clock": "网络时钟"
     },
     "hints": {
         "refresh": "刷新",
@@ -65,7 +63,7 @@
         "risk_confirm": "继续（风险自负）",
         "remember": "针对此系统版本和应用版本记住此选择",
         "note": "可从“主机 › 兼容性”返回此画面。",
-        "update_toast": "PlayGuard {}支持系统版本{}：关于 › 检查更新。"
+        "update_toast": "PlayGuard {}支持系统版本{}：帮助与关于 › 检查更新。"
     },
     "home": {
         "clock": "时钟",
@@ -73,7 +71,7 @@
         "left_of": "剩余（共 {}）",
         "free_played": "今日已玩 · 无限制",
         "left_today": "今天剩余",
-        "all_settings": "所有设置",
+        "all_settings": "设置",
         "week": "本周",
         "rules": "规则",
         "week_total": "7 天共 {}",
@@ -137,16 +135,6 @@
         "outside_clock": "主机时钟已被更改。",
         "outside_limits": "限制在PlayGuard之外被更改了，例如通过手机应用。",
         "outside_dismiss": "关闭此提示",
-        "moved_title": "设置的位置变了",
-        "moved_clock": "网络时钟现在位于「{}」。",
-        "moved_forwarders": "转发器现在位于「{}」。",
-        "moved_updates": "更新设置现在位于「{}」。",
-        "moved_boreale": "远程访问、可选模块和 Boréale Homebrews 现在位于「{}」。",
-        "moved_logs": "日志与报告现在位于「{}」。",
-        "moved_console_lock": "“阻止所有游戏”现在位于「{}」。",
-        "moved_day_limits": "每天相同的限制、工作日与周末以及配置现在位于「{}」。",
-        "moved_remove_limit": "删除限制现在位于「{}」。",
-        "moved_dismiss": "知道了，隐藏",
         "bonus_row": "其他日子…",
         "bonus_planned_row": "{}：已计划 {}（取消…）",
         "bonus_day_title": "在哪天加时？",
@@ -162,7 +150,7 @@
         "title": "入门",
         "open": "入门",
         "headline": "只需三步即可保护主机。在步骤上按A即可执行。",
-        "all_done": "设置完毕：主机已受保护。可随时从“关于 › 帮助与诊断”返回此处。",
+        "all_done": "设置完毕：主机已受保护。可随时从“帮助与关于 › 帮助与诊断”返回此处。",
         "section_steps": "步骤",
         "step_pin": "1. 设置家长控制PIN",
         "step_limit": "2. 选择每天的游戏时间限制",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "在设有就寝提醒的日子，{} 起允许再次游玩？",
         "bedtime_written": "已更改就寝提醒。",
         "bedtime_err": "无法更改就寝提醒",
-        "bedtime_unknown": "PlayGuard 未能在游玩时间设置中预期的位置找到本主机的就寝提醒，因此不会更改它。请使用手机应用，或发送诊断报告（关于 › 帮助与诊断），以便提供支持。",
+        "bedtime_unknown": "PlayGuard 未能在游玩时间设置中预期的位置找到本主机的就寝提醒，因此不会更改它。请使用手机应用，或发送诊断报告（帮助与关于 › 帮助与诊断），以便提供支持。",
         "bedtime_end_needs_alarm": "请先开启就寝提醒。",
         "section_advanced": "高级",
         "section_extra": "加时",
@@ -262,7 +250,7 @@
         "confirm_uniform": "要将每天的限制设为{}吗？",
         "confirm_uniform_zero": "要将每天设为0分钟吗？\n\n这意味着完全不能游玩。如需关闭计时，请改用“取消游戏时间限制”。",
         "confirm_set": "应用",
-        "remove_body": "要取消每天的游戏时间限制吗？\n\n之后每天都没有限制。如需撤销：历史记录 › 更改",
+        "remove_body": "要取消每天的游戏时间限制吗？\n\n之后每天都没有限制。如需撤销：备份 › 更改",
         "remove_confirm": "取消限制",
         "gate": {
             "body": "游戏时间正在计时，因此会先使用已保存的PIN暂时解除家长控制（无需记住PIN）。",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "年龄限制",
         "section_level": "限制等级",
         "levels": {
             "0": "无",
@@ -647,7 +636,7 @@
         "banner_action": "重新启用",
         "section_danger": "危险操作",
         "delete": "删除所有家长控制…",
-        "delete_body": "要删除所有家长控制吗？\n\n这将清除PIN、所有限制和游戏时间限制，且无法撤销。删除前会先在SD卡上保存设置备份（不含PIN）：历史记录 › 恢复备份。",
+        "delete_body": "要删除所有家长控制吗？\n\n这将清除PIN、所有限制和游戏时间限制，且无法撤销。删除前会先在SD卡上保存设置备份（不含PIN）：备份 › 恢复备份。",
         "delete_body2": "最后确认：要立即删除全部内容吗？",
         "delete_confirm": "删除",
         "delete_confirm2": "永久删除",
@@ -694,7 +683,7 @@
         "off_body": "要解除阻止吗？将恢复之前的游戏时间限制。",
         "off_confirm": "解除阻止",
         "off_done": "已解除阻止。",
-        "blocks_change": "“阻止所有游戏”已开启：每天的限制保持为 0。请先在“安全”中关闭它。",
+        "blocks_change": "“阻止所有游戏”已开启：每天的限制保持为 0。请先在“保护”中关闭它。",
         "state": "已阻止所有游戏"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "每次从HOME菜单启动{}时都询问家长控制PIN吗？PlayGuard会先打开主机的PIN界面，因此它的.nro必须留在原位置。从自制软件菜单启动时，.nro仍然无需PIN。",
         "pin_added": "{}会询问PIN",
         "pin_removed": "{}不再询问PIN",
-        "pin_no_pin": "请先设置家长控制PIN（安全 › 设置或更改PIN）：没有PIN就无从询问。",
+        "pin_no_pin": "请先设置家长控制PIN（保护 › 设置或更改PIN）：没有PIN就无从询问。",
         "reinstall_all": "全部重新安装",
         "reinstall_all_confirm": "重新安装PlayGuard创建的{}个转发器吗？每个都会使用其.nro当前的图标和版本，以及此PlayGuard的PIN关卡；从HOME菜单删除的也会回来。",
         "reinstalled_n": "已重新安装{}个转发器",
@@ -1233,7 +1222,7 @@
         "cell": "锁定自制软件菜单",
         "state_locked": "已锁定",
         "state_open": "已开放",
-        "need_pin": "主机上的家长控制PIN（安全 › 设置或更改PIN）",
+        "need_pin": "主机上的家长控制PIN（保护 › 设置或更改PIN）",
         "need_patches": "转发器需要的签名补丁（sys-patch：见 主机 › 游戏补丁）",
         "need_self": "HOME菜单上PlayGuard的转发器（上方）",
         "need_menu": "一个用PIN保护的sphaira或hbmenu转发器（其他Homebrew，然后 用PIN保护）",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "主机已是这些设置：不会有任何更改。",
         "restore_confirm": "恢复",
         "not_restored_advanced": "未恢复：游戏时间的高级操作已关闭",
-        "no_pin_note": "此主机未设置PIN：备份中也不包含PIN。请之后在“安全”中设置。",
+        "no_pin_note": "此主机未设置PIN：备份中也不包含PIN。请之后在“保护”中设置。",
         "restored": "已恢复设置。",
         "restore_err": "未恢复：{}",
         "before_delete_err": "无法事先保存备份（{}）。\n\n仍要删除全部内容吗？",
@@ -1378,7 +1367,7 @@
         "fw_missing": "缺少{}个",
         "fw_put_back": "恢复",
         "forwarders_lock_title": "自制软件菜单曾被锁定",
-        "forwarders_lock": "制作此备份时它处于锁定状态。请在安全 › 转发器中重新锁定：先进行检查。"
+        "forwarders_lock": "制作此备份时它处于锁定状态。请在保护 › 转发器中重新锁定：先进行检查。"
     },
     "full_backup": {
         "section": "完整备份",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "已从旧日志中删除序列号和 ID",
         "migrations_confirm": "运行",
         "migrations_done": "已重新运行迁移（{} 步）。移动的项目：{}。详细信息见会话日志。",
-        "enabled": "开发者模式已开启：请查看“关于 › 开发者”。",
+        "enabled": "开发者模式已开启：请查看“帮助与关于 › 开发者”。",
         "self_test": "主机自检",
         "self_test_written": "已写入{}：请粘贴到拉取请求中。",
         "self_test_not_written": "未写入：{}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "更改历史",
-        "tab_intro": "设置的每次更改及其备份。游玩情况请看“游玩记录”。",
         "tile_changes": "更改",
         "none": "尚无记录。PlayGuard对主机进行的每项更改（限制、限制等级、PIN、解除…）都会列在这里。",
         "note": "最近{}条更改，保存在SD卡的{}中。在更改上按A可查看详情，并在可能时恢复之前的值。",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "远程访问",
-        "intro": "把这台主机连接到 MQTT broker（Home Assistant 的 Mosquitto 应用，或其他任何 broker）：Home Assistant 随后会显示它的状态和游戏时间，并可以向它发送指令。连接在 PlayGuard 打开期间运行，有 Boréale 代理（Boréale › Boréale 代理）时则始终运行，并为所有 Boréale Homebrews 保持连接。Broker 的设置保存在 {} 中，其余保存在 {} 中。",
+        "intro": "把这台主机连接到 MQTT broker（Home Assistant 的 Mosquitto 应用，或其他任何 broker）：Home Assistant 随后会显示它的状态和游戏时间，并可以向它发送指令。连接在 PlayGuard 打开期间运行，有 Boréale 代理（连接 › Boréale 代理）时则始终运行，并为所有 Boréale Homebrews 保持连接。Broker 的设置保存在 {} 中，其余保存在 {} 中。",
         "section_status": "Home Assistant 连接 (MQTT)",
         "status": "状态",
         "sync_now": "立即同步",
@@ -1719,7 +1707,7 @@
         "status_agent": "代理程序 {} 负责维持连接：PlayGuard 把读取到的内容交给它，并执行它转交的指令。",
         "status_agent_read_only": "代理程序单独运行时不会更改任何内容：PlayGuard 上次处于只读模式，或者自 PlayGuard 上次运行以来系统版本已更改。",
         "state_agent": "{} · 经由代理程序",
-        "state_agent_refused": "代理程序 {} 需要更新（Boréale › Boréale 代理）",
+        "state_agent_refused": "代理程序 {} 需要更新（连接 › Boréale 代理）",
         "ask_body": "通过远程连接收到一条指令：{}。\n\n要在这台主机上执行吗？",
         "ask_confirm": "执行",
         "done": "远程指令已执行：{}。",
@@ -2131,7 +2119,7 @@
         "remove": "移除",
         "removed": "已移除计划的配置。",
         "soon": "通过 Home Assistant",
-        "soon_note": "PlayGuard 只在打开时运行，因此无法在指定的日子自行切换配置。Home Assistant 可以：“Boréale › 远程访问”把主机连接到它，再由自动化根据日历或学校假期选择配置（它的“配置”选择器）。"
+        "soon_note": "PlayGuard 只在打开时运行，因此无法在指定的日子自行切换配置。Home Assistant 可以：“连接 › 远程访问”把主机连接到它，再由自动化根据日历或学校假期选择配置（它的“配置”选择器）。"
     },
     "sigpatch": {
         "set_aside": "将签名补丁文件移到一旁",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "删除缓存（{2}）？\n\n游戏的名称和图标、游玩记录的最新数据以及开发构建列表。{0} 会在需要时从主机重新读取：下次启动时，游玩记录标签页会稍慢一些。",
-            "clear_logs_body": "删除日志文件（{2}）？\n\n崩溃文件、会话日志（当前会话的除外）、已保存的诊断报告和游戏时间记录。保留：在线发送的报告链接（删除它们的唯一途径）以及游戏时间数据块参照。"
+            "clear_logs_body": "删除日志文件（{2}）？\n\n崩溃文件、会话日志（当前会话的除外）、已保存的诊断报告和游戏时间记录。保留：在线发送的报告链接（删除它们的唯一途径）以及游戏时间数据块参照。",
+            "mode_off_body": "关闭开发者模式？“帮助与关于 › 开发者”会消失，游戏时间记录也会停止。在“帮助与关于”的“版本”上按 Y 七次即可恢复。"
         },
         "error": {
             "not_confirmed": "未输入PIN，未进行任何更改",
-            "session_closed": "系统已关闭家长控制会话，请重试"
+            "session_closed": "系统已关闭家长控制会话，请重试",
+            "fw_unsupported": "此系统版本不支持：帮助与关于 › 检查更新 可查找支持它的{0}",
+            "next_step": "如果再次发生，请发送报告：帮助与关于 › 帮助与诊断 › 在线发送报告。",
+            "pt_not_understood": "主机的游戏时间设置格式{0}无法识别，未进行任何更改。请发送报告：帮助与关于 › 帮助与诊断 › 在线发送报告。",
+            "read_only": "只读模式已开启，未做任何更改：请在 帮助与关于 › 帮助与诊断 › 开发者 › 只读模式 中关闭"
         },
         "init_error": {
             "headline": "无法打开家长控制服务。",
@@ -2182,7 +2175,7 @@
         "summary": "每 {}，休息 {}",
         "blocked_suspend": "休息需要“仅提醒”（游玩计时 › 时间到时）：否则主机会在每次休息时停止游戏。",
         "blocked_alarm": "请开启““时间到”提醒”提示（游玩计时 › 高级）：关闭时主机不会显示提示。",
-        "blocked_agent": "休息由 Boréale 代理执行，但它尚未安装（Boréale › 组件）。没有它，就没有休息提醒。",
+        "blocked_agent": "休息由 Boréale 代理执行，但它尚未安装（连接 › 组件）。没有它，就没有休息提醒。",
         "range": "连续游玩为 5 分钟至 4 小时，休息为 1 分钟至 1 小时，且短于游玩时间。",
         "no_week": "无法读取计时器的一周设置：暂时无法设置休息。",
         "newer": "休息保存在更新版 PlayGuard 写入的文件中：保持原样。",
@@ -2333,11 +2326,24 @@
             "what": "此操作使用系统的测试命令。请仅在明确需要时使用。"
         },
         "remove_limit": {
-            "what": "之后每天都没有限制。如需撤销：历史记录 › 更改"
+            "what": "之后每天都没有限制。如需撤销：备份 › 更改"
         },
         "clock": {
             "what": "游戏时间依赖网络时钟。如果网络时钟不准确（主机从未连接任天堂服务器），可在此处通过公共时间服务器进行设置。",
             "limits": "更改时钟会让今天的游戏时间重新计算：每日限额将再次全部可用。"
         }
+    },
+    "sections": {
+        "play_timer": "限制、就寝时间、休息、时钟",
+        "protection": "年龄限制、PIN、Homebrew",
+        "console": "版本、已安装的游戏、存储",
+        "connections": "Home Assistant、Lantern 服务器、代理",
+        "backups": "保存、恢复、更改记录",
+        "preferences": "外观、语言、通知",
+        "about": "更新、帮助、日志"
+    },
+    "moved": {
+        "title": "设置的位置变了",
+        "intro": "所有设置现在分为七个部分。您要找的设置在这里："
     }
 }

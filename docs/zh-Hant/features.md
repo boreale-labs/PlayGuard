@@ -17,7 +17,7 @@
 | **限制** | **遊玩時間限制 › 網路時鐘** |
 | ![限制](../../images/screenshots/restrictions.png) | ![網路時鐘](../../images/screenshots/clock.png) |
 | **安全** | **偏好設定** |
-| ![安全](../../images/screenshots/security.png) | ![偏好設定](../../images/screenshots/preferences.png) |
+| ![安全](../../images/screenshots/protection.png) | ![偏好設定](../../images/screenshots/preferences.png) |
 
 ## 操作方式
 
@@ -348,7 +348,7 @@ PlayGuard 以應用程式的方式執行時，它自己的時間也會被計算�
 
 ## 限制——等級、年齡分級、交流
 
-*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **限制等級：** 幼兒、兒童、青少年和自訂以方塊並排顯示，每個都寫出它會限制的內容（受限的顯示珊瑚色鎖頭，允許的則顯示綠色勾號，並列出它會封鎖的已安裝遊戲；按 Ⓐ 設定；*自訂*已套用時，按 Ⓐ 會前往下方它的設定）；*無*在它們下方。已套用的等級會顯示*✓ 目前*；青綠色外框只會出現在焦點所在之處。設定某個等級之前，會再說明一次它會限制的內容（年齡上限、發文、交流）；*無*會以珊瑚色詢問，因為它會解除所有限制。
 - **等級的設定：** 年齡分級、在社群網站上發文、與他人交流。在預設等級下，這些是它自己的設定：變更其中一項會讓等級變成*自訂*，以該預設等級的設定加上這項變更為起點，變更前會先詢問（列出各項設定）。
@@ -361,7 +361,7 @@ PlayGuard 以應用程式的方式執行時，它自己的時間也會被計算�
 
 ## 安全——PIN碼、解除、Homebrew 選單、手機應用程式
 
-*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **最上方**有三個方塊：PIN碼、手機應用程式（*Nintendo「家長監護」應用程式*）和自製軟體選單，和*偏好設定*最上方一樣是小型方塊（名稱，下方是狀態）；需要處理時，讀數和方塊外框會變成琥珀色（沒有PIN碼；會覆蓋上限的手機應用程式）；自製軟體選單會顯示*已開放*或*已鎖定*（沒有轉發器時，開放也沒有問題）。
 - **PIN碼 ›**是一個獨立的畫面，包含與PIN碼有關的一切：設定或變更它（系統的PIN碼畫面）、顯示它、用它保護 PlayGuard、再次詢問、你在 PlayGuard 中時暫停家長監護。
@@ -452,7 +452,7 @@ PlayGuard 本身的PIN碼：
 
 ## 紀錄——PlayGuard 變更了什麼，以及備份
 
-*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **最上方**以方塊顯示記錄了多少項變更，以及最近一次備份的日期，和*偏好設定*最上方一樣；沒有備份或 30 天內都沒有備份時，最近備份會變成琥珀色。
 
@@ -522,7 +522,7 @@ PlayGuard 本身的PIN碼：
 
 ## Boréale——遠端連線、元件、其他自製軟體
 
-*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[在模擬器中試用 ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 PlayGuard 與其他 Boréale 自製軟體共用的內容，集中在自己的分頁中：*遠端存取*、*元件*和 *Boréale 自製軟體*。
 

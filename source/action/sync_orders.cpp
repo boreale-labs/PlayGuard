@@ -161,7 +161,7 @@ SyncOutcome execute(const Order& o, bool remote_timer_writes)
 {
     aurore::Logger::debug("sync: running order {}={} (kind {}, timer writes {})", o.entity, o.payload, (int)o.intent.kind,
                           remote_timer_writes ? "allowed" : "off");
-    // Security › Pause parental controls while I'm in PlayGuard: the
+    // Protection › Pause parental controls while I'm in PlayGuard: the
     // console's unlock is then PlayGuard's own, ended as the parent leaves.
     const SyncIntentKind kind = o.intent.kind;
     // The pauses and the weekly budget are rules.json's, not the console's: no unlock, no history.
@@ -270,7 +270,7 @@ void run(const Order& o, SyncPolicy policy, bool remote_timer_writes, std::funct
     aurore::Logger::debug("sync: order {}={} received, policy {}", o.entity, o.payload,
                           policy == SyncPolicy_Auto ? "automatic" : "ask first");
     if (policy == SyncPolicy_Auto || !asks(o.intent.kind)) {
-        // The broker authenticated the sender: Security's "ask for the PIN
+        // The broker authenticated the sender: Protection's "ask for the PIN
         // before a change" is for someone at the console.
         SyncOutcome out;
         {

@@ -464,7 +464,7 @@ void finish_order(const sync_orders::Order& o, const SyncOutcome& out, uint32_t 
     aurore::sync([]() { next_order(); });
 }
 
-// The lock screen (Security › Protect PlayGuard with the PIN › To open PlayGuard) is up and
+// The lock screen (Protection › Protect PlayGuard with the PIN › To open PlayGuard) is up and
 // the policy asks on the console: nobody may answer before the PIN.
 bool locked_out()
 {
@@ -574,7 +574,7 @@ void tick()
     // The NAND could not be read: once it is, PlayGuard's own session moves to
     // the id made from it.
     if (s_conf.enabled && !A().active && !sync_id::settled() && now - s_id_tried >= ID_EVERY && refresh_link()) apply_conf();
-    // The agent started or stopped (Boréale › Components, a crash): the
+    // The agent started or stopped (Connections › Components, a crash): the
     // link follows.
     if (!A().hold && wanted() && !A().active && now - A().last_probe >= PROBE_EVERY) {
         A().last_probe = now;
@@ -910,6 +910,15 @@ Status status()
         st.pending = s_shared->pending + s_queue.size();
     }
     return st;
+}
+
+std::string state_text()
+{
+    const Status link = status();
+    if (!link.enabled) return aurore::getStr("playguard/sync/state_off");
+    const std::string text = aurore::getStr(link.running && link.link.state == SyncLink_Online ? "playguard/sync/state_online"
+                                                                                               : "playguard/sync/state_offline");
+    return link.agent ? aurore::getStr("playguard/sync/state_agent", text) : text;
 }
 
 std::vector<std::string> log_lines()

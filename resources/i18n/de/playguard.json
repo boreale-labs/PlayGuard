@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "Heute",
-        "play_timer": "Spielzeit",
         "activity": "Aktivität",
-        "restrictions": "Einschränkungen",
-        "clock": "Netzwerkuhr",
-        "security": "Sicherheit",
-        "history": "Verlauf",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "Spielzeit",
+        "protection": "Schutz",
         "console": "Konsole",
+        "connections": "Verbindungen",
+        "backups": "Sicherungen",
         "preferences": "Optionen",
-        "about": "Info"
+        "about": "Hilfe und Info",
+        "clock": "Netzwerkuhr"
     },
     "hints": {
         "refresh": "Aktualisieren",
@@ -65,7 +63,7 @@
         "risk_confirm": "Auf eigenes Risiko",
         "remember": "Diese Auswahl für diese Firmware und Version merken",
         "note": "Sie können über Konsole › Kompatibilität zu diesem Bildschirm zurückkehren.",
-        "update_toast": "PlayGuard {} unterstützt Firmware {}: Info › Nach Updates suchen."
+        "update_toast": "PlayGuard {} unterstützt Firmware {}: Hilfe und Info › Nach Updates suchen."
     },
     "home": {
         "clock": "Uhr",
@@ -73,7 +71,7 @@
         "left_of": "übrig von {}",
         "free_played": "heute gespielt · kein Limit",
         "left_today": "heute noch übrig",
-        "all_settings": "Alle Einstellungen",
+        "all_settings": "Einstellungen",
         "week": "Woche",
         "rules": "Regeln",
         "week_total": "{} in 7 Tagen",
@@ -137,16 +135,6 @@
         "outside_clock": "Die Uhr der Konsole wurde geändert.",
         "outside_limits": "Die Limits wurden außerhalb von PlayGuard geändert, z. B. über die Smartphone-App.",
         "outside_dismiss": "Hinweis ausblenden",
-        "moved_title": "Einstellungen sind umgezogen",
-        "moved_clock": "Die Netzwerkuhr finden Sie jetzt unter {}.",
-        "moved_forwarders": "Die Forwarder finden Sie jetzt unter {}.",
-        "moved_updates": "Die Update-Einstellungen finden Sie jetzt unter {}.",
-        "moved_boreale": "Fernzugriff, optionale Module und Boréale-Homebrews finden Sie jetzt unter {}.",
-        "moved_logs": "Protokolle und Berichte finden Sie jetzt unter {}.",
-        "moved_console_lock": "„Alle Spiele sperren“ finden Sie jetzt unter {}.",
-        "moved_day_limits": "Das gleiche Limit für jeden Tag, Wochentage und Wochenende sowie die Profile finden Sie jetzt unter {}.",
-        "moved_remove_limit": "„Limit entfernen“ finden Sie jetzt unter {}.",
-        "moved_dismiss": "Verstanden, ausblenden",
         "bonus_row": "Ein anderer Tag…",
         "bonus_planned_row": "{}: {} geplant (entfernen…)",
         "bonus_day_title": "Zusatzzeit an welchem Tag?",
@@ -162,7 +150,7 @@
         "title": "Erste Schritte",
         "open": "Erste Schritte",
         "headline": "Drei Schritte, und die Konsole ist geschützt. Mit A führen Sie einen Schritt aus.",
-        "all_done": "Fertig: Die Konsole ist geschützt. Über Info › Hilfe & Diagnose können Sie jederzeit hierher zurückkehren.",
+        "all_done": "Fertig: Die Konsole ist geschützt. Über Hilfe und Info › Hilfe & Diagnose können Sie jederzeit hierher zurückkehren.",
         "section_steps": "Schritte",
         "step_pin": "1. Geheimzahl für die Altersbeschränkungen festlegen",
         "step_limit": "2. Tägliches Spielzeitlimit wählen",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "Spielen an jedem Tag mit Gute-Nacht-Alarm ab {} wieder erlauben?",
         "bedtime_written": "Gute-Nacht-Alarm geändert.",
         "bedtime_err": "Der Gute-Nacht-Alarm konnte nicht geändert werden",
-        "bedtime_unknown": "PlayGuard findet den Gute-Nacht-Alarm dieser Konsole nicht dort, wo er ihn in den Spielzeit-Einstellungen erwartet, und ändert ihn deshalb nicht. Nutzen Sie die App oder senden Sie einen Diagnosebericht (Info › Hilfe & Diagnose), damit er unterstützt werden kann.",
+        "bedtime_unknown": "PlayGuard findet den Gute-Nacht-Alarm dieser Konsole nicht dort, wo er ihn in den Spielzeit-Einstellungen erwartet, und ändert ihn deshalb nicht. Nutzen Sie die App oder senden Sie einen Diagnosebericht (Hilfe und Info › Hilfe & Diagnose), damit er unterstützt werden kann.",
         "bedtime_end_needs_alarm": "Schalten Sie zuerst den Gute-Nacht-Alarm ein.",
         "section_advanced": "Erweitert",
         "section_extra": "Zusatzzeit",
@@ -262,7 +250,7 @@
         "confirm_uniform": "Limit für alle Tage auf {} setzen?",
         "confirm_uniform_zero": "0 Minuten für alle Tage festlegen?\n\nDas bedeutet: überhaupt kein Spielen. Um den Timer stattdessen auszuschalten, verwenden Sie „Spielzeitlimit entfernen“.",
         "confirm_set": "Anwenden",
-        "remove_body": "Spielzeitlimit für alle Tage entfernen?\n\nKein Tag hat dann noch ein Limit. Rückgängig machen: Verlauf › Änderungen durch PlayGuard.",
+        "remove_body": "Spielzeitlimit für alle Tage entfernen?\n\nKein Tag hat dann noch ein Limit. Rückgängig machen: Sicherungen › Änderungen durch PlayGuard.",
         "remove_confirm": "Entfernen",
         "gate": {
             "body": "Die Spielzeit wird gerade gezählt, daher werden die Altersbeschränkungen zuerst mit der gespeicherten Geheimzahl vorübergehend aufgehoben (Sie müssen sie nicht kennen).",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "Altersbeschränkungen",
         "section_level": "Einschränkungskategorie",
         "levels": {
             "0": "Keine",
@@ -647,7 +636,7 @@
         "banner_action": "Wieder aktivieren",
         "section_danger": "Gefahrenbereich",
         "delete": "Alle Altersbeschränkungen löschen…",
-        "delete_body": "Alle Altersbeschränkungen löschen?\n\nDadurch werden die Geheimzahl, alle Einschränkungen und das Spielzeitlimit gelöscht. Das kann nicht rückgängig gemacht werden, aber zuvor wird eine Sicherung der Einstellungen (ohne Geheimzahl) auf der SD-Karte gespeichert: Verlauf › Sicherung wiederherstellen.",
+        "delete_body": "Alle Altersbeschränkungen löschen?\n\nDadurch werden die Geheimzahl, alle Einschränkungen und das Spielzeitlimit gelöscht. Das kann nicht rückgängig gemacht werden, aber zuvor wird eine Sicherung der Einstellungen (ohne Geheimzahl) auf der SD-Karte gespeichert: Sicherungen › Sicherung wiederherstellen.",
         "delete_body2": "Letzte Prüfung: Jetzt alles löschen?",
         "delete_confirm": "Löschen",
         "delete_confirm2": "Endgültig löschen",
@@ -694,7 +683,7 @@
         "off_body": "Spiele freigeben? Die vorherigen Spielzeitlimits werden wiederhergestellt.",
         "off_confirm": "Spiele freigeben",
         "off_done": "Spiele freigegeben.",
-        "blocks_change": "„Alle Spiele sperren“ ist aktiv: Das Limit jedes Tages bleibt bei 0. Deaktivieren Sie es zuerst im Tab „Sicherheit“.",
+        "blocks_change": "„Alle Spiele sperren“ ist aktiv: Das Limit jedes Tages bleibt bei 0. Deaktivieren Sie es zuerst im Tab „Schutz“.",
         "state": "Alle Spiele gesperrt"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "Bei jedem Start von {} aus dem HOME-Menü nach der Geheimzahl der Jugendschutzeinstellungen fragen? PlayGuard öffnet sich zuerst, mit der Geheimzahl-Eingabe der Konsole: Seine .nro muss daher bleiben, wo sie ist. Aus dem Homebrew-Menü startet die .nro weiterhin ohne Geheimzahl.",
         "pin_added": "{} fragt nach der Geheimzahl",
         "pin_removed": "{} fragt nicht mehr nach der Geheimzahl",
-        "pin_no_pin": "Legen Sie zuerst eine Geheimzahl fest (Sicherheit › Geheimzahl festlegen oder ändern): ohne sie gibt es nichts abzufragen.",
+        "pin_no_pin": "Legen Sie zuerst eine Geheimzahl fest (Schutz › Geheimzahl festlegen oder ändern): ohne sie gibt es nichts abzufragen.",
         "reinstall_all": "Alle neu installieren",
         "reinstall_all_confirm": "Die {} Forwarder von PlayGuard neu installieren? Jeder erhält Symbol und Version seiner .nro, wie sie jetzt sind, und das Geheimzahl-Tor dieses PlayGuard; ein aus dem HOME-Menü gelöschter kommt zurück.",
         "reinstalled_n": "{} Forwarder neu installiert",
@@ -1233,7 +1222,7 @@
         "cell": "Homebrew-Menü sperren",
         "state_locked": "Gesperrt",
         "state_open": "Offen",
-        "need_pin": "eine Geheimzahl auf der Konsole (Sicherheit › Geheimzahl festlegen oder ändern)",
+        "need_pin": "eine Geheimzahl auf der Konsole (Schutz › Geheimzahl festlegen oder ändern)",
         "need_patches": "die Signatur-Patches, die Forwarder brauchen (sys-patch: siehe Konsole › Spiel-Patches)",
         "need_self": "den Forwarder von PlayGuard im HOME-Menü (oben)",
         "need_menu": "einen mit der Geheimzahl geschützten Forwarder von sphaira oder hbmenu (Andere Homebrew-App, dann Mit der Geheimzahl schützen)",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "Die Konsole hat bereits diese Einstellungen: Es würde sich nichts ändern.",
         "restore_confirm": "Wiederherstellen",
         "not_restored_advanced": "nicht wiederhergestellt: Die erweiterten Spielzeit-Aktionen sind aus",
-        "no_pin_note": "Auf dieser Konsole ist keine Geheimzahl festgelegt: Die Sicherung enthält keine. Legen Sie sie anschließend im Tab „Sicherheit“ fest.",
+        "no_pin_note": "Auf dieser Konsole ist keine Geheimzahl festgelegt: Die Sicherung enthält keine. Legen Sie sie anschließend im Tab „Schutz“ fest.",
         "restored": "Einstellungen wiederhergestellt.",
         "restore_err": "Nicht wiederhergestellt: {}",
         "before_delete_err": "Es konnte vorher keine Sicherung gespeichert werden ({}).\n\nTrotzdem alles löschen?",
@@ -1378,7 +1367,7 @@
         "fw_missing": "{} fehlen",
         "fw_put_back": "wiederherstellen",
         "forwarders_lock_title": "Das Homebrew-Menü war gesperrt",
-        "forwarders_lock": "Es war gesperrt, als diese Sicherung erstellt wurde. Sperren Sie es erneut über Sicherheit › Forwarder: zuerst kommen seine Prüfungen."
+        "forwarders_lock": "Es war gesperrt, als diese Sicherung erstellt wurde. Sperren Sie es erneut über Schutz › Forwarder: zuerst kommen seine Prüfungen."
     },
     "full_backup": {
         "section": "Vollständige Sicherung",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "Seriennummer und Kennungen aus älteren Protokollen entfernt",
         "migrations_confirm": "Ausführen",
         "migrations_done": "Migrationen erneut ausgeführt ({} Schritte). Verschobene Einträge: {}. Die Einzelheiten stehen im Sitzungsprotokoll.",
-        "enabled": "Entwicklermodus aktiv: siehe Info › Entwickler.",
+        "enabled": "Entwicklermodus aktiv: siehe Hilfe und Info › Entwickler.",
         "self_test": "Selbsttest der Konsole",
         "self_test_written": "Gespeichert in {}: in den Pull-Request einfügen.",
         "self_test_not_written": "Nicht gespeichert: {}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "Änderungsverlauf",
-        "tab_intro": "Jede Änderung der Einstellungen und ihre Sicherungen. Was gespielt wurde, steht unter Aktivität.",
         "tile_changes": "Änderungen",
         "none": "Noch nichts erfasst. Jede Änderung, die PlayGuard an der Konsole vornimmt (Limits, Einschränkungskategorie, Geheimzahl, Aufhebungen…), wird hier aufgeführt.",
         "note": "Die {} neuesten Änderungen, auf der SD-Karte in {} gespeichert. Mit A wird eine Änderung angezeigt und, wenn möglich, der vorherige Wert wiederhergestellt.",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "Fernzugriff",
-        "intro": "Verbindet diese Konsole mit einem MQTT-Broker (der Mosquitto-App von Home Assistant oder einem anderen): Home Assistant zeigt dann ihren Status und ihre Spielzeit an und kann ihr Befehle senden. Die Verbindung läuft, solange PlayGuard geöffnet ist, oder ständig mit dem Boréale-Agenten (Boréale › Boréale-Agent), der sie für alle Boréale-Homebrews aufrechterhält. Die Einstellungen des Brokers werden in {} gespeichert, die übrigen in {}.",
+        "intro": "Verbindet diese Konsole mit einem MQTT-Broker (der Mosquitto-App von Home Assistant oder einem anderen): Home Assistant zeigt dann ihren Status und ihre Spielzeit an und kann ihr Befehle senden. Die Verbindung läuft, solange PlayGuard geöffnet ist, oder ständig mit dem Boréale-Agenten (Verbindungen › Boréale-Agent), der sie für alle Boréale-Homebrews aufrechterhält. Die Einstellungen des Brokers werden in {} gespeichert, die übrigen in {}.",
         "section_status": "Home-Assistant-Verbindung (MQTT)",
         "status": "Status",
         "sync_now": "Jetzt synchronisieren",
@@ -1719,7 +1707,7 @@
         "status_agent": "Der Agent {} hält die Verbindung: PlayGuard gibt ihm weiter, was es liest, und führt die Befehle aus, die er übergibt.",
         "status_agent_read_only": "Allein ändert der Agent nichts: PlayGuard war im Schreibschutzmodus, oder die Firmware hat sich seit dem letzten Start von PlayGuard geändert.",
         "state_agent": "{} · über den Agenten",
-        "state_agent_refused": "Der Agent {} muss aktualisiert werden (Boréale › Boréale-Agent)",
+        "state_agent_refused": "Der Agent {} muss aktualisiert werden (Verbindungen › Boréale-Agent)",
         "ask_body": "Ein Befehl kam über die Fernverbindung: {}.\n\nAuf dieser Konsole ausführen?",
         "ask_confirm": "Ausführen",
         "done": "Fernbefehl ausgeführt: {}.",
@@ -2131,7 +2119,7 @@
         "remove": "Entfernen",
         "removed": "Geplantes Profil entfernt.",
         "soon": "Mit Home Assistant",
-        "soon_note": "PlayGuard läuft nur, während es geöffnet ist, und kann daher nicht von selbst am richtigen Tag das Profil wechseln. Home Assistant kann es: Boréale › Fernzugriff verbindet die Konsole damit, und eine Automatisierung wählt das Profil (seine Auswahl „Profil“) nach einem Kalender oder den Schulferien."
+        "soon_note": "PlayGuard läuft nur, während es geöffnet ist, und kann daher nicht von selbst am richtigen Tag das Profil wechseln. Home Assistant kann es: Verbindungen › Fernzugriff verbindet die Konsole damit, und eine Automatisierung wählt das Profil (seine Auswahl „Profil“) nach einem Kalender oder den Schulferien."
     },
     "sigpatch": {
         "set_aside": "Die Sigpatch-Dateien beiseitelegen",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "Cache löschen: {2}?\n\nDie Namen und Symbole der Spiele, die letzten Zahlen der Aktivität und die Liste der Entwicklungs-Builds. {0} liest sie bei Bedarf erneut von der Konsole: Beim nächsten Start braucht der Tab Aktivität etwas länger.",
-            "clear_logs_body": "Protokolldateien löschen: {2}?\n\nDie Absturzdateien, die Sitzungsprotokolle (außer dem der laufenden Sitzung), die gespeicherten Diagnoseberichte und die Spielzeit-Aufzeichnung. Behalten werden: die Links der online gesendeten Berichte (der einzige Weg, sie zu entfernen) und die Referenz des Spielzeit-Blocks."
+            "clear_logs_body": "Protokolldateien löschen: {2}?\n\nDie Absturzdateien, die Sitzungsprotokolle (außer dem der laufenden Sitzung), die gespeicherten Diagnoseberichte und die Spielzeit-Aufzeichnung. Behalten werden: die Links der online gesendeten Berichte (der einzige Weg, sie zu entfernen) und die Referenz des Spielzeit-Blocks.",
+            "mode_off_body": "Entwicklermodus ausschalten? Seine Werkzeuge verschwinden aus Hilfe und Info › Entwickler und die Spielzeit-Aufzeichnung endet. Sieben Drücke auf Y bei Hilfe und Info › Version holen sie zurück."
         },
         "error": {
             "not_confirmed": "die Geheimzahl wurde nicht eingegeben, daher wurde nichts geändert",
-            "session_closed": "das System hat die Sitzung der Altersbeschränkungen beendet; versuchen Sie es erneut"
+            "session_closed": "das System hat die Sitzung der Altersbeschränkungen beendet; versuchen Sie es erneut",
+            "fw_unsupported": "von dieser Firmware nicht unterstützt: Hilfe und Info › Nach Updates suchen sucht ein {0}, das sie unterstützt",
+            "next_step": "Wenn das erneut passiert, senden Sie einen Bericht: Hilfe und Info › Hilfe & Diagnose › Online senden.",
+            "pt_not_understood": "die Spielzeit-Einstellungen der Konsole liegen in einem Format vor, das {0} nicht versteht, daher wurde nichts geändert. Senden Sie einen Bericht: Hilfe und Info › Hilfe & Diagnose › Online senden.",
+            "read_only": "der Schreibschutzmodus ist aktiv, nichts wurde geändert: unter Hilfe und Info › Hilfe & Diagnose › Entwickler › Schreibschutzmodus ausschalten"
         },
         "init_error": {
             "headline": "Der Dienst der Altersbeschränkungen konnte nicht geöffnet werden.",
@@ -2182,7 +2175,7 @@
         "summary": "Alle {}, {} Pause",
         "blocked_suspend": "Pausen brauchen „Nur warnen“ (Spielzeit › Wenn die Zeit um ist): Die Konsole würde das Spiel bei jeder Pause anhalten.",
         "blocked_alarm": "Schalten Sie den Alarm „Alarm „Zeit ist um““ ein (Spielzeit › Erweitert): Ohne ihn zeigt die Konsole keine Meldung.",
-        "blocked_agent": "Der Boréale-Agent wendet die Pausen an und ist nicht installiert (Boréale › Komponenten). Ohne ihn erinnert nichts an eine Pause.",
+        "blocked_agent": "Der Boréale-Agent wendet die Pausen an und ist nicht installiert (Verbindungen › Komponenten). Ohne ihn erinnert nichts an eine Pause.",
         "range": "Spielzeit am Stück: 5 Min. bis 4 Std., Pause: 1 Min. bis 1 Std. und kürzer als die Spielzeit.",
         "no_week": "Die Woche des Timers konnte nicht gelesen werden: Die Pausen lassen sich noch nicht einrichten.",
         "newer": "Die Pausen stehen in einer Datei einer neueren PlayGuard-Version: Sie bleibt unverändert.",
@@ -2333,11 +2326,24 @@
             "what": "Dies nutzt einen Testbefehl des Systems. Verwenden Sie ihn nur, wenn Sie wissen, wozu Sie ihn brauchen."
         },
         "remove_limit": {
-            "what": "Kein Tag hat dann noch ein Limit. Rückgängig machen: Verlauf › Änderungen durch PlayGuard."
+            "what": "Kein Tag hat dann noch ein Limit. Rückgängig machen: Sicherungen › Änderungen durch PlayGuard."
         },
         "clock": {
             "what": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
             "limits": "Das Ändern der Uhrzeit setzt die heutige Spielzeit zurück: Das ganze Tageslimit steht wieder zur Verfügung."
         }
+    },
+    "sections": {
+        "play_timer": "Limits, Schlafenszeit, Pausen, Uhr",
+        "protection": "Altersbeschränkungen, Geheimzahl, Homebrews",
+        "console": "Versionen, installierte Spiele, Speicher",
+        "connections": "Home Assistant, Lantern-Server, Agent",
+        "backups": "Sichern, wiederherstellen, Änderungen",
+        "preferences": "Aussehen, Sprache, Benachrichtigungen",
+        "about": "Updates, Hilfe, Protokolle"
+    },
+    "moved": {
+        "title": "Einstellungen sind umgezogen",
+        "intro": "Sieben Bereiche enthalten jetzt alle Einstellungen. Hier finden Sie, was Sie suchen:"
     }
 }

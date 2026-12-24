@@ -9,7 +9,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `make web` | The same in a browser: `build-web/simulator/` (`make web-serve` serves it at localhost:8000) | Emscripten (`source <emsdk>/emsdk_env.sh`) |
 | `make` | `./playguard.nro` — drawn with deko3d (`GL=1` for OpenGL) | devkitPro `switch-dev`, `DEVKITPRO` set |
 | `make dist` | `./playguard.zip` (SD-card layout) | as above |
-| `make dist-rescue` | `./playguard-rescue.zip`, the optional recovery sysmodule, and its manifest `playguard-rescue.json` (`make` also builds it and bundles it in the romfs, for *Boréale › Components*) | as above |
+| `make dist-rescue` | `./playguard-rescue.zip`, the optional recovery sysmodule, and its manifest `playguard-rescue.json` (`make` also builds it and bundles it in the romfs, for *Connections › Components*) | as above |
 | `make dist-agent` | `./boreale-link.zip`, the optional remote-link agent (bundled the same way); its full build (`AGENT_BUILD`: `1.4.0-dev.5+a1b2c3d`, or `1.4.0+a1b2c3d` for a release) follows the app's own version, pull request and commit | as above |
 | `./run.sh [ip]` | Builds in the `devkitpro/devkita64` Docker image, at the digest CI uses (read from `build.yml`), optionally `nxlink`s to a console | Docker |
 

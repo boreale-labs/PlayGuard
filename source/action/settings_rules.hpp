@@ -61,7 +61,7 @@ enum class Setting
     Pauses,
     Alarm,
     RemoveLimit,
-    // Security
+    // Protection
     BlockAll,
     ProtectApp,        // "Protect PlayGuard with the PIN" and its pause of the parental controls
     AskAgain,          // the 5 minutes after which it asks again

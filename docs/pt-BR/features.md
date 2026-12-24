@@ -17,7 +17,7 @@ As capturas de tela mostram o tema escuro, o padrão do PlayGuard (em inglês).
 | **Restrições** | **Tempo de jogo › Relógio de rede** |
 | ![Restrições](../../images/screenshots/restrictions.png) | ![Relógio de rede](../../images/screenshots/clock.png) |
 | **Segurança** | **Preferências** |
-| ![Segurança](../../images/screenshots/security.png) | ![Preferências](../../images/screenshots/preferences.png) |
+| ![Segurança](../../images/screenshots/protection.png) | ![Preferências](../../images/screenshots/preferences.png) |
 
 ## Controles
 
@@ -348,7 +348,7 @@ Tempo por jogo **hoje**, nos **últimos 7 dias** e **desde sempre**, do próprio
 
 ## Restrições — nível, classificação indicativa, comunicação
 
-*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **O nível de restrição:** Criança pequena, Criança, Adolescente e Personalizado lado a lado em blocos, cada um com o que restringe (um cadeado coral para o que é restrito, um visto verde nos outros casos, e os jogos instalados que ele bloqueia; Ⓐ o escolhe; com *Personalizado* em vigor, Ⓐ leva às configurações dele, mais abaixo); *Nenhum* abaixo deles. O nível em vigor diz *✓ Atual*; o contorno verde-azulado fica só onde está o foco. O que um nível restringe (limite de idade, publicações, comunicação) é dito de novo antes de ele ser aplicado; *Nenhum* pergunta em coral, pois remove todas as restrições.
 - **As configurações do nível:** classificação indicativa, publicação em redes sociais, comunicação com outras pessoas. Em um nível predefinido, são as dele: alterar uma torna o nível *Personalizado*, a partir das configurações do nível predefinido com essa alteração, depois de perguntar (com as configurações listadas).
@@ -361,7 +361,7 @@ Tempo por jogo **hoje**, nos **últimos 7 dias** e **desde sempre**, do próprio
 
 ## Segurança — o PIN, o desbloqueio, o menu homebrew, o app do celular
 
-*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **No topo**, três blocos: o PIN, o app do celular (*App Nintendo Controle dos pais*) e o menu homebrew, nos mesmos blocos compactos do topo de *Preferências* (o nome, o estado abaixo); a leitura e o contorno do bloco ficam âmbar quando é preciso agir (sem PIN; um app do celular que substituiria os limites); o menu homebrew diz *Aberto* ou *Bloqueado* (aberto não é problema sem forwarders).
 - **PIN ›**, uma tela própria, reúne tudo sobre o PIN: defini-lo ou alterá-lo (tela de PIN do sistema), mostrá-lo, proteger o PlayGuard com ele, pedi-lo de novo, pausar o controle parental enquanto você está no PlayGuard.
@@ -452,7 +452,7 @@ Duas confirmações, irreversível; um backup das configurações é salvo antes
 
 ## Histórico — o que o PlayGuard alterou, e os backups
 
-*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **No topo**, quantas alterações estão registradas e o dia do último backup, em blocos, os mesmos do topo de *Preferências*; o último backup fica âmbar quando não há nenhum ou nenhum há 30 dias.
 
@@ -522,7 +522,7 @@ Uma linha no fim da tela abre *Todos os jogos* (todos os jogos jogados, todas as
 
 ## Boréale — a conexão remota, os componentes, os outros homebrews
 
-*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 O que o PlayGuard compartilha com os outros homebrews Boréale, em uma aba própria: *Acesso remoto*, *Componentes* e *homebrews Boréale*.
 

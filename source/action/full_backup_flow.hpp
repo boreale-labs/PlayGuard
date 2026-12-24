@@ -1,4 +1,4 @@
-// full_backup_flow — History › Full backup: everything PlayGuard knows saved
+// full_backup_flow — Backups › Full backup: everything PlayGuard knows saved
 // in one file (util/full_backup), and such a file restored: read and checked
 // whole, whose console made it, its accounts matched with the ones here, what
 // would change, the parts to put back, the PIN, then a copy of the state

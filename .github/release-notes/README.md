@@ -45,7 +45,7 @@ first 16 KB only: the summary is what it shows for sure. Version 1.0.0 knows
 none of this: its update screen shows these lines as they are. The build also bundles the file: the "What's
 new" screen after an update shows this summary alone, with a *Full list of
 changes* cell to the release's `CHANGELOG.md` entry (no summary: that entry,
-as before). *About › Release notes* shows every version's page (the summary
+as before). *Help and about › Release notes* shows every version's page (the summary
 as cards, then the lists), the installed one's from the bundled files when
 GitHub's is not there.
 

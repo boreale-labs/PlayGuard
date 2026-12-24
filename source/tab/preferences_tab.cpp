@@ -89,10 +89,9 @@ Lines start_lines()
     Line tab = settings_lines::value("pf_start_tab", "home", "playguard/tiles/start_tab"_i18n, start_name, [](std::function<void()> after) {
         std::vector<std::string> labels;
         for (const char* t : config::START_TABS) labels.push_back(tab_name(t));
-        // Each tab's icon, as the sidebar draws it (ui/cadran_frame.cpp).
-        const std::vector<std::string> icons = { "today", "timer",   "activity", "shield", "lock",
-                                                 "history", "chip", "sparkle", "settings", "info" };
-        static_assert(std::size(config::START_TABS) == 10, "an icon for each tab");
+        // Each tab's icon, as the sidebar draws it.
+        std::vector<std::string> icons;
+        for (int i = 0; i < (int)labels.size(); i++) icons.emplace_back(ui::tab::icon(ui::tab::of(i)));
         ui::pick_grid("playguard/tools/start_tab"_i18n, labels, icons, start_index(), [after = std::move(after)](int i) {
             klog::info("tab", "prefs: start tab '{}' -> '{}'", config::get().start_tab, config::START_TABS[i]);
             config::get().start_tab = config::START_TABS[i];
@@ -125,7 +124,7 @@ Lines notice_lines()
 // their data, and the bell still counts what they hold.
 Lines tab_lines()
 {
-    static constexpr const char* ICONS[] = { "timer", "activity", "shield", "lock", "history", "chip", "sparkle", "info" };
+    static constexpr const char* ICONS[] = { "activity", "timer", "shield", "gamepad", "server", "save", "info" };
     static_assert(std::size(ICONS) == std::size(config::HIDEABLE_TABS), "an icon for each tab that can be hidden");
     Lines out;
     for (size_t i = 0; i < std::size(config::HIDEABLE_TABS); i++) {

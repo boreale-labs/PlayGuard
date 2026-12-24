@@ -23,11 +23,11 @@ Open PlayGuard **over a game** (hold R while starting a game, with hbmenu, sphai
 
 - over a game, PlayGuard runs as an application, with all its memory; from the album it runs as an applet, with less;
 - the console counts the time spent in PlayGuard as that game's, and gives it to the user picked at launch: a parent's, not a child's;
-- that time counts as the child's play time, unless *Security › Pause parental controls while I'm in PlayGuard* is on (the default): then, once the PIN is entered, PlayGuard pauses parental controls while you are in it, and they come back on as you leave.
+- that time counts as the child's play time, unless *Protection › Pause parental controls while I'm in PlayGuard* is on (the default): then, once the PIN is entered, PlayGuard pauses parental controls while you are in it, and they come back on as you leave.
 
 ## 3. Follow *First steps*
 
-On the first start, PlayGuard asks for its look (*Horizon*, *Boréale* or *Mosaic*: change it any time in *Preferences › Appearance*), then the *First steps* guide comes up (later: *About › Help & diagnostics › First steps*). *Today* shows the same steps as a card until they are done (*1 of 3*):
+On the first start, PlayGuard asks for its look (*Horizon*, *Boréale* or *Mosaic*: change it any time in *Preferences › Appearance*), then the *First steps* guide comes up (later: *Help and about › Help & diagnostics › First steps*). *Today* shows the same steps as a card until they are done (*1 of 3*):
 
 1. **The PIN.** The console's own PIN, asked by the HOME menu to start a game past the limit or to change the settings. Avoid 0000, 1234 or 2580: PlayGuard flags a PIN anyone would try first.
 2. **A daily limit.** The same every day, or one for weekdays and one for the weekend. Change any single day later on *Play timer*.
@@ -35,7 +35,7 @@ On the first start, PlayGuard asks for its look (*Horizon*, *Boréale* or *Mosai
 
 ## 4. Unlink the companion app
 
-Still linked to Nintendo's *Parental Controls* phone app, the companion app (or a second-hand console linked to someone else's)? *Security › Unlink the companion app*. Otherwise the companion app's next sync overwrites what you set in PlayGuard. It works offline.
+Still linked to Nintendo's *Parental Controls* phone app, the companion app (or a second-hand console linked to someone else's)? *Protection › Unlink the companion app*. Otherwise the companion app's next sync overwrites what you set in PlayGuard. It works offline.
 
 ## 5. Set the network clock
 
@@ -49,7 +49,7 @@ A console without Internet: when no server answers, PlayGuard offers to set the 
 
 ## 7. Protect PlayGuard itself
 
-*Security › Protect PlayGuard with the PIN*:
+*Protection › Protect PlayGuard with the PIN*:
 
 - **Before a change** (the default) — anyone can look, only the parent changes something;
 - **To open PlayGuard** — a lock screen at start;
@@ -72,14 +72,14 @@ A console without Internet: when no server answers, PlayGuard offers to set the 
 | Change one day's limit | *Play timer › Per-day limits*: Ⓐ on the day, ↑/↓, then **+** to save. |
 | Switch between term time and holidays | *Play timer › Per-day limits › Profiles*. |
 | See who played what | *Activity*: per game, per account, today, 7 days, all time; export. |
-| Block every game for now | *Security › Block all games*. Turned off, the previous limits come back. |
+| Block every game for now | *Protection › Block all games*. Turned off, the previous limits come back. |
 | Ask for a break after a stretch of play | *Play timer › Eye-care pauses* ([eye-care pauses](features.md#eye-care-pauses)). |
 | Cap the whole week | *Play timer › Weekly limit ›* ([details](features.md#weekly-limit)). |
 | Set a bedtime, or one per day | *Play timer › Bedtime* (*By day* for weekdays, the weekend or one day). |
-| Protect a homebrew on the HOME menu | *Security › Forwarders ›* ([details](features.md#forwarders)). |
-| Look at the journal | *About › Help & diagnostics › Logs and reports › Open the app's journal* (the level recorded is set below it). |
-| Undo a change | **ZR** *Undo* right after it, or *History › Changes made with PlayGuard* any time. |
-| Keep a copy of the settings | *History › Back up the settings* (never the PIN). |
+| Protect a homebrew on the HOME menu | *Protection › Forwarders ›* ([details](features.md#forwarders)). |
+| Look at the journal | *Help and about › Help & diagnostics › Logs and reports › Open the app's journal* (the level recorded is set below it). |
+| Undo a change | **ZR** *Undo* right after it, or *Backups › Changes made with PlayGuard* any time. |
+| Keep a copy of the settings | *Backups › Back up the settings* (never the PIN). |
 | Know what needs you | The bell (Ⓨ): what to do in amber, what to know with an "i". |
 
 ## Next

@@ -278,7 +278,7 @@ std::string save_snapshot(std::string* error)
     const std::string path = backup::save(s, error);
     if (path.empty()) aurore::Logger::error("backup: not saved: {}", *error);
     else aurore::Logger::info("backup: saved to {}", path);
-    // History › Backups kept: the oldest beyond that number go (never the new one).
+    // Backups › Backups kept: the oldest beyond that number go (never the new one).
     if (!path.empty()) {
         aurore::Logger::debug("backup: keeping the last {}", config::get().backup_keep);
         backup::prune((size_t)config::get().backup_keep, path);

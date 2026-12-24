@@ -46,7 +46,7 @@ void sync_now();
 // at the next second rather than at the next poll.
 void changed();
 
-// Boréale › Components, before the agent is stopped: PlayGuard ends its
+// Connections › Components, before the agent is stopped: PlayGuard ends its
 // session, the agent says "offline"; `then` once it did, or after 2 s, without
 // waiting on the UI thread. reload() afterwards takes the link up again: the
 // agent's session, or PlayGuard's own link when the agent is gone.
@@ -69,6 +69,8 @@ struct Status
     uint64_t    agent_quiet_ms = 0;      // since the agent's link last ran a turn (its status says)
 };
 Status status();
+// The same in a word: "Online", "Offline", "Off", and that the agent holds it.
+std::string state_text();
 // The id this system goes by on the broker (topics, Home Assistant's device):
 // the agent's while it holds the link. "" when there is none yet.
 std::string device_id();

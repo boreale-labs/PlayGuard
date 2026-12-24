@@ -16,7 +16,7 @@ game's screen from it and the PDF export, which must be there.
 
 The "gate" scenario starts on a firmware newer than the checked one, with a
 simulated release that supports it: the firmware screen, read-only mode,
-seven presses of Y on About › Version for the developer mode, its report, a play-timer
+seven presses of Y on Help and about › Version for the developer mode, its report, a play-timer
 block reference, deleting the log files and clearing the cache (what goes and
 what stays checked on disk), the firmware screen again and the hand-over of
 the update to sphaira (simulated hbloader).
@@ -30,7 +30,7 @@ way, the list must be kept (opened again at once) and X fetch it again.
 The "update" scenario starts with Check for updates every day on and a
 simulated release 1.1.0 (PLAYGUARD_SIM_LATEST, its notes and playguard.nro
 in PLAYGUARD_SIM_DEV_BUILDS): its screen must come up at start-up; Later ›
-1 week must postpone it; About › Check for updates must show it again;
+1 week must postpone it; Help and about › Check for updates must show it again;
 Update must ask how to update (none chosen yet), then, in PlayGuard, put
 the release in place of the simulated playguard.nro and hand it to hbloader.
 
@@ -80,13 +80,13 @@ Play timer in the states "alarm" and "outside" set up, together: the time
 over the limit (a warning only) and the changes made outside PlayGuard. The
 "cadranunlocked" one shows them while parental controls are temporarily
 unlocked: "Turn back on" first on Today, the header's pill saying so. The
-"hiddentabs" one starts with Activity, History and Boréale hidden (Start on:
-History, so Today opens): the sidebar without them and without the separator
-of Console's group left empty, the arrows skipping them, then Preferences ›
-Sidebar. The
+"hiddentabs" one starts on the settings of before the seven sections, with
+Activity, History and Boréale hidden (Start on: History, so Today opens):
+Connections and Backups are hidden for them, the arrows skip them, then
+Preferences › Sidebar. The
 "help" one opens the help of a setting on Play timer: the "?" after its
 name, the popup from ZL and from a touch on the mark (the line not pressed),
-closed by OK, B and ZL; then Security › Block all games: cancelled, confirmed,
+closed by OK, B and ZL; then Protection › Block all games: cancelled, confirmed,
 and the Play timer's days leading back to it. The
 "mosaic" one wears the Mosaic appearance: the main screen in tiles, the keys
 and a touch opening tabs on screens of their own and B coming back to the
@@ -94,13 +94,13 @@ tile left, no Sidebar in Preferences (the tiles have none), then Boréale chosen
 again: the sidebar, on the line it was chosen from. The
 "horizon" one wears the Horizon appearance: Today on the shore, an amount of
 extra time previewed on its line, the places beside it with L and R, B coming
-back to Today, every tab in the sheet of +, one hidden in the sidebar
-included, then Boréale chosen again: the sidebar, without it. The
+back to Today, the seven sections in the sheet of +, B coming back to the line
+left, then Boréale chosen again: the sidebar. The
 "firstlook" one is a new install, nothing chosen and no PIN: the look asked
 first, then the first steps, then the three looks changed for one another in
 Preferences, each with its palette. The "upgrade140" one starts on the
 config.json PlayGuard 1.4.0 wrote (tests/config/): what's new, the look
-offered, Horizon taken; then the same file again, the look kept, and not
+offered, Horizon taken, where the settings went; then the same file again, the look kept, and not
 asked at the start after. The
 "cadranlarge" one shows Today, the Play timer, Activity, Console,
 Preferences, About, Help and the child screen with Preferences › Text size ›
@@ -112,7 +112,7 @@ The "bedtime" scenario starts at 20:00 with 90 minutes left
 before the time is up, so the child screen's ring counts down the hour to
 the bedtime ("until bedtime"), not the time left.
 
-The "forwarders" scenario opens Console › Forwarders: the forwarder another
+The "forwarders" scenario opens Protection › Forwarders: the forwarder another
 app made (its details), PlayGuard itself put on the HOME menu in one press,
 a homebrew of the simulated /switch folder picked from the list and protected
 with the PIN, then both deleted; forwarders.json and the change history must
@@ -225,13 +225,13 @@ Console › Remote access, and close its session at exit.
 
 The "agent-update" and "agent-rollback" scenarios start with an old agent
 on the simulated SD card (it speaks another protocol) and a new one carried
-by PlayGuard: from Boréale › Components, accepted, the
+by PlayGuard: from Connections › Components, accepted, the
 new agent must be in place and answering ("agent-update"), or, when the new
 one never answers, the old one back after 10 s and running again
 ("agent-rollback"), each in the history.
 
 The "modules" scenario carries a made-up recovery module
-(PLAYGUARD_SIM_BUNDLED): from Boréale › Components, it must be installed on
+(PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
 the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt),
 wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
@@ -417,7 +417,7 @@ if GATE:
     os.makedirs(os.path.dirname(sphaira), exist_ok=True)
     open(sphaira, "w").write("NRO0")
 if DEVBUILD:
-    # About › Developer › Install another build, against a simulated GitHub: the
+    # Help and about › Developer › Install another build, against a simulated GitHub: the
     # releases (one a pre-release), then (once signed in, simulated device flow) two commits
     # of main and an open pull request whose artifact is a local zip holding
     # playguard.nro.
@@ -859,7 +859,7 @@ if CADRANUNLOCKED:
     json.dump({"schema": 1, "pin_lock": "open", "theme": "light"}, open(config_file, "w"))
 if CADRAN or OUTSIDE:
     # The PIN entered (cadran: on the way back from the child screen;
-    # outside: the weak PIN ignored) pauses parental controls (Security ›
+    # outside: the weak PIN ignored) pauses parental controls (Protection ›
     # Pause parental controls while I'm in PlayGuard, on by default, kept on here): the rest
     # of the file as an earlier run left it.
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
@@ -1308,7 +1308,7 @@ if ROLLBACK:
         print("SMOKE FAILED:", refused)
         print(text[-3000:])
         sys.exit(1)
-# Today's "Settings have moved" card is for a config.json from before the
+# The "Your settings have moved" screen is for a config.json from before the
 # key: the scenarios that seed one tell it already seen (their screenshots
 # stay as they were), "moved" seeds one that did not, and a language to read it in.
 if MOVED:
@@ -1318,7 +1318,7 @@ elif os.path.exists(config_file):
     try:
         seeded = json.load(open(config_file))
         if isinstance(seeded, dict) and "screens_seen" not in seeded and not UPGRADE140:
-            seeded["screens_seen"] = 99   # whatever the layout: no "Settings have moved" card
+            seeded["screens_seen"] = 99   # whatever the layout: no "settings have moved" screen
             json.dump(seeded, open(config_file, "w"))
     except ValueError:
         pass   # a damaged file on purpose: left as it is
@@ -1758,12 +1758,14 @@ if not LOADING and not LOCK and not STARTCHILD:
     if not m or int(m.group(1)) < intro:
         fail("the first screen came before the end of the intro: " + (ready[0].strip() if ready else "no line"))
 
-tabs = ["dashboard", "play_timer", "activity", "restrictions", "security", "history", "console", "boreale", "preferences", "about"]
+tabs = ["dashboard", "activity", "play_timer", "protection", "console", "connections", "backups", "preferences", "about"]
 
 
 def steps(a, b):
-    """Sidebar presses from tab `a` down to tab `b` (negative: up)."""
-    return tabs.index(b) - tabs.index(a)
+    """Sidebar presses from tab `a` down to tab `b`, which is under it."""
+    n = tabs.index(b) - tabs.index(a)
+    assert n >= 0, f"{b} is above {a}"
+    return n
 
 
 FREEZE_LIMIT_MS = 250   # the kit's watch (perf::start_watch default), told in the line itself
@@ -1879,7 +1881,7 @@ if GATE:
     key("Down")                # Continue in read-only mode
     key("Return")
     shot("02_read_only")       # title "PlayGuard" and the read-only icon
-    key("Down")                # Play timer: the read-only note, no limit editors
+    key("Down", steps("dashboard", "play_timer"))   # the read-only note, no limit editors
     key("Right")
     shot("03_play_timer_read_only")
     key("Left")
@@ -2141,7 +2143,7 @@ if UPDATE:
     # The simulated console date is 2026-10-08.
     if cfg.get("update_snooze_version") != "1.1.0" or cfg.get("update_snooze_until") != "2026-10-15":
         fail("Later › 1 week was not saved: " + repr({k: v for k, v in cfg.items() if k.startswith("update")}))
-    # About › Check for updates shows it again, postponed or not.
+    # Help and about › Check for updates shows it again, postponed or not.
     key("Down", steps("dashboard", "about"))
     key("Right")
     key("Down")                # Check for updates
@@ -2171,7 +2173,7 @@ if UPDATE:
     finish()
 if ERRORS:
     shot("01_limit_reached")   # Today: today's limit reached
-    key("Down")                # Play timer: the state line says the limit is reached
+    key("Down", 2)             # Play timer: the state line says the limit is reached
     key("Right")               # the line marked to do (Network clock)
     go_to("Per-day limits", "Up")
     key("Return")              # their own screen, on the week
@@ -2424,9 +2426,9 @@ if SYNC:
     wait_for("the discovery again", lambda: len(discoveries()) > before)
 
     shot("01_overview")        # Today after the remote change (1 h 30 every day)
-    key("Down", steps("dashboard", "boreale"))
-    key("Right")               # Remote access, the Boréale tab's first line
-    shot("02_boreale_tab")
+    key("Down", steps("dashboard", "connections"))
+    key("Right")               # Remote access, the first line of Connections
+    shot("02_connections")
     key("Return")
     shot("03_remote_access")   # the link online
     # The broker's settings are boreale-kit's screen (link.conf): the same host and port
@@ -2544,9 +2546,9 @@ def wait_log(what, text, timeout=30):
 
 
 def open_component(title):
-    """From the first tab: Boréale › Components › `title`."""
-    key("Down", steps("dashboard", "boreale"))
-    key("Right")               # Remote access, the Boréale tab's first line
+    """From the first tab: Connections › Components › `title`."""
+    key("Down", steps("dashboard", "connections"))
+    key("Right")               # Remote access, the first line of Connections
     go_to("Components")
     shot("01_boreale")         # one line, what the components need under it
     key("Return")
@@ -2600,8 +2602,8 @@ if AGENT:
         fail("the agent's events were not taken: " + agent_events)
 
     shot("01_overview")        # Today after the order (1 h 30 every day)
-    key("Down", steps("dashboard", "boreale"))
-    key("Right")               # Remote access, the Boréale tab's first line
+    key("Down", steps("dashboard", "connections"))
+    key("Right")               # Remote access, the first line of Connections
     key("Return")
     shot("02_remote_access")   # online, through the agent
     # Quit the way a user does (B twice on the sidebar): the session must end.
@@ -2699,10 +2701,10 @@ if FORWARDERS:
         except (OSError, ValueError):
             return []
     self_id = "050537e2542e2000"   # forwarder_id() of sdmc:/switch/playguard/playguard.nro
-    key("Down", steps("dashboard", "security"))
+    key("Down", steps("dashboard", "protection"))
     key("Right")
-    go_to("Forwarders", most=40)   # Security › Forwarders, after the homebrew menu's lock
-    shot("00_security")
+    go_to("Forwarders", most=40)   # Protection › Forwarders, after the homebrew menu's lock
+    shot("00_protection")
     key("Return")
     shot("01_forwarders")      # Save Keeper (another app's), PlayGuard to add, no signature patches
     key("Return")              # Save Keeper: Details or Delete
@@ -2859,9 +2861,9 @@ if HBMENU:
         fail("the gate's log was not taken: " + repr(refused))
     if len(recorded("hbmenu_lock_removed")) != 1 or os.path.exists(hbmenu_state):
         fail("the lock taken away outside PlayGuard was not told")
-    key("Down", steps("dashboard", "security"))
+    key("Down", steps("dashboard", "protection"))
     key("Right")
-    go_to("Forwarders", most=40)   # Security › Forwarders, after the homebrew menu's lock
+    go_to("Forwarders", most=40)   # Protection › Forwarders, after the homebrew menu's lock
     key("Return")
     key("Down", 4)             # PlayGuard's line, Another homebrew, Install them all again, Lock the homebrew menu
     key("Return")
@@ -2990,9 +2992,9 @@ if HOMEBREW:
             return open(os.path.join(data_dir, name)).read()
         except OSError:
             return ""
-    key("Down", steps("dashboard", "security"))
+    key("Down", steps("dashboard", "protection"))
     key("Right")
-    go_to("Forwarders", most=40)   # Security › Forwarders, after the homebrew menu's lock
+    go_to("Forwarders", most=40)   # Protection › Forwarders, after the homebrew menu's lock
     key("Return")
     shot("01_in_use")          # the card, the groups, the badges, sphaira paused
     key("Down")                # sphaira
@@ -3184,17 +3186,20 @@ if LIBRARY:
     on_row("Game 050")
     finish()
 if MOVED:
-    shot("01_moved")           # the teal card above the ring: the four settings, where they are now
-    key("Right")               # out of the sidebar, onto the card, the first line to focus
+    wait_until("where the settings went", lambda: logged("step 1 of 1: moved"))
+    time.sleep(1)              # the screen's own entrance over
+    shot("01_moved")           # the sections, and the settings that are in each now
+    key("Down")                # Continue
     shot("01b_moved_focused")
-    key("Return")              # Ⓐ on the card: dismissed for good
+    key("Return")              # told for good
+    time.sleep(1)
     shot("02_dismissed")
     try:
         seen = json.load(open(config_file)).get("screens_seen")
     except (OSError, ValueError) as e:
         fail(f"no config.json written: {e}")
     if seen != 2:              # config::SCREENS_LAYOUT
-        fail(f"screens_seen is {seen!r} after the card was dismissed, not 2")
+        fail(f"screens_seen is {seen!r} after the screen was read, not 2")
     finish()
 if OUTSIDE:
     def log_text():
@@ -3280,14 +3285,14 @@ if CADRAN:
         shot(f"{i:02d}_{tab}_end")
         key("Left")            # back to the sidebar
 
-    # Boréale tab › the Boréale homebrews, listed: PlayGuard, then the made-up Lantern.
-    key("Up", steps("boreale", "about"))   # the sidebar, from About up to Boréale
+    # Connections › the Boréale homebrews, listed: PlayGuard, then the made-up Lantern.
+    key("Up", steps("connections", "about"))   # the sidebar, from About up to Connections
     key("Right")               # its first line, Remote access
-    key("Down", 2)             # past Components: Lantern
+    go_to("Lantern")           # past the server and the components
     time.sleep(0.6)
     shot("10_homebrews")
     key("Left")                # the sidebar
-    key("Down", steps("boreale", "about"))  # back on About, as the lines below expect
+    key("Down", steps("connections", "about"))  # back on About, as the lines below expect
 
     # The child screen, then back to the parent's with the PIN (the simulated
     # PIN screen accepts at once), which pauses parental controls while
@@ -3330,8 +3335,12 @@ if CADRAN:
     # A restriction level from its tile: the confirmation, cancelled. B to
     # the sidebar: saved with no dialog, the focus stays where Save was.
     key("Escape")
-    key("Down", steps("play_timer", "restrictions"))
-    key("Right")               # Young child, the first tile
+    key("Down", steps("play_timer", "protection"))
+    key("Right")               # PIN, to do
+    key("Left")                # Age restrictions, the first tile
+    key("Return")
+    time.sleep(1)              # the screen's own entrance over
+    shot("16_restrictions")    # Young child, the first tile
     key("Right", 2)            # Teen
     key("Return")
     shot("16_level_confirm")
@@ -3343,8 +3352,9 @@ if CADRAN:
     key("Escape")
 
     # Preferences › Text size: its three choices.
-    key("Left", 5)
-    key("Down", steps("restrictions", "preferences"))
+    key("Escape")              # Protection
+    key("Left", 3)
+    key("Down", steps("protection", "preferences"))
     key("Right")               # Appearance, the first line
     shot("17_preferences")
     open_prefs("Language and calendar")
@@ -3364,8 +3374,8 @@ if CADRAN:
     key("Return")
     go_to("Start on")
     key("Return")
-    key("Down")                # PIN, under Today
-    key("Right", 2)            # Preferences
+    key("Down")                # Console, under Today
+    key("Right", 2)            # Backups
     shot("17_start_on")
     key("Escape", 2)
     open_prefs("Controllers and sleep")
@@ -3375,7 +3385,7 @@ if CADRAN:
     shot("17g_notifications")
     key("Escape")
     key("Left")                # the sidebar
-    # About › Help › Logs and reports: the level recorded, then this run's
+    # Help and about › Help › Logs and reports: the level recorded, then this run's
     # journal as a terminal (its lines are the clock's, so it is not a
     # reference).
     key("Down", steps("preferences", "about"))
@@ -3418,7 +3428,7 @@ if CADRAN:
 
     # Activity: a game's own screen from its card.
     key("Left")
-    key("Down", steps("play_timer", "activity"))
+    key("Up", steps("activity", "play_timer"))
     key("Right")               # Every account, the first chip
     key("Down")                # the first game's card
     key("Return")
@@ -3532,29 +3542,30 @@ if CADRANUNLOCKED:
     finish()
 if HIDDENTABS:
     shot("01_today")
-    visible = ["dashboard", "play_timer", "restrictions", "security", "console", "preferences", "about"]
-    key("Down")                # Play timer
-    key("Down")                # Restrictions: Activity is skipped
+    key("Down", 2)             # Play timer, Protection: Activity is skipped
     key("Right")
-    shot("02_restrictions")
-    key("Left")
-    key("Down", 3)             # Security, Console, Preferences
+    shot("02_protection")
+    key("Left", 2)             # from PIN (to do) by Age restrictions
+    key("Down", 2)             # Console, Preferences
     key("Right")
     shot("03_preferences")
     open_prefs("Sidebar")
-    go_to("History")
+    go_to("Backups")
     shot("04_tabs_section")
-    key("Return")              # History shown again: it joins the sidebar at once
-    shot("05_history_shown")
-    go_to("Console")           # hidden, and its group's separator with it (Boréale is hidden too)
+    key("Return")              # Backups shown again: it joins the sidebar at once
+    shot("05_backups_shown")
+    go_to("Console", "Up")
     key("Return")
     shot("06_console_hidden")
     def check_sidebar_log():
         sessions = glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt"))
         log = open(max(sessions), errors="replace").read() if sessions else ""
-        for needle in ("sidebar tab 'history' shown", "sidebar tab 'console' hidden"):
+        for needle in ("sidebar tab 'backups' shown", "sidebar tab 'console' hidden"):
             if needle not in log:
                 fail(f"the journal has no line for: {needle}")
+        kept = json.load(open(config_file))
+        if kept.get("hidden_tabs") != ["activity", "console", "connections"] or kept.get("start_tab") != "backups":
+            fail("the tabs of before were not taken over: " + repr({k: kept.get(k) for k in ("hidden_tabs", "start_tab")}))
     finish(check_sidebar_log)
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))
@@ -3563,16 +3574,16 @@ if MOSAIC:
     shot("02_today")           # on Extra time, as its button says
     key("Escape")
     key("Left")                # Activity
-    key("Down")                # Restrictions, under it
+    key("Down")                # Protection, under it
     key("Up")                  # and back to Activity
     key("Return")
     shot("03_activity")        # on a screen of its own
     key("Escape")
     shot("04_back")            # on the tile left
-    key("Down", 4)             # Restrictions, Console, a shortcut, and no further
+    key("Down", 4)             # Protection, Console, a shortcut, and no further
     shot("05_shortcuts")
-    tap(180, 400)              # a touch: Restrictions
-    shot("06_restrictions")
+    tap(180, 400)              # a touch: Protection
+    shot("06_protection")
     key("Escape")
     tap(950, 520)              # Preferences
     time.sleep(1)
@@ -3584,7 +3595,7 @@ if MOSAIC:
     key("Return")
     time.sleep(1)              # every screen made again
     shot("08_sidebar")
-    for needle in ("tile 'activity' opened", "tile 'dashboard' opened", "tile 'restrictions' opened"):
+    for needle in ("tile 'activity' opened", "tile 'dashboard' opened", "tile 'protection' opened"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
     finish()
@@ -3629,9 +3640,15 @@ if HORIZON:
     key("Escape")              # B: Today
     shot("14_back")
     time.sleep(2)           # "Per-day limits applied." still fading on a slow machine
-    key("p")                # every tab in a sheet
-    shot("15_all_tabs")
-    key("Down", 8)             # Preferences
+    key("p")                # the seven sections in a sheet
+    shot("15_settings")
+    key("Down")                # Protection
+    key("Return")
+    time.sleep(1)
+    shot("15b_protection")
+    key("Escape")              # B: the sheet again, on Protection
+    shot("15c_settings_back")
+    key("Down", 4)             # Preferences
     key("Return")
     time.sleep(1)
     shot("16_preferences")     # no Sidebar: the shore has none
@@ -3647,10 +3664,10 @@ if HORIZON:
     chosen = json.load(open(config_file)).get("theme_file") or ""
     if not chosen.startswith("builtin:"):
         fail(f"the palette under Default is {chosen!r}, not one of Aurore's")
-    key("Escape", 2)
+    key("Escape", 3)           # Preferences, the sheet, the shore
     shot("17b_palette")        # its colours, the same shore
     key("p")
-    key("Down", 8)
+    key("Down", 5)
     key("Return")
     time.sleep(1)
     open_prefs("Appearance")
@@ -3660,7 +3677,7 @@ if HORIZON:
     key("Return")
     time.sleep(1)              # every screen made again
     shot("18_sidebar")
-    for needle in ("horizon: 3 places, 'today' first", "all the tabs: 10 in the sheet", "place 'activity'", "place 'play_timer'", "-> [210 120 120 120 120 120 180]", "week: written"):
+    for needle in ("horizon: 3 places, 'today' first", "settings: the sections in the sheet", "place 'activity'", "place 'play_timer'", "-> [210 120 120 120 120 120 180]", "week: written"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
     finish()
@@ -3668,16 +3685,16 @@ if CADRANLARGE:
     # Larger text: Today still on one screen, the other tabs' tops laid out
     # again, the child screen at its own sizes.
     shot("01_today")
-    key("Down")                # Play timer
-    key("Right")
-    shot("02_play_timer")
-    key("Left")
     key("Down")                # Activity
     key("Right")
     shot("03_activity")
     key("Left")
+    key("Down")                # Play timer
+    key("Right")
+    shot("02_play_timer")
+    key("Left")
     # The list screens' tiles, cards and notes, and a screen of its own.
-    key("Down", steps("activity", "console"))
+    key("Down", steps("play_timer", "console"))
     key("Right")
     shot("05_console")
     key("Left")
@@ -3753,7 +3770,7 @@ if FIRSTLOOK:
     wear("07_mosaic_again", -1, "mosaique", LANDSCAPE)
     finish()
 if UPGRADE140:
-    wait_until("what's new", lambda: logged("path step 1 of 2: what's new"))
+    wait_until("what's new", lambda: logged("path step 1 of 3: what's new"))
     time.sleep(1)
     shot("01_whats_new")
     if look_saved()[0] is not None:
@@ -3763,7 +3780,11 @@ if UPGRADE140:
     time.sleep(1)
     shot("02_looks")
     key("Return")              # Horizon
-    wait_until("the path over", lambda: logged("path done, 2 step(s)"))
+    wait_until("where the settings went", lambda: logged("path step 3 of 3: moved"))
+    time.sleep(1.5)
+    shot("02b_moved")
+    key("Escape")              # B goes on too
+    wait_until("the path over", lambda: logged("path done, 3 step(s)"))
     time.sleep(1.5)
     shot("03_horizon")
     if look_saved()[:2] != ("horizon", ""):
@@ -3792,11 +3813,12 @@ if UPGRADE140:
             newest = max(glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt")))
             return open(newest, encoding="utf-8", errors="replace").read()
         shutil.copy(CONFIG_140, config_file)
-        text = start("04_kept", ["Escape", "Escape"])
+        text = start("04_kept", ["Escape", "Escape", "Escape"])
         if "looks offered" not in text or look_saved() != (None, "", "done"):
             fail(f"the look of 1.4.0 was not kept as it was: {look_saved()}")
-        if "looks offered" in start("05_not_asked", []):
-            fail("the look was asked twice")
+        text = start("05_not_asked", [])
+        if "looks offered" in text or "path step" in text:
+            fail("the look was asked twice, or the settings said to have moved twice")
     finish(next_starts)
 if HELP:
     MARK = (373, 496)
@@ -3827,12 +3849,12 @@ if HELP:
     key("Return")              # OK
     shot("05_back")            # the line kept the focus
 
-    # Security's "Block all games": its switch only moves once the change is
+    # Protection's "Block all games": its switch only moves once the change is
     # confirmed and made; then the Play timer says so, its days leading here.
     def lock_kept():
         return json.load(open(os.path.join(nand_dir, "state.json"))).get("console_lock")
     key("Left")
-    key("Down", steps("play_timer", "security"))
+    key("Down", steps("play_timer", "protection"))
     key("Right")
     go_to("Block all games")
     zl()
@@ -3850,12 +3872,12 @@ if HELP:
     time.sleep(4.5)            # the toast gone
     shot("07_blocked")
     key("Left")
-    key("Up", steps("play_timer", "security"))
+    key("Up", steps("play_timer", "protection"))
     key("Right")
     go_to("Per-day limits", "Up")
     shot("08_timer_blocked")
-    key("Return")              # to Security, on the switch
-    wait_until("Security on the switch", lambda: focused() == "Block all games")
+    key("Return")              # to Protection, on the switch
+    wait_until("Protection on the switch", lambda: focused() == "Block all games")
     finish()
 if BREAKS:
     rules_file = os.path.join(nand_dir, "rules.json")
@@ -3922,7 +3944,7 @@ if ALARM:
         fail("the console was not locked again after the alarm was turned on")
     time.sleep(4.5)            # the toast gone
     shot("01_overview_over")   # Today: the time over the limit, not a time left
-    key("Down")                # Play timer: the state line and the banner say so; its pill, not Today's
+    key("Down", 2)             # Play timer: the state line and the banner say so; its pill, not Today's
     shot("02_play_timer_over")
     key("Right")
     go_to("Advanced")
@@ -4007,7 +4029,7 @@ if SYSNOTES:
     key("Return")
     wait_logged("release notes: syspatch opened", "sys-patch notes")
     shot("05_syspatch")        # 1.6.3.0, newer than the installed 1.6.2.3
-    # PlayGuard's own, from About › Version (its first line): the closest
+    # PlayGuard's own, from Help and about › Version (its first line): the closest
     # newer one first.
     key("Escape")
     key("Down")                # off the tiles' row
@@ -4139,7 +4161,7 @@ if ACTIVITY_IMPORT:
         fail("the play log read again changed the archive: " + repr(journal_rows()))
     finish()
 if FULL_BACKUP:
-    # History › Full backup: everything saved in one file, read here as any zip; then three files made
+    # Backups › Full backup: everything saved in one file, read here as any zip; then three files made
     # from it: a damaged one and one of a newer version, both refused, and another console's, restored
     # (its accounts, what it changes, the parts), the state before kept and nothing secret in any file.
     time.sleep(3)
@@ -4155,7 +4177,7 @@ if FULL_BACKUP:
                 z.writestr(n, d)
     def packs(prefix):
         return sorted(n for n in os.listdir(full_dir) if n.startswith(prefix)) if os.path.isdir(full_dir) else []
-    key("Down", steps("dashboard", "history"))
+    key("Down", steps("dashboard", "backups"))
     key("Right")
     go_to("Restore from a file…")
     shot("01_history")
@@ -4274,13 +4296,13 @@ if FULL_BACKUP:
     # Seen in Activity: the total with the other console's part.
     key("Escape")
     key("Left")
-    key("Up", steps("activity", "history"))
+    key("Up", steps("activity", "backups"))
     key("Right")
     time.sleep(1)
     shot("14_activity")
     finish()
 if SERVER_BACKUP:
-    # History › On your own server: found, signed in to twice (the first access is without the right to
+    # Connections › Lantern server: found, signed in to twice (the first access is without the right to
     # app backups), the phrase written down and checked, a backup sent, restored, then everything stopped.
     time.sleep(3)
     def openssl(*args, data):
@@ -4299,7 +4321,7 @@ if SERVER_BACKUP:
         return [text[i:i + 4] for i in range(0, 56, 4)]
     def kept():
         return sorted(n for n in os.listdir(shelf_dir) if n.endswith(".bak")) if os.path.isdir(shelf_dir) else []
-    key("Down", steps("dashboard", "history"))
+    key("Down", steps("dashboard", "connections"))
     key("Right")
     go_to("Lantern server")
     shot("01_history")
@@ -4466,7 +4488,7 @@ if SERVER_MESSAGES:
         """What the server keeps: its accesses, what was read, answered and said seen."""
         with open(os.path.join(shelf_dir, "state.json"), encoding="utf-8") as f:
             return json.load(f)
-    key("Down", steps("dashboard", "history"))
+    key("Down", steps("dashboard", "connections"))
     key("Right")
     go_to("Lantern server")
     key("Return")
@@ -4547,7 +4569,7 @@ if SERVER_MESSAGES:
     time.sleep(1)
     key("Escape")
     time.sleep(1)
-    shot("11_history_read")
+    shot("11_connections_read")
 
     def next_starts():
         """What the next starts show, everything unread again: the banner over Today, the poster, the banner over
@@ -4588,14 +4610,14 @@ if SERVER_MESSAGES:
               then=after("24c_focus", "Up"))
         start("24d_banner_shore", {"look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, then=after("24e_focus", "Up"))
         start("24f_image_shore", {"look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, read=["m_49", "m_48"])
-        start("25_pin", {"pin_lock": "open", "start_tab": "restrictions"}, most="poster",
-              then=lambda: (time.sleep(7), after("26_restrictions")()), PLAYGUARD_SIM_PIN_MS="8000")
+        start("25_pin", {"pin_lock": "open", "start_tab": "protection"}, most="poster",
+              then=lambda: (time.sleep(7), after("26_protection")()), PLAYGUARD_SIM_PIN_MS="8000")
         if [m for s in json.load(open(settings_file, encoding="utf-8"))["servers"].values() for m in s["told"]]:
-            fail("a message came over the PIN or the restrictions")
+            fail("a message came over the PIN or Protection")
         start("27_child", {"pin_lock": "open", "start_child": True}, most="poster")
         if [m for s in json.load(open(settings_file, encoding="utf-8"))["servers"].values() for m in s["told"]]:
             fail("a message came over the child screen")
-        start("28_no_messages", {"start_tab": "history"}, mode="open", then=after("29_no_row", "Right", *["Down"] * 12))
+        start("28_no_messages", {"start_tab": "connections"}, mode="open", then=after("29_no_row", "Right", *["Down"] * 12))
     finish(next_starts)
 if SERVER_SHARING:
     # What a server asks of the console: asked once after the sign-in, nothing sent before; all of it accepted,
@@ -4630,7 +4652,7 @@ if SERVER_SHARING:
         kept = wait_told("the document after the yes", lambda t: "document" in t)
         shot(accepted)
         return kept
-    key("Down", steps("dashboard", "history"))
+    key("Down", steps("dashboard", "connections"))
     key("Right")
     go_to("Lantern server")
     kept = connect("01_question", "02_accepted")
@@ -4972,7 +4994,7 @@ if GAME_COVERS:
         fail(f"the game kept its picture: {chosen()}, copies {copies()}")
     finish()
 if ATLAS_COVERS:
-    # Security › Forwarders › Star Atlas › Change the icon: the covers asked for, one chosen, then used
+    # Protection › Forwarders › Star Atlas › Change the icon: the covers asked for, one chosen, then used
     # again with nothing left in the cache nor to be had.
     time.sleep(3)
     made_file = os.path.join(nand_dir, "forwarders.json")
@@ -4990,7 +5012,7 @@ if ATLAS_COVERS:
     time.sleep(1)
     shot("01_activity")        # the games with their own icons, whatever the setting of before said
     key("Escape")
-    key("Down", steps("activity", "security"))
+    key("Down", steps("activity", "protection"))
     key("Right")
     go_to("Forwarders", most=40)
     key("Return")
@@ -5362,9 +5384,9 @@ if not GAMES:
         fail("the advanced actions switch was not saved off")
     key("Escape")              # back to the Play timer tab
 
-    # Settings backup (History): save one, open the list and the restore summary (cancelled).
+    # Settings backup (Backups): save one, open the list and the restore summary (cancelled).
     key("Left")                # back to the sidebar
-    key("Down", steps("play_timer", "history"))
+    key("Down", steps("play_timer", "backups"))
     key("Right")               # Changes made with PlayGuard, under the tiles
     go_to("Back up the settings")
     backups = os.path.join(nand_dir, "backups")

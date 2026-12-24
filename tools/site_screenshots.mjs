@@ -44,8 +44,8 @@ const RUNS = [
   // The tab, then its first game card (under the accounts' chips), its own
   // screen: the documentation's "A game".
   { tab: 'activity', screens: [['activity', 'ArrowRight'], ['activity_game', 'ArrowDown', 'Enter']] },
-  { tab: 'restrictions', screens: [['restrictions', 'ArrowRight']] },
-  { tab: 'security', screens: [['security', 'ArrowRight']] },
+  // Protection, then its first tile, left of PIN (to do): the age restrictions, a screen of their own.
+  { tab: 'protection', screens: [['protection', 'ArrowRight'], ['restrictions', 'ArrowLeft', 'Enter']] },
   { tab: 'console', screens: [['console', 'ArrowRight']] },
   { tab: 'preferences', screens: [['preferences', 'ArrowRight']] },
   // The tour's "new" scene (branding/tour.html), not in the documentation: the Weekly

@@ -63,7 +63,7 @@ void delete_all(const std::string& source, std::function<void()> after)
         // Second, separate confirmation with a different button: this cannot be undone.
         aurore::sync([source, after]() {
             ui::confirm_danger("playguard/security/delete_body2"_i18n, "playguard/security/delete_confirm2"_i18n, [source, after]() {
-                // A backup first, so the settings can come back (History › Restore a backup).
+                // A backup first, so the settings can come back (Backups › Restore a backup).
                 backup_flow::backup_then([source, after]() {
                     Result rc = pctl_delete_parental_controls();
                     record("delete", rc, source);

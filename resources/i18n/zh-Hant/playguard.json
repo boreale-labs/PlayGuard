@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "今天",
-        "play_timer": "遊玩時間限制",
         "activity": "活動紀錄",
-        "restrictions": "限制",
-        "clock": "網路時鐘",
-        "security": "安全",
-        "history": "紀錄",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "遊玩時間限制",
+        "protection": "保護",
         "console": "主機",
+        "connections": "連線",
+        "backups": "備份",
         "preferences": "偏好設定",
-        "about": "關於"
+        "about": "說明與關於",
+        "clock": "網路時鐘"
     },
     "hints": {
         "refresh": "重新整理",
@@ -65,7 +63,7 @@
         "risk_confirm": "繼續（風險自負）",
         "remember": "針對此韌體與此版本記住這個選擇",
         "note": "之後可從「主機 › 相容性」回到此畫面。",
-        "update_toast": "PlayGuard {}支援韌體{}：請前往「關於 › 檢查更新」。"
+        "update_toast": "PlayGuard {}支援韌體{}：請前往「說明與關於 › 檢查更新」。"
     },
     "home": {
         "clock": "時鐘",
@@ -73,7 +71,7 @@
         "left_of": "剩餘（共 {}）",
         "free_played": "今日已玩 · 無限制",
         "left_today": "今天剩餘",
-        "all_settings": "所有設定",
+        "all_settings": "設定",
         "week": "本週",
         "rules": "規則",
         "week_total": "7 天共 {}",
@@ -137,16 +135,6 @@
         "outside_clock": "主機時鐘已被更改。",
         "outside_limits": "上限在PlayGuard之外被更改了，例如透過手機應用程式。",
         "outside_dismiss": "關閉此提示",
-        "moved_title": "設定的位置變了",
-        "moved_clock": "網路時鐘現在位於「{}」。",
-        "moved_forwarders": "轉發器現在位於「{}」。",
-        "moved_updates": "更新設定現在位於「{}」。",
-        "moved_boreale": "遠端存取、選用模組與 Boréale Homebrews 現在位於「{}」。",
-        "moved_logs": "日誌與報告現在位於「{}」。",
-        "moved_console_lock": "「封鎖所有遊戲」現在位於「{}」。",
-        "moved_day_limits": "每天相同上限、平日與週末以及設定檔現在位於「{}」。",
-        "moved_remove_limit": "刪除限制現在位於「{}」。",
-        "moved_dismiss": "知道了，隱藏",
         "bonus_row": "其他日子…",
         "bonus_planned_row": "{}：已排定 {}（取消…）",
         "bonus_day_title": "要延長哪一天？",
@@ -162,7 +150,7 @@
         "title": "初始設定",
         "open": "初始設定",
         "headline": "只要三個步驟即可保護主機。在步驟上按A即可執行。",
-        "all_done": "設定完成：主機已受到保護。隨時可從「關於 › 說明與診斷」回到此處。",
+        "all_done": "設定完成：主機已受到保護。隨時可從「說明與關於 › 說明與診斷」回到此處。",
         "section_steps": "步驟",
         "step_pin": "1. 設定家長監護PIN碼",
         "step_limit": "2. 選擇每天的遊玩時間上限",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "在設有就寢鬧鐘的日子，{} 起允許再次遊玩？",
         "bedtime_written": "已變更就寢鬧鐘。",
         "bedtime_err": "無法變更就寢鬧鐘",
-        "bedtime_unknown": "PlayGuard 未能在遊玩時間設定中預期的位置找到這台主機的就寢鬧鐘，因此不會變更它。請使用手機應用程式，或傳送診斷報告（關於 › 說明與診斷），以便提供支援。",
+        "bedtime_unknown": "PlayGuard 未能在遊玩時間設定中預期的位置找到這台主機的就寢鬧鐘，因此不會變更它。請使用手機應用程式，或傳送診斷報告（說明與關於 › 說明與診斷），以便提供支援。",
         "bedtime_end_needs_alarm": "請先開啟就寢鬧鐘。",
         "section_advanced": "進階",
         "section_extra": "延長時間",
@@ -262,7 +250,7 @@
         "confirm_uniform": "要將每天的上限設為{}嗎？",
         "confirm_uniform_zero": "要將每天設為0分鐘嗎？\n\n這表示完全不能遊玩。若要關閉計時器，請改用「移除遊玩時間限制」。",
         "confirm_set": "套用",
-        "remove_body": "要移除每天的遊玩時間限制嗎？\n\n之後每天都沒有限制。如需復原：紀錄 › 變更",
+        "remove_body": "要移除每天的遊玩時間限制嗎？\n\n之後每天都沒有限制。如需復原：備份 › 變更",
         "remove_confirm": "移除",
         "gate": {
             "body": "遊玩時間正在倒數，因此會先使用已儲存的PIN碼暫時解除家長監護（你不需要記住PIN碼）。",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "年齡限制",
         "section_level": "限制等級",
         "levels": {
             "0": "無",
@@ -647,7 +636,7 @@
         "banner_action": "重新啟用",
         "section_danger": "危險區域",
         "delete": "刪除所有家長監護設定…",
-        "delete_body": "要刪除所有家長監護設定嗎？\n\n這會清除PIN碼、所有限制及遊玩時間上限，且無法復原；但會先在SD卡上備份設定（不含PIN碼）：「紀錄 › 還原備份…」。",
+        "delete_body": "要刪除所有家長監護設定嗎？\n\n這會清除PIN碼、所有限制及遊玩時間上限，且無法復原；但會先在SD卡上備份設定（不含PIN碼）：「備份 › 還原備份…」。",
         "delete_body2": "最後確認：要立即刪除所有設定嗎？",
         "delete_confirm": "刪除",
         "delete_confirm2": "永久刪除",
@@ -694,7 +683,7 @@
         "off_body": "要解除封鎖嗎？將恢復先前的遊玩時間上限。",
         "off_confirm": "解除封鎖",
         "off_done": "已解除封鎖。",
-        "blocks_change": "「封鎖所有遊戲」已開啟：每天的限制維持為 0。請先在「安全」中關閉。",
+        "blocks_change": "「封鎖所有遊戲」已開啟：每天的限制維持為 0。請先在「保護」中關閉。",
         "state": "已封鎖所有遊戲"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "每次從HOME選單啟動{}時都詢問家長監護PIN碼嗎？PlayGuard會先開啟主機的PIN碼畫面，因此它的.nro必須留在原位置。從自製軟體選單啟動時，.nro仍然不需要PIN碼。",
         "pin_added": "{}會詢問PIN碼",
         "pin_removed": "{}不再詢問PIN碼",
-        "pin_no_pin": "請先設定家長監護PIN碼（安全 › 設定或變更PIN碼）：沒有PIN碼就無從詢問。",
+        "pin_no_pin": "請先設定家長監護PIN碼（保護 › 設定或變更PIN碼）：沒有PIN碼就無從詢問。",
         "reinstall_all": "全部重新安裝",
         "reinstall_all_confirm": "重新安裝PlayGuard建立的{}個轉發器嗎？每個都會使用其.nro目前的圖示和版本，以及此PlayGuard的PIN碼關卡；從HOME選單刪除的也會回來。",
         "reinstalled_n": "已重新安裝{}個轉發器",
@@ -1233,7 +1222,7 @@
         "cell": "鎖定自製軟體選單",
         "state_locked": "已鎖定",
         "state_open": "已開放",
-        "need_pin": "主機上的家長監護PIN碼（安全 › 設定或變更PIN碼）",
+        "need_pin": "主機上的家長監護PIN碼（保護 › 設定或變更PIN碼）",
         "need_patches": "轉發器需要的簽章修補（sys-patch：見 主機 › 遊戲修補）",
         "need_self": "HOME選單上PlayGuard的轉發器（上方）",
         "need_menu": "一個以PIN碼保護的sphaira或hbmenu轉發器（其他Homebrew，然後 以PIN碼保護）",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "主機已是這些設定：不會有任何變更。",
         "restore_confirm": "還原",
         "not_restored_advanced": "未還原：遊玩時間限制的進階操作已關閉",
-        "no_pin_note": "此主機未設定PIN碼：備份中也不含PIN碼。之後請在「安全」中設定。",
+        "no_pin_note": "此主機未設定PIN碼：備份中也不含PIN碼。之後請在「保護」中設定。",
         "restored": "已還原設定。",
         "restore_err": "未還原：{}",
         "before_delete_err": "無法事先儲存備份（{}）。\n\n仍要刪除所有設定嗎？",
@@ -1378,7 +1367,7 @@
         "fw_missing": "缺少{}個",
         "fw_put_back": "復原",
         "forwarders_lock_title": "自製軟體選單曾被鎖定",
-        "forwarders_lock": "製作此備份時它處於鎖定狀態。請在安全 › 轉發器中重新鎖定：先進行檢查。"
+        "forwarders_lock": "製作此備份時它處於鎖定狀態。請在保護 › 轉發器中重新鎖定：先進行檢查。"
     },
     "full_backup": {
         "section": "完整備份",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "已從舊記錄中刪除序號和 ID",
         "migrations_confirm": "執行",
         "migrations_done": "已重新執行移轉（{} 個步驟）。移動的項目：{}。詳細資訊請見工作階段記錄。",
-        "enabled": "開發者模式已開啟：請查看「關於 › 開發者」。",
+        "enabled": "開發者模式已開啟：請查看「說明與關於 › 開發者」。",
         "self_test": "主機自我檢測",
         "self_test_written": "已寫入{}：請貼到拉取請求中。",
         "self_test_not_written": "未寫入：{}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "變更紀錄",
-        "tab_intro": "設定的每次變更及其備份。遊玩情況請看「活動紀錄」。",
         "tile_changes": "變更",
         "none": "尚無紀錄。PlayGuard對主機所做的每項變更（上限、限制等級、PIN碼、解除…）都會列在此處。",
         "note": "最新的{}筆變更，儲存於SD卡的{}。在變更上按A即可查看，並在可能時改回先前的數值。",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "遠端存取",
-        "intro": "將這台主機連線到 MQTT broker（Home Assistant 的 Mosquitto 應用程式，或其他任何 broker）：Home Assistant 隨後會顯示它的狀態和遊玩時間，並可以向它傳送指令。連線在 PlayGuard 開啟期間運作，有 Boréale 代理程式（Boréale › Boréale 代理程式）時則會一直運作，並為所有 Boréale Homebrews 保持連線。Broker 的設定儲存在 {} 中，其餘儲存在 {} 中。",
+        "intro": "將這台主機連線到 MQTT broker（Home Assistant 的 Mosquitto 應用程式，或其他任何 broker）：Home Assistant 隨後會顯示它的狀態和遊玩時間，並可以向它傳送指令。連線在 PlayGuard 開啟期間運作，有 Boréale 代理程式（連線 › Boréale 代理程式）時則會一直運作，並為所有 Boréale Homebrews 保持連線。Broker 的設定儲存在 {} 中，其餘儲存在 {} 中。",
         "section_status": "Home Assistant 連線 (MQTT)",
         "status": "狀態",
         "sync_now": "立即同步",
@@ -1719,7 +1707,7 @@
         "status_agent": "代理程式 {} 負責維持連線：PlayGuard 把讀取到的內容交給它，並執行它轉交的指令。",
         "status_agent_read_only": "代理程式單獨執行時不會變更任何設定：PlayGuard 上次處於唯讀模式，或自 PlayGuard 上次執行以來韌體已變更。",
         "state_agent": "{} · 透過代理程式",
-        "state_agent_refused": "代理程式 {} 需要更新（Boréale › Boréale 代理程式）",
+        "state_agent_refused": "代理程式 {} 需要更新（連線 › Boréale 代理程式）",
         "ask_body": "透過遠端連線收到一則指令：{}。\n\n要在這台主機上執行嗎？",
         "ask_confirm": "執行",
         "done": "遠端指令已執行：{}。",
@@ -2131,7 +2119,7 @@
         "remove": "移除",
         "removed": "已移除排定的設定檔。",
         "soon": "透過 Home Assistant",
-        "soon_note": "PlayGuard 只在開啟時執行，因此無法在指定的日子自行切換設定檔。Home Assistant 可以：「Boréale › 遠端存取」會將主機連線到它，再由自動化依據行事曆或學校假期選擇設定檔（它的「設定檔」選擇器）。"
+        "soon_note": "PlayGuard 只在開啟時執行，因此無法在指定的日子自行切換設定檔。Home Assistant 可以：「連線 › 遠端存取」會將主機連線到它，再由自動化依據行事曆或學校假期選擇設定檔（它的「設定檔」選擇器）。"
     },
     "sigpatch": {
         "set_aside": "將Sigpatch檔案移到一旁",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "刪除快取（{2}）？\n\n遊戲的名稱和圖示、活動紀錄的最新數據以及開發建置清單。{0} 會在需要時從主機重新讀取：下次啟動時，活動紀錄分頁會稍慢一些。",
-            "clear_logs_body": "刪除記錄檔（{2}）？\n\n當機檔案、工作階段記錄（目前工作階段的除外）、已儲存的診斷報告和遊玩時間記錄。保留：線上傳送的報告連結（刪除它們的唯一方法）以及遊玩時間限制資料區塊參考。"
+            "clear_logs_body": "刪除記錄檔（{2}）？\n\n當機檔案、工作階段記錄（目前工作階段的除外）、已儲存的診斷報告和遊玩時間記錄。保留：線上傳送的報告連結（刪除它們的唯一方法）以及遊玩時間限制資料區塊參考。",
+            "mode_off_body": "關閉開發者模式？「說明與關於 › 開發者」會消失，遊玩時間限制記錄也會停止。在「說明與關於」的「版本」上按 Y 七次即可恢復。"
         },
         "error": {
             "not_confirmed": "未輸入PIN碼，因此未變更任何設定",
-            "session_closed": "系統已關閉家長監護工作階段，請再試一次"
+            "session_closed": "系統已關閉家長監護工作階段，請再試一次",
+            "fw_unsupported": "此韌體不支援：說明與關於 › 檢查更新 可尋找支援它的{0}",
+            "next_step": "如果再次發生，請傳送報告：「說明與關於 › 說明與診斷 › 線上傳送報告」。",
+            "pt_not_understood": "主機的遊玩時間設定格式{0}無法識別，因此未變更任何設定。請傳送報告：「說明與關於 › 說明與診斷 › 線上傳送報告」。",
+            "read_only": "唯讀模式已開啟，未做任何變更：請在 說明與關於 › 說明與診斷 › 開發者 › 唯讀模式 中關閉"
         },
         "init_error": {
             "headline": "無法開啟家長監護服務。",
@@ -2182,7 +2175,7 @@
         "summary": "每 {}，休息 {}",
         "blocked_suspend": "休息需要「僅提醒」（遊玩計時 › 時間到時）：否則主機會在每次休息時停止遊戲。",
         "blocked_alarm": "請開啟「「時間到」鬧鐘」提示（遊玩計時 › 進階）：關閉時主機不會顯示提示。",
-        "blocked_agent": "休息由 Boréale 代理執行，但尚未安裝（Boréale › 元件）。沒有它，就沒有休息提醒。",
+        "blocked_agent": "休息由 Boréale 代理執行，但尚未安裝（連線 › 元件）。沒有它，就沒有休息提醒。",
         "range": "連續遊玩為 5 分鐘至 4 小時，休息為 1 分鐘至 1 小時，且短於遊玩時間。",
         "no_week": "無法讀取計時器的一週設定：暫時無法設定休息。",
         "newer": "休息儲存在較新版 PlayGuard 寫入的檔案中：保持原樣。",
@@ -2333,11 +2326,24 @@
             "what": "此操作會使用系統的測試指令。請僅在了解用途時使用。"
         },
         "remove_limit": {
-            "what": "之後每天都沒有限制。如需復原：紀錄 › 變更"
+            "what": "之後每天都沒有限制。如需復原：備份 › 變更"
         },
         "clock": {
             "what": "遊玩時間限制依據網路時鐘計算。若網路時鐘不準確（例如主機從未連線至任天堂伺服器），可在此透過公用時間伺服器設定。",
             "limits": "變更時鐘會讓今天的遊玩時間重新計算：每日上限將再次全部可用。"
         }
+    },
+    "sections": {
+        "play_timer": "上限、就寢時間、休息、時鐘",
+        "protection": "年齡限制、PIN碼、Homebrew",
+        "console": "版本、已安裝的遊戲、儲存空間",
+        "connections": "Home Assistant、Lantern 伺服器、代理程式",
+        "backups": "儲存、還原、變更紀錄",
+        "preferences": "外觀、語言、通知",
+        "about": "更新、說明、記錄"
+    },
+    "moved": {
+        "title": "設定的位置變了",
+        "intro": "所有設定現在分為七個部分。您要找的設定在這裡："
     }
 }

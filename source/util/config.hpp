@@ -36,7 +36,7 @@ struct Config : kit_settings::Settings
     // The look, the update settings, the logs kept, the time server (ntp_server, custom_servers) and the support reminder: kit_settings::Settings.
     bool advanced = false;             // show debug-class play-timer actions
     bool auto_relock = true;           // lock again right after a change that needed an unlock
-    bool dev_mode = false;             // developer tools (7 presses on About > Version)
+    bool dev_mode = false;             // developer tools (7 presses on Help and about > Version)
     bool pt_log = false;               // Developer › record the play timer (action/pt_log_flow)
     std::string start_tab = "dashboard";   // tab shown at start-up (main.xml order: START_TABS)
     std::vector<std::string> hidden_tabs;   // sidebar tabs the parent hid (Preferences › Sidebar): ids of HIDEABLE_TABS
@@ -150,7 +150,7 @@ struct Config : kit_settings::Settings
 constexpr int    SCHEMA             = 1;    // "schema" in config.json
 // The layout of the tabs: rises when settings move to another tab, so that
 // Today tells those who knew the previous one (config::Config::screens_seen).
-constexpr int    SCREENS_LAYOUT     = 2;   // 1: 1.4.0; 2: the logs in Help
+constexpr int    SCREENS_LAYOUT     = 2;   // 1: 1.4.0; 2: the seven sections
 // The languages PlayGuard is translated into, after "system" (the console's
 // own): Aurore's Cadran's (ui::LANGUAGES), each with
 // resources/i18n/<code>/playguard.json here. tools/check_resources.py checks
@@ -164,12 +164,14 @@ inline constexpr const auto& TEXT_SIZES = ui::TEXT_SIZES;
 // What effects may be: the default first.
 inline constexpr const auto& EFFECTS = ui::EFFECTS;
 // What start_tab may be, in the sidebar's order.
-constexpr const char* START_TABS[] = { "dashboard", "play_timer", "activity", "restrictions",
-                                       "security", "history", "console", "boreale", "preferences", "about" };
+constexpr const char* START_TABS[] = { "dashboard", "activity", "play_timer", "protection", "console",
+                                       "connections", "backups", "preferences", "about" };
+// The tab that holds what `id`, one of START_TABS or a tab of an earlier
+// PlayGuard, showed; `id` itself for anything else.
+std::string tab_now(const std::string& id);
 // The tabs the sidebar may hide: all but Today (where the app opens) and
 // Preferences (where they come back).
-constexpr const char* HIDEABLE_TABS[] = { "play_timer", "activity", "restrictions", "security",
-                                          "history",    "console",  "boreale",      "about" };
+constexpr const char* HIDEABLE_TABS[] = { "activity", "play_timer", "protection", "console", "connections", "backups", "about" };
 // What extra_amounts may be (the Play timer tab's picker offers these sets).
 constexpr int EXTRA_SETS[][3] = { { 15, 30, 60 }, { 10, 20, 30 }, { 30, 60, 90 }, { 5, 10, 15 } };
 constexpr int BACKUP_KEEP[]   = { 0, 5, 10, 20 };

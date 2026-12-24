@@ -16,7 +16,7 @@ happens is reported (the line can go). One seen on a single start of two is
 only noted.
 
 Then the main screens of the appearances that have their own (HOME_LOOKS), and
-the choice of a look with the first steps (CHOICE), each on a start of its own.
+the choice of a look, where the settings went and the first steps (CHOICE), each on a start of its own.
 
 Usage: tools/cut_text_check.py <out-dir> [language ...]
        (needs DISPLAY and xdotool: xvfb-run in CI)
@@ -37,8 +37,8 @@ APP = os.path.join(ROOT, "build-desktop", "playguard")
 ALLOWED = os.path.join(ROOT, "tests", "cut_text", "allowed.txt")
 SIZES = ("normal", "large")
 HOME_LOOKS = ("mosaique", "horizon")   # the appearances with a main screen of their own
-CHOICE = "choice"          # as after an update, nothing set up: the look asked, then the first steps
-TABS = 10                # the rail: Today … About
+CHOICE = "choice"          # as after an update, nothing set up: the look asked, where the settings went, the first steps
+TABS = 9                # the rail: Today … About
 PREFS_LINES = 7          # Preferences' menu: Appearance … Sidebar
 TEXT_SIZE = 2            # the one of them that opens a list (from 0)
 TIMER_LINES = 7          # Play timer's lines: Per-day limits … Advanced (no pauses, the timer suspends)
@@ -174,6 +174,7 @@ def walk_timer():
     """What each line of Play timer opens (its short screens, When the time is
     up's list); from Today on the rail, and back to it."""
     press("Down")
+    press("Down")
     press("Right")                      # the line marked to do
     subprocess.run(["xdotool", "key", "--delay", "60"] + ["Up"] * 12, check=False)   # the week
     for _ in range(TIMER_LINES):
@@ -183,10 +184,26 @@ def walk_timer():
         press("Escape")
     press("Left")
     press("Up")
+    press("Up")
+
+
+def walk_ages():
+    """Protection's first tile, the age restrictions on a screen of their own; from
+    Today on the rail, and back to it."""
+    for _ in range(3):
+        press("Down")
+    press("Right")                      # PIN, to do
+    press("Left")
+    press("Return")
+    time.sleep(TAB_WAIT_S)
+    press("Escape")
+    press("Left")
+    for _ in range(3):
+        press("Up")
 
 
 def walk_shore():
-    """The places of the "horizon" main screen, then its child screen."""
+    """The places of the "horizon" main screen, its settings, then its child screen."""
     press("r")                      # the week
     time.sleep(TAB_WAIT_S)
     press("Left")                   # yesterday, over its limit
@@ -199,6 +216,10 @@ def walk_shore():
     press("Return")
     press("l")                      # back to Today
     press("l")
+    time.sleep(TAB_WAIT_S)
+    press("p")                      # the seven sections in the sheet of +
+    time.sleep(TAB_WAIT_S)
+    press("Escape")
     time.sleep(TAB_WAIT_S)
     for _ in range(5):
         press("Right")              # Show the child
@@ -215,9 +236,9 @@ def run(out, lang, size, look=None):
     data = os.path.join(base, "run", "playguard_data")
     os.makedirs(data)
     with open(os.path.join(data, "config.json"), "w") as f:
-        f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": 99, "dev_mode": true, '
+        f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": %d, "dev_mode": true, '
                 '"extra_auto_restore": false, "pin_pauses": false, "pin_ask_again": false%s}'
-                % (lang, size, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "%s"}}' % (look or "boreale") if look != CHOICE else ""))
+                % (lang, size, 0 if look == CHOICE else 99, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "%s"}}' % (look or "boreale") if look != CHOICE else ""))
     cuts = os.path.join(base, "run", "cut_text.txt")   # the app's working directory
     log = os.path.join(base, "app.log")
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", TZ="UTC", PLAYGUARD_SIM_NOW="1791475200",
@@ -256,11 +277,13 @@ def run(out, lang, size, look=None):
             if look == "horizon":
                 walk_shore()
             elif look == CHOICE:
-                press("Escape")         # the look kept: the first steps
-                time.sleep(TAB_WAIT_S)
+                for _ in range(2):      # the look kept: where the settings went, then the first steps
+                    press("Escape")
+                    time.sleep(TAB_WAIT_S)
         else:
             walk_prefs()
             walk_timer()
+            walk_ages()
             walk_tabs(lang, size, log)
     finally:
         app.terminate()
@@ -274,6 +297,8 @@ def run(out, lang, size, look=None):
         for screen in ("look", "language", "start", "controllers", "notices", "sidebar", "logs"):
             if f"screen 'pf_screen_{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Preferences' screen '{screen}' was not opened (see {data}/logs)")
+        if "protection: age restrictions opened" not in journal:
+            sys.exit(f"{lang} {size}: the age restrictions were not opened (see {data}/logs)")
         for screen in ("bedtime", "extra", "advanced"):
             if f"play timer: screen '{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Play timer's screen '{screen}' was not opened (see {data}/logs)")

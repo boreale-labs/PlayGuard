@@ -61,7 +61,7 @@ static void test_first_look(const std::string& written_by_1_4_0)
     CHECK(config::loaded() == config::Loaded::Read && config::get().seen_version == "1.4.0");
     CHECK(look_extra::appearance(config::get().look) == "boreale" && config::get().look.theme_file.empty());
     CHECK(look_extra::ask(config::get().look) == Ask::UPGRADE);
-    // What the short screens of Preferences and Help show now is what 1.4.0 had: only the places moved, which Today says once.
+    // What the short screens of Preferences and Help show now is what 1.4.0 had: only the places moved, which a screen says once.
     CHECK(config::get().screens_seen == 1 && config::SCREENS_LAYOUT > 1);
     auto old = nlohmann::json::parse(written_by_1_4_0);
     old.update({ { "text_size", "large" }, { "start_tab", "activity" }, { "start_child", true }, { "week_start", 3 }, { "hidden_tabs", { "console" } }, { "intro", false },
@@ -107,7 +107,7 @@ static void test_defaults()
     CHECK(c.controller_led && c.haptics && !c.keep_awake);   // the HOME light and the vibration are on until turned off
 
     CHECK(config::loaded() == config::Loaded::Missing);   // a first run: nothing to tell
-    CHECK(c.screens_seen == config::SCREENS_LAYOUT);       // nothing moved for it: no "settings have moved" card
+    CHECK(c.screens_seen == config::SCREENS_LAYOUT);       // nothing moved for it: no "settings have moved" screen
     CHECK(look_extra::appearance(c.look) == "horizon" && c.look.theme_file.empty());   // the look of a new install, its own colours
     CHECK(look_extra::ask(c.look) == look_extra::Ask::FIRST);   // and the first start asks for one
     for (const char* bad : { "", "not json", "[1, 2]", "42", "{\"language\": " }) {
@@ -480,12 +480,36 @@ static void test_preferences()
     CHECK(c.activity_period == 1 && c.export_format == 0 && c.backup_keep == 0 && c.update_checked.empty());
     CHECK(c.look.effects == "full" && c.look.rail == "auto");
     CHECK(c.activity_account == "last" && c.activity_account_last.empty());
-    // The tabs that became Console: the network clock and the console part of Tools.
-    for (const char* old_tab : { "clock", "tools" }) {
-        write_config(std::string(R"({"start_tab": ")") + old_tab + "\"}");
+    // The tabs of the versions before the seven sections open the section that holds
+    // them now, and the next save writes that one's name.
+    const std::pair<const char*, const char*> earlier[] = {
+        { "restrictions", "protection" }, { "security", "protection" }, { "history", "backups" },
+        { "boreale", "connections" },     { "clock", "play_timer" },    { "tools", "console" },
+    };
+    for (const auto& [was, now] : earlier) {
+        CHECK(config::tab_now(was) == now);
+        write_config(std::string(R"({"start_tab": ")") + was + "\"}");
         config::load();
-        CHECK(config::get().start_tab == "console");
+        CHECK(config::get().start_tab == now);
+        CHECK(save_config());
+        std::string text;
+        CHECK(paths::read_file(paths::config_file(), text));
+        CHECK(text.find(std::string("\"") + was + "\"") == std::string::npos && nlohmann::json::parse(text)["start_tab"] == now);
     }
+    CHECK(config::tab_now("console") == "console" && config::tab_now("nowhere") == "nowhere" && config::tab_now("").empty());
+    // A section is hidden only when all it holds was.
+    const auto hidden = [](const char* list) {
+        write_config(std::string(R"({"hidden_tabs": )") + list + "}");
+        config::load();
+        return config::get().hidden_tabs;
+    };
+    using Tabs = std::vector<std::string>;
+    CHECK(hidden(R"(["restrictions", "security", "about"])") == Tabs({ "protection", "about" }));
+    CHECK(hidden(R"(["restrictions", "activity"])") == Tabs({ "activity" }));
+    CHECK(hidden(R"(["history"])") == Tabs({ "backups" }));             // its server is in Connections, with Boréale's
+    CHECK(hidden(R"(["boreale"])").empty());
+    CHECK(hidden(R"(["boreale", "history"])") == Tabs({ "connections", "backups" }));
+    CHECK(hidden(R"(["protection", "security"])") == Tabs({ "protection" }));   // hidden since
     // "Start on" falls back to Today for any value it does not know: empty,
     // another case, a tab that was never one, or the wrong type.
     for (const char* bad : { R"({"start_tab": ""})", R"({"start_tab": "Console"})", R"({"start_tab": "rescue"})",
@@ -500,10 +524,6 @@ static void test_preferences()
         config::load();
         CHECK(config::get().start_tab == tab);
     }
-    // The History tab, a tab again.
-    write_config(R"({"start_tab": "history"})");
-    config::load();
-    CHECK(config::get().start_tab == "history");
     write_config(R"({"extra_amounts": "15,30,60", "backup_keep": "all"})");
     config::load();
     CHECK(config::get().extra_amounts == std::vector<int>({ 15, 30, 60 }) && config::get().backup_keep == 0);

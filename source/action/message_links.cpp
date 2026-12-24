@@ -79,7 +79,7 @@ bool may_show()
     if (!app::in_focus()) return false;
     const auto&       ask = ui::hooks::get().shown_screen;
     const std::string screen = ask ? ask() : "";
-    constexpr std::array PARENTAL{ "tab/play_timer", "tab/restrictions", "tab/security" };
+    constexpr std::array PARENTAL{ "tab/play_timer", "tab/restrictions", "tab/protection" };
     return std::ranges::none_of(PARENTAL, [&](const char* s) { return screen == s; });
 }
 

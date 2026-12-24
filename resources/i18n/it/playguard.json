@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "Oggi",
-        "play_timer": "Tempo di gioco",
         "activity": "Attività",
-        "restrictions": "Limitazioni",
-        "clock": "Orologio di rete",
-        "security": "Sicurezza",
-        "history": "Cronologia",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "Tempo di gioco",
+        "protection": "Protezione",
         "console": "Console",
+        "connections": "Connessioni",
+        "backups": "Backup",
         "preferences": "Preferenze",
-        "about": "Informazioni"
+        "about": "Aiuto e info",
+        "clock": "Orologio di rete"
     },
     "hints": {
         "refresh": "Aggiorna",
@@ -65,7 +63,7 @@
         "risk_confirm": "Continua a mio rischio",
         "remember": "Ricorda questa scelta per questo firmware e questa versione",
         "note": "Puoi tornare a questa schermata da Console › Compatibilità.",
-        "update_toast": "PlayGuard {} supporta il firmware {}: Informazioni › Cerca aggiornamenti."
+        "update_toast": "PlayGuard {} supporta il firmware {}: Aiuto e info › Cerca aggiornamenti."
     },
     "home": {
         "clock": "Orologio",
@@ -73,7 +71,7 @@
         "left_of": "rimasti su {}",
         "free_played": "giocato oggi · nessun limite",
         "left_today": "rimasti oggi",
-        "all_settings": "Tutte le impostazioni",
+        "all_settings": "Impostazioni",
         "week": "Settimana",
         "rules": "Regole",
         "week_total": "{} in 7 giorni",
@@ -137,16 +135,6 @@
         "outside_clock": "L'orologio della console è stato cambiato.",
         "outside_limits": "I limiti sono stati cambiati al di fuori di PlayGuard, ad esempio dall'app per smartphone.",
         "outside_dismiss": "Nascondi questo avviso",
-        "moved_title": "Le impostazioni sono state spostate",
-        "moved_clock": "L'orologio di rete ora è in {}.",
-        "moved_forwarders": "I forwarder ora sono in {}.",
-        "moved_updates": "Le impostazioni degli aggiornamenti ora sono in {}.",
-        "moved_boreale": "Accesso remoto, moduli opzionali e homebrew Boréale ora sono in {}.",
-        "moved_logs": "I registri e i rapporti ora sono in {}.",
-        "moved_console_lock": "«Blocca tutti i giochi» ora è in {}.",
-        "moved_day_limits": "Lo stesso limite ogni giorno, i giorni feriali e il fine settimana, e i profili ora sono in {}.",
-        "moved_remove_limit": "La rimozione del limite ora è in {}.",
-        "moved_dismiss": "Ho capito, nascondi",
         "bonus_row": "Un altro giorno…",
         "bonus_planned_row": "{}: {} previsto (togli…)",
         "bonus_day_title": "Tempo extra in quale giorno?",
@@ -162,7 +150,7 @@
         "title": "Primi passi",
         "open": "Primi passi",
         "headline": "Tre passaggi e la console è protetta. Premi A su un passaggio per eseguirlo.",
-        "all_done": "Tutto pronto: la console è protetta. Puoi tornare qui in qualsiasi momento da Informazioni › Aiuto e diagnostica.",
+        "all_done": "Tutto pronto: la console è protetta. Puoi tornare qui in qualsiasi momento da Aiuto e info › Aiuto e diagnostica.",
         "section_steps": "Passaggi",
         "step_pin": "1. Imposta un PIN del filtro famiglia",
         "step_limit": "2. Scegli un limite giornaliero di tempo di gioco",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "Permettere di giocare di nuovo dalle {} nei giorni con Sogni d'oro?",
         "bedtime_written": "Sogni d'oro modificato.",
         "bedtime_err": "Impossibile modificare Sogni d'oro",
-        "bedtime_unknown": "PlayGuard non trova l'avviso Sogni d'oro di questa console dove se lo aspetta nelle impostazioni del timer, quindi non lo modifica. Usa l'app o invia un rapporto di diagnostica (Informazioni › Aiuto e diagnostica) perché possa essere supportato.",
+        "bedtime_unknown": "PlayGuard non trova l'avviso Sogni d'oro di questa console dove se lo aspetta nelle impostazioni del timer, quindi non lo modifica. Usa l'app o invia un rapporto di diagnostica (Aiuto e info › Aiuto e diagnostica) perché possa essere supportato.",
         "bedtime_end_needs_alarm": "Attiva prima Sogni d'oro.",
         "section_advanced": "Avanzate",
         "section_extra": "Tempo extra",
@@ -262,7 +250,7 @@
         "confirm_uniform": "Vuoi impostare il limite a {} per tutti i giorni?",
         "confirm_uniform_zero": "Vuoi impostare 0 minuti per tutti i giorni?\n\nSignifica che non si potrà giocare affatto. Per disattivare invece il timer, usa \"Rimuovi il limite di tempo di gioco\".",
         "confirm_set": "Applica",
-        "remove_body": "Vuoi rimuovere il limite di tempo di gioco per tutti i giorni?\n\nNessun giorno avrà più un limite. Per annullare: Cronologia › Modifiche fatte da PlayGuard.",
+        "remove_body": "Vuoi rimuovere il limite di tempo di gioco per tutti i giorni?\n\nNessun giorno avrà più un limite. Per annullare: Backup › Modifiche fatte da PlayGuard.",
         "remove_confirm": "Rimuovi",
         "gate": {
             "body": "Il conteggio del tempo di gioco è in corso, quindi il filtro famiglia viene prima sbloccato temporaneamente con il PIN memorizzato (non devi ricordarlo).",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "Limitazioni per età",
         "section_level": "Livello limitazioni",
         "levels": {
             "0": "Nessuno",
@@ -647,7 +636,7 @@
         "banner_action": "Riattiva",
         "section_danger": "Zona pericolosa",
         "delete": "Elimina il filtro famiglia…",
-        "delete_body": "Vuoi eliminare il filtro famiglia?\n\nVerranno cancellati il PIN, tutte le limitazioni e il limite di tempo di gioco. L'operazione è irreversibile, ma prima viene salvato un backup delle impostazioni (PIN escluso) sulla scheda SD: Cronologia › Ripristina un backup.",
+        "delete_body": "Vuoi eliminare il filtro famiglia?\n\nVerranno cancellati il PIN, tutte le limitazioni e il limite di tempo di gioco. L'operazione è irreversibile, ma prima viene salvato un backup delle impostazioni (PIN escluso) sulla scheda SD: Backup › Ripristina un backup.",
         "delete_body2": "Ultima conferma: vuoi eliminare tutto ora?",
         "delete_confirm": "Elimina",
         "delete_confirm2": "Elimina definitivamente",
@@ -694,7 +683,7 @@
         "off_body": "Vuoi sbloccare i giochi? Vengono ripristinati i limiti di tempo di gioco precedenti.",
         "off_confirm": "Sblocca i giochi",
         "off_done": "Giochi sbloccati.",
-        "blocks_change": "«Blocca tutti i giochi» è attivo: il limite di ogni giorno resta a 0. Disattivalo prima nella scheda Sicurezza.",
+        "blocks_change": "«Blocca tutti i giochi» è attivo: il limite di ogni giorno resta a 0. Disattivalo prima nella scheda Protezione.",
         "state": "Tutti i giochi bloccati"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "Chiedere il PIN del filtro famiglia ogni volta che {} viene avviato dal menu HOME? PlayGuard si apre prima, con la schermata del PIN della console, quindi il suo .nro deve restare dov'è. Dal menu homebrew, il .nro si avvia ancora senza PIN.",
         "pin_added": "{} chiede il PIN",
         "pin_removed": "{} non chiede più il PIN",
-        "pin_no_pin": "Imposta prima un PIN del filtro famiglia (Sicurezza › Imposta o cambia il PIN): senza, non c'è niente da chiedere.",
+        "pin_no_pin": "Imposta prima un PIN del filtro famiglia (Protezione › Imposta o cambia il PIN): senza, non c'è niente da chiedere.",
         "reinstall_all": "Reinstalla tutti",
         "reinstall_all_confirm": "Reinstallare i {} forwarder creati da PlayGuard? Ognuno riprende l'icona e la versione attuali del suo .nro, e il varco del PIN di questo PlayGuard; uno eliminato dal menu HOME torna.",
         "reinstalled_n": "{} forwarder reinstallati",
@@ -1233,7 +1222,7 @@
         "cell": "Blocca il menu homebrew",
         "state_locked": "Bloccato",
         "state_open": "Aperto",
-        "need_pin": "un PIN del filtro famiglia sulla console (Sicurezza › Imposta o cambia il PIN)",
+        "need_pin": "un PIN del filtro famiglia sulla console (Protezione › Imposta o cambia il PIN)",
         "need_patches": "le patch delle firme di cui hanno bisogno i forwarder (sys-patch: vedi Console › Patch dei giochi)",
         "need_self": "il forwarder di PlayGuard nel menu HOME (sopra)",
         "need_menu": "un forwarder di sphaira o di hbmenu protetto con il PIN (Un altro homebrew, poi Proteggi con il PIN)",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "La console ha già queste impostazioni: non cambierebbe nulla.",
         "restore_confirm": "Ripristina",
         "not_restored_advanced": "non ripristinato: le azioni avanzate del tempo di gioco sono disattivate",
-        "no_pin_note": "Su questa console non è impostato alcun PIN: il backup non ne contiene. Potrai impostarlo in seguito nella scheda Sicurezza.",
+        "no_pin_note": "Su questa console non è impostato alcun PIN: il backup non ne contiene. Potrai impostarlo in seguito nella scheda Protezione.",
         "restored": "Impostazioni ripristinate.",
         "restore_err": "Non ripristinato: {}",
         "before_delete_err": "Non è stato possibile salvare prima un backup ({}).\n\nVuoi eliminare comunque tutto?",
@@ -1378,7 +1367,7 @@
         "fw_missing": "{} mancanti",
         "fw_put_back": "rimetterli",
         "forwarders_lock_title": "Il menu homebrew era bloccato",
-        "forwarders_lock": "Lo era quando è stato fatto questo backup. Bloccalo di nuovo da Sicurezza › Forwarder: prima vengono i suoi controlli."
+        "forwarders_lock": "Lo era quando è stato fatto questo backup. Bloccalo di nuovo da Protezione › Forwarder: prima vengono i suoi controlli."
     },
     "full_backup": {
         "section": "Backup completo",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "Numero di serie e identificativi rimossi dai log precedenti",
         "migrations_confirm": "Riesegui",
         "migrations_done": "Migrazioni rieseguite ({} passaggi). Elementi spostati: {}. I dettagli sono nel log di sessione.",
-        "enabled": "Modalità sviluppatore attiva: vedi Informazioni › Sviluppatore.",
+        "enabled": "Modalità sviluppatore attiva: vedi Aiuto e info › Sviluppatore.",
         "self_test": "Autotest della console",
         "self_test_written": "Salvato in {}: incollalo nella pull request.",
         "self_test_not_written": "Non salvato: {}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "Cronologia delle modifiche",
-        "tab_intro": "Ogni modifica alle impostazioni e i loro backup. Ciò a cui si è giocato è in Attività.",
         "tile_changes": "Modifiche",
         "none": "Ancora nessuna registrazione. Ogni modifica che PlayGuard effettua sulla console (limiti, livello limitazioni, PIN, sblocchi…) viene elencata qui.",
         "note": "Le {} modifiche più recenti, conservate sulla scheda SD in {}. Premi A su una modifica per vederla e, se possibile, ripristinare il valore precedente.",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "Accesso remoto",
-        "intro": "Collega questa console a un broker MQTT (l'app Mosquitto di Home Assistant, o un altro): Home Assistant mostra allora il suo stato e il suo tempo di gioco, e può inviarle comandi. Il collegamento funziona mentre PlayGuard è aperto, o sempre con l'agente Boréale (Boréale › Agente Boréale), che lo mantiene per tutti gli homebrew Boréale. Le impostazioni del broker sono conservate in {}, il resto in {}.",
+        "intro": "Collega questa console a un broker MQTT (l'app Mosquitto di Home Assistant, o un altro): Home Assistant mostra allora il suo stato e il suo tempo di gioco, e può inviarle comandi. Il collegamento funziona mentre PlayGuard è aperto, o sempre con l'agente Boréale (Connessioni › Agente Boréale), che lo mantiene per tutti gli homebrew Boréale. Le impostazioni del broker sono conservate in {}, il resto in {}.",
         "section_status": "Collegamento Home Assistant (MQTT)",
         "status": "Stato",
         "sync_now": "Sincronizza ora",
@@ -1719,7 +1707,7 @@
         "status_agent": "L'agente {} gestisce il collegamento: PlayGuard gli passa ciò che legge ed esegue i comandi che gli trasmette.",
         "status_agent_read_only": "Da solo, l'agente non cambia nulla: PlayGuard era in modalità sola lettura, o il firmware è cambiato dall'ultimo avvio di PlayGuard.",
         "state_agent": "{} · tramite l'agente",
-        "state_agent_refused": "L'agente {} deve essere aggiornato (Boréale › Agente Boréale)",
+        "state_agent_refused": "L'agente {} deve essere aggiornato (Connessioni › Agente Boréale)",
         "ask_body": "È arrivato un comando dal collegamento remoto: {}.\n\nEseguirlo su questa console?",
         "ask_confirm": "Esegui",
         "done": "Comando remoto eseguito: {}.",
@@ -2131,7 +2119,7 @@
         "remove": "Toglierlo",
         "removed": "Profilo programmato tolto.",
         "soon": "Con Home Assistant",
-        "soon_note": "PlayGuard funziona solo mentre è aperto, quindi non può cambiare profilo da solo il giorno giusto. Home Assistant sì: Boréale › Accesso remoto gli collega la console, e un'automazione sceglie il profilo (il suo selettore Profilo) da un calendario o dalle vacanze scolastiche."
+        "soon_note": "PlayGuard funziona solo mentre è aperto, quindi non può cambiare profilo da solo il giorno giusto. Home Assistant sì: Connessioni › Accesso remoto gli collega la console, e un'automazione sceglie il profilo (il suo selettore Profilo) da un calendario o dalle vacanze scolastiche."
     },
     "sigpatch": {
         "set_aside": "Metti da parte i file sigpatch",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "Eliminare la cache: {2}?\n\nI nomi e le icone dei giochi, gli ultimi dati di Attività e l'elenco delle build di sviluppo. {0} li rilegge dalla console quando servono: al prossimo avvio, la scheda Attività impiega un po' di più.",
-            "clear_logs_body": "Eliminare i file di log: {2}?\n\nI file di arresto anomalo, i log di sessione (tranne quello della sessione in corso), i rapporti di diagnostica salvati e la registrazione del tempo di gioco. Restano: i link dei rapporti inviati online (l'unico modo per rimuoverli) e il riferimento del blocco tempo di gioco."
+            "clear_logs_body": "Eliminare i file di log: {2}?\n\nI file di arresto anomalo, i log di sessione (tranne quello della sessione in corso), i rapporti di diagnostica salvati e la registrazione del tempo di gioco. Restano: i link dei rapporti inviati online (l'unico modo per rimuoverli) e il riferimento del blocco tempo di gioco.",
+            "mode_off_body": "Disattivare la modalità sviluppatore? I suoi strumenti spariscono da Aiuto e info › Sviluppatore e la registrazione del tempo di gioco si ferma. Sette pressioni di Y su Aiuto e info › Versione li riportano."
         },
         "error": {
             "not_confirmed": "il PIN non è stato inserito, quindi non è stato modificato nulla",
-            "session_closed": "il sistema ha chiuso la sessione del filtro famiglia; riprova"
+            "session_closed": "il sistema ha chiuso la sessione del filtro famiglia; riprova",
+            "fw_unsupported": "non supportato da questo firmware: Aiuto e info › Cerca aggiornamenti cerca un {0} che lo supporti",
+            "next_step": "Se succede di nuovo, invia un rapporto: Aiuto e info › Aiuto e diagnostica › Invia un rapporto online.",
+            "pt_not_understood": "le impostazioni del tempo di gioco della console sono in un formato che {0} non comprende, quindi non è stato modificato nulla. Invia un rapporto: Aiuto e info › Aiuto e diagnostica › Invia un rapporto online.",
+            "read_only": "la modalità sola lettura è attiva, non è stato cambiato nulla: disattivala in Aiuto e info › Aiuto e diagnostica › Sviluppatore › Modalità sola lettura"
         },
         "init_error": {
             "headline": "Impossibile aprire il servizio del filtro famiglia.",
@@ -2182,7 +2175,7 @@
         "summary": "Ogni {}, pausa di {}",
         "blocked_suspend": "Le pause richiedono «Solo avviso» (Timer › Quando il tempo è scaduto): la console fermerebbe il gioco a ogni pausa.",
         "blocked_alarm": "Attiva l’allarme «Avviso \"Tempo scaduto\"» (Timer › Avanzate): senza, la console non mostra alcun messaggio.",
-        "blocked_agent": "L’agente Boréale applica le pause e non è installato (Boréale › Componenti). Senza, nulla ricorda di riposare.",
+        "blocked_agent": "L’agente Boréale applica le pause e non è installato (Connessioni › Componenti). Senza, nulla ricorda di riposare.",
         "range": "Il gioco continuato va da 5 min a 4 h, una pausa da 1 min a 1 h, ed è più breve del gioco.",
         "no_week": "Non è stato possibile leggere la settimana del timer: le pause non possono ancora essere impostate.",
         "newer": "Le pause sono in un file scritto da un PlayGuard più recente: resta com’è.",
@@ -2333,11 +2326,24 @@
             "what": "Questa funzione usa un comando di test del sistema. Usala solo se sai perché ti serve."
         },
         "remove_limit": {
-            "what": "Nessun giorno avrà più un limite. Per annullare: Cronologia › Modifiche fatte da PlayGuard."
+            "what": "Nessun giorno avrà più un limite. Per annullare: Backup › Modifiche fatte da PlayGuard."
         },
         "clock": {
             "what": "Il tempo di gioco si basa sull'orologio di rete. Quando non è preciso (console che non raggiunge mai i server Nintendo), puoi impostarlo qui da un server orario pubblico.",
             "limits": "Cambiare l'orologio azzera il tempo di gioco di oggi: l'intero limite giornaliero torna disponibile."
         }
+    },
+    "sections": {
+        "play_timer": "Limiti, ora di dormire, pause, orologio",
+        "protection": "Limitazioni per età, PIN, homebrew",
+        "console": "Versioni, giochi installati, memoria",
+        "connections": "Home Assistant, server Lantern, agente",
+        "backups": "Salva, ripristina, modifiche",
+        "preferences": "Aspetto, lingua, notifiche",
+        "about": "Aggiornamenti, aiuto, registri"
+    },
+    "moved": {
+        "title": "Le impostazioni sono state spostate",
+        "intro": "Sette sezioni raccolgono ora tutte le impostazioni. Ecco dove trovare quelle che conoscevi:"
     }
 }

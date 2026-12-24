@@ -6,7 +6,6 @@
 #include <utility>
 #include <vector>
 
-#include <aurore/cadran/ui/action_sheet.hpp>
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/ui/mosaic.hpp>
 
@@ -14,7 +13,6 @@
 #include "action/console_actions.hpp"
 #include "action/day_plays_flow.hpp"
 #include "action/game_icons.hpp"
-#include "action/notices.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
 #include "activity/cadran_child_activity.hpp"
@@ -29,6 +27,7 @@
 #include "util/config.hpp"
 #include "util/date.hpp"
 #include "util/klog.hpp"
+#include "view/section_list.hpp"
 
 using namespace aurore::literals;
 
@@ -460,48 +459,20 @@ horizon_home::HorizonHome* make(Now now, Hooks hooks)
     today->home = home;
     home->addView(new MessagePlace(*home, scene::SIDES, scene::BAR), 1);   // over the landscape, before the bar
     home->registerAction("playguard/home/all_settings"_i18n, aurore::BUTTON_START, [](aurore::View*) {
-        open_all_tabs();
+        open_settings();
         return true;
     });
     return home;
 }
 
-void open_all_tabs()
+void open_settings()
 {
-    struct Entry
-    {
-        const char* id;
-        const char* icon;
-        int         position;
-    };
-    static constexpr Entry TABS[] = {
-        { "dashboard", "today", ui::tab::dashboard },
-        { "activity", "activity", ui::tab::activity },
-        { "play_timer", "timer", ui::tab::play_timer },
-        { "restrictions", "shield", ui::tab::restrictions },
-        { "security", "lock", ui::tab::security },
-        { "history", "history", ui::tab::history },
-        { "console", "gamepad", ui::tab::console },
-        { "boreale", "sparkle", ui::tab::boreale },
-        { "preferences", "settings", ui::tab::preferences },
-        { "about", "info", ui::tab::about },
-    };
-    auto* column = new mosaic::Column();
-    std::vector<int> positions;
-    for (const Entry& tab : TABS) {
-        const int count = notices::tab_count(tab.id);
-        column->add(tab_name(tab.id), count > 0 ? std::to_string(count) : "", mosaic::Column::Lead::ICON, tab.icon);
-        positions.push_back(tab.position);
-    }
-    klog::info("home", "all the tabs: {} in the sheet", positions.size());
-    column->on_choose = [positions](int index) {
-        const int position = positions[(size_t)index];
-        ui::close_sheet([position]() {
-            klog::info("home", "all the tabs: {} chosen", position);
-            TabScreenActivity::open(position);   // the whole tab, not its place
-        });
-    };
-    mosaic::open_side_sheet("playguard/home/all_settings"_i18n, "", column);
+    klog::info("home", "settings: the sections in the sheet");
+    // The sheet stays under the section: B comes back to it, on the same line
+    mosaic::open_side_sheet("playguard/home/all_settings"_i18n, "", new section_list::Sections([](int position) {
+        klog::info("home", "settings: section {} chosen", position);
+        TabScreenActivity::open(position);
+    }));
 }
 
 }   // namespace home_shore

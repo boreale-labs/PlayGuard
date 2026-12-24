@@ -23,7 +23,7 @@ inline constexpr const char* KIND_SYSTEM    = "system";      // the system's new
 inline constexpr const char* KIND_SUMMARY   = "summary";     // the play summaries
 inline constexpr const char* KIND_REMINDERS = "reminders";
 
-// The tabs are named as in the catalogs ("security", "console"): the sidebar
+// The tabs are named as in the catalogs ("protection", "console"): the sidebar
 // shows the entries to do there on a badge, and the other Boréale homebrews
 // open PlayGuard at it (--open=<tab>).
 notice_logic::Rules table();

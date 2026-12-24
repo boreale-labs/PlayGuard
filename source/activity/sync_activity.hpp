@@ -2,7 +2,7 @@
 // PlayGuard's (sync.conf: what orders from Home Assistant may do, what is
 // published, on the screen "Published data"; the broker's, link.conf, are
 // boreale-kit's screen, opened from here), the agent's own checks (agent.conf), its live status, "Sync now" and its log. Every change
-// of a setting goes through the PIN check of a console change (Security ›
+// of a setting goes through the PIN check of a console change (Protection ›
 // Protect PlayGuard with the PIN): the link can change the console.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once

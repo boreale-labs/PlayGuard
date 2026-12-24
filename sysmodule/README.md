@@ -2,7 +2,7 @@
 
 Two small Atmosphère sysmodules, both **optional**: PlayGuard works fully
 without them. PlayGuard carries a copy of each in its romfs and installs,
-updates, starts at boot or removes them from *Boréale › Components*
+updates, starts at boot or removes them from *Connections › Components*
 (`source/util/modules.hpp`, `source/action/components_setup.cpp`; the screens are boreale-kit's); each is
 also a download of its own on the releases page.
 

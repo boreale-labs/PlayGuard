@@ -1,4 +1,4 @@
-// PinActivity — Security › PIN: set or change the PIN, show it, protect
+// PinActivity — Protection › PIN: set or change the PIN, show it, protect
 // PlayGuard with it, ask it again, let it pause the parental controls.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once

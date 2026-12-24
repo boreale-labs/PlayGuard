@@ -17,7 +17,7 @@
 | **限制** | **游戏时间 › 网络时钟** |
 | ![限制](../../images/screenshots/restrictions.png) | ![网络时钟](../../images/screenshots/clock.png) |
 | **安全** | **偏好设置** |
-| ![安全](../../images/screenshots/security.png) | ![偏好设置](../../images/screenshots/preferences.png) |
+| ![安全](../../images/screenshots/protection.png) | ![偏好设置](../../images/screenshots/preferences.png) |
 
 ## 操作
 
@@ -348,7 +348,7 @@ PlayGuard 作为应用运行时，它自己的时间也会计入，所以今天�
 
 ## 限制——限制等级、年龄分级、交流
 
-*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **限制等级**：幼儿、儿童、青少年和自定义以方块并排显示，每个都写明它限制的内容（受限的显示珊瑚色的锁，允许的则显示绿色对勾，并列出它会阻止的已安装游戏；按 Ⓐ 设置；*自定义* 正在生效时，按 Ⓐ 前往下方它的设置）；*无* 在它们下方。正在生效的等级显示 *✓ 当前*；青绿色边框只出现在焦点所在之处。设置某个等级之前，会再说明一次它限制的内容（年龄限制、发布、交流）；*无* 会以珊瑚色询问，因为它会解除所有限制。
 - **等级的设置：** 年龄分级、发布到社交媒体、与他人交流。在预设等级下，这些是它自己的设置：更改其中一项会使等级变为 *自定义*，以该预设的设置加上这项更改为起点，更改前会先询问（列出各项设置）。
@@ -361,7 +361,7 @@ PlayGuard 作为应用运行时，它自己的时间也会计入，所以今天�
 
 ## 安全——PIN、解除、Homebrew 菜单、手机应用
 
-*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **顶部**有三个方块：PIN、手机应用（*Nintendo「家长控制」应用*）和 Homebrew 菜单，与 *偏好设置* 顶部相同的紧凑方块（名称，下方是状态）；需要处理时（没有 PIN；手机应用会覆盖限制），读数和方块边框变为琥珀色；Homebrew 菜单显示 *已开放* 或 *已锁定*（没有转发器时，开放也没有问题）。
 - **PIN ›**，一个单独的画面，包含与 PIN 有关的一切：设置或更改它（系统的 PIN 画面）、显示它、用它保护 PlayGuard、再次要求输入它、在你使用 PlayGuard 期间暂停家长控制。
@@ -452,7 +452,7 @@ PlayGuard 作为应用运行时，它自己的时间也会计入，所以今天�
 
 ## 历史记录——PlayGuard 更改了什么，以及备份
 
-*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **顶部**以方块显示记录了多少项更改以及最近一次备份的日期，与 *偏好设置* 顶部的方块相同；没有备份或 30 天内没有备份时，最近一次备份变为琥珀色。
 
@@ -522,7 +522,7 @@ PlayGuard 作为应用运行时，它自己的时间也会计入，所以今天�
 
 ## Boréale——远程连接、组件、其他自制软件
 
-*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 PlayGuard 与其他 Boréale 自制软件共享的内容，在一个单独的标签页中：*远程访问*、*组件* 和 *Boréale 自制软件*。
 

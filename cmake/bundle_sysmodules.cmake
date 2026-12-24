@@ -1,5 +1,5 @@
 # Copies the optional sysmodules made beside the app into the romfs, as
-# sysmodules/<name>/exefs.nsp and version.txt, for Boréale › Components (what the
+# sysmodules/<name>/exefs.nsp and version.txt, for Connections › Components (what the
 # kit's screen installs from: boreale-kit's util/sysmodule):
 # - rescue: sysmodule/rescue/out/playguard-rescue.nsp, with the app's version,
 #   whose number it follows (source=playguard);

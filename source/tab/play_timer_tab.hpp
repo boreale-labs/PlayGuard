@@ -4,7 +4,7 @@
 // short screen (activity/play_timer_screens and the others); what does not
 // apply now is not shown. With a sidebar, the week comes first as the editor
 // (CadranWeekView: A on a day edits it with the stick, the changes are saved
-// together; the time played in its bars). "Block all games" is Security's.
+// together; the time played in its bars). "Block all games" is Protection's.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 

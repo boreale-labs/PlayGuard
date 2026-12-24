@@ -193,7 +193,7 @@ void PlayTimerScreen::onContentAvailable()
     this->rows = std::make_unique<settings_rows::Rows>(root.getView(), std::move(lines));
     for (const char* id : { "ex_auto", "pa_alarm" })
         if (auto* cell = dynamic_cast<aurore::BooleanCell*>(this->rows->cell(id))) ui::guard_switch(cell);
-    // Removing the limit: last, apart, in coral (as Security's "Delete all").
+    // Removing the limit: last, apart, in coral (as Protection's "Delete all").
     if (aurore::DetailCell* remove = this->rows->cell("pa_remove")) remove->setMarginTop(24);
     cadran::List list(root, root);
     list.apply(this->rows->icons());

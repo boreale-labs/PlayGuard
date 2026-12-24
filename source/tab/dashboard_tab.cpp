@@ -60,7 +60,6 @@ DashboardTab::DashboardTab()
     pills->setWrap(aurore::Wrap::WRAP);
     this->build_outside_card(column, at);
     this->build_steps_card(column, at);
-    this->build_moved_card(column, at);
     // A server's message above them all; the tiles and the shore have theirs (activity/message_place).
     if (!cadran::mosaic::wanted() && !cadran::horizon::wanted()) {
         aurore::Box* message = message_flow::slot();
@@ -264,8 +263,8 @@ DashboardTab::DashboardTab()
         return true;
     });
     pc_card->registerClickAction([](aurore::View*) {
-        klog::debug("tab", "today: parental controls card, went to Security");
-        ui::open_tab(ui::tab::security);
+        klog::debug("tab", "today: parental controls card, went to Protection");
+        ui::open_tab(ui::tab::protection);
         return true;
     });
     // Inaccurate and writable: the guided measure-and-set path; else the clock's screen.
@@ -332,7 +331,6 @@ void DashboardTab::refresh()
     this->show_low(unlocked);
     this->show_outside_card(r.outside);
     this->show_steps_card(r.has_pin);
-    this->show_moved_card();
 }
 
 bool DashboardTab::home_counts() const

@@ -1,10 +1,10 @@
 # Testing on a console: forwarders and the homebrew menu
 
-What the desktop and web simulators cannot show: the console's own HOME menu, its PIN screen, Atmosphère reading `override_config.ini`, the recovery sysmodule at boot. Go through it on a console after a change to *Security › Forwarders* (the files under `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), and note in the pull request what was checked, on which firmware and Atmosphère.
+What the desktop and web simulators cannot show: the console's own HOME menu, its PIN screen, Atmosphère reading `override_config.ini`, the recovery sysmodule at boot. Go through it on a console after a change to *Protection › Forwarders* (the files under `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), and note in the pull request what was checked, on which firmware and Atmosphère.
 
 Before starting: a PIN on the console, sys-patch (or sigpatch files), sphaira in `/switch/sphaira/`, a computer with an SD card reader at hand, and preferably the recovery sysmodule installed (`playguard-rescue.zip`). Use a console you can put back as it was.
 
-First, *About › Developer › Console self-test* (developer mode, [troubleshooting](troubleshooting.md#developer-mode-investigating-a-new-firmware)): it checks what PlayGuard can by itself and writes `config/playguard/self-test.md`; paste it in the pull request. The steps below are what it cannot check: they need a hand on the console.
+First, *Help and about › Developer › Console self-test* (developer mode, [troubleshooting](troubleshooting.md#developer-mode-investigating-a-new-firmware)): it checks what PlayGuard can by itself and writes `config/playguard/self-test.md`; paste it in the pull request. The steps below are what it cannot check: they need a hand on the console.
 
 Each step: what to do, then what must happen. ☐ is to tick.
 
@@ -25,7 +25,7 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ *Ask for the PIN* switched on for sphaira, then start it from the HOME menu: the gate's screen (as PlayGuard's loading screen, *Protected by PlayGuard*, sphaira's icon and name, in PlayGuard's language and theme), then the console's PIN screen.
 - ☐ PlayGuard's *Preferences* set to another language than the console's and to the light theme, then sphaira started again: the gate in that language, on the light theme's white; *Theme* on *System*, it follows the console's theme. B on the PIN screen: how it went laid out as the loading screen, in the same language and theme.
 - ☐ The switch turned off, then ZR within 8 seconds: protected again (the PIN asked first when turning it off).
-- ☐ The PIN entered: sphaira starts. In PlayGuard: *History* has *Forwarder opened with the PIN*, and sphaira's icon has a check.
+- ☐ The PIN entered: sphaira starts. In PlayGuard: *Backups* has *Forwarder opened with the PIN*, and sphaira's icon has a check.
 - ☐ B on the PIN screen: back to the HOME menu, the gate saying *PIN not entered*, then *Refused today: 1*; once more: *Refused today: 2* while it asks.
 - ☐ Refused five times in a row (the default pause): the fifth says *It asks again at …*; started again before then, it says it is paused and never shows the PIN screen. In PlayGuard: the bell has the pause; *Lift the pause* (the PIN asked) and it asks again at once.
 - ☐ *Hours without the PIN* now included: it starts without the PIN, the gate saying so; the gate's screen names the hours and shows an open padlock after *Protected by PlayGuard*, sphaira's row in PlayGuard the same icon, *Details* the hours.
@@ -61,19 +61,19 @@ Each step: what to do, then what must happen. ☐ is to tick.
 
 ## 5. Backups
 
-- ☐ *History › Tries this week*: the refusals of section 2, by day.
-- ☐ *History › Save a backup* with forwarders made: the file (`config/playguard/backups/`) has a `forwarders` part.
+- ☐ *Backups › Tries this week*: the refusals of section 2, by day.
+- ☐ *Backups › Save a backup* with forwarders made: the file (`config/playguard/backups/`) has a `forwarders` part.
 - ☐ A forwarder deleted in System Settings, the backup restored: PlayGuard offers to put it back; once put back, it is on the HOME menu, protected as it was.
-- ☐ *History › Full backup › Save everything in one file*: a `.zip` in `config/playguard/full_backups/`, which opens on a computer and holds neither the PIN nor a token.
+- ☐ *Backups › Full backup › Save everything in one file*: a `.zip` in `config/playguard/full_backups/`, which opens on a computer and holds neither the PIN nor a token.
 - ☐ That file restored on the same console: nothing to change. With `config/playguard/nand/` renamed first (as after a lost SD card), the homebrews' accounts, the names, the pictures and the play history come back, and *All time* matches the console's own figures.
 - ☐ That file restored on another console: PlayGuard asks which account is which, asks for the PIN, and *Activity › Import* takes the play history away in one go.
-- ☐ *History › Lantern server*, with a server that keeps the backups of apps: found on the network (or its address entered), the sign-in approved from a phone, *Encrypted backups* appears; the recovery phrase written down and checked, the backup sent, and seen on the server's page without anything readable in it.
+- ☐ *Connections › Lantern server*, with a server that keeps the backups of apps: found on the network (or its address entered), the sign-in approved from a phone, *Encrypted backups* appears; the recovery phrase written down and checked, the backup sent, and seen on the server's page without anything readable in it.
 - ☐ That encrypted backup restored on the same console, then on another one with the phrase entered. The next day, PlayGuard started after some play sends one more by itself; with nothing changed, none.
 - ☐ A console signed in before its server kept the backups of apps is told to sign in again; with the server off, PlayGuard starts and closes as fast as before.
-- ☐ With a server that has messages: *History › Messages* appears (a console signed in before is told to sign in again, and the server's list then shows it once, with PlayGuard and its version). A message sent from the server's page shows as a banner on *Today* within five minutes, in the bell, and is read, answered and removed from its screen.
+- ☐ With a server that has messages: *Connections › Messages* appears (a console signed in before is told to sign in again, and the server's list then shows it once, with PlayGuard and its version). A message sent from the server's page shows as a banner on *Today* within five minutes, in the bell, and is read, answered and removed from its screen.
 - ☐ *Message settings › Shown at most as › Full screen*: a message asked for on the whole screen opens once as PlayGuard starts, image and buttons included; with the PIN asked to open PlayGuard or a start on the child screen, never before the parent is in; with PlayGuard opened over a game, never.
 - ☐ With a server that asks what a console may share: the question comes once after the sign-in, or as PlayGuard starts; *No thanks* and leaving it need no PIN, *Turn it all on* does. The server's page then shows the console's version and model, Atmosphère and the minutes by week, the same as *Activity* shows for a whole week, and nothing of the homebrews.
-- ☐ *History › Sharing with the server*: one thing turned off leaves the server's page, then all of it, without the PIN. Nothing is sent with PlayGuard opened over a game. *Disconnect this server* takes the console off the server's list; with the server off, PlayGuard disconnects all the same and says that the access is still there.
+- ☐ *Connections › Sharing with the server*: one thing turned off leaves the server's page, then all of it, without the PIN. Nothing is sent with PlayGuard opened over a game. *Disconnect this server* takes the console off the server's list; with the server off, PlayGuard disconnects all the same and says that the access is still there.
 
 ## Afterwards
 

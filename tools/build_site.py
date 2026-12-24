@@ -86,7 +86,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' 
        "form-action 'none'")
 # The console's screens tools/site_screenshots.mjs takes in each language,
 # which the documentation shows in the page's.
-LOCALIZED_SHOTS = ["dashboard", "play_timer", "per_day", "activity", "activity_game", "restrictions", "security", "console",
+LOCALIZED_SHOTS = ["dashboard", "play_timer", "per_day", "activity", "activity_game", "restrictions", "protection", "console",
                    "clock", "preferences"]
 
 ROOT = "."

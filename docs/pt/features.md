@@ -17,7 +17,7 @@ As capturas de ecrã mostram o tema escuro, o predefinido do PlayGuard (em ingl�
 | **Restrições** | **Tempo de jogo › Relógio de rede** |
 | ![Restrições](../../images/screenshots/restrictions.png) | ![Relógio de rede](../../images/screenshots/clock.png) |
 | **Segurança** | **Preferências** |
-| ![Segurança](../../images/screenshots/security.png) | ![Preferências](../../images/screenshots/preferences.png) |
+| ![Segurança](../../images/screenshots/protection.png) | ![Preferências](../../images/screenshots/preferences.png) |
 
 ## Comandos
 
@@ -348,7 +348,7 @@ Tempo por jogo **hoje**, nos **últimos 7 dias** e **no total**, a partir do pr�
 
 ## Restrições — nível, classificação etária, comunicação
 
-*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **O nível de restrição:** Criança pequena, Criança, Adolescente e Personalizado lado a lado em mosaicos, cada um com o que restringe (um cadeado coral para o que é restrito, um visto verde no resto, e os jogos instalados que bloqueia; Ⓐ escolhe-o; com *Personalizado* em vigor, Ⓐ leva às suas definições, mais abaixo); *Nenhum* por baixo deles. O nível em vigor diz *✓ Atual*; o contorno verde-azulado só está onde está o foco. O que um nível restringe (limite de idade, publicações, comunicação) é dito de novo antes de ser aplicado; *Nenhum* pergunta a coral, pois levanta todas as restrições.
 - **As definições do nível:** classificação etária, publicação nas redes sociais, comunicação com outras pessoas. Num nível predefinido, são as dele: alterar uma torna o nível *Personalizado*, a partir das definições do nível predefinido com essa alteração, depois de perguntar (com as definições listadas).
@@ -361,7 +361,7 @@ Tempo por jogo **hoje**, nos **últimos 7 dias** e **no total**, a partir do pr�
 
 ## Segurança — o PIN, o desbloqueio, o menu homebrew, a aplicação móvel
 
-*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **No topo**, três mosaicos: o PIN, a aplicação móvel (*Aplicação Nintendo Controlo Parental*) e o menu homebrew, nos mesmos mosaicos compactos do topo de *Preferências* (o nome, com o estado por baixo); a leitura e o contorno do mosaico ficam âmbar quando é preciso intervir (sem PIN; uma aplicação móvel que substituiria os limites); o menu homebrew indica *Aberto* ou *Bloqueado* (aberto não é problema sem forwarders).
 - **PIN ›**, um ecrã próprio, reúne tudo sobre o PIN: defini-lo ou alterá-lo (ecrã de PIN do sistema), mostrá-lo, proteger o PlayGuard com ele, voltar a pedi-lo, pôr o controlo parental em pausa enquanto está no PlayGuard.
@@ -451,7 +451,7 @@ Duas confirmações, irreversível; antes é guardada uma cópia de segurança d
 
 ## Histórico — o que o PlayGuard alterou, e as cópias de segurança
 
-*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **No topo**, quantas alterações estão registadas e o dia da última cópia de segurança em mosaicos, os mesmos do topo de *Preferências*; a última cópia de segurança fica âmbar quando não há nenhuma ou nenhuma há 30 dias.
 
@@ -521,7 +521,7 @@ Uma linha no fim do ecrã abre *Todos os jogos* (todos os jogos jogados, todas a
 
 ## Boréale — a ligação remota, os componentes, os outros homebrews
 
-*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 O que o PlayGuard partilha com os outros homebrews Boréale, num separador próprio: *Acesso remoto*, *Componentes* e *Homebrews*.
 

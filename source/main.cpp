@@ -75,14 +75,13 @@
 #include "core/sim_env.h"
 #include "tab/about_tab.hpp"
 #include "tab/activity_tab.hpp"
-#include "tab/boreale_hub_tab.hpp"
+#include "tab/backups_tab.hpp"
+#include "tab/connections_tab.hpp"
 #include "tab/console_tab.hpp"
 #include "tab/dashboard_tab.hpp"
-#include "tab/history_tab.hpp"
 #include "tab/play_timer_tab.hpp"
 #include "tab/preferences_tab.hpp"
-#include "tab/restrictions_tab.hpp"
-#include "tab/security_tab.hpp"
+#include "tab/protection_tab.hpp"
 #include "ui/festive_overlay.hpp"
 #include "ui/play_ui.hpp"
 #include "util/appearance.hpp"
@@ -306,8 +305,8 @@ void show_first(aurore::Activity* first)
     aurore::Application::setRedrawOnDemand(config::get().redraw_on_demand);
     aurore::Logger::debug("start-up: redraw on demand {}", config::get().redraw_on_demand ? "on" : "off");
     crypto_flow::apply();       // Help & diagnostics › Developer › Encryption: which AES and SHA-256 the sealed secrets run on
-    server_backup_flow::start();    // History › Encrypted backups: the one of the day, once agreed to
-    log_prune_flow::run();  // the reports and crashes past the limits of About › Help & diagnostics
+    server_backup_flow::start();    // Backups › Encrypted backups: the one of the day, once agreed to
+    log_prune_flow::run();  // the reports and crashes past the limits of Help and about › Help & diagnostics
     migration_flow::clean_logs();   // after the prune: only what is kept is read
     mark_step(StartupStep_FirstScreen, "firstscreen");
     rollback_flow::started();   // this build starts: nothing to go back from
@@ -447,11 +446,10 @@ void register_views()
     aurore::Application::registerXMLView("DashboardTab",    DashboardTab::create);
     aurore::Application::registerXMLView("PlayTimerTab",    PlayTimerTab::create);
     aurore::Application::registerXMLView("ActivityTab",     ActivityTab::create);
-    aurore::Application::registerXMLView("RestrictionsTab", RestrictionsTab::create);
-    aurore::Application::registerXMLView("SecurityTab",     SecurityTab::create);
-    aurore::Application::registerXMLView("HistoryTab",      HistoryTab::create);
+    aurore::Application::registerXMLView("ProtectionTab",   ProtectionTab::create);
+    aurore::Application::registerXMLView("BackupsTab",      BackupsTab::create);
     aurore::Application::registerXMLView("ConsoleTab",      ConsoleTab::create);
-    aurore::Application::registerXMLView("BorealeHubTab",   BorealeHubTab::create);
+    aurore::Application::registerXMLView("ConnectionsTab",  ConnectionsTab::create);
     aurore::Application::registerXMLView("PreferencesTab",  PreferencesTab::create);
     aurore::Application::registerXMLView("AboutTab",        AboutTab::create);
 

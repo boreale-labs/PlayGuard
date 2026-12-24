@@ -213,7 +213,7 @@ less is best; a larger one is made smaller when loaded.
 
 | Key | What |
 | --- | --- |
-| `logo` | PlayGuard's logo: the header's mark, *About*, and the loading screen (unless the theme gives the loading picture below). Fitted in the logo's square, drawn as it is |
+| `logo` | PlayGuard's logo: the header's mark, *Help and about*, and the loading screen (unless the theme gives the loading picture below). Fitted in the logo's square, drawn as it is |
 | `icon.<name>` | One of Cadran's icons (`settings`, `info`, `today`, `timer`…), on the sidebar, the rows and the sheets |
 | `icon.<name>.tint` | `true`: the picture is a shape drawn in the icon's colour (draw it white on transparent); `false`, the default: in its own colours |
 | `image.<slot>` | One of PlayGuard's pictures (below) |
@@ -333,7 +333,7 @@ decor.top_fit = tile
   PlayGuard's own colours, in the light or dark theme.
 - **PlayGuard's logo** (the header's mark, the loading screen's icon) and the
   wordmark, unless the theme gives pictures for them (`logo`, `image.…`,
-  above), and the French flag in *About*.
+  above), and the French flag in *Help and about*.
 - **The QR codes** stay dark on white, as phones read them best.
 - **The games' covers and icons**.
 

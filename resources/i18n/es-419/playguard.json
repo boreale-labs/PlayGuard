@@ -5,17 +5,15 @@
     },
     "tabs": {
         "dashboard": "Hoy",
-        "play_timer": "Tiempo de juego",
         "activity": "Actividad",
-        "restrictions": "Restricciones",
-        "clock": "Reloj de red",
-        "security": "Seguridad",
-        "history": "Historial",
-        "boreale_hub": "Boréale",
-        "boreale": "Boréale",
+        "play_timer": "Tiempo de juego",
+        "protection": "Protección",
         "console": "Consola",
+        "connections": "Conexiones",
+        "backups": "Respaldos",
         "preferences": "Preferencias",
-        "about": "Información"
+        "about": "Ayuda e info",
+        "clock": "Reloj de red"
     },
     "hints": {
         "refresh": "Actualizar",
@@ -65,7 +63,7 @@
         "risk_confirm": "Asumir el riesgo",
         "remember": "Recordar esta elección para este firmware y esta versión",
         "note": "Puedes volver a esta pantalla desde Consola › Compatibilidad.",
-        "update_toast": "PlayGuard {} es compatible con el firmware {}: Información › Buscar actualizaciones."
+        "update_toast": "PlayGuard {} es compatible con el firmware {}: Ayuda e info › Buscar actualizaciones."
     },
     "home": {
         "clock": "Reloj",
@@ -73,7 +71,7 @@
         "left_of": "restantes de {}",
         "free_played": "jugado hoy · sin límite",
         "left_today": "restantes hoy",
-        "all_settings": "Todos los ajustes",
+        "all_settings": "Ajustes",
         "week": "Semana",
         "rules": "Reglas",
         "week_total": "{} en 7 días",
@@ -137,16 +135,6 @@
         "outside_clock": "Se cambió el reloj de la consola.",
         "outside_limits": "Los límites se cambiaron fuera de PlayGuard, por ejemplo desde la aplicación del celular.",
         "outside_dismiss": "Ocultar este aviso",
-        "moved_title": "Los ajustes cambiaron de lugar",
-        "moved_clock": "El reloj de red ahora está en {}.",
-        "moved_forwarders": "Los forwarders ahora están en {}.",
-        "moved_updates": "Los ajustes de actualización ahora están en {}.",
-        "moved_boreale": "El acceso remoto, los módulos opcionales y los homebrews de Boréale ahora están en {}.",
-        "moved_logs": "Los registros y reportes ahora están en {}.",
-        "moved_console_lock": "“Bloquear todos los juegos” ahora está en {}.",
-        "moved_day_limits": "El mismo límite todos los días, los días de semana y el fin de semana, y los perfiles ahora están en {}.",
-        "moved_remove_limit": "Quitar el límite ahora está en {}.",
-        "moved_dismiss": "Entendido, ocultar",
         "bonus_row": "Otro día…",
         "bonus_planned_row": "{}: {} previsto (quitar…)",
         "bonus_day_title": "¿Tiempo extra qué día?",
@@ -162,7 +150,7 @@
         "title": "Primeros pasos",
         "open": "Primeros pasos",
         "headline": "Tres pasos y la consola queda protegida. Presiona A en un paso para realizarlo.",
-        "all_done": "Todo listo: la consola está protegida. Puedes volver aquí cuando quiera desde Información › Ayuda y diagnóstico.",
+        "all_done": "Todo listo: la consola está protegida. Puedes volver aquí cuando quiera desde Ayuda e info › Ayuda y diagnóstico.",
         "section_steps": "Pasos",
         "step_pin": "1. Definir un PIN de control parental",
         "step_limit": "2. Elegir un límite diario de tiempo de juego",
@@ -242,7 +230,7 @@
         "bedtime_end_confirm": "¿Permitir volver a jugar a las {} los días con alarma de hora de dormir?",
         "bedtime_written": "Alarma de hora de dormir cambiada.",
         "bedtime_err": "No se pudo cambiar la alarma de hora de dormir",
-        "bedtime_unknown": "PlayGuard no encuentra la alarma de hora de dormir de esta consola donde la espera en la configuración del temporizador, así que no la cambia. Usa la aplicación o envía un informe de diagnóstico (Información › Ayuda y diagnóstico) para que se pueda admitir.",
+        "bedtime_unknown": "PlayGuard no encuentra la alarma de hora de dormir de esta consola donde la espera en la configuración del temporizador, así que no la cambia. Usa la aplicación o envía un informe de diagnóstico (Ayuda e info › Ayuda y diagnóstico) para que se pueda admitir.",
         "bedtime_end_needs_alarm": "Activa primero la alarma de hora de dormir.",
         "section_advanced": "Avanzado",
         "section_extra": "Tiempo extra",
@@ -262,7 +250,7 @@
         "confirm_uniform": "¿Fijar el límite en {} para todos los días?",
         "confirm_uniform_zero": "¿Fijar 0 minutos para todos los días?\n\nEso significa no poder jugar nada. Para desactivar el temporizador, usa “Quitar el límite de tiempo de juego”.",
         "confirm_set": "Aplicar",
-        "remove_body": "¿Quitar el límite de tiempo de juego de todos los días?\n\nNingún día tendrá límite. Para deshacerlo: Historial › Cambios hechos con PlayGuard.",
+        "remove_body": "¿Quitar el límite de tiempo de juego de todos los días?\n\nNingún día tendrá límite. Para deshacerlo: Respaldos › Cambios hechos con PlayGuard.",
         "remove_confirm": "Quitar",
         "gate": {
             "body": "El temporizador de juego está en marcha, así que primero se desbloquea temporalmente el control parental con el PIN guardado (no necesitas recordarlo).",
@@ -495,6 +483,7 @@
         }
     },
     "restrictions": {
+        "title": "Restricciones de edad",
         "section_level": "Nivel de restricción",
         "levels": {
             "0": "Ninguno",
@@ -647,7 +636,7 @@
         "banner_action": "Reactivar",
         "section_danger": "Zona de peligro",
         "delete": "Eliminar todo el control parental…",
-        "delete_body": "¿Eliminar todo el control parental?\n\nEsto borra el PIN, todas las restricciones y el límite de tiempo de juego. No se puede deshacer, pero antes se guarda un respaldo de la configuración (sin el PIN) en la tarjeta SD: Historial › Restaurar un respaldo.",
+        "delete_body": "¿Eliminar todo el control parental?\n\nEsto borra el PIN, todas las restricciones y el límite de tiempo de juego. No se puede deshacer, pero antes se guarda un respaldo de la configuración (sin el PIN) en la tarjeta SD: Respaldos › Restaurar un respaldo.",
         "delete_body2": "Última confirmación: ¿eliminarlo todo ahora?",
         "delete_confirm": "Eliminar",
         "delete_confirm2": "Eliminar definitivamente",
@@ -694,7 +683,7 @@
         "off_body": "¿Desbloquear los juegos? Se restauran los límites de tiempo de juego anteriores.",
         "off_confirm": "Desbloquear los juegos",
         "off_done": "Juegos desbloqueados.",
-        "blocks_change": "“Bloquear todos los juegos” está activado: el límite de cada día se queda en 0. Desactívalo primero en la pestaña Seguridad.",
+        "blocks_change": "“Bloquear todos los juegos” está activado: el límite de cada día se queda en 0. Desactívalo primero en la pestaña Protección.",
         "state": "Todos los juegos bloqueados"
     },
     "rescue": {
@@ -1038,7 +1027,7 @@
         "pin_confirm": "¿Pedir el PIN del control parental cada vez que {} se inicie desde el menú HOME? PlayGuard se abre primero, con la pantalla del PIN de la consola, así que su .nro debe quedarse donde está. Desde el menú homebrew, el .nro se sigue iniciando sin el PIN.",
         "pin_added": "{} pide el PIN",
         "pin_removed": "{} ya no pide el PIN",
-        "pin_no_pin": "Define primero un PIN del control parental (Seguridad › Definir o cambiar el PIN): sin él, no hay nada que pedir.",
+        "pin_no_pin": "Define primero un PIN del control parental (Protección › Definir o cambiar el PIN): sin él, no hay nada que pedir.",
         "reinstall_all": "Reinstalar todos",
         "reinstall_all_confirm": "¿Volver a instalar los {} forwarders creados por PlayGuard? Cada uno toma el icono y la versión actuales de su .nro, y la puerta del PIN de este PlayGuard; uno eliminado del menú HOME vuelve.",
         "reinstalled_n": "{} forwarders reinstalados",
@@ -1233,7 +1222,7 @@
         "cell": "Bloquear el menú homebrew",
         "state_locked": "Bloqueado",
         "state_open": "Abierto",
-        "need_pin": "un PIN del control parental en la consola (Seguridad › Definir o cambiar el PIN)",
+        "need_pin": "un PIN del control parental en la consola (Protección › Definir o cambiar el PIN)",
         "need_patches": "los parches de firma que necesitan los forwarders (sys-patch: ver Consola › Parches de juegos)",
         "need_self": "el forwarder de PlayGuard en el menú HOME (arriba)",
         "need_menu": "un forwarder de sphaira o de hbmenu protegido con el PIN (Otro homebrew, luego Proteger con el PIN)",
@@ -1365,7 +1354,7 @@
         "nothing_differs": "La consola ya tiene esta configuración: no cambiaría nada.",
         "restore_confirm": "Restaurar",
         "not_restored_advanced": "no restaurado: las acciones avanzadas del temporizador están desactivadas",
-        "no_pin_note": "Esta consola no tiene ningún PIN definido: el respaldo no contiene ninguno. Defínelo después en la pestaña Seguridad.",
+        "no_pin_note": "Esta consola no tiene ningún PIN definido: el respaldo no contiene ninguno. Defínelo después en la pestaña Protección.",
         "restored": "Configuración restaurada.",
         "restore_err": "No restaurado: {}",
         "before_delete_err": "No se pudo guardar antes ningún respaldo ({}).\n\n¿Eliminarlo todo de todos modos?",
@@ -1378,7 +1367,7 @@
         "fw_missing": "faltan {}",
         "fw_put_back": "volver a ponerlos",
         "forwarders_lock_title": "El menú homebrew estaba bloqueado",
-        "forwarders_lock": "Lo estaba cuando se hizo esta copia. Vuelve a bloquearlo desde Seguridad › Forwarders: primero pasan sus comprobaciones."
+        "forwarders_lock": "Lo estaba cuando se hizo esta copia. Vuelve a bloquearlo desde Protección › Forwarders: primero pasan sus comprobaciones."
     },
     "full_backup": {
         "section": "Respaldo completo",
@@ -1478,7 +1467,7 @@
         "migration_log_ids_detail": "Número de serie e identificadores quitados de los registros anteriores",
         "migrations_confirm": "Ejecutar",
         "migrations_done": "Migraciones ejecutadas de nuevo ({} pasos). Elementos movidos: {}. El detalle está en el registro de sesión.",
-        "enabled": "Modo desarrollador activado: ve Información › Desarrollador.",
+        "enabled": "Modo desarrollador activado: ve Ayuda e info › Desarrollador.",
         "self_test": "Autoprueba de la consola",
         "self_test_written": "Guardado en {}: pégalo en la pull request.",
         "self_test_not_written": "No guardado: {}",
@@ -1498,7 +1487,6 @@
     },
     "history": {
         "title": "Historial de cambios",
-        "tab_intro": "Cada cambio de los ajustes y sus copias de seguridad. Lo que se jugó está en Actividad.",
         "tile_changes": "Cambios",
         "none": "Aún no hay nada registrado. Aquí aparece cada cambio que PlayGuard hace en la consola (límites, nivel de restricción, PIN, desbloqueos…).",
         "note": "Los {} cambios más recientes, guardados en la tarjeta SD en {}. A en un cambio lo muestra y, si es posible, restablece el valor anterior.",
@@ -1650,7 +1638,7 @@
     },
     "sync": {
         "title": "Acceso remoto",
-        "intro": "Enlaza esta consola con un broker MQTT (la app Mosquitto de Home Assistant, o cualquier otro): Home Assistant muestra entonces su estado y su tiempo de juego, y puede enviarle órdenes. El enlace funciona mientras PlayGuard está abierto, o todo el tiempo con el agente Boréale (Boréale › Agente Boréale), que lo mantiene para todos los homebrews de Boréale. Los ajustes del broker se guardan en {}, el resto en {}.",
+        "intro": "Enlaza esta consola con un broker MQTT (la app Mosquitto de Home Assistant, o cualquier otro): Home Assistant muestra entonces su estado y su tiempo de juego, y puede enviarle órdenes. El enlace funciona mientras PlayGuard está abierto, o todo el tiempo con el agente Boréale (Conexiones › Agente Boréale), que lo mantiene para todos los homebrews de Boréale. Los ajustes del broker se guardan en {}, el resto en {}.",
         "section_status": "Enlace con Home Assistant (MQTT)",
         "status": "Estado",
         "sync_now": "Sincronizar ahora",
@@ -1719,7 +1707,7 @@
         "status_agent": "El agente {} mantiene el enlace: PlayGuard le pasa lo que lee y ejecuta las órdenes que le transmite.",
         "status_agent_read_only": "Por sí solo, el agente no cambia nada: PlayGuard estaba en modo de solo lectura, o el firmware cambió desde la última vez que se ejecutó PlayGuard.",
         "state_agent": "{} · a través del agente",
-        "state_agent_refused": "El agente {} necesita una actualización (Boréale › Agente Boréale)",
+        "state_agent_refused": "El agente {} necesita una actualización (Conexiones › Agente Boréale)",
         "ask_body": "Llegó una orden por el enlace remoto: {}.\n\n¿Ejecutarla en esta consola?",
         "ask_confirm": "Ejecutarla",
         "done": "Orden remota ejecutada: {}.",
@@ -2131,7 +2119,7 @@
         "remove": "Quitarlo",
         "removed": "Perfil programado quitado.",
         "soon": "Con Home Assistant",
-        "soon_note": "PlayGuard solo funciona mientras está abierto, así que no puede cambiar de perfil el día indicado por sí solo. Home Assistant sí puede: Boréale › Acceso remoto enlaza la consola con él, y una automatización elige el perfil (su selector Perfil) a partir de un calendario o de las vacaciones escolares."
+        "soon_note": "PlayGuard solo funciona mientras está abierto, así que no puede cambiar de perfil el día indicado por sí solo. Home Assistant sí puede: Conexiones › Acceso remoto enlaza la consola con él, y una automatización elige el perfil (su selector Perfil) a partir de un calendario o de las vacaciones escolares."
     },
     "sigpatch": {
         "set_aside": "Apartar los archivos sigpatch",
@@ -2150,11 +2138,16 @@
         },
         "dev": {
             "clear_cache_body": "¿Eliminar la caché: {2}?\n\nLos nombres e íconos de los juegos, las últimas cifras de Actividad y la lista de compilaciones de desarrollo. {0} los vuelve a leer de la consola cuando los necesita: en el próximo inicio, la pestaña Actividad tarda un poco más.",
-            "clear_logs_body": "¿Eliminar los archivos de registro: {2}?\n\nLos archivos de fallas, los registros de sesión (salvo el de esta sesión), los informes de diagnóstico guardados y el registro del temporizador de juego. Se conservan: los enlaces de los informes enviados en línea (la única forma de eliminarlos) y la referencia del bloque del temporizador."
+            "clear_logs_body": "¿Eliminar los archivos de registro: {2}?\n\nLos archivos de fallas, los registros de sesión (salvo el de esta sesión), los informes de diagnóstico guardados y el registro del temporizador de juego. Se conservan: los enlaces de los informes enviados en línea (la única forma de eliminarlos) y la referencia del bloque del temporizador.",
+            "mode_off_body": "¿Desactivar el modo desarrollador? Sus herramientas salen de Ayuda e info › Desarrollador y el registro del temporizador se detiene. Siete pulsaciones de Y en Ayuda e info › Versión las recuperan."
         },
         "error": {
             "not_confirmed": "no se ingresó el PIN, así que no se cambió nada",
-            "session_closed": "el sistema cerró la sesión del control parental; inténtalo de nuevo"
+            "session_closed": "el sistema cerró la sesión del control parental; inténtalo de nuevo",
+            "fw_unsupported": "no compatible con este firmware: Ayuda e info › Buscar actualizaciones busca un {0} compatible",
+            "next_step": "Si vuelve a ocurrir, envía un informe: Ayuda e info › Ayuda y diagnóstico › Enviar un informe en línea.",
+            "pt_not_understood": "los ajustes del tiempo de juego de la consola están en un formato que {0} no entiende, así que no se cambió nada. Envía un informe: Ayuda e info › Ayuda y diagnóstico › Enviar un informe en línea.",
+            "read_only": "el modo de solo lectura está activado, no se cambió nada: desactívalo en Ayuda e info › Ayuda y diagnóstico › Desarrollador › Modo de solo lectura"
         },
         "init_error": {
             "headline": "No se pudo abrir el servicio de control parental.",
@@ -2182,7 +2175,7 @@
         "summary": "Cada {}, pausa de {}",
         "blocked_suspend": "Las pausas necesitan «Solo avisar» (Temporizador › Cuando se acabe el tiempo): la consola detendría el juego en cada pausa.",
         "blocked_alarm": "Activa la alarma «Alarma de “Se acabó el tiempo”» (Temporizador › Avanzado): sin ella, la consola no muestra ningún mensaje.",
-        "blocked_agent": "El agente Boréale aplica las pausas y no está instalado (Boréale › Componentes). Sin él, nada recuerda descansar.",
+        "blocked_agent": "El agente Boréale aplica las pausas y no está instalado (Conexiones › Componentes). Sin él, nada recuerda descansar.",
         "range": "El juego seguido va de 5 min a 4 h, una pausa de 1 min a 1 h, y es más corta que el juego.",
         "no_week": "No se pudo leer la semana del temporizador: aún no se pueden configurar las pausas.",
         "newer": "Las pausas están en un archivo escrito por un PlayGuard más reciente: se deja tal cual.",
@@ -2333,11 +2326,24 @@
             "what": "Esto usa un comando de prueba del sistema. Úsalo solo si sabes por qué lo necesitas."
         },
         "remove_limit": {
-            "what": "Ningún día tendrá límite. Para deshacerlo: Historial › Cambios hechos con PlayGuard."
+            "what": "Ningún día tendrá límite. Para deshacerlo: Respaldos › Cambios hechos con PlayGuard."
         },
         "clock": {
             "what": "El temporizador de juego depende del reloj de red. Si es impreciso (una consola que nunca llega a los servidores de Nintendo), ajústalo aquí con un servidor de hora público.",
             "limits": "Cambiar el reloj pone a cero el tiempo de juego de hoy: vuelve a estar disponible todo el límite diario."
         }
+    },
+    "sections": {
+        "play_timer": "Límites, hora de dormir, pausas, reloj",
+        "protection": "Restricciones de edad, PIN, homebrews",
+        "console": "Versiones, juegos instalados, almacenamiento",
+        "connections": "Home Assistant, servidor Lantern, agente",
+        "backups": "Guardar, restaurar, cambios",
+        "preferences": "Apariencia, idioma, notificaciones",
+        "about": "Actualizaciones, ayuda, registros"
+    },
+    "moved": {
+        "title": "Los ajustes cambiaron de lugar",
+        "intro": "Siete secciones reúnen ahora todos los ajustes. Aquí está lo que quizás busques:"
     }
 }

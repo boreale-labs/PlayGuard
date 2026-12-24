@@ -1005,7 +1005,7 @@ jobs:
           # (source/core/*.c, the __SWITCH__ paths) is only built here.
           make dist CMAKE_ARGS=-DPLAYGUARD_WERROR=ON
           # make dist builds the optional sysmodules first and bundles them in
-          # the romfs (Boréale › Components); each is also its own asset
+          # the romfs (Connections › Components); each is also its own asset
           # (sysmodule/rescue/, library/boreale-link/agent/).
           make dist-rescue dist-agent
           # This build's hit rate, for the summary (the second build below takes nothing from it).

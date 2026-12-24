@@ -145,8 +145,10 @@ void set_open_route(int argc, char** argv)
     char route[BL_NOTICE_ROUTE_MAX];
     s_open_route.clear();
     if (!bl_open_route(argc, argv, route, sizeof(route))) return;
+    // The entries another homebrew shows may be those of an earlier PlayGuard
+    const std::string now = config::tab_now(route);
     for (const char* tab : config::START_TABS)
-        if (std::string(route) == tab) s_open_route = route;
+        if (now == tab) s_open_route = now;
 }
 
 const char* repo_url()         { return "https://github.com/boreale-labs/PlayGuard"; }

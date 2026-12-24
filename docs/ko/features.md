@@ -17,7 +17,7 @@
 | **제한** | **플레이 타이머 › 네트워크 시계** |
 | ![제한](../../images/screenshots/restrictions.png) | ![네트워크 시계](../../images/screenshots/clock.png) |
 | **보안** | **환경 설정** |
-| ![보안](../../images/screenshots/security.png) | ![환경 설정](../../images/screenshots/preferences.png) |
+| ![보안](../../images/screenshots/protection.png) | ![환경 설정](../../images/screenshots/preferences.png) |
 
 ## 조작 방법
 
@@ -348,7 +348,7 @@ PlayGuard가 애플리케이션으로 실행되는 동안에는 PlayGuard 자체
 
 ## 제한 — 레벨, 연령 등급, 커뮤니케이션
 
-*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **제한 레벨:** 유아, 어린이, 청소년, 사용자 설정이 타일로 나란히 놓이며, 각각 무엇을 제한하는지 표시됩니다(제한되는 것에는 산호색 자물쇠, 허용되는 것에는 초록색 체크 표시, 그리고 그 레벨이 차단하는 설치된 게임. Ⓐ로 설정. 적용 중인 *사용자 설정*에서는 Ⓐ로 아래의 설정으로 이동). *없음*은 그 아래에 있습니다. 적용 중인 레벨에는 *✓ 현재*가 표시되며, 청록색 테두리는 포커스가 있는 곳에만 있습니다. 레벨이 제한하는 것(연령 제한, 게시, 커뮤니케이션)은 설정하기 전에 다시 알려 줍니다. *없음*은 모든 제한을 해제하므로 산호색으로 확인합니다.
 - **레벨의 설정:** 연령 등급, SNS 게시, 다른 사람과의 커뮤니케이션. 프리셋 레벨에서는 그 레벨 자체의 설정이며, 하나를 바꾸면 프리셋의 설정에 그 변경을 더한 상태로 레벨이 *사용자 설정*이 됩니다. 그 전에 확인합니다(설정 목록 표시).
@@ -361,7 +361,7 @@ PlayGuard가 애플리케이션으로 실행되는 동안에는 PlayGuard 자체
 
 ## 보안 — PIN, 해제, Homebrew 메뉴, 스마트폰 앱
 
-*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **맨 위**에는 타일 3개가 있습니다. PIN, 스마트폰 앱(*Nintendo 자녀 보호 기능 앱*), Homebrew 메뉴이며, *환경 설정* 맨 위와 같은 작은 타일(이름과 그 아래의 상태)입니다. 확인이 필요하면(PIN 없음, 제한을 덮어쓸 스마트폰 앱) 값과 타일 테두리가 호박색이 됩니다. Homebrew 메뉴는 *열림* 또는 *잠김*으로 표시됩니다(포워더가 없으면 열려 있어도 괜찮습니다).
 - **PIN ›**은 별도 화면으로, PIN에 관한 모든 것이 있습니다. 설정 또는 변경(시스템 PIN 화면), 표시, PlayGuard 보호, 다시 묻기, PlayGuard를 사용하는 동안 자녀 보호 일시 중지입니다.
@@ -452,7 +452,7 @@ PlayGuard 자체의 PIN입니다.
 
 ## 변경 기록 — PlayGuard가 바꾼 것과 백업
 
-*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **맨 위**에는 기록된 변경의 수와 마지막 백업 날짜가 *환경 설정* 맨 위와 같은 타일로 표시됩니다. 백업이 없거나 30일 동안 없으면 마지막 백업이 호박색이 됩니다.
 
@@ -522,7 +522,7 @@ PlayGuard 자체의 PIN입니다.
 
 ## Boréale — 원격 연결, 구성 요소, 다른 홈브루
 
-*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[시뮬레이터에서 체험하기 ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 PlayGuard가 다른 Boréale 홈브루와 함께 쓰는 것을 따로 모은 탭입니다. *원격 접속*, *구성 요소*, *Boréale 홈브루*입니다.
 

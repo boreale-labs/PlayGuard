@@ -52,7 +52,7 @@ Mosquitto de Home Assistant est le plus simple.
    aléatoire (8 caractères, jamais le numéro de série), et **État** (de retour
    sur *Accès à distance*) affiche *En ligne* en quelques secondes.
 
-Changer l'un de ces réglages demande le code PIN quand *Sécurité › Protéger PlayGuard par le
+Changer l'un de ces réglages demande le code PIN quand *Protection › Protéger PlayGuard par le
 code PIN* vaut *Avant un changement* : le lien peut modifier la console.
 
 ## Garder le lien quand PlayGuard est fermé
@@ -61,14 +61,14 @@ L'**agent** est un petit module facultatif en arrière-plan (un sysmodule
 Atmosphère, [`sysmodule/agent`](https://github.com/boreale-labs/boreale-link/blob/main/agent/README.md)) qui tient le
 même lien quand PlayGuard est fermé, avec les mêmes réglages :
 
-1. PlayGuard › **Boréale › Composants › Agent Boréale ›
+1. PlayGuard › **Connections › Composants › Agent Boréale ›
    Installer** (PlayGuard le contient ; ou extrayez `boreale-link.zip` de
    la release à la racine de la carte SD). Il démarre aussitôt, puis à chaque
    démarrage.
 2. Rien d'autre à régler : il lit *Accès à distance*. Son **État** affiche
    alors *En ligne · par l'agent*.
 3. Quand un agent plus récent existe (celui que contient une mise à jour de
-   PlayGuard, ou une version sur GitHub), *Boréale › Composants* le propose s'il
+   PlayGuard, ou une version sur GitHub), *Connections › Composants* le propose s'il
    convient à ce PlayGuard, ou dit quel PlayGuard il demande ; l'agent
    précédent est remis si le nouveau ne répond pas.
 
@@ -163,7 +163,7 @@ au lancement* est compté par la console pour le compte choisi, et jamais une
 seconde fois. Le temps de jeu de la console et les limites ne changent pas. Les
 jours terminés comptent les homebrews à partir du jour où PlayGuard les publie
 ainsi pour la première fois ; les jours d'avant restent tels que Home Assistant
-les a. L'agent doit être aussi récent que ce PlayGuard : *Boréale › Composants*
+les a. L'agent doit être aussi récent que ce PlayGuard : *Connections › Composants*
 le met à jour.
 
 ## L'intégration PlayGuard (facultative)
@@ -227,14 +227,14 @@ Avec lui, un ordre se passe exactement comme un changement fait sur la
 console : quand le minuteur décompte, PlayGuard déverrouille un instant le
 contrôle parental avec le code PIN enregistré, écrit, puis reverrouille.
 
-Avec *Sécurité › Contrôle parental en pause dans PlayGuard* activé, le
+Avec *Protection › Contrôle parental en pause dans PlayGuard* activé, le
 contrôle parental est en pause pendant que vous êtes dans PlayGuard : Home
 Assistant voit toujours la console telle qu'elle est pour l'enfant.
 *Déverrouillé* activé à ce moment-là garde ce déverrouillage une fois PlayGuard
 quitté ; *Réactiver le contrôle parental* met fin à la pause, comme sur la
 console.
 
-Chaque ordre figure dans l'historique (*Historique › Historique des modifications*,
+Chaque ordre figure dans l'historique (*Sauvegardes › Historique des modifications*,
 « Lien à distance »). Certaines choses ne sont **jamais** possibles par le
 lien : supprimer le contrôle parental, délier l'appli mobile, et lire, définir
 ou changer le code PIN. Le mode lecture seule (un firmware que PlayGuard ne

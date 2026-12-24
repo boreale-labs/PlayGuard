@@ -24,11 +24,11 @@ Open PlayGuard **boven een game** (houd R ingedrukt terwijl je een game start, m
 
 - boven een game draait PlayGuard als applicatie, met al zijn geheugen; vanuit het album draait het als applet, met minder;
 - de console telt de tijd in PlayGuard als tijd van die game en kent die toe aan de gebruiker die bij het starten is gekozen: die van een ouder, niet van een kind;
-- die tijd telt als speeltijd van het kind, tenzij *Beveiliging › Ouderlijk toezicht pauzeren zolang ik in PlayGuard ben* aan staat (standaard aan): dan pauzeert PlayGuard, zodra de pincode is ingevoerd, ouderlijk toezicht zolang je erin bent, en het gaat weer aan zodra je het verlaat.
+- die tijd telt als speeltijd van het kind, tenzij *Bescherming › Ouderlijk toezicht pauzeren zolang ik in PlayGuard ben* aan staat (standaard aan): dan pauzeert PlayGuard, zodra de pincode is ingevoerd, ouderlijk toezicht zolang je erin bent, en het gaat weer aan zodra je het verlaat.
 
 ## 3. Volg *Eerste stappen*
 
-Bij de eerste start verschijnt de gids *Eerste stappen* (later: *Info › Hulp en diagnose › Eerste stappen*). *Vandaag* toont dezelfde stappen als kaart tot ze gedaan zijn (*1 van 3*):
+Bij de eerste start verschijnt de gids *Eerste stappen* (later: *Hulp en info › Hulp en diagnose › Eerste stappen*). *Vandaag* toont dezelfde stappen als kaart tot ze gedaan zijn (*1 van 3*):
 
 1. **De pincode.** De eigen pincode van de console, die het HOME-menu vraagt om na de limiet een game te starten of om de instellingen te wijzigen. Vermijd 0000, 1234 of 2580: PlayGuard markeert een pincode die iedereen als eerste zou proberen.
 2. **Een daglimiet.** Elke dag dezelfde, of één voor doordeweeks en één voor het weekend. Wijzig later elke afzonderlijke dag in *Speeltijdtimer*.
@@ -36,7 +36,7 @@ Bij de eerste start verschijnt de gids *Eerste stappen* (later: *Info › Hulp e
 
 ## 4. Ontkoppel de app op de telefoon
 
-Nog gekoppeld aan de app *Ouderlijk toezicht* van Nintendo (of een tweedehands console die aan die van iemand anders is gekoppeld)? *Beveiliging › Smartphone-app ontkoppelen*. Anders overschrijft de volgende synchronisatie van de app wat je in PlayGuard hebt ingesteld. Het werkt offline.
+Nog gekoppeld aan de app *Ouderlijk toezicht* van Nintendo (of een tweedehands console die aan die van iemand anders is gekoppeld)? *Bescherming › Smartphone-app ontkoppelen*. Anders overschrijft de volgende synchronisatie van de app wat je in PlayGuard hebt ingesteld. Het werkt offline.
 
 ## 5. Stel de netwerkklok in
 
@@ -50,7 +50,7 @@ Een console zonder internet: als geen enkele server antwoordt, biedt PlayGuard a
 
 ## 7. Beveilig PlayGuard zelf
 
-*Beveiliging › PlayGuard beveiligen met de pincode*:
+*Bescherming › PlayGuard beveiligen met de pincode*:
 
 - **Vóór een wijziging** (de standaard) — iedereen kan kijken, alleen de ouder wijzigt iets;
 - **Om PlayGuard te openen** — een vergrendelscherm bij het opstarten;
@@ -73,14 +73,14 @@ Een console zonder internet: als geen enkele server antwoordt, biedt PlayGuard a
 | De limiet van één dag te wijzigen | *Speeltijdtimer*: Ⓐ op de dag, ↑/↓, dan **+** om op te slaan. |
 | Te wisselen tussen schooltijd en vakantie | *Speeltijdtimer › Limieten per dag › Profielen*. |
 | Te zien wie wat speelde | *Activiteit*: per game, per account, vandaag, 7 dagen, altijd; exporteren. |
-| Voorlopig alle games te blokkeren | *Beveiliging › Alle games blokkeren*. Zet je het uit, dan komen de vorige limieten terug. |
+| Voorlopig alle games te blokkeren | *Bescherming › Alle games blokkeren*. Zet je het uit, dan komen de vorige limieten terug. |
 | Een pauze te vragen na een tijd spelen | *Speeltijdtimer › Pauzes* ([pauzes voor de ogen](features.md#pauzes-voor-de-ogen)). |
 | De hele week te begrenzen | *Speeltijdtimer › Weeklimiet ›* ([details](features.md#weeklimiet)). |
 | Een bedtijd in te stellen, of één per dag | *Speeltijdtimer › Bedtijdalarm* (Ⓨ *Per dag* voor doordeweeks, het weekend of één dag). |
-| Een homebrew in het HOME-menu te beveiligen | *Beveiliging › Forwarders ›* ([details](features.md#forwarders)). |
-| Het logboek te bekijken | *Info › Hulp en diagnose › Logboeken en rapporten › Logboek van de app openen* (het opgenomen niveau stel je eronder in). |
-| Een wijziging ongedaan te maken | **ZR** *Ongedaan maken* er direct na, of *Geschiedenis › Wijzigingen via PlayGuard* op elk moment. |
-| Een kopie van de instellingen te bewaren | *Geschiedenis › Back-up van de instellingen maken* (nooit de pincode). |
+| Een homebrew in het HOME-menu te beveiligen | *Bescherming › Forwarders ›* ([details](features.md#forwarders)). |
+| Het logboek te bekijken | *Hulp en info › Hulp en diagnose › Logboeken en rapporten › Logboek van de app openen* (het opgenomen niveau stel je eronder in). |
+| Een wijziging ongedaan te maken | **ZR** *Ongedaan maken* er direct na, of *Back-ups › Wijzigingen via PlayGuard* op elk moment. |
+| Een kopie van de instellingen te bewaren | *Back-ups › Back-up van de instellingen maken* (nooit de pincode). |
 | Te weten wat je aandacht vraagt | De bel (Ⓨ): wat te doen is in oranje, wat je moet weten met een "i". |
 
 ## Verder

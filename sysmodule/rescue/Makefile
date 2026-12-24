@@ -1,7 +1,7 @@
 # playguard-rescue — boot sysmodule (see source/main.c).
 # Produces out/playguard-rescue.nsp (exefs: main + main.npdm), which the
 # release zip places at atmosphere/contents/4200000000505247/exefs.nsp and
-# PlayGuard bundles in its romfs (Boréale › Components).
+# PlayGuard bundles in its romfs (Connections › Components).
 
 # TOPDIR: this folder, in both passes (the second runs from build/).
 TOPDIR      ?= $(CURDIR)

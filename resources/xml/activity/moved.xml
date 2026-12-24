@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Where the settings went, once after an update that moved them: a line for
+     each section with something new to its users, by activity/moved_activity.cpp. -->
+
+<aurore:AppletFrame
+    iconInterpolation="linear">
+
+    <ScrollView
+        title="@i18n/playguard/moved/title"
+        icon="@res/img/app_icon.png"
+        width="auto"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        grow="1.0">
+
+        <aurore:Box
+            width="auto"
+            height="auto"
+            axis="column"
+            alignItems="stretch"
+            paddingTop="26"
+            paddingRight="64"
+            paddingBottom="24"
+            paddingLeft="64">
+
+            <aurore:Box id="mv_column" width="auto" height="auto" axis="column" alignItems="stretch">
+                <aurore:Label text="@i18n/playguard/moved/intro" width="auto" height="auto" singleLine="false" fontSize="20" marginBottom="14" textColor="@theme/cadran/text2"/>
+                <aurore:Box id="mv_sections" width="auto" height="auto" axis="column" alignItems="stretch"/>
+                <aurore:Button id="mv_close" style="primary" text="@i18n/kit/signin/continue" width="300" height="56" marginTop="18" marginLeft="4"/>
+            </aurore:Box>
+
+        </aurore:Box>
+
+    </ScrollView>
+
+</aurore:AppletFrame>

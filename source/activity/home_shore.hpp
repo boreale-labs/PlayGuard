@@ -2,8 +2,8 @@
 // landscape whose shore is the line of the day (boreale-kit's
 // view/horizon_home). Today says the play left, when the games were played and
 // when play stops, with extra time under it; the week (activity/shore_week) and
-// the rules (activity/shore_rules) are the places beside it. Every tab is a press
-// of + away, on a screen of its own (activity/tab_screen_activity).
+// the rules (activity/shore_rules) are the places beside it. The seven sections of
+// the settings are a press of + away, each on a screen of its own (activity/tab_screen_activity).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -33,7 +33,7 @@ struct Hooks
 // The main screen, which says what `now` holds.
 horizon_home::HorizonHome* make(std::shared_ptr<const overview::Reading> now, Hooks hooks);
 
-// Every tab in a sheet at the side.
-void open_all_tabs();
+// The seven sections of the settings in a sheet at the side.
+void open_settings();
 
 }   // namespace home_shore

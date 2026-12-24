@@ -31,7 +31,7 @@ bool retry_relock(bool due, int failures);
 // A remote order (Console › Remote access: Home Assistant) PlayGuard carries
 // out while its pause is on. The temporary unlock it asks for makes the
 // pause's unlock the parent's own (Adopt: it stays as it is once PlayGuard
-// is left, as Security › Unlock temporarily does); turning parental controls
+// is left, as Protection › Unlock temporarily does); turning parental controls
 // back on ends the pause as the parent's own does (End); any other order
 // leaves it as it is (Keep).
 enum class Remote { Keep, Adopt, End };

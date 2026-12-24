@@ -83,21 +83,38 @@ std::string patches_note(const patches::Report& report, const SysInfo& info, boo
 namespace tab
 {
 constexpr int dashboard    = 0;
-constexpr int play_timer   = 2;
-constexpr int activity     = 3;   // play time per game
-constexpr int restrictions = 4;
-constexpr int security     = 5;   // PIN, unlock, protecting PlayGuard, companion app, delete
-constexpr int history      = 6;   // the change history and settings backups
-constexpr int console      = 8;   // installed games, firmware, storage, serial, patches
-constexpr int boreale      = 9;   // remote access, optional modules, the Boréale homebrews
-constexpr int preferences  = 11;  // the app's settings
-constexpr int about        = 12;  // version, updates, help, credits
+constexpr int activity     = 1;   // play time per game
+constexpr int play_timer   = 3;   // the limits, bedtime, breaks, the network clock
+constexpr int protection   = 4;   // age restrictions, PIN, unlock, companion app, forwarders, delete
+constexpr int console      = 5;   // installed games, firmware, storage, serial, patches
+constexpr int connections  = 6;   // remote access, Lantern server, optional modules, the Boréale homebrews
+constexpr int backups      = 7;   // the settings backups and the change history
+constexpr int preferences  = 9;   // the app's settings
+constexpr int about        = 10;  // help, updates, version, credits
 constexpr int home         = 100; // no tab: the main screen itself, when it is in tiles (activity/home_tiles)
 // The n-th tab (0 = Today) as a sidebar position (separators count).
 constexpr int of(int n)
 {
-    constexpr int positions[] = { dashboard, play_timer, activity, restrictions, security, history, console, boreale, preferences, about };
+    constexpr int positions[] = { dashboard, activity, play_timer, protection, console, connections, backups, preferences, about };
     return n >= 0 && n < (int)std::size(positions) ? positions[n] : dashboard;
+}
+// One of the seven sections of the settings: the others are what play was.
+constexpr bool is_section(int position) { return position != dashboard && position != activity && position != home; }
+// A tab's icon, the same in every look.
+constexpr const char* icon(int position)
+{
+    switch (position) {
+        case dashboard: return "today";
+        case activity: return "activity";
+        case play_timer: return "timer";
+        case protection: return "shield";
+        case console: return "gamepad";
+        case connections: return "server";
+        case backups: return "save";
+        case preferences: return "settings";
+        case about: return "info";
+        default: return "";
+    }
 }
 }   // namespace tab
 

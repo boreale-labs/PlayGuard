@@ -16,8 +16,8 @@ side is in [docs/parental-controls.md](docs/parental-controls.md).
 
 These need a finding before any code: most of them a play-timer block
 compared before and after a change made from the phone app, on a console
-still linked to it: *Security › Before unlinking: help decode…* (shown
-while linked, for everyone) or *About › Help & diagnostics ›
+still linked to it: *Protection › Before unlinking: help decode…* (shown
+while linked, for everyone) or *Help and about › Help & diagnostics ›
 Developer › Compare the play-timer block*. A report attached to an issue
 is the most useful contribution right now.
 

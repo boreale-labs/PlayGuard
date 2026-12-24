@@ -1,8 +1,7 @@
-// SecurityTab — where the console stands as tiles (the PIN, restrictions,
-// the temporary unlock, the homebrew menu), then the PIN (set / show),
-// blocking all games, temporary unlock, protecting PlayGuard and the
-// homebrew menu (a line to Console › Forwarders), the companion phone app
-// link, delete everything.
+// ProtectionTab — what children may open: the age restrictions (a screen of
+// their own, tab/restrictions_tab), the PIN and the companion phone app as
+// tiles, then blocking all games, the temporary unlock, protecting PlayGuard
+// and the homebrew menu (a line to Forwarders), delete everything.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -10,10 +9,10 @@
 
 #include "tab/tab_base.hpp"
 
-class SecurityTab : public TabBase
+class ProtectionTab : public TabBase
 {
   public:
-    SecurityTab();
+    ProtectionTab();
     static aurore::View* create();
     void willAppear(bool resetState = false) override;
 
@@ -23,11 +22,11 @@ class SecurityTab : public TabBase
   private:
     cadran::List list;
     // The homebrew menu's lock, read from the SD card when the tab appears
-    // (back from Console › Forwarders too), not at each 5 s refresh.
+    // (back from Forwarders too), not at each 5 s refresh.
     bool hbmenu_locked = false;
+    AURORE_BIND(aurore::DetailCell, ages,           "sc_ages");
     AURORE_BIND(aurore::DetailCell, pin,            "sc_pin");
     AURORE_BIND(aurore::DetailCell, companion,      "sc_companion");
-    AURORE_BIND(aurore::DetailCell, hbmenu,         "sc_hbmenu");
     AURORE_BIND(aurore::DetailCell, hbmenu_lock,    "sc_hbmenu_lock");
     AURORE_BIND(aurore::DetailCell, forwarders,     "sc_forwarders");
     AURORE_BIND(aurore::Header,     actions_header, "sc_actions_header");

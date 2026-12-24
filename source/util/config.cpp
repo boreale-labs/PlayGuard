@@ -11,6 +11,7 @@
 #include <aurore/extern/nlohmann/json.hpp>
 #include <initializer_list>
 #include <iterator>
+#include <utility>
 
 #include "util/date.hpp"
 #include "util/json_util.hpp"
@@ -150,7 +151,33 @@ bool account_key_ok(const std::string& s)
         if (!((ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'F'))) return false;
     return true;
 }
+
+// The tabs the seven sections replaced, and the section each is in. Read once:
+// the next save writes the section's id at the same place. To remove in the
+// second release after PlayGuard 1.5.0.
+constexpr std::pair<const char*, const char*> EARLIER_TABS[] = {
+    { "restrictions", "protection" }, { "security", "protection" }, { "history", "backups" },
+    { "history", "connections" },     { "boreale", "connections" }, { "clock", "play_timer" }, { "tools", "console" },
+};
+
+// A section is hidden when all that went into it was: what the parent kept in sight stays so.
+void hide_sections(std::vector<std::string>& hidden)
+{
+    const auto is_hidden = [&hidden](const char* id) { return std::ranges::find(hidden, id) != hidden.end(); };
+    std::vector<std::string> sections;
+    for (const auto& [_, section] : EARLIER_TABS)
+        if (std::ranges::all_of(EARLIER_TABS, [&](const auto& e) { return std::string(e.second) != section || is_hidden(e.first); }))
+            sections.push_back(section);
+    hidden.insert(hidden.end(), sections.begin(), sections.end());
+}
 }   // namespace
+
+std::string tab_now(const std::string& id)
+{
+    // The first one named: History's backups before its server
+    const auto earlier = std::ranges::find_if(EARLIER_TABS, [&id](const auto& e) { return id == e.first; });
+    return earlier == std::end(EARLIER_TABS) ? id : earlier->second;
+}
 
 void sanitize(Config& c)
 {
@@ -169,13 +196,13 @@ void sanitize(Config& c)
     one_of(c.fw_gate_choice, { "", "read_only", "probe", "risk" }, "");
     if (c.fw_gate_choice.empty()) c.fw_gate_fw.clear(), c.fw_gate_app.clear();
     if (c.ntp_server.size() > MAX_HOST) c.ntp_server.clear();
-    // The network clock and the console part of Tools are in Console now.
-    if (c.start_tab == "clock" || c.start_tab == "tools") c.start_tab = "console";
+    c.start_tab = tab_now(c.start_tab);
     bool tab_ok = false;
     for (const char* t : START_TABS) tab_ok |= c.start_tab == t;
     if (!tab_ok) c.start_tab = "dashboard";
     // Only tabs that can be hidden, once each, in the sidebar's order.
     {
+        hide_sections(c.hidden_tabs);
         std::vector<std::string> hidden;
         for (const char* t : HIDEABLE_TABS)
             if (std::find(c.hidden_tabs.begin(), c.hidden_tabs.end(), t) != c.hidden_tabs.end()) hidden.push_back(t);

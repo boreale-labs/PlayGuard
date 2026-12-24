@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- History: what PlayGuard changed (the change history) and the settings
-     backups, with a line saying so (what was played is Activity's), then
-     where they stand as tiles (in Preferences before). -->
+<!-- Backups: the change history and the last backup as tiles, then the settings
+     backups and the full ones. -->
 
 <aurore:Box
     width="auto"
@@ -23,7 +22,6 @@
             paddingTop="@style/aurore/tab_frame/content_padding_top_bottom"
             paddingBottom="@style/aurore/tab_frame/content_padding_top_bottom">
 
-            <aurore:Label id="hs_intro" text="@i18n/playguard/history/tab_intro" fontSize="20" marginBottom="16" textColor="@theme/cadran/text3"/>
             <aurore:DetailCell id="hs_changes" title="@i18n/playguard/history/tile_changes"/>
             <aurore:DetailCell id="hs_last_backup" focusable="false" title="@i18n/playguard/backup/tile_last"/>
             <aurore:Header title="@i18n/playguard/tools/section_backup" marginTop="24" marginBottom="8"/>
@@ -33,12 +31,6 @@
             <aurore:Header title="@i18n/playguard/full_backup/section" marginTop="24" marginBottom="8"/>
             <aurore:DetailCell id="hs_full_save" title="@i18n/playguard/full_backup/save"/>
             <aurore:DetailCell id="hs_full_restore" title="@i18n/playguard/full_backup/restore"/>
-            <aurore:Header title="@i18n/playguard/server/section" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="hs_server" title="@i18n/playguard/server/title"/>
-            <aurore:DetailCell id="hs_server_messages" title="@i18n/kit/messages/title"/>
-            <aurore:DetailCell id="hs_server_backups" title="@i18n/playguard/server/backups"/>
-            <aurore:DetailCell id="hs_server_sharing" title="@i18n/kit/sharing/title"/>
-            <aurore:Label id="hs_server_note" text="" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
 
         </aurore:Box>
 

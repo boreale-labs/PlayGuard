@@ -7,7 +7,7 @@ Album and PlayGuard itself cannot start — so no homebrew can undo it. This
 module runs before any of that, from the SD card.
 
 It is **optional**, never part of the normal PlayGuard install: PlayGuard
-carries a copy and installs it from *Boréale › Components*, and it is also its own download (`playguard-rescue.zip`).
+carries a copy and installs it from *Connections › Components*, and it is also its own download (`playguard-rescue.zip`).
 Install it only if you want this safety net. PlayGuard works fully without it; it simply shows a recovery screen when
 the module leaves a report.
 
@@ -105,7 +105,7 @@ back) and restarting undoes it.
    console on. Open PlayGuard and finish from the recovery screen. (PlayGuard
    must have been opened once since the module was installed: that leaves the
    challenge the module answers.)
-3. Remove it when you no longer need it (*Boréale › Components ›
+3. Remove it when you no longer need it (*Connections › Components ›
    Recovery module › Remove*, or delete
    `atmosphere/contents/4200000000505247`): while it is installed, anyone who
    can edit the SD card can use it.

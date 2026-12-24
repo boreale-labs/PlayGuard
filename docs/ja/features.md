@@ -17,7 +17,7 @@
 | **制限** | **プレイ時間 › ネットワーク時計** |
 | ![制限](../../images/screenshots/restrictions.png) | ![ネットワーク時計](../../images/screenshots/clock.png) |
 | **セキュリティ** | **オプション** |
-| ![セキュリティ](../../images/screenshots/security.png) | ![オプション](../../images/screenshots/preferences.png) |
+| ![セキュリティ](../../images/screenshots/protection.png) | ![オプション](../../images/screenshots/preferences.png) |
 
 ## 操作方法
 
@@ -348,7 +348,7 @@ PlayGuard 自身の時間も、アプリケーションとして動いている�
 
 ## 制限 — レベル、年齢区分、コミュニケーション
 
-*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=restrictions&utm_source=github&utm_medium=docs)*
+*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **制限レベル：** 小学生、中学生、高校生、カスタムがタイルで横に並び、それぞれ何を制限するかが表示されます（制限されるものにはコーラル色の錠前、許可されるものには緑のチェックマーク、そしてそのレベルでブロックされるインストール済みのゲーム。Ⓐ で設定。適用中の *カスタム* では、Ⓐ で下にあるその設定に移動します）。*なし* はその下にあります。適用中のレベルには *✓ 現在* と表示されます。青緑の枠は、フォーカスのある場所だけに付きます。レベルが何を制限するか（年齢、投稿、コミュニケーション）は、設定する前にもう一度伝えます。*なし* はすべての制限を解除するため、コーラルで確認します。
 - **レベルの設定：** 年齢区分、SNS への投稿、他の人とのコミュニケーション。プリセットのレベルでは、そのレベル自身の設定です。1 つを変えると、プリセットの設定にその変更を加えた状態でレベルが *カスタム* になります。その前に確認します（設定を一覧で表示）。
@@ -361,7 +361,7 @@ PlayGuard 自身の時間も、アプリケーションとして動いている�
 
 ## セキュリティ — 暗証番号、一時解除、Homebrewメニュー、スマホアプリ
 
-*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=security&utm_source=github&utm_medium=docs)*
+*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=protection&utm_source=github&utm_medium=docs)*
 
 - **上部** には 3 つのタイルが並びます：暗証番号、スマホアプリ（*Nintendo みまもり Switch*）、Homebrewメニュー。*オプション* の上部と同じ小さなタイル（名前の下に状態）です。対応が必要なとき（暗証番号がない、上限を上書きするスマホアプリがある）は、値とタイルの枠がオレンジになります。Homebrewメニューは *オープン* か *ロック中* と表示します（フォワーダーがなければ、オープンのままで問題ありません）。
 - **暗証番号 ›**（専用の画面）には、暗証番号に関するすべてがあります：設定・変更（本体の暗証番号画面）、表示、PlayGuard の保護、再確認、PlayGuard を使っている間のみまもり設定の一時停止。
@@ -452,7 +452,7 @@ PlayGuard 自体の暗証番号です。
 
 ## 履歴 — PlayGuard が変えたことと、バックアップ
 
-*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=history&utm_source=github&utm_medium=docs)*
+*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=backups&utm_source=github&utm_medium=docs)*
 
 **上部** には、記録されている変更の数と最後のバックアップの日が、*オプション* の上部と同じタイルで並びます。最後のバックアップは、まだないか 30 日間ないときはオレンジになります。
 
@@ -522,7 +522,7 @@ PlayGuard 自体の暗証番号です。
 
 ## Boréale — リモート接続、コンポーネント、ほかの homebrew
 
-*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=boreale&utm_source=github&utm_medium=docs)*
+*[シミュレーターで試す ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
 PlayGuard がほかの Boréale homebrew と共有するものを、専用のタブにまとめています：*リモートアクセス*、*コンポーネント*、*Boréale* の homebrew です。
 

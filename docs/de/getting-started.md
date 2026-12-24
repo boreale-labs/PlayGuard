@@ -24,11 +24,11 @@ Suchen Sie im Homebrew App Store oder im App Store von sphaira nach *PlayGuard* 
 
 - über einem Spiel läuft PlayGuard als Anwendung, mit seinem ganzen Arbeitsspeicher; aus dem Album läuft es als Applet, mit weniger;
 - die Konsole zählt die Zeit in PlayGuard als Zeit dieses Spiels und schreibt sie dem beim Start gewählten Benutzer zu: dem eines Elternteils, nicht dem eines Kindes;
-- diese Zeit zählt als Spielzeit des Kindes, es sei denn, *Sicherheit › Jugendschutz pausieren, solange ich in PlayGuard bin* ist eingeschaltet (standardmäßig ein): dann pausiert PlayGuard, sobald die Geheimzahl eingegeben ist, den Jugendschutz, solange Sie darin sind, und er wird wieder aktiv, sobald Sie es verlassen.
+- diese Zeit zählt als Spielzeit des Kindes, es sei denn, *Schutz › Jugendschutz pausieren, solange ich in PlayGuard bin* ist eingeschaltet (standardmäßig ein): dann pausiert PlayGuard, sobald die Geheimzahl eingegeben ist, den Jugendschutz, solange Sie darin sind, und er wird wieder aktiv, sobald Sie es verlassen.
 
 ## 3. *Erste Schritte* folgen
 
-Beim ersten Start erscheint die Anleitung *Erste Schritte* (später: *Info › Hilfe & Diagnose › Erste Schritte*). *Heute* zeigt dieselben Schritte als Karte, bis sie erledigt sind (*1 von 3*):
+Beim ersten Start erscheint die Anleitung *Erste Schritte* (später: *Hilfe und Info › Hilfe & Diagnose › Erste Schritte*). *Heute* zeigt dieselben Schritte als Karte, bis sie erledigt sind (*1 von 3*):
 
 1. **Die Geheimzahl.** Die eigene Geheimzahl der Konsole, die das HOME-Menü abfragt, um ein Spiel über das Limit hinaus zu starten oder die Einstellungen zu ändern. Vermeiden Sie 0000, 1234 oder 2580: PlayGuard meldet eine Geheimzahl, die jeder zuerst ausprobieren würde.
 2. **Ein Tageslimit.** Jeden Tag gleich, oder eines für die Wochentage und eines für das Wochenende. Ändern Sie jeden einzelnen Tag später in *Spielzeit*.
@@ -36,7 +36,7 @@ Beim ersten Start erscheint die Anleitung *Erste Schritte* (später: *Info › H
 
 ## 4. Die Smart-Geräte-App trennen
 
-Noch mit der App „Nintendo Switch-Altersbeschränkungen“ verknüpft (oder eine gebrauchte Konsole, die mit der App von jemand anderem verknüpft ist)? *Sicherheit › Smart-Geräte-App trennen*. Sonst überschreibt die nächste Synchronisierung der App, was Sie in PlayGuard festgelegt haben. Es funktioniert offline.
+Noch mit der App „Nintendo Switch-Altersbeschränkungen“ verknüpft (oder eine gebrauchte Konsole, die mit der App von jemand anderem verknüpft ist)? *Schutz › Smart-Geräte-App trennen*. Sonst überschreibt die nächste Synchronisierung der App, was Sie in PlayGuard festgelegt haben. Es funktioniert offline.
 
 ## 5. Die Netzwerkuhr stellen
 
@@ -50,7 +50,7 @@ Eine Konsole ohne Internet: Wenn kein Server antwortet, bietet PlayGuard an, die
 
 ## 7. PlayGuard selbst schützen
 
-*Sicherheit › PlayGuard mit der Geheimzahl schützen*:
+*Schutz › PlayGuard mit der Geheimzahl schützen*:
 
 - **Vor einer Änderung** (der Standard) — jeder kann schauen, nur der Elternteil ändert etwas;
 - **Beim Öffnen von PlayGuard** — ein Sperrbildschirm beim Start;
@@ -73,14 +73,14 @@ Eine Konsole ohne Internet: Wenn kein Server antwortet, bietet PlayGuard an, die
 | Das Limit eines Tages zu ändern | *Spielzeit*: Ⓐ auf dem Tag, ↑/↓, dann **+** zum Speichern. |
 | Zwischen Schulzeit und Ferien zu wechseln | *Spielzeit › Limits pro Tag › Profile*. |
 | Zu sehen, wer was gespielt hat | *Aktivität*: pro Spiel, pro Benutzerkonto, heute, 7 Tage, insgesamt; Export. |
-| Vorerst alle Spiele zu sperren | *Sicherheit › Alle Spiele sperren*. Ausgeschaltet kommen die vorherigen Limits zurück. |
+| Vorerst alle Spiele zu sperren | *Schutz › Alle Spiele sperren*. Ausgeschaltet kommen die vorherigen Limits zurück. |
 | Nach einer längeren Spielzeit eine Pause zu verlangen | *Spielzeit › Pausen* ([Pausen für die Augen](features.md#pausen-für-die-augen)). |
 | Die ganze Woche zu begrenzen | *Spielzeit › Wochenlimit ›* ([Details](features.md#wochenlimit)). |
 | Eine Schlafenszeit festzulegen, auch pro Tag | *Spielzeit › Gute-Nacht-Alarm* (Ⓨ *Pro Tag* für die Wochentage, das Wochenende oder einen einzelnen Tag). |
-| Ein Homebrew im HOME-Menü zu schützen | *Sicherheit › Forwarder ›* ([Details](features.md#forwarder)). |
-| Das Protokoll anzusehen | *Info › Hilfe & Diagnose › Protokolle und Berichte › Protokoll der App öffnen* (die aufgezeichnete Stufe wird darunter festgelegt). |
-| Eine Änderung rückgängig zu machen | **ZR** *Rückgängig* direkt danach, oder jederzeit *Verlauf › Änderungen durch PlayGuard*. |
-| Eine Kopie der Einstellungen zu behalten | *Verlauf › Einstellungen sichern* (nie die Geheimzahl). |
+| Ein Homebrew im HOME-Menü zu schützen | *Schutz › Forwarder ›* ([Details](features.md#forwarder)). |
+| Das Protokoll anzusehen | *Hilfe und Info › Hilfe & Diagnose › Protokolle und Berichte › Protokoll der App öffnen* (die aufgezeichnete Stufe wird darunter festgelegt). |
+| Eine Änderung rückgängig zu machen | **ZR** *Rückgängig* direkt danach, oder jederzeit *Sicherungen › Änderungen durch PlayGuard*. |
+| Eine Kopie der Einstellungen zu behalten | *Sicherungen › Einstellungen sichern* (nie die Geheimzahl). |
 | Zu wissen, was Sie braucht | Die Glocke (Ⓨ): was zu tun ist in Bernstein, was zu wissen ist mit einem „i“. |
 
 ## Weiter
