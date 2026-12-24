@@ -11,6 +11,7 @@
 //   80 minutes against the day's limit, moved on by PLAYGUARD_SIM_SKIP (to
 //   the limit and past it, and past midnight), PLAYGUARD_SIM_IDLE,
 //   PLAYGUARD_SIM_LEFT_MIN, and "when the time is up" on a warning only;
+// - PLAYGUARD_SIM_START: a time the console starts at, which runs;
 // - the changes: the read-only switch and the change check first, the play
 //   timer's gate, PLAYGUARD_SIM_FAIL;
 // - the recovery report's proof, against a known answer;
@@ -513,6 +514,24 @@ static void test_forwarders()
 
 // ---------------------------------------------------------------- threads
 
+// PLAYGUARD_SIM_START: the console's time starts there and runs.
+static void test_start()
+{
+    const char* before = sim_env("PLAYGUARD_SIM_NOW");
+    const std::string frozen = before ? before : "";
+    const u64 start = std::strtoull(WED_10H, nullptr, 10);
+    sim_env_set("PLAYGUARD_SIM_NOW", nullptr);
+    sim_env_set("PLAYGUARD_SIM_START", WED_10H);
+    const u64 first = sim_base_now();
+    CHECK(first >= start && first < start + 60);
+    sleep(2);
+    CHECK(sim_base_now() > first && sim_base_now() < start + 60);
+    sim_env_set("PLAYGUARD_SIM_NOW", WED_23H30);   // frozen wins
+    CHECK(sim_base_now() == std::strtoull(WED_23H30, nullptr, 10));
+    sim_env_set("PLAYGUARD_SIM_START", nullptr);
+    sim_env_set("PLAYGUARD_SIM_NOW", frozen.empty() ? nullptr : frozen.c_str());
+}
+
 static void test_threads()
 {
     std::atomic<bool> stop{ false };
@@ -550,6 +569,7 @@ int main()
     test_pin_hmac();
     test_games();
     test_forwarders();
+    test_start();
     test_threads();
     return CHECK_DONE("sim_backend: all tests passed");
 }

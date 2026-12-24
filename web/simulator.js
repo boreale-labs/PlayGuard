@@ -326,14 +326,7 @@ function keepingHeader(keep) {
   return new Map([...current].filter(([n]) => n === 'lang' || n === 'theme' || known.get(n)?.sticky || keep(n)));
 }
 
-// A preset's datetime `@21:30`: today at that time, in the browser's time zone.
-function presetValue(name, value) {
-  const m = known.get(name)?.type === 'datetime' && /^@(\d\d):(\d\d)$/.exec(value);
-  if (!m) return value;
-  const d = new Date();
-  d.setHours(Number(m[1]), Number(m[2]), 0, 0);
-  return String(Math.round(d.getTime() / 1000));
-}
+const presetValue = (name, value) => (known.get(name)?.type === 'datetime' ? SimLogic.timeToday(value) : value);
 
 function buildPresets() {
   const select = $('preset');
@@ -618,6 +611,7 @@ function setUpKeys() {
     held.delete(e.code);
     press(button, false);
   });
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('blur', () => { for (const b of held.values()) press(b, false); held.clear(); });
   canvas.addEventListener('pointerdown', (e) => {
     canvas.focus();

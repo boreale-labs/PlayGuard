@@ -59,7 +59,8 @@ extern "C" EMSCRIPTEN_KEEPALIVE int playguard_web_busy()
 // What the simulated console does now, for the page's line under the screen
 // (SimLogic.consoleLine, web/sim_logic.js): the game running, the time spent
 // today and left (below 0 past the limit, while the console only warns),
-// whether it restricts, and whether it lives on (PLAYGUARD_SIM_KEEP). JSON,
+// whether it restricts, whether it lives on (PLAYGUARD_SIM_KEEP), and its
+// clock (POSIX seconds, for the smoke test). JSON,
 // valid until the next call. With PLAYGUARD_SIM_KEEP, each call counts the
 // time that passed (sim_games.c), however long PlayGuard's screens leave the
 // timer unread.
@@ -74,7 +75,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* playguard_web_console()
     const SimGame* game = sim_game_running();
     std::snprintf(out, sizeof(out),
                   "{\"game\":\"%s\",\"spent\":%llu,\"limit\":%d,\"left\":%lld,\"restricted\":%s,"
-                  "\"alarm_only\":%s,\"unlocked\":%s,\"living\":%s}",
+                  "\"alarm_only\":%s,\"unlocked\":%s,\"living\":%s,\"now\":%llu}",
                   game ? game->name : "", static_cast<unsigned long long>(sim_played_today_s()),
                   limited ? static_cast<int>(pt.day_min[wd]) : -1,
                   static_cast<long long>(pt.remaining_ns / 1000000000LL),
@@ -82,7 +83,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* playguard_web_console()
                   // temporarily unlocked, when nothing is suspended.
                   pt.restricted && !pt.temporary_unlocked ? "true" : "false",
                   pt.alarm_only ? "true" : "false", pt.temporary_unlocked ? "true" : "false",
-                  sim_keeping() ? "true" : "false");
+                  sim_keeping() ? "true" : "false", static_cast<unsigned long long>(sim_base_now()));
     return out;
 }
 
