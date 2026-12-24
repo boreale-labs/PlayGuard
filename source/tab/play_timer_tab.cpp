@@ -88,11 +88,11 @@ Lines PlayTimerTab::lines()
     });
     budget.help    = "playguard/help/week_budget";
     budget.applies = [this]() { return this->pt.fw_supported && !console_lock::active(); };
-    const auto screen = [](PlayTimerScreen::Kind kind) {
+    const auto opens_screen = [](PlayTimerScreen::Kind kind) {
         return [kind]() { aurore::Application::pushActivity(new PlayTimerScreen(kind)); };
     };
     Line bed    = settings_lines::opens("pt_bedtime", "moon", "playguard/play_timer/section_bedtime"_i18n,
-                                        [this]() { return PlayTimerScreen::bedtime_says(this->pt); }, screen(PlayTimerScreen::Kind::BEDTIME));
+                                        [this]() { return PlayTimerScreen::bedtime_says(this->pt); }, opens_screen(PlayTimerScreen::Kind::BEDTIME));
     bed.help    = "playguard/help/bedtime";
     bed.applies = fw_ok;
     // Only with something set (pt_configured), the only time the choice means anything.
@@ -110,7 +110,7 @@ Lines PlayTimerTab::lines()
     // Suspending the game at the end stops it at each pause: not offered then ("When the
     // time is up" says so), unless they are set, to say why they do nothing.
     breaks.applies = [this]() { return this->pt.fw_supported && (!pauses_stopped(this->pt) || breaks_flow::load().enabled); };
-    Line extra    = settings_lines::opens("pt_extra", "plus", "playguard/play_timer/section_extra"_i18n, &PlayTimerScreen::extra_says, screen(PlayTimerScreen::Kind::EXTRA));
+    Line extra    = settings_lines::opens("pt_extra", "plus", "playguard/play_timer/section_extra"_i18n, &PlayTimerScreen::extra_says, opens_screen(PlayTimerScreen::Kind::EXTRA));
     extra.help    = "playguard/help/extra_amounts";
     extra.applies = fw_ok;
     Line clock    = settings_lines::opens("pt_clock", "globe", "playguard/tabs/clock"_i18n, []() {
@@ -118,7 +118,7 @@ Lines PlayTimerTab::lines()
         return !now.known ? "cadran/common/unavailable"_i18n : now.ok ? "playguard/dashboard/clock_ok"_i18n : "playguard/dashboard/clock_bad"_i18n;
     }, []() { ClockTab::open_screen(); });
     clock.help       = "playguard/help/clock";
-    Line advanced    = settings_lines::opens("pt_advanced", "settings", "playguard/play_timer/section_advanced"_i18n, {}, screen(PlayTimerScreen::Kind::ADVANCED));
+    Line advanced    = settings_lines::opens("pt_advanced", "settings", "playguard/play_timer/section_advanced"_i18n, {}, opens_screen(PlayTimerScreen::Kind::ADVANCED));
     advanced.applies = fw_ok;
     return { days, budget, bed, time_up, breaks, extra, clock, advanced };
 }
@@ -202,7 +202,7 @@ void PlayTimerTab::refresh()
     // Read-only: the lines that write at once stay in sight, greyed (A says why).
     ui::show_writable(rows.cell("pt_time_up"), fw_ok && !app::read_only());
     // A line's state in its colour.
-    const auto tone = [this](const char* id, const char* color) { this->rows.cell(id)->detail->setThemeColor("textColor", color); };
+    const auto tone = [this](const char* line, const char* color) { this->rows.cell(line)->detail->setThemeColor("textColor", color); };
     const Clock clock = read_clock();
     tone("pt_clock", !clock.known ? "cadran/text3" : clock.ok ? "cadran/teal" : "cadran/amber");
     tone("pt_days", console_lock::active() ? "cadran/amber" : "cadran/text2");

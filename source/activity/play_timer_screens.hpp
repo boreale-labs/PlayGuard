@@ -30,7 +30,7 @@ class PlayTimerScreen : public aurore::Activity
         EXTRA,
         ADVANCED,
     };
-    explicit PlayTimerScreen(Kind kind) : kind(kind) {}
+    explicit PlayTimerScreen(Kind which) : kind(which) {}
 
     void onContentAvailable() override;
     void onResume() override;
