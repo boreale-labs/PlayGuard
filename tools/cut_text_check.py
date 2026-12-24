@@ -400,7 +400,7 @@ def run(out, lang, size, look=None):
             if logged_line not in journal:
                 sys.exit(f"{lang} {size}: no '{logged_line}' in the journal (see {data}/logs)")
         for screen in ("summary", "hours"):
-            if f"activity: screen '{screen}' opened" not in journal:
+            if f"activity screen '{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Activity's screen '{screen}' was not opened (see {data}/logs)")
         for screen in ("bedtime", "extra", "advanced"):
             if f"play timer: screen '{screen}' opened" not in journal:
