@@ -232,6 +232,15 @@ int main()
         CHECK(rules_with(file, off, week, true).text.empty());
         // Off removes the key.
         CHECK(rules_with(w.text, off, week, true).text.find("breaks") == std::string::npos);
+        // A file whose rules are off: on again, from the console's week (the
+        // file's is from the last time), and off again with nothing left on.
+        const std::string idle = R"({"schema":1,"active":false,"nominal":[30,30,30,30,30,30,90],"x":[1]})";
+        w = rules_with(idle, cfg(45, 10), week, true);
+        CHECK(w.text.find("\"active\":true") != std::string::npos && w.text.find("[60,60,60,60,60,60,1440]") != std::string::npos);
+        CHECK(w.text.find("\"x\":[1]") != std::string::npos);
+        CHECK(rules_with(w.text, off, week, true).text.find("\"active\":false") != std::string::npos);
+        CHECK(rules_with(idle, off, week, true).text.empty());
+        CHECK(rules_with(idle, cfg(45, 10), week, false).status == Write::Status::NoWeek);
         // No file: started from the console's week only to turn the pauses on.
         w = rules_with("", cfg(30, 5), week, true);
         CHECK(w.status == Write::Status::Ok && w.text.find("[60,60,60,60,60,60,1440]") != std::string::npos);

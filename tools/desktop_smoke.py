@@ -724,6 +724,12 @@ if AGENT:
     history = os.path.join(nand_dir, "history.json")
     if os.path.exists(history):
         os.remove(history)
+    # A weekly limit on, over a week of 1 h a day: the order must change that
+    # week too, or the agent would lower the new limit back within a minute.
+    agent_rules = os.path.join(nand_dir, "rules.json")
+    os.makedirs(nand_dir, exist_ok=True)
+    json.dump({"schema": 1, "active": True, "nominal": [60] * 7, "week_budget_min": 5000, "week_first_day": 1},
+              open(agent_rules, "w"))
     # What the agent did while PlayGuard was closed: Monday's limit at noon
     # (UTC) on 8 October 2026.
     agent_events = os.path.join(nand_dir, "sync", "agent_events.log")
@@ -2622,6 +2628,9 @@ if AGENT:
         if not any(e.get("kind") == "limits" and e.get("source") == "remote" and e.get("after") == [90] * 7
                    for e in entries):
             fail(f"the order handed over by the agent is not in the history: {entries}")
+        rules = json.load(open(agent_rules))
+        if rules.get("nominal") != [90] * 7 or rules.get("week_budget_min") != 5000:
+            fail(f"the order's limits are not the week the parent set: {rules}")
         if not logged("sim agent: session closed"):
             fail("the session on the agent was not closed at exit")
     finish(checked)

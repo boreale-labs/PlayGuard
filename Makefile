@@ -297,6 +297,9 @@ sys_notes_FLAGS := $(TEST_CXXFLAGS) -Isource/core -I$(PG)/core -I$(KIT)/core -I$
 sys_notes_CSRC  := $(CALENDAR_C) $(PG)/core/console_info_pure.c library/boreale-link/source/bl_latest.c library/boreale-link/source/bl_kv.c
 sys_notes_CFLAGS := $(CALENDAR_CFLAGS) -Ilibrary/boreale-link/source
 rules_store_SRC   := $(KIT)/util/paths.cpp source/util/rules_file.cpp source/util/rules_store.cpp tests/rules_store/test.cpp
+rules_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
+rules_store_CSRC  := $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c
+rules_store_CFLAGS := -std=gnu11 -I$(PG)/sync -Ilibrary/boreale-link/source
 nintendo_dns_SRC   := $(KIT)/util/paths.cpp source/util/dns_hosts.cpp source/action/nintendo_dns.cpp tests/nintendo_dns/test.cpp
 nintendo_dns_FLAGS := -Itests/nintendo_dns/stub $(TEST_CXXFLAGS)
 agent_watch_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp source/action/agent_watch.cpp tests/agent_watch/test.cpp

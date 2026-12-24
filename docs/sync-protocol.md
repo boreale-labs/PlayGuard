@@ -601,6 +601,13 @@ schema refuses an entity it does not know (`command_rejected`, reason
 applied again only through the same checks, so an order already in effect
 changes nothing and is reported as applied.
 
+While a weekly limit or the eye-care pauses are on, the limits an order gives
+(`limit_*`, `limits_week`, `max_screentime_today`, `remove_limit`, `profile`)
+are first kept in `rules.json` as the week the parent set, then written to the
+console no higher than those rules allow: the state then shows the lower value,
+and the day goes back up to the one ordered when the rules allow it. If that
+file cannot be saved, the order is refused and nothing is written.
+
 There is **no** order that deletes parental controls, unlinks the companion
 app, or reads, sets or changes the PIN.
 

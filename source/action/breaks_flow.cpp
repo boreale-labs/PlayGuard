@@ -3,6 +3,9 @@
 
 #include <aurore.hpp>
 
+#include <algorithm>
+
+#include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "util/paths.hpp"
 #include "util/rules_file.hpp"
@@ -16,7 +19,7 @@ namespace
 break_logic::Settings settings_of(const rules_file::Rules& r)
 {
     break_logic::Settings s;
-    if (!r.valid || r.breaks_interval_min == 0) return s;
+    if (!r.valid || !r.active || r.breaks_interval_min == 0) return s;   // rules off: the agent gives no pause
     s.enabled = true;
     s.interval_min = r.breaks_interval_min;
     s.pause_min = r.breaks_pause_min;
@@ -48,7 +51,7 @@ Result set(const break_logic::Settings& s, const PtState& pt)
     uint16_t week[7] = {};
     const bool week_ok = pt.fw_supported && pt.valid;
     if (week_ok)
-        for (int d = 0; d < 7; d++) week[d] = pt.day_min[d] == PT_DAY_NOLIMIT ? 1440 : pt.day_min[d];
+        std::ranges::copy(week_budget_flow::parent_week(pt), week);
     // Read again here: the file may have changed since the screen read it.
     const break_logic::Write w = break_logic::rules_with(read_rules(), s, week, week_ok);
     if (w.status == break_logic::Write::Status::Newer) {

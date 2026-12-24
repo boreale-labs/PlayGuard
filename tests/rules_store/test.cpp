@@ -78,6 +78,42 @@ static void test_newer_never_overwritten()
     CHECK(text == newer);
 }
 
+// The days PlayGuard lowered for a rule: written as the agent records its own
+// (sync_rules), read back only while the console still holds that limit.
+static void test_state()
+{
+    TempDir tmp("rules_store_state", TempDir::Enter);
+    CHECK(rules_store::state_file() == paths::nand_dir() + "/sync/rules_state.txt");
+    rules_file::Rules r = sample();   // 30..36
+    r.nominal[6] = 1440;
+    uint16_t week[7] = { 30, 31, 10, 33, 34, 35, 65535 };
+    CHECK(rules_store::lowered(week) == 0);
+    std::string err;
+    CHECK(rules_store::record_held(r, week, 0x7F, &err));
+    CHECK(rules_store::lowered(week) == 0x04);
+    week[2] = 11;   // changed since by someone else
+    CHECK(rules_store::lowered(week) == 0);
+    // Only the days given are settled, and a day with no limit can be lowered too.
+    week[2] = 32;
+    week[6] = 50;
+    CHECK(rules_store::record_held(r, week, 0x40));
+    week[2] = 10;
+    CHECK(rules_store::lowered(week) == 0x44);
+    // Back at the parent's week: the day is no longer the rules'.
+    week[2] = 32;
+    week[6] = 1440;
+    CHECK(rules_store::record_held(r, week, 0x7F));
+    week[2] = 10;
+    week[6] = 50;
+    CHECK(rules_store::lowered(week) == 0);
+    // A newer version's record is left alone.
+    const std::string newer = "schema=99\nx=1\n";
+    CHECK(paths::atomic_write(rules_store::state_file(), newer, nullptr));
+    CHECK(!rules_store::record_held(r, week, 0x7F, &err) && !err.empty());
+    std::string text;
+    CHECK(paths::read_file(rules_store::state_file(), text) && text == newer);
+}
+
 static void test_unusable()
 {
     TempDir tmp("rules_store_bad", TempDir::Enter);
@@ -95,6 +131,7 @@ int main()
     test_round_trip();
     test_keeps_unknown_keys();
     test_newer_never_overwritten();
+    test_state();
     test_unusable();
     CHECK_DONE("rules_store");
 }

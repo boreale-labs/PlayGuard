@@ -18,6 +18,7 @@
 #include "sync/sync_apply.h"
 #include "sync/sync_exec.h"
 #include "util/pctl_ops_c.hpp"
+#include "util/rules_file.hpp"
 
 namespace week_budget_flow
 {
@@ -49,6 +50,11 @@ void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done)
 // picker starts from, and what is kept to be put back.
 PtState as_set(const PtState& pt);
 
+// The week rules.json starts from when a rule is turned on (minutes, 1440 =
+// none): the console's, without what stands in for it for now (the console
+// lock's zeros, today's extra time, a day the rules lowered and have not put back).
+std::array<uint16_t, 7> parent_week(const PtState& pt);
+
 // The parent gives the weekdays of `set` (bit 0 = Sunday, week_budget_logic::EVERY_DAY)
 // the limits `days`, whose other days are the week as it was shown.
 //   held(): what the console is then to hold, for the question asked first (the
@@ -62,6 +68,20 @@ Result write_days(const uint16_t days[7], uint8_t set, const std::string& source
 // The limits removed (pt_flow::clear_days), from that week too; a budget keeps
 // the ceiling it puts on the days.
 Result clear_days(const std::string& source);
+// The same for the limits an order from Home Assistant gives while PlayGuard is
+// open, around sync_exec's write (SyncExecCtx::take_days and days_done):
+//   take_order_days(): rules.json takes the days of `set` and `days` is lowered
+//     to what the rules leave; false when it could not be saved (order refused);
+//   order_days_done(): after the write; the old week back when it failed.
+struct OrderDays
+{
+    rules_file::Rules was, now;
+    std::array<uint16_t, 7> held{};
+    uint8_t set = 0;
+    bool taken = false;   // rules.json took them
+};
+bool take_order_days(OrderDays& o, uint16_t days[7], uint8_t set);
+void order_days_done(const OrderDays& o, bool written);
 // What the budget leaves this week, to say under a question whose days it
 // lowers; "" without one.
 std::string note(const PtState& pt);

@@ -71,7 +71,7 @@ The latest release. Fixes are not backported.
   name or address reaching a log, the diagnostic report or an upload; a malformed message
   from the broker crashing PlayGuard.
 
-- **The encrypted backups** (*Connections › On your own server*) — a backup leaving without the
+- **The encrypted backups** (*Connections › Lantern server*) — a backup leaving without the
   parent's agreement, or in a form its server can read; the PIN, the servers' addresses, an
   access or the recovery phrase reaching a backup, a log, the diagnostic report or an upload;
   a server whose key changed taken without asking; or a backup sent back damaged or changed
