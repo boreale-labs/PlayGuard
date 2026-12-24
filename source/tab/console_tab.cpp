@@ -4,6 +4,7 @@
 #include <aurore/cadran/ui/cadran_frame.hpp>
 
 #include "action/game_notice.hpp"
+#include "action/notices.hpp"
 #include "activity/console_screens.hpp"
 #include "activity/game_check_activity.hpp"
 #include "ui/play_ui.hpp"
@@ -16,10 +17,10 @@ namespace
 {
 settings_lines::Lines menu()
 {
-    // Its state too when nothing is wrong; else the bell's reason (mark()).
+    // Its state too when nothing is wrong; else left to the bell's reason (mark()).
     settings_lines::Line games = settings_lines::opens("cn_games", "gamepad", "playguard/tiles/games"_i18n, []() {
         const int checked = game_notice::checked_count();
-        return checked < 0 ? std::string() : aurore::getStr("playguard/tools/games_ok", checked);
+        return checked < 0 || notices::count_of({ "games" }) > 0 ? std::string() : aurore::getStr("playguard/tools/games_ok", checked);
     }, []() {
         klog::debug("tab", "console: installed-games check opened");
         aurore::Application::pushActivity(new GameCheckActivity());
@@ -42,6 +43,7 @@ void ConsoleTab::refresh()
     perf::Timed timed("Console refresh");   // the diagnostic report's timings
     klog::verbose("tab", "console: refresh");
     this->rows.refresh();
+    this->update_marks();   // a value gone leaves its place to the reason
     this->list.sync();
     cadran::set_pill("");
 }

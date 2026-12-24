@@ -4059,6 +4059,7 @@ if SYSNOTES:
     key("Down", steps("dashboard", "console"))
     key("Right")
     shot("01_tools_console")   # System versions says in amber which have news
+    key("Up")                  # from Installed games, which the bell marks
     open_prefs("System versions")
     shot("01b_versions")       # the firmware 2 versions behind, and 23.0.1 needs hekate 6.5.4 first
     go_to("Firmware")
@@ -4133,6 +4134,7 @@ if AGENTLATEST:
     key("Down", steps("dashboard", "console"))
     key("Right")
     shot("01_tools_console")
+    key("Up")                  # from Installed games, which the bell marks
     open_prefs("System versions")
     shot("01b_versions")       # from latest.conf: Atmosphère 1.12.2, hekate 6.5.5, firmware 23.0.1
     key("Escape")
@@ -4155,6 +4157,7 @@ if LATESTKEPT:
     key("Down", steps("dashboard", "console"))
     key("Right")
     shot("01_console_kept")
+    key("Up")                  # from Installed games, which the bell marks
     open_prefs("System versions")
     shot("01b_versions_kept")  # from the cache: Atmosphère 1.12.2, firmware 23.5.0 in amber
     if logged("system update check"):

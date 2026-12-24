@@ -71,6 +71,9 @@ class TabBase : public aurore::Box
     // own, what it is for in a few words ("Easy to guess"). Marked in the
     // order of the tab.
     void mark(aurore::Box* row, std::vector<std::string> ids);
+    // Run at every change of the bell; also for a tab whose refresh() empties
+    // the value of a marked row.
+    void update_marks();
 
   private:
     aurore::RepeatingTimer auto_timer;
@@ -87,8 +90,6 @@ class TabBase : public aurore::Box
     int               notice_listener = 0;
     bool              focused_once    = false;
     bool              revealed        = false;   // risen into place once (ui/motion)
-
-    void update_marks();
 
     void update_ro_note();
 };
