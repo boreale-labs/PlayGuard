@@ -42,7 +42,7 @@
             <aurore:DetailCell id="pt_weekend"  title="@i18n/playguard/tiles/weekend"/>
             <aurore:DetailCell id="pt_profiles" opens="true" title="@i18n/playguard/play_timer/profiles"/>
 
-            <aurore:Header title="@i18n/playguard/play_timer/perday/section_save" marginTop="16" marginBottom="8"/>
+            <aurore:Header id="pt_save_header" title="@i18n/playguard/play_timer/perday/section_save" marginTop="16" marginBottom="8"/>
 
             <aurore:DetailCell id="pt_save" title="@i18n/playguard/play_timer/perday/save"/>
             <aurore:DetailCell id="pt_revert" title="@i18n/playguard/play_timer/perday/revert"/>

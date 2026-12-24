@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
+<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
 # Fehlerbehebung
 
 Wieder Zugang zu einer gesperrten Konsole bekommen, die häufigen Probleme, einen Fehler melden, und der Entwicklermodus. Zurück zum [README](../../README.md).
@@ -25,7 +25,7 @@ Das Sysmodul muss der Version von PlayGuard folgen: Entpacken Sie bei jedem Upda
 
 ### Homebrew-Menü gesperrt
 
-*Schutz › Geschützte Homebrews › Homebrew-Menü sperren* verhindert, dass das Album und ein mit R gestartetes Spiel das Homebrew-Menü öffnen. Wenn der Forwarder von PlayGuard und das geschützte Menü beide weg sind (in den Systemeinstellungen gelöscht, oder auf dem anderen System: Die Sperre liegt auf der SD-Karte und wird von sysMMC und emuMMC gelesen):
+*Schutz › Geschützte Homebrews › Homebrew-Menü › Homebrew-Menü sperren* verhindert, dass das Album und ein mit R gestartetes Spiel das Homebrew-Menü öffnen. Wenn der Forwarder von PlayGuard und das geschützte Menü beide weg sind (in den Systemeinstellungen gelöscht, oder auf dem anderen System: Die Sperre liegt auf der SD-Karte und wird von sysMMC und emuMMC gelesen):
 
 - **Von einem Computer aus:** Löschen Sie `atmosphere/config/override_config.ini` auf der SD-Karte (oder legen Sie `config/playguard/override_config.ini.backup` zurück, die Datei, wie sie war) und starten Sie die Konsole dann neu.
 - **Mit installiertem Wiederherstellungs-Sysmodul** (optional): Legen Sie eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starten Sie neu; das Sysmodul hebt die Sperre beim Start auf, und PlayGuard sagt es bei seinem nächsten Start. Ein Update von Atmosphère seit dem Sperren hebt sie auf dieselbe Weise auf.

@@ -1517,16 +1517,12 @@ def go_to(label, direction="Down", most=25):
         fail(f"no line {label!r} reached with {direction} (the focus on {focused()!r})")
 
 
-def what_to_do(choice):
-    """On Protected homebrew, A on the card at its top, then `choice` of its sheet."""
-    for _ in range(25):        # nothing above the card: the focus stays on it
-        moves = focus_moves()
-        key("Up")
-        if focus_moves() == moves:
-            break
+def homebrew_menu(direction="Down"):
+    """From Protected homebrew, opens the homebrew menu's own screen: the focus
+    on its card."""
+    go_to("Homebrew menu", direction)
     key("Return")
-    go_to(choice)
-    key("Return")
+    time.sleep(1.2)            # its entrance over (its card reads as the line did: no move to wait for)
 
 
 def open_prefs(line, tapped=False):
@@ -2225,7 +2221,7 @@ if ERRORS:
     shot("04_unlock_failed")   # a dialog, not a toast
     key("Return")              # OK
     key("Escape")              # nothing was written: asks before leaving
-    key("Right")               # Discard
+    key("Left")                # Leave without saving (Save has the focus)
     key("Return")
     go_to("Network clock")
     key("Return")              # its own screen
@@ -2478,8 +2474,8 @@ if SYNC:
     pause(KEY_BEFORE)
     if focused() != "Connection":
         fail(f"B did not come back to the line it came from (the focus on {focused()!r})")
-    # Connect to Home Assistant: the two QR codes (Marketplace, add the console).
-    go_to("Connect to Home Assistant")
+    # Home Assistant integration: the two QR codes (Marketplace, add the console).
+    go_to("Home Assistant integration")
     key("Return")
     wait_for("the Home Assistant links", lambda: logged("sync: Home Assistant integration links shown"), 10)
     shot("04_ha_links")
@@ -2537,7 +2533,7 @@ if SYNC:
     key("Return")
     pause(KEY_BEFORE)
     shot("07_published")
-    go_to("Publish the games (the list, each one's play time)")
+    go_to("Games (the list, each one's play time)")
     key("Return")
     wait_for("publish_games saved off", lambda: "publish_games=0" in open(sync_conf).read(), 10)
     wait_for("the games document cleared", lambda: mqtt_get(f"{MOD}/games", 1) is None, 20)
@@ -2891,7 +2887,7 @@ if FORWARDERS:
         fail("a forwarder was made for a 32-bit .nro: " + repr(made()))
     finish()
 if HBMENU:
-    # Protection › Protected homebrew › Lock the homebrew menu: refused with no way back,
+    # Protection › Protected homebrew › Homebrew menu › Lock the homebrew menu: refused with no way back,
     # then PlayGuard's forwarder and sphaira's (protected with the PIN, free
     # hours on the weekend) made, Star Atlas left unprotected and protected
     # on the way to the lock, the check, unlocked.
@@ -2924,6 +2920,8 @@ if HBMENU:
     key("Right")
     go_to("Protected homebrew")
     key("Return")
+    homebrew_menu()
+    shot("00_menu")            # the card: open, no way back, what still starts homebrew; its lines
     go_to("Lock the homebrew menu")
     key("Return")
     shot("01_not_ready")       # the steps: PlayGuard's forwarder next, then a protected menu, then started once
@@ -2943,6 +2941,7 @@ if HBMENU:
         fail("sphaira was not made protected with the PIN: " + repr(pinned()))
     shot("01_steps")           # the steps again: sphaira to start once from the HOME menu
     key("Escape")              # later
+    key("Escape")              # back to the list
     go_to("sphaira", "Up")
     key("Return")              # sphaira's actions
     go_to("Hours without the PIN")
@@ -2958,12 +2957,14 @@ if HBMENU:
             not sphaira[0].get("carried") or os.path.exists(rules_file) or len(recorded("gate_hours")) != 1:
         fail("sphaira's free hours were not set: " + repr(sphaira))
     shot("02_hours")           # sphaira: On the HOME menu · PIN, not asked Sat–Sun 09:00–20:00
+    homebrew_menu()
     go_to("Lock the homebrew menu")
     key("Return")              # the steps: sphaira never started from the HOME menu
     if override():
         fail("the homebrew menu was locked before sphaira was seen working: " + repr(override()))
     key("Return")              # Next step: how
     key("Return")              # OK
+    key("Escape")              # back to the list
     # sphaira started from the HOME menu, the PIN entered at its gate: the
     # gate's log, read on the way to the lock.
     open(os.path.join(run_dir, "playguard_data", "gate_log.txt"), "w").write(
@@ -2977,6 +2978,7 @@ if HBMENU:
     key("Right")
     key("Return")
     time.sleep(3)
+    homebrew_menu()
     go_to("Lock the homebrew menu")
     key("Return")
     shot("03_unprotected")     # Star Atlas not protected: protect them all first, or lock as it is
@@ -3006,17 +3008,22 @@ if HBMENU:
         fail("override_config.ini is not locked: " + repr(text))
     if not os.path.exists(hbmenu_state) or len(recorded("lock_hbmenu")) != 1:
         fail("the lock's state file or its history entry is missing")
-    go_to("Rules")             # every one is protected: its line is right under
+    shot("04_locked")          # the card: locked, the ways back
+    key("Escape")
+    go_to("Rules")             # right under the homebrew menu's line
     key("Return")
     go_to("Tries this week")
     key("Return")
     shot("08_week")            # sphaira: refused 3 times on the 7th, opened once
     key("Return")              # OK
     key("Escape")
-    what_to_do("Check the homebrew menu")
+    homebrew_menu("Up")
+    go_to("Check the homebrew menu")
+    key("Return")
     shot("05_check")           # the album and R closed, the ways back, the module
     key("Return")              # OK
-    go_to("sphaira")
+    key("Escape")
+    go_to("sphaira", "Up")
     key("Return")
     go_to("Delete")
     key("Return")              # refused: the last way back through a menu
@@ -3024,6 +3031,7 @@ if HBMENU:
     key("Return")              # OK
     if "sphaira" not in pinned():
         fail("sphaira, the last way back, was deleted while locked: " + repr(pinned()))
+    homebrew_menu()
     go_to("Lock the homebrew menu")
     key("Return")              # unlocked at once (the PIN asked)
     time.sleep(3)
@@ -3033,7 +3041,8 @@ if HBMENU:
     if os.path.exists(hbmenu_state) or len(recorded("unlock_hbmenu")) != 1:
         fail("the state file stayed, or the unlock is not in the history")
     shot("07_unlocked")
-    what_to_do("Check the homebrew menu")
+    go_to("Check the homebrew menu")
+    key("Return")
     shot("09_check_open")      # not locked, said first; the album and R open; Lock offered; the module of PlayGuard 1.2.0
     finish()
 if HOMEBREW:
@@ -3192,8 +3201,11 @@ if HOMEBREW:
     made = [e for e in json.load(open(made_file)).get("forwarders", []) if e.get("name") == "Star Atlas"]
     if [e.get("icon") for e in made] != [None]:
         fail("Star Atlas's own icon was not put back after the SD card's picture: " + repr(made))
-    what_to_do("Check the homebrew menu")
-    key("Left")                # Rescue sheet
+    homebrew_menu()
+    key("Return")              # the card: what to do about what it says
+    shot("05_what_to_do")
+    key("Escape")
+    go_to("Rescue sheet")
     key("Return")
     time.sleep(2)
     shot("05_rescue")          # the sheet, its page to print on the SD card
@@ -3717,6 +3729,12 @@ if HORIZON:
     key("l")                   # the week, and back: the change is still there
     key("r")
     shot("12_rules_kept")
+    key("Escape")              # B: Today, then twice to quit: not without a word about the change
+    key("Escape", 2)
+    wait_until("what is not saved asked about", lambda: logged("not saved, asked"))
+    shot("12b_quit_unsaved")
+    key("Escape")              # stay
+    key("r", 2)                # the rules, the change still there
     key("p")                   # +: saved, controls being paused already
     wait_until("the week written", lambda: logged("week: written"))
     shot("13_rules_saved")
@@ -4907,8 +4925,11 @@ if HOMEBREW_OWNER:
     key("Return")              # its own screen: Played by, and the time as Alice's
     time.sleep(1)
     shot("07_game")
-    key("Down", 12)
+    go_to("By user account")
+    key("Return")
+    time.sleep(1)
     shot("08_game_accounts")
+    key("Escape")
     key("Up", 12)
     key("Return")              # taken back
     key("Up", 3)
@@ -4967,6 +4988,10 @@ if GAME_NAMES:
     def chosen():
         return {t: (e.get("name"), e.get("original")) for t, e in
                 json.load(open(names_file, encoding="utf-8")).get("titles", {}).items()}
+    def look():                # from a game's screen, its name and picture
+        go_to("Name and picture")
+        key("Return")
+        time.sleep(1)
     def rename(length, name):
         go_to("Rename")
         key("Return")          # the keyboard, on the name it has
@@ -4987,26 +5012,33 @@ if GAME_NAMES:
     time.sleep(1)
     shot("01_game")
     own = "Star Kart Racers"
+    look()
+    shot("01b_look")
     rename(len(own), "karts of dad")
     shot("03_renamed")
     if list(chosen().values()) != [("karts of dad", own)]:
         fail(f"the game was not renamed: {chosen()}")
     key("Escape")
     time.sleep(1)
+    shot("03b_game_renamed")   # its screen says the new name
+    key("Escape")
+    time.sleep(1)
     shot("04_list")
     key("Return")
     time.sleep(1)
+    look()
     go_to("Restore the original name")
     key("Return")
     time.sleep(1)
     shot("05_restored")
     if chosen():
         fail(f"the game kept the name chosen: {chosen()}")
-    key("Escape")
+    key("Escape", 2)
     time.sleep(1)
     key("Right", 4)            # sphaira's cover
     key("Return")
     time.sleep(1)
+    look()
     rename(len("sphaira"), "file manager")
     shot("07_homebrew")
     if chosen() != {"050537E2542E2000": ("file manager", "sphaira"), "0505A1B2C3D4E000": ("file manager", "Sphaira")}:
@@ -5017,7 +5049,7 @@ if GAME_NAMES:
             with open(os.path.join(root, f), "rb") as read:
                 if f != "game_names.json" and b"file manager" in read.read():
                     fail(f"the name chosen is in {f}")
-    key("Escape")
+    key("Escape", 2)
     time.sleep(1)
     shot("08_homebrew_list")
     finish()
@@ -5041,6 +5073,9 @@ if GAME_COVERS:
     key("Return")              # the first: the most played this week
     time.sleep(1)
     shot("02_game")
+    go_to("Name and picture")
+    key("Return")
+    time.sleep(1)
     go_to("Change the picture")
     key("Return")
     time.sleep(3)
@@ -5066,8 +5101,14 @@ if GAME_COVERS:
         fail(f"the poster was not kept: {chosen()}, copies {copies()}")
     key("Escape")
     time.sleep(1)
+    shot("07b_game_chosen")    # the poster on its screen too
+    key("Escape")
+    time.sleep(1)
     shot("08_covers_chosen")
     key("Right", 4)            # sphaira's cover
+    key("Return")
+    time.sleep(1)
+    go_to("Name and picture")
     key("Return")
     time.sleep(1)
     go_to("Change the picture")
@@ -5082,10 +5123,13 @@ if GAME_COVERS:
         fail(f"sphaira's two forwarders do not share the picture: {chosen()}")
     if copies() != sorted(both | {game}):
         fail(f"the copies do not match: {copies()}")
-    key("Escape")
+    key("Escape", 2)
     time.sleep(1)
     shot("10_homebrew_covers")
     key("Left", 4)
+    key("Return")
+    time.sleep(1)
+    go_to("Name and picture")
     key("Return")
     time.sleep(1)
     go_to("Restore the original icon")
@@ -5419,8 +5463,8 @@ if not GAMES:
     key("Return")              # OK
     shot("22_staged")          # the day 30 minutes longer, drawn as unsaved; "+ Save (1)" in the footer
     key("Escape")              # unsaved: asks before leaving
-    shot("23_discard")
-    key("Right")               # Discard
+    shot("23_discard")         # what changed: save it, or leave without
+    key("Left")                # Leave without saving
     key("Return")
     shot("23_back")            # the tab, on Per-day limits again
 
@@ -5762,9 +5806,11 @@ go_to("All games")
 key("Return")              # the covers, on the first game
 shot("28_activity_games")
 key("Return")
-shot("28_activity_game")   # its own screen: icon, seven days, figures, accounts
-key("Down", 8)             # scrolled to the accounts: Alice, Léo, and the time on no account
-shot("28b_activity_game_accounts")
+shot("28_activity_game")   # its own screen: icon, figures, seven days, then a line a subject
+go_to("By user account")
+key("Return")
+shot("28b_activity_game_accounts")   # Alice, Léo, and the time on no account
+key("Escape")
 key("Escape")
 key("y")                   # All games as a list
 shot("28c_activity_games_list")

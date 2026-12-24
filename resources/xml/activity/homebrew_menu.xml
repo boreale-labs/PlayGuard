@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Protected homebrew › Homebrew menu: a card first (locked or open, the ways
+     back, what opens it without the PIN, the rescue module), A on it for what
+     to do; below, its lock, every homebrew protected in one go, the check and
+     the rescue sheet (source/activity/homebrew_menu_activity.cpp). -->
+
+<aurore:AppletFrame
+    iconInterpolation="linear">
+
+    <ScrollView
+        title="@i18n/playguard/hbmenu/section"
+        icon="@res/img/app_icon.png"
+        width="auto"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        grow="1.0">
+
+        <aurore:Box
+            width="auto"
+            height="auto"
+            axis="column"
+            alignItems="stretch"
+            paddingTop="@style/aurore/sidebar/padding_top"
+            paddingRight="@style/aurore/sidebar/padding_right"
+            paddingBottom="@style/aurore/sidebar/padding_bottom"
+            paddingLeft="@style/aurore/sidebar/padding_left">
+
+            <aurore:Box id="hm_summary" width="auto" height="auto" axis="column" alignItems="stretch" marginTop="6" marginBottom="14"/>
+            <aurore:DetailCell id="hm_lock" title="@i18n/playguard/hbmenu/cell"/>
+            <aurore:DetailCell id="hm_protect_all" title="@i18n/playguard/forwarders/protect_all"/>
+            <aurore:DetailCell id="hm_check" title="@i18n/playguard/hbmenu/check"/>
+            <aurore:DetailCell id="hm_rescue" title="@i18n/playguard/hbmenu/rescue"/>
+
+        </aurore:Box>
+
+    </ScrollView>
+
+</aurore:AppletFrame>

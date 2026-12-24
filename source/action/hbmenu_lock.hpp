@@ -90,7 +90,7 @@ std::string report();
 // a QR code to the help: shown once it is locked, and from the check.
 void show_rescue();
 
-// What Console › Forwarders' card says.
+// What the card of the homebrew menu's screen says.
 struct Summary
 {
     bool                        locked = false;
@@ -98,6 +98,12 @@ struct Summary
     forwarders_logic::LockCheck check;
 };
 Summary summary();
+// Locked with a way back missing, or with something that still opens the menu
+// without the PIN: its line says so in amber.
+inline bool needs_care(const Summary& s)
+{
+    return s.locked && (!s.check.self || s.check.verified.empty() || !s.check.open_doors.empty());
+}
 
 // After a write under `dir` (an absolute path) failed: why, read now (the SD
 // card full, or written to by nothing: a locked card, or the archive bit

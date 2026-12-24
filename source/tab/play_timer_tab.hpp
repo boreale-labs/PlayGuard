@@ -31,7 +31,7 @@ class PlayTimerTab : public TabBase
   private:
     PtState pt = {};   // the state the last refresh read
     settings_rules::Facts facts;   // what its lines depend on, read with it
-    WeekEdit            week;       // its limits, the changes not saved yet
+    WeekEdit&           week = console_week();   // its limits, the changes not saved yet
     cadran::List        list;
     settings_rows::Rows rows;
     aurore::ActionIdentifier save_action = 0;   // + while there is something to save

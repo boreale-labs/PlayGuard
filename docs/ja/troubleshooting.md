@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
+<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
 # トラブルシューティング
 
 ロックされた本体を取り戻す方法、よくある問題、不具合の報告、開発者モードについて説明します。トップページは [README](../../README.md)。
@@ -25,7 +25,7 @@ sysmodule は PlayGuard のバージョンに合わせる必要があります�
 
 ### Homebrewメニューのロック
 
-*保護 › 保護したHomebrew › Homebrewメニューをロック* を使うと、アルバムからも、R を押しながら起動したゲームからも、Homebrewメニューが開かなくなります。PlayGuard のフォワーダーと保護したメニューの両方がなくなった場合（本体の「設定」で削除した、またはもう一方のシステムにいる。ロックは SD カード上にあり、sysMMC と emuMMC の両方が読み込みます）は、次のようにします。
+*保護 › 保護したHomebrew › Homebrewメニュー › Homebrewメニューをロック* を使うと、アルバムからも、R を押しながら起動したゲームからも、Homebrewメニューが開かなくなります。PlayGuard のフォワーダーと保護したメニューの両方がなくなった場合（本体の「設定」で削除した、またはもう一方のシステムにいる。ロックは SD カード上にあり、sysMMC と emuMMC の両方が読み込みます）は、次のようにします。
 
 - **パソコンから：** SD カードの `atmosphere/config/override_config.ini` を削除し（または元の状態のファイルである `config/playguard/override_config.ini.backup` を元に戻し）、本体を再起動します。
 - **リカバリー sysmodule をインストールしてある場合**（任意）：SD カードに空の `config/playguard/RESCUE` ファイルを置いて再起動します。sysmodule が起動時にロックを外し、次に PlayGuard を起動したときにそのことを知らせます。ロック後に Atmosphère をアップデートした場合も、同じようにロックが外れます。

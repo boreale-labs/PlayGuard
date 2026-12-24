@@ -1,6 +1,6 @@
 // forwarders_text — the words of Console › Forwarders that need no view: a
 // forwarder's state, its rules in a line (Details) or in a word (the list),
-// the icons at the end of its line, the days and hours of a rule.
+// the days and hours of a rule.
 // Translated through ui/tr.hpp, so a host suite checks them against the
 // real catalogs (tests/forwarders_text).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
@@ -31,20 +31,10 @@ std::string state_only(const forwarders_logic::Row& r);
 // it is paused (Row::paused_until).
 std::string state_text(const forwarders_logic::Row& r, const std::string& until, bool full = false);
 
-// In the list, a protected forwarder's rules are icons (list_marks), so its
-// text is only what they cannot say: a state other than ready, the pause's
-// end, made before it carried its rules.
+// In the list, a word or two: the PIN (and that it has its own rules), or that
+// it starts without it; first what is to be looked at (its .nro gone, paused,
+// made before it carried its rules). Nothing for PlayGuard itself, nor for what
+// its group's title says already (another app's, no longer on the HOME menu).
 std::string list_text(const forwarders_logic::Row& r, const std::string& until);
-
-// One icon per thing turned on: the PIN (a key), hours without it (open
-// lock), hours it never opens (stop), closed once today's time is used up
-// (timer); paused after refused PINs, only that, as state_text says. A
-// Cadran icon's name and its colour (GameCell::Mark's).
-struct Mark
-{
-    const char* icon;
-    const char* color_key;
-};
-std::vector<Mark> list_marks(const forwarders_logic::Row& r);
 
 }   // namespace forwarders_text

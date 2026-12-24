@@ -2,7 +2,7 @@
 // catalogs (en-US, then French for the day names) through ui/tr.hpp's
 // stand-in for Aurore: a forwarder's state alone, its state with its rules
 // (in a word in the list, every one in Details; paused first; to make
-// again; a protected menu seen working), the list's text and icons, a
+// again; a protected menu seen working), the list's words, a
 // rule's days and hours (two spans). Every key asked for exists.
 #include "check.h"
 #include <aurore/extern/nlohmann/json.hpp>
@@ -83,13 +83,6 @@ static Row protected_row()
     return r;
 }
 
-static std::string icons(const std::vector<Mark>& marks)
-{
-    std::string out;
-    for (const Mark& m : marks) out += std::string(out.empty() ? "" : ",") + m.icon + (std::string(m.color_key) == "cadran/amber" ? "!" : "");
-    return out;
-}
-
 static void test_hours()
 {
     CHECK(day_names().size() == 7 && day_names()[0] == "Sun" && day_names()[6] == "Sat");
@@ -110,20 +103,25 @@ static void test_state()
     for (const auto& [state, key] : states) {
         r.state = state;
         CHECK(state_only(r) == tr(key) && !tr(key).empty());
-        CHECK(state_text(r, "", true) == tr(key) && list_text(r, "") == tr(key));   // not protected: its state only
-        CHECK(list_marks(r).empty());
+        CHECK(state_text(r, "", true) == tr(key));   // not protected: its state only
+        // In the list: that it asks for nothing, or what is wrong; its group's title says the rest.
+        const bool grouped = state == State::NotInstalled || state == State::Elsewhere;
+        CHECK(list_text(r, "") == (state == State::Ready ? tr("state_no_pin") : grouped ? "" : tr(key)));
     }
+    r.state = State::Ready;
+    r.self  = true;
+    CHECK(list_text(r, "").empty());   // PlayGuard's own has a PIN of its own to ask
 
     // Protected, no rule.
     r = protected_row();
     CHECK(state_text(r, "") == "On the HOME menu · PIN");
-    CHECK(list_text(r, "").empty() && icons(list_marks(r)) == "key");
+    CHECK(list_text(r, "") == "PIN");
     // One rule: said in full in the list too.
     r.free_days = 0x41;
     r.free_from = 540;
     r.free_to = 1200;
     CHECK(state_text(r, "") == "On the HOME menu · PIN, not asked Sat–Sun 09:00–20:00");
-    CHECK(icons(list_marks(r)) == "key,unlock");
+    CHECK(list_text(r, "") == "PIN, with its own rules");
     // More than one: a word in the list, each in Details.
     r.closed_days = 0x3E;
     r.closed_from = 1320;
@@ -132,7 +130,7 @@ static void test_state()
     CHECK(state_text(r, "") == "On the HOME menu · PIN, with its own rules");
     CHECK(state_text(r, "", true) == "On the HOME menu · PIN, not asked Sat–Sun 09:00–20:00 · closed Mon–Fri 22:00–07:00"
                                      " · closed once today's time is used up");
-    CHECK(icons(list_marks(r)) == "key,unlock,stop,timer");
+    CHECK(list_text(r, "") == "PIN, with its own rules");
     // Made before it carried its rules.
     r.carried = false;
     CHECK(state_text(r, "") == "On the HOME menu · PIN, with its own rules · to make again");
@@ -141,7 +139,6 @@ static void test_state()
     r.paused_until = 1;
     CHECK(state_text(r, "07:00", true) == "On the HOME menu · paused until 07:00");
     CHECK(list_text(r, "07:00") == "paused until 07:00");
-    CHECK(icons(list_marks(r)) == "key,pause!");
     // Not ready: its state in the list.
     r.paused_until = 0;
     r.carried = true;

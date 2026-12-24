@@ -43,7 +43,7 @@ Assistant is the easy path.
 4. **Console name**: the device's name in Home Assistant (*Living room*,
    *Léa's Switch* …). Left empty, it is the console's nickname (System
    Settings › System › Console Nickname), or *Nintendo Switch* when
-   *Publish the versions and hardware* is off.
+   *Versions and hardware* is off.
 5. Turn **Connect to the broker** on. The console gets a random id (8
    characters, never the serial number), and **Connection** (back on *Home
    Assistant*) reads *Online* within a few seconds.
@@ -128,8 +128,8 @@ ran gets its icon the next time PlayGuard is opened. Only games are listed
 (their names, icons, play time per game): a homebrew (a forwarder on the HOME
 menu, PlayGuard's own or another) counts in the play time as one total, the
 homebrews and forwarders as numbers in the games document, and the one in
-front is named in *Now playing*, game or homebrew. **The serial number** is only published once *Home Assistant › Published data › Publish
-the serial number* is on (the default): it then goes to the broker, and
+front is named in *Now playing*, game or homebrew. **The serial number** is only published once *Home Assistant › Published data › Serial
+number* is on (the default): it then goes to the broker, and
 never into a report. On a console whose PRODINFO is blanked, it is the real
 one, from Atmosphère's backup of it on the SD card. Its entity, and the
 Wi-Fi network's name, are off in Home Assistant until you turn them on.
@@ -177,7 +177,7 @@ needs Home Assistant 2026.11 or later, which has the Marketplace built in
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=boreale-labs&repository=boreale-ha&category=integration)
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=boreale)
 
-From the console: **Connections › Home Assistant › Connect to Home Assistant ›**
+From the console: **Connections › Home Assistant › Home Assistant integration ›**
 shows the same two links as QR codes, for a phone where Home
 Assistant opens (My Home Assistant asks once for its address). The first opens
 the repository in the Marketplace: *Install*; the console then shows up by

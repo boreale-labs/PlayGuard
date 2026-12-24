@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
+<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
 # 문제 해결
 
 잠긴 본체를 다시 쓰는 방법, 자주 있는 문제, 버그 신고, 개발자 모드를 설명합니다. 처음으로 돌아가기: [README](../../README.md).
@@ -25,7 +25,7 @@ PIN은 알지만 이전 소유자의 스마트폰 앱이 아직 연동되어 있
 
 ### Homebrew 메뉴 잠김
 
-*보호 › 보호된 Homebrew › Homebrew 메뉴 잠그기*를 하면 앨범이나 R을 누른 채 시작한 게임에서 Homebrew 메뉴가 열리지 않습니다. PlayGuard의 포워더와 보호된 메뉴가 둘 다 없어졌다면(본체 설정에서 삭제했거나, 다른 시스템에 있는 경우. 잠금은 SD 카드에 있어 sysMMC와 emuMMC 모두 읽습니다):
+*보호 › 보호된 Homebrew › Homebrew 메뉴 › Homebrew 메뉴 잠그기*를 하면 앨범이나 R을 누른 채 시작한 게임에서 Homebrew 메뉴가 열리지 않습니다. PlayGuard의 포워더와 보호된 메뉴가 둘 다 없어졌다면(본체 설정에서 삭제했거나, 다른 시스템에 있는 경우. 잠금은 SD 카드에 있어 sysMMC와 emuMMC 모두 읽습니다):
 
 - **컴퓨터에서:** SD 카드의 `atmosphere/config/override_config.ini`를 삭제하고(또는 원래 파일인 `config/playguard/override_config.ini.backup`을 되돌려 놓고) 본체를 다시 시작하세요.
 - **복구 sysmodule을 설치해 두었다면**(선택 사항): SD 카드에 빈 `config/playguard/RESCUE` 파일을 넣고 다시 시작하세요. sysmodule이 부팅할 때 잠금을 풀고, PlayGuard가 다음에 시작할 때 그렇다고 알려 줍니다. 잠근 뒤 Atmosphère를 업데이트해도 같은 방식으로 잠금이 풀립니다.

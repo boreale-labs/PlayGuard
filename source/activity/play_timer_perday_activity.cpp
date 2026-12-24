@@ -2,6 +2,7 @@
 #include "activity/play_timer_perday_activity.hpp"
 
 #include <algorithm>
+#include <utility>
 
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/ui/cadran_list.hpp>
@@ -46,12 +47,9 @@ void PlayTimerPerDayActivity::bind_cells()
 // dropping edits.
 void PlayTimerPerDayActivity::bind_buttons()
 {
-    // + saves from anywhere on the screen (the cell stays for the eye). Not Y:
-    // Y deleted a profile elsewhere, and a button must not mean both.
-    this->getContentView()->registerAction("hints/save"_i18n, aurore::BUTTON_START, [this](aurore::View*) {
-        this->save();
-        return true;
-    });
+    // + saves from anywhere on the screen, while there is something to save
+    // (show_save). Not Y: Y deleted a profile elsewhere, and a button must not
+    // mean both.
 
     if (!this->profile_mode) this->getContentView()->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
         this->reload();
@@ -60,6 +58,10 @@ void PlayTimerPerDayActivity::bind_buttons()
     });
 
     this->getContentView()->registerAction("hints/back"_i18n, aurore::BUTTON_B, [this](aurore::View*) {
+        if (!this->profile_mode) {
+            this->week.ask_before_leaving(ui::guarded(this->alive, [this]() { ui::pop_screen(this); }));
+            return true;
+        }
         if (!this->week.changes()) {
             aurore::Application::popActivity();
             return true;
@@ -133,7 +135,8 @@ void PlayTimerPerDayActivity::build_week()
         keys_edit->setVisibility(editing ? aurore::Visibility::VISIBLE : aurore::Visibility::GONE);
     });
 
-    cadran::List list(this->getContentView(), true);
+    this->dressed = std::make_unique<cadran::List>(this->getContentView(), true);
+    cadran::List& list = *this->dressed;
     list.tiles({ { "pt_every_day", "refresh" }, { "pt_weekdays", "calendar" }, { "pt_weekend", "moon" } }, false);
     list.apply({ { "pt_profiles", "list" }, { "pt_save", "save" }, { "pt_revert", "restore" } });
 }
@@ -168,15 +171,31 @@ void PlayTimerPerDayActivity::rerender()
     ui::set_visible(this->cadran_card, valid);
     if (valid) this->cadran_week->show(this->week.pending(), this->week.saved());
     const int unsaved = this->week.changed();
-    pt_save->setDetailText(unsaved ? (unsaved == 1 ? "playguard/play_timer/perday/unsaved_count_one"_i18n : aurore::getStr("playguard/play_timer/perday/unsaved_count", unsaved)) : "");
+    this->show_save(unsaved);
+    pt_save->setDetailText(this->week.count_text());
     pt_save->detail->setThemeColor("textColor", unsaved ? "cadran/amber" : "cadran/text2");
-    // Discarding is there while there is something to discard; the focus it had goes to Save.
-    if (!unsaved && aurore::Application::getCurrentFocus() == pt_revert.getView()) aurore::Application::giveFocus(pt_save.getView());
-    ui::set_visible(pt_revert.getView(), unsaved > 0);
-    // The footer's + hint carries the count too: it is visible from any row.
-    this->getContentView()->updateActionHint(aurore::BUTTON_START, unsaved ? aurore::getStr("playguard/play_timer/perday/save_hint", unsaved)
-                                                                     : "hints/save"_i18n);
     aurore::Application::getGlobalHintsUpdateEvent()->fire();
+}
+
+// Saving and discarding are there while there is something to save, the focus
+// they had going back to the week; a new profile is saved as it is.
+void PlayTimerPerDayActivity::show_save(int unsaved)
+{
+    const bool can_save = unsaved > 0 || this->profile_mode;
+    aurore::View* focus = aurore::Application::getCurrentFocus();
+    if ((!can_save && focus == pt_save.getView()) || (!unsaved && focus == pt_revert.getView())) aurore::Application::giveFocus(this->cadran_week);
+    ui::set_visible_all({ { save_header.getView(), can_save }, { pt_save.getView(), can_save }, { pt_revert.getView(), unsaved > 0 } });
+    this->dressed->sync();
+    // The footer's + says the count too: it is visible from any row.
+    aurore::View* screen = this->getContentView();
+    if (can_save && !this->save_action)
+        this->save_action = screen->registerAction("", aurore::BUTTON_START, [this](aurore::View*) {
+            this->save();
+            return true;
+        });
+    else if (!can_save && this->save_action) screen->unregisterAction(std::exchange(this->save_action, 0));
+    if (can_save)
+        screen->updateActionHint(aurore::BUTTON_START, unsaved ? aurore::getStr("playguard/play_timer/perday/save_hint", unsaved) : "hints/save"_i18n);
 }
 
 // `days` at once; the first one's limit is selected in the list.

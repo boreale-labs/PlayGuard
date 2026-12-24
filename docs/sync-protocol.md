@@ -310,7 +310,7 @@ with the state. Every unknown value is `null`.
   Settings' console nickname. `region`: `jpn`, `usa`, `eur`, `aus`, `htk`
   (Hong Kong, Taiwan, Korea), `chn`. `system`: `sysmmc` or `emummc`.
 - `hardware.serial`: only when `sync.conf`'s `publish_serial` is on
-  (*Home Assistant › Published data › Publish the serial number*, on by
+  (*Home Assistant › Published data › Serial number*, on by
   default; with `publish_hardware`); `null`
   otherwise. It is the console's own one, the number *Console › Serial
   number* shows: the system's when PRODINFO is not blanked, else the one in

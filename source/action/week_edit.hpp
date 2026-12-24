@@ -2,8 +2,9 @@
 // weekly budget applies, the week the parent set, of which the console holds a
 // lowered one), the changes not saved yet over them, and what saves or drops
 // them. The Play timer tab and the rules of the "horizon" main screen
-// (activity/shore_rules) edit through it, with a CadranWeekView each. UI
-// thread only.
+// (activity/shore_rules) edit through it, with a CadranWeekView each: the same
+// one (console_week()), so what is not saved yet is still there from one to the
+// other and after either closes. UI thread only.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -16,7 +17,8 @@
 class WeekEdit
 {
   public:
-    // The timer as just read: its week, the changes not saved yet kept over it.
+    // The timer as just read: its week, the days changed and not saved yet kept
+    // over it. One that could not be read keeps them too.
     void read(const PtState& pt);
     // A week that is not the console's (a saved profile's), as it is now: no budget applies to it.
     void start(const uint16_t days[7]);
@@ -27,6 +29,7 @@ class WeekEdit
 
     bool changes() const { return this->changed() > 0; }
     int  changed() const;         // how many days
+    std::string count_text() const;   // "2 unsaved changes"; "" with none
     // "2 unsaved changes · Fri 2 h → 2 h 30": how many, the first one of the week; "" with none.
     std::string changes_text() const;
 
@@ -42,12 +45,19 @@ class WeekEdit
     // Asks, then drops the changes; `then` once they are gone.
     void discard(std::function<void()> then);
 
+    // On the way out: `leave` at once with nothing to save; else asks, to save
+    // first or to leave without (dropped). B stays.
+    void ask_before_leaving(std::function<void()> leave);
+
   private:
     PtState  pt        = {};
     uint16_t days[7]   = {};
     uint16_t base[7]   = {};
     bool     budget_on = false;
 };
+
+// The console's week, as it is being changed: one for the whole app.
+WeekEdit& console_week();
 
 namespace week_words
 {

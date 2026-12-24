@@ -95,7 +95,9 @@ Lines PlayTimerTab::lines()
     Line days = settings_lines::opens("pt_days", "calendar", "playguard/play_timer/perday/title"_i18n, [this]() {
         if (console_lock::active()) return "playguard/console_lock/state"_i18n;
         if (!this->pt.valid) return "cadran/common/unavailable"_i18n;
-        return week_on_top() ? std::string() : week_words::summary(this->week.saved());
+        if (week_on_top()) return std::string();
+        // Changed on the landscape's Rules and not saved yet: its screen saves them.
+        return this->week.changes() ? this->week.count_text() : week_words::summary(this->week.saved());
     }, []() {
         klog::debug("tab", "play timer: per-day limits opened (all games blocked: {})", console_lock::active());
         // Every day at 0 until Protection puts the limits back: it is changed there.

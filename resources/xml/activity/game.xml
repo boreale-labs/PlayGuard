@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- One game of the Activity tab: its icon and name, its last seven days as
-     bars, the figures and the play time of each user account. Its name
-     and picture can be changed for PlayGuard's screens, and a homebrew says who plays it:
-     choices of PlayGuard's own, the rest is read-only. Filled by
-     source/activity/game_activity.cpp. -->
+<!-- One game of the Activity tab: its icon and name with when it was played,
+     its launches and its age rating; today, the last seven days and all time,
+     the seven days as bars; then a line for each thing behind it: who plays it
+     (a homebrew), its sessions, its months, each user account, and its name
+     and picture in PlayGuard. Filled by source/activity/game_activity.cpp. -->
 
 <aurore:AppletFrame
     iconInterpolation="linear">
@@ -29,32 +29,35 @@
             paddingLeft="@style/aurore/sidebar/padding_left">
 
             <aurore:Box axis="row" alignItems="center" marginBottom="16">
-                <aurore:Image id="ga_icon" width="72" height="72" cornerRadius="@style/cadran/radius/icon" marginRight="20"/>
-                <aurore:Label id="ga_name" text="" fontSize="28" grow="1.0"/>
+                <aurore:Image id="ga_icon" width="96" height="96" cornerRadius="@style/cadran/radius/icon" marginRight="20"/>
+                <aurore:Box axis="column" alignItems="stretch" grow="1.0" width="0">
+                    <aurore:Label id="ga_name" text="" fontSize="28" marginBottom="4"/>
+                    <aurore:Label id="ga_last" text="" fontSize="16" marginTop="3" textColor="@theme/cadran/text2" visibility="gone"/>
+                    <aurore:Label id="ga_first" text="" fontSize="16" marginTop="3" textColor="@theme/cadran/text2" visibility="gone"/>
+                    <aurore:Label id="ga_rating" text="" fontSize="16" marginTop="3" textColor="@theme/cadran/text2" visibility="gone"/>
+                </aurore:Box>
             </aurore:Box>
+            <aurore:Box axis="row" alignItems="stretch" marginBottom="14">
+                <aurore:Box axis="column" alignItems="flexStart" grow="1.0" width="0" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/line" borderThickness="1" cornerRadius="@style/cadran/radius/card" paddingTop="12" paddingBottom="12" paddingLeft="20" paddingRight="20" marginRight="14">
+                    <aurore:Label text="@i18n/playguard/activity/today" fontSize="15" textColor="@theme/cadran/text2" singleLine="true"/>
+                    <CadranDigits id="ga_today" text="—" fontSize="28" marginTop="4"/>
+                </aurore:Box>
+                <aurore:Box axis="column" alignItems="flexStart" grow="1.0" width="0" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/line" borderThickness="1" cornerRadius="@style/cadran/radius/card" paddingTop="12" paddingBottom="12" paddingLeft="20" paddingRight="20" marginRight="14">
+                    <aurore:Label text="@i18n/playguard/activity/week" fontSize="15" textColor="@theme/cadran/text2" singleLine="true"/>
+                    <CadranDigits id="ga_week" text="—" fontSize="28" marginTop="4"/>
+                </aurore:Box>
+                <aurore:Box axis="column" alignItems="flexStart" grow="1.0" width="0" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/line" borderThickness="1" cornerRadius="@style/cadran/radius/card" paddingTop="12" paddingBottom="12" paddingLeft="20" paddingRight="20">
+                    <aurore:Label text="@i18n/playguard/activity/all_time" fontSize="15" textColor="@theme/cadran/text2" singleLine="true"/>
+                    <CadranDigits id="ga_total" text="—" fontSize="28" marginTop="4"/>
+                    <aurore:Label id="ga_total_sub" text="" fontSize="15" marginTop="4" textColor="@theme/cadran/text2" alignSelf="stretch" visibility="gone"/>
+                </aurore:Box>
+            </aurore:Box>
+            <PlayDaysView id="ga_days" width="auto" height="auto" marginTop="4" marginBottom="14"/>
             <aurore:DetailCell id="ga_owner" title="@i18n/playguard/activity/homebrew/played_by" visibility="gone"/>
-            <aurore:DetailCell id="ga_rename" title="@i18n/playguard/forwarders/action_rename"/>
-            <aurore:DetailCell id="ga_restore" title="@i18n/playguard/activity/rename/restore" visibility="gone"/>
-            <aurore:Label id="ga_rename_note" text="@i18n/playguard/activity/rename/note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
-            <aurore:DetailCell id="ga_picture" title="@i18n/playguard/activity/picture/change"/>
-            <aurore:DetailCell id="ga_picture_restore" title="@i18n/playguard/activity/picture/restore" visibility="gone"/>
-            <aurore:Label id="ga_picture_note" text="@i18n/playguard/activity/picture/note" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3" visibility="gone"/>
-            <aurore:Header title="@i18n/playguard/activity/week" marginTop="24" marginBottom="8"/>
-            <PlayDaysView id="ga_days" width="auto" height="auto" marginTop="8" marginBottom="16"/>
-            <aurore:Header title="@i18n/playguard/activity/section_game_time" marginTop="8" marginBottom="8"/>
-            <aurore:DetailCell id="ga_today" focusable="false" title="@i18n/playguard/activity/today"/>
-            <aurore:DetailCell id="ga_week" focusable="false" title="@i18n/playguard/activity/week"/>
-            <aurore:DetailCell id="ga_total" focusable="false" title="@i18n/playguard/activity/all_time"/>
-            <aurore:DetailCell id="ga_launches" focusable="false" title="@i18n/playguard/activity/launches"/>
-            <aurore:DetailCell id="ga_first" focusable="false" title="@i18n/playguard/activity/first"/>
-            <aurore:DetailCell id="ga_last" focusable="false" title="@i18n/playguard/activity/last"/>
             <aurore:DetailCell id="ga_sessions" title="@i18n/playguard/activity/sessions/title"/>
-            <aurore:DetailCell id="ga_rating" focusable="false" title="@i18n/playguard/activity/rating"/>
-            <aurore:Header id="ga_months_header" title="@i18n/playguard/activity/section_months" marginTop="24" marginBottom="8" visibility="gone"/>
-            <aurore:Box id="ga_months" width="auto" height="auto" axis="column" alignItems="stretch" visibility="gone"/>
-            <aurore:Header id="ga_accounts_header" title="@i18n/playguard/activity/section_accounts" marginTop="24" marginBottom="8"/>
-            <aurore:Box id="ga_accounts" width="auto" height="auto" axis="column" alignItems="stretch"/>
-            <aurore:Label id="ga_accounts_note" text="" fontSize="20" marginTop="10" marginBottom="6" textColor="@theme/cadran/text3"/>
+            <aurore:DetailCell id="ga_months" title="@i18n/playguard/activity/section_months" visibility="gone"/>
+            <aurore:DetailCell id="ga_accounts" title="@i18n/playguard/activity/section_accounts"/>
+            <aurore:DetailCell id="ga_look" title="@i18n/playguard/activity/look"/>
 
         </aurore:Box>
 

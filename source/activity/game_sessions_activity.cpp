@@ -4,8 +4,6 @@
 #include <algorithm>
 #include <format>
 
-#include <aurore/cadran/ui/cadran_kit.hpp>
-
 #include "action/game_sessions_flow.hpp"
 #include "action/homebrews.hpp"
 #include "ui/play_ui.hpp"
@@ -29,13 +27,12 @@ std::string ymd(const LocalTime& t)
     return std::format("{:04d}-{:02d}-{:02d}", (int)t.year, (int)t.month, (int)t.day);
 }
 
-// "Sat 12 Dec" this year, "2025-12-12" before.
+// "Sat 12 Dec" this year, "12 December 2025" before.
 std::string day_text(uint64_t at)
 {
     LocalTime t;
     if (!local(at, &t)) return "?";
-    const std::string day = ymd(t);
-    return day.substr(0, 4) == ui::today_date().substr(0, 4) ? cadran::kit::short_date(day) : day;
+    return ui::day_text(ymd(t));
 }
 
 // "Sat 12 Dec, 16:30 to 17:45"

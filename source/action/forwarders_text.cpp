@@ -75,25 +75,17 @@ std::string state_text(const Row& r, const std::string& until, bool full)
 
 std::string list_text(const Row& r, const std::string& until)
 {
-    if (!r.pin) return state_only(r);
-    std::string out = r.state == State::Ready ? "" : state_only(r);
+    std::string out = r.state == State::Ready || r.state == State::Elsewhere || r.state == State::NotInstalled ? "" : state_only(r);
     const auto add = [&out](const std::string& part) { out += (out.empty() ? "" : " · ") + part; };
-    if (r.paused_until) add(aurore::getStr("playguard/forwarders/state_paused", until));
-    else if (!r.carried) add("playguard/forwarders/state_remake"_i18n);
-    return out;
-}
-
-std::vector<Mark> list_marks(const Row& r)
-{
-    if (!r.pin) return {};
-    std::vector<Mark> out = { { "key", "cadran/teal" } };
-    if (r.paused_until) {
-        out.push_back({ "pause", "cadran/amber" });
-        return out;
+    if (r.pin) {
+        // Paused, or made before it carried its rules: that alone, it is what to look at.
+        if (r.paused_until) add(aurore::getStr("playguard/forwarders/state_paused", until));
+        else if (!r.carried) add("playguard/forwarders/state_remake"_i18n);
+        else if (out.empty()) add(r.free_days || r.closed_days || r.limit ? "playguard/forwarders/state_pin_rules"_i18n
+                                                                          : "playguard/forwarders/state_pin"_i18n);
+    } else if (out.empty() && !r.self && r.state == State::Ready) {
+        add("playguard/forwarders/state_no_pin"_i18n);
     }
-    if (r.free_days) out.push_back({ "unlock", "cadran/teal" });
-    if (r.closed_days) out.push_back({ "stop", "cadran/teal" });
-    if (r.limit) out.push_back({ "timer", "cadran/teal" });
     return out;
 }
 

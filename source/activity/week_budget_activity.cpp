@@ -112,7 +112,7 @@ void WeekBudgetActivity::refresh()
     const settings_rules::Agent works = settings_rules::agent_state(st.budget_min > 0, this->facts);
     const bool alone = works != settings_rules::Agent::Works;
     ui::set_visible(agent.getView(), alone);
-    status->setThemeColor("textColor", alone ? "cadran/amber" : "cadran/text");
+    status->setThemeColor("textColor", alone ? "cadran/amber" : "cadran/text2");
     if (alone) {
         // Kept as it is, and nothing carries it out: said, with the way to put it right.
         klog::info("week_budget", "the agent is not installed: {} min a week set, not applied", st.budget_min);
