@@ -8,8 +8,8 @@
     },
     "games": {
       "keys": "Down Right",
-      "draw_calls": 322,
-      "triangles": 11511
+      "draw_calls": 287,
+      "triangles": 10817
     },
     "console": {
       "keys": "Down Down Down Down Right",
