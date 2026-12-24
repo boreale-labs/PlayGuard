@@ -182,6 +182,8 @@
         "not_ams": "Atmosphère not detected"
     },
     "play_timer": {
+        "needs_agent": "Install the agent",
+        "not_applied": "{} · not applied",
         "fw_too_old": "The play timer needs firmware 21.0.0 or newer. The other tabs still work.",
         "fw_too_old_short": "Needs firmware 21.0.0+",
         "state": {
@@ -311,6 +313,7 @@
         "section_breaks": "Pauses"
     },
     "week_budget": {
+        "blocked_agent": "The Boréale agent holds the week to this limit, and it is not installed. What is set is kept, but nothing applies it.",
         "title": "Weekly limit",
         "budget": "Play time for the week",
         "pick": "Weekly limit",
@@ -508,7 +511,6 @@
         "age_value": "Up to {} years",
         "sns": "Restrict posting to social media",
         "comm": "Restrict communicating with others",
-        "custom_only": "Changing one of them sets the \"Custom\" level, starting from these settings.",
         "section_other": "Other",
         "section_rating": "Age rating",
         "vr": "Restrict VR mode",
@@ -540,9 +542,7 @@
         "blocked_value": "{} of {}",
         "blocked_title": "{} rates them above {}",
         "blocked_none": "{}: no installed game is rated above {}.",
-        "blocked_no_age": "This level does not restrict games by age.",
-        "section_level_settings": "This level's settings",
-        "to_custom": "The restriction level will become \"Custom\", starting from the settings of \"{}\" with this change:"
+        "blocked_no_age": "This level does not restrict games by age."
     },
     "clock": {
         "section_now": "Clocks",
@@ -985,6 +985,7 @@
         "remove_corrupt_one": "Remove the corrupt game"
     },
     "forwarders": {
+        "set_pin": "Set a PIN",
         "open": "Forwarders",
         "patches_missing": "The console starts a forwarder only with signature patches (sys-patch), and none were found on this SD card: see Console › Game patches.",
         "patches_unknown": "The console starts a forwarder only with signature patches. sys-patch is installed, but its log does not say it patched this boot: see Console › Game patches.",

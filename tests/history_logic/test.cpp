@@ -84,6 +84,24 @@ static void test_changed_days()
     CHECK(history_logic::changed_days(entry("limits", { 1, 2 }, after)).empty());
 }
 
+static void test_undo_days()
+{
+    std::vector<int> before(7, 195), after(7, 195);
+    after[3] = 180;
+    after[0] = 0;
+    const auto by = [&](const char* source) {
+        history::Entry e = entry("limits", before, after);
+        e.source = source;
+        return (int)history_logic::undo_days(e);
+    };
+    // Given by the parent: the days changed, and only those.
+    CHECK(by("per_day") == 0x09);
+    CHECK(by("uniform") == 0x09 && by("profile") == 0x09 && by("backup") == 0x09 && by("undo") == 0x09);
+    // Written over the week for a time, or by the weekly limit: the console's alone.
+    CHECK(by("extra") == 0 && by("restore_bonus") == 0 && by("console_lock") == 0 && by("week_budget") == 0 && by("") == 0);
+    CHECK(history_logic::undo_days(entry("level", { 1 }, { 3 })) == 0);
+}
+
 static void test_day_of()
 {
     using history_logic::Day;
@@ -182,6 +200,7 @@ int main()
     test_changed_since();
     test_replaces();
     test_changed_days();
+    test_undo_days();
     test_day_of();
     test_categories();
     test_days();

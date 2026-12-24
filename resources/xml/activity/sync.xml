@@ -39,12 +39,12 @@
             <aurore:DetailCell id="sy_broker" opens="true" title="@i18n/playguard/sync/broker"/>
             <aurore:DetailCell id="sy_published" opens="true" title="@i18n/playguard/sync/published_data"/>
 
-            <aurore:Header title="@i18n/playguard/sync/section_console" marginTop="24" marginBottom="8"/>
+            <aurore:Header id="sy_console_header" title="@i18n/playguard/sync/section_console" marginTop="24" marginBottom="8"/>
             <aurore:DetailCell id="sy_id" title="@i18n/playguard/sync/id"/>
             <aurore:DetailCell id="sy_policy" title="@i18n/playguard/sync/policy"/>
             <aurore:BooleanCell id="sy_timer"/>
 
-            <aurore:Header title="@i18n/playguard/sync/section_agent" marginTop="24" marginBottom="8"/>
+            <aurore:Header id="sy_agent_header" title="@i18n/playguard/sync/section_agent" marginTop="24" marginBottom="8"/>
             <aurore:BooleanCell id="sy_agent_versions"/>
             <aurore:BooleanCell id="sy_agent_clock"/>
             <aurore:DetailCell id="sy_agent_ntp" title="@i18n/playguard/sync/agent_ntp"/>

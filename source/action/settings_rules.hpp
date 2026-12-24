@@ -1,0 +1,104 @@
+// settings_rules — which settings mean something now, what is left to choose of
+// them, and what a value that no longer goes with the others becomes. One table,
+// read by the screens (a line that does not apply is not shown), by what is
+// loaded from the SD card and by the orders. Pure: no console, no UI
+// (tests/settings_rules). What it is asked with is read by action/settings_facts.
+//
+// A limit, a lock or the PIN is never changed here: a value that acts on nothing
+// is kept, and the screen says so (Agent::Kept). fallback() only ever gives less
+// (what is published), never more play or access to a child.
+// Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#pragma once
+
+#include <cstdint>
+#include <vector>
+
+#include "sync/sync_conf.h"
+
+namespace settings_rules
+{
+
+// What the settings depend on. Something that could not be read counts as not
+// known, and hides nothing: each default is the one that shows the most.
+struct Facts
+{
+    // The play timer.
+    bool timer        = true;    // the firmware has it (21.0.0+)
+    bool timer_read   = true;
+    bool configured   = true;    // a limit or a bedtime is set
+    bool any_limit    = true;
+    bool any_bedtime  = true;
+    bool suspends     = false;   // the game stops when the time is up (not only a warning)
+    bool alarm_off    = false;
+    bool pauses_on    = false;   // the eye-care pauses are set
+    bool all_blocked  = false;   // "Block all games" is on
+    bool advanced     = true;    // the advanced actions are shown
+    bool agent        = true;    // the Boréale agent is installed
+    // The parental controls.
+    bool no_pin       = false;   // read, and there is none
+    bool pin_known    = true;    // read, and there is one
+    bool protects     = true;    // PlayGuard asks for the PIN ("Protect PlayGuard" is not Never)
+    bool menu_locked  = false;   // the homebrew menu is locked
+    bool pin_homebrew = true;    // a homebrew asks for the PIN
+    bool no_phone_app = false;   // read, and the phone app is not linked
+    bool custom_level = true;    // the restriction level is Custom
+    // The link with Home Assistant.
+    bool link         = true;    // it is on
+    bool orders       = true;    // the orders are not all refused
+    bool games_sent   = true;    // the games are published
+    bool hardware_sent = true;   // the console's hardware is
+    // The console's clock.
+    bool internet_time = true;   // System Settings' "Synchronize clock via Internet"
+};
+
+enum class Setting
+{
+    // Play timer
+    DayLimits,
+    WeekLimit,
+    BedtimeEnd,
+    TimeUp,
+    Pauses,
+    Alarm,
+    RemoveLimit,
+    // Security
+    BlockAll,
+    ProtectApp,        // "Protect PlayGuard with the PIN" and its pause of the parental controls
+    AskAgain,          // the 5 minutes after which it asks again
+    LockMenu,          // the homebrew menu's lock
+    ProtectHomebrew,   // "Protect them all", what the lock's check says
+    HomebrewPin,       // the refused PINs, the opening screen, the week's openings
+    PhoneApp,
+    // Restrictions
+    LevelDetails,      // the age and the two restrictions of the Custom level
+    // Remote access
+    Link,              // everything but the broker's settings and how to connect
+    OrdersTimer,       // "Orders may change the play time"
+    AgentChecks,
+    PublishIcons,
+    PublishSerial,
+    // Clock
+    SetClock,
+};
+
+// Whether the setting has any effect, or is worth showing to be undone.
+bool applies(Setting s, const Facts& f);
+
+// A setting the Boréale agent carries out (the weekly limit, the pauses).
+enum class Agent
+{
+    Works,     // the agent is there: the setting as usual
+    Install,   // nothing set and no agent: the line offers to install it
+    Kept,      // set, and nothing carries it out: said, and kept for the agent's return
+};
+Agent agent_state(bool set, const Facts& f);
+
+// The weekly limits offered: every one of `quick` with the agent; without it
+// none can be chosen, only the one set (`now`) kept or turned off.
+std::vector<uint16_t> week_limit_choices(const std::vector<uint16_t>& quick, uint16_t now, const Facts& f);
+
+// What is published once what it goes with is not: off. False when `conf`
+// already says so.
+bool fallback(SyncConf& conf);
+
+}   // namespace settings_rules

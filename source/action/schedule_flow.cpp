@@ -13,6 +13,7 @@
 
 #include "action/profile_flow.hpp"
 #include "action/pt_flow.hpp"
+#include "action/week_budget_flow.hpp"
 #include "action/schedule_logic.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -94,6 +95,7 @@ void apply(std::function<void()> after)
     }
     PtState live;
     pctl_play_timer_query(&live);
+    live = week_budget_flow::as_set(live);   // to be put back: the week the parent set
     if (!live.valid) {
         klog::warn("schedule", "apply: play timer state unreadable");
         ui::refuse(NXM_RC_STATE_UNKNOWN);
@@ -136,7 +138,7 @@ void put_back(std::function<void()> after)
     klog::debug("schedule", "put back the limits from before \"{}\"", s.name);
     pt_flow::confirm_write(aurore::getStr("playguard/schedule/put_back_body", s.name), "playguard/play_timer/confirm_set"_i18n,
                            [prev, after](bool did_unlock) {
-                               const Result rc = pt_flow::write_days(prev.data(), "schedule_end");
+                               const Result rc = week_budget_flow::write_days(prev.data(), week_budget_logic::EVERY_DAY, "schedule_end");
                                if (R_SUCCEEDED(rc)) {
                                    klog::info("schedule", "limits from before put back");
                                    clear();

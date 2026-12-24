@@ -73,7 +73,9 @@ void TabBase::update_marks()
         // what it is for takes the value's place.
         std::string reason;
         if (auto* cell = dynamic_cast<aurore::DetailCell*>(m.row))
-            if (cadran::kit::without_chevron(cell->detail->getFullText()).empty()) {
+            // A value read after its place was taken stays under the reason,
+            // for when the bell has nothing left to say.
+            if (cadran::kit::without_chevron(cell->detail->getFullText()).empty() || m.reason->getVisibility() == aurore::Visibility::VISIBLE) {
                 cell->detail->setVisibility(count > 0 ? aurore::Visibility::GONE : aurore::Visibility::VISIBLE);
                 if (count > 0) reason = notice_sources::reason_of(m.ids);
             }

@@ -17,6 +17,7 @@
 #include "action/ntp_pick_flow.hpp"
 #include "action/notices.hpp"
 #include "action/offline_clock_logic.hpp"
+#include "action/settings_rules.hpp"
 #include "app.hpp"
 #include "core/sim_env.h"
 #include "ui/play_ui.hpp"
@@ -264,7 +265,10 @@ void ClockTab::refresh()
         }
     }
     // Measuring only reads: also in read-only mode, where setting is greyed.
-    ui::set_visible(apply_cell.getView(), this->last.ok);
+    // Not following the Internet's time, the console refuses it: the note above says where to turn it on.
+    settings_rules::Facts facts;
+    facts.internet_time = !autosync_off;
+    ui::set_visible(apply_cell.getView(), this->last.ok && settings_rules::applies(settings_rules::Setting::SetClock, facts));
     ui::show_writable(apply_cell, !app::read_only());
     // No server answered: the console clock instead (its time is at the top).
     ui::set_visible(copy_cell.getView(), this->offline);

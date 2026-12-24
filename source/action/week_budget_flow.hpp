@@ -9,8 +9,10 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <functional>
+#include <string>
 
 #include "action/week_budget_logic.hpp"
 #include "sync/sync_apply.h"
@@ -41,6 +43,28 @@ bool active();
 // rule asks for now (the nominal week back when it is off), through the
 // write gate (PIN and unlock as any limit change). `done` runs after.
 void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done);
+
+// `pt` with the week the parent set as its limits: rules.json's while a budget
+// applies (the console then holds a lowered one), else the console's. What a
+// picker starts from, and what is kept to be put back.
+PtState as_set(const PtState& pt);
+
+// The parent gives the weekdays of `set` (bit 0 = Sunday, week_budget_logic::EVERY_DAY)
+// the limits `days`, whose other days are the week as it was shown.
+//   held(): what the console is then to hold, for the question asked first (the
+//     same days, or lower ones while a budget applies).
+//   write_days(): writes it, in pt_flow::confirm_write's answer. While rules.json's
+//     rules are on (a budget, or the pauses) it takes the days too: the agent
+//     lowers any limit above that week again within a minute. Without them it is
+//     pt_flow::write_days.
+std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t set);
+Result write_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail = "");
+// The limits removed (pt_flow::clear_days), from that week too; a budget keeps
+// the ceiling it puts on the days.
+Result clear_days(const std::string& source);
+// What the budget leaves this week, to say under a question whose days it
+// lowers; "" without one.
+std::string note(const PtState& pt);
 
 // The week editor saved `nominal` (Sunday first, minutes, PT_DAY_NOLIMIT for
 // none) while a budget applies: rules.json takes it as the nominal week and

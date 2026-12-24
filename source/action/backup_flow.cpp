@@ -16,6 +16,7 @@
 #include "action/notice_sources.hpp"
 #include "action/partial_restore_flow.hpp"
 #include "action/pt_flow.hpp"
+#include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
@@ -169,7 +170,7 @@ void write_all(const backup::Snapshot& s, const backup_logic::Selection& sel, bo
         if (R_SUCCEEDED(rc) && was.rating_org_ok)
             history_flow::record_values("org", { (int)was.rating_org }, { (int)*s.rating_org }, "backup");
     }
-    if (s.days && sel.days) check(pt_flow::write_days(s.days->data(), "backup"), "playguard/play_timer/section_limit"_i18n);
+    if (s.days && sel.days) check(week_budget_flow::write_days(s.days->data(), week_budget_logic::EVERY_DAY, "backup"), "playguard/play_timer/section_limit"_i18n);
     if (s.alarm_disabled.has_value() && sel.alarm && config::get().advanced)
         check(pt_flow::write_alarm_disabled(*s.alarm_disabled, "backup"), "playguard/play_timer/alarm"_i18n);
     // Recorded only when something was restored: every write refused

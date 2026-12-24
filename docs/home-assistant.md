@@ -110,7 +110,7 @@ Charging and Docked.
 the parental controls and the play timer always are; the play time, the
 games, the games' icons, the console's state (battery, storage, dock), the network (IP address,
 Wi-Fi), the versions and hardware (model, firmware, Atmosphère) and the
-diagnostic reports each have a switch, all on by default. What
+diagnostic reports each have a switch, all on by default. The icons go with the games: turned off, they are no longer published either. What
 you turn off is cleared from the broker and its entities go from Home
 Assistant (the integration below follows too); turn it on again and they
 come back.
@@ -203,7 +203,7 @@ online for it before the integration is installed.
   (the broker already checked who sent it).
 - **Refuse them**: Home Assistant only watches.
 
-**Orders may change the play timer** is on by default. Without it (turned off), the link
+**Orders may change the play timer** (not shown while orders are refused) is on by default. Without it (turned off), the link
 can watch, lock the console again and change the restrictions, but not the
 limits, bedtime or extra time. With it, an order goes exactly like a change
 made on the console: when the timer counts down, PlayGuard unlocks parental

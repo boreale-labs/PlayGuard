@@ -4,6 +4,7 @@
 #include "action/console_actions.hpp"
 #include "action/history_flow.hpp"
 #include "action/pin_lock.hpp"
+#include "action/settings_facts.hpp"
 #include "app.hpp"
 #include "util/config.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -87,6 +88,15 @@ void PinActivity::refresh()
     PctlStatus s;
     pctl_status_fetch(&s);
     const bool has_pin = s.pin_length_ok && s.pin_length > 0;
+    // Without a PIN there is nothing to ask for: only the way to set one.
+    using settings_rules::Setting;
+    settings_rules::Facts facts;
+    settings_facts::controls(facts, s);
+    const bool protects = settings_rules::applies(Setting::ProtectApp, facts);
+    ui::set_visible(lock_cell.getView(), protects);
+    ui::set_visible(pauses.getView(), protects);
+    ui::set_visible(lock_note.getView(), protects);
+    ui::set_visible(ask_again.getView(), settings_rules::applies(Setting::AskAgain, facts));
     ui::set_detail(lock_cell, pin_lock::mode_text());
     ui::set_text(lock_note, pin_lock::note_text());
     ask_again->setOn(config::get().pin_ask_again, false);

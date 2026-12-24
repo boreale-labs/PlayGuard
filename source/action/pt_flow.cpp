@@ -7,6 +7,7 @@
 #include "action/pt_flow.hpp"
 
 #include <aurore.hpp>
+#include <algorithm>
 #include <array>
 
 #include <aurore/cadran/ui/cadran_modal.hpp>
@@ -18,6 +19,7 @@
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
 #include "action/sync_flow.hpp"
+#include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "core/platform.h"
 #include "ui/play_ui.hpp"
@@ -226,20 +228,24 @@ static void apply_uniform(uint16_t minutes, std::function<void()> refresh)
 {
     std::string body = minutes == 0 ? "playguard/play_timer/confirm_uniform_zero"_i18n
                                     : aurore::getStr("playguard/play_timer/confirm_uniform", ui::fmt_limit(minutes));
-    uint16_t new_days[7];
-    for (auto& d : new_days) d = minutes;
-    confirm_write(body, "playguard/play_timer/confirm_set"_i18n, [minutes, refresh](bool did_unlock) {
-        uint16_t days[7];
-        for (auto& d : days) d = minutes;
-        Result rc = write_days(days, "uniform");
+    std::array<uint16_t, 7> days;
+    days.fill(minutes);
+    // What the console will hold: a weekly limit lowers the days it has to.
+    PtState pt;
+    pctl_play_timer_query(&pt);
+    const std::array<uint16_t, 7> held = week_budget_flow::held(pt, days.data(), week_budget_logic::EVERY_DAY);
+    if (held != days)
+        if (const std::string note = week_budget_flow::note(pt); !note.empty()) body += "\n\n" + note;
+    confirm_write(body, "playguard/play_timer/confirm_set"_i18n, [minutes, days, refresh](bool did_unlock) {
+        Result rc = week_budget_flow::write_days(days.data(), week_budget_logic::EVERY_DAY, "uniform");
         finish_write(rc, did_unlock, aurore::getStr("playguard/play_timer/written_uniform", ui::fmt_limit(minutes)),
                      "playguard/play_timer/write_err"_i18n, refresh);
-    }, new_days);
+    }, held.data());
 }
 
 void choose_uniform_limit(const PtState& pt, std::function<void()> refresh)
 {
-    const pt_logic::UniformPick pick = pt_logic::uniform_pick(pt);
+    const pt_logic::UniformPick pick = pt_logic::uniform_pick(week_budget_flow::as_set(pt));
     std::vector<std::string> labels;
     for (uint16_t v : pt_logic::quick_values()) labels.push_back(ui::fmt_limit(v));
     labels.push_back("playguard/common/custom"_i18n);
@@ -288,22 +294,26 @@ void choose_today_limit(const PtState& pt, std::function<void()> refresh)
         return;
     }
     const int today = ui::today_weekday();
+    // The week the parent set, not the one a weekly limit lowered.
     std::array<uint16_t, 7> days;
-    for (int d = 0; d < 7; d++) days[d] = pt.day_min[d];
+    std::ranges::copy(week_budget_flow::as_set(pt).day_min, days.begin());
     pick_limit(aurore::getStr("playguard/play_timer/perday/pick_title", ui::day_name(today)), days[today],
-               [refresh, today, days](uint16_t v) mutable {
+               [refresh, today, days, pt](uint16_t v) mutable {
         if (v == days[today]) {
             klog::debug("pt", "limit of day {} picked again ({} min), nothing to write", today, (int)v);
             return;
         }
         klog::info("pt", "limit of day {} {} -> {} min (65535 = none) asked", today, (int)days[today], (int)v);
         days[today] = v;
-        confirm_write("", "playguard/play_timer/confirm_set"_i18n, [refresh, days](bool did_unlock) {
-            Result rc = write_days(days.data(), "per_day");
+        const uint8_t set = (uint8_t)(1u << today);
+        const std::array<uint16_t, 7> held = week_budget_flow::held(pt, days.data(), set);
+        const std::string note = held != days ? week_budget_flow::note(pt) : std::string();
+        confirm_write(note, "playguard/play_timer/confirm_set"_i18n, [refresh, days, set](bool did_unlock) {
+            Result rc = week_budget_flow::write_days(days.data(), set, "per_day");
             if (R_FAILED(rc)) klog::error("pt", "today's limit write failed, rc 0x{:x}", (unsigned)rc);
             else klog::info("pt", "today's limit written (unlocked for it: {})", did_unlock);
             finish_write(rc, did_unlock, "playguard/play_timer/written_days"_i18n, "playguard/play_timer/write_err"_i18n, refresh);
-        }, days.data(), false, aurore::getStr("playguard/cadran/today/limit_title", ui::day_name_in_text(today)));
+        }, held.data(), false, aurore::getStr("playguard/cadran/today/limit_title", ui::day_name_in_text(today)));
     });
 }
 

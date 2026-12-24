@@ -283,6 +283,22 @@ static void test_order()
     CHECK(order(newer, 300, console, true, 1).status == OrderStatus::Newer);
 }
 
+// The parent gives some days a limit while the rules are on: those days of the
+// week they set, and no other.
+static void test_take_days()
+{
+    const uint16_t chosen[7] = { 120, 30, 120, 120, 120, 0xFFFF, 0 };
+    rules_file::Rules r = file_on();
+    const uint16_t before = r.nominal[2];
+    take_days(r.nominal, chosen, 1u << 1);
+    CHECK(r.nominal[1] == 30 && r.nominal[2] == before && r.nominal[0] == 60);
+    take_days(r.nominal, chosen, 0);
+    CHECK(r.nominal[0] == 60 && r.nominal[1] == 30);
+    // Every day: a limit raised is raised for good, none is NOLIMIT, a 0 stays a 0.
+    take_days(r.nominal, chosen, EVERY_DAY);
+    CHECK(r.nominal[0] == 120 && r.nominal[4] == 120 && r.nominal[5] == NOLIMIT && r.nominal[6] == 0);
+}
+
 int main()
 {
     test_off();
@@ -295,5 +311,6 @@ int main()
     test_sources_and_clock();
     test_ledger();
     test_order();
+    test_take_days();
     CHECK_DONE("week_budget_logic");
 }

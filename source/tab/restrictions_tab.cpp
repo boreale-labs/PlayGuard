@@ -9,6 +9,7 @@
 #include "action/pt_flow.hpp"
 #include "action/rating_flow.hpp"
 #include "action/session_pause.hpp"
+#include "action/settings_facts.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
@@ -67,7 +68,6 @@ RestrictionsTab::RestrictionsTab()
     setting_help::attach(blocked.getView(), "playguard/help/blocked_games");
     setting_help::attach(vr.getView(), "playguard/help/vr");
 
-    custom_note->setSingleLine(false);
     note->setSingleLine(false);
 
     blocked->registerClickAction([this](aurore::View*) {
@@ -285,8 +285,11 @@ void RestrictionsTab::choose_level(int index)
     PctlCustomSettings preset;
     if (index >= PctlSafetyLevel_YoungChild && R_SUCCEEDED(pctl_get_level_settings((uint32_t)index, &preset)))
         body += "\n\n" + this->settings_text(preset);
-    else if (index == PctlSafetyLevel_Custom)
+    else if (index == PctlSafetyLevel_Custom) {
+        // Custom comes back with its own settings, which may allow more than the level in force: said.
+        if (this->st.settings_ok) body += "\n\n" + this->settings_text(this->st.settings);
         body += "\n\n" + "playguard/restrictions/custom_hint"_i18n;
+    }
     else if (index == PctlSafetyLevel_None)   // say what goes
         body += "\n\n" + "playguard/restrictions/none_body"_i18n;
     body = pt_flow::with_link_note(body, &this->st);
@@ -316,53 +319,23 @@ std::string RestrictionsTab::settings_text(const PctlCustomSettings& s) const
 
 void RestrictionsTab::write_custom(const PctlCustomSettings& s, const std::string& loosens)
 {
-    // Under a preset: the level becomes Custom, from its settings; asked
-    // first, with what the change allows when it does.
-    const bool to_custom = !this->custom_now;
-    klog::debug("tab", "restrictions: custom write asked (to custom {}, loosens {}, age {}, sns {}, comm {})", to_custom, !loosens.empty(),
-                (int)s.rating_age, s.sns_post_restriction, s.free_communication_restriction);
-    if (to_custom || !loosens.empty()) {
-        std::string body = loosens;
-        if (to_custom) {
-            body = aurore::getStr("playguard/restrictions/to_custom",
-                                this->st.safety_level_ok ? ui::level_name(this->st.safety_level) : "—") +
-                   (loosens.empty() ? "" : "\n\n" + loosens) + "\n\n" + this->settings_text(s);
-        }
-        ui::confirm(pt_flow::with_link_note(body, &this->st), "playguard/play_timer/confirm_set"_i18n,
-                    [this, s, to_custom]() { this->apply_custom(s, to_custom); }, this->refresher());
-        return;
-    }
-    this->apply_custom(s, false);
+    klog::debug("tab", "restrictions: custom write asked (loosens {}, age {}, sns {}, comm {})", !loosens.empty(), (int)s.rating_age,
+                s.sns_post_restriction, s.free_communication_restriction);
+    if (loosens.empty()) this->apply_custom(s);
+    else ui::confirm(pt_flow::with_link_note(loosens, &this->st), "playguard/play_timer/confirm_set"_i18n, [this, s]() { this->apply_custom(s); }, this->refresher());
 }
 
-void RestrictionsTab::apply_custom(const PctlCustomSettings& s, bool to_custom)
+void RestrictionsTab::apply_custom(const PctlCustomSettings& s)
 {
-    const int before = this->st.safety_level_ok ? (int)this->st.safety_level : -1;
-    Result rc = 0;
-    klog::info("tab", "restrictions: custom settings applied (level before {}, to custom {})", before, to_custom);
-    if (to_custom) {
-        rc = pctl_set_safety_level(PctlSafetyLevel_Custom);
-        if (R_FAILED(rc)) klog::error("tab", "restrictions: switch to Custom failed, rc 0x{:x}", (unsigned)rc);
-        if (R_SUCCEEDED(rc) && before >= 0) history_flow::record_values("level", { before }, { (int)PctlSafetyLevel_Custom });
-        if (R_FAILED(rc))
-            history_flow::record_failure("level", rc, before >= 0 ? std::vector<int>{ before } : std::vector<int>{},
-                                         { (int)PctlSafetyLevel_Custom });
-    }
-    // Custom's own settings until now, which the level switched to holds.
-    const bool had = this->st.settings_ok && !to_custom;
-    if (R_SUCCEEDED(rc)) {
-        rc = pctl_set_custom_settings(&s);
-        if (R_FAILED(rc)) klog::error("tab", "restrictions: custom settings write failed, rc 0x{:x} (level back to {})", (unsigned)rc, before);
-        if (R_SUCCEEDED(rc) && had)
-            history_flow::record_values("custom", history_flow::custom_values(this->st.settings), history_flow::custom_values(s));
-        if (R_FAILED(rc)) {
-            history_flow::record_failure("custom", rc, had ? history_flow::custom_values(this->st.settings) : std::vector<int>{},
-                                         history_flow::custom_values(s));
-            // Not left on Custom's older settings, which may allow more than
-            // the preset did: the level before, again.
-            if (to_custom && before >= 0 && R_SUCCEEDED(pctl_set_safety_level((uint32_t)before)))
-                history_flow::record_values("level", { (int)PctlSafetyLevel_Custom }, { before });
-        }
+    const bool had = this->st.settings_ok;
+    const std::vector<int> before = had ? history_flow::custom_values(this->st.settings) : std::vector<int>{};
+    const Result rc = pctl_set_custom_settings(&s);
+    if (R_FAILED(rc)) {
+        klog::error("tab", "restrictions: custom settings write failed, rc 0x{:x}", (unsigned)rc);
+        history_flow::record_failure("custom", rc, before, history_flow::custom_values(s));
+    } else {
+        klog::info("tab", "restrictions: custom settings written");
+        if (had) history_flow::record_values("custom", before, history_flow::custom_values(s));
     }
     ui::notify_result(rc, "playguard/restrictions/saved"_i18n, "playguard/restrictions/save_err"_i18n);
     this->refresh();   // re-reads, so a refused change flips the switch back
@@ -380,26 +353,19 @@ void RestrictionsTab::refresh()
     if (this->st.safety_level_ok) cadran::set_pill(aurore::getStr("playguard/cadran/pill/level", ui::level_name(this->st.safety_level)), "shield");
     else cadran::set_pill("");
 
-    // Custom in force: its settings, editable, under the tiles (a preset's
-    // are in its tile).
-    const bool custom = this->st.safety_level_ok && this->st.safety_level == PctlSafetyLevel_Custom &&
-                        this->st.settings_ok;
+    // Custom in force: its settings, editable, under the tiles. A preset's are
+    // in its tile, and only change with the level.
+    settings_rules::Facts facts;
+    settings_facts::controls(facts, this->st);
+    const bool custom = settings_rules::applies(settings_rules::Setting::LevelDetails, facts);
     PctlCustomSettings preset = {};
     const bool preset_ok = !custom && this->st.safety_level_ok && this->st.safety_level != PctlSafetyLevel_Custom &&
                            R_SUCCEEDED(pctl_get_level_settings(this->st.safety_level, &preset));
-    // Under a preset, its settings: changing one makes the level Custom
-    // (write_custom), the note under them says so.
-    this->custom_now = custom;
-    const bool settings = custom || preset_ok;
-    if (settings) this->shown = custom ? this->st.settings : preset;
-    custom_header->setTitle(custom ? "playguard/restrictions/section_custom"_i18n
-                                   : "playguard/restrictions/section_level_settings"_i18n);
-    ui::set_visible(custom_header.getView(), settings);
-    ui::set_visible(age.getView(), settings);
-    ui::set_visible(sns.getView(), settings);
-    ui::set_visible(comm.getView(), settings);
-    ui::set_visible(custom_note.getView(), !custom);
-    if (settings) {
+    for (aurore::View* v : { (aurore::View*)custom_header.getView(), (aurore::View*)age.getView(), (aurore::View*)sns.getView(),
+                             (aurore::View*)comm.getView() })
+        ui::set_visible(v, custom);
+    if (custom) {
+        this->shown = this->st.settings;
         age->setDetailText(ui::age_text(this->shown.rating_age));
         sns->setOn(this->shown.sns_post_restriction, false);
         comm->setOn(this->shown.free_communication_restriction, false);

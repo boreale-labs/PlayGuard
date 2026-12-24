@@ -11,6 +11,7 @@
 #pragma once
 
 #include <aurore.hpp>
+#include <aurore/cadran/ui/cadran_list.hpp>
 #include <memory>
 #include <vector>
 
@@ -29,6 +30,7 @@ class ForwardersActivity : public aurore::Activity
   private:
     std::vector<forwarders_logic::Row> list_rows;
     std::vector<std::pair<uint64_t, GameCell*>> cells;   // for their icons
+    std::unique_ptr<cadran::List> dressed;                // the lines under the list, dressed
     std::shared_ptr<bool> alive = std::make_shared<bool>(true);
 
     // The list again: the focus on `keep`, else on the forwarder `focus_id`.
@@ -82,6 +84,7 @@ class ForwardersActivity : public aurore::Activity
     AURORE_BIND(aurore::DetailCell, self_cell, "fw_self");
     AURORE_BIND(aurore::DetailCell, other,     "fw_other");
     AURORE_BIND(aurore::Header,     lock_header, "fw_lock_header");
+    AURORE_BIND(aurore::DetailCell, set_pin, "fw_set_pin");
     AURORE_BIND(aurore::DetailCell, lock_cell, "fw_lock");
     AURORE_BIND(aurore::DetailCell, reinstall, "fw_reinstall");
     AURORE_BIND(aurore::DetailCell, protect_all, "fw_protect_all");

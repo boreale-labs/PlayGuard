@@ -11,6 +11,7 @@
 #include <aurore/cadran/ui/cadran_list.hpp>
 #include <aurore/cadran/view/cadran_digits.hpp>
 
+#include "action/settings_rules.hpp"
 #include "action/week_edit.hpp"
 #include "tab/tab_base.hpp"
 #include "view/cadran_week.hpp"
@@ -29,6 +30,7 @@ class PlayTimerTab : public TabBase
 
   private:
     PtState pt = {};   // the state the last refresh read
+    settings_rules::Facts facts;   // what its lines depend on, read with it
     WeekEdit            week;       // its limits, the changes not saved yet
     cadran::List        list;
     settings_rows::Rows rows;

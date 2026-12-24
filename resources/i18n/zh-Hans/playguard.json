@@ -182,6 +182,8 @@
         "not_ams": "未检测到Atmosphère"
     },
     "play_timer": {
+        "needs_agent": "安装代理",
+        "not_applied": "{} · 未生效",
         "fw_too_old": "游戏时间功能需要系统版本21.0.0或更高。其他标签页仍可使用。",
         "fw_too_old_short": "需系统版本21.0.0+",
         "state": {
@@ -311,6 +313,7 @@
         "section_breaks": "休息"
     },
     "week_budget": {
+        "blocked_agent": "这项每周限制由 Boréale 代理执行，但代理尚未安装。设置会保留，但不会生效。",
         "title": "每周限制",
         "budget": "本周游戏时间",
         "pick": "每周限制",
@@ -508,7 +511,6 @@
         "age_value": "{}岁及以下",
         "sns": "限制发布到社交媒体",
         "comm": "限制与他人交流",
-        "custom_only": "更改其中任一项会切换到“自定义”等级，并以这些设置为基础。",
         "section_other": "其他",
         "section_rating": "年龄分级",
         "vr": "限制VR模式",
@@ -540,9 +542,7 @@
         "blocked_value": "{} / {}",
         "blocked_title": "{} 评级高于 {} 岁",
         "blocked_none": "{}：没有评级高于 {} 岁的已安装游戏。",
-        "blocked_no_age": "此限制等级不按年龄限制游戏。",
-        "section_level_settings": "此等级的设置",
-        "to_custom": "限制等级将变为“自定义”，以“{}”的设置为基础并加上此更改："
+        "blocked_no_age": "此限制等级不按年龄限制游戏。"
     },
     "clock": {
         "section_now": "时钟",
@@ -985,6 +985,7 @@
         "remove_corrupt_one": "删除已损坏的游戏"
     },
     "forwarders": {
+        "set_pin": "设置PIN",
         "open": "转发器",
         "patches_missing": "主机只有在打了签名补丁（sys-patch）后才能启动转发器，而这张SD卡上没有找到：请查看“主机”›“游戏补丁”。",
         "patches_unknown": "主机只有在打了签名补丁后才能启动转发器。sys-patch已安装，但它的日志没有说明这次启动已打补丁：请查看“主机”›“游戏补丁”。",

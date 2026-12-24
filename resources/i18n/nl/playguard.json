@@ -182,6 +182,8 @@
         "not_ams": "Atmosphère niet gedetecteerd"
     },
     "play_timer": {
+        "needs_agent": "Agent installeren",
+        "not_applied": "{} · niet toegepast",
         "fw_too_old": "De speeltijdtimer vereist firmware 21.0.0 of nieuwer. De andere tabbladen werken nog wel.",
         "fw_too_old_short": "Vereist firmware 21.0.0+",
         "state": {
@@ -311,6 +313,7 @@
         "section_breaks": "Pauzes"
     },
     "week_budget": {
+        "blocked_agent": "De Boréale-agent bewaakt deze weeklimiet en is niet geïnstalleerd. De instelling blijft bewaard, maar niets past haar toe.",
         "title": "Weeklimiet",
         "budget": "Speeltijd van de week",
         "pick": "Weeklimiet",
@@ -508,7 +511,6 @@
         "age_value": "Tot {} jaar",
         "sns": "Berichten op sociale media beperken",
         "comm": "Communicatie met anderen beperken",
-        "custom_only": "Een ervan wijzigen zet het niveau op \"Aangepast\", uitgaande van deze instellingen.",
         "section_other": "Overig",
         "section_rating": "Leeftijdsclassificatie",
         "vr": "VR-modus beperken",
@@ -540,9 +542,7 @@
         "blocked_value": "{} van {}",
         "blocked_title": "{} classificeert ze boven {}",
         "blocked_none": "{}: geen geïnstalleerde game is boven {} geclassificeerd.",
-        "blocked_no_age": "Dit niveau beperkt games niet op leeftijd.",
-        "section_level_settings": "Instellingen van dit niveau",
-        "to_custom": "Het beperkingsniveau wordt \"Aangepast\", uitgaande van de instellingen van \"{}\" met deze wijziging:"
+        "blocked_no_age": "Dit niveau beperkt games niet op leeftijd."
     },
     "clock": {
         "section_now": "Klokken",
@@ -985,6 +985,7 @@
         "remove_corrupt_one": "Beschadigd spel verwijderen"
     },
     "forwarders": {
+        "set_pin": "Pincode instellen",
         "open": "Forwarders",
         "patches_missing": "De console start een forwarder alleen met handtekeningpatches (sys-patch), en op deze SD-kaart zijn er geen gevonden: zie Console › Gamepatches.",
         "patches_unknown": "De console start een forwarder alleen met handtekeningpatches. sys-patch is geïnstalleerd, maar het logboek zegt niet dat het deze opstart heeft gepatcht: zie Console › Gamepatches.",

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- Play timer › Weekly limit: the budget (a line that picks it), what was
-     played this week against it, the days it lowers, and the notes on how it
-     acts. Filled by source/activity/week_budget_activity.cpp. -->
+     played this week against it, the days it lowers, and the way to
+     the agent when it is not installed. Filled by source/activity/week_budget_activity.cpp. -->
 
 <aurore:AppletFrame
     iconInterpolation="linear">
@@ -27,6 +27,7 @@
             paddingLeft="@style/aurore/sidebar/padding_left">
 
             <aurore:DetailCell id="wb_budget" title="@i18n/playguard/week_budget/budget"/>
+            <aurore:DetailCell id="wb_agent" title="@i18n/playguard/play_timer/needs_agent" visibility="gone"/>
             <aurore:Label id="wb_status" text="" fontSize="22" marginTop="16" marginBottom="6"/>
             <aurore:Label id="wb_lowered" text="" fontSize="20" marginTop="6" marginBottom="6" textColor="@theme/cadran/amber"/>
 

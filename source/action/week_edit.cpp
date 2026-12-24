@@ -167,8 +167,11 @@ void WeekEdit::save(std::function<void()> refresh)
         week_budget_flow::save_week(this->pt, snapshot.data(), std::move(refresh));
         return;
     }
-    pt_flow::confirm_write("", "playguard/play_timer/confirm_set"_i18n, [refresh = std::move(refresh), snapshot](bool did_unlock) {
-        const Result rc = pt_flow::write_days(snapshot.data(), "per_day");
+    uint8_t set = 0;   // the days changed, the only ones given
+    for (int d = 0; d < 7; d++)
+        if (this->days[d] != this->base[d]) set |= (uint8_t)(1u << d);
+    pt_flow::confirm_write("", "playguard/play_timer/confirm_set"_i18n, [refresh = std::move(refresh), snapshot, set](bool did_unlock) {
+        const Result rc = week_budget_flow::write_days(snapshot.data(), set, "per_day");
         if (R_FAILED(rc)) klog::error("tab", "week: write failed, rc 0x{:x} (unlocked for it: {})", (unsigned)rc, did_unlock);
         else klog::info("tab", "week: written [{}] (unlocked for it: {})", week_words::minutes(snapshot.data()), did_unlock);
         pt_flow::finish_write(rc, did_unlock, "playguard/play_timer/written_days"_i18n, "playguard/play_timer/write_err"_i18n, refresh);

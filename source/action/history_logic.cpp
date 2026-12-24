@@ -42,6 +42,15 @@ std::vector<int> changed_days(const history::Entry& e)
     return days;
 }
 
+uint8_t undo_days(const history::Entry& e)
+{
+    constexpr std::string_view GIVEN[] = { "uniform", "day", "per_day", "profile", "schedule_end", "remove", "backup", "undo" };
+    if (e.kind != "limits" || !std::ranges::contains(GIVEN, std::string_view(e.source))) return 0;
+    uint8_t days = 0;
+    for (int d : changed_days(e)) days |= (uint8_t)(1u << d);
+    return days;
+}
+
 Category category(const history::Entry& e)
 {
     const std::string& k = e.kind;
