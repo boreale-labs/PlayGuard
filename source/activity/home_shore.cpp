@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <optional>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -13,6 +14,7 @@
 #include "action/console_actions.hpp"
 #include "action/day_plays_flow.hpp"
 #include "action/game_icons.hpp"
+#include "action/notices.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
 #include "activity/cadran_child_activity.hpp"
@@ -27,7 +29,7 @@
 #include "util/config.hpp"
 #include "util/date.hpp"
 #include "util/klog.hpp"
-#include "view/section_list.hpp"
+#include "view/horizon_parts.hpp"
 
 using namespace aurore::literals;
 
@@ -468,11 +470,22 @@ horizon_home::HorizonHome* make(Now now, Hooks hooks)
 void open_settings()
 {
     klog::info("home", "settings: the sections in the sheet");
-    // The sheet stays under the section: B comes back to it, on the same line
-    mosaic::open_side_sheet("playguard/home/all_settings"_i18n, "", new section_list::Sections([](int position) {
-        klog::info("home", "settings: section {} chosen", position);
-        TabScreenActivity::open(position);
-    }));
+    std::vector<horizon_parts::Tab> sections;
+    int n = 0;
+    for (const char* tab : config::START_TABS) {
+        const int position = ui::tab::of(n++);
+        if (!ui::tab::is_section(position)) continue;
+        const std::string id = tab;
+        sections.push_back({ .name    = tab_name(id),
+                             .icon    = ui::tab::icon(position),
+                             .open    = [position]() {
+                                 klog::info("home", "settings: section {} chosen", position);
+                                 TabScreenActivity::open(position);
+                             },
+                             .note    = aurore::getStr("playguard/sections/" + id),
+                             .recount = [id]() { return notices::tab_count(id); } });
+    }
+    horizon_parts::open_all_tabs("playguard/home/all_settings"_i18n, std::move(sections));
 }
 
 }   // namespace home_shore
