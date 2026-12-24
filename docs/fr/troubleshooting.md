@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
+<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
 # Dépannage
 
 Reprendre la main sur une console bloquée, les problèmes courants, signaler un bug, et le mode développeur. Retour au [README](../../README.md).

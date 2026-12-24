@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
+<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
 # Fehlerbehebung
 
 Wieder Zugang zu einer gesperrten Konsole bekommen, die häufigen Probleme, einen Fehler melden, und der Entwicklermodus. Zurück zum [README](../../README.md).
@@ -11,7 +11,7 @@ PlayGuard sieht nur den Jugendschutz des Systems, auf dem es läuft: **emuMMC un
 
 Sie kennen die Geheimzahl, aber die Smart-Geräte-App des Vorbesitzers ist noch verknüpft (das Trennen schlägt fehl, oder ein Zurücksetzen auf Werkseinstellungen verlangt dessen Konto).
 
-*Schutz › Smart-Geräte-App trennen*, dann, wenn Sie gar keinen Jugendschutz mehr wollen, *Alle Altersbeschränkungen löschen*. Beides funktioniert offline, auf emuMMC wie auf sysMMC.
+*Schutz › Altersbeschränkungen-App*, dann, wenn Sie gar keinen Jugendschutz mehr wollen, *Schutz › Erweitert › Alle Altersbeschränkungen löschen*. Beides funktioniert offline, auf emuMMC wie auf sysMMC.
 
 ### Geheimzahl vergessen
 
@@ -25,7 +25,7 @@ Das Sysmodul muss der Version von PlayGuard folgen: Entpacken Sie bei jedem Upda
 
 ### Homebrew-Menü gesperrt
 
-*Schutz › Forwarder › Homebrew-Menü sperren* verhindert, dass das Album und ein mit R gestartetes Spiel das Homebrew-Menü öffnen. Wenn der Forwarder von PlayGuard und das geschützte Menü beide weg sind (in den Systemeinstellungen gelöscht, oder auf dem anderen System: Die Sperre liegt auf der SD-Karte und wird von sysMMC und emuMMC gelesen):
+*Schutz › Geschützte Homebrews › Homebrew-Menü sperren* verhindert, dass das Album und ein mit R gestartetes Spiel das Homebrew-Menü öffnen. Wenn der Forwarder von PlayGuard und das geschützte Menü beide weg sind (in den Systemeinstellungen gelöscht, oder auf dem anderen System: Die Sperre liegt auf der SD-Karte und wird von sysMMC und emuMMC gelesen):
 
 - **Von einem Computer aus:** Löschen Sie `atmosphere/config/override_config.ini` auf der SD-Karte (oder legen Sie `config/playguard/override_config.ini.backup` zurück, die Datei, wie sie war) und starten Sie die Konsole dann neu.
 - **Mit installiertem Wiederherstellungs-Sysmodul** (optional): Legen Sie eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starten Sie neu; das Sysmodul hebt die Sperre beim Start auf, und PlayGuard sagt es bei seinem nächsten Start. Ein Update von Atmosphère seit dem Sperren hebt sie auf dieselbe Weise auf.
@@ -47,8 +47,8 @@ PlayGuard kann nicht helfen: Es braucht Atmosphère. Der offizielle Weg ist das 
 
 ### Meine Limits haben sich von selbst geändert
 
-- **Die Smart-Geräte-App ist noch verknüpft.** Ihre nächste Synchronisierung überschreibt, was PlayGuard festgelegt hat: *Schutz › Smart-Geräte-App trennen*.
-- **Ein anderes Werkzeug, oder ein Profil.** *Heute* zeigt eine bernsteinfarbene Karte für Limits, die von denen abweichen, die PlayGuard zuletzt gesehen hat, und *Sicherungen › Änderungen durch PlayGuard* listet jede außerhalb von PlayGuard bemerkte Änderung auf. Ⓐ auf einer stellt den vorherigen Wert wieder her.
+- **Die Smart-Geräte-App ist noch verknüpft.** Ihre nächste Synchronisierung überschreibt, was PlayGuard festgelegt hat: *Schutz › Altersbeschränkungen-App*.
+- **Ein anderes Werkzeug, oder ein Profil.** *Heute* zeigt eine bernsteinfarbene Karte für Limits, die von denen abweichen, die PlayGuard zuletzt gesehen hat, und *Sicherungen › Änderungsverlauf* listet jede außerhalb von PlayGuard bemerkte Änderung auf. Ⓐ auf einer stellt den vorherigen Wert wieder her.
 - **Ein geplantes Profil**, das angewendet wurde, oder dessen ersetzte Limits nach Ende seines Zeitraums wiederhergestellt wurden (*Spielzeit › Limits pro Tag › Profile › Geplantes Profil*).
 
 ### Das Kind hat über das Limit hinaus gespielt
@@ -68,7 +68,7 @@ Auf der Konsole läuft eine Firmware, die neuer ist als die neueste getestete: P
 
 ### PlayGuard fragt ständig nach der Geheimzahl, oder nie
 
-*Schutz › PlayGuard mit der Geheimzahl schützen*: *Vor einer Änderung* (der Standard) fragt einmal, vor der ersten Änderung, und die Geheimzahl gilt, bis PlayGuard geschlossen wird. *Geheimzahl nach 5 Minuten erneut abfragen* fragt danach erneut. *Geheimzahl anzeigen* fragt immer.
+*Schutz › Geheimzahl › PlayGuard mit der Geheimzahl schützen*: *Vor einer Änderung* (der Standard) fragt einmal, vor der ersten Änderung, und die Geheimzahl gilt, bis PlayGuard geschlossen wird. *Geheimzahl nach 5 Minuten erneut abfragen* fragt danach erneut. *Geheimzahl anzeigen* fragt immer.
 
 ### Ein Spiel startet nicht, oder zeigt ein „!“ im HOME-Menü
 
@@ -76,24 +76,24 @@ Auf der Konsole läuft eine Firmware, die neuer ist als die neueste getestete: P
 
 ### Ein geschützter Forwarder zeigt Fehler 2347-0100
 
-Sein Tor (`config/playguard/gate-….nro`) ist nicht mehr die Datei, mit der der Forwarder erstellt wurde: Es wurde auf der SD-Karte verändert oder ersetzt, also startet der Forwarder es nicht. Öffnen Sie PlayGuard über seinen eigenen Forwarder: Es schreibt das Tor beim Start zurück; *Schutz › Forwarder › Alle neu installieren* erstellt damit jeden Forwarder neu.
+Sein Tor (`config/playguard/gate-….nro`) ist nicht mehr die Datei, mit der der Forwarder erstellt wurde: Es wurde auf der SD-Karte verändert oder ersetzt, also startet der Forwarder es nicht. Öffnen Sie PlayGuard über seinen eigenen Forwarder: Es schreibt das Tor beim Start zurück; *Schutz › Geschützte Homebrews › Alle neu installieren* erstellt damit jeden Forwarder neu.
 
 ### Ein geschützter Forwarder schließt sich sofort („Ein Fehler ist aufgetreten“)
 
-Vor jedem Bildschirm von PlayGuard, ohne Fehlercode (der Bericht von Atmosphère in `atmosphere/crash_reports/` nennt das Modul `forwarder`, Ergebnis `2000-0000`): Er wurde von einem PlayGuard erstellt, dessen Tor ohne seine Ressourcen gebaut war, was der Loader des Forwarders abgelehnt hat. Aktualisieren Sie PlayGuard und erstellen Sie ihn dann neu: Die Glocke und *Schutz › Forwarder* bieten das für jeden Forwarder an, der mit einem älteren Loader erstellt wurde.
+Vor jedem Bildschirm von PlayGuard, ohne Fehlercode (der Bericht von Atmosphère in `atmosphere/crash_reports/` nennt das Modul `forwarder`, Ergebnis `2000-0000`): Er wurde von einem PlayGuard erstellt, dessen Tor ohne seine Ressourcen gebaut war, was der Loader des Forwarders abgelehnt hat. Aktualisieren Sie PlayGuard und erstellen Sie ihn dann neu: Die Glocke und *Schutz › Geschützte Homebrews* bieten das für jeden Forwarder an, der mit einem älteren Loader erstellt wurde.
 
 ### Ein geschützter Forwarder bleibt nach der Geheimzahl auf dem Bildschirm seines Tors
 
-Die Geheimzahl wurde angenommen, der Bildschirm mit dem Symbol des Homebrews bleibt, und sonst passiert nichts: Sein Tor hat diesen Bildschirm mit einem einzigen Puffer gezeichnet und ewig darauf gewartet, den nächsten zu zeichnen. Aktualisieren Sie PlayGuard und erstellen Sie ihn dann neu: Die Glocke und *Schutz › Forwarder* bieten das für jeden Forwarder an, der mit einem älteren Tor erstellt wurde.
+Die Geheimzahl wurde angenommen, der Bildschirm mit dem Symbol des Homebrews bleibt, und sonst passiert nichts: Sein Tor hat diesen Bildschirm mit einem einzigen Puffer gezeichnet und ewig darauf gewartet, den nächsten zu zeichnen. Aktualisieren Sie PlayGuard und erstellen Sie ihn dann neu: Die Glocke und *Schutz › Geschützte Homebrews* bieten das für jeden Forwarder an, der mit einem älteren Tor erstellt wurde.
 
 ### Ein Forwarder zeigt „Die Software konnte nicht gestartet werden“
 
 Die Konsole hat sich geweigert, ihn zu starten: Eine Signaturprüfung ist noch aktiv. In der Reihenfolge, in der Sie nachsehen sollten:
 
-- **sigpatch-Dateien neben sys-patch.** `.ips`-Dateien in `atmosphere/kip_patches/fs_patches`, `loader_patches` oder `atmosphere/exefs_patches/es_patches`, während sys-patch läuft: zwei Werkzeuge, die dieselben Prüfungen patchen, die Ursache, die die Threads zu sys-patch und sigpatches auf GBAtemp am häufigsten nennen. *Konsole › Spiel-Patches* warnt davor, und Ⓐ dort legt sie beiseite (verschoben nach `config/playguard/sigpatches-aside/`, nie gelöscht; die `bootloader/patches.ini` von hekate bleibt). Starten Sie die Konsole neu.
+- **sigpatch-Dateien neben sys-patch.** `.ips`-Dateien in `atmosphere/kip_patches/fs_patches`, `loader_patches` oder `atmosphere/exefs_patches/es_patches`, während sys-patch läuft: zwei Werkzeuge, die dieselben Prüfungen patchen, die Ursache, die die Threads zu sys-patch und sigpatches auf GBAtemp am häufigsten nennen. *Konsole › Informationen › Spiel-Patches* warnt davor, und Ⓐ dort legt sie beiseite (verschoben nach `config/playguard/sigpatches-aside/`, nie gelöscht; die `bootloader/patches.ini` von hekate bleibt). Starten Sie die Konsole neu.
 - **Ein Muster, das sys-patch nicht angewendet hat.** Forwarder brauchen seine Patches für fs und loader, jedes Muster, das es für diese Firmware hat (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), nicht nur eines pro Modul. *Hilfe und Info › Hilfe & Diagnose › Diagnosebericht exportieren* führt in seiner Zeile `game patches` die Version von sys-patch und jedes ausgelassene Muster auf; `sd:/config/sys-patch/log.ini` enthält dasselbe. Prüfen Sie, dass `config/sys-patch/config.ini` dieses System patcht (`patch_emummc=1` auf emuMMC) und keines davon ausschaltet; der Maintainer von sys-patch selbst sagt, dass 23.0.x kein neueres sys-patch als 1.6.2.3 braucht.
 - **Kein Neustart, seit sich die Patches geändert haben.** sys-patch patcht beim Booten.
-- **Ein Forwarder, den ein älteres PlayGuard erstellt hat.** Die Glocke und *Schutz › Forwarder* bieten an, die mit einem älteren Loader gebauten neu zu erstellen.
+- **Ein Forwarder, den ein älteres PlayGuard erstellt hat.** Die Glocke und *Schutz › Geschützte Homebrews* bieten an, die mit einem älteren Loader gebauten neu zu erstellen.
 
 ### Die Glocke oder ein Tab zeigt ein bernsteinfarbenes Abzeichen
 
@@ -137,7 +137,7 @@ Alles liegt in `sd:/config/playguard/logs/`, als einfacher Text, den ein Compute
 
 ## Entwicklermodus (eine neue Firmware untersuchen)
 
-Drücken Sie siebenmal Ⓨ auf *Hilfe und Info › Version*; *Entwickler* erscheint unter *Hilfe* in *Hilfe und Info*. Er fügt hinzu:
+Drücken Sie siebenmal Ⓨ auf *Hilfe und Info › Version*; *Entwickler* erscheint in *Hilfe und Info*. Der Modus gilt für alle Boréale-Apps der Konsole (`sd:/config/boreale/developer.json`): Die anderen übernehmen ihn bei ihrem nächsten Start. Er fügt hinzu:
 
 - einen Schalter **schreibgeschützt** — ist er an, kann die App nichts ändern: der sichere Weg, eine neue Firmware zu untersuchen (der Firmware-Bildschirm bietet ihn direkt an);
 - **Anderen Build installieren** an Ort und Stelle, um eine Korrektur zu testen, bevor sie veröffentlicht wird ([unten](#einen-anderen-build-installieren));

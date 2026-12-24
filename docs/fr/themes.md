@@ -1,4 +1,4 @@
-<!-- translated from docs/themes.md, sha256 6c1510587cce -->
+<!-- translated from docs/themes.md, sha256 3026d40980e0 -->
 # Thèmes et palettes
 
 PlayGuard dessine chaque écran selon deux choix des *Préférences* :
@@ -221,7 +221,7 @@ ou moins convient le mieux ; une plus grande est réduite au chargement.
 
 | Clé | Rôle |
 | --- | --- |
-| `logo` | Le logo de PlayGuard : la marque de l'en-tête, *À propos*, et l'écran de chargement (sauf si le thème donne l'image de chargement ci-dessous). Ajusté dans le carré du logo, dessiné tel quel |
+| `logo` | Le logo de PlayGuard : la marque de l'en-tête, *Aide et à propos*, et l'écran de chargement (sauf si le thème donne l'image de chargement ci-dessous). Ajusté dans le carré du logo, dessiné tel quel |
 | `icon.<nom>` | Une des icônes de Cadran (`settings`, `info`, `today`, `timer`…), dans la barre latérale, les lignes et les volets |
 | `icon.<nom>.tint` | `true` : l'image est une forme dessinée dans la couleur de l'icône (dessinez-la en blanc sur fond transparent) ; `false`, par défaut : dans ses propres couleurs |
 | `image.<emplacement>` | Une des images de PlayGuard (ci-dessous) |
@@ -344,7 +344,7 @@ decor.top_fit = tile
   clair ou sombre.
 - **Le logo de PlayGuard** (la marque de l'en-tête, l'icône de l'écran de
   chargement) et son nom dessiné, sauf si le thème donne des images pour eux
-  (`logo`, `image.…`, ci-dessus), et le drapeau français dans *À propos*.
+  (`logo`, `image.…`, ci-dessus), et le drapeau français dans *Aide et à propos*.
 - **Les QR codes** restent sombres sur blanc, comme les téléphones les lisent
   le mieux.
 - **Les jaquettes et icônes des jeux**.

@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
+<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
 # Risoluzione dei problemi
 
 Riprendere il controllo di una console bloccata, i problemi comuni, segnalare un bug, e la modalità sviluppatore. Torna al [README](../../README.md).
@@ -11,7 +11,7 @@ PlayGuard vede solo il filtro famiglia del sistema su cui gira: **emuMMC e sysMM
 
 Conosci il PIN, ma l'app Filtro famiglia del proprietario precedente è ancora collegata (lo scollegamento non riesce, o un ripristino alle impostazioni di fabbrica chiede il suo account).
 
-*Protezione › Scollega l'app Filtro famiglia*, poi, se non vuoi nessun filtro famiglia, *Elimina il filtro famiglia*. Entrambi funzionano offline, su emuMMC come su sysMMC.
+*Protezione › App Filtro famiglia*, poi, se non vuoi nessun filtro famiglia, *Protezione › Avanzate › Elimina il filtro famiglia*. Entrambi funzionano offline, su emuMMC come su sysMMC.
 
 ### PIN dimenticato
 
@@ -25,7 +25,7 @@ Il modulo deve seguire la versione di PlayGuard: a ogni aggiornamento di PlayGua
 
 ### Menu homebrew bloccato
 
-*Protezione › Forwarder › Blocca il menu homebrew* impedisce all'album e a un gioco avviato con R di aprire il menu homebrew. Se il forwarder di PlayGuard e il menu protetto sono spariti entrambi (eliminati nelle Impostazioni di sistema, o sull'altro sistema: il blocco è sulla scheda SD, letto sia dal sysMMC sia dall'emuMMC):
+*Protezione › Homebrew protetti › Blocca il menu homebrew* impedisce all'album e a un gioco avviato con R di aprire il menu homebrew. Se il forwarder di PlayGuard e il menu protetto sono spariti entrambi (eliminati nelle Impostazioni di sistema, o sull'altro sistema: il blocco è sulla scheda SD, letto sia dal sysMMC sia dall'emuMMC):
 
 - **Da un computer:** elimina `atmosphere/config/override_config.ini` sulla scheda SD (o rimetti `config/playguard/override_config.ini.backup`, il file com'era), poi riavvia la console.
 - **Con il sysmodule di ripristino installato** (facoltativo): metti un file vuoto `config/playguard/RESCUE` sulla scheda SD e riavvia; il sysmodule toglie il blocco all'avvio, e PlayGuard lo segnala al suo avvio successivo. Un aggiornamento di Atmosphère dopo il blocco lo toglie allo stesso modo.
@@ -47,8 +47,8 @@ PlayGuard non può aiutare: richiede Atmosphère. La procedura della master key 
 
 ### I miei limiti sono cambiati da soli
 
-- **L'app Filtro famiglia è ancora collegata.** La sua prossima sincronizzazione sovrascrive ciò che PlayGuard ha impostato: *Protezione › Scollega l'app Filtro famiglia*.
-- **Un altro strumento, o un profilo.** *Oggi* mostra un riquadro ambra per i limiti diversi da quelli che PlayGuard ha visto per ultimi, e *Backup › Modifiche fatte da PlayGuard* elenca ogni modifica vista fuori da PlayGuard. Ⓐ su una di esse rimette il valore precedente.
+- **L'app Filtro famiglia è ancora collegata.** La sua prossima sincronizzazione sovrascrive ciò che PlayGuard ha impostato: *Protezione › App Filtro famiglia*.
+- **Un altro strumento, o un profilo.** *Oggi* mostra un riquadro ambra per i limiti diversi da quelli che PlayGuard ha visto per ultimi, e *Backup › Cronologia delle modifiche* elenca ogni modifica vista fuori da PlayGuard. Ⓐ su una di esse rimette il valore precedente.
 - **Un profilo programmato** messo in vigore, o rimesso com'era una volta finito il suo periodo (*Tempo di gioco › Limiti per giorno › Profili › Profilo programmato*).
 
 ### Il bambino ha giocato oltre il limite
@@ -68,7 +68,7 @@ La console usa un firmware più recente del più recente testato: PlayGuard cont
 
 ### PlayGuard chiede il PIN di continuo, o mai
 
-*Protezione › Proteggi PlayGuard con il PIN*: *Prima di una modifica* (l'impostazione predefinita) lo chiede una volta, prima della prima modifica, e il PIN vale fino alla chiusura di PlayGuard. *Richiedi di nuovo il PIN dopo 5 minuti* lo richiede trascorso quel tempo. *Mostra il PIN* lo chiede sempre.
+*Protezione › PIN › Proteggi PlayGuard con il PIN*: *Prima di una modifica* (l'impostazione predefinita) lo chiede una volta, prima della prima modifica, e il PIN vale fino alla chiusura di PlayGuard. *Richiedi di nuovo il PIN dopo 5 minuti* lo richiede trascorso quel tempo. *Mostra il PIN* lo chiede sempre.
 
 ### Un gioco non si avvia, o mostra un "!" nel menu HOME
 
@@ -76,24 +76,24 @@ La console usa un firmware più recente del più recente testato: PlayGuard cont
 
 ### Un forwarder protetto mostra l'errore 2347-0100
 
-Il suo cancello (`config/playguard/gate-….nro`) non è più il file con cui è stato creato il forwarder: è stato modificato o sostituito sulla scheda SD, quindi il forwarder non lo avvia. Apri PlayGuard dal suo forwarder: riscrive il cancello all'avvio; *Protezione › Forwarder › Reinstalla tutti* rifà ogni forwarder con esso.
+Il suo cancello (`config/playguard/gate-….nro`) non è più il file con cui è stato creato il forwarder: è stato modificato o sostituito sulla scheda SD, quindi il forwarder non lo avvia. Apri PlayGuard dal suo forwarder: riscrive il cancello all'avvio; *Protezione › Homebrew protetti › Reinstalla tutti* rifà ogni forwarder con esso.
 
 ### Un forwarder protetto si chiude subito ("si è verificato un errore")
 
-Prima di qualsiasi schermata di PlayGuard, senza codice di errore (il rapporto di Atmosphère in `atmosphere/crash_reports/` nomina il modulo `forwarder`, risultato `2000-0000`): è stato creato da un PlayGuard il cui cancello era stato compilato senza le sue risorse, che il loader del forwarder ha rifiutato. Aggiorna PlayGuard, poi ricrealo: la campanella e *Protezione › Forwarder* lo propongono per ogni forwarder creato con un loader più vecchio.
+Prima di qualsiasi schermata di PlayGuard, senza codice di errore (il rapporto di Atmosphère in `atmosphere/crash_reports/` nomina il modulo `forwarder`, risultato `2000-0000`): è stato creato da un PlayGuard il cui cancello era stato compilato senza le sue risorse, che il loader del forwarder ha rifiutato. Aggiorna PlayGuard, poi ricrealo: la campanella e *Protezione › Homebrew protetti* lo propongono per ogni forwarder creato con un loader più vecchio.
 
 ### Un forwarder protetto resta sulla schermata del suo cancello dopo il PIN
 
-Il PIN accettato, la schermata con l'icona dell'homebrew resta e non succede altro: il suo cancello disegnava quella schermata con un solo buffer, e aspettava per sempre di disegnare la successiva. Aggiorna PlayGuard, poi ricrealo: la campanella e *Protezione › Forwarder* lo propongono per ogni forwarder creato con un cancello più vecchio.
+Il PIN accettato, la schermata con l'icona dell'homebrew resta e non succede altro: il suo cancello disegnava quella schermata con un solo buffer, e aspettava per sempre di disegnare la successiva. Aggiorna PlayGuard, poi ricrealo: la campanella e *Protezione › Homebrew protetti* lo propongono per ogni forwarder creato con un cancello più vecchio.
 
 ### Un forwarder mostra "Impossibile avviare il software"
 
 La console si è rifiutata di avviarlo: un controllo di firma è ancora attivo. Nell'ordine in cui guardare:
 
-- **File sigpatch accanto a sys-patch.** File `.ips` in `atmosphere/kip_patches/fs_patches`, `loader_patches` o `atmosphere/exefs_patches/es_patches` mentre sys-patch è in esecuzione: due strumenti che patchano gli stessi controlli, la causa che le discussioni su sys-patch e sigpatch di GBAtemp indicano più spesso. *Console › Patch dei giochi* lo segnala, e Ⓐ lì li mette da parte (spostati in `config/playguard/sigpatches-aside/`, mai eliminati; il `bootloader/patches.ini` di hekate resta). Riavvia la console.
+- **File sigpatch accanto a sys-patch.** File `.ips` in `atmosphere/kip_patches/fs_patches`, `loader_patches` o `atmosphere/exefs_patches/es_patches` mentre sys-patch è in esecuzione: due strumenti che patchano gli stessi controlli, la causa che le discussioni su sys-patch e sigpatch di GBAtemp indicano più spesso. *Console › Informazioni › Patch dei giochi* lo segnala, e Ⓐ lì li mette da parte (spostati in `config/playguard/sigpatches-aside/`, mai eliminati; il `bootloader/patches.ini` di hekate resta). Riavvia la console.
 - **Un pattern che sys-patch non ha applicato.** I forwarder hanno bisogno delle sue patch di fs e del loader, ogni pattern che ha per questo firmware (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), non solo uno per modulo. *Aiuto e info › Aiuto e diagnostica › Esporta un rapporto di diagnostica* elenca, sulla sua riga `game patches`, la versione di sys-patch e ogni pattern tralasciato; `sd:/config/sys-patch/log.ini` contiene lo stesso. Controlla che `config/sys-patch/config.ini` patchi questo sistema (`patch_emummc=1` su emuMMC) e non ne disattivi nessuno; lo stesso manutentore di sys-patch dice che 23.0.x non richiede un sys-patch più recente di 1.6.2.3.
 - **Nessun riavvio da quando le patch sono cambiate.** sys-patch applica le patch all'avvio.
-- **Un forwarder creato da un PlayGuard più vecchio.** La campanella e *Protezione › Forwarder* propongono di ricreare quelli creati con un loader più vecchio.
+- **Un forwarder creato da un PlayGuard più vecchio.** La campanella e *Protezione › Homebrew protetti* propongono di ricreare quelli creati con un loader più vecchio.
 
 ### La campanella o una scheda mostra un badge ambra
 
@@ -137,7 +137,7 @@ Tutto è in `sd:/config/playguard/logs/`, testo semplice che un computer apre:
 
 ## Modalità sviluppatore (esaminare un nuovo firmware)
 
-Premi Ⓨ sette volte su *Aiuto e info › Versione*; *Sviluppatore* compare sotto *Aiuto* in *Aiuto e info*. Aggiunge:
+Premi Ⓨ sette volte su *Aiuto e info › Versione*; *Sviluppatore* compare in *Aiuto e info*. La modalità è unica per tutte le app Boréale della console (`sd:/config/boreale/developer.json`): le altre la seguono al loro prossimo avvio. Aggiunge:
 
 - un interruttore **sola lettura** — quando è attivo, l'app non può modificare nulla: il modo sicuro per esaminare un nuovo firmware (la schermata del firmware lo propone direttamente);
 - **Installa un'altra build** al posto di quella attuale, per provare una correzione prima che venga pubblicata ([sotto](#installare-unaltra-build));

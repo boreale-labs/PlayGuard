@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
+<!-- translated from docs/troubleshooting.md, sha256 bdc7e27a8c42 -->
 # 疑難排解
 
 重新取得被鎖住的主機的控制權、常見問題、回報錯誤，以及開發者模式。返回 [README](../../README.md)。
@@ -11,7 +11,7 @@ PlayGuard 只能看到它所執行的那個系統的家長監護：**emuMMC 和 
 
 你知道PIN碼，但前一位主人的手機應用程式仍然連動著（解除連動失敗，或恢復原廠設定時要求輸入他的帳號）。
 
-*保護 › 解除手機應用程式的連動*，接著，如果完全不想要家長監護，再選*刪除所有家長監護設定*。兩者都能離線使用，在 emuMMC 和 sysMMC 上都可以。
+*保護 › 家長監護應用程式*，接著，如果完全不想要家長監護，再選*保護 › 進階 › 刪除所有家長監護設定*。兩者都能離線使用，在 emuMMC 和 sysMMC 上都可以。
 
 ### 忘記PIN碼
 
@@ -25,7 +25,7 @@ PlayGuard 只能看到它所執行的那個系統的家長監護：**emuMMC 和 
 
 ### Homebrew 選單已鎖定
 
-*保護 › 轉發器 › 鎖定自製軟體選單*會讓相簿和按住 R 啟動的遊戲不再開啟 Homebrew 選單。如果 PlayGuard 的轉發器和受保護的選單都不見了（在主機的「設定」中被刪除，或是在另一個系統上：鎖定寫在 SD 卡上，sysMMC 和 emuMMC 都會讀取）：
+*保護 › 受保護的自製軟體 › 鎖定自製軟體選單*會讓相簿和按住 R 啟動的遊戲不再開啟 Homebrew 選單。如果 PlayGuard 的轉發器和受保護的選單都不見了（在主機的「設定」中被刪除，或是在另一個系統上：鎖定寫在 SD 卡上，sysMMC 和 emuMMC 都會讀取）：
 
 - **用電腦：** 刪除 SD 卡上的 `atmosphere/config/override_config.ini`（或放回 `config/playguard/override_config.ini.backup`，也就是原本的檔案），然後重新啟動主機。
 - **已安裝復原 sysmodule 時**（選用）：在 SD 卡上放一個空的 `config/playguard/RESCUE` 檔案後重新啟動；sysmodule 會在開機時解除鎖定，PlayGuard 下次啟動時會說明。鎖定之後更新了 Atmosphère，也會以同樣的方式解除鎖定。
@@ -47,8 +47,8 @@ PlayGuard 幫不上忙：它需要 Atmosphère。官方的做法是向任天堂�
 
 ### 上限自己改變了
 
-- **手機應用程式仍然連動著。** 它下次同步會覆蓋 PlayGuard 設定的內容：*保護 › 解除手機應用程式的連動*。
-- **其他工具，或設定檔。** 上限與 PlayGuard 上次看到的不同時，*今天*會顯示一張琥珀色的卡片，*備份 › 使用PlayGuard進行的變更*會列出在 PlayGuard 之外發現的每一項變更。在其中一項上按 Ⓐ 可以改回先前的值。
+- **手機應用程式仍然連動著。** 它下次同步會覆蓋 PlayGuard 設定的內容：*保護 › 家長監護應用程式*。
+- **其他工具，或設定檔。** 上限與 PlayGuard 上次看到的不同時，*今天*會顯示一張琥珀色的卡片，*備份 › 變更紀錄*會列出在 PlayGuard 之外發現的每一項變更。在其中一項上按 Ⓐ 可以改回先前的值。
 - **排定的設定檔**已套用，或在期間結束後改回（*遊玩時間限制 › 依星期設定上限 › 設定檔 › 排定的設定檔*）。
 
 ### 孩子玩超過了上限
@@ -68,7 +68,7 @@ PlayGuard 幫不上忙：它需要 Atmosphère。官方的做法是向任天堂�
 
 ### PlayGuard 一直要求輸入PIN碼，或從不要求
 
-*保護 › 用PIN碼保護PlayGuard*：*變更前*（預設）會在第一次變更前詢問一次，PIN碼在 PlayGuard 關閉前都有效。*5分鐘後再次詢問PIN碼*會在 5 分鐘後再次詢問。*顯示PIN碼*每次都會要求輸入。
+*保護 › PIN碼 › 用PIN碼保護PlayGuard*：*變更前*（預設）會在第一次變更前詢問一次，PIN碼在 PlayGuard 關閉前都有效。*5分鐘後再次詢問PIN碼*會在 5 分鐘後再次詢問。*顯示PIN碼*每次都會要求輸入。
 
 ### 遊戲無法啟動，或在 HOME 選單上顯示「!」
 
@@ -76,24 +76,24 @@ PlayGuard 幫不上忙：它需要 Atmosphère。官方的做法是向任天堂�
 
 ### 受保護的轉發器顯示錯誤 2347-0100
 
-它的關卡（`config/playguard/gate-….nro`）已不再是製作轉發器時的那個檔案：它在 SD 卡上被變更或取代了，所以轉發器不會啟動它。請從 PlayGuard 自己的轉發器開啟 PlayGuard：它在啟動時會把關卡寫回去；*保護 › 轉發器 › 全部重新安裝*會用它重新製作所有轉發器。
+它的關卡（`config/playguard/gate-….nro`）已不再是製作轉發器時的那個檔案：它在 SD 卡上被變更或取代了，所以轉發器不會啟動它。請從 PlayGuard 自己的轉發器開啟 PlayGuard：它在啟動時會把關卡寫回去；*保護 › 受保護的自製軟體 › 全部重新安裝*會用它重新製作所有轉發器。
 
 ### 受保護的轉發器一開啟就關閉（「發生錯誤」）
 
-在出現任何 PlayGuard 畫面之前，沒有錯誤代碼（Atmosphère 在 `atmosphere/crash_reports/` 中的報告會指出 `forwarder` 模組，結果為 `2000-0000`）：它是由某個 PlayGuard 製作的，而那個 PlayGuard 的關卡在建置時缺少資源，被轉發器的載入程式拒絕了。請更新 PlayGuard，然後重新製作它：鈴鐺和*保護 › 轉發器*會為每個用較舊載入程式製作的轉發器提供這個操作。
+在出現任何 PlayGuard 畫面之前，沒有錯誤代碼（Atmosphère 在 `atmosphere/crash_reports/` 中的報告會指出 `forwarder` 模組，結果為 `2000-0000`）：它是由某個 PlayGuard 製作的，而那個 PlayGuard 的關卡在建置時缺少資源，被轉發器的載入程式拒絕了。請更新 PlayGuard，然後重新製作它：鈴鐺和*保護 › 受保護的自製軟體*會為每個用較舊載入程式製作的轉發器提供這個操作。
 
 ### 受保護的轉發器輸入PIN碼後停在關卡畫面上
 
-PIN碼已被接受，附有 Homebrew 圖示的畫面卻一直停著，之後什麼也沒有發生：它的關卡用單一緩衝區繪製了那個畫面，然後一直等待繪製下一個畫面。請更新 PlayGuard，然後重新製作它：鈴鐺和*保護 › 轉發器*會為每個用較舊關卡製作的轉發器提供這個操作。
+PIN碼已被接受，附有 Homebrew 圖示的畫面卻一直停著，之後什麼也沒有發生：它的關卡用單一緩衝區繪製了那個畫面，然後一直等待繪製下一個畫面。請更新 PlayGuard，然後重新製作它：鈴鐺和*保護 › 受保護的自製軟體*會為每個用較舊關卡製作的轉發器提供這個操作。
 
 ### 轉發器顯示「無法啟動軟體」
 
 主機拒絕啟動它：仍有一項簽章檢查在作用。請依下列順序檢查：
 
-- **sys-patch 旁邊還有 sigpatch 檔案。** sys-patch 執行時，`atmosphere/kip_patches/fs_patches`、`loader_patches` 或 `atmosphere/exefs_patches/es_patches` 中還有 `.ips` 檔案：兩個工具在修補相同的檢查，這是 GBAtemp 上 sys-patch 和 sigpatch 討論串中最常提到的原因。*主機 › 遊戲修補*會對此發出提醒，在那裡按 Ⓐ 可以把它們移到一旁（移到 `config/playguard/sigpatches-aside/`，絕不刪除；hekate 的 `bootloader/patches.ini` 保持不動）。接著重新啟動主機。
+- **sys-patch 旁邊還有 sigpatch 檔案。** sys-patch 執行時，`atmosphere/kip_patches/fs_patches`、`loader_patches` 或 `atmosphere/exefs_patches/es_patches` 中還有 `.ips` 檔案：兩個工具在修補相同的檢查，這是 GBAtemp 上 sys-patch 和 sigpatch 討論串中最常提到的原因。*主機 › 資訊 › 遊戲修補*會對此發出提醒，在那裡按 Ⓐ 可以把它們移到一旁（移到 `config/playguard/sigpatches-aside/`，絕不刪除；hekate 的 `bootloader/patches.ini` 保持不動）。接著重新啟動主機。
 - **sys-patch 沒有套用某個特徵碼。** 轉發器需要它的 fs 和 loader 修補，也就是它針對這個韌體的所有特徵碼（`noncasigchk_17.0.0+`、`nocntchk_19.0.0+`、`noacidsigchk_10.0.0+`），而不只是每個模組一個。*說明與關於 › 說明與診斷 › 匯出診斷報告*會在它的 `game patches` 一行列出 sys-patch 的版本和每個沒有套用的特徵碼；`sd:/config/sys-patch/log.ini` 中也有相同的內容。請確認 `config/sys-patch/config.ini` 會修補這個系統（emuMMC 上為 `patch_emummc=1`），而且沒有關閉其中任何一項；sys-patch 的維護者本人表示，23.0.x 不需要比 1.6.2.3 更新的 sys-patch。
 - **修補變更後沒有重新啟動。** sys-patch 會在開機時修補。
-- **由較早版本的 PlayGuard 製作的轉發器。** 鈴鐺和*保護 › 轉發器*會建議重新製作那些用較舊載入程式建置的轉發器。
+- **由較早版本的 PlayGuard 製作的轉發器。** 鈴鐺和*保護 › 受保護的自製軟體*會建議重新製作那些用較舊載入程式建置的轉發器。
 
 ### 鈴鐺或某個分頁顯示琥珀色標記
 
@@ -137,7 +137,7 @@ PIN碼已被接受，附有 Homebrew 圖示的畫面卻一直停著，之後什�
 
 ## 開發者模式（調查新的韌體）
 
-在*說明與關於 › 版本*上按 Ⓨ 七次；*開發者*會出現在*說明與關於*中的*說明*下。它會加入：
+在*說明與關於 › 版本*上按 Ⓨ 七次；*開發者*會出現在*說明與關於*中。這個模式由主機上的所有 Boréale 應用程式共用（`sd:/config/boreale/developer.json`）：其他應用程式會在下次啟動時跟著套用。它會加入：
 
 - 一個**唯讀**開關——開啟時，應用程式無法變更任何設定：這是調查新韌體的安全方式（韌體畫面會直接提供這個選項）；
 - 直接在原處**安裝其他建置**，在修正正式發布前先行測試（[見下文](#安裝其他建置)）；
