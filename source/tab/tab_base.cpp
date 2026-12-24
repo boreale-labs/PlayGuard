@@ -1,6 +1,8 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "tab/tab_base.hpp"
 
+#include <algorithm>
+
 #include <yoga/Yoga.h>
 
 #include <aurore/cadran/ui/cadran_kit.hpp>
@@ -49,14 +51,19 @@ void TabBase::mark(aurore::Box* row, std::vector<std::string> ids)
 {
     TabBadge* badge = TabBadge::on_row(row);
     if (!badge) return;
-    // Before the badge, in its colour.
+    // In the badge's colour, where the row's value stands: before the chevron
+    // of a row that opens something, itself before the badge.
     auto* reason = cadran::kit::label("", cadran::kit::TEXT_BODY, "cadran/amber");
     reason->setSingleLine(true);
     // Placed as its row places it: centred on a row's height, under the
     // title of a tile (a column), where its value starts (update_marks()).
     reason->setHorizontalAlign(aurore::HorizontalAlign::LEFT);
     reason->setVisibility(aurore::Visibility::GONE);
-    row->addView(reason, row->getChildren().size() - 1);
+    std::vector<aurore::View*>& views = row->getChildren();
+    size_t place = views.size() - 1;
+    if (auto* cell = dynamic_cast<aurore::DetailCell*>(row))
+        if (const auto it = std::find(views.begin(), views.end(), static_cast<aurore::View*>(cell->detail)); it != views.end()) place = it - views.begin() + 1;
+    row->addView(reason, place);
     klog::verbose("tab", "{}: row marked for the bell ({} ids, {} marked rows)", this->screen, ids.size(), this->marks.size() + 1);
     this->marks.push_back({ row, badge, reason, std::move(ids) });
     if (!this->notice_listener) this->notice_listener = notices::listen([this]() { this->update_marks(); });

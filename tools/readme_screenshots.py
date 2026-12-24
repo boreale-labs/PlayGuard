@@ -62,14 +62,14 @@ SCREENS = {
     "breaks": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 5 + ["Return", "Return", "Down", "Down", "Return", "Up", "Up"],
                "breaks"),
     "activity_history": ("en-US", "activity", ["Right"] * 7 + ["Left", "Left", "Return"] + ["Up"] * 6 + ["Down"] * 5 + ["Return"]),
-    # Console behind on everything (UPDATES, below): the release notes of the
+    # Console behind on everything (UPDATES, below), its System versions: the release notes of the
     # firmware (its next version), Atmosphère, hekate and sys-patch.
-    "notes_firmware": ("en-US", "console", ["Right", "Up", "Return"], "updates"),
-    "notes_atmosphere": ("en-US", "console", ["Right", "Up", "Right", "Return"], "updates"),
-    "notes_hekate": ("en-US", "console", ["Right", "Up", "Right", "Right", "Return"], "updates"),
-    "notes_syspatch": ("en-US", "console", ["Right", "Up", "Right", "Right", "Right", "Return"], "updates"),
+    "notes_firmware": ("en-US", "console", ["Right", "Up", "Up", "Return", "Return"], "updates"),
+    "notes_atmosphere": ("en-US", "console", ["Right", "Up", "Up", "Return", "Down", "Return"], "updates"),
+    "notes_hekate": ("en-US", "console", ["Right", "Up", "Up", "Return", "Down", "Down", "Return"], "updates"),
+    "notes_syspatch": ("en-US", "console", ["Right", "Up", "Up", "Return", "Down", "Down", "Down", "Return"], "updates"),
     # Console's Installed games, checked at start-up (one of each problem).
-    "installed_games": ("en-US", "console", ["Right", "Right", "Return"]),
+    "installed_games": ("en-US", "console", ["Right", "Up", "Up", "Down", "Return"]),
     # Protection's Protected homebrew (PLAYGUARD_SIM_FORWARDERS): the list, sphaira's
     # sheet at its Protection, and Check the homebrew menu.
     "forwarders": ("en-US", "protection", ["Right", "Up", "Up"] + ["Down"] * 3 + ["Return"], "forwarders"),

@@ -90,7 +90,7 @@ Le PIN accepté, l'écran avec l'icône du homebrew reste et plus rien ne se pas
 
 La console a refusé de le lancer : une vérification de signature est toujours en place. Dans l'ordre :
 
-- **Des fichiers sigpatches à côté de sys-patch.** Des fichiers `.ips` dans `atmosphere/kip_patches/fs_patches`, `loader_patches` ou `atmosphere/exefs_patches/es_patches` alors que sys-patch tourne : deux outils patchent les mêmes vérifications, la cause que les fils sys-patch et sigpatches de GBAtemp citent le plus. *Console › Patchs de jeux* le signale, et Ⓐ y met ces fichiers de côté (déplacés dans `config/playguard/sigpatches-aside/`, jamais supprimés ; le `bootloader/patches.ini` de hekate reste). Redémarrez la console.
+- **Des fichiers sigpatches à côté de sys-patch.** Des fichiers `.ips` dans `atmosphere/kip_patches/fs_patches`, `loader_patches` ou `atmosphere/exefs_patches/es_patches` alors que sys-patch tourne : deux outils patchent les mêmes vérifications, la cause que les fils sys-patch et sigpatches de GBAtemp citent le plus. *Console › Informations › Patchs de jeux* le signale, et Ⓐ y met ces fichiers de côté (déplacés dans `config/playguard/sigpatches-aside/`, jamais supprimés ; le `bootloader/patches.ini` de hekate reste). Redémarrez la console.
 - **Un motif que sys-patch n'a pas appliqué.** Les forwarders ont besoin de ses patchs fs et loader, de chaque motif qu'il prévoit pour ce firmware (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), pas seulement d'un par module. *Aide et à propos › Aide et diagnostic › Exporter un rapport de diagnostic* indique, sur sa ligne `game patches`, la version de sys-patch et chaque motif non appliqué ; `sd:/config/sys-patch/log.ini` contient la même chose. Vérifiez que `config/sys-patch/config.ini` patche ce système (`patch_emummc=1` sur emuMMC) et n'en désactive aucun ; selon le mainteneur de sys-patch, la 23.0.x ne demande pas de version plus récente que la 1.6.2.3.
 - **Pas de redémarrage depuis le changement de patchs.** sys-patch patche au démarrage.
 - **Un forwarder fait par un PlayGuard plus ancien.** La cloche et *Protection › Homebrews protégés* proposent de refaire ceux construits avec un ancien chargeur.
@@ -133,11 +133,11 @@ Tout est dans `sd:/config/playguard/logs/`, en texte brut qu'un ordinateur ouvre
   Les fichiers de plantage écrits pendant que PlayGuard tourne se terminent par les 80 dernières lignes journalisées avant le plantage.
 - `reports/`, `uploads/`, `play_timer/` — les rapports enregistrés, les liens des rapports envoyés en ligne, l'enregistrement du temps de jeu.
 
-*Aide et à propos › Aide et diagnostic › Journaux et rapports* règle combien de rapports, de fichiers de plantage, de journaux de session et de liens sont gardés (chaque dossier de son côté ; le plus récent reste toujours).
+*Aide et à propos › Journaux et rapports* règle combien de rapports, de fichiers de plantage, de journaux de session et de liens sont gardés (chaque dossier de son côté ; le plus récent reste toujours).
 
 ## Mode développeur (examiner un nouveau firmware)
 
-Appuyez sept fois sur Ⓨ sur *Aide et à propos › Version* ; *Développeur* apparaît sous *Aide* dans *Aide et à propos*. Il ajoute :
+Appuyez sept fois sur Ⓨ sur *Aide et à propos › Version* ; *Développeur* apparaît dans *Aide et à propos*. Le mode est commun à toutes les apps Boréale de la console (`sd:/config/boreale/developer.json`) : les autres suivent à leur prochain démarrage. Il ajoute :
 
 - un interrupteur **lecture seule** — activé, l'application ne peut rien modifier : c'est la façon sûre d'examiner un nouveau firmware (l'écran firmware le propose directement) ;
 - **Installer un autre build** sur place, pour tester un correctif avant sa publication ([ci-dessous](#installer-un-autre-build)) ;
@@ -163,7 +163,7 @@ Appuyez sept fois sur Ⓨ sur *Aide et à propos › Version* ; *Développeur* a
 
 **Sans risque à lire :** tout ce qui vient de GitHub est affiché comme du simple texte : aucun lien n'est ouvert, aucun HTML ni script n'est exécuté, et les caractères invisibles qui pourraient maquiller un titre (inversion de sens, caractères de largeur nulle, de contrôle, UTF-8 invalide) sont retirés.
 
-**La connexion.** Les versions publiées ne demandent rien ; les autres sont les artefacts du workflow de build, que GitHub ne donne qu'aux utilisateurs connectés. **Compte GitHub** connecte PlayGuard avec un code et un QR code à scanner avec un téléphone. Seules autorisations demandées : lire les fichiers du workflow de build (Actions) et créer des gists, pour *Envoyer un rapport…* ; sinon le jeton ne peut lire que ce qui est public. Il est gardé dans `github_token`, jamais envoyé avec un rapport, et *Compte GitHub* permet de se déconnecter. Une fois connecté, Ⓨ (*Rechercher*) prend le numéro d'une pull request (ouverte ou fermée) ou un commit (7 à 40 chiffres hexadécimaux) et trouve son build, uniquement depuis une branche de ce dépôt.
+**La connexion.** Les versions publiées ne demandent rien ; les autres sont les artefacts du workflow de build, que GitHub ne donne qu'aux utilisateurs connectés. **Compte GitHub** connecte PlayGuard avec un code et un QR code à scanner avec un téléphone. Seules autorisations demandées : lire les fichiers du workflow de build (Actions) et créer des gists, pour *Envoyer un rapport…* ; sinon le jeton ne peut lire que ce qui est public. Il est gardé dans `sd:/config/boreale/github.json`, jamais envoyé avec un rapport, et *Compte GitHub* permet de se déconnecter. Une fois connecté, Ⓨ (*Rechercher*) prend le numéro d'une pull request (ouverte ou fermée) ou un commit (7 à 40 chiffres hexadécimaux) et trouve son build, uniquement depuis une branche de ce dépôt.
 
 **L'installation :** PlayGuard télécharge le build, le vérifie (taille, empreinte SHA-256 enregistrée par GitHub, en-tête NRO), le met à la place de son propre `.nro` et redémarre dessus (le code PIN est d'abord demandé dès qu'il y en a un). Sa fenêtre dit à quelle étape il en est, la taille et la vitesse du téléchargement, et quel build il remplace ; Annuler disparaît une fois le build en cours de mise en place.
 

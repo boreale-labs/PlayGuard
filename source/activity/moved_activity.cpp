@@ -35,7 +35,7 @@ const std::vector<Section>& moved()
         { ui::tab::connections, "playguard/tabs/connections",
           { { "playguard/sync/title", 2 }, { "playguard/server/title", 2 }, { "kit/component/title", 2 } } },
         { ui::tab::backups, "playguard/tabs/backups",
-          { { "playguard/tools/section_backup", 2 }, { "playguard/history/tile_changes", 2 } } },
+          { { "playguard/tools/section_backup", 2 }, { "playguard/history/title", 2 } } },
         { ui::tab::about, "playguard/tabs/about",
           { { "kit/log/screen", 2 }, { "playguard/tools/section_update", 1 } } },
     };

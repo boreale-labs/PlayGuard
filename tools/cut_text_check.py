@@ -4,8 +4,9 @@ of the child screen is cut short ("…"), in the console's 15 languages, at the
 normal text size and the larger one.
 
 For each language and size, starts the desktop build (build-desktop/playguard)
-on the tabs, shows Preferences' short screens and Help's Logs and reports, Play timer's
-short screens, Connections' (the link on, the agent on the SD card), every tab of the rail and, from About, its Developer screen (top to bottom), then, from Today, Stop for today:
+on the tabs, shows the short screens of Preferences, Backups, Console, Play timer and
+Connections (the link on, the agent on the SD card), every tab of the rail and what the
+lines of Help and about open (top to bottom), then, from Today, Stop for today:
 its picker, the confirmation of the unlock it needs and the failure dialog
 of that unlock (PLAYGUARD_SIM_FAIL=unlock); then Show the child. It reads
 what PLAYGUARD_SIM_CUT_TEXT=1 gathered in the run folder's cut_text.txt
@@ -43,7 +44,9 @@ TABS = 9                # the rail: Today … About
 PREFS_LINES = 7          # Preferences' menu: Appearance … Sidebar
 TEXT_SIZE = 2            # the one of them that opens a list (from 0)
 TIMER_LINES = 7          # Play timer's lines: Per-day limits … Advanced (no pauses, the timer suspends)
-CONNECTIONS = 5          # the rail's tab (from 0)
+ABOUT_LINES = 4          # Help and about's lines that open a screen, developer mode on: Updates … Developer
+CONSOLE = 4              # the rail's tabs (from 0)
+CONNECTIONS = 5
 LINK_LINES = 6           # Home Assistant's lines, the link on: Connection … Advanced
 LINK_ACTIONS = (3, 4)    # those that open no screen: Sync now, the integration's codes
 TAB_WAIT_S = 1.3         # a tab drawn, then a sample (once a second)
@@ -111,17 +114,17 @@ def walk_tabs(lang, size, log):
     for _ in range(TABS - 1):
         key("Down")
         time.sleep(TAB_WAIT_S)
-    # About, last of the rail: its Developer screen (dev_mode in the
-    # config). In, down to the last line, up past Credits to Developer,
-    # open it, down to its last line, back out to the rail.
+    # About, last of the rail (dev_mode in the config): under the hero, what
+    # Updates, Help & diagnostics, Logs and reports and Developer open, each
+    # down to its last line.
     press("Right")
-    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
-    subprocess.run(["xdotool", "key", "--delay", "60", "Up", "Up"], check=False)
-    press("Return")
-    time.sleep(TAB_WAIT_S)
-    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
-    time.sleep(TAB_WAIT_S)
-    press("Escape")
+    for _ in range(ABOUT_LINES):
+        press("Down")
+        press("Return")
+        time.sleep(TAB_WAIT_S)
+        subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
+        time.sleep(TAB_WAIT_S)
+        press("Escape")
     press("Left")
     # Today's hero: Extra time, then Stop for today below it.
     for name in ["Up"] * (TABS - 1) + ["Right", "Down", "Return"]:
@@ -143,8 +146,8 @@ def walk_tabs(lang, size, log):
 
 
 def walk_prefs():
-    """Preferences' short screens (PREFS_LINES of its menu open one), then Help's
-    Logs and reports; from Today on the rail, and back to it."""
+    """Preferences' short screens (PREFS_LINES of its menu open one), then those
+    of Backups and Console; from Today on the rail, and back to it."""
     for _ in range(TABS - 2):
         press("Down")
     press("Right")
@@ -155,22 +158,26 @@ def walk_prefs():
             press("Escape")
         press("Down")
     press("Left")
-    press("Down")                       # About: Help, its last line but Developer and Credits
+    press("Up")                         # Backups: the full backup, its last line but one
     press("Right")
-    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 40, check=False)
-    time.sleep(TAB_WAIT_S)              # a slow machine is still scrolling
-    for _ in range(3):
-        press("Up")
+    for _ in range(4):
+        press("Down")
+    press("Up")
     press("Return")
     time.sleep(TAB_WAIT_S)
-    subprocess.run(["xdotool", "key", "--delay", "40"] + ["Down"] * 12, check=False)
-    time.sleep(TAB_WAIT_S)
-    press("Return")                     # its last line: Logs and reports
-    time.sleep(TAB_WAIT_S)
-    press("Escape")
     press("Escape")
     press("Left")
-    for _ in range(TABS - 1):
+    press("Up")
+    press("Up")                         # Console: the versions, then the information, its last line
+    press("Right")
+    for way in ("Up", "Down"):
+        press(way)
+        press(way)
+        press("Return")
+        time.sleep(TAB_WAIT_S)
+        press("Escape")
+    press("Left")
+    for _ in range(CONSOLE):
         press("Up")
 
 

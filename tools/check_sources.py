@@ -48,10 +48,11 @@ ACTION_SCREENS = {
     "source/action/game_notice.cpp": {"activity/game_check_activity.hpp"},      # the installed games check
     "source/action/ha_update_flow.cpp": {"activity/ha_update_activity.hpp"},    # the integration's What's new
     "source/action/message_links.cpp": {"activity/game_activity.hpp",           # what a message's button opens
-                                        "activity/tab_screen_activity.hpp"},
+                                        "activity/about_screens.hpp"},
     "source/action/notice_sources.cpp": {"activity/onboarding_activity.hpp",           # what the bell's entries open:
                                   "activity/pin_activity.hpp",                  # First steps, the PIN,
-                                  "activity/companion_activity.hpp",            # the phone app, the network clock
+                                  "activity/companion_activity.hpp",            # the phone app, the network clock,
+                                  "activity/console_screens.hpp",               # Console's Information
                                   "tab/clock_tab.hpp"},
     "source/action/profile_flow.cpp": {"activity/profiles_activity.hpp"},       # the profiles' screen
     "source/action/server_backup_flow.cpp": {"activity/lantern_server_activity.hpp"},   # what the backup's notice opens

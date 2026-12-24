@@ -333,7 +333,7 @@ the internal sensor.
 ## `games`
 
 PlayGuard's (the agent relays the last one): every game installed (the last
-check of them, *Console › Check the installed games*) or played, most played
+check of them, *Console › Installed games*) or played, most played
 first, as many as fit in 64 KiB (`complete` says whether all did). Games only:
 the homebrews are counts (*Games and homebrews* below).
 
@@ -365,7 +365,7 @@ A game's icon, as the HOME menu shows it: the JPEG of its control data
 (256 × 256), raw bytes, retained. `<APP_ID>` is 16 uppercase hex characters,
 as in `names`. Every game has one, and only games (a homebrew's icon sent by
 an earlier version is cleared): those installed (the last check of them,
-*Console › Check the installed games*, which PlayGuard also runs at
+*Console › Installed games*, which PlayGuard also runs at
 start-up) and those played, installed or not, when PlayGuard can still read
 an icon for it (its icon cache on the SD card, or the console's own cache),
 512 at most. An icon is 128 KiB at most; a game's is detailed art, most

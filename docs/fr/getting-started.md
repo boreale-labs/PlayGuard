@@ -78,7 +78,7 @@ Une console sans Internet : quand aucun serveur ne répond, PlayGuard propose de
 | Plafonner toute la semaine | *Temps de jeu › Limite de la semaine ›* ([détails](features.md#limite-de-la-semaine)). |
 | Fixer un coucher, ou un par jour | *Temps de jeu › Coucher* (*Par jour* pour la semaine, le week-end ou un jour). |
 | Protéger un homebrew du menu HOME | *Protection › Homebrews protégés ›* ([détails](features.md#forwarders)). |
-| Consulter le journal | *Aide et à propos › Aide et diagnostic › Journaux et rapports › Ouvrir le journal de l'app* (le niveau enregistré se règle en dessous). |
+| Consulter le journal | *Aide et à propos › Journaux et rapports › Ouvrir le journal de l'app* (le niveau enregistré se règle en dessous). |
 | Annuler une modification | **ZR** *Annuler* juste après, ou *Sauvegardes › Historique des modifications* à tout moment. |
 | Garder une copie des réglages | *Sauvegardes › Sauvegarder les réglages* (jamais le code PIN). |
 | Savoir ce qui demande votre attention | La cloche (Ⓨ) : ce qu'il faut faire en orange, ce qu'il faut savoir avec un « i ». |

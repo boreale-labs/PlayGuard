@@ -1,14 +1,15 @@
-// ConsoleTab — the console PlayGuard runs on: the installed games check, the firmware, Atmosphère, hekate and
-// sys-patch (A on each opens its release notes), compatibility, storage, the
-// serial number and the game patches.
+// ConsoleTab — the console PlayGuard runs on, a line each: the versions it runs
+// (firmware, Atmosphère, hekate, sys-patch), the installed games check, and
+// the information about it (compatibility, storage, serial number, game
+// patches). The first and the last open a short screen
+// (activity/console_screens).
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
 #include <aurore/cadran/ui/cadran_list.hpp>
 
 #include "tab/tab_base.hpp"
-
-class RowIcon;
+#include "view/settings_rows.hpp"
 
 class ConsoleTab : public TabBase
 {
@@ -20,20 +21,6 @@ class ConsoleTab : public TabBase
     void refresh() override;
 
   private:
-    cadran::List list;
-    std::string storage_note;              // the other system's, shown by A on the storage row
-    RowIcon*    storage_info = nullptr;
-    RowIcon*    serial_info  = nullptr;    // where the real serial number comes from (a warning when emuMMC does not blank it), by A
-    std::string patches_note;              // what the game patches found, shown by A on their row
-    RowIcon*    patches_icon = nullptr;
-
-    AURORE_BIND(aurore::DetailCell,  games,        "cn_games");
-    AURORE_BIND(aurore::DetailCell,  fw,           "cn_fw");
-    AURORE_BIND(aurore::DetailCell,  ams,          "cn_ams");
-    AURORE_BIND(aurore::DetailCell,  hekate,       "cn_hekate");
-    AURORE_BIND(aurore::DetailCell,  syspatch,     "cn_syspatch");
-    AURORE_BIND(aurore::DetailCell,  compat,       "cn_compat");
-    AURORE_BIND(aurore::DetailCell,  storage,      "cn_storage");
-    AURORE_BIND(aurore::DetailCell,  serial,       "cn_serial");
-    AURORE_BIND(aurore::DetailCell,  game_patches, "cn_patches");
+    cadran::List        list;
+    settings_rows::Rows rows;
 };

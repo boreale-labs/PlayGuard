@@ -133,7 +133,7 @@ Tutto è in `sd:/config/playguard/logs/`, testo semplice che un computer apre:
   I file di crash intercettati mentre PlayGuard è in esecuzione terminano con le ultime 80 righe registrate prima del crash.
 - `reports/`, `uploads/`, `play_timer/` — i rapporti salvati, i link dei rapporti inviati online, la registrazione del tempo di gioco.
 
-*Aiuto e info › Aiuto e diagnostica › Registri e rapporti* stabilisce quanti rapporti, file di crash, registri di sessione e link vengono conservati (ogni cartella per conto suo; il più recente resta sempre).
+*Aiuto e info › Registri e rapporti* stabilisce quanti rapporti, file di crash, registri di sessione e link vengono conservati (ogni cartella per conto suo; il più recente resta sempre).
 
 ## Modalità sviluppatore (esaminare un nuovo firmware)
 
@@ -163,7 +163,7 @@ Premi Ⓨ sette volte su *Aiuto e info › Versione*; *Sviluppatore* compare sot
 
 **Lettura sicura:** tutto ciò che viene da GitHub è mostrato come testo semplice: nessun link viene aperto, nessun HTML o script viene eseguito, e i caratteri invisibili che potrebbero camuffare un titolo (inversioni da destra a sinistra, caratteri a larghezza zero, caratteri di controllo, UTF-8 non valido) vengono rimossi.
 
-**Accesso.** Le versioni pubblicate non richiedono nulla; le altre sono gli artefatti del workflow di build, che GitHub dà solo agli utenti che hanno effettuato l'accesso. **Account GitHub** effettua l'accesso con un codice e un codice QR da scansionare con un telefono. Le sole autorizzazioni chieste sono leggere i file del workflow di build (Actions) e creare gist, per *Invia un rapporto…*; per il resto il token può leggere solo ciò che è pubblico. È conservato in `github_token`, mai inviato con un rapporto, e *Account GitHub* permette di uscire. Con l'accesso effettuato, Ⓨ (*Cerca*) accetta il numero di una pull request (aperta o chiusa) o un commit (da 7 a 40 cifre esadecimali) e ne trova la build, solo da un branch di questo repository.
+**Accesso.** Le versioni pubblicate non richiedono nulla; le altre sono gli artefatti del workflow di build, che GitHub dà solo agli utenti che hanno effettuato l'accesso. **Account GitHub** effettua l'accesso con un codice e un codice QR da scansionare con un telefono. Le sole autorizzazioni chieste sono leggere i file del workflow di build (Actions) e creare gist, per *Invia un rapporto…*; per il resto il token può leggere solo ciò che è pubblico. È conservato in `sd:/config/boreale/github.json`, mai inviato con un rapporto, e *Account GitHub* permette di uscire. Con l'accesso effettuato, Ⓨ (*Cerca*) accetta il numero di una pull request (aperta o chiusa) o un commit (da 7 a 40 cifre esadecimali) e ne trova la build, solo da un branch di questo repository.
 
 **Installazione:** PlayGuard scarica la build, la verifica (dimensione, lo SHA-256 registrato da GitHub, l'intestazione NRO), la mette al posto del proprio `.nro` e si riavvia con essa (il PIN viene chiesto prima, ogni volta che ne è impostato uno). La sua finestra dice a quale passaggio si trova, la dimensione e la velocità del download, e quale build sostituisce; Annulla sparisce quando la build viene messa al suo posto.
 

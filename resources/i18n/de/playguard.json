@@ -62,8 +62,8 @@
         "risk_body": "Firmware {} wurde nicht geprüft: Änderungen an den Altersbeschränkungen oder an der Uhr können sich anders auswirken oder die Konsole abstürzen lassen.\n\nPrüfen Sie jedes Ergebnis und exportieren Sie eine Diagnose, wenn etwas nicht stimmt.",
         "risk_confirm": "Auf eigenes Risiko",
         "remember": "Diese Auswahl für diese Firmware und Version merken",
-        "note": "Sie können über Konsole › Kompatibilität zu diesem Bildschirm zurückkehren.",
-        "update_toast": "PlayGuard {} unterstützt Firmware {}: Hilfe und Info › Nach Updates suchen."
+        "note": "Sie können über Konsole › Informationen › Kompatibilität zu diesem Bildschirm zurückkehren.",
+        "update_toast": "PlayGuard {} unterstützt Firmware {}: Hilfe und Info › Updates › Nach Updates suchen."
     },
     "home": {
         "clock": "Uhr",
@@ -250,7 +250,7 @@
         "confirm_uniform": "Limit für alle Tage auf {} setzen?",
         "confirm_uniform_zero": "0 Minuten für alle Tage festlegen?\n\nDas bedeutet: überhaupt kein Spielen. Um den Timer stattdessen auszuschalten, verwenden Sie „Spielzeitlimit entfernen“.",
         "confirm_set": "Anwenden",
-        "remove_body": "Spielzeitlimit für alle Tage entfernen?\n\nKein Tag hat dann noch ein Limit. Rückgängig machen: Sicherungen › Änderungen durch PlayGuard.",
+        "remove_body": "Spielzeitlimit für alle Tage entfernen?\n\nKein Tag hat dann noch ein Limit. Rückgängig machen: Sicherungen › Änderungsverlauf.",
         "remove_confirm": "Entfernen",
         "gate": {
             "body": "Die Spielzeit wird gerade gezählt, daher werden die Altersbeschränkungen zuerst mit der gespeicherten Geheimzahl vorübergehend aufgehoben (Sie müssen sie nicht kennen).",
@@ -718,7 +718,6 @@
         "backup_count": "{} auf der SD-Karte",
         "start_tab": "Start-Tab",
         "advanced": "Erweiterte Spielzeit-Aktionen anzeigen",
-        "section_console": "Konsole",
         "storage": "Speicher",
         "serial": "Seriennummer",
         "serial_how_system": "{}\n\nDie Seriennummer, die das System angibt: Atmosphère anonymisiert sie auf diesem System nicht.",
@@ -961,8 +960,8 @@
     "forwarders": {
         "set_pin": "Geheimzahl festlegen",
         "open": "Forwarder",
-        "patches_missing": "Die Konsole startet einen Forwarder nur mit Signatur-Patches (sys-patch), und auf dieser SD-Karte wurden keine gefunden: siehe Konsole › Spiel-Patches.",
-        "patches_unknown": "Die Konsole startet einen Forwarder nur mit Signatur-Patches. sys-patch ist installiert, aber sein Protokoll sagt nicht, dass es diesen Start gepatcht hat: siehe Konsole › Spiel-Patches.",
+        "patches_missing": "Die Konsole startet einen Forwarder nur mit Signatur-Patches (sys-patch), und auf dieser SD-Karte wurden keine gefunden: siehe Konsole › Informationen › Spiel-Patches.",
+        "patches_unknown": "Die Konsole startet einen Forwarder nur mit Signatur-Patches. sys-patch ist installiert, aber sein Protokoll sagt nicht, dass es diesen Start gepatcht hat: siehe Konsole › Informationen › Spiel-Patches.",
         "no_loader": "Dieser Build von PlayGuard enthält das Programm der Forwarder nicht: Installieren Sie eine veröffentlichte Version, um einen hinzuzufügen.",
         "section_list": "Im HOME-Menü",
         "none": "Noch kein Forwarder im HOME-Menü.",
@@ -1191,7 +1190,7 @@
         "patches_incomplete": "Die Konsole startet einen Forwarder nur mit Signatur-Patches, und sys-patch {} hat für diese Firmware nicht alle angewendet (nicht gepatcht: {}). Aktualisieren Sie sys-patch und starten Sie die Konsole neu.",
         "patches_title": "Dieser Forwarder würde noch nicht starten",
         "patches_anyway": "Trotzdem hinzufügen (er startet, sobald die Patches vorhanden sind)",
-        "patches_mixed": "sys-patch ist aktiv, aber auf der SD-Karte liegen auch Sigpatch-Dateien ({}): eine bekannte Ursache für Forwarder, die nicht gestartet werden konnten. Legen Sie sie beiseite (Konsole › Spiel-Patches) und starten Sie die Konsole neu.",
+        "patches_mixed": "sys-patch ist aktiv, aber auf der SD-Karte liegen auch Sigpatch-Dateien ({}): eine bekannte Ursache für Forwarder, die nicht gestartet werden konnten. Legen Sie sie beiseite (Konsole › Informationen › Spiel-Patches) und starten Sie die Konsole neu.",
         "refresh": "Die Forwarder mit diesem Loader neu erstellen",
         "refresh_confirm": "Diese Forwarder mit dieser Version neu erstellen? {}: Neu erstellt starten sie ihre Homebrew-App mit ihrem Loader, die geschützten tragen ihr Abzeichen, und alle behalten ihren Namen, ihr Symbol und ihre Geheimzahl-Regeln.",
         "refresh_title": "Mit einem älteren Loader erstellte Forwarder",
@@ -1205,7 +1204,7 @@
         "state_locked": "Gesperrt",
         "state_open": "Offen",
         "need_pin": "eine Geheimzahl auf der Konsole (Schutz › Geheimzahl)",
-        "need_patches": "die Signatur-Patches, die Forwarder brauchen (sys-patch: siehe Konsole › Spiel-Patches)",
+        "need_patches": "die Signatur-Patches, die Forwarder brauchen (sys-patch: siehe Konsole › Informationen › Spiel-Patches)",
         "need_self": "den Forwarder von PlayGuard im HOME-Menü (oben)",
         "need_menu": "einen mit der Geheimzahl geschützten Forwarder von sphaira oder hbmenu (Andere Homebrew-App, dann Mit der Geheimzahl schützen)",
         "open_doors": "Diese Forwarder würden Homebrew weiterhin ohne Geheimzahl starten: {}. Schützen oder löschen Sie sie.",
@@ -1331,7 +1330,6 @@
         "unreadable_console": "die Einstellungen konnten nicht gelesen werden",
         "none": "Noch keine Sicherung auf der SD-Karte.",
         "tile_none": "Noch keine",
-        "tile_last": "Letzte Sicherung",
         "pick_title": "Sicherung wiederherstellen",
         "unreadable": "{} (unlesbar)",
         "unreadable_file": "Diese Sicherung kann nicht gelesen werden.",
@@ -1451,7 +1449,6 @@
         "migration_log_ids_detail": "Seriennummer und Kennungen aus älteren Protokollen entfernt",
         "migrations_confirm": "Ausführen",
         "migrations_done": "Migrationen erneut ausgeführt ({} Schritte). Verschobene Einträge: {}. Die Einzelheiten stehen im Sitzungsprotokoll.",
-        "enabled": "Entwicklermodus aktiv: siehe Hilfe und Info › Entwickler.",
         "self_test": "Selbsttest der Konsole",
         "self_test_written": "Gespeichert in {}: in den Pull-Request einfügen.",
         "self_test_not_written": "Nicht gespeichert: {}",
@@ -1471,7 +1468,6 @@
     },
     "history": {
         "title": "Änderungsverlauf",
-        "tile_changes": "Änderungen",
         "none": "Noch nichts erfasst. Jede Änderung, die PlayGuard an der Konsole vornimmt (Limits, Einschränkungskategorie, Geheimzahl, Aufhebungen…), wird hier aufgeführt.",
         "note": "Die {} neuesten Änderungen, auf der SD-Karte in {} gespeichert. Mit A wird eine Änderung angezeigt und, wenn möglich, der vorherige Wert wiederhergestellt.",
         "custom_value": "Alter {}, Posten gesperrt: {}, Kommunikation gesperrt: {}",
@@ -1791,7 +1787,6 @@
     },
     "sys_notes": {
         "title": "Versionshinweise · {}",
-        "hint": "Versionshinweise",
         "behind": "{} ({} Versionen zurück)",
         "advice_wait": "Die Hinweise zu {} {} erwähnen Firmware {} noch nicht: Warten Sie mit dem Konsolen-Update, sonst startet sie nicht mehr.",
         "advice_update": "Firmware {} braucht {} {} oder neuer: Aktualisieren Sie es zuerst.",
@@ -2127,10 +2122,10 @@
         "error": {
             "not_confirmed": "die Geheimzahl wurde nicht eingegeben, daher wurde nichts geändert",
             "session_closed": "das System hat die Sitzung der Altersbeschränkungen beendet; versuchen Sie es erneut",
-            "fw_unsupported": "von dieser Firmware nicht unterstützt: Hilfe und Info › Nach Updates suchen sucht ein {0}, das sie unterstützt",
+            "fw_unsupported": "von dieser Firmware nicht unterstützt: Hilfe und Info › Updates › Nach Updates suchen sucht ein {0}, das sie unterstützt",
             "next_step": "Wenn das erneut passiert, senden Sie einen Bericht: Hilfe und Info › Hilfe & Diagnose › Online senden.",
             "pt_not_understood": "die Spielzeit-Einstellungen der Konsole liegen in einem Format vor, das {0} nicht versteht, daher wurde nichts geändert. Senden Sie einen Bericht: Hilfe und Info › Hilfe & Diagnose › Online senden.",
-            "read_only": "der Schreibschutzmodus ist aktiv, nichts wurde geändert: unter Hilfe und Info › Hilfe & Diagnose › Entwickler › Schreibschutzmodus ausschalten"
+            "read_only": "der Schreibschutzmodus ist aktiv, nichts wurde geändert: unter Hilfe und Info › Entwickler › Schreibschutzmodus ausschalten"
         },
         "init_error": {
             "headline": "Der Dienst der Altersbeschränkungen konnte nicht geöffnet werden.",
@@ -2307,7 +2302,7 @@
             "what": "Dies nutzt einen Testbefehl des Systems. Verwenden Sie ihn nur, wenn Sie wissen, wozu Sie ihn brauchen."
         },
         "remove_limit": {
-            "what": "Kein Tag hat dann noch ein Limit. Rückgängig machen: Sicherungen › Änderungen durch PlayGuard."
+            "what": "Kein Tag hat dann noch ein Limit. Rückgängig machen: Sicherungen › Änderungsverlauf."
         },
         "clock": {
             "what": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
@@ -2355,6 +2350,14 @@
         },
         "custom_level": {
             "what": "Die Altersgrenze, das Posten in sozialen Netzwerken und die Kommunikation, jede für sich eingestellt. Sie gelten nur, solange die Stufe „Nutzerdefiniert“ ist."
+        },
+        "backup_keep": {
+            "what": "Wie viele Sicherungen der Einstellungen auf der SD-Karte bleiben. Nach jeder neuen werden die ältesten gelöscht.",
+            "limits": "Vollständige Sicherungen zählen nicht mit und werden nie gelöscht."
+        },
+        "backup_restore": {
+            "what": "Stellt die Beschränkungsstufe, die nutzerdefinierten Einstellungen, den VR-Modus und die Tageslimits einer Sicherung wieder her und zeigt vorher, was sich ändern würde.",
+            "limits": "Die PIN ist in keiner Sicherung enthalten: Lege sie unter Schutz neu fest, falls sie entfernt wurde."
         }
     },
     "sections": {
@@ -2369,5 +2372,9 @@
     "moved": {
         "title": "Einstellungen sind umgezogen",
         "intro": "Sieben Bereiche enthalten jetzt alle Einstellungen. Hier finden Sie, was Sie suchen:"
+    },
+    "console": {
+        "versions": "Systemversionen",
+        "info": "Informationen"
     }
 }

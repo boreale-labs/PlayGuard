@@ -17,8 +17,8 @@
 #include "action/play_data.hpp"
 #include "action/server_messages_flow.hpp"
 #include "action/server_sharing_flow.hpp"
+#include "activity/about_screens.hpp"
 #include "activity/game_activity.hpp"
-#include "activity/tab_screen_activity.hpp"
 #include "app.hpp"
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
@@ -56,7 +56,7 @@ bool can(const Server&, const Button& b)
 
 void press(const Server&, const Button& b)
 {
-    if (b.kind == Button::Kind::OPEN_SCREEN) return TabScreenActivity::open(ui::tab::about);
+    if (b.kind == Button::Kind::OPEN_SCREEN) return about_screens::open_updates();
     const auto      stats = play_data::latest();
     const GameStat* game = stats ? game_of(*stats, b) : nullptr;
     if (!game) return;

@@ -90,6 +90,7 @@
 #include "util/crash_dump.h"
 #include "util/crash_report.hpp"
 #include "util/data_cleanup.hpp"
+#include "util/developer_mode.hpp"
 #include "util/diagnostics.hpp"
 #include "util/http.hpp"
 #include "util/look_extra.hpp"
@@ -691,6 +692,12 @@ int main(int argc, char* argv[])
         aurore::sync([]() { ui::notify(kit_text::str("toast/save_err"), ui::Toast::Refused); });
     });
     config::set_saved_hook(sync_files::export_nro_state);
+    // The developer mode, one for every Boréale app: this app's own of before is
+    // handed over once. Before the journals: Debug and Verbose need it.
+    if (developer_mode::start(config::get().dev_mode) && config::get().dev_mode) {
+        config::get().dev_mode = false;
+        ui::save_config();
+    }
     // What the journals record and how their files rotate (Preferences › Logs):
     // the app's and, in agent.conf, the agent's.
     log_prefs_flow::apply();

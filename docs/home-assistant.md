@@ -215,7 +215,7 @@ console as it is for the child. *Unlocked* turned on then keeps that unlock
 once PlayGuard is left; *Turn parental controls back on* ends the pause, as on
 the console.
 
-Every order is in the change history (*Backups › Changes made with PlayGuard*, "Remote
+Every order is in the change history (*Backups › Change history*, "Remote
 link"). Some things are **never** possible through the link: deleting
 parental controls, unlinking the phone app, and reading, setting or changing
 the PIN. Read-only mode (a firmware PlayGuard does not know yet) refuses every

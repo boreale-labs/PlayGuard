@@ -78,7 +78,7 @@ Um console sem internet: quando nenhum servidor responde, o PlayGuard oferece aj
 | Limitar a semana inteira | *Tempo de jogo › Limite semanal ›* ([detalhes](features.md#limite-semanal)). |
 | Definir uma hora de dormir, ou uma por dia | *Tempo de jogo › Alarme de hora de dormir* (Ⓨ *Por dia* para os dias úteis, o fim de semana ou um dia). |
 | Proteger um homebrew no menu HOME | *Proteção › Forwarders ›* ([detalhes](features.md#forwarders)). |
-| Consultar o registro | *Ajuda e sobre › Ajuda e diagnóstico › Registros e relatórios › Abrir o registro do app* (o nível registrado é definido logo abaixo). |
+| Consultar o registro | *Ajuda e sobre › Registros e relatórios › Abrir o registro do app* (o nível registrado é definido logo abaixo). |
 | Desfazer uma mudança | **ZR** *Desfazer* logo depois dela, ou *Backups › Alterações do PlayGuard* a qualquer momento. |
 | Guardar uma cópia das configurações | *Backups › Fazer backup das configurações* (nunca o PIN). |
 | Saber o que precisa de você | O sino (Ⓨ): o que fazer em âmbar, o que saber com um "i". |

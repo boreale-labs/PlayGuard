@@ -133,7 +133,7 @@ Alles staat in `sd:/config/playguard/logs/`, als platte tekst die een computer k
   De crashbestanden die worden opgevangen terwijl PlayGuard draait, eindigen met de laatste 80 regels die vóór de crash zijn gelogd.
 - `reports/`, `uploads/`, `play_timer/` — de opgeslagen rapporten, de links van de online verstuurde rapporten, de opname van de speeltijdtimer.
 
-*Hulp en info › Hulp en diagnose › Logboeken en rapporten* stelt in hoeveel rapporten, crashbestanden, sessielogs en links er bewaard blijven (elke map apart; het nieuwste blijft altijd).
+*Hulp en info › Logboeken en rapporten* stelt in hoeveel rapporten, crashbestanden, sessielogs en links er bewaard blijven (elke map apart; het nieuwste blijft altijd).
 
 ## Ontwikkelaarsmodus (een nieuwe firmware onderzoeken)
 
@@ -163,7 +163,7 @@ Druk zeven keer op Ⓨ op *Hulp en info › Versie*; *Ontwikkelaar* verschijnt o
 
 **Veilig om te lezen:** alles wat van GitHub komt, wordt als platte tekst getoond: er wordt geen link geopend, geen HTML of script uitgevoerd, en onzichtbare tekens die een titel zouden kunnen vermommen (overschrijvingen van rechts naar links, tekens met nulbreedte, besturingstekens, ongeldige UTF-8) worden verwijderd.
 
-**Aanmelden.** De releases hebben niets nodig; de andere zijn de artefacten van de build-workflow, die GitHub alleen aan aangemelde gebruikers geeft. **GitHub-account** meldt aan met een code en een QR-code om met een telefoon te scannen. De enige gevraagde rechten zijn het lezen van de bestanden van de build-workflow (Actions) en het maken van gists, voor *Rapport versturen…*; verder kan het token alleen lezen wat openbaar is. Het wordt bewaard in `github_token`, nooit met een rapport meegestuurd, en *GitHub-account* meldt af. Aangemeld neemt Ⓨ (*Zoeken*) het nummer van een pull request (open of gesloten) of een commit (7 tot 40 hexadecimale tekens) en vindt de build ervan, alleen vanuit een branch van deze repository.
+**Aanmelden.** De releases hebben niets nodig; de andere zijn de artefacten van de build-workflow, die GitHub alleen aan aangemelde gebruikers geeft. **GitHub-account** meldt aan met een code en een QR-code om met een telefoon te scannen. De enige gevraagde rechten zijn het lezen van de bestanden van de build-workflow (Actions) en het maken van gists, voor *Rapport versturen…*; verder kan het token alleen lezen wat openbaar is. Het wordt bewaard in `sd:/config/boreale/github.json`, nooit met een rapport meegestuurd, en *GitHub-account* meldt af. Aangemeld neemt Ⓨ (*Zoeken*) het nummer van een pull request (open of gesloten) of een commit (7 tot 40 hexadecimale tekens) en vindt de build ervan, alleen vanuit een branch van deze repository.
 
 **Installeren:** PlayGuard downloadt de build, controleert hem (grootte, de SHA-256 die GitHub vastlegt, de NRO-header), zet hem in de plaats van zijn eigen `.nro` en herstart ermee (eerst wordt de pincode gevraagd als er een is ingesteld). Het venster zegt bij welke stap het is, de grootte en snelheid van de download, en welke build hij vervangt; Annuleren verdwijnt zodra de build op zijn plaats wordt gezet.
 

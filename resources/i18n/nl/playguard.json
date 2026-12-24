@@ -62,8 +62,8 @@
         "risk_body": "Firmware {} is niet gecontroleerd: het wijzigen van ouderlijk toezicht of de klok kan anders werken of de console laten vastlopen.\n\nControleer elk resultaat en exporteer een diagnose als er iets niet klopt.",
         "risk_confirm": "Doorgaan op eigen risico",
         "remember": "Deze keuze onthouden voor deze firmware en deze versie",
-        "note": "Je kunt via Console › Compatibiliteit naar dit scherm terugkeren.",
-        "update_toast": "PlayGuard {} ondersteunt firmware {}: Hulp en info › Op updates controleren."
+        "note": "Je kunt via Console › Informatie › Compatibiliteit naar dit scherm terugkeren.",
+        "update_toast": "PlayGuard {} ondersteunt firmware {}: Hulp en info › Updates › Op updates controleren."
     },
     "home": {
         "clock": "Klok",
@@ -250,7 +250,7 @@
         "confirm_uniform": "De limiet voor elke dag instellen op {}?",
         "confirm_uniform_zero": "Elke dag 0 minuten instellen?\n\nDat betekent helemaal niet spelen. Gebruik \"Speeltijdlimiet verwijderen\" als je de timer wilt uitzetten.",
         "confirm_set": "Toepassen",
-        "remove_body": "De speeltijdlimiet voor elke dag verwijderen?\n\nGeen enkele dag heeft dan nog een limiet. Ongedaan maken: Back-ups › Wijzigingen via PlayGuard.",
+        "remove_body": "De speeltijdlimiet voor elke dag verwijderen?\n\nGeen enkele dag heeft dan nog een limiet. Ongedaan maken: Back-ups › Wijzigingsgeschiedenis.",
         "remove_confirm": "Verwijderen",
         "gate": {
             "body": "De speeltijdtimer telt af, dus het ouderlijk toezicht wordt eerst tijdelijk ontgrendeld met de opgeslagen pincode (je hoeft die niet te onthouden).",
@@ -718,7 +718,6 @@
         "backup_count": "{} op de SD-kaart",
         "start_tab": "Starttabblad",
         "advanced": "Geavanceerde speeltijdacties tonen",
-        "section_console": "Console",
         "storage": "Opslag",
         "serial": "Serienummer",
         "serial_how_system": "{}\n\nHet serienummer dat het systeem geeft: Atmosphère schermt het op dit systeem niet af.",
@@ -961,8 +960,8 @@
     "forwarders": {
         "set_pin": "Pincode instellen",
         "open": "Forwarders",
-        "patches_missing": "De console start een forwarder alleen met handtekeningpatches (sys-patch), en op deze SD-kaart zijn er geen gevonden: zie Console › Gamepatches.",
-        "patches_unknown": "De console start een forwarder alleen met handtekeningpatches. sys-patch is geïnstalleerd, maar het logboek zegt niet dat het deze opstart heeft gepatcht: zie Console › Gamepatches.",
+        "patches_missing": "De console start een forwarder alleen met handtekeningpatches (sys-patch), en op deze SD-kaart zijn er geen gevonden: zie Console › Informatie › Gamepatches.",
+        "patches_unknown": "De console start een forwarder alleen met handtekeningpatches. sys-patch is geïnstalleerd, maar het logboek zegt niet dat het deze opstart heeft gepatcht: zie Console › Informatie › Gamepatches.",
         "no_loader": "Deze build van PlayGuard bevat het programma van de forwarders niet: installeer een uitgebrachte versie om er een toe te voegen.",
         "section_list": "In het HOME-menu",
         "none": "Nog geen forwarder in het HOME-menu.",
@@ -1191,7 +1190,7 @@
         "patches_incomplete": "De console start een forwarder alleen met handtekeningpatches, en sys-patch {} heeft ze voor deze firmware niet allemaal toegepast (niet gepatcht: {}). Werk sys-patch bij en start de console opnieuw op.",
         "patches_title": "Deze forwarder zou nog niet starten",
         "patches_anyway": "Toch toevoegen (hij start zodra de patches er zijn)",
-        "patches_mixed": "sys-patch is actief, maar er staan ook sigpatch-bestanden ({}) op de SD-kaart: een bekende oorzaak van forwarders die niet konden worden gestart. Zet ze opzij (Console › Gamepatches) en start de console opnieuw op.",
+        "patches_mixed": "sys-patch is actief, maar er staan ook sigpatch-bestanden ({}) op de SD-kaart: een bekende oorzaak van forwarders die niet konden worden gestart. Zet ze opzij (Console › Informatie › Gamepatches) en start de console opnieuw op.",
         "refresh": "De forwarders opnieuw maken met deze loader",
         "refresh_confirm": "Deze forwarders opnieuw maken met deze versie? {}: opnieuw gemaakt starten ze hun homebrew met haar loader, dragen de beveiligde haar badge en behouden ze allemaal hun naam, pictogram en pincoderegels.",
         "refresh_title": "Forwarders gemaakt met een oudere loader",
@@ -1205,7 +1204,7 @@
         "state_locked": "Vergrendeld",
         "state_open": "Open",
         "need_pin": "een pincode voor ouderlijk toezicht op de console (Bescherming › Pincode)",
-        "need_patches": "de handtekeningpatches die forwarders nodig hebben (sys-patch: zie Console › Gamepatches)",
+        "need_patches": "de handtekeningpatches die forwarders nodig hebben (sys-patch: zie Console › Informatie › Gamepatches)",
         "need_self": "de forwarder van PlayGuard in het HOME-menu (hierboven)",
         "need_menu": "een forwarder van sphaira of hbmenu beveiligd met de pincode (Andere homebrew, dan Beveiligen met de pincode)",
         "open_doors": "Deze forwarders zouden homebrew nog steeds zonder pincode starten: {}. Beveilig of verwijder ze.",
@@ -1331,7 +1330,6 @@
         "unreadable_console": "de instellingen konden niet worden gelezen",
         "none": "Nog geen back-up op de SD-kaart.",
         "tile_none": "Nog geen",
-        "tile_last": "Laatste back-up",
         "pick_title": "Back-up terugzetten",
         "unreadable": "{} (onleesbaar)",
         "unreadable_file": "Deze back-up kan niet worden gelezen.",
@@ -1451,7 +1449,6 @@
         "migration_log_ids_detail": "Serienummer en kenmerken uit eerdere logboeken verwijderd",
         "migrations_confirm": "Uitvoeren",
         "migrations_done": "Migraties opnieuw uitgevoerd ({} stappen). Verplaatste items: {}. De details staan in het sessielog.",
-        "enabled": "De ontwikkelaarsmodus staat aan: zie Hulp en info › Ontwikkelaar.",
         "self_test": "Zelftest van de console",
         "self_test_written": "Opgeslagen in {}: plak het in de pull request.",
         "self_test_not_written": "Niet opgeslagen: {}",
@@ -1471,7 +1468,6 @@
     },
     "history": {
         "title": "Wijzigingsgeschiedenis",
-        "tile_changes": "Wijzigingen",
         "none": "Nog niets vastgelegd. Elke wijziging die PlayGuard op de console maakt (limieten, beperkingsniveau, pincode, ontgrendelingen…) wordt hier vermeld.",
         "note": "De {} nieuwste wijzigingen, bewaard op de SD-kaart in {}. Druk op A bij een wijziging om die te bekijken en, indien mogelijk, de vorige waarde terug te zetten.",
         "custom_value": "leeftijd {}, berichten beperkt: {}, communicatie beperkt: {}",
@@ -1791,7 +1787,6 @@
     },
     "sys_notes": {
         "title": "Release-opmerkingen · {}",
-        "hint": "Release-opmerkingen",
         "behind": "{} ({} versies achter)",
         "advice_wait": "De opmerkingen bij {} {} noemen firmware {} nog niet: wacht met het bijwerken van de console, anders start hij niet meer.",
         "advice_update": "Firmware {} vereist {} {} of nieuwer: werk dat eerst bij.",
@@ -2127,10 +2122,10 @@
         "error": {
             "not_confirmed": "de pincode is niet ingevoerd, dus er is niets gewijzigd",
             "session_closed": "het systeem heeft de sessie van ouderlijk toezicht gesloten; probeer het opnieuw",
-            "fw_unsupported": "niet ondersteund op deze firmware: Hulp en info › Op updates controleren zoekt een {0} die hem ondersteunt",
+            "fw_unsupported": "niet ondersteund op deze firmware: Hulp en info › Updates › Op updates controleren zoekt een {0} die hem ondersteunt",
             "next_step": "Gebeurt dit opnieuw, verstuur dan een rapport: Hulp en info › Hulp en diagnose › Online versturen.",
             "pt_not_understood": "de speeltijdinstellingen van de console hebben een indeling die {0} niet begrijpt, dus er is niets gewijzigd. Verstuur een rapport: Hulp en info › Hulp en diagnose › Online versturen.",
-            "read_only": "de alleen-lezenmodus staat aan, er is niets gewijzigd: zet hem uit via Hulp en info › Hulp en diagnose › Ontwikkelaar › Alleen-lezenmodus"
+            "read_only": "de alleen-lezenmodus staat aan, er is niets gewijzigd: zet hem uit via Hulp en info › Ontwikkelaar › Alleen-lezenmodus"
         },
         "init_error": {
             "headline": "Kan de dienst voor ouderlijk toezicht niet openen.",
@@ -2307,7 +2302,7 @@
             "what": "Hiervoor wordt een testopdracht van het systeem gebruikt. Gebruik dit alleen als je weet waarom je het nodig hebt."
         },
         "remove_limit": {
-            "what": "Geen enkele dag heeft dan nog een limiet. Ongedaan maken: Back-ups › Wijzigingen via PlayGuard."
+            "what": "Geen enkele dag heeft dan nog een limiet. Ongedaan maken: Back-ups › Wijzigingsgeschiedenis."
         },
         "clock": {
             "what": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
@@ -2355,6 +2350,14 @@
         },
         "custom_level": {
             "what": "De leeftijdsgrens, berichten op sociale media en communicatie, elk apart ingesteld. Ze gelden alleen zolang het niveau Aangepast is."
+        },
+        "backup_keep": {
+            "what": "Hoeveel back-ups van de instellingen op de SD-kaart blijven. Na elke nieuwe worden de oudste verwijderd.",
+            "limits": "Volledige back-ups tellen niet mee en worden nooit verwijderd."
+        },
+        "backup_restore": {
+            "what": "Zet het beperkingsniveau, de aangepaste instellingen, de VR-modus en de daglimieten van een back-up terug, nadat is getoond wat er zou veranderen.",
+            "limits": "De pincode staat niet in een back-up: stel die opnieuw in bij Bescherming als hij verwijderd is."
         }
     },
     "sections": {
@@ -2369,5 +2372,9 @@
     "moved": {
         "title": "Instellingen zijn verplaatst",
         "intro": "Zeven onderdelen bevatten nu alle instellingen. Hier vindt u wat u zoekt:"
+    },
+    "console": {
+        "versions": "Systeemversies",
+        "info": "Informatie"
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- Backups: the change history and the last backup as tiles, then the settings
-     backups and the full ones. -->
+<!-- Backups: the changes made, the settings backups, the full one, a line each
+     built by BackupsTab (in code). -->
 
 <aurore:Box
     width="auto"
@@ -21,16 +21,6 @@
             paddingRight="@style/aurore/tab_frame/content_padding_sides"
             paddingTop="@style/aurore/tab_frame/content_padding_top_bottom"
             paddingBottom="@style/aurore/tab_frame/content_padding_top_bottom">
-
-            <aurore:DetailCell id="hs_changes" title="@i18n/playguard/history/tile_changes"/>
-            <aurore:DetailCell id="hs_last_backup" focusable="false" title="@i18n/playguard/backup/tile_last"/>
-            <aurore:Header title="@i18n/playguard/tools/section_backup" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="hs_backup_save" title="@i18n/playguard/tools/backup_save"/>
-            <aurore:DetailCell id="hs_backup_restore" title="@i18n/playguard/tools/backup_restore"/>
-            <aurore:DetailCell id="hs_backup_keep" title="@i18n/playguard/tools/backup_keep"/>
-            <aurore:Header title="@i18n/playguard/full_backup/section" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="hs_full_save" title="@i18n/playguard/full_backup/save"/>
-            <aurore:DetailCell id="hs_full_restore" title="@i18n/playguard/full_backup/restore"/>
 
         </aurore:Box>
 

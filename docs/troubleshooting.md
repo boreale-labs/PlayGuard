@@ -47,7 +47,7 @@ PlayGuard cannot help: it needs Atmosphère. Nintendo support's master-key proce
 ### My limits changed by themselves
 
 - **The phone app is still linked.** Its next sync overwrites what PlayGuard set: *Protection › Parental Controls app*.
-- **Another tool, or a profile.** *Today* shows an amber card for limits that differ from the ones PlayGuard last saw, and *Backups › Changes made with PlayGuard* lists each change seen outside PlayGuard. Ⓐ on one puts the previous value back.
+- **Another tool, or a profile.** *Today* shows an amber card for limits that differ from the ones PlayGuard last saw, and *Backups › Change history* lists each change seen outside PlayGuard. Ⓐ on one puts the previous value back.
 - **A scheduled profile:** put in force when its period began, or the limits it replaced put back once it ended (*Play timer › Per-day limits › Profiles › Scheduled profile*).
 
 ### The child played past the limit
@@ -89,7 +89,7 @@ The PIN accepted, the screen with the homebrew's icon stays and nothing more hap
 
 The console refused to start it: a signature check is still in place. In the order to look:
 
-- **sigpatch files beside sys-patch.** `.ips` files in `atmosphere/kip_patches/fs_patches`, `loader_patches` or `atmosphere/exefs_patches/es_patches` while sys-patch runs: two tools patching the same checks, the cause the sys-patch and sigpatch threads on GBAtemp give most. *Console › Game patches* warns of it, and Ⓐ there sets them aside (moved to `config/playguard/sigpatches-aside/`, never deleted; hekate's `bootloader/patches.ini` stays). Restart the console.
+- **sigpatch files beside sys-patch.** `.ips` files in `atmosphere/kip_patches/fs_patches`, `loader_patches` or `atmosphere/exefs_patches/es_patches` while sys-patch runs: two tools patching the same checks, the cause the sys-patch and sigpatch threads on GBAtemp give most. *Console › Information › Game patches* warns of it, and Ⓐ there sets them aside (moved to `config/playguard/sigpatches-aside/`, never deleted; hekate's `bootloader/patches.ini` stays). Restart the console.
 - **A pattern sys-patch did not apply.** Forwarders need its fs and loader patches, every pattern it has for this firmware (`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`), not only one per module. *Help and about › Help & diagnostics › Export a diagnostic report* lists, on its `game patches` line, sys-patch's version and each pattern left out; `sd:/config/sys-patch/log.ini` holds the same. Check that `config/sys-patch/config.ini` patches this system (`patch_emummc=1` on emuMMC) and turns none of them off; sys-patch's own maintainer says 23.0.x needs no newer sys-patch than 1.6.2.3.
 - **No restart since the patches changed.** sys-patch patches at boot.
 - **A forwarder made by an older PlayGuard.** The bell and *Protection › Protected homebrew* offer to make again those built with an older loader.
@@ -132,11 +132,11 @@ Everything is in `sd:/config/playguard/logs/`, plain text a computer opens:
   The crash files caught while PlayGuard runs end with the last 80 lines logged before the crash.
 - `reports/`, `uploads/`, `play_timer/` — the saved reports, the links of the reports sent online, the play-timer recording.
 
-*Help and about › Help & diagnostics › Logs and reports* sets how many reports, crash files, session logs and links are kept (each folder on its own; the newest always stays).
+*Help and about › Logs and reports* sets how many reports, crash files, session logs and links are kept (each folder on its own; the newest always stays).
 
 ## Developer mode (investigating a new firmware)
 
-Press Ⓨ seven times on *Help and about › Version*; *Developer* appears under *Help* in *Help and about*. It adds:
+Press Ⓨ seven times on *Help and about › Version*; *Developer* appears in *Help and about*. The mode is one for every Boréale app of the console (`sd:/config/boreale/developer.json`): the others follow at their next start. It adds:
 
 - a **read-only** switch — with it on, the app cannot change anything: the safe way to investigate a new firmware (the firmware screen offers it directly);
 - **Install another build** in place, to test a fix before it is released ([below](#installing-another-build));
@@ -162,7 +162,7 @@ Press Ⓨ seven times on *Help and about › Version*; *Developer* appears under
 
 **Safe to read:** everything that comes from GitHub is shown as plain text: no link is opened, no HTML or script is run, and invisible characters that could disguise a title (right-to-left overrides, zero-width characters, control characters, invalid UTF-8) are removed.
 
-**Signing in.** The releases need nothing; the others are the build workflow's artifacts, which GitHub hands to signed-in users only. **GitHub account** signs in with a code and a QR code to scan with a phone. The only permissions asked are to read the build workflow's files (Actions) and to create gists, for *Send a report…*; otherwise the token can only read what is public. It is kept in `github_token`, never sent with a report, and *GitHub account* signs out. Signed in, Ⓨ (*Search*) takes a pull request's number (open or closed) or a commit (7 to 40 hex digits) and finds its build, from a branch of this repository only.
+**Signing in.** The releases need nothing; the others are the build workflow's artifacts, which GitHub hands to signed-in users only. **GitHub account** signs in with a code and a QR code to scan with a phone. The only permissions asked are to read the build workflow's files (Actions) and to create gists, for *Send a report…*; otherwise the token can only read what is public. It is kept in `sd:/config/boreale/github.json`, never sent with a report, and *GitHub account* signs out. Signed in, Ⓨ (*Search*) takes a pull request's number (open or closed) or a commit (7 to 40 hex digits) and finds its build, from a branch of this repository only.
 
 **Installing:** PlayGuard downloads the build, checks it (size, the SHA-256 GitHub records, the NRO header), puts it in place of its own `.nro` and restarts on it (the PIN is asked first whenever one is set). Its window says which step it is on, the size and speed of the download, and which build it replaces; Cancel goes once the build is being put in place.
 

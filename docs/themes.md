@@ -115,7 +115,7 @@ sets.
 | `playguard/loading/track` | The dial: the arc's track |
 | `playguard/loading/line` | The dial: its rings and minutes, at full strength (they are drawn faint) |
 | `playguard/ring/tip` | The point of light at the end of the play timer's ring |
-| `playguard/badge/ink` | The "!" on the coral disc of a game that stays (*Console › Check the installed games*, removals) |
+| `playguard/badge/ink` | The "!" on the coral disc of a game that stays (*Console › Installed games*, removals) |
 
 The loading screen's background and text are the theme's (`aurore/background`,
 `cadran/text2`), as on every screen, and so is its background picture.

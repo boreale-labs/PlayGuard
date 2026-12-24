@@ -3,7 +3,7 @@
 // At start-up, Controllers and sleep, Notifications, and Sidebar under a look that has
 // one. PlayGuard gives its own lines: the week's first day, what it opens on, the kinds
 // of notifications and the sidebar's tabs. A setting that shapes one feature lives in
-// that feature's tab; "Logs and reports" is in Help and about › Help & diagnostics (HelpTab).
+// that feature's tab; "Logs and reports" is in Help and about (AboutTab).
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 

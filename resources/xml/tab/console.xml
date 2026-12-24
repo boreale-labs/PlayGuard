@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- Console: what it runs (firmware, Atmosphère, hekate, sys-patch: tiles, A on each
-     opens its release notes), then the installed games check, then compatibility,
-     storage, the serial number and the game patches. The network clock is in
-     Play timer, the forwarders in Security, the remote link and the optional
-     modules in Boréale. -->
+<!-- Console: the versions it runs, the installed games check, the information
+     about it, a line each built by ConsoleTab (in code). -->
 
 <aurore:Box
     width="auto"
@@ -24,20 +21,6 @@
             paddingRight="@style/aurore/tab_frame/content_padding_sides"
             paddingTop="@style/aurore/tab_frame/content_padding_top_bottom"
             paddingBottom="@style/aurore/tab_frame/content_padding_top_bottom">
-
-            <!-- A on each: its release notes (activity/sys_notes_activity.hpp). -->
-            <aurore:Header title="@i18n/playguard/tools/section_system" marginBottom="8"/>
-            <aurore:DetailCell id="cn_fw" title="@i18n/playguard/tools/firmware"/>
-            <aurore:DetailCell id="cn_ams" title="@i18n/playguard/tools/atmosphere"/>
-            <aurore:DetailCell id="cn_hekate" title="hekate"/>
-            <aurore:DetailCell id="cn_syspatch" title="sys-patch"/>
-            <!-- A tile: the installed games check (activity/game_check_activity.hpp). -->
-            <aurore:DetailCell id="cn_games" title="@i18n/playguard/tiles/games"/>
-            <aurore:Header title="@i18n/playguard/tools/section_console" marginTop="24" marginBottom="8"/>
-            <aurore:DetailCell id="cn_compat" title="@i18n/playguard/tools/compat"/>
-            <aurore:DetailCell id="cn_storage" focusable="false" title="@i18n/playguard/tools/storage"/>
-            <aurore:DetailCell id="cn_serial" title="@i18n/playguard/tools/serial"/>
-            <aurore:DetailCell id="cn_patches" title="@i18n/playguard/tools/patches"/>
 
         </aurore:Box>
 
