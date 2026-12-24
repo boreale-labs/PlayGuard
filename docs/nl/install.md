@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 0aa309aae3cf -->
+<!-- translated from docs/install.md, sha256 59845afdd1f5 -->
 # Installatie
 
 Hoe je PlayGuard installeert, bijwerkt en verwijdert, en wat het op de SD-kaart schrijft. Eenmaal geïnstalleerd: [aan de slag](getting-started.md). Terug naar de [README](../../README.md).
@@ -9,7 +9,7 @@ Kies er één:
 
 - **Homebrew App Store** / **App Store van sphaira** (dezelfde catalogus) — Zoek naar *PlayGuard* en installeer het. Nieuwe versies worden automatisch opgepikt, na een controle: vaak een paar dagen na GitHub. PlayGuard weet dat het daarvandaan is geïnstalleerd en raadt aan om via de store bij te werken.
 - **Handmatig** — Download `playguard.zip` van de [nieuwste release](https://github.com/boreale-labs/PlayGuard/releases/latest) en pak het uit in de **hoofdmap** van de SD-kaart. De app komt in `sd:/switch/playguard/`, zijn bestanden in `sd:/config/playguard/`.
-- **sphaira › GitHub** — De zip van de release bevat de vermelding al (`/config/sphaira/github/playguard.json`): werk na een eerste installatie bij via *GitHub* in sphaira. Op een andere manier geïnstalleerd (de Homebrew App Store laat de vermelding weg), schrijft PlayGuard haar bij het opstarten als sphaira op de SD-kaart staat, zodat sphaira elke release aanbiedt zodra die op GitHub staat; *Voorkeuren › Vermelding in het GitHub-menu van sphaira* (standaard aan) zet dat uit en verwijdert haar.
+- **sphaira › GitHub** — De zip van de release bevat de vermelding al (`/config/sphaira/github/playguard.json`): werk na een eerste installatie bij via *GitHub* in sphaira. Op een andere manier geïnstalleerd (de Homebrew App Store laat de vermelding weg), schrijft PlayGuard haar bij het opstarten als sphaira op de SD-kaart staat, zodat sphaira elke release aanbiedt zodra die op GitHub staat; *Info › Vermelding in het GitHub-menu van sphaira* (standaard aan) zet dat uit en verwijdert haar.
 
 De optionele **herstel-sysmodule** wordt geïnstalleerd vanuit PlayGuard (*Boréale › Onderdelen*), of met de hand vanuit zijn eigen download (`playguard-rescue.zip`): pak die ook uit in de hoofdmap van de SD-kaart en start de console daarna opnieuw op. Hij komt in `atmosphere/contents/4200000000505247/` en doet alleen iets als een `RESCUE`-bestand daarom vraagt — zie [Buitengesloten?](troubleshooting.md#buitengesloten).
 
@@ -44,6 +44,6 @@ Alles staat in `sd:/config/playguard/` (de app zelf blijft in `sd:/switch/playgu
 - **`rescue_nonce`** — Een willekeurige uitdaging die de herstel-sysmodule in zijn rapport beantwoordt, zodat PlayGuard een rapport dat het zelf schreef kan onderscheiden van een met de hand geschreven rapport ([sysmodule/rescue/README.md](../../sysmodule/rescue/README.md), in het Engels); bij elke start een nieuwe
 - **`sync.conf`** — Alleen zodra *Toegang op afstand* is ingesteld: de eigen instellingen van de verbinding (die van de broker, met het wachtwoord, staan in `sd:/config/boreale/link.conf`, gedeeld met de andere Boréale-homebrews); geen van beide komt ooit in een rapport of een upload
 - **`sync/`** — Alleen met *Toegang op afstand*: de opgeslagen profielen, voor de optionele agent (`profiles.txt`); wat hij voor een systeem leest en schrijft, staat in `nand/<system>/sync/` van dat systeem (gegevens, gamenamen, wat hij heeft gewijzigd, zijn gebeurtenissen). Een sysMMC en een emuMMC delen `sync.conf`, maar zijn twee apparaten in Home Assistant
-- **`logs/`** — `reports/` de opgeslagen diagnoserapporten (nooit met de pincode of het serienummer); `crashes/` één bestand per crash (waardoor PlayGuard stopte); `uploads/` één internetsnelkoppeling (`.url`) per online verstuurd rapport; `play_timer/` de speeltijdtimerbestanden van de ontwikkelaarstools. Hoeveel rapporten, crashbestanden en links er bewaard blijven: *Voorkeuren › Logboeken* (op aantal, leeftijd of grootte; het nieuwste blijft altijd)
+- **`logs/`** — `reports/` de opgeslagen diagnoserapporten (nooit met de pincode of het serienummer); `crashes/` één bestand per crash (waardoor PlayGuard stopte); `uploads/` één internetsnelkoppeling (`.url`) per online verstuurd rapport; `play_timer/` de speeltijdtimerbestanden van de ontwikkelaarstools. Hoeveel rapporten, crashbestanden en links er bewaard blijven: *Info › Hulp en diagnose › Logboeken en rapporten* (op aantal, leeftijd of grootte; het nieuwste blijft altijd)
 
 Meer in [packaging/README.md](../../packaging/README.md) (in het Engels).

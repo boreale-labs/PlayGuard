@@ -128,7 +128,7 @@
   // language and theme, whatever else `values` sets.
   function startEnvironment(values, known, language, theme) {
     const env = { SDL_EMSCRIPTEN_KEYBOARD_ELEMENT: '#canvas' };
-    const config = { language, theme, screens_seen: 1 };   // the simulator is never an update: no "settings have moved" card
+    const config = { language, theme, screens_seen: 99 };   // the simulator is never an update: no "settings have moved" card
     for (const [name, value] of values) {
       if (name === 'lang' || name === 'theme') continue;
       const p = known.get(name);

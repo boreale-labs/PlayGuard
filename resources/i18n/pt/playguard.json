@@ -142,6 +142,7 @@
         "moved_forwarders": "Os forwarders estão agora em {}.",
         "moved_updates": "As definições de atualização estão agora em {}.",
         "moved_boreale": "O acesso remoto, os módulos opcionais e os homebrews Boréale estão agora em {}.",
+        "moved_logs": "Os registos e relatórios estão agora em {}.",
         "moved_dismiss": "Entendi, ocultar",
         "bonus_row": "Outro dia…",
         "bonus_planned_row": "{}: {} previsto (retirar…)",
@@ -748,13 +749,6 @@
         "backup_keep_all": "Todas",
         "backup_keep_n": "As {} mais recentes",
         "backup_count": "{} no cartão SD",
-        "logs_keep": "Relatórios mantidos",
-        "logs_keep_all": "Todos",
-        "logs_keep_n": "Os {} mais recentes",
-        "logs_keep_days": "Apagar relatórios após",
-        "logs_days_never": "Nunca",
-        "logs_days_n": "{} dias",
-        "logs_keep_mb": "Espaço para relatórios",
         "start_tab": "Abrir em",
         "advanced": "Mostrar ações avançadas do temporizador",
         "section_console": "Consola",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "A semana começa em",
         "start_child": "Iniciar no ecrã da criança",
+        "start_child_short": "Ecrã da criança",
         "section_tabs": "Separadores da barra lateral",
-        "tabs_note": "Hoje e Preferências ficam sempre. Um separador oculto mantém as suas definições, e uma notificação que o abra mostra-o até ao próximo arranque.",
-        "section_notices": "Notificações",
         "notices_system": "Versões do Atmosphère, hekate e firmware",
         "notices_summary": "O tempo de jogo da semana",
-        "notices_reminders": "Avisos: cópias, segundo sistema da consola, jogos bloqueados",
-        "section_logs": "Registos"
+        "notices_reminders": "Avisos: cópias, segundo sistema da consola, jogos bloqueados"
     },
     "backup": {
         "saved": "Cópia de segurança criada: {}",
@@ -2297,15 +2289,15 @@
             "what": "Após várias recusas seguidas, um homebrew protegido deixa de pedir o PIN durante algum tempo, para não ser descoberto por tentativas.",
             "practice": "Fechar o ecrã do PIN conta como recusa. As notificações dizem que homebrew está em pausa, e pode levantá-la com o PIN."
         },
-        "reports": {
-            "what": "Aplica-se aos relatórios de diagnóstico, aos ficheiros de falha, aos registos de sessão e às ligações dos relatórios enviados online em {}, cada um por si, ao iniciar e quando um limite muda. O mais recente fica sempre."
-        },
         "settings_backup": {
             "what": "Guarda o nível de restrição, as definições personalizadas, o modo VR e os limites diários de tempo de jogo no cartão SD; o PIN não é guardado. Pasta: {}"
         },
         "start_child": {
             "what": "O PlayGuard abre no ecrã da criança: o tempo que resta hoje e nada para alterar.",
             "practice": "A abre os ecrãs dos pais, depois de introduzido o PIN. As verificações do arranque esperam pela sua entrada."
+        },
+        "tabs": {
+            "what": "Hoje e Preferências ficam sempre. Um separador oculto mantém as suas definições, e uma notificação que o abra mostra-o até ao próximo arranque."
         },
         "time_up": {
             "what": "O que a consola faz quando se atinge o limite do dia ou a hora de dormir.",

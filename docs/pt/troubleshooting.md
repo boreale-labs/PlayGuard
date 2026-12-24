@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 2a2b5242466d -->
+<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
 # Resolução de problemas
 
 Voltar a entrar numa consola bloqueada, os problemas comuns, comunicar um erro e o modo de programador. Voltar ao [README](../../README.md).
@@ -133,7 +133,7 @@ Está tudo em `sd:/config/playguard/logs/`, texto simples que um computador abre
   Os ficheiros de falha apanhados enquanto o PlayGuard corre terminam com as últimas 80 linhas registadas antes da falha.
 - `reports/`, `uploads/`, `play_timer/` — os relatórios guardados, as ligações dos relatórios enviados online, o registo do temporizador de jogo.
 
-*Preferências › Registos* define quantos relatórios, ficheiros de falha, registos de sessão e ligações são mantidos (cada pasta por si; o mais recente fica sempre).
+*Sobre › Ajuda e diagnóstico › Registos e relatórios* define quantos relatórios, ficheiros de falha, registos de sessão e ligações são mantidos (cada pasta por si; o mais recente fica sempre).
 
 ## Modo de programador (investigar um novo firmware)
 

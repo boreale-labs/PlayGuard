@@ -42,7 +42,7 @@ def take(name, theme):
     run = tempfile.mkdtemp(prefix="look-preview-")
     data = os.path.join(run, "playguard_data")
     os.makedirs(data)
-    config = {"schema": 1, "language": "en-US", "theme": theme, "theme_file": palette, "screens_seen": 1,
+    config = {"schema": 1, "language": "en-US", "theme": theme, "theme_file": palette, "screens_seen": 99,
               "look_extra": {"schema": 1, "values": {"kit/appearance": look, "kit/festive": "off"}}}
     with open(os.path.join(data, "config.json"), "w", encoding="utf-8") as f:
         json.dump(config, f)

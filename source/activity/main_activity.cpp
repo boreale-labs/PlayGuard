@@ -91,7 +91,7 @@ std::string tab_id_at(int position)
     return "";
 }
 
-// Shows or hides the sidebar's lines as Preferences › Tabs in the sidebar says
+// Shows or hides the sidebar's lines as Preferences › Sidebar says
 // (config hidden_tabs, minus the ones a link opened), a separator only while a
 // tab follows it. Items keep their positions (ui::tab): nothing is removed.
 void apply_hidden(aurore::View* tab_frame)
@@ -149,10 +149,7 @@ void MainActivity::apply_hidden_tabs()
     }
     s_revealed.clear();
     klog::info("main", "sidebar: {} hidden tab(s)", config::get().hidden_tabs.size());
-    if (s_live->has_home()) {
-        s_live->home_stale = true;   // the focus is to come back to one of them: made again then
-        return;
-    }
+    if (s_live->has_home()) return;   // no sidebar: every tab has its place there
     apply_hidden(s_live->getView("main_tabs"));
 }
 
@@ -221,7 +218,7 @@ void MainActivity::quit_or_relock()
 aurore::View* MainActivity::createContentView()
 {
     if (!cadran::mosaic::wanted() && !cadran::horizon::wanted()) return aurore::View::createFromXMLResource("activity/main.xml");
-    // Large tiles or the shore, in a box of their own: made again without the screen (remake_home)
+    // Large tiles or the shore, in a box of their own
     this->reading = std::make_shared<overview::Reading>(overview::read());
     auto* root    = new aurore::Box(aurore::Axis::COLUMN);
     root->setAlignItems(aurore::AlignItems::STRETCH);
@@ -269,21 +266,6 @@ void MainActivity::read_home()
     *this->reading = overview::read();
     if (this->tiles) this->tiles->refresh();
     else this->shore->refresh();
-}
-
-// The tabs shown changed: the tiles or the shore made again once this screen has the focus
-// back, on Preferences, where that is chosen.
-void MainActivity::remake_home()
-{
-    klog::debug("main", "home: made again, the hidden tabs changed");
-    this->home_stale = false;
-    auto* root = static_cast<aurore::Box*>(this->getContentView());
-    aurore::View* before = root->getChildren().front();
-    aurore::View* made   = this->make_home();
-    root->addView(made);
-    if (this->tiles) this->tiles->focus("preferences");
-    else aurore::Application::giveFocus(made);
-    root->removeView(before);
 }
 
 bool MainActivity::home_on_top()
@@ -370,8 +352,10 @@ void MainActivity::onContentAvailable()
     // Preferences › Start on: that tab rather than Today (first, so the
     // questions below keep the focus they take); the one another Boréale
     // homebrew's bell opened PlayGuard at, if any.
-    // A hidden tab never starts the app, unless another homebrew's bell asked for it.
-    const std::string start_tab = app::open_route().empty() ? sidebar_logic::start_tab(SIDEBAR, config::get().start_tab, config::get().hidden_tabs)
+    // A tab hidden in the sidebar never starts the app, unless another homebrew's bell
+    // asked for it; the tiles and the shore, which have no sidebar, hide none.
+    const std::vector<std::string> hidden = this->has_home() ? std::vector<std::string>{} : config::get().hidden_tabs;
+    const std::string start_tab = app::open_route().empty() ? sidebar_logic::start_tab(SIDEBAR, config::get().start_tab, hidden)
                                                             : app::open_route();
     int start = 0;
     for (const char* t : config::START_TABS) {
@@ -674,7 +658,6 @@ void MainActivity::onResume()
         // Once the focus is back here
         aurore::sync([alive = std::weak_ptr<bool>(this->alive), this]() {
             if (alive.expired()) return;
-            if (this->home_stale) this->remake_home();
             refresh_home();
         });
     }

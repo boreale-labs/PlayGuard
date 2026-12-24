@@ -142,6 +142,7 @@
         "moved_forwarders": "Die Forwarder finden Sie jetzt unter {}.",
         "moved_updates": "Die Update-Einstellungen finden Sie jetzt unter {}.",
         "moved_boreale": "Fernzugriff, optionale Module und Boréale-Homebrews finden Sie jetzt unter {}.",
+        "moved_logs": "Protokolle und Berichte finden Sie jetzt unter {}.",
         "moved_dismiss": "Verstanden, ausblenden",
         "bonus_row": "Ein anderer Tag…",
         "bonus_planned_row": "{}: {} geplant (entfernen…)",
@@ -748,13 +749,6 @@
         "backup_keep_all": "Alle",
         "backup_keep_n": "Die {} neuesten",
         "backup_count": "{} auf der SD-Karte",
-        "logs_keep": "Aufbewahrte Berichte",
-        "logs_keep_all": "Alle",
-        "logs_keep_n": "Die {} neuesten",
-        "logs_keep_days": "Berichte löschen nach",
-        "logs_days_never": "Nie",
-        "logs_days_n": "{} Tagen",
-        "logs_keep_mb": "Speicherplatz für Berichte",
         "start_tab": "Start-Tab",
         "advanced": "Erweiterte Spielzeit-Aktionen anzeigen",
         "section_console": "Konsole",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "Die Woche beginnt am",
         "start_child": "Mit dem Kinderbildschirm starten",
+        "start_child_short": "Kinderbildschirm",
         "section_tabs": "Tabs in der Seitenleiste",
-        "tabs_note": "Heute und Einstellungen bleiben immer sichtbar. Ein ausgeblendeter Tab behält seine Einstellungen, und eine Benachrichtigung, die ihn öffnet, zeigt ihn bis zum nächsten Start.",
-        "section_notices": "Benachrichtigungen",
         "notices_system": "Neue Versionen von Atmosphère, hekate und Firmware",
         "notices_summary": "Die Spielzeit der Woche",
-        "notices_reminders": "Erinnerungen: Sicherungen, zweites System der Konsole, Spielsperre",
-        "section_logs": "Protokolle"
+        "notices_reminders": "Erinnerungen: Sicherungen, zweites System der Konsole, Spielsperre"
     },
     "backup": {
         "saved": "Einstellungen gesichert: {}",
@@ -2297,15 +2289,15 @@
             "what": "Nach mehreren Ablehnungen in Folge fragt ein geschütztes Homebrew eine Weile nicht mehr nach der Geheimzahl, damit sie nicht durch Probieren gefunden wird.",
             "practice": "Das Schließen des Eingabebildschirms zählt als Ablehnung. Die Benachrichtigungen sagen, welches Homebrew pausiert, und mit der Geheimzahl lässt sich die Pause aufheben."
         },
-        "reports": {
-            "what": "Gilt für die Diagnoseberichte, die Absturzdateien, die Sitzungsprotokolle und die Links der online gesendeten Berichte in {}, jeweils für sich, beim Start und wenn sich eine Grenze ändert. Der neueste bleibt immer erhalten."
-        },
         "settings_backup": {
             "what": "Speichert die Einschränkungskategorie, die nutzerdefinierten Einstellungen, den VR-Modus und die täglichen Spielzeitlimits auf der SD-Karte; die Geheimzahl wird nicht gespeichert. Ordner: {}"
         },
         "start_child": {
             "what": "PlayGuard öffnet den Bildschirm des Kindes: die heute verbleibende Zeit und nichts, was sich ändern lässt.",
             "practice": "A öffnet die Bildschirme der Eltern, sobald die Geheimzahl eingegeben ist. Die Prüfungen beim Start warten so lange."
+        },
+        "tabs": {
+            "what": "Heute und Einstellungen bleiben immer sichtbar. Ein ausgeblendeter Tab behält seine Einstellungen, und eine Benachrichtigung, die ihn öffnet, zeigt ihn bis zum nächsten Start."
         },
         "time_up": {
             "what": "Was die Konsole tut, sobald das Tageslimit oder die Schlafenszeit erreicht ist.",

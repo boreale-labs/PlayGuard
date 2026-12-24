@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 2a2b5242466d -->
+<!-- translated from docs/troubleshooting.md, sha256 6cc3d0134ef8 -->
 # Risoluzione dei problemi
 
 Riprendere il controllo di una console bloccata, i problemi comuni, segnalare un bug, e la modalità sviluppatore. Torna al [README](../../README.md).
@@ -133,7 +133,7 @@ Tutto è in `sd:/config/playguard/logs/`, testo semplice che un computer apre:
   I file di crash intercettati mentre PlayGuard è in esecuzione terminano con le ultime 80 righe registrate prima del crash.
 - `reports/`, `uploads/`, `play_timer/` — i rapporti salvati, i link dei rapporti inviati online, la registrazione del tempo di gioco.
 
-*Preferenze › Registri* stabilisce quanti rapporti, file di crash, registri di sessione e link vengono conservati (ogni cartella per conto suo; il più recente resta sempre).
+*Informazioni › Aiuto e diagnostica › Registri e rapporti* stabilisce quanti rapporti, file di crash, registri di sessione e link vengono conservati (ogni cartella per conto suo; il più recente resta sempre).
 
 ## Modalità sviluppatore (esaminare un nuovo firmware)
 

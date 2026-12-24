@@ -1,4 +1,4 @@
-<!-- translated from docs/themes.md, sha256 4edafcb782f8 -->
+<!-- translated from docs/themes.md, sha256 6c1510587cce -->
 # Thèmes et palettes
 
 PlayGuard dessine chaque écran selon deux choix des *Préférences* :
@@ -54,7 +54,7 @@ de veille. Les saisons sont celles de l'hémisphère nord ; le
    `config/playguard/themes/` (créez le dossier s'il n'existe pas). Dans le
    simulateur sur ordinateur, le dossier est `playguard_data/themes/`, à côté
    des données que PlayGuard y garde.
-3. *Préférences › Palette* l'affiche sous son `name`, après les palettes
+3. *Préférences › Apparence › Palette* l'affiche sous son `name`, après les palettes
    fournies avec PlayGuard. Choisissez-le : chaque écran le prend tout de
    suite.
 
@@ -262,7 +262,7 @@ feuilles en automne, des braises à Halloween, des confettis au Nouvel An, des
 cœurs à la Saint-Valentin, des étincelles dorées au Nouvel An lunaire
 (`particles = none` dans un fichier qui en hérite les retire). **Les
 particules ne bougent que si l'interface peut bouger** : avec *Préférences ›
-Effets visuels* sur *Mouvements réduits*, ou sur *Automatique* avec la console
+Apparence › Effets visuels* sur *Mouvements réduits*, ou sur *Automatique* avec la console
 en main, il n'y en a aucune, seulement la palette. Après une minute sans
 bouton pressé, elles s'estompent et s'arrêtent, jusqu'à la pression suivante.
 
@@ -275,7 +275,7 @@ des étincelles qui flottent derrière les écrans, et une vignette pour la list
 des palettes. Pour l'installer, copiez le dossier `dusk` entier dans
 `config/playguard/themes/` (sur ordinateur, `playguard_data/themes/`), de
 sorte que le fichier soit `config/playguard/themes/dusk/theme.theme`, puis
-choisissez *Dusk* dans *Préférences › Palette*. Ses images sont dessinées par
+choisissez *Dusk* dans *Préférences › Apparence › Palette*. Ses images sont dessinées par
 [`tools/make_example_theme.py`](../../tools/make_example_theme.py), et pèsent
 environ 100 Ko en tout.
 

@@ -4,6 +4,7 @@
 #include <aurore/cadran/ui/cadran_list.hpp>
 
 #include "activity/onboarding_activity.hpp"
+#include "activity/prefs_screens.hpp"
 #include "kit_text.hpp"
 #include "ui/inline_box.hpp"
 #include "ui/play_ui.hpp"
@@ -27,10 +28,13 @@ HelpTab::HelpTab()
     });
     column->addView(first_steps);
     help_rows::add_diagnostics(column, rows, this->refresher());
+    // Logs and reports (boreale-kit's screen): what is recorded, and how much of it stays.
+    logs = std::make_unique<settings_rows::Rows>(column, settings_lines::Lines{ prefs_screens::logs_line() });
     ui::inline_box(column);   // its lines join the screen's column, so that the list dresses them
 
     std::vector<std::pair<const char*, const char*>> icons = { { "hp_first_steps", "sparkle" }, { help_rows::ID_UPLOAD, "upload" } };
     for (const auto& i : help_rows::ICONS) icons.emplace_back(i.id, i.icon);
+    for (const auto& i : logs->icons()) icons.push_back(i);
     cadran::List list(this, true);
     list.apply(icons);
 }
@@ -40,4 +44,5 @@ void HelpTab::refresh()
     // Signing out takes the account off the console: the line is there once signed in.
     klog::verbose("tab", "help: refresh");
     help_rows::refresh(rows, false);
+    logs->refresh();
 }

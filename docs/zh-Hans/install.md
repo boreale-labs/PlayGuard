@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 0aa309aae3cf -->
+<!-- translated from docs/install.md, sha256 59845afdd1f5 -->
 # 安装
 
 如何安装、更新和删除 PlayGuard，以及它会在 SD 卡上写入哪些文件。安装之后：[快速上手](getting-started.md)。返回 [README](../../README.md)。
@@ -9,7 +9,7 @@
 
 - **Homebrew App Store** / **sphaira 的 App Store**（同一个目录）— 搜索 *PlayGuard* 并安装。新版本会自动获取，但要经过审核：通常比 GitHub 晚几天。PlayGuard 知道自己是从那里安装的，会推荐通过商店更新。
 - **手动**— 从[最新版本](https://github.com/boreale-labs/PlayGuard/releases/latest)下载 `playguard.zip`，解压到 SD 卡的**根目录**。应用位于 `sd:/switch/playguard/`，它的文件位于 `sd:/config/playguard/`。
-- **sphaira › GitHub** — 发布的 zip 已包含这个条目（`/config/sphaira/github/playguard.json`）：首次安装后，在 sphaira 的 *GitHub* 中更新。用其他方式安装时（Homebrew App Store 不带这个条目），如果 SD 卡上有 sphaira，PlayGuard 会在启动时写入它，这样新版本一发布到 GitHub，sphaira 就会提供；*偏好设置 › 在 sphaira 的 GitHub 菜单中显示*（默认开启）可关闭此功能并移除该条目。
+- **sphaira › GitHub** — 发布的 zip 已包含这个条目（`/config/sphaira/github/playguard.json`）：首次安装后，在 sphaira 的 *GitHub* 中更新。用其他方式安装时（Homebrew App Store 不带这个条目），如果 SD 卡上有 sphaira，PlayGuard 会在启动时写入它，这样新版本一发布到 GitHub，sphaira 就会提供；*关于 › 在 sphaira 的 GitHub 菜单中显示*（默认开启）可关闭此功能并移除该条目。
 
 可选的**恢复 sysmodule** 可以从 PlayGuard 安装（*Boréale › 组件*），也可以从它单独的下载（`playguard-rescue.zip`）手动安装：同样把它解压到 SD 卡的根目录，然后重启主机。它位于 `atmosphere/contents/4200000000505247/`，只有在 `RESCUE` 文件要求时才会起作用——见[被锁在外面？](troubleshooting.md#被锁在外面)。
 
@@ -44,6 +44,6 @@
 - **`rescue_nonce`** — 一个随机挑战值，恢复 sysmodule 会在报告中回应它，这样 PlayGuard 能区分它写的报告和手写的报告（[sysmodule/rescue/README.md](../../sysmodule/rescue/README.md)，英文）；每次启动都会生成新的
 - **`sync.conf`** — 只有在设置过 *远程访问* 之后才有：连接自身的设置（broker 的设置，包括密码，在 `sd:/config/boreale/link.conf` 中，与其他 Boréale 自制软件共用）；两者都从不出现在报告或上传内容中
 - **`sync/`** — 只在使用 *远程访问* 时才有：已保存的配置，供可选的代理程序使用（`profiles.txt`）；它为某一个系统读取和写入的内容位于该系统的 `nand/<system>/sync/` 中（记录、游戏名称、它所做的更改、它的事件）。sysMMC 和 emuMMC 共用 `sync.conf`，但在 Home Assistant 中是两个设备
-- **`logs/`** — `reports/` 是已保存的诊断报告（从不包含 PIN 或序列号）；`crashes/` 每次崩溃一个文件（是什么让 PlayGuard 停止）；`uploads/` 每份在线发送的报告一个网络快捷方式（`.url`）；`play_timer/` 是开发者工具的游戏时间记录文件。保留多少份报告、崩溃文件和链接：*偏好设置 › 日志*（按数量、时间或大小；最新的一份始终保留）
+- **`logs/`** — `reports/` 是已保存的诊断报告（从不包含 PIN 或序列号）；`crashes/` 每次崩溃一个文件（是什么让 PlayGuard 停止）；`uploads/` 每份在线发送的报告一个网络快捷方式（`.url`）；`play_timer/` 是开发者工具的游戏时间记录文件。保留多少份报告、崩溃文件和链接：*关于 › 帮助与诊断 › 日志与报告*（按数量、时间或大小；最新的一份始终保留）
 
 更多内容见 [packaging/README.md](../../packaging/README.md)（英文）。

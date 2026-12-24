@@ -142,6 +142,7 @@
         "moved_forwarders": "转发器现在位于「{}」。",
         "moved_updates": "更新设置现在位于「{}」。",
         "moved_boreale": "远程访问、可选模块和 Boréale Homebrews 现在位于「{}」。",
+        "moved_logs": "日志与报告现在位于「{}」。",
         "moved_dismiss": "知道了，隐藏",
         "bonus_row": "其他日子…",
         "bonus_planned_row": "{}：已计划 {}（取消…）",
@@ -748,13 +749,6 @@
         "backup_keep_all": "全部",
         "backup_keep_n": "最新{}个",
         "backup_count": "SD卡上有{}个",
-        "logs_keep": "保留报告数",
-        "logs_keep_all": "全部",
-        "logs_keep_n": "最新 {} 份",
-        "logs_keep_days": "报告删除期限",
-        "logs_days_never": "从不",
-        "logs_days_n": "{} 天",
-        "logs_keep_mb": "报告占用空间",
         "start_tab": "启动时显示",
         "advanced": "显示游戏时间的高级操作",
         "section_console": "主机",
@@ -1358,13 +1352,11 @@
     "prefs": {
         "week_start": "每周的第一天",
         "start_child": "从孩子界面启动",
+        "start_child_short": "孩子界面",
         "section_tabs": "侧边栏标签页",
-        "tabs_note": "“今天”和“偏好设置”始终显示。隐藏的标签页会保留其设置；通知打开它时，会显示到下次启动为止。",
-        "section_notices": "通知",
         "notices_system": "Atmosphère、hekate 和固件的新版本",
         "notices_summary": "本周游戏时间",
-        "notices_reminders": "提醒：备份、主机的第二个系统、阻止游戏",
-        "section_logs": "日志"
+        "notices_reminders": "提醒：备份、主机的第二个系统、阻止游戏"
     },
     "backup": {
         "saved": "已备份设置：{}",
@@ -2297,15 +2289,15 @@
             "what": "连续多次被拒后，受保护的自制软件会在一段时间内不再询问 PIN，以防有人反复尝试猜出。",
             "practice": "关闭 PIN 界面也算一次被拒。通知会说明哪个自制软件已暂停，您可以用 PIN 解除暂停。"
         },
-        "reports": {
-            "what": "适用于 {} 中的诊断报告、崩溃文件、会话日志和在线发送的报告链接，各自分别计算，在启动时和更改限制时执行。最新的一份始终保留。"
-        },
         "settings_backup": {
             "what": "将限制等级、自定义设置、VR模式和每天的游戏时间限制保存到SD卡。不保存PIN。文件夹：{}"
         },
         "start_child": {
             "what": "PlayGuard 打开后先显示孩子的界面：今天剩余的时间，没有任何可更改的内容。",
             "practice": "输入 PIN 后，按 A 进入家长界面。启动时的检查会等您进入后再进行。"
+        },
+        "tabs": {
+            "what": "“今天”和“偏好设置”始终显示。隐藏的标签页会保留其设置；通知打开它时，会显示到下次启动为止。"
         },
         "time_up": {
             "what": "达到当天的限制或就寝时间后，主机会怎么做。",

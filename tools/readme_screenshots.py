@@ -115,7 +115,7 @@ def take(name, lang, tab, keys, sim=None, setup=None, clip=None):
     run = tempfile.mkdtemp(prefix="readme-shot-")
     data = os.path.join(run, "playguard_data")
     os.makedirs(data)
-    config = {"schema": 1, "language": lang, "theme": "dark", "screens_seen": 1,
+    config = {"schema": 1, "language": lang, "theme": "dark", "screens_seen": 99,
               "look_extra": {"schema": 1, "values": {"kit/appearance": "boreale"}}}
     if tab:
         config["start_tab"] = tab

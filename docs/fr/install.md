@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 0aa309aae3cf -->
+<!-- translated from docs/install.md, sha256 59845afdd1f5 -->
 # Installation
 
 Comment installer, mettre à jour et supprimer PlayGuard, et ce qu'il écrit sur la carte SD. Une fois installé : [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -9,7 +9,7 @@ Au choix :
 
 - **Homebrew App Store** / **App Store de sphaira** (même catalogue) — Cherchez *PlayGuard* et installez-le. Les nouvelles versions sont reprises automatiquement, après une vérification : souvent quelques jours après GitHub. PlayGuard sait qu'il a été installé par là et recommande de se mettre à jour par le store.
 - **Manuellement** — Téléchargez `playguard.zip` dans la [dernière version](https://github.com/boreale-labs/PlayGuard/releases/latest) et extrayez-le à la **racine** de la carte SD. L'application arrive dans `sd:/switch/playguard/`, ses fichiers dans `sd:/config/playguard/`.
-- **sphaira › GitHub** — Le zip de la version contient déjà l'entrée (`/config/sphaira/github/playguard.json`) : après une première installation, mettez à jour depuis *GitHub* dans sphaira. Installé autrement (le Homebrew App Store laisse l'entrée de côté), PlayGuard l'écrit au lancement quand sphaira est sur la carte SD : sphaira propose alors chaque version dès qu'elle est sur GitHub. *Préférences › Entrée dans le menu GitHub de sphaira* (activé par défaut) le désactive et la retire.
+- **sphaira › GitHub** — Le zip de la version contient déjà l'entrée (`/config/sphaira/github/playguard.json`) : après une première installation, mettez à jour depuis *GitHub* dans sphaira. Installé autrement (le Homebrew App Store laisse l'entrée de côté), PlayGuard l'écrit au lancement quand sphaira est sur la carte SD : sphaira propose alors chaque version dès qu'elle est sur GitHub. *À propos › Entrée dans le menu GitHub de sphaira* (activé par défaut) le désactive et la retire.
 
 Le **sysmodule de récupération** optionnel s'installe depuis PlayGuard (*Boréale › Composants*), ou à la main depuis son propre téléchargement (`playguard-rescue.zip`) : extrayez-le lui aussi à la racine de la carte SD, puis redémarrez la console. Il arrive dans `atmosphere/contents/4200000000505247/` et n'agit que quand un fichier `RESCUE` le demande — voir [Console bloquée ?](troubleshooting.md#console-bloquée-).
 
@@ -44,6 +44,6 @@ Tous dans `sd:/config/playguard/` (l'application elle-même reste dans `sd:/swit
 - **`rescue_nonce`** — Un défi aléatoire auquel le sysmodule de récupération répond dans son rapport, pour que PlayGuard distingue un rapport qu'il a écrit d'un rapport écrit à la main ([sysmodule/rescue/README.md](../../sysmodule/rescue/README.md)) ; un nouveau à chaque lancement
 - **`sync.conf`** — Seulement une fois l'*Accès à distance* configuré : les réglages propres au lien (ceux du broker, mot de passe compris, sont dans `sd:/config/boreale/link.conf`, partagé avec les autres homebrews Boréale) ; ni l'un ni l'autre n'est jamais dans un rapport ni un envoi
 - **`sync/`** — Seulement avec l'*Accès à distance* : les profils enregistrés, pour l'agent facultatif (`profiles.txt`) ; ce qu'il lit et écrit pour un système est dans le `nand/<système>/sync/` de ce système (enregistrements, noms des jeux, ce qu'il a changé, ses événements). Un sysMMC et un emuMMC partagent `sync.conf` mais sont deux appareils dans Home Assistant
-- **`logs/`** — `reports/` les rapports de diagnostic enregistrés (jamais le code PIN ni le numéro de série) ; `crashes/` un fichier par plantage (ce qui a arrêté PlayGuard) ; `uploads/` un raccourci Internet (`.url`) par rapport envoyé en ligne ; `play_timer/` les fichiers du minuteur des outils développeur. Combien de rapports, de fichiers de plantage et de liens sont gardés : *Préférences › Journaux* (par nombre, âge ou taille ; le plus récent reste toujours)
+- **`logs/`** — `reports/` les rapports de diagnostic enregistrés (jamais le code PIN ni le numéro de série) ; `crashes/` un fichier par plantage (ce qui a arrêté PlayGuard) ; `uploads/` un raccourci Internet (`.url`) par rapport envoyé en ligne ; `play_timer/` les fichiers du minuteur des outils développeur. Combien de rapports, de fichiers de plantage et de liens sont gardés : *À propos › Aide et diagnostic › Journaux et rapports* (par nombre, âge ou taille ; le plus récent reste toujours)
 
 Plus de détails dans [packaging/README.md](../../packaging/README.md) (en anglais).

@@ -158,7 +158,8 @@ void sanitize(Config& c)
     for (const char* l : LANGUAGES) language_ok |= c.look.language == l;
     if (!language_ok) c.look.language = "system";
     one_of(c.look.theme, { "system", "light", "dark" }, "dark");
-    one_of(c.look.text_size, { "auto", "normal", "large" }, "auto");
+    // Every size the picker offers (ui::TEXT_SIZES): one left out here is forgotten at the next start.
+    if (std::ranges::find(TEXT_SIZES, c.look.text_size) == std::end(TEXT_SIZES)) c.look.text_size = TEXT_SIZES[0];
     one_of(c.look.effects, { "auto", "full", "reduced" }, "full");
     one_of(c.look.rail, { "auto", "open", "icons" }, "auto");
     one_of(c.crypto, { "auto", "software", "hardware" }, "auto");

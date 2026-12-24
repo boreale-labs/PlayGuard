@@ -78,7 +78,7 @@ Eine Konsole ohne Internet: Wenn kein Server antwortet, bietet PlayGuard an, die
 | Die ganze Woche zu begrenzen | *Spielzeit › Wochenlimit ›* ([Details](features.md#wochenlimit)). |
 | Eine Schlafenszeit festzulegen, auch pro Tag | *Spielzeit › Gute-Nacht-Alarm* (Ⓨ *Pro Tag* für die Wochentage, das Wochenende oder einen einzelnen Tag). |
 | Ein Homebrew im HOME-Menü zu schützen | *Sicherheit › Forwarder ›* ([Details](features.md#forwarder)). |
-| Das Protokoll anzusehen | *Optionen › Protokoll der App öffnen* (die aufgezeichnete Stufe wird darunter festgelegt). |
+| Das Protokoll anzusehen | *Info › Hilfe & Diagnose › Protokolle und Berichte › Protokoll der App öffnen* (die aufgezeichnete Stufe wird darunter festgelegt). |
 | Eine Änderung rückgängig zu machen | **ZR** *Rückgängig* direkt danach, oder jederzeit *Verlauf › Änderungen durch PlayGuard*. |
 | Eine Kopie der Einstellungen zu behalten | *Verlauf › Einstellungen sichern* (nie die Geheimzahl). |
 | Zu wissen, was Sie braucht | Die Glocke (Ⓨ): was zu tun ist in Bernstein, was zu wissen ist mit einem „i“. |

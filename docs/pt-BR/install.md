@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 0aa309aae3cf -->
+<!-- translated from docs/install.md, sha256 59845afdd1f5 -->
 # Instalação
 
 Como instalar, atualizar e remover o PlayGuard, e o que ele grava no cartão SD. Depois de instalado: [primeiros passos](getting-started.md). Volte ao [README](../../README.md).
@@ -9,7 +9,7 @@ Escolha uma opção:
 
 - **Homebrew App Store** / **App Store do sphaira** (mesmo catálogo) — Procure *PlayGuard* e instale-o. As novas versões são baixadas automaticamente, depois de uma revisão: muitas vezes alguns dias depois do GitHub. O PlayGuard sabe que foi instalado por ali e recomenda atualizar pela loja.
 - **Manual** — Baixe o `playguard.zip` da [versão mais recente](https://github.com/boreale-labs/PlayGuard/releases/latest) e extraia-o na **raiz** do cartão SD. O app fica em `sd:/switch/playguard/`, e os arquivos dele em `sd:/config/playguard/`.
-- **sphaira › GitHub** — O zip da versão já contém a entrada (`/config/sphaira/github/playguard.json`): depois de uma primeira instalação, atualize pelo *GitHub* no sphaira. Instalado de outro jeito (a Homebrew App Store deixa a entrada de fora), o PlayGuard a grava na abertura quando o sphaira está no cartão SD, para o sphaira oferecer cada versão assim que ela está no GitHub; *Preferências › Entrada no menu GitHub do sphaira* (ativada por padrão) desativa isso e a remove.
+- **sphaira › GitHub** — O zip da versão já contém a entrada (`/config/sphaira/github/playguard.json`): depois de uma primeira instalação, atualize pelo *GitHub* no sphaira. Instalado de outro jeito (a Homebrew App Store deixa a entrada de fora), o PlayGuard a grava na abertura quando o sphaira está no cartão SD, para o sphaira oferecer cada versão assim que ela está no GitHub; *Sobre › Entrada no menu GitHub do sphaira* (ativada por padrão) desativa isso e a remove.
 
 O **sysmodule de recuperação** opcional é instalado pelo PlayGuard (*Boréale › Componentes*), ou manualmente pelo download próprio dele (`playguard-rescue.zip`): extraia-o também na raiz do cartão SD e depois reinicie o console. Ele fica em `atmosphere/contents/4200000000505247/` e só age quando um arquivo `RESCUE` pede — veja [Console bloqueado?](troubleshooting.md#console-bloqueado).
 
@@ -44,6 +44,6 @@ Todos ficam em `sd:/config/playguard/` (o app em si fica em `sd:/switch/playguar
 - **`rescue_nonce`** — Um desafio aleatório que o sysmodule de recuperação responde no relatório, para o PlayGuard distinguir um relatório escrito pelo sysmodule de um escrito à mão ([sysmodule/rescue/README.md](../../sysmodule/rescue/README.md), em inglês); um novo a cada abertura
 - **`sync.conf`** — Só depois que o *Acesso remoto* é configurado: as configurações da própria conexão (as do broker, incluindo a senha, ficam em `sd:/config/boreale/link.conf`, compartilhado com os outros homebrews Boréale); nenhum dos dois vai em um relatório nem em um envio online
 - **`sync/`** — Só com o *Acesso remoto*: os perfis salvos, para o agente opcional (`profiles.txt`); o que ele lê e grava para um sistema fica no `nand/<system>/sync/` desse sistema (registros, nomes dos jogos, o que ele alterou, os eventos dele). Um sysMMC e um emuMMC compartilham `sync.conf`, mas são dois dispositivos no Home Assistant
-- **`logs/`** — `reports/` os relatórios de diagnóstico salvos (nunca contêm o PIN nem o número de série); `crashes/` um arquivo por falha (o que fez o PlayGuard parar); `uploads/` um atalho de Internet (`.url`) por relatório enviado online; `play_timer/` os arquivos do temporizador das ferramentas de desenvolvedor. Quantos relatórios, arquivos de falha e links são mantidos: *Preferências › Registros* (por quantidade, idade ou tamanho; o mais recente sempre fica)
+- **`logs/`** — `reports/` os relatórios de diagnóstico salvos (nunca contêm o PIN nem o número de série); `crashes/` um arquivo por falha (o que fez o PlayGuard parar); `uploads/` um atalho de Internet (`.url`) por relatório enviado online; `play_timer/` os arquivos do temporizador das ferramentas de desenvolvedor. Quantos relatórios, arquivos de falha e links são mantidos: *Sobre › Ajuda e diagnóstico › Registros e relatórios* (por quantidade, idade ou tamanho; o mais recente sempre fica)
 
 Mais detalhes em [packaging/README.md](../../packaging/README.md) (em inglês).

@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 e352dafa2b92 -->
+<!-- translated from docs/getting-started.md, sha256 b8f111b42103 -->
 # Prise en main
 
 De la carte SD à une console réglée pour votre enfant, en une dizaine de minutes, puis les tâches du quotidien. Retour au [README](../../README.md).
@@ -78,7 +78,7 @@ Une console sans Internet : quand aucun serveur ne répond, PlayGuard propose de
 | Plafonner toute la semaine | *Temps de jeu › Limite de la semaine ›* ([détails](features.md#limite-de-la-semaine)). |
 | Fixer un coucher, ou un par jour | *Temps de jeu › Alarme du coucher* (Ⓨ *Par jour* pour la semaine, le week-end ou un jour). |
 | Protéger un homebrew du menu HOME | *Sécurité › Forwarders ›* ([détails](features.md#forwarders)). |
-| Consulter le journal | *Préférences › Ouvrir le journal de l'app* (le niveau enregistré se règle en dessous). |
+| Consulter le journal | *À propos › Aide et diagnostic › Journaux et rapports › Ouvrir le journal de l'app* (le niveau enregistré se règle en dessous). |
 | Annuler une modification | **ZR** *Annuler* juste après, ou *Historique › Historique des modifications* à tout moment. |
 | Garder une copie des réglages | *Historique › Sauvegarder les réglages* (jamais le code PIN). |
 | Savoir ce qui demande votre attention | La cloche (Ⓨ) : ce qu'il faut faire en orange, ce qu'il faut savoir avec un « i ». |

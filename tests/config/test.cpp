@@ -7,6 +7,7 @@
 #include "fs.hpp"
 #include "temp_dir.hpp"
 #include <csignal>
+#include <format>
 #include <fstream>
 #include <iterator>
 #include <cstdio>
@@ -60,6 +61,21 @@ static void test_first_look(const std::string& written_by_1_4_0)
     CHECK(config::loaded() == config::Loaded::Read && config::get().seen_version == "1.4.0");
     CHECK(look_extra::appearance(config::get().look) == "boreale" && config::get().look.theme_file.empty());
     CHECK(look_extra::ask(config::get().look) == Ask::UPGRADE);
+    // What the short screens of Preferences and Help show now is what 1.4.0 had: only the places moved, which Today says once.
+    CHECK(config::get().screens_seen == 1 && config::SCREENS_LAYOUT > 1);
+    auto old = nlohmann::json::parse(written_by_1_4_0);
+    old.update({ { "text_size", "large" }, { "start_tab", "activity" }, { "start_child", true }, { "week_start", 3 }, { "hidden_tabs", { "console" } }, { "intro", false },
+                 { "notices_system", false }, { "logs_keep", 5 }, { "logs_keep_days", 90 }, { "logs_keep_mb", 1 }, { "log_max_kb", 1024 }, { "log_keep_files", 5 } });
+    write_config(old.dump());
+    config::load();
+    CHECK(save_config());
+    config::load();
+    const auto& kept = config::get();
+    CHECK(kept.look.text_size == "large" && kept.start_tab == "activity" && kept.start_child && kept.week_start == 3 && !kept.intro && !kept.notices_system);
+    CHECK(kept.hidden_tabs == std::vector<std::string>({ "console" }));
+    CHECK(kept.logs_keep == 5 && kept.logs_keep_days == 90 && kept.logs_keep_mb == 1 && kept.log_max_kb == 1024 && kept.log_keep_files == 5);
+    write_config(written_by_1_4_0);
+    config::load();
     CHECK(save_config());   // saved for another reason: still asked, nothing changed
     config::load();
     CHECK(look_extra::appearance(config::get().look) == "boreale" && config::get().look.theme_file.empty());
@@ -396,6 +412,17 @@ static void test_preferences()
     CHECK(c.activity_period == 3 && !c.games_grid && c.check_grid && c.export_format == 3 && c.backup_keep == 10);
     CHECK(c.look.effects == "full" && c.look.rail == "icons");
     CHECK(c.activity_account == "0123456789ABCDEF0123456789ABCDEF" && c.activity_account_last.empty());
+    // Every text size the picker offers is still there at the next start; another one is not.
+    for (const char* size : config::TEXT_SIZES) {
+        config::get().look.text_size = size;
+        CHECK(save_config());
+        config::load();
+        CHECK(config::get().look.text_size == size);
+    }
+    CHECK(std::string(config::TEXT_SIZES[std::size(config::TEXT_SIZES) - 1]) == "largest");
+    write_config(R"({"text_size": "huge"})");
+    config::load();
+    CHECK(config::get().look.text_size == "auto");
     // The week's first day: a day is kept, anything else follows the language.
     for (int day = 0; day < 7; day++) {
         write_config("{\"week_start\": " + std::to_string(day) + "}");
@@ -566,7 +593,7 @@ static void test_preferences()
     config::load();
     config::get().screens_seen = config::SCREENS_LAYOUT;
     CHECK(save_config());
-    CHECK(paths::read_file(paths::config_file(), saved) && saved.find("\"screens_seen\": 1") != std::string::npos);
+    CHECK(paths::read_file(paths::config_file(), saved) && saved.find(std::format("\"screens_seen\": {}", config::SCREENS_LAYOUT)) != std::string::npos);
 
     // A first install against an update, over two launches: the first (no
     // config.json) starts at the current layout and its first save keeps it,

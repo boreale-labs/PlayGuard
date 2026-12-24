@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 0aa309aae3cf -->
+<!-- translated from docs/install.md, sha256 59845afdd1f5 -->
 # 설치
 
 PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드에 저장하는 파일을 설명합니다. 설치한 뒤에는 [시작하기](getting-started.md)를 보세요. 처음으로 돌아가기: [README](../../README.md).
@@ -9,7 +9,7 @@ PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드
 
 - **Homebrew App Store** / **sphaira의 App Store**(같은 카탈로그) — *PlayGuard*를 검색해 설치하세요. 새 버전은 검토를 거친 뒤 자동으로 반영되며, 보통 GitHub보다 며칠 늦습니다. PlayGuard는 그곳에서 설치되었다는 것을 알고 스토어를 통해 업데이트하도록 권장합니다.
 - **수동 설치** — [최신 버전](https://github.com/boreale-labs/PlayGuard/releases/latest)에서 `playguard.zip`을 내려받아 SD 카드의 **루트**에 압축을 푸세요. 앱은 `sd:/switch/playguard/`에, 앱의 파일은 `sd:/config/playguard/`에 들어갑니다.
-- **sphaira › GitHub** — 배포 zip에 항목(`/config/sphaira/github/playguard.json`)이 이미 들어 있습니다. 처음 설치한 뒤에는 sphaira의 *GitHub*에서 업데이트하세요. 다른 방법으로 설치했으면(Homebrew App Store는 이 항목을 빼고 설치함), sphaira가 SD 카드에 있을 때 PlayGuard가 시작할 때 항목을 써 주므로 sphaira가 새 버전이 GitHub에 올라오는 즉시 제안합니다. *환경 설정 › sphaira GitHub 메뉴에 항목 추가*(기본값 켜짐)를 끄면 항목을 더 이상 쓰지 않고 삭제합니다.
+- **sphaira › GitHub** — 배포 zip에 항목(`/config/sphaira/github/playguard.json`)이 이미 들어 있습니다. 처음 설치한 뒤에는 sphaira의 *GitHub*에서 업데이트하세요. 다른 방법으로 설치했으면(Homebrew App Store는 이 항목을 빼고 설치함), sphaira가 SD 카드에 있을 때 PlayGuard가 시작할 때 항목을 써 주므로 sphaira가 새 버전이 GitHub에 올라오는 즉시 제안합니다. *정보 › sphaira GitHub 메뉴에 항목 추가*(기본값 켜짐)를 끄면 항목을 더 이상 쓰지 않고 삭제합니다.
 
 선택 사항인 **복구 sysmodule**은 PlayGuard에서 설치하거나(*Boréale › 구성 요소*), 별도로 내려받은 파일(`playguard-rescue.zip`)로 직접 설치합니다. 직접 설치할 때는 이것도 SD 카드의 루트에 압축을 푼 뒤 본체를 다시 시작하세요. `atmosphere/contents/4200000000505247/`에 들어가며, `RESCUE` 파일이 요청할 때만 작동합니다. [본체가 잠겼나요?](troubleshooting.md#본체가-잠겼나요)를 참고하세요.
 
@@ -44,6 +44,6 @@ PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드
 - **`rescue_nonce`** — 복구 sysmodule이 보고서 안에서 답하는 무작위 확인 값입니다. 이것으로 PlayGuard는 sysmodule이 쓴 보고서와 직접 손으로 쓴 보고서를 구별합니다([sysmodule/rescue/README.md](../../sysmodule/rescue/README.md), 영어). 시작할 때마다 새로 만들어집니다
 - **`sync.conf`** — *원격 접속*을 설정한 뒤에만 생깁니다. 연결 자체의 설정입니다(브로커 설정은 비밀번호를 포함해 다른 Boréale 홈브루와 함께 쓰는 `sd:/config/boreale/link.conf`에 있습니다). 어느 것도 보고서나 업로드에는 절대 들어가지 않습니다
 - **`sync/`** — *원격 접속*을 쓸 때만 생깁니다. 선택 사항인 에이전트를 위한 저장된 프로필(`profiles.txt`)이 있으며, 에이전트가 한 시스템에 대해 읽고 쓰는 것은 그 시스템의 `nand/<system>/sync/`에 있습니다(기록, 게임 이름, 바꾼 내용, 이벤트). sysMMC와 emuMMC는 `sync.conf`를 함께 쓰지만 Home Assistant에서는 서로 다른 두 기기입니다
-- **`logs/`** — `reports/`는 저장한 진단 보고서(PIN이나 시리얼 번호는 절대 들어가지 않습니다), `crashes/`는 충돌할 때마다 남는 파일(PlayGuard가 멈춘 원인), `uploads/`는 온라인으로 보낸 보고서마다 하나씩 만드는 인터넷 바로 가기(`.url`), `play_timer/`는 개발자 도구의 플레이 타이머 파일입니다. 보고서, 충돌 파일, 링크를 몇 개 보관할지는 *환경 설정 › 로그*에서 정합니다(개수, 기간, 크기 기준. 가장 최근 것은 항상 남습니다)
+- **`logs/`** — `reports/`는 저장한 진단 보고서(PIN이나 시리얼 번호는 절대 들어가지 않습니다), `crashes/`는 충돌할 때마다 남는 파일(PlayGuard가 멈춘 원인), `uploads/`는 온라인으로 보낸 보고서마다 하나씩 만드는 인터넷 바로 가기(`.url`), `play_timer/`는 개발자 도구의 플레이 타이머 파일입니다. 보고서, 충돌 파일, 링크를 몇 개 보관할지는 *정보 › 도움말 및 진단 › 로그 및 보고서*에서 정합니다(개수, 기간, 크기 기준. 가장 최근 것은 항상 남습니다)
 
 자세한 내용은 [packaging/README.md](../../packaging/README.md)(영어)를 참고하세요.

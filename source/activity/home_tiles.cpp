@@ -7,12 +7,10 @@
 #include "action/notices.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_logic.hpp"
-#include "action/sidebar_logic.hpp"
 #include "activity/message_place.hpp"
 #include "app.hpp"
 #include "tab/clock_tab.hpp"
 #include "ui/play_ui.hpp"
-#include "util/config.hpp"
 
 using namespace aurore::literals;
 
@@ -28,11 +26,6 @@ using mosaic_home::Tone;
 using Now = std::shared_ptr<const overview::Reading>;
 
 constexpr float SIDES = 44;   // MosaicHome's
-
-bool shown(const std::string& tab)
-{
-    return !sidebar_logic::is_hidden(config::get().hidden_tabs, tab);
-}
 
 std::string tab_name(const std::string& tab)
 {
@@ -191,7 +184,7 @@ mosaic_home::MosaicHome* make(Now now)
     setup.stage = { "dashboard", tab_name("dashboard"), [now]() { return today_says(*now); },
                     [now]() { ui::open_tab(ui::tab::dashboard, today_offer(*now).row); } };
     const auto add = [&setup](const char* id, const char* icon, int position, std::function<Says()> says) {
-        if (shown(id)) setup.tiles.push_back({ id, tab_name(id), icon, std::move(says), [position]() { ui::open_tab(position); } });
+        setup.tiles.push_back({ id, tab_name(id), icon, std::move(says), [position]() { ui::open_tab(position); } });
     };
     add("activity", "activity", ui::tab::activity, []() { return state_or_to_do("activity", who_played()); });
     add("play_timer", "timer", ui::tab::play_timer, [now]() { return state_or_to_do("play_timer", today_limit(now->pt)); });
@@ -213,9 +206,9 @@ mosaic_home::MosaicHome* make(Now now)
                                                                       now->clock_inaccurate() ? "playguard/cadran/today/to_set"_i18n : "" };
                                 },
                                 []() { ClockTab::open_screen(); } });
-    if (shown("history")) setup.shortcuts.push_back(shortcut("history", "history", ui::tab::history));
-    if (shown("boreale")) setup.shortcuts.push_back(shortcut("boreale", "sparkle", ui::tab::boreale));
-    if (shown("about")) setup.shortcuts.push_back(shortcut("about", "info", ui::tab::about));
+    setup.shortcuts.push_back(shortcut("history", "history", ui::tab::history));
+    setup.shortcuts.push_back(shortcut("boreale", "sparkle", ui::tab::boreale));
+    setup.shortcuts.push_back(shortcut("about", "info", ui::tab::about));
     setup.shortcuts.push_back(mosaic_home::notices_shortcut());
     setup.status = [now]() { return status(*now); };
     auto* home = new mosaic_home::MosaicHome(std::move(setup));
