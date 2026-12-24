@@ -1,4 +1,4 @@
-<!-- translated from docs/themes.md, sha256 2596aa191150 -->
+<!-- translated from docs/themes.md, sha256 4edafcb782f8 -->
 # Thèmes et palettes
 
 PlayGuard dessine chaque écran selon deux choix des *Préférences* :
@@ -8,7 +8,10 @@ PlayGuard dessine chaque écran selon deux choix des *Préférences* :
   ou blanc froid avec le thème clair, et turquoise), puis viennent les palettes
   fournies avec PlayGuard, puis les fichiers de thème que vous ajoutez. La
   palette est aussi la dernière ligne de la liste des thèmes (**−**, ou le
-  bouton du thème dans l'en-tête).
+  bouton du thème dans l'en-tête). La palette va avec l'apparence
+  (*Préférences › Apparence*) : choisir *Boréale* ou *Mosaïque* amène
+  *Paysage*, *Horizon* son propre paysage (*Par défaut*), et une palette que
+  vous avez choisie avec une apparence revient avec elle.
 
 Les deux s'appliquent tout de suite, sur chaque écran, sans relancer
 PlayGuard. Une palette faite pour un seul thème (les contrastes élevés,

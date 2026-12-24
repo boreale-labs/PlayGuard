@@ -95,6 +95,12 @@ again: the sidebar, on the line it was chosen from. The
 extra time previewed on its line, the places beside it with L and R, B coming
 back to Today, every tab in the sheet of +, one hidden in Preferences losing
 its place, then Boréale chosen again. The
+"firstlook" one is a new install, nothing chosen and no PIN: the look asked
+first, then the first steps, then the three looks changed for one another in
+Preferences, each with its palette. The "upgrade140" one starts on the
+config.json PlayGuard 1.4.0 wrote (tests/config/): what's new, the look
+offered, Horizon taken; then the same file again, the look kept, and not
+asked at the start after. The
 "cadranlarge" one shows Today, the Play timer, Activity, Console,
 Preferences, About, Help and the child screen with Preferences › Text size ›
 Larger (as on a TV): Today on one screen, the lists' tiles and cards laid out
@@ -230,7 +236,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|firstlook|upgrade140|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -288,6 +294,8 @@ CADRANLARGE = SCENARIO == "cadranlarge"
 HIDDENTABS = SCENARIO == "hiddentabs"
 MOSAIC = SCENARIO == "mosaic"
 HORIZON = SCENARIO == "horizon"
+FIRSTLOOK = SCENARIO == "firstlook"
+UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
 BREAKS = SCENARIO == "breaks"
 HELP = SCENARIO == "help"
@@ -316,6 +324,15 @@ config_file = os.path.join(run_dir, "playguard_data", "config.json")
 # What belongs to the simulated system (a sysMMC: util/nand.hpp): its history,
 # watch.json, backups and play-data cache.
 nand_dir = os.path.join(run_dir, "playguard_data", "nand", "sysmmc")
+
+
+def with_look(config, look="boreale"):
+    """`config` with an appearance chosen, when it has none."""
+    extra = config.setdefault("look_extra", {"schema": 1, "values": {}})
+    extra.setdefault("values", {}).setdefault("kit/appearance", look)
+    return config
+
+
 games_cache = os.path.join(nand_dir, "cache", "games.bin")
 if os.path.exists(games_cache):
     os.remove(games_cache)   # Installed games: the first check is this run's
@@ -378,7 +395,7 @@ env["AURORE_SETTLE_FILE"] = SETTLE
 # And one made-up development build, not this build's version and commit
 # (app.cpp): the header's version badge, and the update offers (1.1.0 below)
 # stay the same once this build is 1.1.0 or later.
-env.setdefault("PLAYGUARD_SIM_VERSION", "1.0.0:1a2b3c4")
+env.setdefault("PLAYGUARD_SIM_VERSION", "1.5.0:1a2b3c4" if UPGRADE140 else "1.0.0:1a2b3c4")
 # The installed games are checked at start-up for the notification bell:
 # at once in every scenario but the default one and "games", which watches a
 # check go game by game (150 ms each) and waits for the start-up one first.
@@ -847,6 +864,14 @@ if MOSAIC:
 if HORIZON:
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, open(config_file, "w"))
+if FIRSTLOOK:
+    env.setdefault("PLAYGUARD_SIM_NOT_SET_UP", "1")
+    if os.path.exists(config_file):
+        os.remove(config_file)
+CONFIG_140 = os.path.join(ROOT, "tests", "config", "playguard-1.4.0.json")
+if UPGRADE140:
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    shutil.copy(CONFIG_140, config_file)
 if BREAKS:
     # The timer only warns at the limit (the pauses need it), no rules.json yet
     # and no agent on the card: the screen says so until the agent is there.
@@ -1274,11 +1299,22 @@ if MOVED:
 elif os.path.exists(config_file):
     try:
         seeded = json.load(open(config_file))
-        if isinstance(seeded, dict) and "screens_seen" not in seeded:
+        if isinstance(seeded, dict) and "screens_seen" not in seeded and not UPGRADE140:
             seeded["screens_seen"] = 1
             json.dump(seeded, open(config_file, "w"))
     except ValueError:
         pass   # a damaged file on purpose: left as it is
+# The look of a new install is Horizon, and its first start asks for one: the
+# scenarios walk through the Boréale look, chosen already, unless they say
+# another one. "firstlook" and "upgrade140" are the ones that are asked.
+if not FIRSTLOOK and not UPGRADE140:
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    try:
+        seeded = json.load(open(config_file)) if os.path.exists(config_file) else {"schema": 1, "screens_seen": 1}
+        if isinstance(seeded, dict):
+            json.dump(with_look(seeded), open(config_file, "w"))
+    except ValueError:
+        pass
 # How the app itself ended (check_exit): dbus-run-session goes at the first
 # SIGTERM without waiting for it, so a shell around the app alone writes its
 # status down. The shell outlives the SIGTERM (a trap, which the app does not
@@ -3524,6 +3560,7 @@ if HORIZON:
     shot("13_rules_saved")
     key("Escape")              # B: Today
     shot("14_back")
+    time.sleep(2)           # "Per-day limits applied." still fading on a slow machine
     key("p")                # every tab in a sheet
     shot("15_all_tabs")
     key("Down", 8)             # Preferences
@@ -3605,6 +3642,89 @@ if BEDTIME:
     time.sleep(1)              # the screen's own entrance over
     shot("02_child")           # the ring: 1 h until bedtime
     finish()
+def look_saved():
+    """The look, the palette and the answer to the look screen, as config.json has them."""
+    try:
+        saved = json.load(open(config_file, encoding="utf-8"))
+    except FileNotFoundError:   # being saved: the SD card's rename needs the old one gone first
+        return None, None, None
+    values = saved.get("look_extra", {}).get("values", {})
+    return values.get("kit/appearance"), saved.get("theme_file"), values.get("kit/look_ask")
+LANDSCAPE = "@res/themes/landscape/theme.theme"
+if FIRSTLOOK:
+    wait_until("the look asked", lambda: logged("looks offered, 'horizon' in use (a new install)"))
+    time.sleep(1)
+    shot("01_looks")           # Horizon first, with the focus
+    key("Right", 2)
+    shot("02_mosaic")
+    key("Return")              # Mosaic: every screen made again, then the first steps
+    wait_until("the first steps", lambda: logged("path step 2 of 2: first steps"))
+    time.sleep(1)
+    shot("03_first_steps")
+    if look_saved() != ("mosaique", LANDSCAPE, "done"):
+        fail(f"Mosaic and its palette were not saved: {look_saved()}")
+    key("Escape")
+    time.sleep(1)
+    shot("04_mosaic_home")
+    tap(950, 520)              # Preferences
+    def wear(name, steps, look, palette):
+        go_to("Appearance")
+        key("Return")
+        key("Up" if steps < 0 else "Down", abs(steps))
+        key("Return")
+        wait_until(f"{look} saved", lambda: look_saved()[:2] == (look, palette))
+        time.sleep(1.5)        # every screen made again
+        shot(name)
+    wear("05_boreale", -1, "boreale", LANDSCAPE)   # and still in Preferences, on Appearance
+    wear("06_horizon", 2, "horizon", "")   # its own landscape, never the palette's
+    wear("07_mosaic_again", -1, "mosaique", LANDSCAPE)
+    finish()
+if UPGRADE140:
+    wait_until("what's new", lambda: logged("path step 1 of 2: what's new"))
+    time.sleep(1)
+    shot("01_whats_new")
+    if look_saved()[0] is not None:
+        fail("the look was changed before anything was chosen")
+    key("Escape")
+    wait_until("the look asked", lambda: logged("looks offered, 'boreale' in use (an update)"))
+    time.sleep(1)
+    shot("02_looks")
+    key("Return")              # Horizon
+    wait_until("the path over", lambda: logged("path done, 2 step(s)"))
+    time.sleep(1.5)
+    shot("03_horizon")
+    if look_saved()[:2] != ("horizon", ""):
+        fail(f"Horizon was not saved: {look_saved()}")
+
+    def next_starts():
+        """The same file again, the look kept with B; then a start with nothing to ask."""
+        def start(name, keys):
+            path = os.path.join(OUT, name + ".log")
+            with open(path, "w") as run_log:
+                p = subprocess.Popen(cmd, cwd=run_dir, env=env, stdout=run_log, stderr=subprocess.STDOUT, start_new_session=True)
+                def said(text, seconds=20):
+                    end = time.time() + seconds
+                    while time.time() < end and text not in open(path, encoding="utf-8", errors="replace").read():
+                        time.sleep(0.2)
+                    return text in open(path, encoding="utf-8", errors="replace").read()
+                if not said("start-up steps over"):
+                    fail(f"{name}: the start-up did not end")
+                time.sleep(1.5)
+                for k in keys:
+                    key(k)
+                    time.sleep(1)
+                subprocess.run(IM + ["import", "-window", "root", os.path.join(OUT, name + ".png")], env=env)
+                os.killpg(p.pid, signal.SIGTERM)
+                p.wait()
+            newest = max(glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt")))
+            return open(newest, encoding="utf-8", errors="replace").read()
+        shutil.copy(CONFIG_140, config_file)
+        text = start("04_kept", ["Escape", "Escape"])
+        if "looks offered" not in text or look_saved() != (None, "", "done"):
+            fail(f"the look of 1.4.0 was not kept as it was: {look_saved()}")
+        if "looks offered" in start("05_not_asked", []):
+            fail("the look was asked twice")
+    finish(next_starts)
 if HELP:
     # The help of a setting: the "?" beside its name, ZL and a touch open it,
     # OK, B and ZL close it, and nothing is changed on the way.
@@ -4335,7 +4455,7 @@ if SERVER_MESSAGES:
                 kept = json.load(open(path, encoding="utf-8"))
                 change(kept)
                 json.dump(kept, open(path, "w", encoding="utf-8"))
-            json.dump({"schema": 1, "intro": False, **(config or {})}, open(config_file, "w"))
+            json.dump(with_look({"schema": 1, "intro": False, **(config or {})}), open(config_file, "w"))
             path = os.path.join(OUT, name + ".log")
             with open(path, "w") as run_log:
                 p = subprocess.Popen(cmd, cwd=run_dir, env=dict(env, PLAYGUARD_SIM_LANTERN=mode, **more), stdout=run_log,

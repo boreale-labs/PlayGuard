@@ -155,6 +155,12 @@ Under it, what stops play first:
 - What is fine and what is only said fold into one pill after those that need the parent (*✓ 3 checks fine*); Ⓐ on it shows them, for as long as the tab is open.
 - Under the pills, the extra time still to put back (Ⓐ puts it back) and the "time's up" alarm while it is off (Ⓐ turns it back on).
 
+### The look to start with
+
+The first start asks which look to wear: *Horizon* (chosen beforehand), *Boréale* or *Mosaic*, each with a picture of its main screen, in the theme in use. Ⓐ takes the one with the focus, then *First steps* opens; Ⓑ leaves it for later, with Horizon. The Switch's native look stays in *Preferences › Appearance*, with the three others.
+
+After an update from a version that did not ask (1.4.0 or earlier), the same screen comes once, after *What's new*: the look in use is marked, *Horizon* is marked new, and Ⓑ keeps the look and the colours as they were. When several of these screens follow one another, a line at the top shows the steps and the one you are on.
+
 ### First steps
 
 Until the PIN and the week's limits are set, a card above the cards lists the three steps (the PIN, a daily limit, the network clock), each ticked in teal once done or ringed in amber, with how many are done (*1 of 3*); Ⓐ on one does it there.
@@ -557,9 +563,11 @@ The *Homebrews* section of the *Boréale* tab lists the homebrews of the Boréal
   - **Start on**, under the sidebar: the tab PlayGuard opens on (*Today* by default; a value this version does not know falls back to *Today*).
   - **Tabs in the sidebar**: a switch for each tab but *Today* and *Preferences*, which always stay. Off, the tab leaves the sidebar at once (and the separator above it when it was the last of its group); its settings and data are kept, and the bell still counts what it holds. A tab that a notification, a shortcut on *Today* or another Boréale homebrew opens while hidden is shown until the next start or the next change of these switches; *Start on* a hidden tab opens *Today* instead. Setting: `hidden_tabs` in [config.md](config.md).
   - **Seasonal decor** (on by default): from 1 to 28 December, a garland of lights along the top, firs along the bottom, snow and a sleigh over the screens, and a greeting on 24, 25 and 26 December. Off, the screens stay plain whatever the day.
-  - **Appearance**: *Boréale* (the default) keeps PlayGuard's own look; *Native* dresses it in the system's (Switch, Windows, macOS, GNOME), where Aurore has a profile for it. Applied at once. Setting: `look_extra` in [config.md](config.md).
+  - **Appearance**: the look PlayGuard wears, applied at once. *Horizon* is the one of a new install; an update keeps the look in use. Each look comes with its colours: *Horizon* its own landscape, *Boréale* and *Mosaic* the *Landscape* palette, unless another palette was chosen with that look before: it comes back with it. Settings: `look_extra` and `theme_file` in [config.md](config.md).
+    - *Boréale* has a sidebar with every tab.
     - *Mosaic* puts the day, the week and the rules in large tiles over a landscape.
     - *Horizon* shows the whole app over a landscape, at dawn on the light theme and at night on the dark one. **L** and **R** go between three places. *Today*: the day along the shore, what was played on it and when play ends, extra time previewed before it is given. *Week*: the last seven days as bars, their limit dotted, the games of the day chosen beside them. *Rules*: each day's limit as an arc on the shore, edited there with the stick and saved with ＋. **＋** opens every tab in a sheet. On the child's screen, the light crosses the sky as the time runs out; at bedtime the house goes dark under the moon.
+    - *Native* dresses it in the system's look (Switch, Windows, macOS, GNOME), where Aurore has a profile for it.
   - **Start on the child screen**: PlayGuard opens on the child screen (*The child screen*), off by default; the parent comes in with Ⓐ and the PIN.
   - **The intro** at start-up: the loading screen (its icon with the ring turning, the bar, Cadran's dial on the right) for 0.8 seconds (on by default; Ⓐ *Skip* ends it, Ⓑ *Quit* closes PlayGuard, both named in the hints; off, PlayGuard opens as soon as it is ready).
   - **A monthly reminder to support PlayGuard** (under the seasonal decor) (on by default, never in the first month nor right after an update; *Don't show again* on the reminder or this switch turns it off for good, updates included).

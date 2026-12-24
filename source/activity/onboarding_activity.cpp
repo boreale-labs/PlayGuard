@@ -9,6 +9,7 @@
 #include "action/pairing_state.hpp"
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
+#include "action/start_path.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
@@ -29,6 +30,8 @@ bool OnboardingActivity::wanted_at_start()
 void OnboardingActivity::onContentAvailable()
 {
     klog::debug("onboarding", "OnboardingActivity: opened");
+    // Its place among the screens of a first start, when it is one of them
+    if (aurore::View* trail = start_path::trail()) headline->getParent()->addView(trail, 0);
     headline->setSingleLine(false);
     note->setSingleLine(false);
     // Not a step: the other system's controls are out of reach from here.

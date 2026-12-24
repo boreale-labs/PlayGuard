@@ -26,6 +26,7 @@
 #include "action/notice_sources.hpp"
 #include "action/pt_log_flow.hpp"
 #include "action/shared_look.hpp"
+#include "action/start_path.hpp"
 #include "action/sync_flow.hpp"
 #include "action/upload_flow.hpp"
 #include "activity/firmware_gate_activity.hpp"
@@ -206,7 +207,7 @@ void install_screen_hooks()
         TabBase::refresh_shown();
         MainActivity::refresh_home();
     };
-    h.shown_screen = []() { return MainActivity::home_on_top() ? std::string("home") : TabBase::shown_screen(); };
+    h.shown_screen = []() { return MainActivity::home_on_top() || start_path::running() ? std::string("home") : TabBase::shown_screen(); };
     h.main_screen = []() { return TabBase::main_screen(); };
     h.is_tab = [](aurore::View* v) { return dynamic_cast<TabBase*>(v) != nullptr; };
     h.tab_position = [](const std::string& screen) {

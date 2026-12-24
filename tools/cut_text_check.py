@@ -14,8 +14,8 @@ tests/cut_text/allowed.txt fails the check; a listed one that no longer
 happens is reported (the line can go). One seen on a single start of two is
 only noted.
 
-Then the main screens of the appearances that have their own (HOME_LOOKS), each on
-a start of its own.
+Then the main screens of the appearances that have their own (HOME_LOOKS), and
+the choice of a look with the first steps (CHOICE), each on a start of its own.
 
 Usage: tools/cut_text_check.py <out-dir> [language ...]
        (needs DISPLAY and xdotool: xvfb-run in CI)
@@ -35,6 +35,7 @@ APP = os.path.join(ROOT, "build-desktop", "playguard")
 ALLOWED = os.path.join(ROOT, "tests", "cut_text", "allowed.txt")
 SIZES = ("normal", "large")
 HOME_LOOKS = ("mosaique", "horizon")   # the appearances with a main screen of their own
+CHOICE = "choice"          # as after an update, nothing set up: the look asked, then the first steps
 TABS = 10                # the rail: Today … About
 TAB_WAIT_S = 1.3         # a tab drawn, then a sample (once a second)
 # The failure dialog's line in the log (ui::error), whatever the language:
@@ -155,7 +156,8 @@ def walk_shore():
 
 def run(out, lang, size, look=None):
     """The cuts of one language at one size: (lang, size, screen, text); with
-    `look`, those of that appearance's main screen alone."""
+    `look`, those of that appearance's main screen alone, or of the first
+    screens (CHOICE)."""
     base = os.path.join(out, f"{lang}-{size}" + (f"-{look}" if look else ""))
     shutil.rmtree(base, ignore_errors=True)
     data = os.path.join(base, "run", "playguard_data")
@@ -163,7 +165,7 @@ def run(out, lang, size, look=None):
     with open(os.path.join(data, "config.json"), "w") as f:
         f.write('{"schema": 1, "language": "%s", "theme": "dark", "text_size": "%s", "screens_seen": 1, "dev_mode": true, '
                 '"extra_auto_restore": false, "pin_pauses": false, "pin_ask_again": false%s}'
-                % (lang, size, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "%s"}}' % look if look else ""))
+                % (lang, size, ', "look_extra": {"schema": 1, "values": {"kit/appearance": "%s"}}' % (look or "boreale") if look != CHOICE else ""))
     cuts = os.path.join(base, "run", "cut_text.txt")   # the app's working directory
     log = os.path.join(base, "app.log")
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", TZ="UTC", PLAYGUARD_SIM_NOW="1791475200",
@@ -177,6 +179,8 @@ def run(out, lang, size, look=None):
                # still asks (the Later > Check button) finds nothing, offline.
                PLAYGUARD_SIM_NO_DAILY="1", PLAYGUARD_SIM_LATEST="offline",
                PLAYGUARD_SIM_SYS_LATEST="offline")
+    if look == CHOICE:
+        env["PLAYGUARD_SIM_NOT_SET_UP"] = "1"
     with open(log, "w") as lf:
         # Line-buffered, so "first screen ready" reaches the log at once; in
         # a D-Bus session of its own, as tools/desktop_smoke.py starts it.
@@ -199,6 +203,9 @@ def run(out, lang, size, look=None):
             time.sleep(TAB_WAIT_S)      # its pictures, then a sample
             if look == "horizon":
                 walk_shore()
+            elif look == CHOICE:
+                press("Escape")         # the look kept: the first steps
+                time.sleep(TAB_WAIT_S)
         else:
             walk_tabs(lang, size, log)
     finally:
@@ -240,7 +247,7 @@ def main():
     new = []
     for lang in langs:
         for size in SIZES:
-            cuts = [cut for look in (None, *HOME_LOOKS) for cut in confirmed(out, lang, size, look, rules)]
+            cuts = [cut for look in (None, *HOME_LOOKS, CHOICE) for cut in confirmed(out, lang, size, look, rules)]
             for cut in cuts:
                 hit = [r for r in rules if matches(r, cut)]
                 used.update(hit)

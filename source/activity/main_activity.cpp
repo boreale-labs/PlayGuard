@@ -31,6 +31,7 @@
 #include "action/server_messages_flow.hpp"
 #include "action/server_sharing_flow.hpp"
 #include "action/session_pause.hpp"
+#include "action/start_path.hpp"
 #include "action/support_flow.hpp"
 #include "action/update_flow.hpp"
 #include "activity/forwarders_activity.hpp"
@@ -38,13 +39,18 @@
 #include "activity/home_shore.hpp"
 #include "activity/home_tiles.hpp"
 #include "activity/loading_activity.hpp"
+#include "activity/look_activity.hpp"
 #include "activity/onboarding_activity.hpp"
 #include "activity/tab_screen_activity.hpp"
+#include "activity/whats_new_activity.hpp"
 #include "app.hpp"
 #include "tab/boreale_hub_tab.hpp"
 #include "tab/tab_base.hpp"
 #include "ui/play_ui.hpp"
+#include "util/appearance.hpp"
 #include "util/config.hpp"
+#include "util/look_extra.hpp"
+#include "util/look_palette.hpp"
 #include "util/perf.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "view/notice_bell.hpp"
@@ -432,6 +438,41 @@ void MainActivity::onContentAvailable()
     this->day_timer.start();
 }
 
+namespace
+{
+// The picture of the main screen in a look, for its card (tools/look_previews.py makes them).
+std::string look_picture(const std::string& look, const std::string& palette, bool dark)
+{
+    const bool plain = look == appearance::BOREALE && palette != look_palette::LANDSCAPE;
+    return "img/looks/" + look + (plain ? "_plain" : "") + (dark ? "_dark" : "_light") + ".jpg";
+}
+
+// Whether the looks are still to be offered: a new install, or settings from
+// before there were several. Not when the answer could not be kept.
+bool look_to_choose()
+{
+    if (config::loaded() == config::Loaded::Stuck || config::shared_newer()) return false;
+    return look_extra::ask(config::get().look) != look_extra::Ask::NO;
+}
+
+// A new install: the look, then the first steps. An update from a version with
+// one look: what's new, the look, and the first steps while nothing is set up.
+// Without a look to choose, "What's new" comes later (support_flow::at_start).
+void open_start_path()
+{
+    const bool look = look_to_choose(), steps = OnboardingActivity::wanted_at_start();
+    if (!look && !steps) return;
+    if (!ui::claim_start_screen("the first screens")) return;
+    std::vector<start_path::Step> path;
+    if (look) {
+        if (support_flow::take_whats_new()) path.push_back({ "what's new", "kit/notices/whats_new", []() { return new WhatsNewActivity(); } });
+        path.push_back({ "look", "kit/prefs/appearance", []() { return new LookActivity(look_picture); } });
+    }
+    if (steps) path.push_back({ "first steps", "playguard/onboarding/title", []() { return new OnboardingActivity(); } });
+    aurore::sync([path]() { start_path::run(path); });
+}
+}   // namespace
+
 // The steps run one frame after the other, the first two frames after the
 // screen is built: drawn first. A step is timed for the diagnostic report.
 void MainActivity::start_steps()
@@ -455,12 +496,10 @@ void MainActivity::start_steps()
     } });
     steps->push_back({ "Start-up: first screens", []() {
         // Firmware newer than the verified one: the firmware screen (or the
-        // remembered choice). Nothing set up yet (no PIN): the first steps,
-        // once per start, unless the firmware screen opens (one screen per
-        // start).
+        // remembered choice). Else what a new install or an update has to
+        // show, one screen after the other.
         fw_gate::on_main_screen();
-        if (OnboardingActivity::wanted_at_start() && ui::claim_start_screen("first steps"))
-            aurore::sync([]() { aurore::Application::pushActivity(new OnboardingActivity()); });
+        open_start_path();
     } });
     // Settings, history or a recovery report found damaged, a build gone back
     // from, a crash since the last start, the recovery module waiting for a restart, what
