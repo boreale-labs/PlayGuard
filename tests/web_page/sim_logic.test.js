@@ -121,6 +121,15 @@ test('the look: the URL\'s, else the one kept, else the page\'s', () => {
   assert.deepEqual(merged(newer, { look: 'horizon' }).look_extra, newer.look_extra);
 });
 
+test('a console never set up asks for its look first', () => {
+  const asked = (query) => L.startEnvironment(new Map(Object.entries(query)), known, 'en-US', 'dark').config.look_extra.values['kit/look_ask'];
+  assert.equal(asked({ not_set_up: '1' }), 'first');
+  assert.equal(asked({}), undefined);
+  assert.equal(asked({ not_set_up: '1', look: 'mosaique' }), undefined);
+  assert.equal(asked({ not_set_up: '1', tour: '1' }), undefined);
+  assert.equal(asked({ not_set_up: '1', rec: 'down' }), undefined);
+});
+
 test('what to try first: each with its text in every language, no variable unknown', () => {
   assert.ok(manifest.try.length > 0);
   for (const { id, params } of manifest.try) {

@@ -145,6 +145,10 @@
       if (p.config) setConfig(config, p, p.default);
       else if (p.type !== 'datetime' || !isOn(values.get('keep'))) env[envName(p.name)] = timeToday(p.default);
     }
+    // A console never set up asks for the look first, as a new install does;
+    // not when the URL already names one, nor before steps to replay.
+    if (isOn(values.get('not_set_up')) && !values.get('look') && !values.get('rec') && !isOn(values.get('tour')))
+      config.look_extra.values['kit/look_ask'] = 'first';
     return { env, config };
   }
 

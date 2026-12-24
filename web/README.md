@@ -45,7 +45,9 @@ flags are boreale-site's `fonts/twemoji-flags.woff2` (Twemoji's 15, CC-BY
 - **The look** (`look=`: `horizon`, `mosaique`, `boreale`) is Horizon unless
   the URL or the panel says otherwise: `params.json`'s `default`, written into
   the simulated `config.json` as PlayGuard keeps it (`look_extra`). With
-  *Keep the state*, the look chosen in PlayGuard stays.
+  *Keep the state*, the look chosen in PlayGuard stays. A console never set
+  up (`not_set_up=1`) asks for its look first, as a new install does, unless
+  the URL names one or replays steps (`rec`, `tour`).
 - **What to try first**, under the screen: `params.json`'s `try`, each a set
   of variables and the steps that open it (`rec`), with its two texts in
   `i18n/` (`try_<id>`, `try_<id>_text`): fifteen more minutes given, the
