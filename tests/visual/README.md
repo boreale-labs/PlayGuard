@@ -41,7 +41,9 @@ Adding a screen: its name in the scenario's `SCREENS`; the first run says
 *new* (nothing to compare with yet), main's next run keeps it. Keep out
 screens with a toast, a held-key scroll that can stop anywhere (one held to
 the end of a list stops on its last row: `library/`), the app version
-(`devbuild/` keeps the build list, not the install confirmation) or SD-card
+(`devbuild/` keeps the build list, not the install confirmation), a release's
+date (`upgrade140/`'s *What's new* reads it from `CHANGELOG.md`, where a release
+pull request writes it) or SD-card
 content (backups) that piles up between local runs. A name taken out of
 the list leaves the references at main's next run.
 
