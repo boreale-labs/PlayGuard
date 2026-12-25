@@ -200,7 +200,7 @@ jobs:
           touch site/.nojekyll
           echo "previews=$previews" >> "$GITHUB_OUTPUT"
           echo "main=$main" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
       # deploy-pages sometimes does not find the artifact uploaded a second
@@ -235,7 +235,7 @@ jobs:
       # starts this workflow, the site's web run does too.
       # A token of the release GitHub App limited to boreale-labs/boreale
       # (Contents: read and write, the only permission the dispatch needs).
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: boreale-token
         if: steps.gather.outputs.main != '' && vars.RELEASE_APP_CLIENT_ID != ''
         with:

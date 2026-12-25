@@ -59,7 +59,7 @@ import tempfile
 import threading
 import time
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 SITE, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
@@ -186,6 +186,20 @@ def open_page(page, query, what, base=None):
         return False
     timings[what] = round(time.time() - t0, 2)
     return True
+
+
+def saved_settings(page, seconds=10):
+    """config.json as PlayGuard keeps it. A write replaces the file in two
+    steps (boreale-kit, paths::atomic_write): for a moment it is not there,
+    or not yet at the first start, and it is read again."""
+    end = time.time() + seconds
+    while True:
+        try:
+            return json.loads(page.evaluate("Module.FS.readFile('/playguard_data/config.json', { encoding: 'utf8' })"))
+        except (PlaywrightError, ValueError):
+            if time.time() >= end:
+                raise
+        time.sleep(0.25)
 
 
 def steps(page, text):
@@ -461,7 +475,7 @@ def horizon(new_page):
     if not open_page(page, fixed, "horizon"):
         return
     shot(page, "horizon")
-    look = page.evaluate("JSON.parse(Module.FS.readFile('/playguard_data/config.json', { encoding: 'utf8' })).look_extra?.values?.['kit/appearance']")
+    look = saved_settings(page).get("look_extra", {}).get("values", {}).get("kit/appearance")
     if look != "horizon":
         fail(f"horizon: PlayGuard started in {look}")
     if page.is_visible("#panel"):
