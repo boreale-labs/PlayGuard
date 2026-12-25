@@ -49,6 +49,7 @@
       if (extra.value !== '0') extra.nextElementSibling.textContent = `+${length(Number(extra.value))}`;
     }
     plan.addEventListener('input', show);
+    plan.addEventListener('change', () => window.borealeCount?.('plan'), { once: true });   // tried, not what was set
     plan.addEventListener('submit', (e) => e.preventDefault());
     show();
   }
@@ -61,6 +62,7 @@
     document.querySelector('.tour-open').addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
+      window.borealeCount?.('watch', 'tour');
       if (!video.src) video.src = e.currentTarget.href;
       tour.showModal();
       video.play().catch(() => {});
@@ -185,6 +187,7 @@
       button.textContent = prose.dataset.copy;
       button.addEventListener('click', () => {
         navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? pre.textContent).then(() => {
+          window.borealeCount?.('copy', pre.closest('[id]')?.id);
           button.textContent = prose.dataset.copied;
           setTimeout(() => { button.textContent = prose.dataset.copy; }, 1500);
         }, () => {});
@@ -220,6 +223,11 @@
       result.textContent = text;
       result.classList.add(kind);
     });
+    // Counted once typed (umami.js): the firmware asked for, a version and nothing else.
+    field.addEventListener('change', () => {
+      const v = parse(field.value);
+      if (v.length) window.borealeCount?.('firmware', v.join('.'));
+    });
     check.hidden = false;
   }
 
@@ -247,6 +255,11 @@
       if (older) older.hidden = Boolean(known) && !releases.some((r) => r.tagName === 'DETAILS' && !r.hidden);
       result.textContent = !field.value.trim() ? '' : !known ? since.dataset.unknown
         : after ? since.dataset.many.replace('{n}', after) : since.dataset.latest;
+    });
+    // Counted once chosen (umami.js): the version, when it is one of ours.
+    field.addEventListener('change', () => {
+      const v = parse(field.value);
+      if (v.length && order(v) <= latest) window.borealeCount?.('since', v.join('.'));
     });
     since.hidden = false;
   }
@@ -309,6 +322,7 @@
         if (!words.every((w) => heading.includes(w) || text.includes(w))) continue;
         hits.push([words.reduce((n, w) => n + (heading.includes(w) ? 3 : 1), 0), e, text.indexOf(words[0])]);
       }
+      input.dataset.audienceFound = hits.length;
       hits.sort((a, b) => b[0] - a[0]);
       for (const [, e, at] of hits.slice(0, 8)) {
         const a = document.createElement('a');
