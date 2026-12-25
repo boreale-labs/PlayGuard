@@ -616,7 +616,7 @@ def locked_out_anchor(lang):
 
 def docs_search(t, lang, to_root):
     """The documentation's search box: site.js shows it, and searches docs/search.json."""
-    return (f'      <div class="doc-search" hidden><input type="search" placeholder="{t("search_short")}"'
+    return (f'      <div class="doc-search" hidden><input type="search" data-audience="search" placeholder="{t("search_short")}"'
             f' aria-label="{t("search_placeholder")}" aria-controls="doc-results" autocomplete="off"'
             f' autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"'
             f' data-index="{to_root}{boreale.folder(lang)}docs/search.json" data-none="{t("search_none")}">'

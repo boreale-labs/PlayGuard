@@ -249,7 +249,9 @@ pages; no framework, nothing to install but that.
   `SITE_NOINDEX=1` for a preview.
 - **The audience**, counted by Umami Cloud (<https://cloud.umami.is>):
   `assets/umami.js` (boreale-site's copy) is its tracker, served with the
-  site, that sends each page seen to `gateway.umami.is`, without cookie, and
+  site, that sends each page seen, and what is done on it by name
+  ([boreale-site's reference](https://github.com/boreale-labs/boreale-site/blob/main/docs/reference.md#what-a-visitor-does)),
+  to `gateway.umami.is`, without cookie, and
   only from the site's own address (`SITE_URL`'s, not a local copy); a
   preview has none. Its site in Umami (boreale-site's `UMAMI_WEBSITE`) is
   Boréale's, shared with the other projects' sites: Umami's *Hostname*
