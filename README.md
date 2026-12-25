@@ -18,7 +18,7 @@ PlayGuard writes the settings of the system's `pctl` service. The console enforc
 [![build](https://github.com/boreale-labs/PlayGuard/actions/workflows/build.yml/badge.svg)](https://github.com/boreale-labs/PlayGuard/actions/workflows/build.yml)
 [![license: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-[Download](https://github.com/boreale-labs/PlayGuard/releases/latest) · [Documentation](https://guard.boreale.dev/?utm_source=github&utm_medium=readme) · [Simulator in the browser](https://guard.boreale.dev/simulator/?utm_source=github&utm_medium=readme) · [Locked out?](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#locked-out)
+[Download](https://github.com/boreale-labs/PlayGuard/releases/latest) · [Documentation](https://guard.boreale.dev/?utm_source=github&utm_medium=readme) · [Simulator in the browser](https://guard.boreale.dev/simulator/?utm_source=github&utm_medium=readme) · [Locked out?](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#locked-out) · [GBAtemp thread](https://gbatemp.net/threads/release-playguard-1-0-0-the-switchs-built-in-parental-controls-set-offline-on-atmosphere.685294/)
 
 ## Requirements
 
