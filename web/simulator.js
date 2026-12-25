@@ -418,15 +418,20 @@ function saveData() {
 // The data folder to IndexedDB, one write at a time: two at once would each
 // write the whole folder, and on a slow machine take seconds more. `done`
 // comes once what the folder holds now is kept: after the write in flight,
-// if any, one more of its own.
-function writeData(done) {
+// if any, one more of its own. A write fails whole when a file listed is
+// gone before it is read (PlayGuard replaces its files through a .tmp, many
+// at once just after the start): where something waits for it, written again,
+// up to WRITE_TRIES times.
+const WRITE_TRIES = 20;
+function writeData(done, tries = WRITE_TRIES) {
   const FS = window.Module?.FS;
   if (!FS) { done?.(); return; }
   if (syncing) { if (done) waiting.push(done); return; }
   syncing = true;
   FS.syncfs(false, (e) => {
     syncing = false;
-    if (e) log(`keep: ${e}`, true);
+    if (e) log(`keep: ${e.message ?? e}${e.errno ? ` (errno ${e.errno})` : ''}`, true);
+    if (e && done && tries > 1) { setTimeout(() => writeData(done, tries - 1), 50); return; }
     done?.();
     if (waiting.length) {
       const next = waiting.splice(0);
