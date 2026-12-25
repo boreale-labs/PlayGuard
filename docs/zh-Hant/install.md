@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 eb8644bf88d6 -->
+<!-- translated from docs/install.md, sha256 1b5903043a97 -->
 # 安裝
 
 如何安裝、更新和移除 PlayGuard，以及它會在 SD 卡上寫入哪些檔案。安裝之後：[開始使用](getting-started.md)。返回 [README](../../README.md)。
@@ -33,7 +33,7 @@
 - **`config.json`**——偏好設定（語言、主題、NTP 伺服器、*用PIN碼保護PlayGuard*……）；每個鍵的說明見 [config.md](../config.md)（英文）。無法讀取時，它會被保留為 `config.json.bad`（前一份保留為 `.bad.1`），設定會恢復為預設值；PlayGuard 會在啟動時提示一次
 - **`profiles/`**——已儲存的遊玩時間上限設定檔
 - **`full_backups/`**——完整備份（*備份 › 完整備份*），每份一個 `.zip`，以及還原前保留的最近三個狀態（`before_restore_…`）
-- **`servers.json`**、**`lantern.json`**、**`backups.json`**、**`seen_messages.json`** — 僅在連線 *連線 › Lantern 伺服器* 後才有：伺服器的位址和名稱、此主機的存取權限、上次傳送加密備份的時間，以及（僅在你同意告知伺服器時）在伺服器沒有回應期間看過的訊息。你同意分享的內容在 **`sharing.json`** 中，在該伺服器上代表此主機的隨機編號在 `sd:/config/boreale/console_ids.json` 中。備份的金鑰在 `sd:/config/boreale/backup_key.json`，為此主機封存，並與其他 Boréale 自製軟體共用。它們絕不會出現在報告或備份中
+- **`servers.json`**、**`lantern.json`**、**`lantern-leaving.json`**、**`backups.json`**、**`seen_messages.json`** — 僅在連線 *連線 › Lantern 伺服器* 後才有：伺服器的位址和名稱、此主機的存取權限、上次傳送加密備份的時間，以及（僅在你同意告知伺服器時）在伺服器沒有回應期間看過的訊息。你同意分享的內容在 **`sharing.json`** 中，在該伺服器上代表此主機的隨機編號在 `sd:/config/boreale/console_ids.json` 中。備份的金鑰在 `sd:/config/boreale/backup_key.json`，為此主機封存，並與其他 Boréale 自製軟體共用。它們絕不會出現在報告或備份中
 - **`exports/`**——匯出的活動紀錄
 - **`nand/<system>/`**——屬於某一個系統的資料，每個系統都有自己的家長監護：`sysmmc/` 是 sysMMC 的，`emummc/` 是 emuMMC 的。裡面有：`history.json`，變更紀錄（最新的 500 筆，包括遭主機拒絕的變更；無法讀取時會保留為 `history.json.bad`、前一份保留為 `.bad.1`，而不是直接覆蓋，PlayGuard 會提示一次；由較新的 PlayGuard 寫入的檔案（退回舊版之後）會保持原樣，PlayGuard 會在通知中說明）；`state.json`，*封鎖所有遊戲*、延長時間、待重新啟用的鎖定以及韌體選擇需要記住的內容（[config.md](../config.md#state-kept-between-launches)，英文）；`forwarders.json`，PlayGuard 建立的轉發器（無法讀取時會保留為 `forwarders.json.bad`，絕不覆寫；存在但無法讀取的檔案，包括 `link.conf`、`sync.conf`、`agent.conf` 或 Homebrew 選單的設定，會保持原樣並拒絕變更，而不是以預設值取代）；`watch.json`，PlayGuard 上次看到的主機狀態，用來判斷在它之外有哪些變更（[config.md](../config.md#watchjson)，英文；刪除它沒有影響）；`backups/`，設定的備份（絕不包含PIN碼）；`cache/`，最近一次讀取的遊玩活動（所有帳號，以及每個看過的帳號），下次啟動時會立即顯示，同時重新讀取記錄。這些資料夾出現之前的版本所留下的檔案，會歸到 PlayGuard 第一次啟動的那個系統
 - **`cache/`**——遊戲圖示（`icons/`，最多 16 MB，主機語言變更時會清空），所有系統共用，這樣每次啟動時就不必重新讀取每款遊戲的名稱和圖示；Atmosphère、hekate、sys-patch 和韌體的版本說明（`sys_notes.json`，供*主機*使用）以及 PlayGuard 自己的版本說明（供*說明與關於*使用）；在開發者模式下，還有*安裝其他建置*的清單（`dev_builds.json`）

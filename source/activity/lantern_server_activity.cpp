@@ -12,6 +12,7 @@
 #include "action/pin_lock.hpp"
 #include "action/server_backup_flow.hpp"
 #include "action/server_sharing_flow.hpp"
+#include "kit_text.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "view/server_card.hpp"
@@ -42,11 +43,15 @@ std::string server_name()
     return signed_out() ? "playguard/server/signed_out"_i18n : lantern_server_flow::name_of(*mine);
 }
 
+bool in_maintenance() { return connected() && !signed_out() && lantern_server_flow::in_maintenance(); }
+
 // What stands in the way, or why connect one; "" once it offers something.
 std::string note()
 {
     if (!connected()) return "playguard/server/connect_why"_i18n;
     if (signed_out()) return "playguard/server/note_signed_out"_i18n;
+    // Under way or planned: said over what the server offers, which stays.
+    if (const std::string said = lantern_server_flow::maintenance_note(); !said.empty()) return said;
     const Answer answer = lantern_server_flow::seen().answer;
     if (answer == Answer::SILENT) return "playguard/server/note_silent"_i18n;
     if (has_messages() || has_backups() || has_sharing()) return "";
@@ -57,7 +62,7 @@ std::string note()
 std::string LanternServerActivity::summary(bool& todo)
 {
     todo = signed_out() || notices::count_of({ "server_backup" }) > 0;
-    return server_name();
+    return in_maintenance() ? kit_text::str("maintenance/now") : server_name();
 }
 
 Lines LanternServerActivity::server_lines()
@@ -75,6 +80,11 @@ Lines LanternServerActivity::server_lines()
     connect.applies = []() { return !connected(); };
     Line server     = settings_lines::value("sv_server", "server", "playguard/sync/connection"_i18n, server_name, manage);
     server.applies  = connected;
+    Line again       = settings_lines::opens("sv_again", "refresh", kit_text::str("signin/retry"), {}, [this]() {
+        klog::info("server", "Lantern server: asked again during its maintenance");
+        lantern_server_flow::try_again(this->changed());
+    });
+    again.applies    = in_maintenance;
     Line messages    = settings_lines::opens("sv_messages", "bell", "kit/messages/title"_i18n, message_links::detail, [this]() {
         klog::info("server", "Lantern server: messages asked");
         message_links::open(this->changed());
@@ -97,7 +107,7 @@ Lines LanternServerActivity::server_lines()
     });
     shared.applies   = has_sharing;
     shared.help      = "playguard/help/server_sharing";
-    return { connect, server, messages, backups, shared };
+    return { connect, server, again, messages, backups, shared };
 }
 
 void LanternServerActivity::onContentAvailable()
@@ -133,7 +143,8 @@ void LanternServerActivity::refresh()
 {
     const std::string says = note();
     const bool        out  = signed_out();
-    klog::verbose("server", "Lantern server: connected {}, signed out {}, messages {}, backups {}, sharing {}", connected(), out, has_messages(), has_backups(), has_sharing());
+    klog::verbose("server", "Lantern server: connected {}, signed out {}, maintenance {}, messages {}, backups {}, sharing {}", connected(), out,
+                  in_maintenance(), has_messages(), has_backups(), has_sharing());
     ui::set_visible(title.getView(), !connected());
     ui::set_visible(text.getView(), !says.empty());
     text->setText(says);

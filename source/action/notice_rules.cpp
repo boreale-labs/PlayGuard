@@ -32,6 +32,7 @@ notice_logic::Rules table()
         { .id = "console_lock_long", .tab = "protection", .kind = KIND_REMINDERS },
         { .id = "backup", .tab = "backups", .kind = KIND_REMINDERS },
         { .id = "server_backup", .tab = "connections", .ignorable = true },
+        { .id = "maintenance.", .tab = "connections" },
         { .id = "messages.", .tab = "connections" },
         { .id = "messages_again.", .tab = "connections" },
         { .id = "update", .tab = "about" },

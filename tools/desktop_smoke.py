@@ -174,6 +174,11 @@ answered, the settings and the agreement to say what was seen; then, from one
 start to the next, a banner, a message on the whole screen, a banner over the
 tiles, and nothing of them over the lock screen nor the child's.
 
+The "server_maintenance" scenario signs in to that server, then puts it in
+maintenance: planned, its lines stay and the server's screen says when; under
+way, nothing is told as a failure, not at a start either; then over, said by
+itself.
+
 The "game_sessions" scenario opens the sessions of the game played most from
 its screen in Activity (PLAYGUARD_SIM_JOURNAL=2: a long play log): every
 account's down to the last lines, then those of a homebrew played with no
@@ -240,7 +245,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|firstlook|upgrade140|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|firstlook|upgrade140|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -315,6 +320,7 @@ FULL_BACKUP = SCENARIO == "full_backup"
 SERVER_BACKUP = SCENARIO == "server_backup"
 SERVER_MESSAGES = SCENARIO == "server_messages"
 SERVER_SHARING = SCENARIO == "server_sharing"
+SERVER_MAINTENANCE = SCENARIO == "server_maintenance"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
@@ -1034,6 +1040,21 @@ if SERVER_SHARING:
             os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
         if os.path.exists(path):
             os.remove(path)
+if SERVER_MAINTENANCE:
+    # A Lantern server with messages, in no maintenance yet; the console's time is the host's, as the server's
+    # (kept as it starts); nothing of an earlier run.
+    env["PLAYGUARD_SIM_LANTERN"] = "messages"
+    env["PLAYGUARD_SIM_NOW"] = str(int(time.time()))
+    data_dir = os.path.join(run_dir, "playguard_data")
+    shelf_dir = os.path.join(data_dir, "sim_lantern")
+    shutil.rmtree(shelf_dir, ignore_errors=True)
+    for path in [os.path.join(data_dir, "sd", "config", "boreale", "messages.json")] + [
+            os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
+        if os.path.exists(path):
+            os.remove(path)
+    os.makedirs(data_dir, exist_ok=True)
+    with open(config_file, "w") as f:
+        json.dump(with_look({"schema": 1, "look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}), f)
 if GAME_NAMES:
     # sphaira's two forwarders among the games; no name chosen yet.
     env["PLAYGUARD_SIM_HOMEBREW"] = "2"
@@ -4660,6 +4681,9 @@ if SERVER_MESSAGES:
     key("Up", 7)
     time.sleep(1)
     shot("08_older")
+    key("Down", 6)             # one with three buttons, two of which PlayGuard has no screen for
+    time.sleep(1)
+    shot("08b_buttons")
     key("p")
     time.sleep(1.5)
     shot("09_settings")
@@ -4698,7 +4722,7 @@ if SERVER_MESSAGES:
                 kept = json.load(open(path, encoding="utf-8"))
                 change(kept)
                 json.dump(kept, open(path, "w", encoding="utf-8"))
-            json.dump(with_look({"schema": 1, "intro": False, **(config or {})}), open(config_file, "w"))
+            json.dump(with_look({"schema": 1, "intro": False, "screens_seen": 99, **(config or {})}), open(config_file, "w"))
             path = os.path.join(OUT, name + ".log")
             with open(path, "w") as run_log:
                 p = subprocess.Popen(cmd, cwd=run_dir, env=dict(env, PLAYGUARD_SIM_LANTERN=mode, **more), stdout=run_log,
@@ -4846,6 +4870,83 @@ if SERVER_SHARING:
     if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
         fail("the server that does not answer is still in servers.json")
     finish()
+if SERVER_MAINTENANCE:
+    time.sleep(3)
+    flag = os.path.join(shelf_dir, "maintenance")
+    def put_in(what):
+        with open(flag, "w") as f:
+            f.write(what)
+    key("p")                   # Horizon's sections in a sheet: Connections
+    key("Down", steps("play_timer", "connections"))
+    key("Return")
+    time.sleep(1)
+    go_to("Lantern server")
+    key("Return")              # its screen, on Connect a server
+    pause(KEY_BEFORE)
+    key("Return")
+    key("Return")              # Find on this network
+    time.sleep(1.5)
+    key("Return")
+    wait_log("the sign-in", "signed in, uid kept", 15)
+    time.sleep(3)
+    key("Right")               # what it asks to know: no, thanks
+    key("Down")
+    key("Return")
+    time.sleep(2)
+    go_to("Messages")
+    shot("01_no_maintenance")
+    put_in("planned")
+    key("Return")              # the conversation is a call to the server: it learns of it
+    time.sleep(3)
+    key("Escape")
+    time.sleep(4)
+    shot("02_planned")
+    put_in("now")
+    go_to("Messages")
+    key("Return")              # sooner than it said: the next call learns of it
+    time.sleep(3)
+    shot("03_messages_wait")
+    key("Escape")
+    wait_log("the start of the maintenance", "maintenance: what needs the server waits", 15)
+    time.sleep(2)
+    shot("04_under_way")
+    go_to("Try again", direction="Up")
+    key("Return")
+    time.sleep(3)
+    shot("05_still")
+    key("Escape")
+    time.sleep(4)
+    shot("06_connections")
+    go_to("Lantern server")
+    key("Return")
+    time.sleep(1)
+    os.remove(flag)
+    wait_log("the end of the maintenance", "maintenance: over, what waited goes on", 60)
+    time.sleep(1)
+    shot("07_over")
+    put_in("now")              # and a start in the middle of one
+
+    def next_start():
+        path = os.path.join(OUT, "20_start.log")
+        earlier = journal_text()
+        def journal_now():     # this start's, once it has one
+            text = journal_text()
+            return "" if text == earlier else text
+        with open(path, "w") as run_log:
+            p = subprocess.Popen(cmd, cwd=run_dir, env=env, stdout=run_log, stderr=subprocess.STDOUT, start_new_session=True)
+            end = time.time() + 80   # told at the main screen's first minute at the latest
+            while time.time() < end and "maintenance: what needs the server waits" not in journal_now():
+                time.sleep(0.5)
+            time.sleep(3)
+            subprocess.run(IM + ["import", "-window", "root", os.path.join(OUT, "20_start.png")], env=env)
+            os.killpg(p.pid, signal.SIGTERM)
+            p.wait()
+        said = journal_now()
+        if "maintenance: what needs the server waits" not in said:
+            fail("a start during a maintenance did not tell of it")
+        if "no answer" in said or "signed out" in said:
+            fail("a maintenance was taken for a failure at the start")
+    finish(next_start)
 if ACTIVITY_HISTORY:
     # Activity › This year and Whole history, from the made-up archive and the spreadsheet
     # imported (old-console.csv): the periods, the total with "including … imported", and a

@@ -587,7 +587,7 @@ jobs:
           - shard: hbmenu
             scenarios: hbmenu outside moved full_backup
           - shard: homebrew
-            scenarios: homebrew library rescue cadranunlocked game_covers server_backup server_messages server_sharing
+            scenarios: homebrew library rescue cadranunlocked game_covers server_backup server_messages server_sharing server_maintenance
           - shard: developer
             scenarios: devbuild forwarders game_names atlas_covers
           - shard: system

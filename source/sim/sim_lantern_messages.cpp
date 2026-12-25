@@ -108,7 +108,11 @@ json all(const json& kept)
                                { { "kind", "open_screen" }, { "screen", "requests" } },
                                { { "kind", "open_screen" }, { "screen", "updates" } } });
     json brief = written("m_48", "info", "brief", 9 * HOUR, json::array({ paragraph({ run("The photos of the last evening are on the shelf.") }) }));
-    json quiet = written("m_46", "quiet", "list", 3 * DAY, json::array({ paragraph({ run("The page of the shelf has a new address book.") }) }));
+    // The answer to a game request, as lantern-bridge writes it: the game without its name.
+    json quiet = written("m_46", "quiet", "list", 3 * DAY, { heading("Island Builders: added"), paragraph({ run("The game you asked for is in the library.") }) },
+                         json::array({ { { "kind", "open_title" }, { "platform", "switch" }, { "title_id", GAME } } }));
+    quiet.erase("announcement");
+    quiet["subject"] = { { "kind", "title" }, { "platform", "switch" }, { "title_id", GAME } };
     json reply = { { "id", "m_45" }, { "from", "server" }, { "level", "info" }, { "author", "Camille" }, { "created", stamp(-4 * DAY) },
                    { "body", "Your backup went through, all is well." } };
     json mine = { { "id", "m_44" }, { "from", "account" }, { "device", "PlayGuard" }, { "created", stamp(-4 * DAY - HOUR) },
