@@ -19,6 +19,8 @@
 #include "action/fw_gate.hpp"
 #include "action/game_notice.hpp"
 #include "action/hbmenu_lock.hpp"
+#include "action/lantern_server_flow.hpp"
+#include "action/maintenance_flow.hpp"
 #include "action/message_links.hpp"
 #include "action/nintendo_dns.hpp"
 #include "action/notice_sources.hpp"
@@ -39,6 +41,7 @@
 #include "activity/cadran_child_activity.hpp"
 #include "activity/home_shore.hpp"
 #include "activity/home_tiles.hpp"
+#include "activity/lantern_server_activity.hpp"
 #include "activity/loading_activity.hpp"
 #include "activity/look_activity.hpp"
 #include "activity/moved_activity.hpp"
@@ -401,6 +404,7 @@ void MainActivity::onContentAvailable()
     this->notice_timer.setCallback([this]() {
         if (!app::in_focus() || !ui::on_top(this)) return;
         notice_sources::sweep_if_stale();
+        maintenance_flow::tick();
         server_messages_flow::tick();
         server_sharing_flow::tick();
     });
@@ -548,6 +552,8 @@ void MainActivity::start_steps()
     // What the bell shows, read now and every minute after that: Today reads
     // the same every 5 s while it is shown.
     steps->push_back({ "Start-up: bell", []() { notice_sources::sweep(); } });
+    // Before what asks the server for anything: a maintenance it is in is said once, calmly.
+    steps->push_back({ "Start-up: server maintenance", []() { lantern_server_flow::watch_maintenance([]() { aurore::Application::pushActivity(new LanternServerActivity()); }); } });
     // What the server asks of this console, in its turn as "What's new".
     steps->push_back({ "Start-up: server sharing", [this]() { server_sharing_flow::start(this); } });
     // Last, so that a message comes over no screen of the ones above.
@@ -672,6 +678,7 @@ void MainActivity::onResume()
     // Once the focus is back here, and what came over it gone.
     aurore::sync([alive = std::weak_ptr<bool>(this->alive)]() {
         if (alive.expired()) return;
+        maintenance_flow::tick();
         server_messages_flow::tick();
         server_sharing_flow::tick();
     });

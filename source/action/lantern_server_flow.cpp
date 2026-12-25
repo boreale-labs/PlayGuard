@@ -11,6 +11,8 @@
 #include "action/app_backup_flow.hpp"
 #include "action/lantern_find_flow.hpp"
 #include "action/lantern_sign_in_flow.hpp"
+#include "action/maintenance_flow.hpp"
+#include "action/notices.hpp"
 #include "action/server_messages_flow.hpp"
 #include "action/server_sharing_flow.hpp"
 #include "lantern_kit/backup_offer.hpp"
@@ -34,6 +36,16 @@ constexpr auto RETRY = std::chrono::minutes(1);
 Seen     s_seen;
 unsigned s_turn = 0;   // an answer asked for before a change is dropped
 std::chrono::steady_clock::time_point s_asked_at;
+
+const char* name(Answer a)   // for the journal
+{
+    switch (a) {
+        case Answer::READ:        return "read";
+        case Answer::SIGNED_OUT:  return "signed out";
+        case Answer::MAINTENANCE: return "in maintenance";
+        default:                  return "no answer";
+    }
+}
 
 bool save(const std::vector<Server>& servers)
 {
@@ -138,13 +150,62 @@ void forget_seen()
     s_turn++;
 }
 
+void watch_maintenance(std::function<void()> see)
+{
+    maintenance_flow::App app;
+    app.servers = []() {
+        const std::optional<Server> server = current();
+        return server && !server->uid.empty() ? std::vector<Server>{ *server } : std::vector<Server>{};
+    };
+    app.see_label = notices::open_label("playguard/server/title"_i18n);
+    app.see       = [see = std::move(see)](const Server&) { see(); };
+    maintenance_flow::start(std::move(app));
+}
+
+bool in_maintenance()
+{
+    const std::optional<Server> server = current();
+    return server && maintenance_flow::closed(*server);
+}
+
+std::string maintenance_note()
+{
+    const std::optional<Server> server = current();
+    return server ? maintenance_flow::sentence_and_words(*server) : "";
+}
+
+void try_again(std::function<void()> changed)
+{
+    if (const std::optional<Server> server = current())
+        maintenance_flow::check(*server, [changed = std::move(changed)](bool over) {
+            klog::info("lantern", "server asked again: {}", over ? "back" : "still in maintenance");
+            if (changed) changed();
+        });
+}
+
+// A screen's own call to the server (its messages, its backups) may have learned of a
+// maintenance: told now, not at the main screen's next minute.
+static void tell_maintenance()
+{
+    static std::string s_told;
+    std::string        note = maintenance_note();
+    if (note == s_told) return;
+    klog::debug("lantern", "maintenance: {}", note.empty() ? "none any more" : "said since the last look");
+    s_told = std::move(note);
+    maintenance_flow::tick();
+}
+
 void look(std::function<void()> changed)
 {
+    tell_maintenance();
     const auto now = std::chrono::steady_clock::now();
     if (s_seen.answer == Answer::ASKING || s_seen.answer == Answer::READ || s_seen.answer == Answer::SIGNED_OUT) return;
     if (s_seen.answer == Answer::SILENT && now - s_asked_at < RETRY) return;
     const std::optional<Server> server = current();
     if (!server || server->uid.empty()) return;
+    // maintenance_flow asks when the server said to; this one waits for it.
+    if (s_seen.answer == Answer::MAINTENANCE && maintenance_flow::closed(*server))
+        return klog::verbose("lantern", "server in maintenance: what it offers is asked afterwards");
     // What there is to stop stays named meanwhile.
     s_seen     = { Answer::ASKING, app_backup::Offer::NONE, s_seen.sharing };
     s_asked_at = now;
@@ -157,15 +218,17 @@ void look(std::function<void()> changed)
                 got.offer  = lantern_kit::offer_of(*to.client);
             }
             else if (to.status != lantern_kit::Status::Failed) got.answer = Answer::SIGNED_OUT;
+            else if (to.closed) got.answer = Answer::MAINTENANCE;
         } else klog::warn("lantern", "no connection to a server: {}", world.problem);
         if (got.answer != Answer::SIGNED_OUT) got.sharing = server_sharing_flow::offer(server);
         klog::info("lantern", "server: {}, app backups {}, sharing {}",
-                   got.answer == Answer::READ ? "read" : got.answer == Answer::SILENT ? "no answer" : "signed out", app_backup::name(got.offer),
+                   name(got.answer), app_backup::name(got.offer),
                    sharing::name(got.sharing));
         if (ui::quitting()) return;
         aurore::sync([got, turn, changed]() {
             if (turn != s_turn) return;
             s_seen = got;
+            maintenance_flow::tick();   // what the answer said of one is told now
             if (changed) changed();
         });
     });

@@ -35,6 +35,7 @@ enum class Answer
     NOT_ASKED,
     ASKING,
     SILENT,       // no answer
+    MAINTENANCE,  // it says it is in one, or said that it would be: nothing is wrong
     SIGNED_OUT,   // it no longer takes this console's access
     READ,         // `offer` says what it has
 };
@@ -48,9 +49,19 @@ struct Seen
 };
 // The last answer (UI thread).
 const Seen& seen();
-// Asks the server when it was not, or when it did not answer a minute ago;
-// `changed` once it did.
+// Asks the server when it was not, when it did not answer a minute ago, or once
+// its maintenance is over; `changed` once it did.
 void look(std::function<void()> changed);
 void forget_seen();   // it is asked again at the next look()
+
+// The main screen's start-up step: its maintenance told on the bell from now on
+// (maintenance_flow). `see`: the server's screen, which the bell's entry opens.
+void watch_maintenance(std::function<void()> see);
+// What is known of one: under way, else planned ahead, in a sentence with the
+// operator's words; "" without one.
+bool        in_maintenance();
+std::string maintenance_note();
+// "Try again": the server is asked now; `changed` once it answered.
+void        try_again(std::function<void()> changed);
 
 }   // namespace lantern_server_flow

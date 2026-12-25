@@ -37,7 +37,7 @@ static void test_tabs()
     for (const char* id : { "pin_missing", "pin_weak", "pin_lock_off", "hbmenu_route", "forwarder_gone", "gate_remake", "gate_paused",
                             "forwarder_loader", "console_lock_long" })
         CHECK(rules.tab_of(id) == "protection");
-    for (const char* id : { "ha_integration", "agent_gone", "component_rescue" }) CHECK(rules.tab_of(id) == "connections");
+    for (const char* id : { "ha_integration", "agent_gone", "component_rescue", "maintenance.a1", "messages.a1" }) CHECK(rules.tab_of(id) == "connections");
     CHECK(rules.tab_of("unlocked") == "" && rules.tab_of("new") == "");
     for (const char* id : { "alarm_off", "not_counting", "clock", "clock_off", "over_limit" })
         CHECK(rules.tab_of(id) == "play_timer");

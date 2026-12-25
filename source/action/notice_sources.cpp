@@ -16,6 +16,7 @@
 #include "action/component_flow.hpp"
 #include "action/console_actions.hpp"
 #include "action/game_rename.hpp"
+#include "action/maintenance_flow.hpp"
 #include "action/nintendo_dns.hpp"
 #include "action/notice_rules.hpp"
 #include "action/notices.hpp"
@@ -321,6 +322,7 @@ void start()
     setup.refresh = []() {
         sweep();
         sys_update_flow::refresh_entries();
+        maintenance_flow::say_again();
     };
     notices::start(std::move(setup));
 }

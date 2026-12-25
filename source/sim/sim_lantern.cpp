@@ -8,6 +8,7 @@
 #include <ctime>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -56,6 +57,24 @@ std::string mode()
     return m ? m : "";
 #endif
 }
+// Its maintenance, while <data folder>/sim_lantern/maintenance is there: "planned" begins ten minutes
+// after the file was written, anything else as it was; an hour and a half long.
+struct Maintenance
+{
+    bool        active = false;
+    std::time_t start = 0;
+};
+std::optional<Maintenance> maintenance()
+{
+    const std::string path = paths::data_dir() + "/sim_lantern/maintenance";
+    std::string       what;
+    struct stat       st{};
+    if (stat(path.c_str(), &st) != 0 || !paths::read_file(path, what)) return std::nullopt;
+    const std::time_t start = st.st_mtime + (what.starts_with("planned") ? 600 : 0);
+    return Maintenance{ std::time(nullptr) >= start, start };
+}
+constexpr int RETRY = 5;   // seconds
+
 bool with_messages(const std::string& m) { return m.starts_with("messages"); }
 bool with_sharing(const std::string& m) { return m == "messages-sharing"; }
 
@@ -67,6 +86,15 @@ std::string stamp(std::time_t t)
     std::tm tm{};
     if (gmtime_r(&t, &tm)) std::strftime(text, sizeof text, "%Y-%m-%dT%H:%M:%SZ", &tm);
     return text;
+}
+
+// Why and until when is for its accounts (the specification, L-4.4-6).
+nlohmann::json told(const Maintenance& m, bool signed_in)
+{
+    nlohmann::json out = { { "active", m.active } };
+    if (m.active) out["retry"] = RETRY;
+    if (signed_in) out.update({ { "start", stamp(m.start) }, { "end", stamp(m.start + 90 * 60) }, { "text", "A new disk goes in. Nothing of yours moves." } });
+    return out;
 }
 
 // One kept: <id>.<key id>, the encrypted bytes.
@@ -125,7 +153,15 @@ class Shelf final : public lantern::Transport
         const bool            signed_in = !token.empty(), right = signed_in && !token.ends_with(BEFORE), may = right && m != "off";
         const auto            has = [&](const char* s) { return path.find(s) != std::string::npos; };
         if (signed_in && withdrawn(access)) return refuse(h, 401, "unauthorized");
-        if (has("/.well-known/lantern")) return answer(h, 200, handshake(signed_in, right, m).dump());
+        const auto closed = maintenance();
+        if (has("/.well-known/lantern")) {
+            nlohmann::json doc = handshake(signed_in, right, m);
+            if (closed && (closed->active || signed_in)) doc["maintenance"] = told(*closed, signed_in);
+            return answer(h, 200, doc.dump());
+        }
+        if (closed && closed->active)
+            return answer(h, 503, nlohmann::json{ { "schema", 1 }, { "type", "about:blank" }, { "title", "In maintenance" }, { "status", 503 },
+                                                  { "code", "maintenance" }, { "maintenance", told(*closed, signed_in) } }.dump(), "application/problem+json", RETRY);
         if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
         if (has("/v1/account/devices/current") && r.method == lantern::Method::delete_) return sign_out(h, access);
@@ -294,10 +330,11 @@ class Shelf final : public lantern::Transport
                       "application/problem+json");
     }
 
-    static lantern::Result<void> answer(lantern::ResponseHandler& h, int status, const std::string& body, const char* type = JSON)
+    static lantern::Result<void> answer(lantern::ResponseHandler& h, int status, const std::string& body, const char* type = JSON, int retry = 0)
     {
         if (!h.on_status((std::uint16_t)status) || !h.on_header("Content-Type", type) || !h.on_header("Content-Length", std::to_string(body.size())))
             return {};
+        if (retry && !h.on_header("Retry-After", std::to_string(retry))) return {};
         if (!body.empty()) (void)h.on_body(std::as_bytes(std::span(body)));
         return {};
     }

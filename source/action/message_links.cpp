@@ -24,6 +24,7 @@
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "util/message_settings.hpp"
+#include "util/title_id.h"
 
 using namespace aurore::literals;
 using lantern_kit::Server;
@@ -72,6 +73,19 @@ void after_pin(const std::function<void()>& then)
     ui::refuse(pin_lock::refusal_text());
 }
 
+// The game a message speaks of, as this app names it. One never played here that the server
+// left without a name stays unnamed: its id would say nothing to anybody.
+std::string name_of(const Server&, const std::string& about)
+{
+    u64 id = 0;
+    if (about.size() != TITLE_ID_TEXT_LEN || !title_id_parse(about.c_str(), &id)) return about;
+    const auto stats = play_data::latest();
+    for (u32 i = 0; stats && i < stats->count; i++)
+        if (stats->games[i].app_id == id) return play_data::game_name(stats->games[i]);
+    klog::debug("messages", "one speaks of a game never played here");
+    return "";
+}
+
 // Not over a screen of the parental controls: the PIN, the limits, what games
 // are allowed. Nor while the console shows something else.
 bool may_show()
@@ -112,6 +126,7 @@ void start()
         const std::optional<Server> server = lantern_server_flow::current();
         return server ? std::vector<Server>{ *server } : std::vector<Server>{};
     };
+    app.name_of        = name_of;
     app.can            = can;
     app.press          = press;
     app.guard          = after_pin;
