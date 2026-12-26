@@ -38,7 +38,8 @@
         "custom": "Personalizado…",
         "quit": "Salir",
         "applied": "Guardado.",
-        "read_only_note": "Modo de solo lectura: por ahora no se puede cambiar nada desde esta aplicación."
+        "read_only_note": "Modo de solo lectura: por ahora no se puede cambiar nada desde esta aplicación.",
+        "switch2_note": "Nintendo Switch 2: PlayGuard aquí solo lee. Nunca se ha probado en esta consola y no cambia nada."
     },
     "days_short": {
         "0": "Dom",
@@ -166,7 +167,8 @@
         "ok": "Comprobado",
         "untested": "Más reciente que la versión comprobada ({})",
         "too_old": "El temporizador requiere 21.0.0+",
-        "not_ams": "Atmosphère no detectado"
+        "not_ams": "Atmosphère no detectado",
+        "switch2": "Switch 2: solo lectura, sin probar"
     },
     "play_timer": {
         "needs_agent": "Instalar el agente",

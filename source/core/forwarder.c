@@ -76,8 +76,11 @@ Result forwarder_list(ForwarderRecord *out, u32 max, u32 *count)
             u64 size = 0;
             if (cd && nacp_read_control(f->id, cd, false, &size)) {
                 nacp_name(&cd->nacp, sizeof(cd->nacp), title_index, f->name, sizeof(f->name));
-                const NacpLanguageEntry *e = &cd->nacp.lang[title_index < 16 ? title_index : 0];
-                nacp_copy_utf8(f->author, sizeof(f->author), e->author[0] ? e->author : cd->nacp.lang[0].author);
+                // The language entries open the NACP: by offset, libounce (Switch 2)
+                // naming the field otherwise than libnx.
+                const NacpLanguageEntry *lang = (const NacpLanguageEntry *)&cd->nacp;
+                const NacpLanguageEntry *e = &lang[title_index < 16 ? title_index : 0];
+                nacp_copy_utf8(f->author, sizeof(f->author), e->author[0] ? e->author : lang[0].author);
                 nacp_copy_utf8(f->version, sizeof(f->version), cd->nacp.display_version);
                 CORE_LOG_V(LOGM, "list: %016llx \"%s\" %s", LLU(f->id), f->name, f->version);
             } else {
