@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 2713cd999103 -->
+<!-- translated from docs/features.md, sha256 02a315d21705 -->
 # Recursos
 
 O que cada aba faz, como o PlayGuard grava as configurações com segurança e o que o console conta como tempo de jogo. Novo no PlayGuard? Comece pelos [primeiros passos](getting-started.md). Volte ao [README](../../README.md).

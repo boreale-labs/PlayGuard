@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 2713cd999103 -->
+<!-- translated from docs/features.md, sha256 02a315d21705 -->
 # Funciones
 
 Qué hace cada pestaña, cómo escribe PlayGuard sin riesgos y qué cuenta la consola como tiempo de juego. ¿Es nuevo en PlayGuard? Empieza por [primeros pasos](getting-started.md). Volver al [README](../../README.md).

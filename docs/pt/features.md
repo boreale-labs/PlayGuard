@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 2713cd999103 -->
+<!-- translated from docs/features.md, sha256 02a315d21705 -->
 # Funcionalidades
 
 O que faz cada separador, como o PlayGuard escreve em segurança e o que a consola conta como tempo de jogo. Novo no PlayGuard? Comece por [como começar](getting-started.md). Voltar ao [README](../../README.md).

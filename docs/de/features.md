@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 2713cd999103 -->
+<!-- translated from docs/features.md, sha256 02a315d21705 -->
 # Funktionen
 
 Was jeder Tab macht, wie PlayGuard sicher schreibt, und was die Konsole als Spielzeit zählt. Neu bei PlayGuard? Beginnen Sie mit dem [Einstieg](getting-started.md). Zurück zum [README](../../README.md).

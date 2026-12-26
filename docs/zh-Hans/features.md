@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 2713cd999103 -->
+<!-- translated from docs/features.md, sha256 02a315d21705 -->
 # 功能
 
 每个标签页的作用、PlayGuard 如何安全地写入设置，以及主机把什么算作游戏时间。第一次使用 PlayGuard？请从[快速上手](getting-started.md)开始。返回 [README](../../README.md)。
