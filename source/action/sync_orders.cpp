@@ -142,6 +142,12 @@ void days_done(void* ctx, bool written)
     week_budget_flow::order_days_done(*static_cast<week_budget_flow::OrderDays*>(ctx), written);
 }
 
+// Extra time during a pause counts from the day's own limit, as on the console.
+bool parent_today(void*, uint16_t console, uint16_t* limit)
+{
+    return week_budget_flow::parent_today(ui::today_weekday(), console, *limit);
+}
+
 // One line per order result: Info when it was applied, Warning when the order
 // was refused or failed, Info when the parent declined it here.
 void log_result(const Order& o, const SyncOutcome& out)
@@ -197,6 +203,7 @@ SyncOutcome execute(const Order& o, bool remote_timer_writes)
     ctx.ctx = &given;
     ctx.take_days = take_days;
     ctx.days_done = days_done;
+    ctx.parent_today = parent_today;
 
     PtState before{};
     if (kind == SyncIntent_Bedtime || kind == SyncIntent_BedtimeEnd || kind == SyncIntent_BedtimeEnabled)
