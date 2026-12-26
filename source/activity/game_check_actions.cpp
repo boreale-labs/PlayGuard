@@ -649,7 +649,7 @@ void GameCheckActivity::verify(std::vector<GameFacts> games)
     std::weak_ptr<bool> weak = this->alive;
     ui::in_background("verify", [this, weak, state, games, start]() {
         auto results = std::make_shared<std::vector<Verified>>();
-        for (size_t at = 0; at < games.size() && !state->cancel.load(); at++) {
+        for (size_t at = 0; at < games.size() && !state->cancel.load() && !ui::quitting(); at++) {
             const GameFacts& g = games[at];
             if (at) aurore::sync([start, g, at]() { start(g, at); });
             Verified v;
@@ -666,6 +666,7 @@ void GameCheckActivity::verify(std::vector<GameFacts> games)
                     this->save();
             }));
         }
+        if (ui::quitting()) return;
         aurore::sync([this, weak, state, results, total = games.size()]() {
             game_verify_flow::close(state, [this, weak, results, total]() { report_verified(this, weak, *results, total); });
             if (weak.expired()) return;

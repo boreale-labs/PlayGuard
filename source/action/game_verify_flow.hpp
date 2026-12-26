@@ -51,7 +51,7 @@ std::shared_ptr<State> make_dialog(const std::vector<u64>& ids = {});
 void show_game(State* s, const std::vector<unsigned char>& icon, const std::string& name, size_t at, size_t total);
 
 // The console's integrity check of one game (any thread), the dialog
-// following it; NXM_RC_CANCELLED when Cancel stopped it.
+// following it; NXM_RC_CANCELLED when Cancel stopped it, or the app quitting.
 Result verify(const std::shared_ptr<State>& state, u64 app_id, bool* corrupt, Result* found);
 
 // Closes the dialog if still open, then `then` (main thread).
