@@ -111,6 +111,8 @@ for 22 s, and connects again at once after a sleep longer than 45 s.
     "bedtime": { "enabled": true, "start": "21:30:00", "end": "06:00:00" },
     "extended_today_min": 30, "console_locked": false, "profile": null
   },
+  "breaks": { "interval_min": 30, "pause_min": 5, "next_ts": 1791001200 },
+  "week": { "budget_min": 600, "played_min": 240, "left_min": 360, "accounts": null },
   "activity_today": {
     "used_min": 74,
     "now": "game",
@@ -174,6 +176,16 @@ Every object is always there; a value the console could not read is `null`
   own answer (20.0.0+), else what today's block holds.
 - `extended_today_min`: extra time granted today by PlayGuard or by an order
   and still on today's limit.
+- `breaks`: the eye-care pauses (*Play timer › Eye-care pauses*). `interval_min`:
+  minutes of play before a pause, 0 when they are off; `pause_min`: how long the pause
+  is, `null` when they are off; `next_ts`: when the next one is due, `null`
+  while none is armed (nobody plays).
+- `week`: the weekly limit and what the week still holds (not the `week`
+  topic below, the table of play time). `budget_min`: minutes a week, 0 for
+  no weekly limit; `played_min` and `left_min`: played and left since the week
+  began, `null` without a weekly limit or while the week cannot be told;
+  `accounts`: each account's time since then (`uid`, as in `activity`'s
+  `per_account`, and `played_min`), `null` while not worked out.
 - `activity_today.now_playing`: the title in front, game or homebrew,
   named whatever it is (*Games and homebrews* below): `app_id`, `name` (the
   game's, the homebrew's, `PlayGuard` for its own forwarder; `null` when not
@@ -588,6 +600,9 @@ schema refuses an entity it does not know (`command_rejected`, reason
 | `bedtime_enabled` | `ON` / `OFF` | | yes | The bedtime alarm on (at the time the days share, else 21:00) or off. |
 | `bedtime_alarm` | `HH:MM` (`HH:MM:SS` accepted) | 16:00–23:59 | yes | The bedtime alarm, every day. |
 | `bedtime_end_time` | `HH:MM` (`HH:MM:SS` accepted) | 05:00–09:00 | yes | When play is allowed again, on the days with a bedtime. |
+| `break_interval` | integer | 0, or 2–240 | yes | Minutes of play before a pause; 0 turns the pauses off. Turned on this way, a pause lasts 5 minutes (less when the interval is that short). |
+| `break_pause` | integer | 1–60, shorter than the interval | yes | How long a pause is; refused (`breaks_off`) while they are off. |
+| `week_budget` | integer | 0–10080 | yes | Minutes of play a week; 0 takes the weekly limit off. |
 | `profile` | a profile name | must exist on the SD card | yes | Applies the saved profile's limits. |
 | `restriction_level` | `none` / `young_child` / `child` / `teen` / `custom` (`unrestricted` accepted for `none`) | | no | 1033. The discovery's select shows `none` as `unrestricted` (Home Assistant reads a select's `None` as unknown) and sends `none` back (`cmd_tpl`). |
 | `vr_restricted` | `ON` / `OFF` | | no | `ON` = VR mode restricted (1063). |
@@ -618,6 +633,9 @@ was not entered), `gated` (the timer counts down and the unlock did not
 happen), `unlock_failed`, `not_custom`, `no_such_profile`, `no_limit_today`,
 `console_locked`, `unsupported` (firmware, or a bedtime the block does not
 hold as the console reports it), `bedtime_off`,
+`breaks_off` (the length of a pause, while the pauses are off), `no_rules`
+(the pauses or the weekly limit, while PlayGuard's `rules.json` is absent or
+unreadable; with PlayGuard open, the same order starts the file),
 `alarm_needed` (the console only warns when the time is up: its alarm is all
 that says so), `pctl_error` (with `rc`),
 `busy`, `expired` (a retained one-shot order that waited too long; the app
