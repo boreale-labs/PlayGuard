@@ -628,8 +628,12 @@
         "unlocked": "Contrôle parental déverrouillé temporairement.",
         "unlock_err": "Impossible de déverrouiller",
         "banner_action": "Réactiver",
-        "delete": "Supprimer tout le contrôle parental…",
-        "delete_body": "Supprimer tout le contrôle parental?\n\nCela efface le NIP, toutes les restrictions et la limite de temps de jeu. Action irréversible, mais une sauvegarde des réglages (sans le NIP) est d'abord enregistrée sur la carte SD : Sauvegardes › Restaurer une sauvegarde.",
+        "delete": "Supprimer le contrôle parental de la console…",
+        "delete_body": "Supprimer le contrôle parental de la console?\n\nLe NIP, les restrictions et la limite de temps de jeu sont effacés : n'importe qui peut ensuite jouer à tout, à toute heure, sans code. Les jeux et les sauvegardes restent.\n\nAction irréversible, mais les réglages (sans le NIP) sont d'abord enregistrés sur la carte SD : Sauvegardes › Restaurer une sauvegarde.",
+        "delete_nothing": "Rien à supprimer",
+        "delete_unknown": "État illisible",
+        "delete_nothing_why": "Il n'y a rien à supprimer : cette console n'a ni NIP, ni restriction, ni limite de temps de jeu.",
+        "delete_linked": "L'application Nintendo reste liée : à sa prochaine synchronisation, elle peut remettre des limites. Pour l'éviter, dissociez-la d'abord (Protection › App Contrôle parental).",
         "delete_body2": "Dernière vérification : tout supprimer maintenant?",
         "delete_confirm": "Supprimer",
         "delete_confirm2": "Supprimer définitivement",
@@ -2360,7 +2364,8 @@
             "what": "Lève toutes les restrictions et la limite de temps de jeu jusqu'à ce que vous les réactiviez, ou jusqu'au redémarrage de la console."
         },
         "delete_all": {
-            "what": "Efface de la console le NIP, toutes les restrictions et la limite de temps de jeu. Les réglages, sans le NIP, sont d'abord sauvegardés sur la carte SD."
+            "what": "Efface le contrôle parental de cette console : le NIP, les restrictions et la limite de temps de jeu. Ce n'est pas la même chose que dissocier l'application Nintendo, qui a son propre écran (App Contrôle parental).",
+            "limits": "Les réglages, sans le NIP, sont d'abord enregistrés sur la carte SD. Sans NIP, les homebrews protégés s'ouvrent librement. La ligne est grisée quand il n'y a rien à supprimer."
         },
         "phone_app": {
             "what": "L'application Contrôle parental de Nintendo est associée à cette console. À sa prochaine synchronisation, elle peut écraser les réglages faits dans PlayGuard. Dissociez-la ici, même hors ligne."

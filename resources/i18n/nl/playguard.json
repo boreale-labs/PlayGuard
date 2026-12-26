@@ -628,8 +628,12 @@
         "unlocked": "Ouderlijk toezicht tijdelijk ontgrendeld.",
         "unlock_err": "Kan niet ontgrendelen",
         "banner_action": "Weer inschakelen",
-        "delete": "Ouderlijk toezicht wissen…",
-        "delete_body": "Ouderlijk toezicht volledig verwijderen?\n\nHiermee worden de pincode, alle beperkingen en de speeltijdlimiet gewist. Dit kan niet ongedaan worden gemaakt, maar eerst wordt een back-up van de instellingen (zonder de pincode) op de SD-kaart opgeslagen: Back-ups › Back-up terugzetten.",
+        "delete": "Ouderlijk toezicht van de console wissen…",
+        "delete_body": "Ouderlijk toezicht van de console wissen?\n\nDe pincode, de beperkingen en de speeltijdlimiet worden gewist: daarna kan iedereen alles spelen, op elk moment en zonder code. Games en opslagdata blijven.\n\nDit kan niet ongedaan worden gemaakt, maar de instellingen (zonder pincode) worden eerst op de SD-kaart bewaard: Back-ups › Back-up terugzetten.",
+        "delete_nothing": "Niets te wissen",
+        "delete_unknown": "Status onleesbaar",
+        "delete_nothing_why": "Er is niets te wissen: deze console heeft geen pincode, geen beperkingen en geen speeltijdlimiet.",
+        "delete_linked": "De Nintendo-app blijft gekoppeld: bij de volgende synchronisatie kan ze weer limieten instellen. Ontkoppel ze eerst om dat te voorkomen (Bescherming › App Ouderlijk toezicht).",
         "delete_body2": "Laatste controle: nu alles verwijderen?",
         "delete_confirm": "Verwijderen",
         "delete_confirm2": "Definitief verwijderen",
@@ -2360,7 +2364,8 @@
             "what": "Heft alle beperkingen en de speeltijdlimiet op tot je ze weer inschakelt, of tot de console opnieuw start."
         },
         "delete_all": {
-            "what": "Wist de pincode, alle beperkingen en de speeltijdlimiet van de console. De instellingen, zonder de pincode, worden eerst op de SD-kaart bewaard."
+            "what": "Wist het ouderlijk toezicht van deze console: de pincode, de beperkingen en de speeltijdlimiet. Dit is niet hetzelfde als de Nintendo-app ontkoppelen; daarvoor is er een eigen scherm (App Ouderlijk toezicht).",
+            "limits": "De instellingen, zonder pincode, worden eerst op de SD-kaart bewaard. Zonder pincode gaat beschermde homebrew vrij open. De regel is grijs als er niets te wissen is."
         },
         "phone_app": {
             "what": "Nintendo's app voor ouderlijk toezicht is aan deze console gekoppeld. Bij de volgende synchronisatie kan die de instellingen uit PlayGuard overschrijven. Ontkoppel hem hier, ook offline."

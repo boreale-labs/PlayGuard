@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 02a315d21705 -->
+<!-- translated from docs/features.md, sha256 29c7505f5605 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -367,7 +367,7 @@ Une ligne par sujet, son état au bout ; chacune ouvre son propre écran, court,
 - **Homebrews protégés ›** les homebrews du menu HOME, ceux qui demandent le code PIN, et le verrou du menu homebrew ([plus bas](#forwarders)). La ligne dit *Menu verrouillé* ou *Menu ouvert* ; rien sans code PIN.
 - **App Contrôle parental ›** seulement tant qu'elle est liée ; en orange quand sa prochaine synchronisation écraserait les limites.
 - **Déverrouiller temporairement :** lève toutes les restrictions jusqu'à ce que vous les réactiviez, ou jusqu'au redémarrage de la console. Pas affiché sans code PIN, ni pendant un déverrouillage.
-- **Avancé ›** *Réactiver le contrôle parental après une modification* (si PlayGuard réactive de lui-même le contrôle parental juste après une modification qui a demandé le déverrouillage, activé par défaut ; désactivé, la ligne dit *Reste levé après une modification* en orange) et, en dernier et à part, [*Supprimer tout le contrôle parental*](#supprimer-tout-le-contrôle-parental).
+- **Avancé ›** *Réactiver le contrôle parental après une modification* (si PlayGuard réactive de lui-même le contrôle parental juste après une modification qui a demandé le déverrouillage, activé par défaut ; désactivé, la ligne dit *Reste levé après une modification* en orange) et, en dernier et à part, [*Supprimer le contrôle parental de la console*](#supprimer-le-contrôle-parental-de-la-console).
 
 ### Restrictions d'âge
 
@@ -420,9 +420,13 @@ Le code PIN dans PlayGuard lui-même :
 - Quand la redirection DNS d'Atmosphère (`atmosphere/hosts`) détourne le serveur du contrôle parental de Nintendo, l'application ne peut pas se synchroniser : PlayGuard indique alors *synchro bloquée (DNS)* ici et ne la mentionne nulle part ailleurs (pas de note dans les dialogues, pas d'entrée dans la cloche, pas d'étape dans les premiers pas, pas de pastille sur *Aujourd'hui*, pas d'aide au décodage, et la dissociation se confirme sans dire ce que l'application écraserait).
 - Tant qu'elle est associée et peut se synchroniser, *Avant de dissocier : aidez à décoder…* ouvre la comparaison du bloc (voir [CONTRIBUTING.md](../../CONTRIBUTING.md#no-code-needed), en anglais).
 
-### Supprimer tout le contrôle parental
+### Supprimer le contrôle parental de la console
 
-*Protection › Avancé*. Deux confirmations, irréversible ; une sauvegarde des réglages est d'abord enregistrée.
+*Protection › Avancé*. Efface le contrôle parental de la console elle-même : le code PIN, toutes les restrictions et la limite de temps de jeu. Chacun peut ensuite jouer à tout, à toute heure, sans code, et les homebrews protégés s'ouvrent librement ; les jeux et les sauvegardes restent. Deux confirmations, irréversible ; une sauvegarde des réglages (jamais le code PIN) est d'abord enregistrée.
+
+Ce n'est **pas** la dissociation de l'application Contrôle parental de Nintendo (*Protection › App Contrôle parental*). Tant que l'application est liée et peut se synchroniser, la confirmation le dit : sa prochaine synchronisation peut remettre des limites.
+
+La ligne est grisée, *Rien à supprimer*, quand la console n'a ni code PIN, ni niveau de restriction, ni limite de temps de jeu. Quand l'un d'eux ne peut pas être lu et qu'aucun autre n'est réglé, elle dit *État illisible* et reste utilisable.
 
 ### Forwarders
 

@@ -38,6 +38,8 @@ void controls(settings_rules::Facts& f, const PctlStatus& s)
     f.protects     = config::get().pin_lock != "off";
     f.all_blocked  = console_lock::active();
     f.no_phone_app = s.pairing_active_ok && !s.pairing_active;
+    f.level_set    = s.safety_level_ok && s.safety_level != PctlSafetyLevel_None;
+    f.no_level     = s.safety_level_ok && s.safety_level == PctlSafetyLevel_None;
     f.custom_level = s.safety_level_ok && s.safety_level == PctlSafetyLevel_Custom && s.settings_ok;
 }
 
