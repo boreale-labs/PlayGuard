@@ -450,6 +450,22 @@ namespace
 std::string s_firmware;
 bool s_read_only = true;   // until set_console() says otherwise
 std::string s_serial;      // set_serial()
+
+// The number of the save nro_state.txt holds, and the one agent_state.txt follows.
+uint32_t nro_save()
+{
+    std::string text;
+    paths::read_file(system_dir() + "/nro_state.txt", text);
+    return sync_records_save(text.data(), text.size());
+}
+
+bool read_agent_state(SyncRecordsFile& f, SyncRecords& r)
+{
+    std::string text;
+    const bool read = paths::read_file(system_dir() + "/agent_state.txt", text);
+    sync_records_file_parse(&f, &r, text.data(), text.size());
+    return read && bl_kv_may_rewrite(&f.file, SYNC_RECORDS_SCHEMA);
+}
 }   // namespace
 
 void set_serial(const std::string& serial)
@@ -486,7 +502,17 @@ void export_nro_state()
     // Not while the settings cannot be saved either (a damaged config.json
     // that could not be put aside): the agent keeps what it last read.
     if (!exists() || config::loaded() == config::Loaded::Stuck) return;
-    write(system_dir(), "nro_state.txt", nro_state_text(config::get()));
+    static std::string s_dir;   // the folder `s_save` was read for
+    static uint32_t s_save = 0;
+    if (s_dir != system_dir()) {
+        SyncRecordsFile f;
+        SyncRecords r;
+        read_agent_state(f, r);
+        s_dir = system_dir();
+        s_save = std::max(nro_save(), f.nro_save);
+    }
+    if (++s_save == 0) s_save = 1;   // 0: no number
+    write(system_dir(), "nro_state.txt", nro_state_text(config::get()) + "save=" + std::to_string(s_save) + "\n");
 }
 
 std::string profiles_text(const std::vector<profiles::Profile>& list)
@@ -632,9 +658,26 @@ bool agent_records_newer()
     // saves close together read as equal, and a tie goes to PlayGuard's own
     // file (the agent reads it at its next reload) rather than to a silent
     // overwrite of what was just saved here.
-    const bool newer = agent.st_mtime > nro.st_mtime;
-    if (agent.st_mtime == nro.st_mtime) klog::debug("sync", "agent_state.txt and nro_state.txt have the same time: PlayGuard's is kept");
+    // Only for files without the numbers: a clock set back turns them round.
+    const bool by_time = agent.st_mtime > nro.st_mtime;
+    SyncRecordsFile f;
+    SyncRecords r;
+    read_agent_state(f, r);
+    const uint32_t save = nro_save();
+    const bool newer = sync_records_agent_newer(save, f.nro_save, by_time);
+    klog::debug("sync", "the last records are {} (save {}, the agent follows {}, by time {})", newer ? "the agent's" : "PlayGuard's", save,
+                f.nro_save, by_time ? "the agent's" : "PlayGuard's");
     return newer;
+}
+
+bool take_agent_records(config::Config& c)
+{
+    if (!exists() || !agent_records_newer()) return false;
+    SyncRecordsFile f;
+    SyncRecords r;
+    if (!read_agent_state(f, r) || !records_into(r, c)) return false;
+    klog::info("sync", "the agent's records taken from agent_state.txt");
+    return true;
 }
 
 std::vector<AgentEvent> parse_agent_events(const std::string& text, std::string* rejected)

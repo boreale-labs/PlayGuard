@@ -118,7 +118,7 @@ void set_console(const std::string& firmware, bool read_only);
 // PlayGuard read: util/prodinfo), in nro_state.txt; "" leaves it out.
 void set_serial(const std::string& serial);
 std::string nro_state_text(const config::Config& c);
-void export_nro_state();
+void export_nro_state();   // with its number (`save`, one more each time)
 
 // sync/profiles.txt: one "60,90,120,120,120,180,180=School week" line per
 // profile (minutes Sunday first, 65535 no limit).
@@ -167,11 +167,15 @@ Integration parse_integration(const std::string& doc);
 // Writes `doc` as it came, or removes the file when "" (through the writer).
 void write_integration(const std::string& doc);
 
-// nand/<system>/sync/agent_state.txt (what the agent changed itself) is at
-// least as recent as nro_state.txt next to it (what PlayGuard saved last): the agent's records are
-// then the newer ones, for PlayGuard to adopt. False when the agent never
-// wrote any (its records are PlayGuard's).
+// nand/<system>/sync/agent_state.txt (what the agent changed itself) follows
+// nro_state.txt next to it (what PlayGuard saved last): the agent's records are
+// then the last ones, for PlayGuard to adopt. Told by the number of PlayGuard's
+// saves, not by the clock (sync_records_agent_newer). False when the agent
+// never wrote any (its records are PlayGuard's).
 bool agent_records_newer();
+// Those records into `c`, from the file: at start, before the first save, whose
+// nro_state.txt would come after them. True when something changed.
+bool take_agent_records(config::Config& c);
 
 // nand/<system>/sync/agent_events.log: the orders the agent carried out itself while
 // PlayGuard was closed, one tab-separated line each (docs/sync-protocol.md),

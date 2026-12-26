@@ -145,6 +145,13 @@ void without_bonus(uint16_t days[7], const BonusRecord& rec);
 // given, so the record goes. Any other limit makes it Forget by itself, and an
 // undo still finds it.
 bool same_as_given(int weekday, uint16_t value, const uint16_t days[7], uint8_t set);
+// `days`, a week about to be written, with what was decided for today alone
+// (`rec`: extra time, or no more play) still in it, when that is what the
+// console holds today (`now`) and the parent gives no limit for today itself
+// (`given`, bit 0 = Sunday). Returns the record that then describes it, weekday
+// -1 when there is nothing to keep.
+ExtraRecord keep_today(const ExtraRecord& rec, const std::string& today, int today_weekday, uint16_t now, uint16_t days[7],
+                       uint8_t given);
 // The days a bonus can be planned for: tomorrow and the five after (the
 // same weekday a week on would be today's), as dates and weekdays.
 struct PlanDay
