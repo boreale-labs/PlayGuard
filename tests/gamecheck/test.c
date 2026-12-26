@@ -741,6 +741,68 @@ static void test_tables(void)
     CHECK(gamecheck_max_key_generation(0) == 0);
 }
 
+// Game card games, as a console reports them (Sid Meier's Civilization VII
+// without its card: event 5, view 0x843, content on no storage, 2016-0070).
+static void test_card(void)
+{
+    GameFacts g;
+    memset(&g, 0, sizeof(g));
+    g.record_event = GC_RECORD_CARD_MISSING;
+    g.view_ok = true;
+    g.view_flags = 0x843;
+    g.meta_count = g.content_count = 1;
+    g.contents[0].type = GC_META_APPLICATION;
+    g.has_base = g.control_ok = true;
+    g.launch_rc = 0x8C10;
+    CHECK(gamecheck_card_game(&g) && gamecheck_card_absent(&g));
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_OK);
+    CHECK(gamecheck_actions(&g, GC_OK) == 0);
+    g.view_ok = false;   // the view unreadable: the entry's event is enough
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_OK);
+    g.view_ok = true;
+    g.control_ok = false;
+    g.launch_checked = true;
+    g.launch_required = 0x20000;
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_OK);
+    g.has_base = false;   // the card's content not listed at all
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_OK);
+    g.meta_count = g.content_count = 0;
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_OK);
+
+    // Its update on the SD card with files missing: said, only the update removed.
+    g.meta_count = g.content_count = 1;
+    g.contents[0].type = GC_META_PATCH;
+    g.contents[0].storage = GC_STORAGE_SD;
+    g.has_patch = g.files_missing = true;
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_FILES_MISSING);
+    CHECK(gamecheck_actions(&g, GC_FILES_MISSING) == GA_REMOVE_UPDATE);
+    CHECK(gamecheck_recommended(&g, GC_FILES_MISSING, CURRENT) == GA_REMOVE_UPDATE);
+    CHECK(gamecheck_category(&g, GC_FILES_MISSING, CURRENT) == GC_CAT_FIX);
+
+    // The card in and read, the console still refuses: a problem, never a removal.
+    memset(&g, 0, sizeof(g));
+    g.record_event = 3;
+    g.view_ok = true;
+    g.view_flags = GC_VIEW_HAS_MAIN_CONTENTS | GC_VIEW_IS_GAMECARD | GC_VIEW_CARD_INSERTED;
+    g.meta_count = g.content_count = 1;
+    g.contents[0].type = GC_META_APPLICATION;
+    g.contents[0].storage = GC_STORAGE_GAMECARD;
+    g.has_base = g.control_ok = g.card_only = true;
+    CHECK(!gamecheck_card_absent(&g) && gamecheck_classify(&g, CURRENT) == GC_OK);
+    g.launch_rc = 0x1234;
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_LAUNCH_REFUSED);
+    CHECK(!(gamecheck_actions(&g, GC_LAUNCH_REFUSED) & GA_REMOVE));
+    CHECK(gamecheck_category(&g, GC_LAUNCH_REFUSED, CURRENT) == GC_CAT_SYSTEM);
+    g.launch_checked = true;   // an update really required
+    g.launch_required = 0x20000;
+    CHECK(gamecheck_classify(&g, CURRENT) == GC_LAUNCH_VERSION);
+
+    // The same game installed from a file: not a card game.
+    g.contents[0].storage = GC_STORAGE_SD;
+    g.card_only = false;
+    CHECK(!gamecheck_card_game(&g) && (gamecheck_actions(&g, GC_LAUNCH_REFUSED) & GA_REMOVE));
+}
+
 static void test_rules(void)
 {
     // The order: the first that applies explains the others.
@@ -1616,6 +1678,7 @@ static void test_verify(void)
 int main(void)
 {
     test_tables();
+    test_card();
     test_rules();
     test_actions();
     test_every_problem();

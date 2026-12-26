@@ -772,6 +772,8 @@
         "note_clear": "Les jeux que le menu HOME ne peut pas lancer ou afficher, pourquoi, et quoi faire.",
         "none": "Les {} jeux installés semblent en bon état.",
         "none_one": "Le jeu installé semble en bon état.",
+        "card_absent_one": "Jeu sur carte : insérez la carte pour jouer à {}. Si elle est déjà dans la console, retirez-la puis remettez-la.",
+        "card_absent": "Jeux sur carte : {}. Insérez la carte d'un jeu pour y jouer.",
         "err_list": "Impossible de lister les jeux installés",
         "truncated": "Seuls les {} premiers jeux ont été vérifiés.",
         "many": "Plusieurs jeux à la fois : vérifiez la carte SD sur un ordinateur, et que la console a démarré sur la même mémoire ({} en ce moment) que lors de l'installation de ces jeux. Un jeu installé depuis sysMMC ne fonctionne pas depuis emuMMC, et inversement.",
@@ -785,6 +787,10 @@
         "removed": "{} supprimé",
         "remove_err": "Impossible de supprimer le jeu",
         "issues": {
+            "card": {
+                "fix": "Vérifiez que la carte du jeu est insérée et lue (retirez-la puis remettez-la), puis installez la dernière mise à jour du jeu. Rien à supprimer : le jeu est sur sa carte.",
+                "fix_update": "Supprimez la mise à jour (Actions), puis réinstallez-la. Le jeu lui-même est sur sa carte : rien d'autre à supprimer."
+            },
             "archived": {
                 "short": "Rien d'installé (pointillés)",
                 "cause": "La console liste le jeu, mais plus rien n'en est installé : il a été archivé, ou ses fichiers ont été supprimés en dehors de la console.",
@@ -908,7 +914,7 @@
             "fix": "PlayGuard peut les réparer : A sur un jeu, puis son premier bouton.",
             "verify": "La console soupçonne leurs données. La vérification lit chaque fichier et dit s'il faut réinstaller le jeu ; PlayGuard retient le résultat.",
             "reinstall": "Leurs fichiers manquent ou sont inutilisables. Enregistrez leur liste, supprimez-les ici (un installeur les croit installés jusque-là), puis réinstallez-les en cherchant leur nom.",
-            "system": "Les jeux vont bien : le problème vient du firmware de la console ou de la carte SD. Mettez à jour le firmware, ou démarrez sur la mémoire où ils ont été installés."
+            "system": "Les jeux peuvent être en bon état : la cause est le firmware de la console, la carte SD ou la carte de jeu. Mettez à jour le firmware, démarrez sur la mémoire où ils ont été installés, ou vérifiez la carte."
         },
         "save_list": "Enregistrer la liste de ces jeux",
         "send_list": "Envoyer la liste en ligne",

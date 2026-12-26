@@ -772,6 +772,8 @@
         "note_clear": "Os jogos que o menu HOME não consegue iniciar nem mostrar, porquê, e o que fazer.",
         "none": "Os {} jogos instalados parecem estar bem.",
         "none_one": "O jogo instalado parece estar bem.",
+        "card_absent_one": "Jogo em cartão de jogo: introduza o cartão para jogar {}. Se já estiver na consola, retire-o e volte a colocá-lo.",
+        "card_absent": "Jogos em cartão de jogo: {}. Introduza o cartão de um jogo para o jogar.",
         "err_list": "Não foi possível listar os jogos instalados",
         "truncated": "Só os primeiros {} jogos foram verificados.",
         "many": "Vários jogos ao mesmo tempo: verifique o cartão SD num computador, e se a consola arrancou a partir da mesma memória ({} agora) que quando estes jogos foram instalados. Um jogo instalado a partir do sysMMC não funciona no emuMMC, e vice-versa.",
@@ -785,6 +787,10 @@
         "removed": "{} removido",
         "remove_err": "Não foi possível remover o jogo",
         "issues": {
+            "card": {
+                "fix": "Verifique se o cartão do jogo está introduzido e é lido (retire-o e volte a colocá-lo) e instale a atualização mais recente do jogo. Nada a remover: o jogo está no cartão.",
+                "fix_update": "Remova a atualização (Ações) e volte a instalá-la. O jogo está no cartão: não há mais nada a remover."
+            },
             "archived": {
                 "short": "Nada instalado (tracejado)",
                 "cause": "A consola lista o jogo, mas já nada dele está instalado: foi arquivado, ou os seus ficheiros foram apagados fora da consola.",
@@ -908,7 +914,7 @@
             "fix": "O PlayGuard pode repará-los: A num jogo e depois o primeiro botão.",
             "verify": "A consola suspeita dos dados. A verificação lê cada ficheiro e diz se é preciso reinstalar o jogo; o PlayGuard guarda o resultado.",
             "reinstall": "Os ficheiros faltam ou estão inutilizáveis. Guarde a lista, remova-os aqui (até lá um instalador considera-os instalados) e reinstale-os procurando pelo nome.",
-            "system": "Os jogos estão bem: o problema é o firmware da consola ou o cartão SD. Atualize o firmware ou arranque na memória onde foram instalados."
+            "system": "Os jogos podem estar bem: a causa é o firmware da consola, o cartão SD ou o cartão de jogo. Atualize o firmware, arranque na memória onde foram instalados ou verifique o cartão."
         },
         "save_list": "Guardar a lista destes jogos",
         "send_list": "Enviar a lista online",

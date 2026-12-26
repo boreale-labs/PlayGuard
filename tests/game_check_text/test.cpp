@@ -48,6 +48,8 @@ game_check_text::Words words()
     w.checked_now = "Just now.";
     w.checked_min = [](int n) { return std::to_string(n) + " min ago."; };
     w.checked_h = [](int n) { return std::to_string(n) + " h ago."; };
+    w.card_one = [](const std::string& name) { return "insert " + name; };
+    w.card_many = [](int n) { return std::to_string(n) + " cards"; };
     return w;
 }
 }   // namespace
@@ -71,6 +73,29 @@ static void test_keys()
     CHECK(std::string(category_key(GC_CAT_FIX)) == "fix" && std::string(category_key(GC_CAT_VERIFY)) == "verify");
     CHECK(std::string(category_key(GC_CAT_REINSTALL)) == "reinstall" && std::string(category_key(GC_CAT_SYSTEM)) == "system");
     CHECK(MANY == 3);
+}
+
+static void test_cards()
+{
+    using namespace game_check_text;
+    const Words w = words();
+    const u32 hos = MAKEHOSVERSION(20, 0, 0);
+    auto card = [](u64 id, const char* name) {
+        GameFacts g = fine(id, name);
+        g.record_event = GC_RECORD_CARD_MISSING;
+        g.meta_count = g.content_count = 1;
+        g.contents[0] = {};
+        g.contents[0].type = GC_META_APPLICATION;
+        return g;
+    };
+    // Waiting for their card: said, never listed with the problems.
+    CHECK(card_note({ fine(1, "Fine") }, hos, w).empty());
+    CHECK(card_note({ card(2, "Seven") }, hos, w) == "insert Seven");
+    CHECK(card_note({ card(2, "Seven"), card(3, "Eight") }, hos, w) == "2 cards\nSeven\nEight");
+    CHECK(sort_broken({ card(2, "Seven") }, hos, w).all.empty());
+    // A card game's files gone from the SD card: never "remove the game".
+    CHECK(fix_key(card(2, "Seven"), GC_FILES_MISSING, hos) == "playguard/games/issues/card/fix_update");
+    CHECK(fix_key(card(2, "Seven"), GC_LAUNCH_REFUSED, hos) == "playguard/games/issues/card/fix");
 }
 
 static void test_warnings()
@@ -219,6 +244,7 @@ static void test_list()
 int main()
 {
     test_keys();
+    test_cards();
     test_warnings();
     test_firmware();
     test_ids();

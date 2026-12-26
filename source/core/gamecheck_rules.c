@@ -51,26 +51,55 @@ static bool launch_version_stale(const GameFacts *g)
            g->launch_required > gamecheck_installed_version(g);
 }
 
+bool gamecheck_card_game(const GameFacts *g)
+{
+    for (u32 i = 0; i < g->content_count; i++) {
+        const GameContent *c = &g->contents[i];
+        if (c->type == GC_META_APPLICATION && (c->storage == GC_STORAGE_NAND || c->storage == GC_STORAGE_SD)) return false;
+    }
+    return g->card_only || g->record_event == GC_RECORD_CARD_MISSING || (g->view_ok && (g->view_flags & GC_VIEW_IS_GAMECARD));
+}
+
+static bool card_inserted(const GameFacts *g)
+{
+    return g->view_ok && (g->view_flags & GC_VIEW_CARD_INSERTED);
+}
+
+bool gamecheck_card_absent(const GameFacts *g)
+{
+    if (!gamecheck_card_game(g) || card_inserted(g)) return false;
+    // Only on what the console says of the card: a game listed on a card with
+    // neither sign is left unjudged by gamecheck_classify(), not called absent.
+    return g->record_event == GC_RECORD_CARD_MISSING || (g->view_ok && (g->view_flags & GC_VIEW_IS_GAMECARD));
+}
+
 GameIssue gamecheck_classify(const GameFacts *g, u32 current_hos)
 {
     // The list of contents itself failed: "nothing installed" is not known.
     if (g->check_failed && (g->meta_count == 0 || !g->has_base)) return GC_UNKNOWN;
-    if (g->meta_count == 0) return GC_ARCHIVED;
-    if (g->card_only) return GC_OK;   // the card is not inserted, or reads fine
+    // Without its card, what the card holds cannot be read: only what the
+    // console keeps (an update, add-ons, its own check's result) is judged.
+    const bool absent = gamecheck_card_absent(g);
+    if (g->meta_count == 0) return absent ? GC_OK : GC_ARCHIVED;
+    if (g->card_only && !card_inserted(g)) return GC_OK;
     if (g->storage_unavailable) return GC_STORAGE_UNAVAILABLE;
-    if (!g->has_base) return GC_NO_BASE;
+    if (!g->has_base && !absent) return GC_NO_BASE;
     if (g->meta_missing || g->files_missing) return GC_FILES_MISSING;
     if (g->verified == GC_VERIFIED_CORRUPT) return GC_CORRUPT;
     // Checked intact since: the console's flag alone says no more.
-    if (g->view_ok && (g->view_flags & GC_VIEW_NEEDS_VERIFY) && g->verified != GC_VERIFIED_INTACT) return GC_NEEDS_VERIFY;
+    if (!absent && g->view_ok && (g->view_flags & GC_VIEW_NEEDS_VERIFY) && g->verified != GC_VERIFIED_INTACT) return GC_NEEDS_VERIFY;
     const u8 max_key = gamecheck_max_key_generation(current_hos);
     if (g->key_generation && max_key && g->key_generation > max_key) return GC_KEY_TOO_NEW;
     const u32 required = g->patch_required_hos > g->base_required_hos ? g->patch_required_hos : g->base_required_hos;
     if (required && current_hos && required > current_hos) return GC_FIRMWARE_TOO_OLD;
     if (g->ticket_missing) return GC_TICKET_MISSING;
-    if (launch_version_stale(g)) return GC_LAUNCH_VERSION;
-    if (R_FAILED(g->launch_rc)) return GC_LAUNCH_REFUSED;
-    if (!g->control_ok) return GC_NO_CONTROL;
+    if (!absent) {
+        // Without the card the console refuses to start the game, and may
+        // ask for a version only the card has: neither is a problem of it.
+        if (launch_version_stale(g)) return GC_LAUNCH_VERSION;
+        if (R_FAILED(g->launch_rc)) return GC_LAUNCH_REFUSED;
+        if (!g->control_ok) return GC_NO_CONTROL;
+    }
     // Last: a problem found is shown over a check that could not finish.
     if (g->check_failed) return GC_UNKNOWN;
     return GC_OK;
@@ -80,9 +109,12 @@ u32 gamecheck_actions(const GameFacts *g, GameIssue issue)
 {
     if (issue == GC_OK || issue == GC_STORAGE_UNAVAILABLE || issue >= GC_ISSUE_COUNT) return 0;
     // Nothing is known of it: a check again, never a removal.
-    if (issue == GC_UNKNOWN) return g->has_base ? GA_VERIFY : 0;
-    u32 actions = GA_REMOVE;
-    if (g->has_base) {   // without the game, removing it all is the cleaning
+    const bool card = gamecheck_card_game(g), absent = gamecheck_card_absent(g);
+    if (issue == GC_UNKNOWN) return g->has_base && !absent ? GA_VERIFY : 0;
+    // A card game is not installed again: removing it only loses what the
+    // console keeps of it, its update at most.
+    u32 actions = card ? 0 : GA_REMOVE;
+    if (g->has_base || card) {   // without the game, removing it all is the cleaning
         for (u32 i = 0; i < g->content_count; i++) {
             const GameContent *c = &g->contents[i];
             if (c->storage != GC_STORAGE_NAND && c->storage != GC_STORAGE_SD) continue;
@@ -90,8 +122,8 @@ u32 gamecheck_actions(const GameFacts *g, GameIssue issue)
             if (c->type == GC_META_ADDON) actions |= GA_REMOVE_ADDON;
         }
     }
-    if (launch_version_stale(g)) actions |= GA_RESET_LAUNCH;
-    if (g->has_base && issue != GC_ARCHIVED && issue != GC_NO_BASE) actions |= GA_VERIFY;
+    if (!absent && launch_version_stale(g)) actions |= GA_RESET_LAUNCH;
+    if (g->has_base && !absent && issue != GC_ARCHIVED && issue != GC_NO_BASE) actions |= GA_VERIFY;
     return actions;
 }
 
@@ -117,7 +149,7 @@ u32 gamecheck_recommended(const GameFacts *g, GameIssue issue, u32 current_hos)
         case GC_ARCHIVED:
         case GC_NO_BASE:
         case GC_FILES_MISSING:
-            pick = GA_REMOVE;
+            pick = gamecheck_card_game(g) ? GA_REMOVE_UPDATE : GA_REMOVE;
             break;
         default:
             break;
@@ -138,7 +170,7 @@ GameCategory gamecheck_category(const GameFacts *g, GameIssue issue, u32 current
     const u32 fix = gamecheck_recommended(g, issue, current_hos);
     if (fix & GA_VERIFY) return GC_CAT_VERIFY;
     if (fix & (GA_RESET_LAUNCH | GA_REMOVE_UPDATE)) return GC_CAT_FIX;
-    if (issue == GC_STORAGE_UNAVAILABLE || issue == GC_UNKNOWN || issue == GC_KEY_TOO_NEW || issue == GC_FIRMWARE_TOO_OLD) return GC_CAT_SYSTEM;
+    if (gamecheck_card_game(g) || issue == GC_STORAGE_UNAVAILABLE || issue == GC_UNKNOWN || issue == GC_KEY_TOO_NEW || issue == GC_FIRMWARE_TOO_OLD) return GC_CAT_SYSTEM;
     return GC_CAT_REINSTALL;
 }
 

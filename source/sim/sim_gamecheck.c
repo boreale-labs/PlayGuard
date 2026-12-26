@@ -151,9 +151,13 @@ static SimGames *sim_games(void)
         if (g->control_ok) snprintf(g->name, sizeof(g->name), "%s", s->name);
         sim_rate(g, s->age);
         if (s->card) {   // a game card left out of its slot: not a problem
-            g->record_event = 5;
-            sim_add_content(&fixes, g, g->app_id, 0, GC_META_APPLICATION, GC_STORAGE_GAMECARD);
-            g->card_only = true;
+            // As a console reports it: the content on no storage, the
+            // launch refused (2016-0070).
+            g->record_event = GC_RECORD_CARD_MISSING;
+            sim_add_content(&fixes, g, g->app_id, 0, GC_META_APPLICATION, 0);
+            g->view_ok = true;
+            g->view_flags = GC_VIEW_HAS_MAIN_CONTENTS | GC_VIEW_IS_GAMECARD;
+            g->launch_rc = (Result)0x8C10;
         } else if (s->issue == GC_OK) {
             sim_fine(&fixes, g);
         } else {

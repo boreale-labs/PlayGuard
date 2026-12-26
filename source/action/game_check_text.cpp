@@ -64,6 +64,12 @@ std::string fix_key(const GameFacts& g, GameIssue issue, u32 current_hos)
     if (issue == GC_FIRMWARE_TOO_OLD && g.patch_required_hos > current_hos && g.base_required_hos <= current_hos)
         return "playguard/games/issues/firmware/fix_update";
     if (issue == GC_KEY_TOO_NEW) return "playguard/games/issues/firmware/fix";
+    if (gamecheck_card_game(&g)) {
+        // Never "remove the game": it is on its card.
+        if (issue == GC_FILES_MISSING || issue == GC_CORRUPT || issue == GC_TICKET_MISSING)
+            return "playguard/games/issues/card/fix_update";
+        if (issue == GC_LAUNCH_REFUSED || issue == GC_NO_CONTROL) return "playguard/games/issues/card/fix";
+    }
     return issue_text_key(issue, "fix");
 }
 
@@ -137,6 +143,16 @@ std::string age_text(int64_t checked_at, int64_t now, const Words& w)
     if (s < 60) return w.checked_now;
     if (s < 3600) return w.checked_min((int)(s / 60));
     return w.checked_h((int)(s / 3600));
+}
+
+std::string card_note(const std::vector<GameFacts>& games, u32 hos, const Words& w)
+{
+    std::vector<GameFacts> waiting;
+    for (const GameFacts& g : games)
+        if (gamecheck_card_absent(&g) && gamecheck_classify(&g, hos) == GC_OK) waiting.push_back(g);
+    if (waiting.empty()) return "";
+    if (waiting.size() == 1) return w.card_one(w.name(waiting[0]));
+    return w.card_many((int)waiting.size()) + name_lines(waiting, w);
 }
 
 std::string result_line(const std::string& found, bool none, const std::string& age,

@@ -490,6 +490,8 @@ Uma linha no fim do ecrã abre *Todos os jogos* (todos os jogos jogados, todas a
 
 *Jogos instalados* encontra os jogos que o menu HOME não consegue iniciar ou mostrar — um ícone que fica sempre a carregar, um "!", uma moldura tracejada — com o que está errado e o que fazer, por baixo do ícone do jogo, e quantos jogos instalados têm um problema.
 
+**Um jogo em cartão de jogo** cujo cartão a consola não vê não é um problema: não aparece na lista, e uma linha acima dela pede para introduzir o cartão (se já estiver na consola, retire-o e volte a colocá-lo). Quando o cartão está introduzido e a consola recusa mesmo assim o jogo, ou uma atualização ou conteúdo adicional dele no cartão SD ou na memória da consola está danificado, aparece como os outros, mas o PlayGuard nunca propõe remover o jogo inteiro: no máximo a atualização ou um conteúdo adicional.
+
 **O que encontra:** nome e ícone ilegíveis, o próprio jogo em falta por trás da sua atualização, já nada instalado, ficheiros em falta, dados danificados detetados pela consola, um firmware mais recente exigido pelo jogo ou só pela sua atualização, chaves demasiado recentes para o firmware, uma licença (ticket) em falta, a consola a pedir uma atualização que foi removida, o cartão SD ilegível, um arranque que a consola recusa. Quando a consola recusa uma das perguntas do próprio PlayGuard sobre um jogo, o jogo aparece como *Verificação incompleta* (um aviso, em que verificar de novo é a única proposta): uma chamada falhada nunca é tomada por algo em falta, e nunca leva a uma remoção.
 
 **A lista tem uma secção por solução**, cada uma com a sua contagem e o que fazer, os jogos com o mesmo problema juntos (dois jogos com o mesmo nome distinguem-se pela versão ou pelo ID do título):

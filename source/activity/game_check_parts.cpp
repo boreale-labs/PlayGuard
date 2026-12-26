@@ -38,7 +38,8 @@ std::string cause_text(const GameFacts& g, GameIssue issue, u32 current_hos)
         case GC_KEY_TOO_NEW:      return aurore::getStr(key, ui::hos_text(current_hos), (int)g.key_generation);
         case GC_LAUNCH_VERSION:
             return aurore::getStr(key, version_text(g, g.launch_required), version_text(g, gamecheck_installed_version(&g)));
-        case GC_LAUNCH_REFUSED:   return aurore::getStr(key, ui::rc_text(g.launch_rc));
+        // The advice to send a report comes after the cause, not in it.
+        case GC_LAUNCH_REFUSED:   return aurore::getStr(key, ui::rc_text(g.launch_rc, false));
         case GC_CORRUPT: {
             std::string text = aurore::getStr(key, ui::time_text(g.verified_at));
             if (g.verified_code) text += " " + aurore::getStr("playguard/games/verify_code", console_code(g.verified_code));
@@ -87,6 +88,8 @@ game_check_text::Words words()
     w.checked_now = "playguard/games/checked_now"_i18n;
     w.checked_min = [](int n) { return aurore::getStr("playguard/games/checked_min", n); };
     w.checked_h = [](int n) { return aurore::getStr("playguard/games/checked_h", n); };
+    w.card_one = [](const std::string& name) { return aurore::getStr("playguard/games/card_absent_one", name); };
+    w.card_many = [](int n) { return aurore::getStr("playguard/games/card_absent", n); };
     return w;
 }
 
