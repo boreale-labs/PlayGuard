@@ -174,14 +174,35 @@ PtState as_set(const PtState& pt)
 PtState before_pause(const PtState& pt)
 {
     const rules_file::Rules r = rules_store::load();
-    if (!pt.valid || !r.valid || !r.active || r.week_budget_min == 0) return as_set(pt);
+    const uint8_t low = pt.valid && r.valid && r.active ? rules_store::lowered(pt.day_min) : 0;
     PtState out = pt;
-    const uint8_t low = rules_store::lowered(pt.day_min);
     if (!low) return out;
-    const std::array<uint16_t, 7> week = week_to_hold(pt, r.week_budget_min, r.nominal);
-    for (int d = 0; d < 7; d++)
-        if (low & (1u << d)) out.day_min[d] = std::max(pt.day_min[d], week[d]);
+    if (r.week_budget_min == 0) {
+        out = as_set(pt);
+    } else {
+        const std::array<uint16_t, 7> week = week_to_hold(pt, r.week_budget_min, r.nominal);
+        for (int d = 0; d < 7; d++)
+            if (low & (1u << d)) out.day_min[d] = std::max(pt.day_min[d], week[d]);
+    }
+    // The extra time already given today is the day's as well: the pause took it too.
+    const int wd = ui::today_weekday();
+    const config::Config& c = config::get();
+    if (wd >= 0 && (low & (1u << wd)) && c.extra_weekday == wd && c.extra_date == ui::today_date())
+        out.day_min[wd] = std::max(out.day_min[wd], (uint16_t)c.extra_value);
     return out;
+}
+
+bool parent_today(int weekday, uint16_t console, uint16_t& limit)
+{
+    if (weekday < 0 || weekday > 6) return false;
+    PtState pt;
+    pctl_play_timer_query(&pt);
+    if (!pt.valid) return false;
+    pt.day_min[weekday] = console;
+    const uint16_t day = before_pause(pt).day_min[weekday];
+    if (day <= console) return false;
+    limit = day;
+    return true;
 }
 
 std::array<uint16_t, 7> parent_week(const PtState& pt)

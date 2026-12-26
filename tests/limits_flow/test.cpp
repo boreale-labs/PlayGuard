@@ -275,6 +275,26 @@ static void test_pause_is_not_the_limit()
     CHECK(s_console.day_min[1] > 60);
 }
 
+static void test_more_time_during_a_pause()
+{
+    Home home("limits_pause_twice");
+    rules(0, 30);
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    REQUIRE(s_console.day_min[1] == 75);
+    uint16_t limit = 0;
+    CHECK(!week_budget_flow::parent_today(1, s_console.day_min[1], limit));   // nothing holds the day
+    agent(10, 10);
+    const uint16_t held = s_console.day_min[1];
+    REQUIRE(held < 60);
+    // An order from Home Assistant counts from the parent's limit with the
+    // extra time of the day, not from the end of the block of play.
+    CHECK(week_budget_flow::parent_today(1, held, limit) && limit == 75);
+    CHECK(!week_budget_flow::parent_today(-1, held, limit));
+    // So does a second one here: the first is not lost.
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    CHECK(s_config.extra_base == 60 && s_config.extra_value == 90);
+}
+
 static void test_week_kept()
 {
     Home home("limits_kept");
@@ -310,6 +330,7 @@ int main()
     test_bonus_cancelled();
     test_limit_given_ends_the_extra_time();
     test_pause_is_not_the_limit();
+    test_more_time_during_a_pause();
     test_week_kept();
     return CHECK_DONE("limits_flow: all tests passed");
 }

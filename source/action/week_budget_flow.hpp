@@ -54,6 +54,10 @@ PtState as_set(const PtState& pt);
 // kept: what extra time adds to, and what comes back the next day.
 PtState before_pause(const PtState& pt);
 
+// An order that gives extra time (sync_exec's parent_today): while a pause
+// holds today (`weekday`) down at `console`, the limit to count from.
+bool parent_today(int weekday, uint16_t console, uint16_t& limit);
+
 // The week rules.json starts from when a rule is turned on (minutes, 1440 =
 // none): the console's, without what stands in for it for now (the console
 // lock's zeros, today's extra time, a day the rules lowered and have not put back).
