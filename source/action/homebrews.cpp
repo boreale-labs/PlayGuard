@@ -10,6 +10,7 @@
 #include "sync/sync_titles.h"
 #include "ui/play_ui.hpp"
 #include "util/activity_summary.hpp"
+#include "util/choices_file.hpp"
 #include "util/klog.hpp"
 #include "util/number.hpp"
 #include "util/paths.hpp"
@@ -36,8 +37,7 @@ play_owners::Owners& owners()
 {
     if (!s_loaded) {
         s_loaded = true;
-        std::string text;
-        if (paths::read_file(owners_file(), text)) s_owners = play_owners::parse(text);
+        s_owners = choices_file::read(owners_file(), play_owners::parse);
     }
     return s_owners;
 }

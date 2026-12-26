@@ -88,12 +88,23 @@ void confirm_write(const std::string& body_in, const std::string& confirm_label,
         return title.empty() ? with : title + "\n\n" + with;
     };
     if (!unlock) {
-        if (body.empty()) {
+        // The PIN before what `write` does, not at the console's own write:
+        // some save what goes with it first (rules.json, the console lock's
+        // record), which PlayGuard closed on the PIN screen would leave there.
+        const auto allowed = [write]() {
+            if (const Result gate = core_change_allowed(); R_FAILED(gate)) {
+                klog::info("pt", "change refused before it began: rc 0x{:08X}", (unsigned)gate);
+                ui::refuse(gate);
+                return;
+            }
             write(false);
+        };
+        if (body.empty()) {
+            allowed();
             return;
         }
         body = titled(body);
-        ui::confirm(body, confirm_label, [write]() { write(false); }, nullptr, danger);
+        ui::confirm(body, confirm_label, allowed, nullptr, danger);
         return;
     }
 

@@ -302,6 +302,14 @@ limits_flow_FLAGS := -Itests/limits_flow/stub $(TEST_CXXFLAGS)
 limits_flow_CSRC  := $(CALENDAR_C) $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/stubs/sysinfo_stub.c \
                      $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c
 limits_flow_CFLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/pctl_session -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -I$(PG) -I$(PG)/sync -Ilibrary/boreale-link/source
+# Every action that changes a rule, with the PIN refused then entered; it reads source/ too.
+pin_rules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(addprefix source/util/,rules_file.cpp rules_store.cpp week_start.cpp profiles.cpp app_paths.cpp) \
+                   $(addprefix source/action/,pin_lock.cpp pin_lock_logic.cpp pt_flow.cpp pt_flow_alarm.cpp pt_flow_bedtime.cpp pt_flow_extra.cpp pt_flow_restore.cpp pt_flow_unlock.cpp \
+                     pt_logic.cpp week_budget_logic.cpp week_budget_flow.cpp week_edit.cpp break_logic.cpp breaks_flow.cpp console_lock.cpp console_lock_logic.cpp \
+                     profile_flow.cpp schedule_flow.cpp schedule_logic.cpp) tests/pin_rules/test.cpp
+pin_rules_FLAGS := -Itests/pin_rules/stub $(TEST_CXXFLAGS)
+pin_rules_CSRC  := $(KIT)/core/write_guard.c $(limits_flow_CSRC)
+pin_rules_CFLAGS := $(limits_flow_CFLAGS)
 rules_store_SRC   := $(KIT)/util/paths.cpp source/util/rules_file.cpp source/util/rules_store.cpp tests/rules_store/test.cpp
 rules_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 rules_store_CSRC  := $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c
@@ -370,7 +378,7 @@ play_owners_SRC   := source/util/play_owners.cpp tests/play_owners/test.cpp
 account_time_SRC   := source/util/account_time.cpp source/util/play_owners.cpp tests/account_time/test.cpp
 account_time_CSRC  := $(PG)/util/playlog.c $(PG)/sync/sync_owners.c library/boreale-link/source/bl_jread.c
 account_time_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG)/util -I$(PG) -Ilibrary/boreale-link/source -I$(PG)/core -I$(KIT)/core -I$(KIT)
-game_names_SRC   := source/util/game_names.cpp source/util/homebrew_view.cpp tests/game_names/test.cpp
+game_names_SRC   := $(KIT)/util/paths.cpp source/util/game_names.cpp source/util/play_owners.cpp source/util/game_covers.cpp source/util/homebrew_view.cpp tests/game_names/test.cpp
 game_covers_SRC   := $(KIT)/util/paths.cpp source/util/game_covers.cpp source/util/homebrew_view.cpp tests/game_covers/test.cpp
 atlas_covers_SRC   := $(KIT)/util/paths.cpp $(KIT)/sim/sim_net.cpp $(KIT)/sim/sim_env.cpp source/util/atlas_covers.cpp source/util/atlas_covers_net.cpp tests/atlas_covers/test.cpp
 activity_archive_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/activity_log.cpp source/util/activity_archive.cpp tests/activity_archive/test.cpp

@@ -13,6 +13,7 @@
 #include "action/title_names.hpp"
 #include "sync/sync_titles.h"
 #include "ui/play_ui.hpp"
+#include "util/choices_file.hpp"
 #include "util/game_names.hpp"
 #include "util/homebrew_view.hpp"
 #include "util/klog.hpp"
@@ -39,8 +40,7 @@ game_names::Names& names()
 {
     if (!s_loaded) {
         s_loaded = true;
-        std::string text;
-        if (paths::read_file(names_file(), text)) s_names = game_names::parse(text);
+        s_names = choices_file::read(names_file(), game_names::parse);
     }
     return s_names;
 }

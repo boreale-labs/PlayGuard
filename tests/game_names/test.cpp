@@ -1,8 +1,14 @@
 // Host tests for util/game_names.hpp: the names a parent chose, as saved.
 #include "check.h"
+#include "fs.hpp"
+#include "temp_dir.hpp"
 #include <string>
+#include <sys/stat.h>
 
+#include "util/choices_file.hpp"
+#include "util/game_covers.hpp"
 #include "util/game_names.hpp"
+#include "util/play_owners.hpp"
 
 static constexpr uint64_t KART = 0x0100000000010000ULL, BOX = 0x050537E2542E2000ULL, BOX2 = 0x0505A1B2C3D4E000ULL;
 
@@ -75,8 +81,34 @@ static void test_schema()
     CHECK(!game_names::set(newer, KART, "B", "") && !game_names::clear(newer, KART));
 }
 
+// A damaged file is kept as .bad: the next choice writes a new one.
+template <class T> static void damaged_kept(const char* name, T (*parse)(const std::string&))
+{
+    TempDir tmp(name, TempDir::Enter);
+    const std::string file = "choices.json", cut = "{\"schema\": 1, \"titles\": {\"01000000000";
+    fs::write(file, cut);
+    T c = choices_file::read(file, parse);
+    CHECK(c.damaged && !c.newer && c.by_title.empty());
+    CHECK(!fs::exists(file) && fs::read(file + ".bad") == cut);
+    // Nothing there, or nothing in it: nothing to keep.
+    CHECK(!choices_file::read(file, parse).damaged);
+    fs::write(file, "");
+    CHECK(!choices_file::read(file, parse).damaged && fs::exists(file) && fs::read(file + ".bad") == cut);
+    // A good one, or a newer version's, stays in place.
+    fs::write(file, "{\"schema\": 99}");
+    CHECK(choices_file::read(file, parse).newer && fs::exists(file));
+    // One that cannot be put aside is not written over either.
+    REQUIRE(mkdir("choices.json.bad.1", 0755) == 0);
+    fs::write("choices.json.bad.1/x", "");
+    fs::write(file, cut);
+    CHECK(choices_file::read(file, parse).newer && fs::read(file) == cut);
+}
+
 int main()
 {
+    damaged_kept("names_bad", game_names::parse);
+    damaged_kept("owners_bad", play_owners::parse);
+    damaged_kept("covers_bad", game_covers::parse);
     test_round_trip();
     test_clean();
     test_original();

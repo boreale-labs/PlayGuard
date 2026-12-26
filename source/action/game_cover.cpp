@@ -14,6 +14,7 @@
 #include "action/title_names.hpp"
 #include "activity/icon_sheet.hpp"
 #include "ui/play_ui.hpp"
+#include "util/choices_file.hpp"
 #include "util/forwarder_icon.hpp"
 #include "util/game_covers.hpp"
 #include "util/homebrew_view.hpp"
@@ -43,8 +44,7 @@ game_covers::Covers& covers()
 {
     if (!s_loaded) {
         s_loaded = true;
-        std::string text;
-        if (paths::read_file(covers_file(), text)) s_covers = game_covers::parse(text);
+        s_covers = choices_file::read(covers_file(), game_covers::parse);
     }
     return s_covers;
 }

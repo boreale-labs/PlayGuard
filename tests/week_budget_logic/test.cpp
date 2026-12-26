@@ -253,6 +253,10 @@ static void test_order()
     // Changed: only the budget moves, the week the parent set stays.
     OrderResult r = order(file_on(), 420, console, true, 1);
     CHECK(r.status == OrderStatus::Changed && r.rules.week_budget_min == 420 && r.rules.nominal[0] == 60 && r.rules.active);
+    // The week of a budget already set does not move with the calendar's.
+    rules_file::Rules monday = file_on();
+    monday.week_first_day = 1;
+    CHECK(order(monday, 420, console, true, 4).rules.week_first_day == 1);
     // The same number: nothing to write.
     CHECK(order(file_on(), 300, console, true, 1).status == OrderStatus::Same);
     // Off: the key goes; the rules go off with it unless the pauses need them.
