@@ -26,6 +26,7 @@ void HomebrewsActivity::onContentAvailable()
         for (size_t i = 0; i < items->size() && !ui::quitting(); i++) {
             if (!(*items)[i].account.empty()) continue;
             for (const uint64_t id : titles[i]) {
+                if (ui::quitting()) return;
                 AccountPlay read[PLAYSTATS_MAX_ACCOUNTS];
                 Result rc = 0;
                 if (playstats_by_account(id, read, PLAYSTATS_MAX_ACCOUNTS, &rc) > 0) theirs[i] = true;

@@ -100,6 +100,7 @@ void GameActivity::onContentAvailable()
         auto found = std::make_shared<std::vector<AccountPlay>>();
         Result rc = 0;
         for (const uint64_t title : titles) {
+            if (ui::quitting()) return;
             AccountPlay read[PLAYSTATS_MAX_ACCOUNTS];
             Result one = 0;
             const size_t n = playstats_by_account(title, read, PLAYSTATS_MAX_ACCOUNTS, &one);

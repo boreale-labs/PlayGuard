@@ -56,7 +56,7 @@ bool on_verify_progress(void* ctx, u64 current, u64 total)
     aurore::sync([s, current, total]() {
         if (s->open) show_progress(s.get(), current, total);
     });
-    return !s->cancel.load();
+    return !s->cancel.load() && !ui::quitting();   // minutes for a big game: the exit does not wait for it
 }
 }   // namespace
 
