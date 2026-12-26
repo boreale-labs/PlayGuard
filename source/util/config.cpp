@@ -396,6 +396,7 @@ static void load_shared()
     read_string(j, "update_via", c.update_via);
     read_bool(j, "update_daily", c.update_daily);
     read_bool(j, "sphaira_entry", c.sphaira_entry);
+    read_bool(j, "pack_keep", c.pack_keep);
     look_extra::read(j, c.look);   // Seasonal decor, Appearance
     read_bool(j, "controller_led", c.controller_led);
     read_bool(j, "haptics", c.haptics);
@@ -567,6 +568,7 @@ bool snapshot(Snapshot& snap)
     j["update_via"]      = s_config.update_via;
     j["update_daily"]    = s_config.update_daily;
     j["sphaira_entry"]   = s_config.sphaira_entry;
+    j["pack_keep"]       = s_config.pack_keep;
     look_extra::write(j, s_config.look);
     if (s_old_look) look_back::put(j);
     j["controller_led"]  = s_config.controller_led;

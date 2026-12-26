@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 2713cd999103 -->
+<!-- translated from docs/features.md, sha256 02a315d21705 -->
 # 功能
 
 每個分頁能做什麼、PlayGuard 如何安全地寫入設定，以及主機把哪些時間算作遊玩時間。第一次使用 PlayGuard？請從[開始使用](getting-started.md)開始。返回 [README](../../README.md)。
@@ -632,6 +632,7 @@ PlayGuard 本身的設定：一個只有幾行的選單，每行顯示目前的�
 - 已安裝的 PlayGuard，在*說明與關於*最上方的卡片上：版本（有更新的版本時以琥珀色顯示；在卡片上按 Ⓐ 開啟它的**版本說明**）。
 - **更新**：上次檢查的時間，或新版本（琥珀色）。畫面上有立即檢查的 *檢查更新*、啟動時檢查的 *每天檢查更新*，以及 SD 卡上有商店時的下面兩行。
 - *更新方式*：在 PlayGuard 內（下載版本、檢查、取代自己並重新啟動），或透過 sphaira、Homebrew App Store，或手動（預設為在 PlayGuard 內；只有在設定為空時，才會在第一次更新時詢問）。交給商店更新時，會像變更設定一樣要求輸入PIN碼（*用PIN碼保護PlayGuard › 變更前*），Homebrew 選單鎖定期間則一律要求：商店可以啟動任何 homebrew。從 Homebrew App Store 或 sphaira 的 App Store 安裝時，會建議使用該商店，讓它能追蹤版本；商店的目錄還沒有新版本時（它在審核後才發布，通常晚幾天），PlayGuard 會說明這一點，並建議改為直接在 PlayGuard 內更新。*在 sphaira 的 GitHub 選單中顯示*（預設開啟）會讓 PlayGuard 保留在 sphaira 的 *GitHub* 選單中，每個版本一發布就能取得：開啟它時，*更新方式 › sphaira* 會指向那裡，不再詢問商店。
+- *安裝整合包時保留*（預設開啟；SD 卡上有 AIO-Switch-Updater 或 OQB-updater 時顯示）：用 OQB-updater 安裝整合包會清空 `/atmosphere/contents/`，進而刪除 PlayGuard 的模組（代理、救援模組）。PlayGuard 會在啟動時以及每次安裝或移除模組時，將自己的模組、設定和 Boréale 自製軟體的共用資料夾加入這些安裝器的保留清單（`/config/aio-switch-updater/preserve.txt`）。該檔案中您自己的行絕不會被修改；關閉後，只會移除 PlayGuard 新增的行。整合包變更 Atmosphère 時，被保留的模組維持原樣：之後請開啟 PlayGuard，確認其模組是最新的。
 - 已知有更新的版本時，PlayGuard 會開在**PlayGuard X.Y.Z 已發布**（它的日期和說明）：*更新*，或*稍後*，延後 1 天、1 週，最多 30 天。
 - 版本說明是 PlayGuard 自己的，和*主機*中 Atmosphère 與 hekate 的版本說明在同一個畫面：來自它在 GitHub 上的版本，每個版本一個分頁（已安裝的、較新的、較舊的），各自以卡片呈現重點並依主題列出所有變更，標明新增、改進或修正（用上方的按鈕或 ZL 和 ZR 在主題之間切換），保存在 SD 卡上供離線閱讀（已安裝版本的說明也內建在應用程式中，以防還沒有取得任何說明）。
 - 更新之後，PlayGuard 會開啟一次**X.Y.Z 更新內容**（同樣的重點，接著是 QR 碼）。
