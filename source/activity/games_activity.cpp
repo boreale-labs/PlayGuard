@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "activity/games_activity.hpp"
 
 #include <algorithm>
@@ -139,7 +140,7 @@ void GamesActivity::set_hints()
 {
     // Ⓨ says what it switches to.
     aurore::View* frame = this->getContentView();
-    frame->registerAction(aurore::getStr(std::format("playguard/library/views/{}", this->grid ? 0 : 1)), aurore::BUTTON_Y,
+    frame->registerAction(aurore::getStr(std::format("playguard/library/views/{}", this->grid ? 0 : 1)), keys::VIEW,
                           [this](aurore::View*) {
                               this->switch_view();
                               return true;

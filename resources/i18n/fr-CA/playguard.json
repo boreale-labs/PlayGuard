@@ -1812,9 +1812,6 @@
         "offline": "Hors ligne : notes enregistrées le {}.",
         "failed": "Les notes n'ont pas pu être récupérées. Appuyez sur X pour réessayer."
     },
-    "quick": {
-        "hint": "Langue et thème"
-    },
     "notices": {
         "pin_missing": "Le contrôle parental n'est pas configuré",
         "pin_missing_detail": "Pas encore de code PIN : la console n'est pas protégée.",

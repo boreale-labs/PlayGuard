@@ -1812,9 +1812,6 @@
         "offline": "Offline: notas guardadas a {}.",
         "failed": "Não foi possível obter as notas. Prima X para tentar de novo."
     },
-    "quick": {
-        "hint": "Idioma e tema"
-    },
     "notices": {
         "pin_missing": "O controlo parental não está configurado",
         "pin_missing_detail": "Ainda sem PIN: a consola não está protegida.",

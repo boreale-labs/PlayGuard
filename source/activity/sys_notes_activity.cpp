@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "activity/sys_notes_activity.hpp"
 
 #include <utility>
@@ -125,7 +126,7 @@ void SysNotesActivity::onContentAvailable()
         return true;
     }, true);
     const Which w = this->which;
-    this->getContentView()->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [w](aurore::View*) {
+    this->getContentView()->registerAction("playguard/hints/refresh"_i18n, keys::REFRESH, [w](aurore::View*) {
         sys_notes_flow::refresh(w, true);
         return true;
     });

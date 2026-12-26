@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "activity/game_check_activity.hpp"
 
 #include <algorithm>
@@ -55,7 +56,7 @@ void GameCheckActivity::onContentAvailable()
     cadran::List::row(all_games, "list", true);
     // A list or covers, as All games: Ⓡ, out of the way of the games.
     this->grid = config::get().check_grid;
-    this->view_action = this->getContentView()->registerAction(view_label(!this->grid), aurore::BUTTON_RB, [this](aurore::View*) {
+    this->view_action = this->getContentView()->registerAction(view_label(!this->grid), keys::VIEW, [this](aurore::View*) {
         this->switch_view();
         return true;
     });
@@ -699,7 +700,7 @@ void GameCheckActivity::show_view_action(bool shown)
     aurore::sync(ui::guarded(this->alive, [this, shown]() {
         if (shown == (this->view_action != 0)) return;
         if (shown) {
-            this->view_action = this->getContentView()->registerAction(view_label(!this->grid), aurore::BUTTON_RB,
+            this->view_action = this->getContentView()->registerAction(view_label(!this->grid), keys::VIEW,
                                                                        [this](aurore::View*) {
                                                                            this->switch_view();
                                                                            return true;
@@ -715,7 +716,7 @@ void GameCheckActivity::show_view_action(bool shown)
 void GameCheckActivity::set_view_hint()
 {
     // Its text only: Aurore goes through these actions while one runs.
-    this->getContentView()->updateActionHint(aurore::BUTTON_RB, view_label(!this->grid));
+    this->getContentView()->updateActionHint(keys::VIEW, view_label(!this->grid));
     aurore::Application::getGlobalHintsUpdateEvent()->fire();
 }
 

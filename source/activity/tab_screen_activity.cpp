@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "activity/tab_screen_activity.hpp"
 
 #include <utility>
@@ -91,15 +92,14 @@ void TabScreenActivity::onContentAvailable()
     aurore::View* content = this->getContentView();
     aurore::setHintsOptionalOwner(content);
     this->notice_listener = NoticeBell::attach(content);
-    content->registerAction("playguard/quick/hint"_i18n, aurore::BUTTON_BACK, [](aurore::View*) {
-        ui::quick_settings(ui::refresh_shown_tab);
+    const auto preferences = [](aurore::View*) {
+        klog::info("tab_screen", "-: opening Preferences");
+        TabScreenActivity::open(ui::tab::preferences);
         return true;
-    }, true);   // works, not in the footer: Preferences has both
+    };
+    content->registerAction("playguard/tabs/preferences"_i18n, keys::PREFERENCES, preferences, this->tab == ui::tab::preferences);
 #if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-    content->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_MINUS), [](aurore::View*) {
-        ui::quick_settings(ui::refresh_shown_tab);
-        return true;
-    });
+    content->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_MINUS), preferences);
 #endif
 }
 

@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "action/history_flow.hpp"
 
 #include <algorithm>
@@ -497,7 +498,7 @@ void offer_undo(std::function<void()> refresh)
     if (!history::undoable(s_last) || s_last.source == "undo") return;
     const history::Entry change = s_last;
     s_undo_view = top->getContentView();
-    s_undo_action = s_undo_view->registerAction("playguard/history/undo_hint"_i18n, aurore::BUTTON_RT, [change, refresh](aurore::View*) {
+    s_undo_action = s_undo_view->registerAction("playguard/history/undo_hint"_i18n, keys::UNDO, [change, refresh](aurore::View*) {
         withdraw_undo();
         open(change, refresh);
         return true;

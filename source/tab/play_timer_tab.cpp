@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "tab/play_timer_tab.hpp"
 
 #include <algorithm>
@@ -180,7 +181,7 @@ PlayTimerTab::PlayTimerTab()
     // the bell, language and theme, B, A): Ⓧ still reads the console again
     // (it does every 5 s anyway), out of sight; on the week it opens the
     // day's picker, which the keys under the week say.
-    this->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
+    this->registerAction("playguard/hints/refresh"_i18n, keys::REFRESH, [this](aurore::View*) {
         this->refresh();
         return true;
     }, true);

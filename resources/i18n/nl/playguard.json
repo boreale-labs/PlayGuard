@@ -1812,9 +1812,6 @@
         "offline": "Offline: opmerkingen van {}.",
         "failed": "De opmerkingen konden niet worden opgehaald. Druk op X om het opnieuw te proberen."
     },
-    "quick": {
-        "hint": "Taal en thema"
-    },
     "notices": {
         "pin_missing": "Ouderlijk toezicht is niet ingesteld",
         "pin_missing_detail": "Nog geen pincode: de console is niet beschermd.",

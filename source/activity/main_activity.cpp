@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "activity/main_activity.hpp"
 
 #include <chrono>
@@ -251,7 +252,7 @@ aurore::View* MainActivity::make_home()
 void MainActivity::start_home()
 {
     aurore::View* content = this->getContentView();
-    content->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
+    content->registerAction("playguard/hints/refresh"_i18n, keys::REFRESH, [this](aurore::View*) {
         this->read_home();
         return true;
     });
@@ -342,17 +343,15 @@ void MainActivity::onContentAvailable()
     // a screen's own keys need their room (Aurore, patch 0020).
     aurore::setHintsOptionalOwner(this->getContentView());
     this->notice_listener = NoticeBell::attach(this->getContentView());
-    // −: the language and the theme, in the footer (also a tap on them in
-    // the header, which shows them).
-    this->getContentView()->registerAction("playguard/quick/hint"_i18n, aurore::BUTTON_BACK, [](aurore::View*) {
-        ui::quick_settings(ui::refresh_shown_tab);
+    // −: Preferences, in the footer.
+    const auto preferences = [](aurore::View*) {
+        klog::info("ui", "-: opening Preferences");
+        ui::open_tab(ui::tab::preferences);
         return true;
-    }, cadran::horizon::wanted());   // the landscape's footer stays short: Preferences has both
+    };
+    this->getContentView()->registerAction("playguard/tabs/preferences"_i18n, keys::PREFERENCES, preferences);
 #if !defined(__SWITCH__) && !defined(__EMSCRIPTEN__)
-    this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_MINUS), [](aurore::View*) {
-        ui::quick_settings(ui::refresh_shown_tab);
-        return true;
-    });
+    this->getContentView()->registerAction(aurore::AuroreKeyCombination(aurore::AURORE_KBD_KEY_MINUS), preferences);
 #endif
 
     // Preferences › Start on: that tab rather than Today (first, so the

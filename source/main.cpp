@@ -19,6 +19,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 
+#include "ui/keys.hpp"
 #include "sim/sim_archive.hpp"
 #endif
 #ifdef __EMSCRIPTEN__
@@ -451,6 +452,7 @@ void register_views()
     aurore::Application::registerXMLView("BackupsTab",      BackupsTab::create);
     aurore::Application::registerXMLView("ConsoleTab",      ConsoleTab::create);
     aurore::Application::registerXMLView("ConnectionsTab",  ConnectionsTab::create);
+    keys::map_keyboard();   // L3 and R3 on a keyboard (desktop, web)
     aurore::Application::registerXMLView("PreferencesTab",  PreferencesTab::create);
     aurore::Application::registerXMLView("AboutTab",        AboutTab::create);
 

@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "activity/play_timer_perday_activity.hpp"
 
 #include <algorithm>
@@ -51,7 +52,7 @@ void PlayTimerPerDayActivity::bind_buttons()
     // (show_save). Not Y: Y deleted a profile elsewhere, and a button must not
     // mean both.
 
-    if (!this->profile_mode) this->getContentView()->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
+    if (!this->profile_mode) this->getContentView()->registerAction("playguard/hints/refresh"_i18n, keys::REFRESH, [this](aurore::View*) {
         this->reload();
         this->rerender();
         return true;

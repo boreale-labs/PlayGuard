@@ -3342,10 +3342,10 @@ if LIBRARY:
     total = listed()[-1].split(" of ")[1].split()[0]
     if listed()[-1] != f"{total} of {total} games (grid)":
         fail("\"Show every game\" did not list them all: " + repr(listed()))
-    key("y")                   # the list instead, on the same game
+    key("v")                   # the list instead, on the same game
     shot("04_list")
     if listed()[-1] != f"{total} of {total} games (list)":
-        fail("Y did not switch to the list: " + repr(listed()))
+        fail("V did not switch to the list: " + repr(listed()))
     # The letters typed go to the game, however far it is ("Game 100", built with every game), in
     # the list as in the covers.
     def typed(text):
@@ -3359,12 +3359,12 @@ if LIBRARY:
     typed("game 100")
     on_row("Game 100")
     shot("05_typed_list")
-    key("y")                   # back to the covers, on the same game
+    key("v")                   # back to the covers, on the same game
     time.sleep(1.2)            # past the search under way (a second)
     typed("game 05")
     shot("06_typed_covers")
     time.sleep(1.2)
-    key("y")                   # a cover has no words in the log: the list opens on its game
+    key("v")                   # a cover has no words in the log: the list opens on its game
     on_row("Game 050")
     finish()
 if MOVED:
@@ -5865,12 +5865,12 @@ key("Escape")
 key("Return")
 time.sleep(0.6)
 shot("27_games_cached")
-# The same games as covers, then back to the list (Ⓡ: the R key), the
+# The same games as covers, then back to the list (L3: the V key), the
 # focus kept on the first game.
-key("r")
+key("v")
 time.sleep(0.6)
 shot("27_games_grid")      # covers with their problem, by section
-key("r")
+key("v")
 time.sleep(0.6)
 # Robot Factory (the first game): only its update needs a newer firmware;
 # removing the update (the fix, the first button) makes it work again.
@@ -6011,9 +6011,9 @@ key("Return")
 shot("28b_activity_game_accounts")   # Alice, Léo, and the time on no account
 key("Escape")
 key("Escape")
-key("y")                   # All games as a list
+key("v")                   # All games as a list
 shot("28c_activity_games_list")
-key("y")                   # covers again (the config keeps the choice)
+key("v")                   # covers again (the config keeps the choice)
 key("Escape")
 key_to_end("Up", hold=0.15)   # the top: the accounts' chips
 key_to_end("Right")        # the row's last chip: Export

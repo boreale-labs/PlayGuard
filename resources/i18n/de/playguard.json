@@ -1812,9 +1812,6 @@
         "offline": "Offline: Hinweise vom {}.",
         "failed": "Die Hinweise konnten nicht abgerufen werden. Drücken Sie X, um es erneut zu versuchen."
     },
-    "quick": {
-        "hint": "Sprache & Design"
-    },
     "notices": {
         "pin_missing": "Die Jugendschutzeinstellungen sind nicht eingerichtet",
         "pin_missing_detail": "Noch keine PIN: Die Konsole ist nicht geschützt.",
