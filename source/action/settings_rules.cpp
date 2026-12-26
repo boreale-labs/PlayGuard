@@ -70,4 +70,10 @@ bool fallback(SyncConf& conf)
     return true;
 }
 
+Erasable erasable(const Facts& f)
+{
+    if (f.pin_known || f.level_set || (f.timer_read && f.configured)) return Erasable::SOMETHING;
+    return f.no_pin && f.no_level && f.timer_read ? Erasable::NOTHING : Erasable::UNKNOWN;
+}
+
 }   // namespace settings_rules

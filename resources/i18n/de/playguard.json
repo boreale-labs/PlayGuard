@@ -628,8 +628,12 @@
         "unlocked": "Altersbeschränkungen vorübergehend aufgehoben.",
         "unlock_err": "Aufheben fehlgeschlagen",
         "banner_action": "Wieder aktivieren",
-        "delete": "Alle Altersbeschränkungen löschen…",
-        "delete_body": "Alle Altersbeschränkungen löschen?\n\nDadurch werden die Geheimzahl, alle Einschränkungen und das Spielzeitlimit gelöscht. Das kann nicht rückgängig gemacht werden, aber zuvor wird eine Sicherung der Einstellungen (ohne Geheimzahl) auf der SD-Karte gespeichert: Sicherungen › Sicherung wiederherstellen.",
+        "delete": "Kindersicherung der Konsole löschen…",
+        "delete_body": "Kindersicherung der Konsole löschen?\n\nPIN, Beschränkungen und Spielzeitlimit werden gelöscht: Danach kann jeder alles spielen, jederzeit und ohne Code. Spiele und Speicherdaten bleiben erhalten.\n\nDas lässt sich nicht rückgängig machen, aber die Einstellungen (ohne PIN) werden vorher auf der SD-Karte gesichert: Sicherungen › Sicherung wiederherstellen.",
+        "delete_nothing": "Nichts zu löschen",
+        "delete_unknown": "Status nicht lesbar",
+        "delete_nothing_why": "Es gibt nichts zu löschen: Diese Konsole hat weder PIN noch Beschränkungen noch ein Spielzeitlimit.",
+        "delete_linked": "Die Nintendo-App bleibt verknüpft: Bei der nächsten Synchronisierung kann sie wieder Limits setzen. Trenne sie vorher, um das zu verhindern (Schutz › Altersbeschränkungen-App).",
         "delete_body2": "Letzte Prüfung: Jetzt alles löschen?",
         "delete_confirm": "Löschen",
         "delete_confirm2": "Endgültig löschen",
@@ -2360,7 +2364,8 @@
             "what": "Hebt alle Beschränkungen und das Spielzeitlimit auf, bis Sie sie wieder einschalten oder die Konsole neu startet."
         },
         "delete_all": {
-            "what": "Löscht die Geheimzahl, alle Beschränkungen und das Spielzeitlimit von der Konsole. Die Einstellungen, ohne die Geheimzahl, werden zuerst auf der SD-Karte gesichert."
+            "what": "Löscht die Kindersicherung dieser Konsole: PIN, Beschränkungen und Spielzeitlimit. Das ist nicht dasselbe wie die Nintendo-App zu trennen; dafür gibt es einen eigenen Bildschirm (Altersbeschränkungen-App).",
+            "limits": "Die Einstellungen (ohne PIN) werden vorher auf der SD-Karte gesichert. Ohne PIN lässt sich geschützte Homebrew frei starten. Die Zeile ist ausgegraut, wenn es nichts zu löschen gibt."
         },
         "phone_app": {
             "what": "Die Nintendo-App Altersbeschränkungen ist mit dieser Konsole verknüpft. Bei der nächsten Synchronisierung kann sie die Einstellungen aus PlayGuard überschreiben. Hier heben Sie die Verknüpfung auf, auch offline."

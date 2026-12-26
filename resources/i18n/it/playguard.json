@@ -628,8 +628,12 @@
         "unlocked": "Filtro famiglia sbloccato temporaneamente.",
         "unlock_err": "Impossibile sbloccare",
         "banner_action": "Riattiva",
-        "delete": "Elimina il filtro famiglia…",
-        "delete_body": "Vuoi eliminare il filtro famiglia?\n\nVerranno cancellati il PIN, tutte le limitazioni e il limite di tempo di gioco. L'operazione è irreversibile, ma prima viene salvato un backup delle impostazioni (PIN escluso) sulla scheda SD: Backup › Ripristina un backup.",
+        "delete": "Eliminare il filtro famiglia dalla console…",
+        "delete_body": "Eliminare il filtro famiglia dalla console?\n\nVengono cancellati il PIN, le restrizioni e il limite di tempo di gioco: poi chiunque può giocare a tutto, a qualsiasi ora e senza codice. Giochi e dati di salvataggio restano.\n\nL'operazione è irreversibile, ma prima le impostazioni (senza il PIN) vengono salvate sulla scheda SD: Backup › Ripristina un backup.",
+        "delete_nothing": "Niente da eliminare",
+        "delete_unknown": "Stato non leggibile",
+        "delete_nothing_why": "Non c'è niente da eliminare: questa console non ha PIN, restrizioni né limite di tempo di gioco.",
+        "delete_linked": "L'app Nintendo resta collegata: alla prossima sincronizzazione può rimettere dei limiti. Per evitarlo, scollegala prima (Protezione › App Filtro famiglia).",
         "delete_body2": "Ultima conferma: vuoi eliminare tutto ora?",
         "delete_confirm": "Elimina",
         "delete_confirm2": "Elimina definitivamente",
@@ -2360,7 +2364,8 @@
             "what": "Toglie tutte le limitazioni e il limite di tempo di gioco finché non li riattivi, o fino al riavvio della console."
         },
         "delete_all": {
-            "what": "Cancella dalla console il PIN, tutte le limitazioni e il limite di tempo di gioco. Le impostazioni, senza il PIN, vengono prima salvate sulla scheda SD."
+            "what": "Cancella il filtro famiglia di questa console: il PIN, le restrizioni e il limite di tempo di gioco. Non è come scollegare l'app Nintendo, che ha una sua schermata (App Filtro famiglia).",
+            "limits": "Prima le impostazioni, senza il PIN, vengono salvate sulla scheda SD. Senza PIN, gli homebrew protetti si aprono liberamente. La riga è in grigio quando non c'è niente da eliminare."
         },
         "phone_app": {
             "what": "L'app Filtro famiglia di Nintendo è collegata a questa console. Alla prossima sincronizzazione può sovrascrivere le impostazioni fatte in PlayGuard. Scollegala qui, anche offline."

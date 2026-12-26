@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 e0670635973c -->
 # Dépannage
 
 Reprendre la main sur une console bloquée, les problèmes courants, signaler un bug, et le mode développeur. Retour au [README](../../README.md).
@@ -11,11 +11,11 @@ PlayGuard ne voit que le contrôle parental du système sur lequel il tourne : *
 
 Vous connaissez le code PIN, mais l'application mobile de l'ancien propriétaire est toujours associée (la dissociation échoue, ou la réinitialisation demande son compte).
 
-*Protection › App Contrôle parental*, puis, si vous ne voulez plus du tout de contrôle parental, *Protection › Avancé › Supprimer tout le contrôle parental*. Les deux fonctionnent hors ligne, en emuMMC comme en sysMMC.
+*Protection › App Contrôle parental*, puis, si vous ne voulez plus du tout de contrôle parental, *Protection › Avancé › Supprimer le contrôle parental de la console*. Les deux fonctionnent hors ligne, en emuMMC comme en sysMMC.
 
 ### Code PIN oublié
 
-*Afficher le code PIN* demande lui-même le code PIN : il ne peut pas aider ici. Avec le module système de récupération installé (ci-dessous), déposez un fichier `RESCUE` et redémarrez : l'écran de récupération en définit alors un nouveau (il n'affiche jamais l'ancien). Sans lui, *Supprimer tout le contrôle parental* permet de repartir de zéro (une sauvegarde des réglages est d'abord enregistrée ; elle ne contient jamais le code PIN) : avec *Protéger PlayGuard par le code PIN* actif (par défaut, *Avant une modification*), mettez d'abord la carte SD dans un ordinateur et passez `"pin_lock"` à `"off"` dans `sd:/config/playguard/config.json`.
+*Afficher le code PIN* demande lui-même le code PIN : il ne peut pas aider ici. Avec le module système de récupération installé (ci-dessous), déposez un fichier `RESCUE` et redémarrez : l'écran de récupération en définit alors un nouveau (il n'affiche jamais l'ancien). Sans lui, *Supprimer le contrôle parental de la console* permet de repartir de zéro (une sauvegarde des réglages est d'abord enregistrée ; elle ne contient jamais le code PIN) : avec *Protéger PlayGuard par le code PIN* actif (par défaut, *Avant une modification*), mettez d'abord la carte SD dans un ordinateur et passez `"pin_lock"` à `"off"` dans `sd:/config/playguard/config.json`.
 
 ### Le minuteur bloque tout (limite à 0 min) et le code PIN est oublié
 

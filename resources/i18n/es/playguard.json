@@ -628,8 +628,12 @@
         "unlocked": "Control parental desbloqueado temporalmente.",
         "unlock_err": "No se ha podido desbloquear",
         "banner_action": "Reactivar",
-        "delete": "Eliminar todo el control parental…",
-        "delete_body": "¿Eliminar todo el control parental?\n\nEsto borra el PIN, todas las restricciones y el límite de tiempo de juego. No se puede deshacer, pero antes se guarda una copia de seguridad de los ajustes (sin el PIN) en la tarjeta SD: Copias › Restaurar una copia.",
+        "delete": "Eliminar el control parental de la consola…",
+        "delete_body": "¿Eliminar el control parental de la consola?\n\nSe borran el PIN, las restricciones y el límite de tiempo de juego: después, cualquiera puede jugar a todo, a cualquier hora y sin código. Los juegos y las partidas guardadas se conservan.\n\nNo se puede deshacer, pero antes se guardan los ajustes (sin el PIN) en la tarjeta SD: Copias de seguridad › Restaurar una copia.",
+        "delete_nothing": "Nada que eliminar",
+        "delete_unknown": "Estado no legible",
+        "delete_nothing_why": "No hay nada que eliminar: esta consola no tiene PIN, restricciones ni límite de tiempo de juego.",
+        "delete_linked": "La aplicación de Nintendo sigue vinculada: en su próxima sincronización puede volver a poner límites. Para evitarlo, desvincúlala antes (Protección › App Control parental).",
         "delete_body2": "Última comprobación: ¿eliminarlo todo ahora?",
         "delete_confirm": "Eliminar",
         "delete_confirm2": "Eliminar definitivamente",
@@ -2360,7 +2364,8 @@
             "what": "Levanta todas las restricciones y el límite de tiempo de juego hasta que los vuelvas a activar, o hasta que se reinicie la consola."
         },
         "delete_all": {
-            "what": "Borra de la consola el PIN, todas las restricciones y el límite de tiempo de juego. Los ajustes, sin el PIN, se guardan antes en la tarjeta SD."
+            "what": "Borra el control parental de esta consola: el PIN, las restricciones y el límite de tiempo de juego. No es lo mismo que desvincular la aplicación de Nintendo, que tiene su propia pantalla (App Control parental).",
+            "limits": "Antes se guardan los ajustes, sin el PIN, en la tarjeta SD. Sin PIN, el homebrew protegido se abre libremente. La línea aparece en gris cuando no hay nada que eliminar."
         },
         "phone_app": {
             "what": "La aplicación Control parental de Nintendo está vinculada a esta consola. En su próxima sincronización puede sobrescribir los ajustes hechos en PlayGuard. Desvincúlala aquí, incluso sin conexión."

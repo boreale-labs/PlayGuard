@@ -13,6 +13,7 @@
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/session_pause.hpp"
+#include "action/settings_facts.hpp"
 #include "activity/forwarders_pickers.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -51,7 +52,21 @@ Lines ProtectionScreen::advanced_lines()
         ui::save_config();
     });
     relock.help = "playguard/help/auto_relock";
-    Line remove = settings_lines::value("pr_delete", "trash", "playguard/security/delete"_i18n, {}, [this](After) {
+    // Grey once there is nothing left to delete, and it says so; not read, it
+    // says that instead and stays usable.
+    auto says = [this]() -> std::string {
+        switch (this->erasable) {
+            case settings_rules::Erasable::NOTHING: return "playguard/security/delete_nothing"_i18n;
+            case settings_rules::Erasable::UNKNOWN: return "playguard/security/delete_unknown"_i18n;
+            case settings_rules::Erasable::SOMETHING: break;
+        }
+        return {};
+    };
+    Line remove = settings_lines::value("pr_delete", "trash", "playguard/security/delete"_i18n, says, [this](After) {
+        if (!app::read_only() && this->erasable == settings_rules::Erasable::NOTHING) {
+            klog::info("tab", "protection: delete-all refused (nothing to delete)");
+            return ui::refuse("playguard/security/delete_nothing_why"_i18n);
+        }
         klog::info("tab", "protection: delete-all asked (read-only {})", app::read_only());
         console_actions::delete_all("", this->refresher());
     });
@@ -149,13 +164,23 @@ void ProtectionScreen::refresh()
         pctl_status_fetch(&this->st);
         session_pause::shown_as_locked(&this->st, nullptr);   // the restrictions as they are for the child
     }
+    if (this->kind == Kind::ADVANCED) {
+        pctl_status_fetch(&this->st);
+        PtState pt = {};
+        pctl_play_timer_query(&pt);
+        settings_rules::Facts facts;
+        settings_facts::controls(facts, this->st);
+        settings_facts::timer(facts, pt);
+        this->erasable = settings_rules::erasable(facts);
+        klog::debug("tab", "protection: delete-all has something to delete: {} (0 yes, 1 no, 2 not read)", (int)this->erasable);
+    }
     klog::verbose("tab", "protection: screen '{}' refreshed", id_of(this->kind));
     this->rows->refresh();
     // Read-only: what writes stays in sight, greyed (A says why).
     const bool writable = !app::read_only();
     for (const char* id : { "pr_relock", "rs_age", "rs_sns", "rs_comm", "fw_pause", "fw_wait" })
         if (aurore::DetailCell* cell = this->rows->cell(id)) ui::show_writable(cell, writable && (this->kind != Kind::CUSTOM_LEVEL || this->st.settings_ok));
-    if (aurore::DetailCell* cell = this->rows->cell("pr_delete")) ui::show_writable(cell, writable, "cadran/coral", "cadran/text2");
+    if (aurore::DetailCell* cell = this->rows->cell("pr_delete")) ui::show_writable(cell, writable && this->erasable != settings_rules::Erasable::NOTHING, "cadran/coral", "cadran/text2");
 }
 
 void ProtectionScreen::pick_age()

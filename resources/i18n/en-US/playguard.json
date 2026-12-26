@@ -628,8 +628,12 @@
         "unlocked": "Parental controls temporarily unlocked.",
         "unlock_err": "Could not unlock",
         "banner_action": "Turn back on",
-        "delete": "Delete all parental controls…",
-        "delete_body": "Delete all parental controls?\n\nThis wipes the PIN, every restriction and the play-time limit. It cannot be undone, but a backup of the settings (not the PIN) is saved on the SD card first: Backups › Restore a backup.",
+        "delete": "Delete parental controls from this console…",
+        "delete_body": "Delete parental controls from this console?\n\nThis deletes the PIN, the restrictions and the play-time limit: anyone can then play anything, at any time, without a code. Games and saves stay.\n\nIt cannot be undone, but the settings (not the PIN) are saved on the SD card first: Backups › Restore a backup.",
+        "delete_nothing": "Nothing to delete",
+        "delete_unknown": "State not read",
+        "delete_nothing_why": "There is nothing to delete: this console has no PIN, no restriction and no play-time limit.",
+        "delete_linked": "Nintendo's app stays linked: at its next synchronization it can set limits again. To prevent that, unlink it first (Protection › Parental Controls app).",
         "delete_body2": "Last check: delete everything now?",
         "delete_confirm": "Delete",
         "delete_confirm2": "Delete permanently",
@@ -2360,7 +2364,8 @@
             "what": "Lifts every restriction and the play-time limit until you turn them back on, or until the console restarts."
         },
         "delete_all": {
-            "what": "Wipes the PIN, every restriction and the play-time limit from the console. The settings, not the PIN, are first saved to the SD card."
+            "what": "Deletes this console's own parental controls: the PIN, the restrictions and the play-time limit. It is not the same as unlinking Nintendo's app, which has its own screen (Parental Controls app).",
+            "limits": "The settings, not the PIN, are first saved to the SD card. Without a PIN, protected homebrew opens freely. The line is greyed when there is nothing to delete."
         },
         "phone_app": {
             "what": "Nintendo's Parental Controls app is linked to this console. At its next synchronization, it can overwrite the settings made in PlayGuard. Unlink it here, even offline."

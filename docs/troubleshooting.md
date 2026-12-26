@@ -10,11 +10,11 @@ PlayGuard only sees the parental controls of the system it runs on: **emuMMC and
 
 You know the PIN, but the previous owner's phone app is still linked (unlinking fails, or a factory reset asks for their account).
 
-*Protection › Parental Controls app*, then, if you want no parental controls at all, *Protection › Advanced › Delete all parental controls*. Both work offline, on emuMMC as on sysMMC.
+*Protection › Parental Controls app*, then, if you want no parental controls at all, *Protection › Advanced › Delete parental controls from this console*. Both work offline, on emuMMC as on sysMMC.
 
 ### PIN forgotten
 
-*Show the PIN* asks for the PIN itself, so it cannot help here. With the recovery sysmodule installed (below), drop a `RESCUE` file and restart: the recovery screen then sets a new one (it never shows the old one). Without it, *Delete all parental controls* starts again (a settings backup is saved first; it never contains the PIN): with *Protect PlayGuard with the PIN* on (the default, *Before a change*), put the SD card in a computer and set `"pin_lock"` to `"off"` in `sd:/config/playguard/config.json` first.
+*Show the PIN* asks for the PIN itself, so it cannot help here. With the recovery sysmodule installed (below), drop a `RESCUE` file and restart: the recovery screen then sets a new one (it never shows the old one). Without it, *Delete parental controls from this console* starts again (a settings backup is saved first; it never contains the PIN): with *Protect PlayGuard with the PIN* on (the default, *Before a change*), put the SD card in a computer and set `"pin_lock"` to `"off"` in `sd:/config/playguard/config.json` first.
 
 ### The play timer blocks everything (0-minute limit) and the PIN is forgotten
 

@@ -366,7 +366,7 @@ One line for each thing, its state at the end; each opens its own short screen, 
 - **Protected homebrew ›** the homebrew on the HOME menu, which of them ask for the PIN, and the homebrew menu's own lock ([below](#forwarders)). The line says *Menu locked* or *Menu open*; nothing without a PIN.
 - **Parental Controls app ›** only while it is linked; in amber when its next sync would overwrite the limits.
 - **Unlock temporarily:** lifts every restriction until you turn them back on, or until the console restarts. Not shown without a PIN, nor while unlocked.
-- **Advanced ›** *Turn parental controls back on after a change* (whether PlayGuard turns parental controls back on by itself right after a change that needed the unlock, on by default; off, the line says *Stays unlocked after a change* in amber) and, last and apart, [*Delete all parental controls*](#delete-all-parental-controls).
+- **Advanced ›** *Turn parental controls back on after a change* (whether PlayGuard turns parental controls back on by itself right after a change that needed the unlock, on by default; off, the line says *Stays unlocked after a change* in amber) and, last and apart, [*Delete parental controls from this console*](#delete-parental-controls-from-this-console).
 
 ### Age restrictions
 
@@ -419,9 +419,13 @@ The PIN in PlayGuard itself:
 - When Atmosphère's DNS redirection (`atmosphere/hosts`) sends Nintendo's parental-control server elsewhere, the app cannot synchronize: PlayGuard then says *sync blocked (DNS)* here and mentions the app nowhere else (no note in the dialogs, no bell entry, no first-steps step, no pill on *Today*, no help to decode, and unlinking asks without saying what the app would overwrite).
 - While it is linked and can sync, *Before unlinking: help decode…* opens the block comparison (see [CONTRIBUTING.md](../CONTRIBUTING.md#no-code-needed)).
 
-### Delete all parental controls
+### Delete parental controls from this console
 
-*Protection › Advanced*. Two confirmations, irreversible; a backup of the settings is saved first.
+*Protection › Advanced*. It deletes the console's own parental controls: the PIN, every restriction and the play-time limit. Anyone can then play anything, at any time, without a code, and protected homebrew opens freely; games and saves stay. Two confirmations, irreversible; a backup of the settings (never the PIN) is saved first.
+
+It is **not** unlinking Nintendo's Parental Controls app (*Protection › Parental Controls app*). While the app is linked and can synchronize, the confirmation says so: its next synchronization can set limits again.
+
+The line is greyed, *Nothing to delete*, when the console has no PIN, no restriction level and no play-time limit. When one of them cannot be read and none of the others is set, it says *State not read* and stays usable.
 
 ### Forwarders
 

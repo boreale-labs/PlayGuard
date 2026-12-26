@@ -23,7 +23,7 @@ Then open PlayGuard **over a game**, with a parent's user ([why](compatibility.m
 
 ## Removing it
 
-Delete `sd:/switch/playguard/` (the app) and, to remove its files too, `sd:/config/playguard/`; with the optional sysmodules, also `sd:/atmosphere/contents/4200000000505247/` (recovery) and `sd:/atmosphere/contents/4200000000504741/` (the agent), or remove them first in *Connections › Components*. The limits, the PIN and the restrictions are the console's own: they **stay on the console**. To remove them as well, use *Protection › Delete all parental controls* first.
+Delete `sd:/switch/playguard/` (the app) and, to remove its files too, `sd:/config/playguard/`; with the optional sysmodules, also `sd:/atmosphere/contents/4200000000505247/` (recovery) and `sd:/atmosphere/contents/4200000000504741/` (the agent), or remove them first in *Connections › Components*. The limits, the PIN and the restrictions are the console's own: they **stay on the console**. To remove them as well, use *Protection › Advanced › Delete parental controls from this console* first.
 
 ## Files on the SD card
 

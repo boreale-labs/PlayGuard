@@ -628,8 +628,12 @@
         "unlocked": "Controle dos pais desbloqueado temporariamente.",
         "unlock_err": "Não foi possível desbloquear",
         "banner_action": "Reativar",
-        "delete": "Excluir todo o controle dos pais…",
-        "delete_body": "Excluir todo o controle dos pais?\n\nIsso apaga o PIN, todas as restrições e o limite de tempo de jogo. Não pode ser desfeito, mas antes um backup das configurações (sem o PIN) é salvo no cartão SD: Backups › Restaurar um backup.",
+        "delete": "Apagar o controle dos pais do console…",
+        "delete_body": "Apagar o controle dos pais do console?\n\nO PIN, as restrições e o limite de tempo de jogo são apagados: depois, qualquer pessoa pode jogar tudo, a qualquer hora e sem código. Os jogos e os dados salvos continuam.\n\nNão dá para desfazer, mas antes os ajustes (sem o PIN) são salvos no cartão SD: Backups › Restaurar um backup.",
+        "delete_nothing": "Nada para apagar",
+        "delete_unknown": "Estado ilegível",
+        "delete_nothing_why": "Não há nada para apagar: este console não tem PIN, restrições nem limite de tempo de jogo.",
+        "delete_linked": "O aplicativo da Nintendo continua vinculado: na próxima sincronização ele pode voltar a impor limites. Para evitar isso, desvincule-o antes (Proteção › App Controle dos pais).",
         "delete_body2": "Última confirmação: excluir tudo agora?",
         "delete_confirm": "Excluir",
         "delete_confirm2": "Excluir definitivamente",
@@ -2360,7 +2364,8 @@
             "what": "Suspende todas as restrições e o limite de tempo de jogo até você reativá-los, ou até o console reiniciar."
         },
         "delete_all": {
-            "what": "Apaga do console o PIN, todas as restrições e o limite de tempo de jogo. As configurações, sem o PIN, são salvas antes no cartão SD."
+            "what": "Apaga o controle dos pais deste console: o PIN, as restrições e o limite de tempo de jogo. Não é o mesmo que desvincular o aplicativo da Nintendo, que tem a própria tela (App Controle dos pais).",
+            "limits": "Antes, os ajustes, sem o PIN, são salvos no cartão SD. Sem PIN, o homebrew protegido abre livremente. A linha fica cinza quando não há nada para apagar."
         },
         "phone_app": {
             "what": "O aplicativo Controle dos Pais da Nintendo está vinculado a este console. Na próxima sincronização, ele pode substituir as configurações feitas no PlayGuard. Desvincule-o aqui, mesmo offline."
