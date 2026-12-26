@@ -400,7 +400,7 @@ The PIN in PlayGuard itself:
 | *To open PlayGuard* | A lock screen at start |
 
 - Once entered, the PIN holds until PlayGuard closes; *Ask for the PIN again after 5 minutes* (on by default) asks again after them, and brings *To open PlayGuard*'s lock screen back when PlayGuard returns after 5 min or more out of focus.
-- Checked in the service layer, so no change skips it; locking again never asks. *Show the PIN* asks for it every time, in every mode and even right after it was entered, and a missing or damaged `config.json` counts as *Before a change*.
+- Checked in the service layer, so no change skips it, those kept on the SD card included (the weekly limit, the eye-care pauses, the profiles and the scheduled one); locking again never asks. *Show the PIN* asks for it every time, in every mode and even right after it was entered, and a missing or damaged `config.json` counts as *Before a change*.
 - The console shows the app's last image, blurred, above its PIN screen: PlayGuard draws a plain one for it, in the colours of its theme, with why the PIN is asked (*To open PlayGuard*, *To change a setting*, *To show the PIN*), so the screen being protected is not what is seen behind.
 #### The PIN pauses parental controls while you are in PlayGuard
 

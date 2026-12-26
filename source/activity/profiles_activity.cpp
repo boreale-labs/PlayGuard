@@ -7,6 +7,7 @@
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/ui/cadran_list.hpp>
 
+#include "action/pin_lock.hpp"
 #include "action/profile_flow.hpp"
 #include "action/schedule_flow.hpp"
 #include "action/sync_flow.hpp"
@@ -149,6 +150,13 @@ bool ProfilesActivity::store(const profiles::Profile& p, const std::string& ok_t
 {
     std::string err;
     klog::debug("profiles", "saving profile '{}'", p.name);
+    // The PIN of a change to the console: a profile is put in force later
+    // without a look at what it holds (Home Assistant, a scheduled one).
+    if (!pin_lock::allow_change()) {
+        klog::info("profiles", "profile '{}' not saved: no PIN", p.name);
+        ui::refuse(pin_lock::refusal_text());
+        return false;
+    }
     if (!profiles::save(p, &err)) {
         klog::error("profiles", "profile '{}' not saved: {}", p.name, err);
         ui::error("playguard/play_timer/profile_save_err"_i18n, err);
@@ -213,7 +221,10 @@ void ProfilesActivity::remove(const profiles::Profile& p)
                            // frame): rebuilt under it, the list would delete
                            // the cell the dialog gives the focus back to.
                            aurore::sync([this]() { this->rebuild(); });
-                           if (profiles::remove(file)) {
+                           if (!pin_lock::allow_change()) {
+                               klog::info("profiles", "profile '{}' not deleted: no PIN", name);
+                               ui::refuse(pin_lock::refusal_text());
+                           } else if (profiles::remove(file)) {
                                sync_flow::profiles_changed();
                                ui::notify(aurore::getStr("playguard/play_timer/profile_deleted", name));
                            } else

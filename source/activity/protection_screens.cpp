@@ -10,6 +10,7 @@
 #include "action/console_actions.hpp"
 #include "action/forwarder_flow.hpp"
 #include "action/history_flow.hpp"
+#include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/session_pause.hpp"
 #include "activity/forwarders_pickers.hpp"
@@ -43,6 +44,8 @@ Lines ProtectionScreen::advanced_lines()
 {
     // After a change PlayGuard made with a temporary unlock: on at once, or offered.
     Line relock = settings_lines::toggle("pr_relock", "lock", "playguard/tools/auto_relock"_i18n, []() { return config::get().auto_relock; }, [](bool on) {
+        // Off, the console stays unlocked after a change until somebody locks it.
+        if (!on && !pin_lock::allow_change()) return ui::refuse(pin_lock::refusal_text());
         klog::info("tab", "protection: auto relock {} -> {}", config::get().auto_relock, on);
         config::get().auto_relock = on;
         ui::save_config();

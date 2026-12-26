@@ -13,6 +13,7 @@
 #include <array>
 #include <cstring>
 
+#include "action/breaks_flow.hpp"
 #include "action/console_lock.hpp"
 #include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
@@ -40,6 +41,7 @@ std::vector<std::string> said;
 
 static PtState s_console;
 static config::Config s_config;
+static bool s_pin = true;   // the PIN, when a change asks for it
 
 config::Config& config::get() { return s_config; }
 bool app::read_only() { return false; }
@@ -47,6 +49,7 @@ bool console_lock::active() { return s_config.console_lock; }
 pin_lock::Tightening::Tightening() {}
 pin_lock::Tightening::~Tightening() {}
 std::shared_ptr<const PlayStats> play_data::latest(const Key&) { return nullptr; }
+extern "C" Result core_change_allowed(void) { return s_pin ? 0 : NXM_RC_NOT_CONFIRMED; }
 extern "C" void pctl_play_timer_query(PtState* out) { *out = s_console; }
 
 // boreale-link's own (sync_exec.c, whose suite is tests/sync_exec): the rest of
@@ -77,14 +80,16 @@ void confirm_write(const std::string&, const std::string&, std::function<void(bo
 {
     write(false);
 }
-void finish_write(Result rc, bool, const std::string&, const std::string&, std::function<void()>) { CHECK(rc == 0); }
+void finish_write(Result rc, bool, const std::string&, const std::string&, std::function<void()>) { CHECK(rc == core_change_allowed()); }
 Result write_days(const uint16_t days[7], const std::string&, const std::string&)
 {
+    if (const Result rc = core_change_allowed()) return rc;
     std::copy(days, days + 7, s_console.day_min);
     return 0;
 }
 Result clear_days(const std::string&)
 {
+    if (const Result rc = core_change_allowed()) return rc;
     std::fill(s_console.day_min, s_console.day_min + 7, PT_DAY_NOLIMIT);
     return 0;
 }
@@ -141,6 +146,7 @@ struct Home
     explicit Home(const char* name) : dir(name, TempDir::Enter)
     {
         s_config = {};
+        s_pin = true;
         s_console = {};
         s_console.fw_supported = s_console.valid = true;
         s_console.enabled_valid = s_console.restricted_valid = s_console.temporary_unlocked_valid = s_console.remaining_valid = true;
@@ -303,8 +309,66 @@ static void test_week_kept()
     CHECK(week_budget_flow::lasting_week(s_console) == week);
 }
 
+// Without the PIN, rules.json stays as the parent left it: the agent would
+// carry out what it says within the minute.
+static void test_rules_need_the_pin()
+{
+    const auto unchanged = [](uint16_t budget, uint16_t interval) {
+        const rules_file::Rules r = rules_store::load();
+        CHECK(r.active == (budget || interval) && r.week_budget_min == budget && r.breaks_interval_min == interval);
+        CHECK(std::ranges::all_of(r.nominal, [](uint16_t m) { return m == 60; }));
+        if (!budget) return;   // a pause lowers the day on its own
+        const Week was = console();
+        agent(90, 50);
+        CHECK(console() == was);
+    };
+    const Week none = all(PT_DAY_NOLIMIT);
+    {
+        // The weekly limit removed, or raised where the console's days stay the same.
+        Home home("limits_pin_budget");
+        rules(100, 0);
+        agent(90);
+        CHECK(console() != all(60));
+        s_pin = false;
+        week_budget_flow::set_budget(s_console, 0, nullptr);
+        unchanged(100, 0);
+        week_budget_flow::set_budget(s_console, 110, nullptr);
+        unchanged(100, 0);
+        week_budget_flow::save_week(s_console, none.data(), nullptr);
+        unchanged(100, 0);
+        // An order confirmed on the console.
+        SyncIntent in{};
+        in.kind = SyncIntent_WeekBudget;
+        in.minutes = 0;
+        const SyncOutcome out = week_budget_flow::take_order(in, true);
+        CHECK(!out.applied && out.reason == SyncReason_NotConfirmed);
+        unchanged(100, 0);
+        s_pin = true;
+        week_budget_flow::set_budget(s_console, 0, nullptr);
+        CHECK(console() == all(60));
+    }
+    {
+        // The pauses turned off.
+        Home home("limits_pin_breaks");
+        rules(0, 30);
+        s_pin = false;
+        CHECK(breaks_flow::set({}, s_console) != breaks_flow::Result::Written);
+        unchanged(0, 30);
+        SyncIntent in{};
+        in.kind = SyncIntent_BreakInterval;
+        in.minutes = 0;
+        const SyncOutcome out = breaks_flow::take_order(in, true);
+        CHECK(!out.applied && out.reason == SyncReason_NotConfirmed);
+        unchanged(0, 30);
+        s_pin = true;
+        CHECK(breaks_flow::set({}, s_console) == breaks_flow::Result::Written);
+        CHECK(!breaks_flow::load().enabled);
+    }
+}
+
 int main()
 {
+    test_rules_need_the_pin();
     paths::set_nand("emummc");
     test_planned_bonus_under_rules();
     test_bonus_cancelled();

@@ -117,6 +117,22 @@ void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<u
     std::array<uint16_t, 7> shown = days;
     pt_flow::confirm_write("", confirm_label, [pt, rules, shown, given, done](bool did_unlock) {
         std::string error;
+        const auto finish = [did_unlock, done](Result rc) {
+            pt_flow::finish_write(rc, did_unlock, "playguard/week_budget/saved"_i18n, "playguard/play_timer/write_err"_i18n,
+                                  done ? done : []() {});
+        };
+        // The PIN before the file: the agent carries out what it says, whether
+        // the console's days are written here or not.
+        if (const Result gate = core_change_allowed(); R_FAILED(gate)) {
+            aurore::Logger::info("week budget: refused before rules.json (0x{:08X})", (unsigned)gate);
+            return finish(gate);
+        }
+        rules_file::Rules was = rules_store::load();
+        if (!was.valid) {   // no file yet: the one to go back to has every rule off
+            was = rules;
+            was.active = false;
+            was.week_budget_min = 0;
+        }
         aurore::Logger::debug("week budget: saving rules.json ({} min a week), limits {}", rules.week_budget_min,
                               differs(pt, shown) ? "to write" : "unchanged");
         if (!rules_store::save(rules, &error)) {
@@ -128,6 +144,8 @@ void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<u
         Result rc = 0;
         if (differs(pt, shown)) rc = pt_flow::write_days(shown.data(), "week_budget");
         if (differs(pt, shown)) aurore::Logger::info("week budget: limits written, result 0x{:08X}", (unsigned)rc);
+        // The console kept its limits: so do the rules.
+        if (R_FAILED(rc) && !rules_store::save(was, &error)) aurore::Logger::error("week budget: rules.json not put back: {}", error);
         // The console lock's zeros are not the rules' own.
         if (R_SUCCEEDED(rc) && !config::get().console_lock) record_held(rules, shown, week_budget_logic::EVERY_DAY);
         if (R_SUCCEEDED(rc)) {
@@ -135,8 +153,7 @@ void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<u
             for (int d = 0; d < 7; d++) week[d] = to_console(rules.nominal[d]);
             pt_flow::days_given(week, given);
         }
-        pt_flow::finish_write(rc, did_unlock, "playguard/week_budget/saved"_i18n, "playguard/play_timer/write_err"_i18n,
-                              done ? done : []() {});
+        finish(rc);
     }, shown.data(), false, "");
 }
 }   // namespace
@@ -415,6 +432,11 @@ SyncOutcome take_order(const SyncIntent& in, bool remote_timer_writes)
             return out;
         case week_budget_logic::OrderStatus::Same: aurore::Logger::debug("week budget: order already in place"); break;
         case week_budget_logic::OrderStatus::Changed: {
+            if (out.rc = core_change_allowed(); R_FAILED(out.rc)) {
+                aurore::Logger::info("week budget: order refused at the console (0x{:08X})", (unsigned)out.rc);
+                out.reason = SyncReason_NotConfirmed;
+                return out;
+            }
             std::string error;
             if (!rules_store::save(res.rules, &error)) {
                 aurore::Logger::warning("week budget: rules.json not written: {}", error);

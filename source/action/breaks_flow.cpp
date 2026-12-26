@@ -11,6 +11,9 @@
 #include "util/rules_file.hpp"
 #include "util/klog.hpp"
 
+// Outside the namespace, whose own Result hides the console's in the macro.
+static constexpr Result NOT_CONFIRMED = NXM_RC_NOT_CONFIRMED;
+
 namespace breaks_flow
 {
 
@@ -66,6 +69,11 @@ Result set(const break_logic::Settings& s, const PtState& pt)
         klog::verbose("breaks", "rules already say so, nothing to write");
         return Result::Written;
     }
+    // The agent carries out what the file says: a change of the console's rules.
+    if (const ::Result gate = core_change_allowed(); R_FAILED(gate)) {
+        klog::info("breaks", "change refused (0x{:08X}): rules.json left as it is", (unsigned)gate);
+        return Result::Refused;
+    }
     std::string why;
     if (!paths::ensure_dir(paths::nand_dir()) || !paths::atomic_write(rules_path(), w.text, &why)) {
         aurore::Logger::warning("breaks: rules.json not written: {}", why);
@@ -119,7 +127,8 @@ SyncOutcome take_order(const SyncIntent& in, bool remote_timer_writes)
         pctl_play_timer_query(&pt);
         const Result r = set(s, pt);
         if (r != Result::Written) {
-            out.reason = r == Result::NotWritten ? SyncReason_Busy : SyncReason_NoRules;
+            if (r == Result::Refused) out.rc = NOT_CONFIRMED;
+            out.reason = r == Result::Refused ? SyncReason_NotConfirmed : r == Result::NotWritten ? SyncReason_Busy : SyncReason_NoRules;
             return out;
         }
         out.changed = true;

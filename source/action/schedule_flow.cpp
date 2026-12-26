@@ -11,6 +11,7 @@
 #include <aurore/cadran/ui/cadran_kit.hpp>
 #include <aurore/cadran/ui/cadran_modal.hpp>
 
+#include "action/pin_lock.hpp"
 #include "action/profile_flow.hpp"
 #include "action/pt_flow.hpp"
 #include "action/week_budget_flow.hpp"
@@ -58,6 +59,20 @@ void clear()
     c.schedule_applied = false;
     c.schedule_prev.clear();
     ui::save_config();
+}
+
+// The parent's choice, not the end of the period: the PIN of a change to the
+// console, since the limits it would have brought (or put back) never come.
+bool drop()
+{
+    if (!pin_lock::allow_change()) {
+        klog::info("schedule", "scheduled profile kept: no PIN");
+        ui::refuse(pin_lock::refusal_text());
+        return false;
+    }
+    clear();
+    ui::notify("playguard/schedule/removed"_i18n);
+    return true;
 }
 
 // "October 19" in the language shown.
@@ -167,10 +182,10 @@ void ask_put_back(const schedule_logic::Schedule& s, std::function<void()> after
     klog::debug("schedule", "asking to put back the limits of \"{}\"", s.name);
     auto* dialog = ui::dialog(aurore::getStr("playguard/schedule/over_body", s.name, day_text(s.to), ui::days_summary(s.prev.data())));
     dialog->addButton("playguard/schedule/keep"_i18n, [after]() {
-        klog::debug("schedule", "limits kept, schedule removed");
-        clear();
-        ui::notify("playguard/schedule/removed"_i18n);
-        if (after) after();
+        aurore::sync([after]() {
+            klog::debug("schedule", "keeping the limits: the schedule goes");
+            if (drop() && after) after();
+        });
     });
     dialog->addButton("playguard/schedule/put_back"_i18n, [after]() { aurore::sync([after]() { put_back(after); }); });
     dialog->setCancelable(true);
@@ -192,6 +207,11 @@ void pick_period(const profiles::Profile& p, std::function<void()> after)
         std::vector<std::string> end_labels;
         for (const std::string& d : ends) end_labels.push_back(cadran::kit::long_date(d));
         ui::pick("playguard/schedule/pick_to"_i18n, end_labels, std::min(6, (int)ends.size() - 1), [p, from, ends, after](int j) {
+            if (!pin_lock::allow_change()) {
+                klog::info("schedule", "not saved: no PIN");
+                ui::refuse(pin_lock::refusal_text());
+                return;
+            }
             auto& c = config::get();
             c.schedule_file    = p.file;
             c.schedule_name    = p.name;
@@ -266,21 +286,13 @@ void choose(std::function<void()> after)
         ui::pick(summary(), { "playguard/schedule/put_back_now"_i18n, "playguard/schedule/keep_remove"_i18n }, 0,
                  [after](int i) {
             if (i == 0) put_back(after);
-            else {
-                clear();
-                ui::notify("playguard/schedule/removed"_i18n);
-                if (after) after();
-            }
+            else if (drop() && after) after();
         }, false);
         return;
     }
     ui::pick(summary(), { "playguard/schedule/change"_i18n, "playguard/schedule/remove"_i18n }, 0, [after](int i) {
         if (i == 0) pick_profile(after);
-        else {
-            clear();
-            ui::notify("playguard/schedule/removed"_i18n);
-            if (after) after();
-        }
+        else if (drop() && after) after();
     }, false);
 }
 
