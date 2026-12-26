@@ -632,6 +632,7 @@ PlayGuard 自身的设置：一个只有几行的菜单，每行显示当前的�
 - 已安装的 PlayGuard，在 *帮助与关于* 顶部的卡片上：版本（有新版本时以琥珀色显示；在卡片上按 Ⓐ 打开它的**版本说明**）。
 - **更新**：上次检查的时间，或新版本（琥珀色）。画面上有立即检查的 *检查更新*、启动时检查的 *每天检查更新*，以及 SD 卡上有商店时的下面两行。
 - *更新方式*：在 PlayGuard 内（下载发布版本、校验、替换自身并重新启动），或者 sphaira、Homebrew App Store 或手动（默认在 PlayGuard 内；仅当该设置为空时，第一次更新时才询问）。交给商店更新时，会像更改设置一样要求输入 PIN（*用PIN保护PlayGuard › 更改前*），Homebrew 菜单锁定期间则总是要求：商店可以启动任何 homebrew。从 Homebrew App Store 或 sphaira 的 App Store 安装时，推荐的方式是通过商店更新，这样商店能跟踪版本；商店的目录还没有新版本时（它在审核后才发布新版本，通常晚几天），PlayGuard 会说明这一点，并提议改为就地更新。*在 sphaira 的 GitHub 菜单中显示*（默认开启）让 PlayGuard 留在 sphaira 的 *GitHub* 菜单里，新版本一发布那里就有：有了它，*更新方式 › sphaira* 就指向那里，无需询问商店。
+- *安装整合包时保留*（默认开启；SD 卡上有 AIO-Switch-Updater 或 OQB-updater 时显示）：用 OQB-updater 安装整合包会清空 `/atmosphere/contents/`，从而删除 PlayGuard 的模块（代理、救援模块）。PlayGuard 会在启动时以及每次安装或移除模块时，将自己的模块、设置和 Boréale 自制软件的公共文件夹加入这些安装器的保留列表（`/config/aio-switch-updater/preserve.txt`）。该文件中您自己的行绝不会被修改；关闭后，只会移除 PlayGuard 添加的行。整合包更改 Atmosphère 时，被保留的模块保持原样：之后请打开 PlayGuard，确认其模块是最新的。
 - 知道有新版本时，PlayGuard 打开时会显示 **PlayGuard X.Y.Z 已发布**（附日期和说明）：*更新*，或 *稍后*，最多推迟 1 天、1 周或 30 天。
 - 版本说明是 PlayGuard 自己的，与 *主机* 中 Atmosphère 和 hekate 的说明在同一个画面：来自它的 GitHub 发布页，每个版本一个标签页（已安装的、较新的、较旧的），每个都有以卡片显示的亮点，以及按主题排列、标明新增、改进或修复的所有更改（用上方的按钮或 ZL 和 ZR 在主题之间切换），保存在 SD 卡上供离线阅读（已安装版本的说明也内置在应用中，以防还没有获取过）。
 - 更新之后，PlayGuard 会在第一次打开时显示 **X.Y.Z 更新内容**（同样的亮点，然后是二维码）。

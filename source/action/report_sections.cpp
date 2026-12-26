@@ -70,6 +70,8 @@ std::string agent_files_section()
     out += "--- " + entry + " ---\n" + file_end(entry);
     const std::string watchdog = sync_files::system_dir() + "/agent_watchdog.log";
     out += "--- agent_watchdog.log (end) ---\n" + file_end(watchdog);
+    // The agent's life marks: its last line dates a freeze (every 5 s after a wake, then every minute).
+    out += "--- agent-pulse.log (end) ---\n" + file_end(paths::sd_root() + "/config/boreale/agent-pulse.log");
     const std::string crashes = paths::sd_root() + "/atmosphere/crash_reports";
     std::vector<std::string> names;
     if (DIR* d = opendir(crashes.c_str())) {

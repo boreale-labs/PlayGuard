@@ -123,13 +123,14 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 
 ## Updates
 
-`update_via`, `update_daily` and `sphaira_entry` are set in *Help and about › Updates*; *Help and about › Updates › Check for updates* checks at once.
+`update_via`, `update_daily`, `sphaira_entry` and `pack_keep` are set in *Help and about › Updates*; *Help and about › Updates › Check for updates* checks at once.
 
 | Key | Type | Values | Default |
 |---|---|---|---|
 | `update_via` | string | how an update is installed: `""` (asked on the first update, kept from an earlier version), `"inplace"` (PlayGuard downloads the release, checks it, replaces itself and restarts), `"auto"` (Sphaira if installed, else the Homebrew App Store), `"sphaira"`, `"appstore"`, `"manual"` (only say how) | `"inplace"` |
 | `update_daily` | boolean | checks for an update at start-up, once a day | `true` |
 | `sphaira_entry` | boolean | keeps `/config/sphaira/github/playguard.json` (PlayGuard in sphaira's *GitHub* menu) at start-up when sphaira is on the SD card; `false` removes it | `true` |
+| `pack_keep` | boolean | keeps PlayGuard's lines in `/config/aio-switch-updater/preserve.txt` (its modules in `/atmosphere/contents/`, `/config/boreale`, `/config/playguard`, `/switch/playguard`), so installing a pack with OQB-updater does not erase them; written at start-up and after a module is installed or removed, when AIO-Switch-Updater or OQB-updater is on the SD card; `false` removes the lines PlayGuard added, never yours | `true` |
 | `update_checked` | string | `"YYYY-MM-DD"` of the last check; anything else is cleared | `""` |
 | `update_latest` | string | the latest release the last check found; while newer than the running version, start-up checks again and opens the update screen | `""` |
 | `update_snooze_version` | string | the release whose screen *Later* postponed (cleared with `update_snooze_until` when either is malformed) | `""` |
@@ -306,6 +307,7 @@ line; the order does not matter when it reads them:
   "update_via": "inplace",
   "update_daily": true,
   "sphaira_entry": true,
+  "pack_keep": true,
   "update_checked": "",
   "update_latest": "",
   "update_snooze_version": "",

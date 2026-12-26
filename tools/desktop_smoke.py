@@ -27,6 +27,13 @@ request's build out of its artifact zip (PLAYGUARD_SIM_DEV_BUILDS): the file
 must replace the simulated playguard.nro and be handed to hbloader. On the
 way, the list must be kept (opened again at once) and X fetch it again.
 
+The "packkeep" scenario starts with a pack installer's folder on the SD card
+(/config/aio-switch-updater), a preserve.txt the user wrote and the agent
+installed: PlayGuard's lines must come after the user's at start-up, noted
+as its own in config/boreale/pack-keep.json; Help and about › Updates › Stay
+in place when a pack is installed, off, must take them out and leave the
+user's line as it was; on again must put them back.
+
 The "update" scenario starts with Check for updates every day on and a
 simulated release 1.1.0 (PLAYGUARD_SIM_LATEST, its notes and playguard.nro
 in PLAYGUARD_SIM_DEV_BUILDS): its screen must come up at start-up; Later ›
@@ -282,6 +289,7 @@ STARTCHILD = SCENARIO in ("startchild", "startchildunlocked")
 STARTCHILD_UNLOCKED = SCENARIO == "startchildunlocked"   # parental controls unlocked temporarily at start
 DEVBUILD = SCENARIO == "devbuild"
 UPDATE = SCENARIO == "update"
+PACKKEEP = SCENARIO == "packkeep"
 LIBRARY = SCENARIO == "library"
 OUTSIDE = SCENARIO == "outside"
 MOVED = SCENARIO == "moved"
@@ -738,6 +746,15 @@ def put_agent():
 
 if SYNC:
     put_agent()   # on the card, not running: its checks are on Components, the link is PlayGuard's
+# A pack installer on the SD card (AIO-Switch-Updater's folder), with a list of
+# what it keeps the user wrote themselves, Windows line ends and all, and the
+# agent on the card: PlayGuard adds its own lines at the end.
+PRESERVE = os.path.join(run_dir, "playguard_data", "sd", "config", "aio-switch-updater", "preserve.txt")
+PRESERVE_THEIRS = "/atmosphere/contents/0100000000001000\r\n"
+if PACKKEEP:
+    put_agent()
+    os.makedirs(os.path.dirname(PRESERVE), exist_ok=True)
+    open(PRESERVE, "w", newline="").write(PRESERVE_THEIRS)
 if AGENT or AGENT_UPDATE:
     shutil.rmtree(AGENT_DIR, ignore_errors=True)
 if AGENT:
@@ -2222,6 +2239,37 @@ if UPDATE:
         fail("the release did not replace " + installed_nro)
     if json.load(open(config_file)).get("update_via") != "inplace":
         fail("the way to update was not saved")
+    finish()
+if PACKKEEP:
+    def kept():
+        try:
+            return open(PRESERVE, newline="").read()
+        except OSError:
+            return None
+    ours = "".join(line + "\r\n" for line in ("/config/boreale", "/config/playguard", "/switch/playguard",
+                                               "/atmosphere/contents/4200000000504741"))
+    # At start-up: its lines after the user's, which stays as it was.
+    wait_until("PlayGuard's lines in preserve.txt", lambda: kept() == PRESERVE_THEIRS + ours)
+    note = json.load(open(os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "pack-keep.json")))
+    if note.get("schema") != 1 or sorted(note.get("lines", {})) != sorted(ours.split()) or any(
+            apps != ["playguard"] for apps in note["lines"].values()):
+        fail("pack-keep.json does not say which lines are PlayGuard's: " + repr(note))
+    key("Down", steps("dashboard", "about"))
+    key("Right")
+    open_prefs("Updates")
+    go_to("Stay in place when a pack is installed")
+    shot("01_updates")         # the line, on, under Check for updates every day
+    zl()
+    shot("02_help")            # what it does, in practice, its limits
+    key("Return")              # OK
+    key("Return")              # off: its lines go, the user's stays
+    wait_until("only the user's line left in preserve.txt", lambda: kept() == PRESERVE_THEIRS)
+    time.sleep(1)
+    if json.load(open(config_file)).get("pack_keep") is not False:
+        fail("Stay in place when a pack is installed, off, was not saved")
+    shot("03_off")
+    key("Return")              # on again
+    wait_until("PlayGuard's lines back in preserve.txt", lambda: kept() == PRESERVE_THEIRS + ours)
     finish()
 if ERRORS:
     shot("01_limit_reached")   # Today: today's limit reached
