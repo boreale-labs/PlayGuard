@@ -66,6 +66,9 @@ struct Config : kit_settings::Settings
     // "changes" by default, and when the value is missing or unknown: a
     // damaged file must not turn the prompt off.
     std::string pin_lock = "changes";
+    // Console › Forwarders › Badge: what is drawn over the icon of a homebrew
+    // protected with the PIN, "hill" or "frame" (util/forwarder_library.hpp).
+    std::string forwarder_badge = "hill";
     // PIN › Ask for the PIN again: the PIN holds 5 minutes, not until
     // PlayGuard closes ("open" locks again after 5 minutes away).
     bool pin_ask_again = true;

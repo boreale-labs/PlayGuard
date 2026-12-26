@@ -1191,12 +1191,29 @@
         "patches_title": "此轉發器暫時還無法啟動",
         "patches_anyway": "仍然新增（修補就位後即可啟動）",
         "patches_mixed": "sys-patch已啟用，但SD卡上還有Sigpatch檔案（{}）：這是轉發器無法啟動的已知原因。請將它們移到一旁（「主機」›「資訊」›「遊戲修補」），然後重新啟動主機。",
-        "refresh": "用此載入器重新製作轉發器",
-        "refresh_confirm": "用此版本重新製作這些轉發器？{}：重新製作後，它們會用此版本的載入器啟動各自的Homebrew，受保護的會帶上它的徽章，並且都保留名稱、圖示和PIN碼規則。",
-        "refresh_title": "用舊載入器製作的轉發器",
-        "refresh_detail": "{}：由舊版PlayGuard製作。重新製作後，它們會用此版本的載入器啟動各自的Homebrew。",
+        "refresh": "重新製作轉發器",
+        "refresh_title": "需要重新製作的轉發器",
+        "refresh_detail": "{}：由舊版 PlayGuard 製作，或使用了先前繪製的圖示或徽章。重新製作後會改用本版本的樣式。",
         "title": "受保護的自製軟體",
-        "rules": "規則"
+        "rules": "規則",
+        "badge_cell": "受保護圖示的徽章",
+        "badge_hill": "山丘",
+        "badge_frame": "邊框",
+        "badge_set": "徽章：{}",
+        "badge_set_stale": "徽章：{}。還有 {} 個轉發器使用另一種：請從鈴鐺重新製作。",
+        "action_label": "圖示上顯示名稱",
+        "label_on": "{} 的名稱已寫在圖示上",
+        "label_off": "{} 的名稱已從圖示移除",
+        "refresh_title_n": "需要重新製作的轉發器：{}",
+        "refresh_art": "新圖案",
+        "refresh_art_badge": "新圖案和徽章",
+        "refresh_badge": "新徽章",
+        "refresh_badge_kept": "新徽章，保留你的圖片",
+        "refresh_kept": "保留你的圖片",
+        "refresh_same": "圖示不變",
+        "refresh_lost": "所選圖片已無法讀取：改用 .nro 內建圖示",
+        "refresh_more": "以及：{}",
+        "refresh_keeps": "重新製作後，名稱、程式 ID 和 PIN 規則維持不變。"
     },
     "hbmenu": {
         "section": "自製軟體選單",
@@ -2361,6 +2378,10 @@
         "backup_restore": {
             "what": "還原備份中的限制等級、自訂設定、VR 模式和每日時限，並會先顯示將有哪些變更。",
             "limits": "備份中不含 PIN 碼：如果已被刪除，請在「保護」中重新設定。"
+        },
+        "forwarder_badge": {
+            "what": "在 HOME 選單上，疊加在受 PIN 保護的自製軟體圖示上的內容。",
+            "practice": "「山丘」在角落的山丘上放置盾牌；「邊框」在圖示周圍畫一道細框。已製作的轉發器在重新製作前維持原樣：鈴鐺會提示。"
         }
     },
     "sections": {

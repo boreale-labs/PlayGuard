@@ -1191,12 +1191,29 @@
         "patches_title": "This forwarder would not start yet",
         "patches_anyway": "Add it anyway (it starts once the patches are in place)",
         "patches_mixed": "sys-patch is active, but sigpatch files ({}) are on the SD card too: a known cause of forwarders that could not be started. Set them aside (Console › Information › Game patches), then restart the console.",
-        "refresh": "Make the forwarders again with this loader",
-        "refresh_confirm": "Make these forwarders again with this version? {}: made again, they start their homebrew with its loader, the protected ones show its badge, and all keep their name, icon and PIN rules.",
-        "refresh_title": "Forwarders made with an older loader",
-        "refresh_detail": "{}: made by an older PlayGuard. Made again, they start their homebrew with this build's loader.",
+        "refresh": "Make the forwarders again",
+        "refresh_title": "Forwarders to make again",
+        "refresh_detail": "{}: made by an older PlayGuard, or with an icon or a badge drawn before. Made again, they get those of this version.",
         "title": "Protected homebrew",
-        "rules": "Rules"
+        "rules": "Rules",
+        "badge_cell": "Badge on protected icons",
+        "badge_hill": "Hill",
+        "badge_frame": "Frame",
+        "badge_set": "Badge: {}",
+        "badge_set_stale": "Badge: {}. {} forwarder(s) still carry the other one: make them again from the bell.",
+        "action_label": "Name on the icon",
+        "label_on": "The name of {} is now written on its icon",
+        "label_off": "The name of {} is no longer on its icon",
+        "refresh_title_n": "Forwarders to make again: {}",
+        "refresh_art": "New drawing",
+        "refresh_art_badge": "New drawing and badge",
+        "refresh_badge": "New badge",
+        "refresh_badge_kept": "New badge, your picture kept",
+        "refresh_kept": "Your picture kept",
+        "refresh_same": "Same icon",
+        "refresh_lost": "The picture you chose cannot be read any more: the .nro's icon takes its place",
+        "refresh_more": "And also: {}",
+        "refresh_keeps": "Made again, each keeps its name, its program ID and its PIN rules."
     },
     "hbmenu": {
         "section": "Homebrew menu",
@@ -2361,6 +2378,10 @@
         "backup_restore": {
             "what": "Puts back the restriction level, the custom settings, VR mode and the daily limits of a backup, after showing what would change.",
             "limits": "The PIN is not in a backup: set it again in Protection if it was removed."
+        },
+        "forwarder_badge": {
+            "what": "What is drawn over the icon of a homebrew protected with the PIN, on the HOME menu.",
+            "practice": "“Hill” puts the shield on a hill in the corner; “Frame” draws a thin frame around the icon. Forwarders already made keep theirs until they are made again: the bell offers it."
         }
     },
     "sections": {

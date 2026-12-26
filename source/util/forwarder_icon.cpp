@@ -327,22 +327,6 @@ void draw_over(std::vector<uint8_t>& rgba, int px, const uint8_t* over, int w, i
     }
 }
 
-std::vector<uint8_t> with_badge(const std::vector<uint8_t>& icon, const std::vector<uint8_t>& badge)
-{
-    std::vector<uint8_t> base = square_of(icon, 50, PX);
-    int w = 0, h = 0;
-    const std::vector<uint8_t> over = rgba_of(badge, w, h);
-    if (base.empty() || over.empty()) {
-        klog::warn("fwicon", "badge not drawn: icon {} or badge {} unreadable, icon left as it is", base.empty() ? "yes" : "no",
-                   over.empty() ? "yes" : "no");
-        return icon;
-    }
-    draw_over(base, PX, over.data(), w, h);
-    std::vector<uint8_t> out = jpeg_from_rgba(base.data(), PX, PX);
-    klog::debug("fwicon", "badge {}x{} drawn on the icon: {} bytes", w, h, out.size());
-    return out.empty() ? icon : out;
-}
-
 std::vector<uint8_t> placeholder(const std::vector<uint8_t>& png)
 {
     int w = 0, h = 0, comp = 0;

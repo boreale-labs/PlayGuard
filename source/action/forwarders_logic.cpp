@@ -9,6 +9,7 @@
 #include <aurore/cadran/util/text.hpp>
 
 #include "core/calendar.h"
+#include "util/forwarder_library.hpp"
 #include "util/date.hpp"
 
 namespace forwarders_logic
@@ -52,6 +53,7 @@ std::vector<Row> merge(const std::vector<forwarders::Made>& made, const std::vec
             r.custom_icon = !m->icon.empty();
             r.icon = m->icon;
             r.icon_x = m->icon_x;
+            r.label = m->label;
             r.ask_user = m->ask_user;
             r.screenshots = m->screenshots;
             r.video = m->video;
@@ -89,6 +91,7 @@ std::vector<Row> merge(const std::vector<forwarders::Made>& made, const std::vec
         r.custom_icon = !m.icon.empty();
         r.icon = m.icon;
         r.icon_x = m.icon_x;
+        r.label = m.label;
         r.ask_user = m.ask_user;
         r.screenshots = m.screenshots;
         r.video = m.video;
@@ -222,6 +225,30 @@ bool stale_badge(bool pin, const std::string& made, const std::string& current)
     return pin && !current.empty() && made != current;
 }
 
+std::string art_key(const std::string& icon, bool self)
+{
+    if (icon.empty()) return self ? ART_SELF : "";
+    const std::string id = forwarder_library::id_of(icon);
+    return id.empty() ? "" : forwarder_library::ref_of(id);
+}
+
+bool stale_art(const std::string& made, const std::string& current)
+{
+    return !current.empty() && made != current;
+}
+
+Changes changes(const forwarders::Made& m, bool self, const Build& now)
+{
+    Changes c;
+    if (now.loader.empty()) return c;   // unknown here: none is out of date
+    c.loader = stale_loader(m.loader, now.loader);
+    c.gate = stale_gate(m.pin, m.gate, now.gate, now.pinned);
+    c.badge = stale_badge(m.pin, m.badge, now.badge);
+    const auto art = now.art.find(art_key(m.icon, self));
+    c.art = art != now.art.end() && stale_art(m.art, art->second);
+    return c;
+}
+
 namespace
 {
 const forwarders::Made* made_as(const std::vector<forwarders::Made>& made, uint64_t id)
@@ -243,9 +270,7 @@ std::vector<Row> to_refresh(const std::vector<Row>& rows, const std::vector<forw
     if (now.loader.empty()) return out;   // unknown here: none is out of date
     for (const Row& r : rows) {
         const forwarders::Made* m = ours(r) ? made_as(made, r.id) : nullptr;
-        if (m && (stale_loader(m->loader, now.loader) || stale_gate(m->pin, m->gate, now.gate, now.pinned) ||
-                  stale_badge(m->pin, m->badge, now.badge)))
-            out.push_back(r);
+        if (m && changes(*m, r.self, now).any()) out.push_back(r);
     }
     return out;
 }

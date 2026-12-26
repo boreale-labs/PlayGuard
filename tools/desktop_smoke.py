@@ -2943,6 +2943,18 @@ if FORWARDERS:
         fail("Star Atlas's own version was not given back: " + repr(version_of_made("Star Atlas")))
     shot("10c_own_texts")      # back to what its .nro says
     key("Return")
+    go_to("Name on the icon")  # its switch, off
+    key("Return")
+    time.sleep(3)
+    def named():
+        try:
+            return [e.get("name") for e in json.load(open(made_file)).get("forwarders", []) if e.get("label")]
+        except (OSError, ValueError):
+            return []
+    if named() != ["Star Atlas"]:
+        fail("Star Atlas's name was not written on its icon: " + repr(named()))
+    shot("10c_name_on_icon")   # its name under its picture, in the list and on the HOME menu
+    key("Return")
     go_to("Save as an NSP file")
     added_before = len(recorded("add_forwarder"))
     key("Return")

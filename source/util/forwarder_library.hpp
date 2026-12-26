@@ -15,9 +15,17 @@
 namespace forwarder_library
 {
 
-// The badge of a protected forwarder: transparent but for its shield,
-// drawn over the icon (forwarder_icon::with_badge).
+// The badge of a protected forwarder: transparent but for itself, drawn
+// over the icon (icon_name::dressed). Two styles (Console › Forwarders ›
+// Badge, config's forwarder_badge): a hill rising in the corner with the
+// shield on it ("hill", the default), or a fine frame around the icon with
+// the shield in its corner ("frame", the one before 1.5).
 constexpr const char* BADGE = "img/forwarder/badge.png";
+constexpr const char* BADGE_FRAME = "img/forwarder/badge-frame.png";
+constexpr const char* BADGE_HILL_STYLE = "hill";
+constexpr const char* BADGE_FRAME_STYLE = "frame";
+// The badge's image for `style` (anything but "frame": the hill).
+const char* badge_asset(const std::string& style);
 
 // Every icon's id, in the order the icon sheet shows them.
 std::span<const std::string_view> ids();

@@ -47,16 +47,32 @@ bool loader_present();
 // desktop build). Kept in each forwarder made (forwarders::Made::loader).
 std::string loader_id();
 
-// The badge this build draws over a protected forwarder's icon
-// (forwarder_library::BADGE), as 16 hex digits of its SHA-256; "" when it
-// cannot be read. Kept in each protected forwarder made (forwarders::Made::badge).
+// The badge drawn over a protected forwarder's icon, in the style chosen
+// (forwarder_library::badge_asset), as 16 hex digits of its SHA-256; "" when
+// it cannot be read. Kept in each protected forwarder made (forwarders::Made::badge).
 std::string badge_id();
+// The style chosen ("hill" or "frame": config's forwarder_badge), its name
+// in the UI's language, and set: nothing is made again by it, the protected
+// forwarders are then offered to be (to_refresh), from the bell too.
+std::string badge_style();
+std::string badge_label(const std::string& style);
+void set_badge_style(const std::string& style, std::function<void(bool)> done);
+// The drawing of PlayGuard's an icon is built from (`key`:
+// forwarders_logic::art_key), as 16 hex digits of its picture's SHA-256; ""
+// for no key, or when it cannot be read. Kept in each forwarder made
+// (forwarders::Made::art).
+std::string art_id(const std::string& key);
 
 // Forwarders made with another loader than this build's (or before it was
 // kept: forwarders_logic::stale_loader), or protected with another gate
-// (forwarders_logic::stale_gate) or with another badge
-// (forwarders_logic::stale_badge), still on the HOME menu; made again
-// (confirmed first, and their patches checked) by refresh.
+// (forwarders_logic::stale_gate), with another badge
+// (forwarders_logic::stale_badge: this build's, or the other style chosen)
+// or from another drawing of PlayGuard's (forwarders_logic::stale_art: the
+// library drawn again), still on the HOME menu; made again by refresh,
+// confirmed first on a screen that shows each one's icon as it is and as it
+// will be, and their patches checked. Each keeps its program ID, its name
+// and its PIN rules; a picture the parent chose stays, and one no longer on
+// the SD card is said so.
 std::vector<forwarders_logic::Row> to_refresh();
 // The same from `rows` (rows()), already read: the SD card is not read again for them.
 std::vector<forwarders_logic::Row> to_refresh(const std::vector<forwarders_logic::Row>& rows);
@@ -178,6 +194,10 @@ std::string wait_label(unsigned ms);
 // library ("lib:<id>", forwarder_library), or its .nro's again (""): made
 // again, the same program ID.
 void set_icon(const forwarders_logic::Row& row, const std::string& shot, int x, std::function<void(bool)> done);
+// Its name written on its icon, or no longer (forwarders::Made::label):
+// made again, the same program ID. Not for PlayGuard's own, whose icon
+// carries its name.
+void set_label(const forwarders_logic::Row& row, bool on, std::function<void(bool)> done);
 // Of `made` (a settings backup's), those not on the HOME menu now; and
 // those installed again, as they were (protected, their hours, their icon).
 std::vector<forwarders::Made> missing_from(const std::vector<forwarders::Made>& made);
