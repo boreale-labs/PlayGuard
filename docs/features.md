@@ -494,6 +494,8 @@ A line at the end of the screen opens *All games* (every game played, all accoun
 
 *Installed games* finds the games the HOME menu cannot start or draw — an icon that keeps loading, a "!", a dotted frame — with what is wrong and what to do, under the game's icon, and how many installed games have a problem.
 
+**A game on a game card** whose card the console does not see is not a problem: it is not listed, and a line above the list says to insert the card (if it is already in the console, take it out and put it back). When the card is in and the console still refuses the game, or an update or add-on of it on the SD card or in the console's memory is damaged, it is listed like any other, but PlayGuard never offers to remove the whole game: at most its update or an add-on.
+
 **What it finds:** name and icon unreadable, the game itself missing behind its update, nothing installed any more, files missing, corrupt data the console found, a newer firmware needed by the game or only by its update, keys too new for the firmware, a missing license (ticket), the console asking for an update that was removed, the SD card unreadable, a launch the console refuses. When the console refuses one of PlayGuard's own questions about a game, the game is shown as *Check incomplete* (a warning, with a check again as the only offer): a failed call is never taken for something missing, and never leads to a removal.
 
 **The list has a section per way out**, each with its count and what to do, the games with the same problem together (two games with the same name are told apart by their version or title ID):

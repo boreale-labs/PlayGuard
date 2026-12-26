@@ -66,6 +66,8 @@ struct Words
     std::string list_title;                                      // the list to install again's
     std::string checked_now;                                     // "Checked just now."
     std::function<std::string(int)> checked_min, checked_h;      // "Checked 12 min ago.", "… 3 h ago."
+    std::function<std::string(const std::string&)>    card_one;   // one game waiting for its card
+    std::function<std::string(int)>                   card_many;  // several, their names under it
 };
 
 // The game in a list to keep: "Name (own name)" when it was given another,
@@ -97,6 +99,9 @@ std::set<u64> still_selected(const std::set<u64>& selected, const std::vector<Br
 // How long ago the last check was, as of `now` (POSIX seconds, local): ""
 // when never; under a minute, in minutes, else in hours.
 std::string age_text(int64_t checked_at, int64_t now, const Words& w);
+// The card games whose card the console does not see, nothing else wrong
+// with them: insert it to play. Empty when there is none.
+std::string card_note(const std::vector<GameFacts>& games, u32 hos, const Words& w);
 // The line above the list once checked: what was `found` (`none`: nothing),
 // then `age` after a space when nothing was found, " · " otherwise; then
 // each of `notes` on a line of its own. The empty ones are left out.
