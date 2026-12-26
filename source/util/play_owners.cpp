@@ -24,7 +24,8 @@ Owners parse(const std::string& in)
     Owners o;
     nlohmann::json j;
     if (!json_util::parse(in, &j) || !j.is_object()) {
-        if (!in.empty()) klog::warn("homebrew", "owners file unreadable, read as empty");
+        o.damaged = !in.empty();
+        if (o.damaged) klog::warn("homebrew", "owners file unreadable, read as empty");
         return o;
     }
     if (json_util::integer_or(j, "schema", 1) > SCHEMA) {

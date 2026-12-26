@@ -355,6 +355,7 @@ void restore_owners(const std::string& text, const std::string& dir, const Choic
         }
         if (play_owners::set(mine, title, account)) changes++;
     }
+    if (changes && apply && mine.damaged) paths::put_aside(path);
     if (changes && apply && !write(p, path, play_owners::text(mine))) return;
     p.changes += changes;
 }
@@ -369,6 +370,7 @@ void restore_names(const std::string& text, const std::string& dir, Part& p, boo
         p.in_backup++;
         if (game_names::set(mine, title, name.chosen, name.original)) changes++;
     }
+    if (changes && apply && mine.damaged) paths::put_aside(path);
     if (changes && apply && !write(p, path, game_names::text(mine))) return;
     p.changes += changes;
 }
@@ -396,6 +398,7 @@ void restore_covers(const Contents& from, const std::string& system, const std::
         game_covers::set(mine, title, cover);
         changes++;
     }
+    if (changes && apply && mine.damaged) paths::put_aside(path);
     if (changes && apply && !write(p, path, game_covers::text(mine))) return;
     p.changes += changes;
 }

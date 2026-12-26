@@ -20,7 +20,8 @@ Covers parse(const std::string& in)
     Covers c;
     nlohmann::json j;
     if (!json_util::parse(in, &j) || !j.is_object()) {
-        if (!in.empty()) klog::warn("covers", "file of the chosen pictures unreadable, read as empty");
+        c.damaged = !in.empty();
+        if (c.damaged) klog::warn("covers", "file of the chosen pictures unreadable, read as empty");
         return c;
     }
     if (json_util::newer_schema(j, SCHEMA)) {

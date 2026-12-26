@@ -17,7 +17,8 @@ Names parse(const std::string& in)
     Names n;
     nlohmann::json j;
     if (!json_util::parse(in, &j) || !j.is_object()) {
-        if (!in.empty()) klog::warn("names", "file of the chosen names unreadable, read as empty");
+        n.damaged = !in.empty();
+        if (n.damaged) klog::warn("names", "file of the chosen names unreadable, read as empty");
         return n;
     }
     if (json_util::newer_schema(j, SCHEMA)) {

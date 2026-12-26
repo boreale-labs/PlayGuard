@@ -34,6 +34,8 @@ struct Names
     std::map<uint64_t, Name> by_title;
     // A file of a newer schema: read as empty, never written over.
     bool newer = false;
+    // No such document: read as empty, to be put aside before a write.
+    bool damaged = false;
     // The file as read: the keys this version does not know are kept.
     nlohmann::json document = nlohmann::json::object();
 };
