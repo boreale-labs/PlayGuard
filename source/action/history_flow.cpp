@@ -432,7 +432,7 @@ void open(const history::Entry& e, std::function<void()> refresh)
             uint16_t back[7];
             for (int i = 0; i < 7; i++) back[i] = (uint16_t)before[i];
             // The records stay: the week put back may have the extra time they are for.
-            const Result rc = set ? week_budget_flow::write_for_now(back, set, "undo") : pt_flow::write_days(back, "undo");
+            const Result rc = set ? week_budget_flow::undo_days(back, set) : pt_flow::write_days(back, "undo");
             pt_flow::finish_write(rc, did_unlock, "playguard/history/undone"_i18n, "playguard/history/undo_err"_i18n, refresh);
         }, held.data());
         return;

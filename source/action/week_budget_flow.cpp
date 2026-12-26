@@ -115,13 +115,38 @@ uint8_t settled(const rules_file::Rules& r, uint8_t set)
     return r.week_budget_min > 0 ? week_budget_logic::EVERY_DAY : set;
 }
 
+// `week`, about to be written over `pt`, with what was decided for today alone
+// still in it (pt_logic::keep_today). Not under the console lock, whose zeros
+// say nothing of today.
+pt_logic::ExtraRecord keep_today(uint16_t now, std::array<uint16_t, 7>& week, uint8_t given)
+{
+    if (config::get().console_lock) return {};
+    return pt_logic::keep_today(pt_flow::extra_record(), ui::today_date(), ui::today_weekday(), now, week.data(), given);
+}
+
+uint16_t console_today(const PtState& pt)
+{
+    const int wd = ui::today_weekday();
+    return pt.valid && wd >= 0 && wd <= 6 ? before_pause(pt).day_min[wd] : PT_DAY_NOLIMIT;
+}
+
+// That week is written: the record follows it, and a day with no more play is
+// not one the rules lowered, or the agent would raise it again.
+void kept_today(const pt_logic::ExtraRecord& rec, uint8_t& set)
+{
+    if (rec.weekday < 0) return;
+    pt_flow::set_extra_record(rec);
+    if (!pt_logic::restore_tightens(rec)) set &= (uint8_t)~(1u << rec.weekday);
+}
+
 // rules.json, then the limits when they differ, through the write gate. `given`:
 // the days whose limit the parent changes with it.
 void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<uint16_t, 7>& days, uint8_t given,
            const std::string& confirm_label, std::function<void()> done)
 {
     std::array<uint16_t, 7> shown = days;
-    pt_flow::confirm_write("", confirm_label, [pt, rules, shown, given, done](bool did_unlock) {
+    const pt_logic::ExtraRecord today = keep_today(console_today(pt), shown, given);
+    pt_flow::confirm_write("", confirm_label, [pt, rules, shown, today, given, done](bool did_unlock) {
         std::string error;
         const auto finish = [did_unlock, done](Result rc) {
             pt_flow::finish_write(rc, did_unlock, "playguard/week_budget/saved"_i18n, "playguard/play_timer/write_err"_i18n,
@@ -153,7 +178,11 @@ void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<u
         // The console kept its limits: so do the rules.
         if (R_FAILED(rc) && !rules_store::save(was, &error)) aurore::Logger::error("week budget: rules.json not put back: {}", error);
         // The console lock's zeros are not the rules' own.
-        if (R_SUCCEEDED(rc) && !config::get().console_lock) record_held(rules, shown, week_budget_logic::EVERY_DAY);
+        if (R_SUCCEEDED(rc) && !config::get().console_lock) {
+            uint8_t set = week_budget_logic::EVERY_DAY;
+            kept_today(today, set);
+            record_held(rules, shown, set);
+        }
         if (R_SUCCEEDED(rc)) {
             uint16_t week[7];
             for (int d = 0; d < 7; d++) week[d] = to_console(rules.nominal[d]);
@@ -272,7 +301,9 @@ std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t 
     return week_to_hold(pt, r.week_budget_min, r.nominal, first_day(r));
 }
 
-static Result put_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail)
+// `undone`: today's limit an undo puts back, its extra time included (`days` is
+// without it), 0 none.
+static Result put_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail, uint16_t undone = 0)
 {
     const rules_file::Rules was = rules_store::load();
     if (!was.valid || !was.active) return pt_flow::write_days(days, source, detail);
@@ -280,7 +311,11 @@ static Result put_days(const uint16_t days[7], uint8_t set, const std::string& s
     if (const Result gate = core_change_allowed(); R_FAILED(gate)) return gate;
     PtState pt;
     pctl_play_timer_query(&pt);
-    const std::array<uint16_t, 7> week = held(pt, days, set);
+    std::array<uint16_t, 7> week = held(pt, days, set);
+    // Without a budget the days not given are the console's already.
+    pt_logic::ExtraRecord today;
+    if (undone) today = keep_today(undone, week, 0);
+    else if (was.week_budget_min > 0) today = keep_today(console_today(pt), week, set);
     rules_file::Rules r = was;
     week_budget_logic::take_days(r.nominal, days, set);
     std::string error;
@@ -290,7 +325,11 @@ static Result put_days(const uint16_t days[7], uint8_t set, const std::string& s
     }
     klog::info("limits", "rules.json takes the days given by {} (set 0x{:x}, budget {} min)", source, (unsigned)set, r.week_budget_min);
     const Result rc = pt_flow::write_days(week.data(), source, detail);
-    if (R_SUCCEEDED(rc)) record_held(r, week, settled(r, set));
+    if (R_SUCCEEDED(rc)) {
+        uint8_t held_days = settled(r, set);
+        kept_today(today, held_days);
+        record_held(r, week, held_days);
+    }
     // The console kept its limits: so does the week the parent set.
     if (R_FAILED(rc) && !rules_store::save(was, &error)) klog::error("limits", "rules.json not put back: {}", error);
     return rc;
@@ -306,6 +345,20 @@ Result write_days(const uint16_t days[7], uint8_t set, const std::string& source
 Result write_for_now(const uint16_t days[7], uint8_t set, const std::string& source)
 {
     return put_days(days, set, source, "");
+}
+
+Result undo_days(const uint16_t days[7], uint8_t set)
+{
+    pt_flow::days_undone(days, set);
+    uint16_t own[7];
+    std::copy(days, days + 7, own);
+    const pt_logic::ExtraRecord rec = pt_flow::extra_record();
+    const bool extra = pt_logic::recorded_today(rec, ui::today_weekday(), ui::today_date()) && pt_logic::restore_tightens(rec) &&
+                       pt_logic::same_as_given(rec.weekday, rec.value, days, set);
+    const rules_file::Rules r = rules_store::load();
+    if (!extra || !r.valid || !r.active) return put_days(days, set, "undo", "");
+    own[rec.weekday] = rec.base;
+    return put_days(own, set, "undo", "", rec.value);
 }
 
 Result clear_days(const std::string& source)

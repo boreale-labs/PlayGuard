@@ -248,10 +248,77 @@ static void test_limit_given_ends_the_extra_time()
     pt_flow::add_extra_minutes(s_console, 15, nullptr);
     const Week tonight = console();
     CHECK(week_budget_flow::write_days(all(30).data(), week_budget_logic::EVERY_DAY, "profile") == 0);
-    CHECK(week_budget_flow::write_for_now(tonight.data(), week_budget_logic::EVERY_DAY, "undo") == 0);
+    CHECK(week_budget_flow::undo_days(tonight.data(), week_budget_logic::EVERY_DAY) == 0);
     Home::day("2026-12-22", 2);
     pt_flow::offer_extra_time_restore(nullptr);
     CHECK(console()[1] == 60);
+}
+
+// What was decided for today alone outlives a change of the week.
+static void test_today_outlives_the_week()
+{
+    for (const uint16_t budget : { 0, 5000 }) {
+        // No more play today, then a weekly limit set, changed, removed; another day's limit.
+        Home home("limits_stop");
+        if (budget) rules(budget, 0);
+        pt_flow::stop_today(s_console, nullptr);
+        REQUIRE(s_console.day_min[1] == 0 && s_config.extra_weekday == 1);
+        week_budget_flow::set_budget(s_console, 4000, nullptr);
+        CHECK(s_console.day_min[1] == 0);
+        agent();
+        CHECK(s_console.day_min[1] == 0);
+        Week week = all(60);
+        week[5] = 90;
+        CHECK(week_budget_flow::write_days(week.data(), 1u << 5, "per_day") == 0);
+        CHECK(s_console.day_min[1] == 0 && s_console.day_min[5] == 90);
+        week[4] = 45;
+        week_budget_flow::save_week(s_console, week.data(), nullptr);
+        CHECK(s_console.day_min[1] == 0 && s_console.day_min[4] == 45);
+        agent();
+        CHECK(s_console.day_min[1] == 0);
+        week_budget_flow::set_budget(s_console, 0, nullptr);
+        CHECK(s_console.day_min[1] == 0);
+        // Today's own limit is another matter: the parent gives it.
+        Week given = console();
+        given[1] = 30;
+        CHECK(week_budget_flow::write_days(given.data(), 1u << 1, "per_day") == 0 && s_console.day_min[1] == 30);
+        given[1] = 0;
+        s_console.day_min[1] = 0;
+        Home::day("2026-12-22", 2);
+        pt_flow::offer_extra_time_restore(nullptr);
+        agent();
+        CHECK(s_console.day_min[1] == 60);
+    }
+    // Extra time stays as well when the weekly limit goes.
+    Home home("limits_extra_week");
+    rules(5000, 0);
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    REQUIRE(s_console.day_min[1] == 75);
+    week_budget_flow::set_budget(s_console, 0, nullptr);
+    CHECK(s_console.day_min[1] == 75);
+    Home::day("2026-12-22", 2);
+    pt_flow::offer_extra_time_restore(nullptr);
+    CHECK(console() == all(60));
+}
+
+// A limit that was today's with the extra time, then undone: the extra time is for today again.
+static void test_undo_gives_the_extra_time_back()
+{
+    for (const uint16_t budget : { 0, 5000 })
+        for (const uint16_t minutes : { 75, 30 }) {
+            Home home("limits_undo");
+            if (budget) rules(budget, 0);
+            pt_flow::add_extra_minutes(s_console, 15, nullptr);
+            const Week tonight = console();
+            CHECK(week_budget_flow::write_days(all(minutes).data(), week_budget_logic::EVERY_DAY, "uniform") == 0);
+            CHECK(week_budget_flow::undo_days(tonight.data(), week_budget_logic::EVERY_DAY) == 0);
+            CHECK(console() == tonight);
+            Home::day("2026-12-22", 2);
+            pt_flow::offer_extra_time_restore(nullptr);
+            agent();
+            CHECK(console() == all(60));
+            if (budget) CHECK(rules_store::load().nominal[1] == 60);
+        }
 }
 
 static void test_pause_is_not_the_limit()
@@ -393,6 +460,8 @@ int main()
     test_planned_bonus_under_rules();
     test_bonus_cancelled();
     test_limit_given_ends_the_extra_time();
+    test_today_outlives_the_week();
+    test_undo_gives_the_extra_time_back();
     test_pause_is_not_the_limit();
     test_more_time_during_a_pause();
     test_week_kept();

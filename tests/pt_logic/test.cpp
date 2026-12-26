@@ -826,8 +826,38 @@ static void test_held_step()
     CHECK(pt_logic::held_step(five, 10, -15, 10000000) == 0);
 }
 
+static void test_keep_today()
+{
+    const std::string today = "2026-12-21";
+    const auto kept = [&](uint16_t base, uint16_t value, uint16_t now, uint16_t limit, uint8_t given, uint16_t& day) {
+        pt_logic::ExtraRecord rec;
+        rec.weekday = 1;
+        rec.date = today;
+        rec.base = base;
+        rec.value = value;
+        uint16_t days[7] = { 60, limit, 60, 60, 60, 60, 60 };
+        const pt_logic::ExtraRecord out = pt_logic::keep_today(rec, today, 1, now, days, given);
+        CHECK(pt_logic::keep_today(rec, "2026-12-28", 1, now, days, given).weekday == -1);
+        day = days[1];
+        return out;
+    };
+    uint16_t day = 0;
+    // No more play today, whatever the new limit, none included.
+    CHECK(kept(60, 0, 0, 90, 0, day).base == 90 && day == 0);
+    CHECK(kept(60, 0, 0, PT_DAY_NOLIMIT, 0, day).base == PT_DAY_NOLIMIT && day == 0);
+    CHECK(kept(60, 40, 40, 30, 0, day).weekday == -1 && day == 30);
+    // Extra time over the new limit, up to the whole day; none over no limit.
+    CHECK(kept(60, 75, 75, 90, 0, day).value == 105 && day == 105);
+    CHECK(kept(60, 75, 75, 1435, 0, day).value == day && day <= 1440);
+    CHECK(kept(60, 75, 75, PT_DAY_NOLIMIT, 0, day).weekday == -1 && day == PT_DAY_NOLIMIT);
+    // Today given by the parent, or already changed on the console.
+    CHECK(kept(60, 0, 0, 90, 1u << 1, day).weekday == -1 && day == 90);
+    CHECK(kept(60, 0, 45, 90, 0, day).weekday == -1 && day == 90);
+}
+
 int main()
 {
+    test_keep_today();
     test_stale_extra();
     test_gate();
     test_played();
