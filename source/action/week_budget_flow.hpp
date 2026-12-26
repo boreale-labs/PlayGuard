@@ -81,8 +81,13 @@ std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t 
 //     limit given (pt_logic::same_as_given).
 //   write_for_now(): the same for limits given for one day only (extra time
 //     planned, or put back), whose records the caller keeps.
+//   undo_days(): the same for the limits an undo puts back: the extra time of
+//     today they may hold is for today again, not for the week.
+//   What was decided for today alone (extra time, no more play) stays when a
+//   budget or another day's limit changes the week (pt_logic::keep_today).
 Result write_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail = "");
 Result write_for_now(const uint16_t days[7], uint8_t set, const std::string& source);
+Result undo_days(const uint16_t days[7], uint8_t set);
 // The limits removed (pt_flow::clear_days), from that week too; a budget keeps
 // the ceiling it puts on the days.
 Result clear_days(const std::string& source);

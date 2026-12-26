@@ -164,6 +164,22 @@ bool same_as_given(int weekday, uint16_t value, const uint16_t days[7], uint8_t 
     return weekday >= 0 && weekday <= 6 && (set & (1u << weekday)) && days[weekday] == value;
 }
 
+ExtraRecord keep_today(const ExtraRecord& rec, const std::string& today, int today_weekday, uint16_t now, uint16_t days[7],
+                       uint8_t given)
+{
+    if (!recorded_today(rec, today_weekday, today) || now != rec.value || (given & (1u << today_weekday))) return {};
+    ExtraRecord out = rec;
+    out.base = days[today_weekday];
+    if (restore_tightens(rec)) {   // extra time: as much, over the new limit
+        if (out.base == PT_DAY_NOLIMIT) return {};
+        out.value = plan_extra(out.base, (uint16_t)(rec.value - rec.base), false, 0).value;
+    } else if (out.base <= rec.value) {   // no more play: the new limit is as low
+        return {};
+    }
+    days[today_weekday] = out.value;
+    return out;
+}
+
 std::vector<PlanDay> bonus_days(const std::string& today, int today_weekday)
 {
     std::vector<PlanDay> out;

@@ -68,8 +68,7 @@ static bool save_extra_record(int wd, const std::string& date, uint16_t base, ui
     return ui::save_config_now();
 }
 
-// The write failed: the record it was saved for goes back to what it was.
-static void put_back_extra_record(const pt_logic::ExtraRecord& prev)
+void set_extra_record(const pt_logic::ExtraRecord& prev)
 {
     auto& c = config::get();
     c.extra_weekday = prev.weekday;
@@ -99,12 +98,26 @@ void clear_bonus_record()
     ui::save_config();
 }
 
+// The extra time days_given dropped, for an undo while PlayGuard is open.
+static pt_logic::ExtraRecord s_dropped;
+
 void days_given(const uint16_t days[7], uint8_t set)
 {
     const pt_logic::ExtraRecord extra = extra_record();
-    if (pt_logic::same_as_given(extra.weekday, extra.value, days, set)) clear_extra_record();
+    if (pt_logic::same_as_given(extra.weekday, extra.value, days, set)) {
+        s_dropped = extra;
+        clear_extra_record();
+    }
     const pt_logic::BonusRecord bonus = bonus_record();
     if (pt_logic::same_as_given(bonus.weekday, bonus.value, days, set)) clear_bonus_record();
+}
+
+void days_undone(const uint16_t days[7], uint8_t set)
+{
+    const pt_logic::ExtraRecord was = s_dropped;
+    s_dropped = {};
+    if (config::get().extra_weekday >= 0 || was.date != ui::today_date()) return;
+    if (pt_logic::same_as_given(was.weekday, was.value, days, set)) set_extra_record(was);
 }
 
 // Saved before the write, as the extra-time record (and put back as it was
@@ -164,7 +177,7 @@ static void add_extra(int wd, const std::string& date, uint16_t base, uint16_t e
             return;
         }
         Result rc = write_days(days, "extra");
-        if (R_FAILED(rc)) put_back_extra_record(prev);
+        if (R_FAILED(rc)) set_extra_record(prev);
         finish_write(rc, did_unlock, aurore::getStr("playguard/dashboard/extra_done", ui::fmt_limit(value)),
                      "playguard/play_timer/write_err"_i18n, refresh);
     });
@@ -369,7 +382,7 @@ static void stop_at(const PtState& pt, int wd, const std::string& date, uint16_t
             return;
         }
         Result rc = write_days(days, "stop");
-        if (R_FAILED(rc)) put_back_extra_record(prev);
+        if (R_FAILED(rc)) set_extra_record(prev);
         finish_write(rc, did_unlock, value == 0 ? "playguard/dashboard/stop_done"_i18n : "playguard/dashboard/stop_soon_done"_i18n,
                      "playguard/play_timer/write_err"_i18n, refresh);
     }, new_days, true);

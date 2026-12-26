@@ -33,10 +33,14 @@ Result own_relock(bool unlocked);
 // as config holds them; clearing one saves config.
 pt_logic::ExtraRecord extra_record();
 void                  clear_extra_record();
+void                  set_extra_record(const pt_logic::ExtraRecord& rec);
 pt_logic::BonusRecord bonus_record();
 void                  clear_bonus_record();
 // The parent gave the weekdays of `set` the limits `days`: a record that could
 // no longer be told from them is dropped (pt_logic::same_as_given).
 void                  days_given(const uint16_t days[7], uint8_t set);
+// Those limits are undone, and the console goes back to `days`: the extra time
+// of today that days_given dropped is in them again, so is its record.
+void                  days_undone(const uint16_t days[7], uint8_t set);
 
 }   // namespace pt_flow
