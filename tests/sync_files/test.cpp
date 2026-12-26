@@ -183,7 +183,7 @@ static void test_nro_state()
     CHECK(sync_files::save(conf));
     config::get() = c;
     sync_files::export_nro_state();
-    CHECK(paths::read_file(file, read) && read == text);
+    CHECK(paths::read_file(file, read) && read.starts_with(text + "save="));
 }
 
 static void test_lists()
@@ -324,6 +324,37 @@ void test_agent_events()
     struct timeval later[2] = { { 1000000002, 0 }, { 1000000002, 0 } };
     CHECK(utimes(agent_state.c_str(), later) == 0);
     CHECK(sync_files::agent_records_newer());
+
+    // The clock set back since PlayGuard's save: the numbers say whose are the last.
+    CHECK(utimes(nro.c_str(), later) == 0);
+    const auto agent_writes = [&](const std::string& body) {
+        CHECK(paths::atomic_write(agent_state, body));
+        CHECK(utimes(agent_state.c_str(), old_times) == 0);
+    };
+    const auto save_of = [&]() {
+        std::string saved;
+        return paths::read_file(nro, saved) ? sync_records_save(saved.data(), saved.size()) : 0u;
+    };
+    sync_files::export_nro_state();
+    const uint32_t save = save_of();
+    CHECK(save > 0);
+    const std::string follows = "nro_save=" + std::to_string(save) + "\n";
+    agent_writes("schema=1\n" + follows + "extra_weekday=1\nextra_date=2026-12-21\nextra_base=60\nextra_value=75\n");
+    CHECK(sync_files::agent_records_newer());
+    config::Config taken;
+    CHECK(sync_files::exists() && sync_files::take_agent_records(taken));
+    CHECK(taken.extra_weekday == 1 && taken.extra_base == 60 && taken.extra_value == 75);
+    CHECK(!sync_files::take_agent_records(taken));   // nothing new
+    // PlayGuard's next save comes after them, whatever the times say.
+    config::get() = taken;
+    sync_files::export_nro_state();
+    CHECK(save_of() == save + 1);
+    CHECK(utimes(nro.c_str(), old_times) == 0 && utimes(agent_state.c_str(), later) == 0);
+    CHECK(!sync_files::agent_records_newer() && !sync_files::take_agent_records(taken));
+    // A newer agent's file is not read.
+    CHECK(paths::atomic_write(nro, "save=9\n"));
+    agent_writes("schema=2\nnro_save=9\nextra_weekday=-1\n");
+    CHECK(!sync_files::take_agent_records(taken) && taken.extra_weekday == 1);
 
     // Taken once: renamed, read, removed; the lines it could not read kept
     // aside in agent_events.log.rejected (added to, never replaced).
