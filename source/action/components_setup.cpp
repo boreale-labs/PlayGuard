@@ -17,6 +17,7 @@
 #include "action/sync_flow.hpp"
 #include "ui/play_ui.hpp"
 #include "util/agent_client.hpp"
+#include "app.hpp"
 #include "util/config.hpp"
 #include "util/modules.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -39,6 +40,12 @@ void record(const std::string& title, const char* what)
 // recovery module can unlock it.
 bool allowed()
 {
+    // No Atmosphère under a Switch 2: nothing to install a module into.
+    if (app::switch2()) {
+        aurore::Logger::info("components: change refused, a Switch 2");
+        ui::notify("playguard/common/switch2_note"_i18n);
+        return false;
+    }
     if (pin_lock::allow_change()) return true;
     aurore::Logger::info("components: change refused, the PIN was not given");
     ui::notify(pin_lock::refusal_text());

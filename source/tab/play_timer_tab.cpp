@@ -115,7 +115,8 @@ Lines PlayTimerTab::lines()
         if (!ui::refuse_read_only()) aurore::Application::pushActivity(new WeekBudgetActivity());
     });
     budget.help    = "playguard/help/week_budget";
-    budget.applies = when(Setting::WeekLimit);
+    // The week and the pauses are the agent's: none on a Switch 2 (no Atmosphère).
+    budget.applies = [applies = when(Setting::WeekLimit)]() { return !app::switch2() && applies(); };
     const auto opens_screen = [](PlayTimerScreen::Kind kind) {
         return [kind]() { aurore::Application::pushActivity(new PlayTimerScreen(kind)); };
     };
@@ -136,7 +137,7 @@ Lines PlayTimerTab::lines()
         if (!agent_first(breaks_flow::load().enabled)) aurore::Application::pushActivity(new PlayTimerBreaksActivity());
     });
     breaks.help = "playguard/help/breaks";
-    breaks.applies = when(Setting::Pauses);
+    breaks.applies = [applies = when(Setting::Pauses)]() { return !app::switch2() && applies(); };
     Line extra    = settings_lines::opens("pt_extra", "plus", "playguard/play_timer/section_extra"_i18n, &PlayTimerScreen::extra_says, opens_screen(PlayTimerScreen::Kind::EXTRA));
     extra.help    = "playguard/help/extra_amounts";
     extra.applies = fw_ok;

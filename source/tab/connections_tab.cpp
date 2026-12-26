@@ -17,6 +17,7 @@
 #include "activity/sync_activity.hpp"
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
+#include "app.hpp"
 #include "util/component_install.hpp"
 #include "util/klog.hpp"
 #include "util/launcher.hpp"
@@ -81,11 +82,13 @@ Lines ConnectionsTab::menu()
         return settings_lines::summary(names);
     }, [this]() { open_homebrews(this->others); });
     homebrews.applies = [this]() { return !this->others.empty(); };
+    // The kit's screen, shared with the other apps; the PIN and the history are
+    // PlayGuard's (action/components_setup). None on a Switch 2: no Atmosphère.
+    Line components = settings_lines::opens("bh_components", "bolt", "kit/component/title"_i18n, {}, []() { component_flow::open(); });
+    components.applies = []() { return !app::switch2(); };
     return { settings_lines::opens("bh_remote", "home", "playguard/sync/title"_i18n, {}, []() { aurore::Application::pushActivity(new SyncActivity()); }),
              settings_lines::opens("bh_server", "server", "playguard/server/title"_i18n, {}, []() { aurore::Application::pushActivity(new LanternServerActivity()); }),
-             // The kit's screen, shared with the other apps; the PIN and the history
-             // are PlayGuard's (action/components_setup).
-             settings_lines::opens("bh_components", "bolt", "kit/component/title"_i18n, {}, []() { component_flow::open(); }),
+             components,
              homebrews };
 }
 
@@ -135,6 +138,7 @@ void ConnectionsTab::show_link()
 // several); else those installed.
 void ConnectionsTab::show_components()
 {
+    if (app::switch2()) return;
     std::vector<std::string> news, names, installed;
     for (const component_flow::Entry* e : component_flow::entries()) {
         const char*       color = nullptr;

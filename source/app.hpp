@@ -61,7 +61,13 @@ constexpr const char* HA_RELEASES_URL = "https://github.com/boreale-labs/boreale
 // and the tabs hide their write controls. On at launch when the firmware is
 // newer than the checked one, until the firmware screen says otherwise.
 // After a change, call ui::on_mode_changed() to update what is on screen.
+// On a Switch 2 it stays on: set_read_only(false) changes nothing there.
 void        set_read_only(bool on);
+
+// True on a Switch 2 (ounce-devkit's build, or boreale-kit's sys_platform):
+// PlayGuard was never tried on one and has no Atmosphère under it, so it only
+// reads there. No agent, no recovery module, no write of parental controls.
+bool        switch2();
 
 // Developer mode: the developer tools at the end of Help and about › Help & diagnostics, and the
 // full diagnostic of Play timer › Advanced.

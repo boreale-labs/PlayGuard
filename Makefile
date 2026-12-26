@@ -1,6 +1,7 @@
 # Thin shim over CMake — the real build is in CMakeLists.txt.
 #
 #   make              -> ./playguard.nro            (needs devkitPro, DEVKITPRO set)
+#   make switch2      -> ./playguard-switch2.nro  (Switch 2, needs ounce-devkit; compiles only, read-only)
 #   make dist         -> ./playguard.zip            (unzip onto the SD card root)
 #   make rescue       -> sysmodule/out/playguard-rescue.nsp (the recovery sysmodule; needs devkitPro)
 #   make dist-rescue  -> ./playguard-rescue.zip     (the recovery sysmodule, SD card layout; its manifest, playguard-rescue.json)
@@ -66,7 +67,7 @@ SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/m
              $(PG)/sync/sync_notices.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_notices.c \
              $(PG)/core/console_info_pure.c
 
-.PHONY: all clean dist nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
+.PHONY: all switch2 clean dist nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
 
 RENDERER := $(if $(GL),-DAURORE_GRAPHICS=GL3,-DAURORE_GRAPHICS=DEKO3D)
 
@@ -77,6 +78,16 @@ all: rescue agent
 	@cmake --build $(BUILD) --target $(TARGET).nro -j $(JOBS)
 	@cp $(BUILD)/$(TARGET).nro  $(TARGET).nro
 	@cp $(BUILD)/$(TARGET).nacp $(TARGET).nacp
+
+# The same app for the Switch 2 (ounce-devkit's libounce, drawn with drako3d;
+# Aurore's docs/platforms.md). No agent and no recovery module (no Atmosphère),
+# no forwarders, and the app stays read-only there (util/platform_lock.hpp).
+# The build has never run on a console. The result is playguard-switch2.nro.
+SWITCH2_BUILD := build-switch2
+switch2:
+	@. "$$DEVKITPRO/switch2vars.sh" && aarch64-none-elf-cmake -B $(SWITCH2_BUILD) -S . -DAURORE_PLATFORM=SWITCH2 \
+	    -DAURORE_GRAPHICS=DEKO3D $(CMAKE_ARGS) && cmake --build $(SWITCH2_BUILD) --target $(TARGET).nro -j $(JOBS)
+	@cp $(SWITCH2_BUILD)/$(TARGET).nro $(TARGET)-switch2.nro
 
 # Layout on the SD card: one folder per app (hbmenu / hb-appstore / sphaira
 # convention) + the sphaira GitHub-updater entry. The GPL text travels with
@@ -593,7 +604,7 @@ check: test
 
 clean:
 	@echo clean ...
-	@rm -rf $(BUILD) $(DESKTOP) $(WEB) out out-rescue out-agent $(AGENT_CARRIED) $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
+	@rm -rf $(BUILD) $(DESKTOP) $(WEB) $(SWITCH2_BUILD) $(TARGET)-switch2.nro out out-rescue out-agent $(AGENT_CARRIED) $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
 	@$(MAKE) --no-print-directory -C sysmodule/rescue clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C forwarder clean 2>/dev/null || true

@@ -191,7 +191,7 @@ jobs:
         hbmenu: hbmenu outside moved full_backup
         homebrew: homebrew library rescue cadranunlocked game_covers
         developer: devbuild forwarders game_names atlas_covers server_backup
-        system: update errors sysnotes rollback activity_import week_budget packkeep server_messages
+        system: switch2 update errors sysnotes rollback activity_import week_budget packkeep server_messages
         link: sync sync-311 agent agent-update agent-rollback modules +mosquitto +mosquitto-clients
       # Every Cadran tab, a few common dialogs and the child screen in the 15
       # languages, normal and larger text: no text cut short
@@ -1230,6 +1230,53 @@ jobs:
         with:
           path: baseline-nro
           key: baseline-nro-main-${{ github.sha }}
+
+  # The same app for the Switch 2 (ounce-devkit's libounce), to see that it
+  # still compiles: never run on a console, so nothing here is required (not in
+  # ci-ok) and nothing is released. The image is Aurore's switch2/scripts one.
+  switch2:
+    needs: [ meta, changes ]
+    if: needs.changes.outputs.switch == 'true'
+    name: switch 2 (compile only)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.tag || github.ref }}
+          submodules: true
+      - name: Aurore's nanovg and its stb
+        run: git -C library/aurore submodule update --init --recursive --depth 1 library/lib/extern/nanovg
+      - name: Toolchain image
+        env:
+          IMAGE: ghcr.io/boreale-labs/ounce-devkit-drako3d@sha256:1f61a042c8079ef47bc67b4f375266f967c987cf1b286f335c8884ce92c294ee # recipe 3c83268c1c97
+        run: |
+          docker pull --quiet "$IMAGE"
+          docker tag "$IMAGE" playguard-switch2
+      - name: Toolchain versions
+        run: docker run --rm playguard-switch2 sh -c 'dkp-pacman -Q libounce ouncevk libkaihen devkitA64; uam2 --version'
+      - name: Build playguard-switch2.nro
+        env:
+          PLAYGUARD_COMMIT: ${{ needs.meta.outputs.sha }}
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src -e PLAYGUARD_COMMIT playguard-switch2 sh -c '
+            git config --global --add safe.directory "*" 2> /dev/null
+            # The portlibs of the Switch build that run on libounce unchanged (C library and libnx only)
+            for p in switch-curl switch-zlib switch-mbedtls switch-zstd; do
+              dkp-pacman -Q "$p" > /dev/null 2>&1 && continue
+              for try in 1 2 3; do dkp-pacman -Sy --noconfirm "$p" && break; sleep $((try * 20)); done
+            done
+            make switch2 JOBS="$(nproc)" CMAKE_ARGS=-DPLAYGUARD_WERROR=ON'
+          # The container wrote as root
+          sudo chown -R "$(id -u):$(id -g)" build-switch2 playguard-switch2.nro
+      - name: The .nro
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playguard-${{ needs.meta.outputs.label }}-switch2-nro
+          path: playguard-switch2.nro
+          if-no-files-found: error
 
   # Only when called by release-please.yml: check the NACP version matches the
   # tag, then attach the assets to the release. The raw .nro is what sphaira's

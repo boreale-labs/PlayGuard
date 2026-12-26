@@ -38,7 +38,8 @@
         "custom": "Personalizzato…",
         "quit": "Esci",
         "applied": "Salvato.",
-        "read_only_note": "Modalità sola lettura: al momento non è possibile modificare nulla da questa applicazione."
+        "read_only_note": "Modalità sola lettura: al momento non è possibile modificare nulla da questa applicazione.",
+        "switch2_note": "Nintendo Switch 2: qui PlayGuard si limita a leggere. Non è mai stato provato su questa console e non modifica nulla."
     },
     "days_short": {
         "0": "Dom",
@@ -166,7 +167,8 @@
         "ok": "Verificato",
         "untested": "Più recente della versione verificata ({})",
         "too_old": "Il tempo di gioco richiede 21.0.0+",
-        "not_ams": "Atmosphère non rilevato"
+        "not_ams": "Atmosphère non rilevato",
+        "switch2": "Switch 2: sola lettura, non testato"
     },
     "play_timer": {
         "needs_agent": "Installa l’agente",
