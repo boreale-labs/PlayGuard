@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "action/breaks_flow.hpp"
+#include "action/pin_lock.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/modules.hpp"
@@ -102,6 +103,7 @@ void PlayTimerBreaksActivity::apply(break_logic::OrderResult (*change)(break_log
         case breaks_flow::Result::Written: break;
         case breaks_flow::Result::NoWeek: ui::error("playguard/breaks/no_week"_i18n); break;
         case breaks_flow::Result::Newer: ui::error("playguard/breaks/newer"_i18n); break;
+        case breaks_flow::Result::Refused: ui::refuse(pin_lock::refusal_text()); break;
         case breaks_flow::Result::NotWritten: ui::error("playguard/breaks/write_err"_i18n); break;
     }
     this->refresh();

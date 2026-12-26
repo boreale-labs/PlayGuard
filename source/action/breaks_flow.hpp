@@ -31,6 +31,7 @@ enum class Result
     NoWeek,     // no rules.json yet, and the console's week could not be read
     Newer,      // rules.json is a later version's: left as it is
     NotWritten, // the SD card refused
+    Refused,    // the PIN a change asks for was not entered
 };
 
 // Writes `s` (turning the pauses on starts rules.json from the console's

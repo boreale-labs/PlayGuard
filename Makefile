@@ -297,7 +297,7 @@ sys_notes_FLAGS := $(TEST_CXXFLAGS) -Isource/core -I$(PG)/core -I$(KIT)/core -I$
 sys_notes_CSRC  := $(CALENDAR_C) $(PG)/core/console_info_pure.c library/boreale-link/source/bl_latest.c library/boreale-link/source/bl_kv.c
 sys_notes_CFLAGS := $(CALENDAR_CFLAGS) -Ilibrary/boreale-link/source
 limits_flow_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp source/util/rules_file.cpp source/util/rules_store.cpp source/util/week_start.cpp \
-                     $(addprefix source/action/,pt_logic.cpp week_budget_logic.cpp week_budget_flow.cpp pt_flow_extra.cpp pt_flow_restore.cpp) tests/limits_flow/test.cpp
+                     $(addprefix source/action/,pt_logic.cpp week_budget_logic.cpp week_budget_flow.cpp break_logic.cpp breaks_flow.cpp pt_flow_extra.cpp pt_flow_restore.cpp) tests/limits_flow/test.cpp
 limits_flow_FLAGS := -Itests/limits_flow/stub $(TEST_CXXFLAGS)
 limits_flow_CSRC  := $(CALENDAR_C) $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/stubs/sysinfo_stub.c \
                      $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c

@@ -7,6 +7,7 @@
 
 #include <aurore/cadran/ui/cadran_list.hpp>
 
+#include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
 #include "action/settings_facts.hpp"
@@ -132,6 +133,8 @@ Lines PlayTimerScreen::extra_lines()
     });
     amounts.help = "playguard/help/extra_amounts";
     Line by_itself = settings_lines::toggle("ex_auto", "refresh", "playguard/tools/extra_auto"_i18n, []() { return config::get().extra_auto_restore; }, [](bool on) {
+        // Off, the time given for a day stays until somebody answers.
+        if (!on && !pin_lock::allow_change()) return ui::refuse(pin_lock::refusal_text());
         klog::info("tab", "play timer: extra time auto restore {} -> {}", config::get().extra_auto_restore, on);
         config::get().extra_auto_restore = on;
         ui::save_config();
