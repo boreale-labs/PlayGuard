@@ -45,6 +45,10 @@ void sync_now();
 // The console changed (a write, an unlock seen by a tab): publish the state
 // at the next second rather than at the next poll.
 void changed();
+// A saved profile was added, changed, renamed or deleted, or a backup put
+// them back: remote access gets them now (the agent's profiles.txt, the
+// discovery's select), PlayGuard closed right after or not.
+void profiles_changed();
 
 // Connections › Components, before the agent is stopped: PlayGuard ends its
 // session, the agent says "offline"; `then` once it did, or after 2 s, without

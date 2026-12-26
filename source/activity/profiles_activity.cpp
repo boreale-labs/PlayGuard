@@ -9,6 +9,7 @@
 
 #include "action/profile_flow.hpp"
 #include "action/schedule_flow.hpp"
+#include "action/sync_flow.hpp"
 #include "action/week_budget_flow.hpp"
 #include "activity/play_timer_perday_activity.hpp"
 #include "ui/play_ui.hpp"
@@ -154,6 +155,7 @@ bool ProfilesActivity::store(const profiles::Profile& p, const std::string& ok_t
         return false;
     }
     klog::info("profiles", "profile '{}' saved", p.name);
+    sync_flow::profiles_changed();
     ui::notify(ok_text);
     // The file kept its old case when only the case changed: find it again.
     const std::string file = profiles::file_stem(p.name);
@@ -211,9 +213,10 @@ void ProfilesActivity::remove(const profiles::Profile& p)
                            // frame): rebuilt under it, the list would delete
                            // the cell the dialog gives the focus back to.
                            aurore::sync([this]() { this->rebuild(); });
-                           if (profiles::remove(file))
+                           if (profiles::remove(file)) {
+                               sync_flow::profiles_changed();
                                ui::notify(aurore::getStr("playguard/play_timer/profile_deleted", name));
-                           else
+                           } else
                                ui::error(aurore::getStr("playguard/play_timer/profile_delete_err", name));
                        });
 }

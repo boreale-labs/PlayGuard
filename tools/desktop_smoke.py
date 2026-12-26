@@ -2682,6 +2682,35 @@ if AGENT:
     key("Right")               # Home Assistant, the first line of Connections
     key("Return")
     shot("02_remote_access")   # online, through the agent
+    # The saved profiles as the agent reads them (sync/profiles.txt): each
+    # change goes to it while PlayGuard runs, not only at the next start. The
+    # file is written for it at the next poll (poll_s=10).
+    profile_dir = os.path.join(run_dir, "playguard_data", "profiles")
+    profiles_txt = os.path.join(run_dir, "playguard_data", "sync", "profiles.txt")
+
+    def save_profile(stem, name, days):
+        os.makedirs(profile_dir, exist_ok=True)
+        path = os.path.join(profile_dir, stem + ".json")
+        json.dump({"schema": 1, "name": name, "days": days}, open(path + ".tmp", "w"))
+        os.replace(path + ".tmp", path)
+
+    def wait_profiles(what, want):
+        lines = None
+        for _ in range(40):
+            if os.path.exists(profiles_txt):
+                lines = [l for l in open(profiles_txt).read().splitlines() if not l.startswith("#")]
+                if lines == want:
+                    return
+            time.sleep(0.5)
+        fail(f"the agent's profiles after {what}: {lines}, not {want}")
+
+    save_profile("Smoke week", "Smoke week", [60] * 7)
+    wait_profiles("a profile added", ["60,60,60,60,60,60,60=Smoke week"])
+    wait_log("the agent told of the new name", "sim agent: reload")
+    save_profile("Smoke week", "Smoke week", [90, 45, 45, 45, 45, 45, None])
+    wait_profiles("its minutes changed", ["90,45,45,45,45,45,65535=Smoke week"])
+    os.remove(os.path.join(profile_dir, "Smoke week.json"))
+    wait_profiles("its deletion", [])
     # Quit the way a user does (B twice on the sidebar): the session must end.
     key("Escape")
     key("Left")

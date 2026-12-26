@@ -210,6 +210,45 @@ static void test_lists()
     CHECK(paths::read_file(sync_files::system_dir() + "/names.txt", read) && read.find("Super Mario Odyssey") != std::string::npos);
 }
 
+// What remote access is told when the saved profiles change: the minutes
+// count as much as the names (1.4.0 compared the names alone).
+static void test_profiles_change()
+{
+    profiles::Profile school, holidays;
+    school.name = "School week";
+    school.days = { 120, 60, 60, 60, 60, 60, 120 };
+    holidays.name = "Holidays";
+    holidays.days = { 180, 180, 180, 180, 180, 180, 65535 };
+    const std::vector<profiles::Profile> was = { holidays, school };
+
+    auto c = sync_files::profiles_change(was, was);
+    CHECK(!c.file && !c.names);
+
+    for (size_t day = 0; day < 7; day++) {   // each day's minutes
+        std::vector<profiles::Profile> now = was;
+        now[1].days[day] = 45;
+        c = sync_files::profiles_change(was, now);
+        CHECK(c.file && !c.names);
+    }
+    std::vector<profiles::Profile> now = was;
+    now[1].days[1] = 65535;   // no limit any more
+    c = sync_files::profiles_change(was, now);
+    CHECK(c.file && !c.names);
+
+    now = was;
+    now[1].name = "Term";   // renamed
+    c = sync_files::profiles_change(was, now);
+    CHECK(c.file && c.names);
+    c = sync_files::profiles_change(was, { school, holidays });   // the order
+    CHECK(c.file && c.names);
+    c = sync_files::profiles_change(was, { holidays });   // deleted
+    CHECK(c.file && c.names);
+    c = sync_files::profiles_change({ holidays }, was);   // added
+    CHECK(c.file && c.names);
+    c = sync_files::profiles_change({}, {});
+    CHECK(!c.file && !c.names);
+}
+
 // The Home Assistant integration's document: its two versions, kept as it
 // came, removed when cleared.
 static void test_integration()
@@ -600,6 +639,7 @@ int main()
     test_nro_state();
     test_failure_said();
     test_lists();
+    test_profiles_change();
     test_integration();
     test_agent_events();
 

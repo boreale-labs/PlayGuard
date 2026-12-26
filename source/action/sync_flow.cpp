@@ -113,7 +113,7 @@ bool s_order_running = false;
 std::set<std::string> s_finals_sent;
 bool s_old_cleared = false;
 std::string s_names_sent, s_week_sent, s_games_sent;
-std::vector<std::string> s_profiles_sent;
+std::vector<profiles::Profile> s_profiles_sent;   // whole: the agent keeps their minutes too
 bool s_profiles_known = false;
 int s_read_only_sent = -1;   // the discovery offers no control in read-only mode
 uint32_t s_generation = 0;   // changes with the session: an answer never reaches another one
@@ -387,23 +387,37 @@ void build_state()
     }
 }
 
+std::vector<std::string> profile_names(const std::vector<profiles::Profile>& list)
+{
+    std::vector<std::string> names;
+    for (const auto& p : list) names.push_back(p.name);
+    return names;
+}
+
 // The saved profiles: the discovery's select and the agent's profiles.txt.
 void check_profiles()
 {
     const auto list = profiles::list();
-    std::vector<std::string> names;
-    for (const auto& p : list) names.push_back(p.name);
-    if (s_profiles_known && names == s_profiles_sent) return;
+    sync_files::ProfilesChange change = sync_files::profiles_change(s_profiles_sent, list);
+    if (!s_profiles_known) change = { true, true };
+    if (!change.file) return;
     s_profiles_known = true;
-    s_profiles_sent = names;
+    s_profiles_sent = list;
+    aurore::Logger::info("sync: the saved profiles changed ({}), {} of them for remote access",
+                         change.names ? "names" : "minutes", list.size());
     sync_files::write_profiles(list);
+    // The minutes alone: the agent reads the file at each order, and the
+    // discovery only has the names.
+    if (!change.names) return;
     if (A().active) {
+        // On the SD card first: the agent reads it again at once.
+        ui::settle_writes(sync_files::profiles_file());
         sync_agent::ok(agent_client::reload(), "reload");   // its discovery's select
         return;
     }
     if (!s_shared) return;
     std::lock_guard<std::mutex> lk(s_shared->m);
-    s_shared->profiles = names;
+    s_shared->profiles = profile_names(list);
     s_shared->discovery_changed = true;
     wake(*s_shared);
 }
@@ -607,9 +621,8 @@ void launch()
     sh->read_only = app::read_only();
     // What the first discovery needs, before the worker connects.
     const auto list = profiles::list();
-    s_profiles_sent.clear();
-    for (const auto& p : list) s_profiles_sent.push_back(p.name);
-    sh->profiles = s_profiles_sent;
+    s_profiles_sent = list;
+    sh->profiles = profile_names(list);
     sync_files::write_profiles(list);
     SysInfo si;
     sysinfo_get(&si);
@@ -834,6 +847,12 @@ void sync_now()
 void changed()
 {
     s_dirty = true;
+}
+
+void profiles_changed()
+{
+    s_dirty = true;   // the profile in effect, in the state
+    if (running()) check_profiles();
 }
 
 namespace
