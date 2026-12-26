@@ -263,14 +263,14 @@ static void test_control(void)
     CHECK(simple(&none, BlRelayCmd_Info, &info, sizeof(info)) == 0 && info.modules == 1);
 
     // Asked to leave, and said so until it is asked to come back.
-    CHECK(!agent_relay_leaving(&R));
-    CHECK(simple(&none, BlRelayCmd_Shutdown, NULL, 0) == 0 && none == -1 && agent_relay_leaving(&R));
+    CHECK(!agent_relay_leaving(&R, 1000));
+    CHECK(simple(&none, BlRelayCmd_Shutdown, NULL, 0) == 0 && none == -1 && agent_relay_leaving(&R, 1000));
     CHECK(simple(&none, BlRelayCmd_Info, &info, sizeof(info)) == 0 && info.leaving == 1);
     CHECK(agent_relay_is_open(&R, "playshelf"));
-    CHECK(simple(&none, BlRelayCmd_Shutdown, NULL, 0) == 0 && agent_relay_leaving(&R));   // again: still asked
-    CHECK(simple(&none, BlRelayCmd_Resume, NULL, 0) == 0 && !agent_relay_leaving(&R));
+    CHECK(simple(&none, BlRelayCmd_Shutdown, NULL, 0) == 0 && agent_relay_leaving(&R, 1000));   // again: still asked
+    CHECK(simple(&none, BlRelayCmd_Resume, NULL, 0) == 0 && !agent_relay_leaving(&R, 1000));
     CHECK(simple(&none, BlRelayCmd_Info, &info, sizeof(info)) == 0 && info.leaving == 0);
-    CHECK(simple(&none, BlRelayCmd_Resume, NULL, 0) == 0 && !agent_relay_leaving(&R));    // again: nothing to undo
+    CHECK(simple(&none, BlRelayCmd_Resume, NULL, 0) == 0 && !agent_relay_leaving(&R, 1000));    // again: nothing to undo
 
     // Offline is said as it is; a reply buffer too small is a bad input and writes nothing.
     agent_relay_set_link(&R, "a1b2c3d4", false);
