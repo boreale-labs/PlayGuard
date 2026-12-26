@@ -29,6 +29,10 @@ std::string compat_text(const SysInfo& info, const char** color)
         case SysCompat_PlayTimerUnsupported:
             if (color) *color = "cadran/amber";
             return "playguard/compat/too_old"_i18n;
+        case SysCompat_Switch2ReadOnly:
+        case SysCompat_Switch2Outside:
+            if (color) *color = "cadran/amber";
+            return "playguard/compat/switch2"_i18n;
         default:
             if (color) *color = "cadran/coral";
             return "playguard/compat/not_ams"_i18n;

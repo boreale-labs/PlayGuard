@@ -38,7 +38,8 @@
         "custom": "Custom…",
         "quit": "Quit",
         "applied": "Saved.",
-        "read_only_note": "Read-only mode: nothing can be changed from this app for now."
+        "read_only_note": "Read-only mode: nothing can be changed from this app for now.",
+        "switch2_note": "Nintendo Switch 2: PlayGuard only reads here. It was never tested on this console and changes nothing."
     },
     "days_short": {
         "0": "Sun",
@@ -166,7 +167,8 @@
         "ok": "Checked",
         "untested": "Newer than checked ({})",
         "too_old": "Play timer needs 21.0.0+",
-        "not_ams": "Atmosphère not detected"
+        "not_ams": "Atmosphère not detected",
+        "switch2": "Switch 2: read only, untested"
     },
     "play_timer": {
         "needs_agent": "Install the agent",

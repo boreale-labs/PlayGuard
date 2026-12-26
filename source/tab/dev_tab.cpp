@@ -53,6 +53,11 @@ dev_rows::Hooks dev_hooks()
         if (!stack.empty()) ui::pop_screen(stack.back());
     };
     h.confirm_read_only_off = [](std::function<void()> allow) {
+        if (app::switch2()) {
+            klog::info("tab", "dev: read-only mode stays on, a Switch 2");
+            ui::info("playguard/common/switch2_note"_i18n);
+            return;
+        }
         const auto then = [allow]() {
             klog::info("tab", "dev: read-only mode turned off after confirmation");
             allow();

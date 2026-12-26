@@ -38,7 +38,8 @@
         "custom": "직접 입력…",
         "quit": "종료",
         "applied": "저장했습니다.",
-        "read_only_note": "읽기 전용 모드: 지금은 이 앱에서 아무것도 변경할 수 없습니다."
+        "read_only_note": "읽기 전용 모드: 지금은 이 앱에서 아무것도 변경할 수 없습니다.",
+        "switch2_note": "Nintendo Switch 2: 이 본체에서 PlayGuard는 읽기만 합니다. 이 본체에서 테스트한 적이 없으며 아무것도 변경하지 않습니다."
     },
     "days_short": {
         "0": "일",
@@ -166,7 +167,8 @@
         "ok": "확인됨",
         "untested": "확인된 버전보다 새로움 ({})",
         "too_old": "플레이 타이머는 21.0.0 이상 필요",
-        "not_ams": "Atmosphère 감지 안 됨"
+        "not_ams": "Atmosphère 감지 안 됨",
+        "switch2": "Switch 2: 읽기 전용, 테스트되지 않음"
     },
     "play_timer": {
         "needs_agent": "에이전트 설치",

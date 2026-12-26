@@ -38,7 +38,8 @@
         "custom": "カスタム…",
         "quit": "終了",
         "applied": "保存しました。",
-        "read_only_note": "閲覧のみモードです。現在、このアプリからは何も変更できません。"
+        "read_only_note": "閲覧のみモードです。現在、このアプリからは何も変更できません。",
+        "switch2_note": "Nintendo Switch 2：このコンソールではPlayGuardは読み取りのみ行います。このコンソールでは一度もテストされておらず、何も変更しません。"
     },
     "days_short": {
         "0": "日",
@@ -166,7 +167,8 @@
         "ok": "確認済み",
         "untested": "未確認（{}まで確認済み）",
         "too_old": "プレイ時間は21.0.0以降が必要",
-        "not_ams": "Atmosphèreが見つかりません"
+        "not_ams": "Atmosphèreが見つかりません",
+        "switch2": "Switch 2：読み取り専用（未テスト）"
     },
     "play_timer": {
         "needs_agent": "エージェントをインストール",

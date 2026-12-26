@@ -38,7 +38,8 @@
         "custom": "Aangepast…",
         "quit": "Afsluiten",
         "applied": "Opgeslagen.",
-        "read_only_note": "Alleen-lezenmodus: voorlopig kan er niets worden gewijzigd vanuit deze app."
+        "read_only_note": "Alleen-lezenmodus: voorlopig kan er niets worden gewijzigd vanuit deze app.",
+        "switch2_note": "Nintendo Switch 2: PlayGuard leest hier alleen. De app is nooit op deze console getest en wijzigt niets."
     },
     "days_short": {
         "0": "Zo",
@@ -166,7 +167,8 @@
         "ok": "Gecontroleerd",
         "untested": "Nieuwer dan gecontroleerd ({})",
         "too_old": "Speeltijdtimer vereist 21.0.0+",
-        "not_ams": "Atmosphère niet gedetecteerd"
+        "not_ams": "Atmosphère niet gedetecteerd",
+        "switch2": "Switch 2: alleen lezen, niet getest"
     },
     "play_timer": {
         "needs_agent": "Agent installeren",
