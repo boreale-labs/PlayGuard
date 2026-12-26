@@ -93,8 +93,10 @@ std::vector<partial_restore::Item> items_of(const backup::Snapshot& s, size_t fo
         add(backup_logic::item::ORG, "playguard/restrictions/org"_i18n, st.rating_org_ok, pctl_rating_org_name(st.rating_org),
             pctl_rating_org_name(*s.rating_org));
     if (s.days) {
+        // The parent's week, as capture() keeps it: a day the weekly limit or
+        // a pause lowered to the backup's value is still not the backup's week.
         std::array<uint16_t, 7> now{};
-        for (int d = 0; d < 7; d++) now[d] = pt.day_min[d];
+        if (pt.valid) now = week_budget_flow::lasting_week(pt);
         add(backup_logic::item::DAYS, "playguard/play_timer/section_limit"_i18n, pt.valid, days_text(now), days_text(*s.days));
     }
     // A debug-class command: written only with the advanced actions shown.
