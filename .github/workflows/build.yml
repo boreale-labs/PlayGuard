@@ -167,7 +167,40 @@ jobs:
       switch: ${{ steps.files.outputs.switch }}
       screens: ${{ steps.files.outputs.screens }}
       full: ${{ steps.files.outputs.full }}
-      exclude: ${{ steps.files.outputs.exclude }}
+      shards: ${{ steps.shards.outputs.shards }}
+    env:
+      # The desktop-smoke shards, `name: scenarios`, a `+package` for what a
+      # shard needs installed besides. About 160 to 310 s of scenarios a shard
+      # (its job 4 to 6 minutes, setup and visual check included), by their
+      # times on a runner (s, this workflow's run of 2026-12-26): homebrew 118,
+      # server_maintenance 116, games 113, server_messages 110, server_backup 103,
+      # game_covers 78, forwarders 75, gate 68, server_sharing 66, game_sessions 58,
+      # devbuild 57, horizon 56, homebrew_owner 44, alarm 31, firstlook 25,
+      # upgrade140 23, breaks 22, help 22, library 21, the others 20 or less;
+      # and on a PC, activity_import 40, activity_history 35, week_budget 35,
+      # game_names 55, atlas_covers 60, full_backup 60. Each scenario starts
+      # the program anew: any of them can go to any shard, but each has to be
+      # in one (tools/check_smoke_shards.py reads this list). `link` is the
+      # remote link against a real broker (Mosquitto, MQTT 5.0 and 3.1.1), a
+      # simulated agent sysmodule, and the optional modules.
+      SHARDS: |
+        default: smoke forged activity_history server_sharing server_maintenance
+        games: games quit_check bedtime breaks help homebrew_owner game_sessions
+        cadran: cadran lock startchild startchildunlocked loading startgate
+        states: gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept
+        hbmenu: hbmenu outside moved full_backup
+        homebrew: homebrew library rescue cadranunlocked game_covers
+        developer: devbuild forwarders game_names atlas_covers server_backup
+        system: update errors sysnotes rollback activity_import week_budget packkeep server_messages
+        link: sync sync-311 agent agent-update agent-rollback modules +mosquitto +mosquitto-clients
+      # Every Cadran tab, a few common dialogs and the child screen in the 15
+      # languages, normal and larger text: no text cut short
+      # (tools/cut_text_check.py, tests/cut_text/). A language takes about
+      # 6 min 40 (both sizes), most of it waiting for each screen to be drawn:
+      # one a shard (`lang-<language>`), side by side, rather than three one
+      # after the other in a 20-minute job. The reduced run keeps the first three.
+      LANGUAGES: en-US fr fr-CA de es es-419 it nl pt pt-BR ru ja ko zh-Hans zh-Hant
+      LANGUAGES_REDUCED: en-US fr fr-CA
     steps:
       - name: Files changed
         id: files
@@ -218,11 +251,10 @@ jobs:
             push|merge_group) if [ -n "$TAG" ]; then full=true; else full=false; fi ;;
             *) full=true ;;
           esac
-          # Reduced: the cut-text check in en-US, fr and fr-CA (a shard) of the
-          # 15 languages (5 shards); the other shards are left out of the matrix.
-          exclude='[]'
+          # Reduced: the cut-text check in en-US, fr and fr-CA of the 15
+          # languages; the other languages' shards are left out of the matrix
+          # (the next step).
           if [ "$full" != true ]; then
-            exclude='[{"shard":"languages-2"},{"shard":"languages-3"},{"shard":"languages-4"},{"shard":"languages-5"}]'
             echo "Reduced run (add the ci-full label for the whole matrix): the cut-text check runs 3 languages of 15, and the clang and coverage host tests are left to the nightly run." >> "$GITHUB_STEP_SUMMARY"
           fi
           # The screens the pull request announces it changes (its body's
@@ -235,7 +267,7 @@ jobs:
             [ "$screens" != none ] || screens=""
             [ -z "$screens" ] || echo "screens announced: $screens"
           fi
-          { echo "host=$host"; echo "desktop=$desktop"; echo "switch=$switch"; echo "screens=$screens"; echo "full=$full"; echo "exclude=$exclude"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "host=$host"; echo "desktop=$desktop"; echo "switch=$switch"; echo "screens=$screens"; echo "full=$full"; } | tee -a "$GITHUB_OUTPUT"
           skipped=""
           [ "$host" = true ] || skipped="$skipped, the clang and coverage host tests"
           [ "$desktop" = true ] || skipped="$skipped, the desktop build and smoke test"
@@ -243,6 +275,30 @@ jobs:
           if [ -n "$skipped" ]; then
             echo "Not needed by what this pull request changes: ${skipped#, }." >> "$GITHUB_STEP_SUMMARY"
           fi
+      # The matrix of desktop-smoke-shard, whole: one entry a shard (its name,
+      # its scenarios, the languages of a text check, the packages it needs).
+      # A list of names with `exclude` and `include` cannot leave a shard out:
+      # GitHub applies `include` after `exclude`, and an entry naming a shard
+      # that was left out puts it back (the reduced run ran the 15 languages).
+      - name: Smoke shards
+        id: shards
+        env:
+          FULL: ${{ steps.files.outputs.full }}
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json, os
+          shards = []
+          for line in os.environ["SHARDS"].splitlines():
+              name, _, words = line.partition(":")
+              words = words.split()
+              shards.append({"shard": name.strip(),
+                             "scenarios": " ".join(w for w in words if not w.startswith("+")),
+                             "languages": "",
+                             "packages": " ".join(w[1:] for w in words if w.startswith("+"))})
+          languages = os.environ["LANGUAGES" if os.environ["FULL"] == "true" else "LANGUAGES_REDUCED"].split()
+          shards += [{"shard": f"lang-{l}", "scenarios": "cuttext", "languages": l, "packages": ""} for l in languages]
+          print("shards=" + json.dumps(shards, separators=(",", ":")))
+          PY
 
   # Fast checks with no toolchain: C service layer unit tests (under
   # AddressSanitizer and UndefinedBehaviorSanitizer) + resources.
@@ -545,77 +601,21 @@ jobs:
 
   # Clicks through every screen of that build headlessly: catches Aurore
   # XML / view errors without a console. The scenarios run in parallel
-  # shards of about the same length, about 4 minutes each under software GL
-  # (the default tour is split in two, `smoke` and `games`; the text check in
-  # five, three languages each). The
+  # shards of about the same length, 4 to 6 minutes each under software GL,
+  # and the text check one language a shard, about 7 minutes. Which shards,
+  # and what each runs, is the `changes` job's list (SHARDS, LANGUAGES). The
   # desktop-smoke job below gathers them under one name for the release job
   # and branch rules.
   desktop-smoke-shard:
     name: desktop-smoke (${{ matrix.shard }})
     needs: [ meta, changes, desktop-build ]
     runs-on: ubuntu-26.04
-    # The languages' cut-text shards take about 19 minutes.
-    timeout-minutes: 25
+    # The longest shards take about 7 minutes.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        # The shards by name, so that `exclude` (from `changes`, the reduced run
-        # of a pull request) can leave some out; `include` gives each its scenarios.
-        shard: [ default, games, cadran, states, hbmenu, homebrew, developer, system, link, languages-1, languages-2, languages-3, languages-4, languages-5 ]
-        exclude: ${{ fromJSON(needs.changes.outputs.exclude) }}
-        include:
-          # About 160 s of scenarios a shard (its job about 4 minutes, setup
-          # and visual check included), by their times on a runner (s, this
-          # workflow's run of 2026-10-22): cadran 156, smoke 151, games 146,
-          # gate 111, hbmenu 104, homebrew 102, devbuild 80, forwarders 64,
-          # outside 59, cadranlarge 34, update 25, errors 25, sysnotes 24,
-          # library 18, rescue 15, bedtime 9, the others 8 or less; and on a
-          # PC, activity_import 40, activity_history 35, week_budget 35,
-          # hiddentabs 15, mosaic 20, horizon 25, firstlook 25, upgrade140 30, agentlatest 14, latestkept 10,
-          # game_names 55, game_covers 45, game_sessions 60, atlas_covers 60, full_backup 60. Each scenario starts the program anew: any of them
-          # can go to any shard, but each has to be in one (tools/check_smoke_shards.py).
-          # 13 shards with the languages: about 20 jobs for the run, half the
-          # 40 a Pro account runs at once.
-          - shard: default
-            scenarios: smoke forged activity_history
-          - shard: games
-            scenarios: games quit_check bedtime breaks help homebrew_owner game_sessions
-          - shard: cadran
-            scenarios: cadran lock startchild startchildunlocked loading startgate
-          - shard: states
-            scenarios: gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept
-          - shard: hbmenu
-            scenarios: hbmenu outside moved full_backup
-          - shard: homebrew
-            scenarios: homebrew library rescue cadranunlocked game_covers server_backup server_messages server_sharing server_maintenance
-          - shard: developer
-            scenarios: devbuild forwarders game_names atlas_covers
-          - shard: system
-            scenarios: update errors sysnotes rollback activity_import week_budget packkeep
-          # The remote link against a real broker (Mosquitto, MQTT 5.0 and
-          # 3.1.1), a simulated agent sysmodule, and the optional modules.
-          - shard: link
-            scenarios: sync sync-311 agent agent-update agent-rollback modules
-            packages: mosquitto mosquitto-clients
-          # Every Cadran tab, a few common dialogs and the child screen in
-          # the 15 languages, normal and larger text: no text cut short
-          # (tools/cut_text_check.py, tests/cut_text/): about 59 s a language
-          # (both sizes), three a shard.
-          - shard: languages-1
-            scenarios: cuttext
-            languages: en-US fr fr-CA
-          - shard: languages-2
-            scenarios: cuttext
-            languages: de es es-419
-          - shard: languages-3
-            scenarios: cuttext
-            languages: it nl pt
-          - shard: languages-4
-            scenarios: cuttext
-            languages: pt-BR ru ja
-          - shard: languages-5
-            scenarios: cuttext
-            languages: ko zh-Hans zh-Hant
+        include: ${{ fromJSON(needs.changes.outputs.shards) }}
     env:
       ARTIFACT: playguard-${{ needs.meta.outputs.label }}-screenshots-${{ matrix.shard }}
       REFS_ARTIFACT: playguard-${{ needs.meta.outputs.label }}-refs-${{ matrix.shard }}
@@ -710,7 +710,14 @@ jobs:
         if: matrix.scenarios != 'cuttext'
         env:
           SCENARIOS: ${{ matrix.scenarios }}
-        run: python3 library/boreale-kit/tools/visual_refs.py fetch $SCENARIOS
+        run: |
+          # A scenario that moved to another shard left its screens in this
+          # one's cache: gone, or the release would zip them over the other's.
+          for dir in .visual-refs/*/; do
+            [ -d "$dir" ] || continue
+            case " $SCENARIOS " in *" $(basename "$dir") "*) ;; *) echo "not this shard's any more: $dir"; rm -rf "$dir" ;; esac
+          done
+          python3 library/boreale-kit/tools/visual_refs.py fetch $SCENARIOS
       # The screens of tests/visual/<scenario>/SCREENS against the references
       # (reference | now | changes in smoke*/visual_diff/ when one changed).
       # The simulator draws the focus without its moving glow
@@ -940,8 +947,11 @@ jobs:
     # A release builds twice from scratch (no ccache, below): longer. On main
     # the build also runs twice (the reproducibility check), and its ccache is
     # saved only once it ends: a build cut short leaves the next one cold, so
-    # the limit leaves a cold build room to finish and warm the cache.
-    timeout-minutes: ${{ inputs.tag && 60 || ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && 35 || 60) }}
+    # the limit leaves a cold build room to finish and warm the cache. A pull
+    # request's cold build (no cache of main's, or a change every file
+    # includes) takes 26 to 35 minutes on a shared runner: 45, not to cut it
+    # short a minute before its end.
+    timeout-minutes: ${{ inputs.tag && 60 || ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && 45 || 60) }}
     container:
       image: devkitpro/devkita64@sha256:1fc388c3a0d34bd2045a6dadcb1020e069d5f876a187fd705de14b4440c00282
       credentials: ${{ (secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '') && fromJSON(format('{{"username":{0},"password":{1}}}', toJSON(secrets.DOCKERHUB_USERNAME), toJSON(secrets.DOCKERHUB_TOKEN))) || fromJSON('{}') }}
@@ -949,7 +959,14 @@ jobs:
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
       CCACHE_COMPRESS: "1"
-      CCACHE_MAXSIZE: 400M
+      # Well above one whole build's objects (the size is in the step's
+      # statistics): under it, ccache drops the oldest objects while the build
+      # still writes new ones, main's cache holds the end of a build only, and
+      # the next build, which starts with the files that are gone, pushes the
+      # rest out before it gets to them: nothing was ever taken from a cache
+      # of 400 MB (0 of 865 files, on every run). What is saved is only what
+      # the build used (--evict-older-than, below).
+      CCACHE_MAXSIZE: 3G
       LABEL: ${{ needs.meta.outputs.label }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1046,7 +1063,7 @@ jobs:
           cp build-agent/exefs.nsp boreale-link.nsp
           cat build-agent/version.txt
           # Only what these builds used goes back to the cache (a hit refreshes
-          # an object's date), not 350 MB of builds gone by.
+          # an object's date), not the objects of builds gone by.
           ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: ${{ !inputs.tag && github.ref == 'refs/heads/main' }}
