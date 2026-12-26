@@ -55,6 +55,7 @@ Result read_log(uint64_t midnight, uint64_t now, std::vector<Moment>& out)
     day_plays::Reader reader(midnight, now);
     PlayLogEvent events[PLAY_JOURNAL_CHUNK];
     while (index < end) {
+        if (ui::quitting()) return 0;   // what was read is not shown
         size_t n = 0;
         rc = play_journal_read(&index, end, events, &n);
         if (R_FAILED(rc)) return rc;

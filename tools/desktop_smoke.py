@@ -252,7 +252,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|firstlook|upgrade140|bedtime|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -315,6 +315,7 @@ FIRSTLOOK = SCENARIO == "firstlook"
 UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
 BREAKS = SCENARIO == "breaks"
+QUIT_CHECK = SCENARIO == "quit_check"
 HELP = SCENARIO == "help"
 FORWARDERS = SCENARIO == "forwarders"
 HBMENU = SCENARIO == "hbmenu"
@@ -1922,6 +1923,14 @@ def check_journal_cost():
         fail(f"{over} journal writes took more than 16 ms (budget {JOURNAL_OVER_16_MS})")
 
 
+def check_nothing_left():
+    """Fails when the app left a task running as it closed: on the console, a
+    thread that outlives PlayGuard opened from its HOME menu icon crashes there."""
+    left = [l.strip() for l in open(os.path.join(OUT, "app.log"), errors="replace") if "background task(s) still running" in l]
+    if left:
+        fail("a task went on after the app was asked to close: " + left[-1])
+
+
 def finish(check=None):
     """Stops the app, which must close cleanly, then runs `check` (on its
     complete log)."""
@@ -1932,6 +1941,7 @@ def finish(check=None):
     check_exit()
     if check:
         check()
+    check_nothing_left()
     check_freezes()
     check_journal_cost()
     contact_sheet()
@@ -4126,6 +4136,17 @@ if BREAKS:
         fail("the week the parent set changed")
     shot("06_off_again")
     finish()
+if QUIT_CHECK:
+    # Closed while the console checks a game's data, minutes for a big game:
+    # the check stops there, it is not left running (check_nothing_left).
+    key("Down", steps("dashboard", "console"))
+    key("Right")
+    go_to("Installed games")
+    key("Return")
+    go_to("Check these 2 games")
+    key("Return")               # some 4 s a game here
+    shot("01_verifying")        # game 1 of 2
+    finish()
 if ALARM:
     # Turned back on by itself, said and recorded, and the console locked again.
     wait_until("the alarm turned back on", lambda: '"Time\'s up" alarm turned on.' in messages())
@@ -6020,9 +6041,9 @@ fresh = sorted(journals() - journals_before)
 if not fresh:
     fail("no day-by-day log export in " + exports)
 with open(os.path.join(exports, fresh[-1]), encoding="utf-8") as f:
-    log = json.load(f)
-days = {r["date"] for r in log.get("rows", [])}
-if log.get("schema") != 1 or len(days) < 90 or not any(r.get("account") == "Alice" for r in log["rows"]):
-    fail("the day-by-day log is not the made-up history: schema %r, %d days" % (log.get("schema"), len(days)))
+    exported = json.load(f)
+days = {r["date"] for r in exported.get("rows", [])}
+if exported.get("schema") != 1 or len(days) < 90 or not any(r.get("account") == "Alice" for r in exported["rows"]):
+    fail("the day-by-day log is not the made-up history: schema %r, %d days" % (exported.get("schema"), len(days)))
 
 finish()
