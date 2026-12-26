@@ -20,6 +20,7 @@
 #include "action/partial_restore_flow.hpp"
 #include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
+#include "action/sync_flow.hpp"
 #include "action/sync_id.hpp"
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
@@ -220,6 +221,7 @@ void after_restore(const RestorePtr& r, const std::vector<std::string>& ids, ful
     game_rename::reload();
     game_cover::reload();
     profiles::reload();
+    sync_flow::profiles_changed();
     play_data::owners_changed({});
     history_flow::record_event("restore", "", r->from.created);
     finished(problems.empty());

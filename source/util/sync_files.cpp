@@ -501,9 +501,22 @@ std::string profiles_text(const std::vector<profiles::Profile>& list)
     return out;
 }
 
+std::string profiles_file()
+{
+    return dir() + "/profiles.txt";
+}
+
 void write_profiles(const std::vector<profiles::Profile>& list)
 {
     write(dir(), "profiles.txt", profiles_text(list));
+}
+
+ProfilesChange profiles_change(const std::vector<profiles::Profile>& was, const std::vector<profiles::Profile>& now)
+{
+    ProfilesChange c;
+    c.names = !std::ranges::equal(was, now, {}, &profiles::Profile::name, &profiles::Profile::name);
+    c.file = c.names || profiles_text(was) != profiles_text(now);
+    return c;
 }
 
 std::string names_text(const std::vector<std::pair<uint64_t, std::string>>& names)

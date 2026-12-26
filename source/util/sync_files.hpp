@@ -123,7 +123,16 @@ void export_nro_state();
 // sync/profiles.txt: one "60,90,120,120,120,180,180=School week" line per
 // profile (minutes Sunday first, 65535 no limit).
 std::string profiles_text(const std::vector<profiles::Profile>& list);
+std::string profiles_file();
 void write_profiles(const std::vector<profiles::Profile>& list);
+// What remote access must be told when the saved profiles go from `was` to
+// `now`: `file`, profiles.txt says something else (a name, a day's minutes,
+// the order, one more or one less); `names`, so does the discovery's select.
+struct ProfilesChange
+{
+    bool file = false, names = false;
+};
+ProfilesChange profiles_change(const std::vector<profiles::Profile>& was, const std::vector<profiles::Profile>& now);
 
 // nand/<system>/sync/names.txt: one "0100000000010000=Super Mario Odyssey" line per game.
 std::string names_text(const std::vector<std::pair<uint64_t, std::string>>& names);
