@@ -29,6 +29,7 @@ struct Status
     bool rules_on = false;              // rules.json holds an active week the parent set
     uint16_t nominal[7] = {};           // the week the parent set, Sunday first, 1440 = none
     bool played_ok = false;             // the week's play was read
+    int first_day = 1;                  // the budget's week begins on this weekday (0 Sunday)
     week_budget_logic::Plan plan;       // what the budget holds now (plan.active false without a budget)
 };
 
@@ -108,6 +109,11 @@ std::string note(const PtState& pt);
 // none) while a budget applies: rules.json takes it as the nominal week and
 // the console the limits the budget holds for it.
 void save_week(const PtState& pt, const uint16_t nominal[7], std::function<void()> done);
+
+// The calendar's week is about to begin on `day` (Preferences): a budget's
+// follows it. That gives back what was played since its old first day, so the
+// PIN is asked first; false when the week stays as it is (it said why).
+bool move_week(int day);
 
 // An order from Home Assistant (`week_budget`) taken while PlayGuard is open,
 // as the agent takes it when it is not (boreale-link, exec_week_budget):

@@ -302,6 +302,14 @@ limits_flow_FLAGS := -Itests/limits_flow/stub $(TEST_CXXFLAGS)
 limits_flow_CSRC  := $(CALENDAR_C) $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/stubs/sysinfo_stub.c \
                      $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c
 limits_flow_CFLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/pctl_session -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -I$(PG) -I$(PG)/sync -Ilibrary/boreale-link/source
+# Every action that changes a rule, with the PIN refused then entered; it reads source/ too.
+pin_rules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(addprefix source/util/,rules_file.cpp rules_store.cpp week_start.cpp profiles.cpp app_paths.cpp) \
+                   $(addprefix source/action/,pin_lock.cpp pin_lock_logic.cpp pt_flow.cpp pt_flow_alarm.cpp pt_flow_bedtime.cpp pt_flow_extra.cpp pt_flow_restore.cpp pt_flow_unlock.cpp \
+                     pt_logic.cpp week_budget_logic.cpp week_budget_flow.cpp week_edit.cpp break_logic.cpp breaks_flow.cpp console_lock.cpp console_lock_logic.cpp \
+                     profile_flow.cpp schedule_flow.cpp schedule_logic.cpp) tests/pin_rules/test.cpp
+pin_rules_FLAGS := -Itests/pin_rules/stub $(TEST_CXXFLAGS)
+pin_rules_CSRC  := $(KIT)/core/write_guard.c $(limits_flow_CSRC)
+pin_rules_CFLAGS := $(limits_flow_CFLAGS)
 rules_store_SRC   := $(KIT)/util/paths.cpp source/util/rules_file.cpp source/util/rules_store.cpp tests/rules_store/test.cpp
 rules_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 rules_store_CSRC  := $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c

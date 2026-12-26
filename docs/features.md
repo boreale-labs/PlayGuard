@@ -327,7 +327,7 @@ Every confirmation lists the days that change, before → after. While parental 
 
 *Weekly limit ›*, a screen of its own, sets a budget of play time for the whole week on top of each day's limit: 1 h a day at most and 5 h in the week, for instance, with the days chosen freely. Neither limit is passed.
 
-- The budget is *Off*, 3 h, 5 h, 7 h, 10 h or any duration; changing it asks for the PIN like any raise of a limit. The week begins on the day *Preferences › Language and calendar › The week starts on* gives.
+- The budget is *Off*, 3 h, 5 h, 7 h, 10 h or any duration; changing it asks for the PIN like any raise of a limit. The week begins on the day *Preferences › Language and calendar › The week starts on* gives when the budget is set; choosing another day there moves the budget's week too, after the PIN.
 - The screen shows what was played this week (every account) against the budget, what is left, and the days the budget lowers (*Thursday: 40 min instead of 1 h*). When nothing is left, play stops until the week's first day.
 - The console only keeps one limit per weekday, so the budget acts by lowering a day's limit: today's limit is the smaller of the day's own and what is left of the week, and the days to come are lowered ahead so that midnight is covered. The agent (the background module) does it, once a day and each time the budget changes; without it nothing holds the week to the budget: the screen says so, and offers to install it, to keep the budget for later or to turn it off, not to choose another.
 - While a budget applies, the week on *Play timer* is the week you set, not the one the budget lowered; saving it also saves the week the budget holds for it (the limits are never above the budget). *Off* puts your week back at once. A week given any other way (*Same limit every day*, today's limit, a profile, a backup, an undo from the history, *Remove the limit*) becomes the week you set too, and the question says what the weekly limit leaves. The Nintendo Switch Parental Controls app sees the day's limit change.
@@ -400,7 +400,7 @@ The PIN in PlayGuard itself:
 | *To open PlayGuard* | A lock screen at start |
 
 - Once entered, the PIN holds until PlayGuard closes; *Ask for the PIN again after 5 minutes* (on by default) asks again after them, and brings *To open PlayGuard*'s lock screen back when PlayGuard returns after 5 min or more out of focus.
-- Checked in the service layer, so no change skips it, those kept on the SD card included (the weekly limit, the eye-care pauses, the profiles and the scheduled one); locking again never asks. *Show the PIN* asks for it every time, in every mode and even right after it was entered, and a missing or damaged `config.json` counts as *Before a change*.
+- Checked in the service layer, so no change skips it, those kept on the SD card included (the weekly limit, the eye-care pauses, the profiles and the scheduled one), and asked before anything is saved, so closing PlayGuard on the PIN screen changes nothing; locking again never asks. *Show the PIN* asks for it every time, in every mode and even right after it was entered, and a missing or damaged `config.json` counts as *Before a change*.
 - The console shows the app's last image, blurred, above its PIN screen: PlayGuard draws a plain one for it, in the colours of its theme, with why the PIN is asked (*To open PlayGuard*, *To change a setting*, *To show the PIN*), so the screen being protected is not what is seen behind.
 #### The PIN pauses parental controls while you are in PlayGuard
 
@@ -604,7 +604,7 @@ What sets PlayGuard itself up: a menu of a few lines, each saying what is set no
   - **The week starts on**: the first day of the week, which the days of the play timer, the hours played over the last 7 days and the bedtime alarms by day follow. Until you choose, it is the day the language gives (Sunday for English, Canadian French, Japanese, Korean, Portuguese and Chinese; Monday for German, Spanish, French, Italian, Dutch and Russian); changing it moves the days, not the limits.
 - **Text size**: automatic, normal, larger or very large.
 - **At start-up**:
-  - **Start on the child screen**: PlayGuard opens on the child screen (*The child screen*), off by default; the parent comes in with Ⓐ and the PIN.
+  - **Start on the child screen**: PlayGuard opens on the child screen (*The child screen*), off by default; the parent comes in with Ⓐ and the PIN, asked to turn this off too.
   - **Start on**: the tab PlayGuard opens on (*Today* by default; a value this version does not know falls back to *Today*). Not shown while the child screen comes first.
   - **The intro** at start-up: the loading screen (its icon with the ring turning, the bar, Cadran's dial on the right) for 0.8 seconds (on by default; Ⓐ *Skip* ends it, Ⓑ *Quit* closes PlayGuard, both named in the hints; off, PlayGuard opens as soon as it is ready).
 - **Controllers and sleep**:

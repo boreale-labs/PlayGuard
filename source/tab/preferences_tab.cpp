@@ -10,7 +10,9 @@
 #include <vector>
 
 #include "action/notices.hpp"
+#include "action/pin_lock.hpp"
 #include "action/sidebar_logic.hpp"
+#include "action/week_budget_flow.hpp"
 #include "activity/main_activity.hpp"
 #include "activity/prefs_screens.hpp"
 #include "ui/play_ui.hpp"
@@ -68,6 +70,7 @@ Lines calendar_lines()
         std::vector<std::string> labels;
         for (int d = 0; d < 7; d++) labels.push_back(ui::day_name(d));
         ui::pick("playguard/prefs/week_start"_i18n, labels, ui::week_first(), [after = std::move(after)](int d) {
+            if (!week_budget_flow::move_week(d)) return;
             klog::info("tab", "prefs: week start {} -> {}", config::get().week_start, d);
             config::get().week_start = d;
             ui::save_config();
@@ -81,6 +84,8 @@ Lines calendar_lines()
 Lines start_lines()
 {
     Line child = settings_lines::toggle("pf_start_child", "timer", "playguard/prefs/start_child"_i18n, []() { return config::get().start_child; }, [](bool on) {
+        // Off, PlayGuard opens on the parent's screens.
+        if (!on && !pin_lock::allow_change()) return ui::refuse(pin_lock::refusal_text());
         klog::info("tab", "prefs: start on the child {} -> {}", config::get().start_child, on);
         config::get().start_child = on;
         ui::save_config();
