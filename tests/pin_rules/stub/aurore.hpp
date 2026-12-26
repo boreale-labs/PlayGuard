@@ -20,7 +20,7 @@ struct Logger
 };
 template <class... A> std::string getStr(const std::string& key, A&&...) { return key; }
 inline void sync(const std::function<void()>& f) { f(); }
-struct View {};
+class View {};
 struct Activity {};
 struct Dialog
 {
