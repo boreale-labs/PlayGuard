@@ -25,6 +25,7 @@ std::string file_path()
 // are kept as the file had them.
 constexpr const char* ENTRY_KEYS[] = { "id", "nro", "argv", "name", "author", "version", "pin", "gate", "gone", "verified",
                                        "free", "free2", "closed", "limit", "carried", "icon", "loader", "badge", "icon_x",
+                                       "label", "art",
                                        "ask_user", "screenshots", "video" };
 
 // The file as an object; false when it is missing or damaged (read as none).
@@ -71,6 +72,8 @@ nlohmann::json array_of(const std::vector<Made>& all)
         if (!m.loader.empty()) e["loader"] = m.loader;
         if (m.pin && !m.badge.empty()) e["badge"] = m.badge;
         if (!m.icon.empty() && m.icon_x != ICON_X_MIDDLE) e["icon_x"] = m.icon_x;
+        if (m.label) e["label"] = true;
+        if (!m.art.empty()) e["art"] = m.art;
         if (m.ask_user) e["ask_user"] = true;
         if (!m.screenshots) e["screenshots"] = false;
         if (!m.video) e["video"] = false;
@@ -222,6 +225,8 @@ std::vector<Made> from_array(const nlohmann::json& list)
         m.badge = m.pin ? json_util::string_at(e, "badge") : "";
         const int64_t x = json_util::integer_or(e, "icon_x", ICON_X_MIDDLE);
         m.icon_x = !m.icon.empty() && x >= 0 && x <= 100 ? (int)x : ICON_X_MIDDLE;
+        m.label = json_util::flag_at(e, "label");
+        m.art = json_util::string_at(e, "art");
         // Missing (made before they were kept): the defaults.
         m.ask_user = json_util::flag_at(e, "ask_user");
         m.screenshots = !is_false(e, "screenshots");

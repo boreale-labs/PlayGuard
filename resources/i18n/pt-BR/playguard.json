@@ -1191,12 +1191,29 @@
         "patches_title": "Este forwarder ainda não iniciaria",
         "patches_anyway": "Adicionar mesmo assim (ele inicia assim que os patches estiverem no lugar)",
         "patches_mixed": "O sys-patch está ativo, mas também há arquivos de sigpatch ({}) no cartão SD: uma causa conhecida de forwarders que não puderam ser iniciados. Deixe-os de lado (Console › Informações › Patches de jogos) e reinicie o console.",
-        "refresh": "Refazer os forwarders com este carregador",
-        "refresh_confirm": "Refazer estes forwarders com esta versão? {}: depois de refeitos, eles abrem seu homebrew com o carregador dela, os protegidos exibem seu selo e todos mantêm o nome, o ícone e as regras de PIN.",
-        "refresh_title": "Forwarders feitos com um carregador anterior",
-        "refresh_detail": "{}: feitos por um PlayGuard anterior. Depois de refeitos, eles abrem seu homebrew com o carregador desta compilação.",
+        "refresh": "Refazer os forwarders",
+        "refresh_title": "Forwarders para refazer",
+        "refresh_detail": "{}: feitos por um PlayGuard anterior, ou com um ícone ou selo desenhado antes. Refeitos, recebem os desta versão.",
         "title": "Homebrews protegidos",
-        "rules": "Regras"
+        "rules": "Regras",
+        "badge_cell": "Selo dos ícones protegidos",
+        "badge_hill": "Colina",
+        "badge_frame": "Moldura",
+        "badge_set": "Selo: {}",
+        "badge_set_stale": "Selo: {}. {} forwarder(s) ainda têm o outro: refaça-os pelo sino.",
+        "action_label": "Nome no ícone",
+        "label_on": "O nome de {} agora está escrito no ícone",
+        "label_off": "O nome de {} não está mais no ícone",
+        "refresh_title_n": "Forwarders para refazer: {}",
+        "refresh_art": "Desenho novo",
+        "refresh_art_badge": "Desenho e selo novos",
+        "refresh_badge": "Selo novo",
+        "refresh_badge_kept": "Selo novo, sua imagem foi mantida",
+        "refresh_kept": "Sua imagem foi mantida",
+        "refresh_same": "Mesmo ícone",
+        "refresh_lost": "A imagem escolhida não pode mais ser lida: o ícone do .nro fica no lugar",
+        "refresh_more": "E também: {}",
+        "refresh_keeps": "Refeitos, eles mantêm o nome, o ID do programa e as regras de PIN."
     },
     "hbmenu": {
         "section": "Menu homebrew",
@@ -2361,6 +2378,10 @@
         "backup_restore": {
             "what": "Coloca de volta o nível de restrição, as configurações personalizadas, o modo VR e os limites diários de um backup, depois de mostrar o que mudaria.",
             "limits": "O PIN não está no backup: defina-o de novo em Proteção se ele foi removido."
+        },
+        "forwarder_badge": {
+            "what": "O que é desenhado sobre o ícone de um homebrew protegido por PIN, no menu HOME.",
+            "practice": "“Colina” coloca o escudo em uma colina no canto; “Moldura” traça uma moldura fina em volta do ícone. Os forwarders já feitos mantêm o deles até serem refeitos: o sino oferece isso."
         }
     },
     "sections": {

@@ -268,7 +268,7 @@
  "more_age": "Según su edad",
  "more_age_text": "Niño pequeño, niño o adolescente: una sola elección ajusta la clasificación por edad, los mensajes y las publicaciones.",
  "more_forwarders": "El homebrew, tras el PIN",
- "more_forwarders_text": "Bloquea el menú homebrew y da a cada homebrew su propio ícono en el menú HOME: protegido por el PIN, abierto a ciertas horas, o cerrado cuando se agota el tiempo del día.",
+ "more_forwarders_text": "Bloquea el menú homebrew y da a cada homebrew su propio ícono en el menú HOME: protegido por el PIN, abierto a ciertas horas, o cerrado cuando se agota el tiempo del día. El icono puede llevar su nombre.",
  "more_undo": "Todo cambio se puede deshacer",
  "more_undo_text": "Un historial de qué cambió y cuándo, y copias en la tarjeta SD para dejarlo todo como estaba.",
  "more_games": "Juegos que arrancan",

@@ -348,12 +348,12 @@ full_backup_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(KIT)/util/sha2
                        play_owners.cpp game_names.cpp game_covers.cpp homebrew_view.cpp full_backup.cpp) tests/full_backup/test.cpp
 full_backup_LIBS  := -lz
 profiles_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/profiles.cpp tests/profiles/test.cpp
-forwarders_SRC    := $(KIT)/util/paths.cpp source/util/nro.cpp source/util/forwarders.cpp source/util/forwarder_icon.cpp source/util/forwarder_library.cpp source/util/forwarder_gate.cpp $(KIT)/util/patches.cpp source/action/forwarders_logic.cpp tests/forwarders/test.cpp
+forwarders_SRC    := $(KIT)/util/paths.cpp source/util/nro.cpp source/util/forwarders.cpp source/util/forwarder_icon.cpp source/util/icon_name.cpp source/util/forwarder_library.cpp source/util/forwarder_gate.cpp $(KIT)/util/patches.cpp source/action/forwarders_logic.cpp tests/forwarders/test.cpp
 forwarders_FLAGS  := $(TEST_CXXFLAGS) -isystem $(STB) -isystem extern/stb
-forwarders_CSRC   := tests/forwarders/stb.c extern/stb/stb_image_write.c source/core/gate.c $(KIT)/core/calendar.c
+forwarders_CSRC   := tests/forwarders/stb.c extern/stb/stb_image_write.c extern/stb/pg_stb.c source/core/gate.c $(KIT)/core/calendar.c
 forwarders_CFLAGS := -std=gnu11 -w -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -isystem $(STB) -isystem extern/stb
 forwarders_LIBS   := -lm
-forwarder_rules_logic_SRC   := $(KIT)/util/paths.cpp source/util/forwarders.cpp $(KIT)/util/patches.cpp $(KIT)/util/date.cpp source/util/gate_tally.cpp source/action/forwarders_logic.cpp source/action/forwarder_rules_logic.cpp tests/forwarder_rules_logic/test.cpp
+forwarder_rules_logic_SRC   := $(KIT)/util/paths.cpp source/util/forwarders.cpp $(KIT)/util/patches.cpp $(KIT)/util/date.cpp source/util/gate_tally.cpp source/util/forwarder_library.cpp source/action/forwarders_logic.cpp source/action/forwarder_rules_logic.cpp tests/forwarder_rules_logic/test.cpp
 forwarder_rules_logic_CSRC   := source/core/gate.c $(KIT)/core/calendar.c
 forwarder_rules_logic_CFLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 pt_block_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/pt_block.cpp tests/pt_block/test.cpp
@@ -396,7 +396,7 @@ activity_log_SRC   := $(KIT)/util/date.cpp source/util/activity_log.cpp tests/ac
 format_text_SRC   := source/ui/play_text.cpp $(C)/ui/format_text.cpp tests/format_text/test.cpp
 format_text_FLAGS := $(TEST_CXXFLAGS) -DAURORE_CADRAN_HOST_I18N
 contrast_SRC      := tests/contrast/test.cpp
-forwarders_text_SRC   := $(KIT)/util/paths.cpp source/util/forwarders.cpp $(KIT)/util/patches.cpp source/action/forwarders_logic.cpp source/action/forwarders_text.cpp tests/forwarders_text/test.cpp
+forwarders_text_SRC   := $(KIT)/util/paths.cpp source/util/forwarders.cpp $(KIT)/util/patches.cpp source/util/forwarder_library.cpp source/action/forwarders_logic.cpp source/action/forwarders_text.cpp tests/forwarders_text/test.cpp
 forwarders_text_FLAGS := $(format_text_FLAGS)
 forwarders_text_CSRC   := $(KIT)/core/calendar.c
 forwarders_text_CFLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)

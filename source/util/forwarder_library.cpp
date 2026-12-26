@@ -95,6 +95,11 @@ std::string ref_of(const std::string& id)
     return PREFIX + id;
 }
 
+const char* badge_asset(const std::string& style)
+{
+    return style == BADGE_FRAME_STYLE ? BADGE_FRAME : BADGE;
+}
+
 std::string asset_of(const std::string& id)
 {
     return "img/forwarder/" + id + ".png";

@@ -95,9 +95,13 @@ Lines ProtectionScreen::rules_lines()
         if (!ui::refuse_read_only()) forwarders_pickers::wait(this->pickers, this->refresher());
     });
     wait.help = "playguard/help/opening_screen";
+    Line badge = settings_lines::value("fw_badge", "key", "playguard/forwarders/badge_cell"_i18n, []() { return forwarder_flow::badge_label(forwarder_flow::badge_style()); }, [this](After) {
+        if (!ui::refuse_read_only()) forwarders_pickers::badge(this->pickers, this->refresher());
+    });
+    badge.help = "playguard/help/forwarder_badge";
     Line week = settings_lines::opens("fw_week", "calendar", "playguard/forwarders/week_cell"_i18n, {}, []() { forwarder_flow::show_week(); });
     week.help = "playguard/help/week_tries";
-    return { pause, wait, week };
+    return { pause, wait, badge, week };
 }
 
 void ProtectionScreen::onContentAvailable()

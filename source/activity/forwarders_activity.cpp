@@ -415,6 +415,12 @@ void ForwardersActivity::actions(const Row& row)
         choices.push_back({ "playguard/forwarders/action_own_texts"_i18n,
                             [this, r]() { forwarder_flow::use_own_texts(r, this->then_rebuild(r.id)); }, "restore", "", own });
         choices.push_back({ "playguard/forwarders/action_icon"_i18n, [this, r]() { this->pick_icon(r); }, "sparkle", "", own });
+        // Its name under the picture, as PlayGuard's own icon carries its name.
+        if (!r.self)
+            choices.push_back(ui::Choice("playguard/forwarders/action_label"_i18n,
+                                         [this, r]() { forwarder_flow::set_label(r, !r.label, this->then_rebuild(r.id)); }, "pencil",
+                                         "", own)
+                                  .switched(r.label));
         // How the HOME menu starts it: each switch made again with the PIN.
         const auto option = [this, r](void (*flip)(forwarder_flow::Options&)) {
             return [this, r, flip]() {

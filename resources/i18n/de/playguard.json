@@ -1191,12 +1191,29 @@
         "patches_title": "Dieser Forwarder würde noch nicht starten",
         "patches_anyway": "Trotzdem hinzufügen (er startet, sobald die Patches vorhanden sind)",
         "patches_mixed": "sys-patch ist aktiv, aber auf der SD-Karte liegen auch Sigpatch-Dateien ({}): eine bekannte Ursache für Forwarder, die nicht gestartet werden konnten. Legen Sie sie beiseite (Konsole › Informationen › Spiel-Patches) und starten Sie die Konsole neu.",
-        "refresh": "Die Forwarder mit diesem Loader neu erstellen",
-        "refresh_confirm": "Diese Forwarder mit dieser Version neu erstellen? {}: Neu erstellt starten sie ihre Homebrew-App mit ihrem Loader, die geschützten tragen ihr Abzeichen, und alle behalten ihren Namen, ihr Symbol und ihre Geheimzahl-Regeln.",
-        "refresh_title": "Mit einem älteren Loader erstellte Forwarder",
-        "refresh_detail": "{}: von einem älteren PlayGuard erstellt. Neu erstellt starten sie ihre Homebrew-App mit dem Loader dieses Builds.",
+        "refresh": "Forwarder neu erstellen",
+        "refresh_title": "Forwarder neu zu erstellen",
+        "refresh_detail": "{}: von einem älteren PlayGuard erstellt oder mit früher gezeichnetem Symbol oder Abzeichen. Neu erstellt erhalten sie die dieser Version.",
         "title": "Geschützte Homebrews",
-        "rules": "Regeln"
+        "rules": "Regeln",
+        "badge_cell": "Abzeichen auf geschützten Symbolen",
+        "badge_hill": "Hügel",
+        "badge_frame": "Rahmen",
+        "badge_set": "Abzeichen: {}",
+        "badge_set_stale": "Abzeichen: {}. {} Forwarder tragen noch das andere: Über die Glocke neu erstellen.",
+        "action_label": "Name auf dem Symbol",
+        "label_on": "Der Name von {} steht jetzt auf dem Symbol",
+        "label_off": "Der Name von {} steht nicht mehr auf dem Symbol",
+        "refresh_title_n": "Neu zu erstellende Forwarder: {}",
+        "refresh_art": "Neue Zeichnung",
+        "refresh_art_badge": "Neue Zeichnung und neues Abzeichen",
+        "refresh_badge": "Neues Abzeichen",
+        "refresh_badge_kept": "Neues Abzeichen, dein Bild bleibt",
+        "refresh_kept": "Dein Bild bleibt",
+        "refresh_same": "Gleiches Symbol",
+        "refresh_lost": "Das gewählte Bild ist nicht mehr lesbar: Das Symbol der .nro tritt an seine Stelle",
+        "refresh_more": "Und außerdem: {}",
+        "refresh_keeps": "Neu erstellt behalten alle Name, Programm-ID und PIN-Regeln."
     },
     "hbmenu": {
         "section": "Homebrew-Menü",
@@ -2361,6 +2378,10 @@
         "backup_restore": {
             "what": "Stellt die Beschränkungsstufe, die nutzerdefinierten Einstellungen, den VR-Modus und die Tageslimits einer Sicherung wieder her und zeigt vorher, was sich ändern würde.",
             "limits": "Die PIN ist in keiner Sicherung enthalten: Lege sie unter Schutz neu fest, falls sie entfernt wurde."
+        },
+        "forwarder_badge": {
+            "what": "Was im HOME-Menü über das Symbol eines PIN-geschützten Homebrews gezeichnet wird.",
+            "practice": "„Hügel“ setzt das Schild auf einen Hügel in der Ecke; „Rahmen“ zieht einen feinen Rahmen um das Symbol. Schon erstellte Forwarder behalten ihres, bis sie neu erstellt werden: Die Glocke bietet es an."
         }
     },
     "sections": {

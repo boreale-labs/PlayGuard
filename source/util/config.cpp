@@ -192,6 +192,7 @@ void sanitize(Config& c)
     one_of(c.crypto, { "auto", "software", "hardware" }, "auto");
     one_of(c.update_via, { "", "inplace", "auto", "sphaira", "appstore", "manual" }, "inplace");
     one_of(c.pin_lock, { "off", "changes", "open" }, "changes");
+    one_of(c.forwarder_badge, { "hill", "frame" }, "hill");
     one_of(c.dev_builds_order, { "newest", "number" }, "newest");
     one_of(c.fw_gate_choice, { "", "read_only", "probe", "risk" }, "");
     if (c.fw_gate_choice.empty()) c.fw_gate_fw.clear(), c.fw_gate_app.clear();
@@ -426,6 +427,7 @@ static void load_shared()
     read_bool(j, "redraw_on_demand", c.redraw_on_demand);
     read_string(j, "dev_builds_order", c.dev_builds_order);
     read_string(j, "pin_lock", c.pin_lock);
+    read_string(j, "forwarder_badge", c.forwarder_badge);
     read_bool(j, "pin_ask_again", c.pin_ask_again);
     read_bool(j, "pin_pauses", c.pin_pauses);
     read_bool(j, "onboarding_at_start", c.onboarding_at_start);
@@ -605,6 +607,7 @@ bool snapshot(Snapshot& snap)
     j["redraw_on_demand"] = s_config.redraw_on_demand;
     j["dev_builds_order"] = s_config.dev_builds_order;
     j["pin_lock"]        = s_config.pin_lock;
+    j["forwarder_badge"] = s_config.forwarder_badge;
     j["pin_ask_again"]   = s_config.pin_ask_again;
     j["pin_pauses"]      = s_config.pin_pauses;
     j["onboarding_at_start"] = s_config.onboarding_at_start;

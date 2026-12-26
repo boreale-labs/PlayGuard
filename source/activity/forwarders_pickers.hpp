@@ -34,4 +34,8 @@ void pause(std::weak_ptr<bool> alive, std::function<void()> done);
 // (forwarder_flow::set_launch_wait), then `done` on the UI thread.
 void wait(std::weak_ptr<bool> alive, std::function<void()> done);
 
+// The badge drawn over a protected one's icon: the hill or the frame
+// (forwarder_flow::set_badge_style), then `done` on the UI thread.
+void badge(std::weak_ptr<bool> alive, std::function<void()> done);
+
 }   // namespace forwarders_pickers

@@ -8,6 +8,7 @@
 
 #include "core/gate.h"
 #include "ui/play_ui.hpp"
+#include "util/forwarder_library.hpp"
 
 using namespace aurore::literals;
 using forwarders_logic::Row;
@@ -137,6 +138,27 @@ void wait(std::weak_ptr<bool> alive, std::function<void()> done)
             });
         });
     }, true, { "", "playguard/forwarders/pause_default"_i18n, "", "", "" });
+}
+
+void badge(std::weak_ptr<bool> alive, std::function<void()> done)
+{
+    static const char* const STYLES[] = { forwarder_library::BADGE_HILL_STYLE, forwarder_library::BADGE_FRAME_STYLE };
+    const std::string now = forwarder_flow::badge_style();
+    std::vector<std::string> names;
+    int current = 0;
+    for (size_t i = 0; i < 2; i++) {
+        names.push_back(forwarder_flow::badge_label(STYLES[i]));
+        if (now == STYLES[i]) current = (int)i;
+    }
+    std::weak_ptr<bool> weak = alive;
+    ui::pick("playguard/forwarders/badge_cell"_i18n, names, current, [weak, done](int index) {
+        if (weak.expired() || index < 0 || index > 1) return;
+        forwarder_flow::set_badge_style(STYLES[index], [weak, done](bool) {
+            aurore::sync([weak, done]() {
+                if (!weak.expired()) done();
+            });
+        });
+    }, true, { "playguard/forwarders/pause_default"_i18n, "" });
 }
 
 }   // namespace forwarders_pickers
