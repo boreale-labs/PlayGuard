@@ -423,8 +423,14 @@ void restore_profiles(const Contents& from, Part& p, bool apply)
     }
 }
 
-// The pauses and the weekly budget; the week itself comes with the parental
-// controls, which the console holds.
+// Whether a rule applies: an inactive file, or one with no rule left, holds nothing.
+bool rules_on(const rules_file::Rules& r)
+{
+    return r.valid && r.active && (r.week_budget_min > 0 || (r.breaks_interval_min > 0 && r.breaks_pause_min > 0));
+}
+
+// The pauses and the weekly budget, on or off as the backup has them; the week
+// itself comes with the parental controls, which the console holds.
 void restore_rules(const std::string& text, const std::string& dir, const Choice& choice, Part& p, bool apply)
 {
     const rules_file::Rules kept = rules_file::parse(text);
@@ -436,15 +442,18 @@ void restore_rules(const std::string& text, const std::string& dir, const Choice
     const std::string path = dir + "/" + RULES_JSON;
     rules_file::Rules mine = rules_file::parse(read(path));
     if (mine.newer) return fail(p, path + " is a newer version's");
+    const bool on = rules_on(kept), was_on = rules_on(mine);
     const bool same = mine.breaks_interval_min == kept.breaks_interval_min && mine.breaks_pause_min == kept.breaks_pause_min &&
                       mine.week_budget_min == kept.week_budget_min && mine.week_first_day == kept.week_first_day;
-    if (same || (!mine.valid && !kept.breaks_interval_min && !kept.week_budget_min)) return;
-    if (!mine.valid) {
+    if (on == was_on && (same || !on)) return;
+    // Turned on here: over the console's week. A file whose rules are off holds
+    // the week of the day they were turned off.
+    if (!was_on) {
         if (choice.week.size() != 7) return fail(p, "the console's limits cannot be read");
         std::copy(choice.week.begin(), choice.week.end(), mine.nominal);
         mine.valid = true;
-        mine.active = kept.active;
     }
+    mine.active = on;
     mine.breaks_interval_min = kept.breaks_interval_min;
     mine.breaks_pause_min = kept.breaks_pause_min;
     mine.week_budget_min = kept.week_budget_min;
