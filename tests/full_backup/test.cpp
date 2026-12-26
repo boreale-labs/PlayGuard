@@ -81,7 +81,7 @@ Console console(const std::string& id, uint64_t racer, uint64_t lou)
 }
 
 // The console that is saved: two days of its history, 3 h of play in all.
-std::string old_console()
+std::string old_console(const std::string& rules = R"({"schema":1,"active":true,"nominal":[60,60,60,60,60,60,1440],"week_budget_min":300,"week_first_day":1,"breaks":{"interval":30,"pause":5}})")
 {
     archive({ row("2026-12-19", RACER, "", 3600), row("2026-12-19", RACER, "Lou", 1800), row("2026-12-20", RACER, "", 1200),
               row("2026-12-20", RACER, "Lou", 1200), row("2020-01-02", GARDEN, "", 600, "import:old.csv:2026-12-01") });
@@ -89,7 +89,7 @@ std::string old_console()
     fs::write(sys("game_names.json"), R"({"schema":1,"titles":{"0100ABCD00010000":{"name":"The red cars","original":"Star Racer"}}})");
     fs::write(sys("game_covers.json"), R"({"schema":1,"titles":{"0100ABCD00010000":{"picture":"sdmc:/a.jpg","x":20,"original":"Star Racer"},"0100ABCD00020000":{"picture":"sdmc:/b.jpg"}}})");
     fs::write(sys("covers/0100ABCD00010000.jpg"), JPEG);
-    fs::write(sys("rules.json"), R"({"schema":1,"active":true,"nominal":[60,60,60,60,60,60,1440],"week_budget_min":300,"week_first_day":1,"breaks":{"interval":30,"pause":5}})");
+    fs::write(sys("rules.json"), rules);
     fs::write(sys("play_journal.json"), R"({"schema":1,"through":"2026-12-20"})");
     fs::write(sys("state.json"), R"({"schema":1,"console_lock":true})");
     fs::write(paths::profiles_dir() + "/School week.json", R"({"schema":1,"name":"School week","days":[60,60,60,60,60,60,60]})");
@@ -355,6 +355,45 @@ void test_choices()
     CHECK(r[part::RULES].changes == 0 && !r[part::RULES].error.empty() && !fs::exists(sys("rules.json")));
 }
 
+// The backup's rules (`kept`) restored over a console that has `mine`, whose
+// limits are 60 minutes every day.
+rules_file::Rules restored_rules(const char* name, const std::string& kept, const std::string& mine, size_t changes)
+{
+    std::string bytes;
+    {
+        Card old((std::string(name) + "_a").c_str());
+        bytes = old_console(kept);
+    }
+    Card card((std::string(name) + "_b").c_str());
+    fs::write(sys("rules.json"), mine);
+    const Contents from = opened(bytes);
+    const Console here = console("bbbb", 0, 0);
+    Report r = restore_both(from, here, choose(from, here, Origin::Other));
+    CHECK(r[part::RULES].changes == changes && r[part::RULES].error.empty());
+    return rules_file::parse(fs::read(sys("rules.json")));
+}
+
+void test_rules_on_and_off()
+{
+    const std::string ON = R"({"schema":1,"active":true,"nominal":[90,90,90,90,90,90,90],"week_budget_min":300,"week_first_day":1})";
+    const std::string OFF = R"({"schema":1,"active":false,"nominal":[30,30,30,30,30,30,30],"week_first_day":1})";
+    const std::string LEFT = R"({"schema":1,"active":false,"nominal":[30,30,30,30,30,30,30],"week_budget_min":300,"week_first_day":1})";
+    // Rules turned off since: on again, over the console's week and not the
+    // one of the day they were turned off.
+    for (const std::string& mine : { OFF, LEFT }) {
+        const auto rules = restored_rules("full_rules_on", ON, mine, 1);
+        CHECK(rules.active && rules.week_budget_min == 300 && rules.nominal[0] == 60 && rules.nominal[6] == 60);
+    }
+    // A backup without rules, over a console that has some: off.
+    auto rules = restored_rules("full_rules_off", OFF, ON, 1);
+    CHECK(!rules.active && rules.week_budget_min == 0 && rules.nominal[0] == 90);
+    // On both sides: the week the parent set here stays.
+    rules = restored_rules("full_rules_both", ON, R"({"schema":1,"nominal":[45,45,45,45,45,45,45],"breaks":{"interval":30,"pause":5},"week_first_day":1})", 1);
+    CHECK(rules.active && rules.week_budget_min == 300 && rules.breaks_interval_min == 0 && rules.nominal[0] == 45);
+    // Off on both sides: nothing to change.
+    restored_rules("full_rules_none", OFF, LEFT, 0);
+}
+
 void test_newer_files()
 {
     std::string bytes;
@@ -497,6 +536,7 @@ int main()
     test_accounts();
     test_two_accounts_into_one();
     test_choices();
+    test_rules_on_and_off();
     test_newer_files();
     test_other_systems();
     test_chain();
