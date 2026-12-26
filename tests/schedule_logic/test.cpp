@@ -14,17 +14,21 @@ static void test_prev_to_keep()
     const std::array<uint16_t, 7> same = { 60, 60, 60, 60, 60, 60, 120 };
     const std::vector<int> mine = { 60, 60, 60, 60, 60, 60, 120 };
     // Nothing saved yet: the console's own.
-    CHECK(schedule_logic::prev_to_keep({}, live, other) == mine);
+    CHECK(schedule_logic::prev_to_keep({}, live, same, other) == mine);
+    // Extra time today (Monday, 30 minutes more): what comes back is the limit
+    // without it.
+    const uint16_t today[7] = { 60, 90, 60, 60, 60, 60, 120 };
+    CHECK(schedule_logic::prev_to_keep({}, today, same, other) == mine);
     // The profile went through but its record did not: the console already
     // holds the profile's limits, the ones saved by the first attempt stay.
     const std::vector<int> first = { 90, 90, 90, 90, 90, 90, 0xFFFF };
-    CHECK(schedule_logic::prev_to_keep(first, live, same) == first);
+    CHECK(schedule_logic::prev_to_keep(first, live, same, same) == first);
     // Not in force (an attempt that stopped before writing, the limits changed
     // since): the console's own, not an old record.
-    CHECK(schedule_logic::prev_to_keep(first, live, other) == mine);
+    CHECK(schedule_logic::prev_to_keep(first, live, same, other) == mine);
     // A damaged record (wrong size, a value out of range) is not kept.
-    CHECK(schedule_logic::prev_to_keep({ 1, 2, 3 }, live, same) == mine);
-    CHECK(schedule_logic::prev_to_keep({ 90, 90, 90, 90, 90, 90, 5000 }, live, same) == mine);
+    CHECK(schedule_logic::prev_to_keep({ 1, 2, 3 }, live, same, same) == mine);
+    CHECK(schedule_logic::prev_to_keep({ 90, 90, 90, 90, 90, 90, 5000 }, live, same, same) == mine);
 }
 
 int main()

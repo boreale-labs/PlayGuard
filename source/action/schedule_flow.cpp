@@ -95,7 +95,8 @@ void apply(std::function<void()> after)
     }
     PtState live;
     pctl_play_timer_query(&live);
-    live = week_budget_flow::as_set(live);   // to be put back: the week the parent set
+    const std::array<uint16_t, 7> lasting = week_budget_flow::lasting_week(live);   // to be put back
+    live = week_budget_flow::as_set(live);
     if (!live.valid) {
         klog::warn("schedule", "apply: play timer state unreadable");
         ui::refuse(NXM_RC_STATE_UNKNOWN);
@@ -105,7 +106,7 @@ void apply(std::function<void()> after)
     // Kept from a first attempt (a write that failed halfway, a restart): what
     // is read now may already be the profile's, not the limits to put back.
     const std::vector<int> before = c.schedule_prev;
-    c.schedule_prev = schedule_logic::prev_to_keep(c.schedule_prev, live.day_min, p.days);
+    c.schedule_prev = schedule_logic::prev_to_keep(c.schedule_prev, live.day_min, lasting, p.days);
     klog::debug("schedule", "limits to put back {}", c.schedule_prev == before ? "kept from the first attempt" : "saved from the console");
     // Already the profile's limits: in force with nothing to write.
     if (std::equal(p.days.begin(), p.days.end(), live.day_min)) {

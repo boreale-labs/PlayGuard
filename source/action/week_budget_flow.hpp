@@ -46,14 +46,22 @@ bool active();
 void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done);
 
 // `pt` with the week the parent set as its limits: rules.json's while a budget
-// applies (the console then holds a lowered one), else the console's. What a
-// picker starts from, and what is kept to be put back.
+// applies (the console then holds a lowered one), else the console's, with the
+// day a pause holds down back at its own limit. What a picker starts from.
 PtState as_set(const PtState& pt);
+
+// `pt` without what a pause takes off a day until it is over, a budget's ceiling
+// kept: what extra time adds to, and what comes back the next day.
+PtState before_pause(const PtState& pt);
 
 // The week rules.json starts from when a rule is turned on (minutes, 1440 =
 // none): the console's, without what stands in for it for now (the console
 // lock's zeros, today's extra time, a day the rules lowered and have not put back).
 std::array<uint16_t, 7> parent_week(const PtState& pt);
+
+// The week to keep and put back one day (a backup, a scheduled profile), in the
+// console's minutes: parent_week, without the extra time planned for a day either.
+std::array<uint16_t, 7> lasting_week(const PtState& pt);
 
 // The parent gives the weekdays of `set` (bit 0 = Sunday, week_budget_logic::EVERY_DAY)
 // the limits `days`, whose other days are the week as it was shown.
@@ -64,7 +72,12 @@ std::array<uint16_t, 7> parent_week(const PtState& pt);
 //     lowers any limit above that week again within a minute. Without them it is
 //     pt_flow::write_days.
 std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t set);
+//     Extra time recorded for one of these days ends with it when it is the
+//     limit given (pt_logic::same_as_given).
+//   write_for_now(): the same for limits given for one day only (extra time
+//     planned, or put back), whose records the caller keeps.
 Result write_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail = "");
+Result write_for_now(const uint16_t days[7], uint8_t set, const std::string& source);
 // The limits removed (pt_flow::clear_days), from that week too; a budget keeps
 // the ceiling it puts on the days.
 Result clear_days(const std::string& source);
@@ -77,6 +90,7 @@ struct OrderDays
 {
     rules_file::Rules was, now;
     std::array<uint16_t, 7> held{};
+    std::array<uint16_t, 7> given{};   // the days as the order gives them
     uint8_t set = 0;
     bool taken = false;   // rules.json took them
 };

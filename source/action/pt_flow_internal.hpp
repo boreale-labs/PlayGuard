@@ -35,5 +35,8 @@ pt_logic::ExtraRecord extra_record();
 void                  clear_extra_record();
 pt_logic::BonusRecord bonus_record();
 void                  clear_bonus_record();
+// The parent gave the weekdays of `set` the limits `days`: a record that could
+// no longer be told from them is dropped (pt_logic::same_as_given).
+void                  days_given(const uint16_t days[7], uint8_t set);
 
 }   // namespace pt_flow

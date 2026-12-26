@@ -8,6 +8,7 @@
 
 #include "action/play_data.hpp"
 #include "action/pt_flow.hpp"
+#include "action/pt_flow_internal.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/date.hpp"
@@ -108,12 +109,13 @@ uint8_t settled(const rules_file::Rules& r, uint8_t set)
     return r.week_budget_min > 0 ? week_budget_logic::EVERY_DAY : set;
 }
 
-// rules.json, then the limits when they differ, through the write gate.
-void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<uint16_t, 7>& days,
+// rules.json, then the limits when they differ, through the write gate. `given`:
+// the days whose limit the parent changes with it.
+void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<uint16_t, 7>& days, uint8_t given,
            const std::string& confirm_label, std::function<void()> done)
 {
     std::array<uint16_t, 7> shown = days;
-    pt_flow::confirm_write("", confirm_label, [pt, rules, shown, done](bool did_unlock) {
+    pt_flow::confirm_write("", confirm_label, [pt, rules, shown, given, done](bool did_unlock) {
         std::string error;
         aurore::Logger::debug("week budget: saving rules.json ({} min a week), limits {}", rules.week_budget_min,
                               differs(pt, shown) ? "to write" : "unchanged");
@@ -128,6 +130,11 @@ void apply(const PtState& pt, const rules_file::Rules& rules, const std::array<u
         if (differs(pt, shown)) aurore::Logger::info("week budget: limits written, result 0x{:08X}", (unsigned)rc);
         // The console lock's zeros are not the rules' own.
         if (R_SUCCEEDED(rc) && !config::get().console_lock) record_held(rules, shown, week_budget_logic::EVERY_DAY);
+        if (R_SUCCEEDED(rc)) {
+            uint16_t week[7];
+            for (int d = 0; d < 7; d++) week[d] = to_console(rules.nominal[d]);
+            pt_flow::days_given(week, given);
+        }
         pt_flow::finish_write(rc, did_unlock, "playguard/week_budget/saved"_i18n, "playguard/play_timer/write_err"_i18n,
                               done ? done : []() {});
     }, shown.data(), false, "");
@@ -155,8 +162,25 @@ PtState as_set(const PtState& pt)
 {
     PtState out = pt;
     const rules_file::Rules r = rules_store::load();
-    if (!pt.valid || !r.valid || !r.active || r.week_budget_min == 0) return out;
-    for (int d = 0; d < 7; d++) out.day_min[d] = to_console(r.nominal[d]);
+    if (!pt.valid || !r.valid || !r.active) return out;
+    // Without a budget only a pause lowers a day, and only the days it lowered
+    // are not the parent's.
+    const uint8_t low = r.week_budget_min > 0 ? week_budget_logic::EVERY_DAY : rules_store::lowered(pt.day_min);
+    for (int d = 0; d < 7; d++)
+        if (low & (1u << d)) out.day_min[d] = to_console(r.nominal[d]);
+    return out;
+}
+
+PtState before_pause(const PtState& pt)
+{
+    const rules_file::Rules r = rules_store::load();
+    if (!pt.valid || !r.valid || !r.active || r.week_budget_min == 0) return as_set(pt);
+    PtState out = pt;
+    const uint8_t low = rules_store::lowered(pt.day_min);
+    if (!low) return out;
+    const std::array<uint16_t, 7> week = week_to_hold(pt, r.week_budget_min, r.nominal);
+    for (int d = 0; d < 7; d++)
+        if (low & (1u << d)) out.day_min[d] = std::max(pt.day_min[d], week[d]);
     return out;
 }
 
@@ -174,17 +198,36 @@ std::array<uint16_t, 7> parent_week(const PtState& pt)
     return out;
 }
 
+std::array<uint16_t, 7> lasting_week(const PtState& pt)
+{
+    // Under a budget rules.json's week, which has no extra time of the day.
+    std::array<uint16_t, 7> out{};
+    if (active()) std::ranges::copy(as_set(pt).day_min, out.begin());
+    else {
+        out = parent_week(pt);
+        for (auto& d : out) d = to_console(d);
+    }
+    pt_logic::without_bonus(out.data(), pt_flow::bonus_record());
+    return out;
+}
+
 std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t set)
 {
     std::array<uint16_t, 7> out{};
     std::copy(days, days + 7, out.begin());
     rules_file::Rules r = rules_store::load();
-    if (!r.valid || !r.active || r.week_budget_min == 0) return out;
+    if (!r.valid || !r.active) return out;
+    if (r.week_budget_min == 0) {
+        // The days not given stay as the console has them, a pause's included.
+        for (int d = 0; d < 7 && pt.valid; d++)
+            if (!(set & (1u << d))) out[d] = pt.day_min[d];
+        return out;
+    }
     week_budget_logic::take_days(r.nominal, days, set);
     return week_to_hold(pt, r.week_budget_min, r.nominal);
 }
 
-Result write_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail)
+static Result put_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail)
 {
     const rules_file::Rules was = rules_store::load();
     if (!was.valid || !was.active) return pt_flow::write_days(days, source, detail);
@@ -204,6 +247,18 @@ Result write_days(const uint16_t days[7], uint8_t set, const std::string& source
     // The console kept its limits: so does the week the parent set.
     if (R_FAILED(rc) && !rules_store::save(was, &error)) klog::error("limits", "rules.json not put back: {}", error);
     return rc;
+}
+
+Result write_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail)
+{
+    const Result rc = put_days(days, set, source, detail);
+    if (R_SUCCEEDED(rc)) pt_flow::days_given(days, set);
+    return rc;
+}
+
+Result write_for_now(const uint16_t days[7], uint8_t set, const std::string& source)
+{
+    return put_days(days, set, source, "");
 }
 
 Result clear_days(const std::string& source)
@@ -231,6 +286,7 @@ bool take_order_days(OrderDays& o, uint16_t days[7], uint8_t set)
     o = {};
     o.was = rules_store::load();
     o.set = set;
+    std::copy(days, days + 7, o.given.begin());
     if (!o.was.valid || !o.was.active) return true;   // no rule holds the console: as given
     PtState pt;
     pctl_play_timer_query(&pt);
@@ -252,6 +308,7 @@ bool take_order_days(OrderDays& o, uint16_t days[7], uint8_t set)
 
 void order_days_done(const OrderDays& o, bool written)
 {
+    if (written) pt_flow::days_given(o.given.data(), o.set);
     if (!o.taken) return;
     if (written) {
         record_held(o.now, o.held, o.set);
@@ -299,7 +356,7 @@ void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done)
     auto days = week_to_hold(pt, minutes, r.nominal);
     // Block all games stays on: the agent holds the week once it is lifted.
     if (config::get().console_lock) std::copy(pt.day_min, pt.day_min + 7, days.begin());
-    apply(pt, r, days, minutes > 0 ? "playguard/week_budget/apply"_i18n : "playguard/week_budget/remove"_i18n, done);
+    apply(pt, r, days, 0, minutes > 0 ? "playguard/week_budget/apply"_i18n : "playguard/week_budget/remove"_i18n, done);
 }
 
 void save_week(const PtState& pt, const uint16_t nominal[7], std::function<void()> done)
@@ -310,11 +367,15 @@ void save_week(const PtState& pt, const uint16_t nominal[7], std::function<void(
         ui::error("playguard/week_budget/save_err"_i18n, "rules.json is not usable");
         return;
     }
-    for (int d = 0; d < 7; d++) r.nominal[d] = wire(nominal[d]);
+    uint8_t given = 0;
+    for (int d = 0; d < 7; d++) {
+        if (r.nominal[d] != wire(nominal[d])) given |= (uint8_t)(1u << d);
+        r.nominal[d] = wire(nominal[d]);
+    }
     aurore::Logger::info("week budget: nominal week saved ({} min budget)", r.week_budget_min);
     r.week_first_day = ui::week_first();
     const auto days = week_to_hold(pt, r.week_budget_min, r.nominal);
-    apply(pt, r, days, "playguard/week_budget/apply_week"_i18n, done);
+    apply(pt, r, days, given, "playguard/week_budget/apply_week"_i18n, done);
 }
 
 SyncOutcome take_order(const SyncIntent& in, bool remote_timer_writes)

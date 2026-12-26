@@ -304,6 +304,9 @@ backup::Snapshot capture()
     PtState pt;
     pctl_play_timer_query(&pt);
     backup::Snapshot s = backup_logic::snapshot_of(st, pt);
+    // The week to put back one day, not what a rule, a pause, extra time or
+    // the console lock makes of it now.
+    if (s.days) s.days = week_budget_flow::lasting_week(pt);
 
     const std::string fw = ui::hos_text(sysinfo_hos_version());
     s.firmware = fw;

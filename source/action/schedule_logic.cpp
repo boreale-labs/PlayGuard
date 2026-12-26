@@ -36,14 +36,15 @@ bool valid_period(const std::string& from, const std::string& to)
     return date::parse_valid(from) && date::parse_valid(to) && date::days_between(from, to, &days) && days >= 0;
 }
 
-std::vector<int> prev_to_keep(const std::vector<int>& saved, const uint16_t live[7], const std::array<uint16_t, 7>& profile)
+std::vector<int> prev_to_keep(const std::vector<int>& saved, const uint16_t live[7], const std::array<uint16_t, 7>& lasting,
+                              const std::array<uint16_t, 7>& profile)
 {
     const bool in_force = std::equal(profile.begin(), profile.end(), live);
-    if (!in_force) return std::vector<int>(live, live + 7);
+    const std::vector<int> now(lasting.begin(), lasting.end());
+    if (!in_force) return now;
     bool whole = saved.size() == 7;
     for (int v : saved) whole = whole && ((v >= 0 && v <= 1440) || v == 0xFFFF);
-    if (whole) return saved;
-    return std::vector<int>(live, live + 7);
+    return whole ? saved : now;
 }
 
 }   // namespace schedule_logic

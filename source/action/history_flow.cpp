@@ -419,8 +419,8 @@ void open(const history::Entry& e, std::function<void()> refresh)
         PtState pt;
         pctl_play_timer_query(&pt);
         // A week the parent gave goes back to the week a weekly limit is held
-        // to as well, or that limit would lower it again; what "Extra time",
-        // a bonus or the lock wrote was the console's alone.
+        // to as well, or that limit would lower it again (a planned bonus is in
+        // it too); what "Extra time" or the lock wrote was the console's alone.
         const uint8_t set = history_logic::undo_days(e);
         std::array<uint16_t, 7> held;
         std::ranges::copy(days, held.begin());
@@ -431,7 +431,8 @@ void open(const history::Entry& e, std::function<void()> refresh)
         pt_flow::confirm_write(body, "playguard/history/undo_confirm"_i18n, [before, set, refresh](bool did_unlock) {
             uint16_t back[7];
             for (int i = 0; i < 7; i++) back[i] = (uint16_t)before[i];
-            const Result rc = set ? week_budget_flow::write_days(back, set, "undo") : pt_flow::write_days(back, "undo");
+            // The records stay: the week put back may have the extra time they are for.
+            const Result rc = set ? week_budget_flow::write_for_now(back, set, "undo") : pt_flow::write_days(back, "undo");
             pt_flow::finish_write(rc, did_unlock, "playguard/history/undone"_i18n, "playguard/history/undo_err"_i18n, refresh);
         }, held.data());
         return;

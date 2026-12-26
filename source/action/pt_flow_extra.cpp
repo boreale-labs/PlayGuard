@@ -12,6 +12,7 @@
 #include "action/pin_lock.hpp"
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
+#include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
@@ -98,6 +99,14 @@ void clear_bonus_record()
     ui::save_config();
 }
 
+void days_given(const uint16_t days[7], uint8_t set)
+{
+    const pt_logic::ExtraRecord extra = extra_record();
+    if (pt_logic::same_as_given(extra.weekday, extra.value, days, set)) clear_extra_record();
+    const pt_logic::BonusRecord bonus = bonus_record();
+    if (pt_logic::same_as_given(bonus.weekday, bonus.value, days, set)) clear_bonus_record();
+}
+
 // Saved before the write, as the extra-time record (and put back as it was
 // when the write fails).
 static bool save_bonus_record(const pt_logic::BonusRecord& rec)
@@ -129,7 +138,7 @@ static void add_extra(int wd, const std::string& date, uint16_t base, uint16_t e
     confirm_write(body, "playguard/dashboard/extra_confirm"_i18n, [refresh, wd, date, base, extra, value, original](bool did_unlock) {
         PtState now;
         pctl_play_timer_query(&now);
-        if (!now.valid || now.day_min[wd] != base) {   // changed meanwhile: write nothing
+        if (!now.valid || week_budget_flow::before_pause(now).day_min[wd] != base) {   // changed meanwhile: write nothing
             finish_write(NXM_RC_STATE_UNKNOWN, did_unlock, "", "playguard/play_timer/write_err"_i18n, refresh);
             return;
         }
@@ -179,7 +188,11 @@ void add_extra_time(const PtState& pt, std::function<void()> refresh)
     labels.push_back(planned ? aurore::getStr("playguard/dashboard/bonus_planned_row", ui::day_name(bonus.weekday),
                                             "+" + ui::fmt_limit((uint16_t)(bonus.value - bonus.base)))
                              : "playguard/dashboard/bonus_row"_i18n);
-    const uint16_t base = pt.day_min[wd];
+    const uint16_t base = week_budget_flow::before_pause(pt).day_min[wd];
+    if (base == PT_DAY_NOLIMIT) {   // only a pause holds the day
+        ui::info(aurore::getStr("playguard/dashboard/bonus_no_limit", ui::day_name(wd)));
+        return;
+    }
     // A list of actions, not of values: no row is checked.
     ui::pick("playguard/dashboard/extra_title"_i18n, labels, 0, [refresh, wd, date, base, amounts, planned](int index) {
         if ((size_t)index == amounts.size()) {
@@ -198,6 +211,7 @@ static void plan_bonus(std::function<void()> refresh)
 {
     PtState pt;
     pctl_play_timer_query(&pt);
+    pt = week_budget_flow::as_set(pt);   // that day as the parent set it, not as a rule holds it
     ui::SameTime same;   // the date and the weekday, of one moment
     const std::vector<pt_logic::PlanDay> days = pt_logic::bonus_days(ui::today_date(), ui::today_weekday());
     if (!pt.valid || days.empty()) {
@@ -222,11 +236,16 @@ static void plan_bonus(std::function<void()> refresh)
         ui::pick(aurore::getStr("playguard/dashboard/bonus_amount_title", ui::day_name(day.weekday)), amount_labels, 0,
                  [day, base, amounts, refresh](int i) {
             const uint16_t value = pt_logic::plan_extra(base, (uint16_t)amounts[(size_t)i], false, base).value;
-            const std::string body = aurore::getStr("playguard/dashboard/bonus_body", ui::day_name(day.weekday),
-                                                  ui::fmt_limit(base), ui::fmt_limit(value), ui::fmt_limit(base));
+            std::string body = aurore::getStr("playguard/dashboard/bonus_body", ui::day_name(day.weekday),
+                                            ui::fmt_limit(base), ui::fmt_limit(value), ui::fmt_limit(base));
+            // The weekly limit still caps the week.
+            PtState live;
+            pctl_play_timer_query(&live);
+            if (const std::string note = week_budget_flow::note(live); !note.empty()) body += "\n\n" + note;
             confirm_write(body, "playguard/dashboard/extra_confirm"_i18n, [day, base, value, refresh](bool did_unlock) {
                 PtState now;
                 pctl_play_timer_query(&now);
+                now = week_budget_flow::as_set(now);
                 if (!now.valid || now.day_min[day.weekday] != base) {   // changed meanwhile: write nothing
                     finish_write(NXM_RC_STATE_UNKNOWN, did_unlock, "", "playguard/play_timer/write_err"_i18n, refresh);
                     return;
@@ -244,7 +263,9 @@ static void plan_bonus(std::function<void()> refresh)
                     finish_write(NXM_RC_NOT_SAVED, did_unlock, "", "playguard/play_timer/write_err"_i18n, refresh);
                     return;
                 }
-                const Result rc = write_days(new_days, "bonus");
+                // In the week the rules hold the console to as well: the agent
+                // lowers any limit above it.
+                const Result rc = week_budget_flow::write_for_now(new_days, (uint8_t)(1u << day.weekday), "bonus");
                 if (R_FAILED(rc)) save_bonus_record(prev);
                 finish_write(rc, did_unlock,
                              aurore::getStr("playguard/dashboard/bonus_done", ui::day_name(day.weekday),
@@ -266,6 +287,7 @@ static void cancel_bonus(std::function<void()> refresh)
     confirm_write(body, "playguard/dashboard/bonus_cancel"_i18n, [rec, refresh](bool did_unlock) {
         PtState now;
         pctl_play_timer_query(&now);
+        now = week_budget_flow::as_set(now);
         if (!now.valid) {
             finish_write(NXM_RC_STATE_UNKNOWN, did_unlock, "", "playguard/play_timer/write_err"_i18n, refresh);
             return;
@@ -278,7 +300,7 @@ static void cancel_bonus(std::function<void()> refresh)
         uint16_t days[7];
         for (int d = 0; d < 7; d++) days[d] = now.day_min[d];
         days[rec.weekday] = rec.base;
-        const Result rc = write_days(days, "restore_bonus");
+        const Result rc = week_budget_flow::write_for_now(days, (uint8_t)(1u << rec.weekday), "restore_bonus");
         if (R_SUCCEEDED(rc)) clear_bonus_record();
         finish_write(rc, did_unlock, "playguard/dashboard/bonus_cancelled"_i18n, "playguard/play_timer/write_err"_i18n, refresh);
     });
@@ -290,7 +312,12 @@ void add_extra_minutes(const PtState& pt, uint16_t minutes, std::function<void()
     ui::SameTime same;   // the weekday and the date, of one moment
     const int wd = ui::today_weekday();
     if (!pt.valid || pt.day_min[wd] == PT_DAY_NOLIMIT) return;
-    add_extra(wd, ui::today_date(), pt.day_min[wd], minutes, refresh);
+    const uint16_t base = week_budget_flow::before_pause(pt).day_min[wd];
+    if (base == PT_DAY_NOLIMIT) {   // only a pause holds the day
+        ui::info(aurore::getStr("playguard/dashboard/bonus_no_limit", ui::day_name(wd)));
+        return;
+    }
+    add_extra(wd, ui::today_date(), base, minutes, refresh);
 }
 
 // Today's limit (weekday `wd`, on `date`) to `value`: 0 (no more play now) or
@@ -298,7 +325,7 @@ void add_extra_minutes(const PtState& pt, uint16_t minutes, std::function<void()
 // next day like extra time.
 static void stop_at(const PtState& pt, int wd, const std::string& date, uint16_t value, std::function<void()> refresh)
 {
-    const uint16_t base = pt.day_min[wd];
+    const uint16_t base = week_budget_flow::before_pause(pt).day_min[wd];
     const pt_logic::ExtraRecord rec = extra_record();
     const bool again = pt_logic::recorded_today(rec, wd, date);
     const pt_logic::ExtraPlan plan = pt_logic::plan_stop(base, again, rec.base);
@@ -321,7 +348,7 @@ static void stop_at(const PtState& pt, int wd, const std::string& date, uint16_t
     confirm_write(body, "playguard/dashboard/stop_confirm"_i18n, [refresh, wd, date, base, original, value](bool did_unlock) {
         PtState now;
         pctl_play_timer_query(&now);
-        if (!now.valid || now.day_min[wd] != base) {   // changed meanwhile: write nothing
+        if (!now.valid || week_budget_flow::before_pause(now).day_min[wd] != base) {   // changed meanwhile: write nothing
             finish_write(NXM_RC_STATE_UNKNOWN, did_unlock, "", "playguard/play_timer/write_err"_i18n, refresh);
             return;
         }

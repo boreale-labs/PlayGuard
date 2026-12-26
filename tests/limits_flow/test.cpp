@@ -1,0 +1,315 @@
+// Host tests for the play-time limits from one action to the next
+// (source/action/week_budget_flow.cpp, pt_flow_extra.cpp, pt_flow_restore.cpp),
+// with the agent's rules (boreale-link, sync_rules) run on the same files
+// between them: what is given for one day only (extra time, a planned bonus, a
+// pause, the console lock) never becomes the week the parent set, and never
+// takes back a limit the parent gives meanwhile. The console, the screens and
+// the date are the suite's (stub/).
+#include "check.h"
+#include "fs.hpp"
+#include "temp_dir.hpp"
+
+#include <algorithm>
+#include <array>
+#include <cstring>
+
+#include "action/console_lock.hpp"
+#include "action/pin_lock.hpp"
+#include "action/play_data.hpp"
+#include "action/pt_flow.hpp"
+#include "action/pt_flow_internal.hpp"
+#include "action/week_budget_flow.hpp"
+#include "app.hpp"
+#include "sync/sync_rules.h"
+#include "ui/play_ui.hpp"
+#include "util/paths.hpp"
+#include "util/rules_store.hpp"
+#include "util/sync_files.hpp"
+
+using Week = std::array<uint16_t, 7>;
+
+namespace ui
+{
+std::string date;
+int weekday = 0;
+std::deque<int> answers;
+std::vector<std::string> said;
+}   // namespace ui
+
+// ---- the console and the app around the flows ----
+
+static PtState s_console;
+static config::Config s_config;
+
+config::Config& config::get() { return s_config; }
+bool app::read_only() { return false; }
+bool console_lock::active() { return s_config.console_lock; }
+pin_lock::Tightening::Tightening() {}
+pin_lock::Tightening::~Tightening() {}
+std::shared_ptr<const PlayStats> play_data::latest(const Key&) { return nullptr; }
+extern "C" void pctl_play_timer_query(PtState* out) { *out = s_console; }
+
+// boreale-link's own (sync_exec.c, whose suite is tests/sync_exec): the rest of
+// that file needs the whole parental-control service.
+extern "C" void sync_exec_parent_week(const PtState* pt, const SyncRecords* r, uint16_t out[7])
+{
+    std::memcpy(out, r->console_lock && r->console_lock_prev_ok ? r->console_lock_prev : pt->day_min, 7 * sizeof(out[0]));
+    const int wd = r->extra_weekday;
+    if (wd >= 0 && wd < 7 && out[wd] == r->extra_value) out[wd] = r->extra_base;
+}
+extern "C" void sync_outcome_init(SyncOutcome* out) { *out = {}; }
+
+SyncRecords sync_files::records_from(const config::Config& c)
+{
+    SyncRecords r{};
+    r.extra_weekday = (int8_t)c.extra_weekday;
+    r.extra_base = (uint16_t)c.extra_base;
+    r.extra_value = (uint16_t)c.extra_value;
+    r.console_lock = c.console_lock;
+    r.console_lock_prev_ok = c.console_lock_prev.size() == 7;
+    for (size_t d = 0; r.console_lock_prev_ok && d < 7; d++) r.console_lock_prev[d] = (uint16_t)c.console_lock_prev[d];
+    return r;
+}
+
+namespace pt_flow
+{
+void confirm_write(const std::string&, const std::string&, std::function<void(bool)> write, const uint16_t*, bool, const std::string&)
+{
+    write(false);
+}
+void finish_write(Result rc, bool, const std::string&, const std::string&, std::function<void()>) { CHECK(rc == 0); }
+Result write_days(const uint16_t days[7], const std::string&, const std::string&)
+{
+    std::copy(days, days + 7, s_console.day_min);
+    return 0;
+}
+Result clear_days(const std::string&)
+{
+    std::fill(s_console.day_min, s_console.day_min + 7, PT_DAY_NOLIMIT);
+    return 0;
+}
+Result own_unlock(const PtState&, bool* unlocked)
+{
+    *unlocked = false;
+    return 0;
+}
+Result own_relock(bool) { return 0; }
+}   // namespace pt_flow
+
+// ---- the agent, once ----
+
+static SyncBreaksState s_breaks;
+
+// `spent_min` played today, `at_min` on the clock.
+static void agent(uint32_t spent_min = 0, uint64_t at_min = 1)
+{
+    SyncRules rules;
+    const std::string text = fs::read(rules_store::file());
+    sync_rules_parse(&rules, text.data(), text.size());
+    SyncRulesState state;
+    const std::string kept = fs::exists(rules_store::state_file()) ? fs::read(rules_store::state_file()) : "";
+    sync_rules_state_parse(&state, kept.data(), kept.size());
+    SyncRulesInput in{};
+    in.weekday = ui::weekday;
+    in.date = ui::date.c_str();
+    in.spent_ok = true;
+    in.spent_s = spent_min * 60;
+    in.console = s_console.day_min;
+    in.breaks_ok = true;
+    in.at_s = 1700000000 + at_min * 60;
+    if (s_config.extra_weekday == ui::weekday && s_config.extra_date == ui::date && s_config.extra_value > s_config.extra_base)
+        in.extra_min = (uint16_t)(s_config.extra_value - s_config.extra_base);
+    uint16_t effective[7];
+    sync_rules_effective(&rules, &in, &s_breaks, effective);
+    SyncRulesPlan plan;
+    sync_rules_plan(&rules, &state, s_console.day_min, true, effective, &plan);
+    if (!plan.write) return;
+    for (int d = 0; d < 7; d++)
+        if (plan.mask & (1u << d)) s_console.day_min[d] = plan.days[d];
+    sync_rules_wrote(&state, &rules, &plan);
+    char out[256];
+    const size_t n = sync_rules_state_write(&state, out, sizeof(out));
+    REQUIRE(n > 0);
+    fs::write(rules_store::state_file(), std::string(out, n));
+}
+
+// ---- one scenario's start: a Monday, an hour every day ----
+
+struct Home
+{
+    TempDir dir;
+    explicit Home(const char* name) : dir(name, TempDir::Enter)
+    {
+        s_config = {};
+        s_console = {};
+        s_console.fw_supported = s_console.valid = true;
+        s_console.enabled_valid = s_console.restricted_valid = s_console.temporary_unlocked_valid = s_console.remaining_valid = true;
+        std::fill(s_console.day_min, s_console.day_min + 7, (uint16_t)60);
+        sync_breaks_reset(&s_breaks);
+        ui::answers.clear();
+        day("2026-12-21", 1);
+    }
+    static void day(const char* date, int weekday)
+    {
+        ui::date = date;
+        ui::weekday = weekday;
+    }
+};
+
+static void rules(uint16_t budget, uint16_t interval)
+{
+    rules_file::Rules r;
+    r.valid = true;
+    std::copy(s_console.day_min, s_console.day_min + 7, r.nominal);
+    r.week_budget_min = budget;
+    r.week_first_day = 1;
+    r.breaks_interval_min = interval;
+    r.breaks_pause_min = interval ? 5 : 0;
+    CHECK(rules_store::save(r));
+}
+
+static Week all(uint16_t m)
+{
+    Week w;
+    w.fill(m);
+    return w;
+}
+
+static Week console() { return std::to_array(s_console.day_min); }
+
+// 15 minutes more on Wednesday, from Monday: "another day", then that day, then the amount.
+static void plan_wednesday()
+{
+    ui::answers = { (int)s_config.extra_amounts.size(), 1, 0 };
+    pt_flow::add_extra_time(s_console, nullptr);
+    CHECK(ui::answers.empty());
+}
+
+static void test_planned_bonus_under_rules()
+{
+    for (const bool budget : { true, false }) {
+        Home home("limits_bonus");
+        rules(budget ? 5000 : 0, budget ? 0 : 30);
+        plan_wednesday();
+        CHECK(s_config.bonus_weekday == 3 && s_config.bonus_base == 60 && s_config.bonus_value == 75);
+        CHECK(s_console.day_min[3] == 75);
+        // The agent, a minute later: the bonus holds.
+        agent();
+        CHECK(s_console.day_min[3] == 75);
+        // Its day over, the usual limit is back, in the rules' week too.
+        Home::day("2026-12-24", 4);
+        pt_flow::offer_extra_time_restore(nullptr);
+        agent();
+        CHECK(s_config.bonus_weekday == -1 && s_console.day_min[3] == 60 && rules_store::load().nominal[3] == 60);
+        CHECK(!budget || console() == all(60));
+    }
+}
+
+static void test_bonus_cancelled()
+{
+    Home home("limits_bonus_cancel");
+    rules(5000, 0);
+    plan_wednesday();
+    agent();
+    ui::answers = { (int)s_config.extra_amounts.size() };   // the same row, now the bonus planned
+    pt_flow::add_extra_time(s_console, nullptr);
+    CHECK(s_config.bonus_weekday == -1 && rules_store::load().nominal[3] == 60 && console() == all(60));
+}
+
+static void test_limit_given_ends_the_extra_time()
+{
+    // Tonight 15 minutes more; then every day at 75: tomorrow too.
+    Home home("limits_given");
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    CHECK(s_console.day_min[1] == 75 && s_config.extra_weekday == 1);
+    CHECK(week_budget_flow::write_days(all(75).data(), week_budget_logic::EVERY_DAY, "uniform") == 0);
+    Home::day("2026-12-22", 2);
+    pt_flow::offer_extra_time_restore(nullptr);
+    CHECK(console() == all(75) && s_config.extra_weekday == -1);
+
+    // The same for a bonus.
+    Home::day("2026-12-21", 1);
+    CHECK(week_budget_flow::write_days(all(60).data(), week_budget_logic::EVERY_DAY, "uniform") == 0);
+    plan_wednesday();
+    CHECK(week_budget_flow::write_days(all(75).data(), week_budget_logic::EVERY_DAY, "profile") == 0);
+    Home::day("2026-12-24", 4);
+    pt_flow::offer_extra_time_restore(nullptr);
+    CHECK(console() == all(75));
+
+    // Another limit, then the change undone: the extra time still goes back.
+    Home::day("2026-12-21", 1);
+    CHECK(week_budget_flow::write_days(all(60).data(), week_budget_logic::EVERY_DAY, "uniform") == 0);
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    const Week tonight = console();
+    CHECK(week_budget_flow::write_days(all(30).data(), week_budget_logic::EVERY_DAY, "profile") == 0);
+    CHECK(week_budget_flow::write_for_now(tonight.data(), week_budget_logic::EVERY_DAY, "undo") == 0);
+    Home::day("2026-12-22", 2);
+    pt_flow::offer_extra_time_restore(nullptr);
+    CHECK(console()[1] == 60);
+}
+
+static void test_pause_is_not_the_limit()
+{
+    Home home("limits_pause");
+    rules(0, 30);
+    agent(10, 10);
+    REQUIRE(s_console.day_min[1] < 60);
+    // The week as the parent set it, for the editor, the profiles, a backup.
+    CHECK(std::to_array(week_budget_flow::as_set(s_console).day_min) == all(60));
+    CHECK(week_budget_flow::lasting_week(s_console) == all(60));
+    // Another day changed: the pause keeps today's.
+    const uint16_t today = s_console.day_min[1];
+    Week week = all(60);
+    week[5] = 90;
+    CHECK(week_budget_flow::write_days(week.data(), 1u << 5, "per_day") == 0);
+    CHECK(s_console.day_min[1] == today && s_console.day_min[5] == 90);
+    // Extra time counts from the day's limit, and the block still ends.
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    CHECK(s_config.extra_base == 60 && s_config.extra_value == 75);
+    agent(11, 11);
+    CHECK(s_console.day_min[1] == today);
+    // The pause taken, the rest of the day is there with the extra time.
+    agent(today, 60);
+    for (uint32_t at = 61; at < 70; at++) agent(today, at);
+    agent(today + 1, 71);
+    CHECK(s_console.day_min[1] > 60);
+}
+
+static void test_week_kept()
+{
+    Home home("limits_kept");
+    // The console lock: the week it stands in for.
+    s_config.console_lock = true;
+    s_config.console_lock_prev = std::vector<int>(7, 60);
+    std::fill(s_console.day_min, s_console.day_min + 7, (uint16_t)0);
+    CHECK(week_budget_flow::lasting_week(s_console) == all(60));
+    // Extra time today, and a bonus on Wednesday.
+    s_config = {};
+    std::fill(s_console.day_min, s_console.day_min + 7, (uint16_t)60);
+    pt_flow::add_extra_minutes(s_console, 30, nullptr);
+    plan_wednesday();
+    CHECK(s_console.day_min[1] == 90 && s_console.day_min[3] == 75);
+    CHECK(week_budget_flow::lasting_week(s_console) == all(60));
+    // Under a weekly limit as well; no limit stays no limit.
+    rules_file::Rules r;
+    r.valid = true;
+    std::copy(s_console.day_min, s_console.day_min + 7, r.nominal);
+    r.nominal[1] = 60;
+    r.nominal[6] = 1440;
+    r.week_budget_min = 100;
+    CHECK(rules_store::save(r));
+    Week week = all(60);
+    week[6] = PT_DAY_NOLIMIT;
+    CHECK(week_budget_flow::lasting_week(s_console) == week);
+}
+
+int main()
+{
+    paths::set_nand("emummc");
+    test_planned_bonus_under_rules();
+    test_bonus_cancelled();
+    test_limit_given_ends_the_extra_time();
+    test_pause_is_not_the_limit();
+    test_week_kept();
+    return CHECK_DONE("limits_flow: all tests passed");
+}
