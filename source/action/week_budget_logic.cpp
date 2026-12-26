@@ -221,8 +221,9 @@ OrderResult order(const rules_file::Rules& current, uint16_t minutes, const uint
         out.rules.valid = true;
         for (int d = 0; d < 7; d++) out.rules.nominal[d] = std::min<uint16_t>(console_week[d], NOLIMIT);
     }
+    // A budget already set keeps its week.
+    if (!had || current.week_budget_min == 0 || current.week_first_day < 0) out.rules.week_first_day = first_day;
     out.rules.week_budget_min = minutes;
-    out.rules.week_first_day = first_day;
     out.rules.active = minutes > 0 || (out.rules.breaks_interval_min > 0 && out.rules.breaks_pause_min > 0);
     out.status = OrderStatus::Changed;
     return out;

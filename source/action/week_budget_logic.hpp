@@ -140,7 +140,8 @@ struct OrderResult
 // `current`: rules.json as read. `console_week`: the limits the console holds
 // (Sunday first, minutes, NOLIMIT for none), `week_ok` that they were read:
 // a budget set with no usable file (or with the rules off) starts the file
-// from them, as the screen does. `first_day`: the day the week begins on.
+// from them, as the screen does. `first_day`: the day the week of a
+// new budget begins on.
 // Turning the budget off with no file is done; the file stays on while
 // another rule (the pauses) needs it.
 OrderResult order(const rules_file::Rules& current, uint16_t minutes, const uint16_t console_week[7], bool week_ok,

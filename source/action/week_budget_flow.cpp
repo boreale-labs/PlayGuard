@@ -16,7 +16,6 @@
 #include "util/config.hpp"
 #include "util/rules_store.hpp"
 #include "util/sync_files.hpp"
-#include "util/week_start.hpp"
 
 using namespace aurore::literals;
 
@@ -53,12 +52,19 @@ bool played_days(std::vector<week_budget_logic::DaySpent>* out)
     return true;
 }
 
-week_budget_logic::Plan plan_for(const PtState& pt, uint16_t budget, const uint16_t nominal[7], bool* played_ok)
+// The day the budget's week begins on: the one rules.json names while a budget
+// is set, which the agent follows; the calendar's for a new one.
+int first_day(const rules_file::Rules& r)
+{
+    return r.valid && r.week_budget_min > 0 && r.week_first_day >= 0 ? r.week_first_day : ui::week_first();
+}
+
+week_budget_logic::Plan plan_for(const PtState& pt, uint16_t budget, const uint16_t nominal[7], int first, bool* played_ok)
 {
     week_budget_logic::Input in;
     in.budget_min = budget;
     std::copy(nominal, nominal + 7, in.nominal);
-    in.first_day = ui::week_first();
+    in.first_day = first;
     in.today = ui::today_date();
     *played_ok = played_days(&in.journal);
     if (!*played_ok) aurore::Logger::debug("week budget: no usable play data, the plan counts nothing played");
@@ -74,11 +80,11 @@ week_budget_logic::Plan plan_for(const PtState& pt, uint16_t budget, const uint1
 }
 
 // What the console should hold for the budget `budget` over `nominal`: the
-// plan's week, or the nominal one without a budget.
-std::array<uint16_t, 7> week_to_hold(const PtState& pt, uint16_t budget, const uint16_t nominal[7])
+// plan's week (from the day `first`), or the nominal one without a budget.
+std::array<uint16_t, 7> week_to_hold(const PtState& pt, uint16_t budget, const uint16_t nominal[7], int first)
 {
     bool ok = false;
-    const week_budget_logic::Plan p = plan_for(pt, budget, nominal, &ok);
+    const week_budget_logic::Plan p = plan_for(pt, budget, nominal, first, &ok);
     std::array<uint16_t, 7> out{};
     for (int d = 0; d < 7; d++) out[d] = to_console(budget > 0 && p.active ? p.effective[d] : nominal[d]);
     aurore::Logger::verbose("week budget: the console should hold {} {} {} {} {} {} {} min", out[0], out[1], out[2], out[3],
@@ -165,7 +171,8 @@ Status status(const PtState& pt)
     s.rules_on = r.valid && r.active;
     s.budget_min = s.rules_on ? r.week_budget_min : 0;
     for (int d = 0; d < 7; d++) s.nominal[d] = s.rules_on ? r.nominal[d] : wire(pt.day_min[d]);
-    s.plan = plan_for(pt, s.budget_min, s.nominal, &s.played_ok);
+    s.first_day = first_day(r);
+    s.plan = plan_for(pt, s.budget_min, s.nominal, s.first_day, &s.played_ok);
     return s;
 }
 
@@ -197,7 +204,7 @@ PtState before_pause(const PtState& pt)
     if (r.week_budget_min == 0) {
         out = as_set(pt);
     } else {
-        const std::array<uint16_t, 7> week = week_to_hold(pt, r.week_budget_min, r.nominal);
+        const std::array<uint16_t, 7> week = week_to_hold(pt, r.week_budget_min, r.nominal, first_day(r));
         for (int d = 0; d < 7; d++)
             if (low & (1u << d)) out.day_min[d] = std::max(pt.day_min[d], week[d]);
     }
@@ -262,13 +269,15 @@ std::array<uint16_t, 7> held(const PtState& pt, const uint16_t days[7], uint8_t 
         return out;
     }
     week_budget_logic::take_days(r.nominal, days, set);
-    return week_to_hold(pt, r.week_budget_min, r.nominal);
+    return week_to_hold(pt, r.week_budget_min, r.nominal, first_day(r));
 }
 
 static Result put_days(const uint16_t days[7], uint8_t set, const std::string& source, const std::string& detail)
 {
     const rules_file::Rules was = rules_store::load();
     if (!was.valid || !was.active) return pt_flow::write_days(days, source, detail);
+    // The PIN before the file, as in apply(): PlayGuard may be closed while it is asked.
+    if (const Result gate = core_change_allowed(); R_FAILED(gate)) return gate;
     PtState pt;
     pctl_play_timer_query(&pt);
     const std::array<uint16_t, 7> week = held(pt, days, set);
@@ -326,6 +335,9 @@ bool take_order_days(OrderDays& o, uint16_t days[7], uint8_t set)
     o.set = set;
     std::copy(days, days + 7, o.given.begin());
     if (!o.was.valid || !o.was.active) return true;   // no rule holds the console: as given
+    // The PIN of an order confirmed on the console, before the file. Refused, so
+    // is the write that follows, which says why.
+    if (R_FAILED(core_change_allowed())) return true;
     PtState pt;
     pctl_play_timer_query(&pt);
     const std::array<uint16_t, 7> week = held(pt, days, set);
@@ -362,7 +374,7 @@ std::string note(const PtState& pt)
     const Status s = status(pt);
     if (s.budget_min == 0 || !s.plan.active || !s.played_ok) return "";
     return "playguard/week_budget/title"_i18n + " · " +
-           (s.plan.exhausted ? aurore::getStr("playguard/week_budget/none_left", ui::day_name(week_start::day_at(0, ui::week_first())))
+           (s.plan.exhausted ? aurore::getStr("playguard/week_budget/none_left", ui::day_name(s.first_day))
                              : aurore::getStr("playguard/week_budget/left", ui::fmt_minutes(s.plan.left_min)));
 }
 
@@ -387,11 +399,11 @@ void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done)
         r.valid = true;
         std::ranges::copy(parent_week(pt), r.nominal);
     }
+    r.week_first_day = first_day(r);   // a budget already set keeps its week
     r.week_budget_min = minutes;
-    r.week_first_day = ui::week_first();
     // Another rule (the pauses) keeps the file on when the budget goes.
     r.active = minutes > 0 || (r.breaks_interval_min > 0 && r.breaks_pause_min > 0);
-    auto days = week_to_hold(pt, minutes, r.nominal);
+    auto days = week_to_hold(pt, minutes, r.nominal, r.week_first_day);
     // Block all games stays on: the agent holds the week once it is lifted.
     if (config::get().console_lock) std::copy(pt.day_min, pt.day_min + 7, days.begin());
     apply(pt, r, days, 0, minutes > 0 ? "playguard/week_budget/apply"_i18n : "playguard/week_budget/remove"_i18n, done);
@@ -411,9 +423,27 @@ void save_week(const PtState& pt, const uint16_t nominal[7], std::function<void(
         r.nominal[d] = wire(nominal[d]);
     }
     aurore::Logger::info("week budget: nominal week saved ({} min budget)", r.week_budget_min);
-    r.week_first_day = ui::week_first();
-    const auto days = week_to_hold(pt, r.week_budget_min, r.nominal);
+    r.week_first_day = first_day(r);
+    const auto days = week_to_hold(pt, r.week_budget_min, r.nominal, first_day(r));
     apply(pt, r, days, given, "playguard/week_budget/apply_week"_i18n, done);
+}
+
+bool move_week(int day)
+{
+    rules_file::Rules r = rules_store::load();
+    if (!r.valid || r.newer || !r.active || r.week_budget_min == 0 || r.week_first_day == day) return true;
+    if (const Result gate = core_change_allowed(); R_FAILED(gate)) {
+        klog::info("limits", "the budget's week not moved to day {}: refused (0x{:08X})", day, (unsigned)gate);
+        ui::refuse(gate);
+        return false;
+    }
+    klog::info("limits", "the budget's week begins on day {} instead of {}", day, r.week_first_day);
+    r.week_first_day = day;
+    std::string error;
+    if (rules_store::save(r, &error)) return true;
+    klog::error("limits", "the budget's week not moved: {}", error);
+    ui::error("playguard/week_budget/save_err"_i18n, error);
+    return false;
 }
 
 SyncOutcome take_order(const SyncIntent& in, bool remote_timer_writes)

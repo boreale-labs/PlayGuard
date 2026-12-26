@@ -133,14 +133,14 @@ void WeekBudgetActivity::refresh()
     const int played = (int)(p.played_week_s / 60);
     std::string text = aurore::getStr("playguard/week_budget/status", budget_text(played), budget_text(st.budget_min));
     text += "\n" + (p.exhausted
-        ? aurore::getStr("playguard/week_budget/none_left", ui::day_name(week_start::day_at(0, ui::week_first())))
+        ? aurore::getStr("playguard/week_budget/none_left", ui::day_name(st.first_day))
         : aurore::getStr("playguard/week_budget/left", budget_text(p.left_min)));
     ui::set_text(status, text);
 
     // The days the budget lowers: "Thu: 40 min instead of 1 h".
     std::string days;
     for (int i = 0; i < 7; i++) {
-        const int d = week_start::day_at(i, ui::week_first());
+        const int d = week_start::day_at(i, st.first_day);
         if (!p.lowered[d]) continue;
         days += (days.empty() ? "" : "\n") + aurore::getStr("playguard/week_budget/lowered_day", ui::day_name(d),
                                                             hours_text(p.effective[d]), hours_text(st.nominal[d]));
