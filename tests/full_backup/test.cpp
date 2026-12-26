@@ -345,6 +345,13 @@ void test_choices()
     // The pauses and the budget over the console's own week.
     const auto rules = rules_file::parse(fs::read(sys("rules.json")));
     CHECK(r[part::RULES].changes == 1 && rules.valid && rules.breaks_interval_min == 30 && rules.week_budget_min == 300 && rules.nominal[6] == 60);
+    // A damaged file on the console is put aside before the backup's takes its place.
+    const char* CUT = "{\"schema\":1,\"titles\":{\"0100";
+    for (const auto& [id, file] : { std::pair{ part::NAMES, "game_names.json" }, { part::COVERS, "game_covers.json" }, { part::OWNERS, "homebrew_owners.json" } }) {
+        fs::write(sys(file), CUT);
+        CHECK(restore_both(from, here, choose(from, here, Origin::Other))[id].error.empty());
+        CHECK(fs::read(sys(file) + ".bad") == CUT && fs::read(sys(file)).find("titles") != std::string::npos && fs::read(sys(file)) != CUT);
+    }
     // Only the parts asked for.
     CHECK(restore(from, here, choose(from, here, Origin::Other), { part::NAMES }, false).size() == 1);
     // The limits not read: no rules made up.
