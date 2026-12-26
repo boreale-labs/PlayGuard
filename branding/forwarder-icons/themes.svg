@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <!-- Forwarder icon: a palette: theme tools (NXThemes…). -->
+  <!-- Forwarder icon, its medallion (tools/forwarder_icons.py sets it on a landscape): a palette: theme tools (NXThemes…). -->
   <defs><linearGradient id="fi-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.65" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient></defs>
-  <rect width="256" height="256" fill="#0A1020"/>
   <circle cx="128" cy="128" r="102" fill="#0E1A33" stroke="url(#fi-ring)" stroke-width="12"/>
   <path d="M128 78 C166 78 182 104 182 126 C182 146 166 150 152 147 C140 145 134 154 139 164 C144 174 138 180 124 180 C94 180 74 156 74 128 C74 98 96 78 128 78 Z" fill="#E8EEF7"/>
   <circle cx="104" cy="110" r="10" fill="#00FFCC"/>

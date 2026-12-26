@@ -126,6 +126,28 @@ void test_agent()
     CHECK(week_limit_choices({ 180, 300 }, 0, f).empty());
 }
 
+void test_erasable()
+{
+    using settings_rules::Erasable;
+    Facts f;
+    CHECK(erasable(f) == Erasable::UNKNOWN);   // nothing read
+    f.no_pin = f.no_level = f.timer_read = true;
+    f.configured = false;
+    CHECK(erasable(f) == Erasable::NOTHING);
+    // Any one of the three is something to delete.
+    f.configured = true;
+    CHECK(erasable(f) == Erasable::SOMETHING);
+    f.configured = false;
+    f.no_level = false, f.level_set = true;
+    CHECK(erasable(f) == Erasable::SOMETHING);
+    f.level_set = false;
+    CHECK(erasable(f) == Erasable::UNKNOWN);   // the level not read
+    f.no_level = true, f.no_pin = false;
+    CHECK(erasable(f) == Erasable::UNKNOWN);   // the PIN not read
+    f.pin_known = true, f.timer_read = false;
+    CHECK(erasable(f) == Erasable::SOMETHING);   // one seen is enough
+}
+
 void test_fallback()
 {
     SyncConf c;
@@ -147,6 +169,7 @@ int main()
     test_pin();
     test_link_and_clock();
     test_agent();
+    test_erasable();
     test_fallback();
     CHECK_DONE("settings_rules");
 }

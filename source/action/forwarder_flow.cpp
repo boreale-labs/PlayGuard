@@ -10,6 +10,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <aurore.hpp>
 
 #include <aurore/cadran/ui/cadran_kit.hpp>
@@ -33,6 +34,8 @@
 #include "util/forwarder_icon.hpp"
 #include "util/forwarder_library.hpp"
 #include "util/forwarders.hpp"
+#include "util/config.hpp"
+#include "action/game_icons.hpp"
 #include "util/nro.hpp"
 #include "util/patches.hpp"
 #include "util/paths.hpp"
@@ -71,7 +74,14 @@ forwarders_logic::Build build_for(const std::vector<forwarders::Made>& made)
     forwarders_logic::Build b;
     if (made.empty()) return b;
     b.loader = loader_id();
-    if (b.loader.empty() || std::ranges::none_of(made, &forwarders::Made::pin)) return b;
+    if (b.loader.empty()) return b;
+    // PlayGuard's drawings the forwarders made use: the library's, its own icon.
+    const std::string own = self_nro();
+    for (const forwarders::Made& m : made) {
+        const std::string key = forwarders_logic::art_key(m.icon, m.nro == own);
+        if (!key.empty() && !b.art.contains(key)) b.art[key] = art_id(key);
+    }
+    if (std::ranges::none_of(made, &forwarders::Made::pin)) return b;
     const Gate gate = gate_nro();
     b.gate = gate.path;
     b.pinned = gate.pinned;
@@ -207,16 +217,72 @@ std::string loader_id()
 #endif
 }
 
+namespace
+{
+// 16 hex digits of the SHA-256 of one of the app's pictures ("img/…"), read
+// once for the run; "" when it cannot be read.
+std::string asset_id(const std::string& asset)
+{
+    static std::map<std::string, std::string> known;
+    static std::mutex                         lock;   // start-up's task asks too
+    const std::lock_guard<std::mutex>         held(lock);
+    const auto                                it = known.find(asset);
+    if (it != known.end()) return it->second;
+    std::string bytes, id;
+    if (paths::read_file(std::string(AURORE_ASSET("")) + asset, bytes)) {
+        Sha256 hash;
+        hash.update(bytes);
+        id = hash.hex().substr(0, 16);
+    } else
+        aurore::Logger::warning("forwarders: {} unreadable, what is made from it is not told apart", asset);
+    return known[asset] = id;
+}
+}   // namespace
+
+std::string badge_style()
+{
+    return config::get().forwarder_badge;
+}
+
 std::string badge_id()
 {
-    static const std::string id = []() -> std::string {
-        std::string png;
-        if (!paths::read_file(std::string(AURORE_ASSET("")) + forwarder_library::BADGE, png)) return "";
-        Sha256 hash;
-        hash.update(png);
-        return hash.hex().substr(0, 16);
-    }();
-    return id;
+    return asset_id(forwarder_library::badge_asset(badge_style()));
+}
+
+std::string badge_label(const std::string& style)
+{
+    return style == forwarder_library::BADGE_FRAME_STYLE ? "playguard/forwarders/badge_frame"_i18n
+                                                         : "playguard/forwarders/badge_hill"_i18n;
+}
+
+void set_badge_style(const std::string& style, std::function<void(bool)> done)
+{
+    // How it looks, not who may start what: no PIN asked, nothing made again here.
+    if (ui::refuse_read_only() || style == badge_style()) {
+        if (done) done(false);
+        return;
+    }
+    aurore::Logger::info("forwarders: badge style '{}' -> '{}'", badge_style(), style);
+    config::get().forwarder_badge = style == forwarder_library::BADGE_FRAME_STYLE ? forwarder_library::BADGE_FRAME_STYLE
+                                                                                  : forwarder_library::BADGE_HILL_STYLE;
+    ui::save_config();
+    // What start-up worked out was for the other style.
+    if (s_prefetched && !s_prefetched->build.badge.empty()) s_prefetched->build.badge = badge_id();
+    const size_t stale = to_refresh().size();
+    aurore::Logger::debug("forwarders: {} protected forwarder(s) carry the other badge", stale);
+    ui::notify(stale ? aurore::getStr("playguard/forwarders/badge_set_stale", badge_label(badge_style()), (int)stale)
+                     : aurore::getStr("playguard/forwarders/badge_set", badge_label(badge_style())),
+               ui::Toast::Done);
+    hbmenu_lock::forwarder_notices();   // the bell offers to make them again
+    if (done) done(true);
+}
+
+std::string art_id(const std::string& key)
+{
+    if (key.empty()) return "";
+    if (key == forwarders_logic::ART_SELF) return asset_id("img/home_icon.jpg");
+    const std::string id = forwarder_library::id_of(key);
+    return id.empty() ? "" : asset_id(forwarder_library::asset_of(id));
 }
 
 namespace
@@ -726,6 +792,98 @@ std::vector<forwarders_logic::Row> to_refresh()
     return to_refresh(rows());
 }
 
+namespace
+{
+// Before forwarders are made again: each one's icon as the HOME menu has it
+// and as it will be, with what changes in it; a picture the parent chose
+// said kept, and one no longer there said so. The first PREVIEW_ROWS are
+// drawn (each reads its .nro), the others counted.
+constexpr size_t PREVIEW_ROWS = 4;
+
+aurore::Image* preview_icon(const std::vector<uint8_t>& bytes)
+{
+    auto* image = new aurore::Image();
+    image->setWidth(72);
+    image->setHeight(72);
+    image->setCornerRadius(12);
+    image->setScalingType(aurore::ImageScalingType::FIT);
+    image->setShrink(0);
+    if (!bytes.empty()) image->setImageFromMem(const_cast<unsigned char*>(bytes.data()), (int)bytes.size());
+    return image;
+}
+
+void refresh_preview(const std::vector<forwarders_logic::Row>& todo, std::function<void()> yes, std::function<void()> no)
+{
+    namespace kit = cadran::kit;
+    const std::vector<forwarders::Made> all = forwarders::list();
+    const forwarders_logic::Build now = s_prefetched ? s_prefetched->build : build_for(all);
+    auto* box = new aurore::Box(aurore::Axis::COLUMN);
+    box->setAlignItems(aurore::AlignItems::STRETCH);
+    box->setPadding(26, 36, 20, 36);
+    box->addView(kit::label(aurore::getStr("playguard/forwarders/refresh_title_n", (int)todo.size()), 22, "cadran/text"));
+    size_t shown = 0;
+    for (const forwarders_logic::Row& r : todo) {
+        if (shown == PREVIEW_ROWS) break;
+        forwarders::Made m = made_of(r);
+        if (m.name.empty()) m.name = r.name;
+        const bool self = r.self || m.nro == self_nro();
+        nro::Info info;
+        std::string error;
+        if (!assets_of(m.nro, self, info, error)) continue;   // install says why, when its turn comes
+        const Icon after = icon_of(m, info.icon);
+        const forwarders_logic::Changes what = forwarders_logic::changes(m, self, now);
+        const bool chosen = !m.icon.empty() && !forwarder_library::is_ref(m.icon);
+        aurore::Logger::debug("forwarders: preview of {}: loader {}, gate {}, badge {}, drawing {}, picture chosen {}, lost {}", m.nro,
+                              what.loader, what.gate, what.badge, what.art, chosen, after.lost);
+        auto* tile = new aurore::Box(aurore::Axis::ROW);
+        tile->setAlignItems(aurore::AlignItems::CENTER);
+        tile->setThemeColor("backgroundColor", "cadran/surf2");
+        tile->setCornerRadius(16);
+        tile->setPadding(10, 16, 10, 10);
+        tile->setMarginTop(10);
+        tile->addView(preview_icon(game_icons::own_bytes(r.id)));
+        aurore::Label* arrow = kit::label("→", 24, "cadran/text3");
+        arrow->setMargins(0, 10, 0, 10);
+        arrow->setShrink(0);
+        tile->addView(arrow);
+        aurore::Image* next = preview_icon(after.jpeg);
+        next->setMarginRight(16);
+        tile->addView(next);
+        auto* words = new aurore::Box(aurore::Axis::COLUMN);
+        words->setGrow(1.0f);
+        words->setWidth(0);
+        words->addView(kit::label(r.name, 20, "cadran/text"));
+        const std::string note = after.lost     ? "playguard/forwarders/refresh_lost"_i18n
+                                 : what.art     ? (what.badge ? "playguard/forwarders/refresh_art_badge"_i18n
+                                                              : "playguard/forwarders/refresh_art"_i18n)
+                                 : what.badge   ? (chosen ? "playguard/forwarders/refresh_badge_kept"_i18n
+                                                          : "playguard/forwarders/refresh_badge"_i18n)
+                                 : chosen       ? "playguard/forwarders/refresh_kept"_i18n
+                                                : "playguard/forwarders/refresh_same"_i18n;
+        words->addView(kit::label(note, 15, after.lost ? "cadran/amber" : "cadran/text3"));
+        tile->addView(words);
+        box->addView(tile);
+        shown++;
+    }
+    if (todo.size() > shown) {
+        std::string names;
+        for (size_t i = shown; i < todo.size(); i++) names += (names.empty() ? "" : ", ") + todo[i].name;
+        aurore::Label* more = kit::label(aurore::getStr("playguard/forwarders/refresh_more", names), 15, "cadran/text3");
+        more->setMarginTop(10);
+        box->addView(more);
+    }
+    aurore::Label* text = kit::label("playguard/forwarders/refresh_keeps"_i18n, 17, "cadran/text2");
+    text->setMarginTop(14);
+    box->addView(text);
+    auto* dialog = ui::box_dialog(box);
+    dialog->addButton("hints/cancel"_i18n, [no]() { if (no) no(); });
+    dialog->addButton("playguard/forwarders/remake"_i18n, [yes]() { if (yes) yes(); });
+    ui::on_cancel(dialog, no);
+    cadran::style_dialog(dialog, cadran::Emphasis::PRIMARY);
+    dialog->open();
+}
+}   // namespace
+
 std::vector<forwarders_logic::Row> to_refresh(const std::vector<forwarders_logic::Row>& rows)
 {
     const std::vector<forwarders::Made> made = forwarders::list();
@@ -739,15 +897,28 @@ void refresh(std::function<void(bool)> done)
         if (done) done(false);
         return;
     }
-    std::string names;
-    for (const auto& r : todo) names += (names.empty() ? "" : ", ") + r.name;
-    patches_first([todo, names, done]() {
-        ui::confirm(aurore::getStr("playguard/forwarders/refresh_confirm", names), "playguard/forwarders/remake"_i18n,
-                    [todo, done]() { install_many(todo, false, "add_forwarder", "playguard/forwarders/reinstalled_n", done); },
-                    [done]() {
-                        if (done) done(false);
-                    });
+    patches_first([todo, done]() {
+        refresh_preview(todo,
+                        [todo, done]() { install_many(todo, false, "add_forwarder", "playguard/forwarders/reinstalled_n", done); },
+                        [done]() {
+                            if (done) done(false);
+                        });
     }, done);
+}
+
+void set_label(const forwarders_logic::Row& row, bool on, std::function<void(bool)> done)
+{
+    forwarders::Made m = made_of(row);
+    if (m.nro.empty() || row.self) {
+        if (done) done(false);
+        return;
+    }
+    if (m.name.empty()) m.name = row.name;
+    aurore::Logger::info("forwarders: name on the icon of {} {}", m.nro, on ? "on" : "off");
+    m.label = on;
+    const bool ok = install(m, false, "add_forwarder",
+                            aurore::getStr(on ? "playguard/forwarders/label_on" : "playguard/forwarders/label_off", row.name));
+    if (done) done(ok);
 }
 
 void reinstall_all(std::function<void(bool)> done)

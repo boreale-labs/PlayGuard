@@ -52,7 +52,16 @@ struct Facts
     bool integration  = false;   // the integration is there (Home Assistant said its version)
     // The console's clock.
     bool internet_time = true;   // System Settings' "Synchronize clock via Internet"
+    // The Custom or a preset level: set, or read as none. Neither: not read.
+    bool level_set = false;
+    bool no_level  = false;
 };
+
+// What deleting the console's parental controls would find: a PIN, a level or
+// a play-time limit (SOMETHING), none of the three, all read (NOTHING), or one
+// of them not read and nothing seen in the others (UNKNOWN: never guessed).
+enum class Erasable { SOMETHING, NOTHING, UNKNOWN };
+Erasable erasable(const Facts& f);
 
 enum class Setting
 {

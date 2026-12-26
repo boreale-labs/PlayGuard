@@ -212,6 +212,78 @@ void tidy_gates(const std::string& current)
     aurore::Logger::debug("forwarders: {} gate file(s) removed, {} still used", removed, used.size());
 }
 
+const icon_name::Fonts& icon_fonts()
+{
+    static std::vector<std::string> kept;   // the files read, for the run
+    static icon_name::Fonts         fonts;
+    static bool                     read = false;
+    if (read) return fonts;
+    read = true;
+    std::vector<const char*> files = { AURORE_ASSET("font/sora_bold_latin.ttf") };
+#ifndef __SWITCH__
+    files.push_back(AURORE_ASSET("font/aurore_text_bold.ttf"));
+    files.push_back(AURORE_ASSET("font/aurore_text.ttf"));
+#endif
+    for (const char* file : files) {
+        std::string ttf;
+        if (paths::read_file(file, ttf)) kept.push_back(std::move(ttf));
+        else aurore::Logger::warning("forwarders: font {} unreadable, names on icons without it", file);
+    }
+    for (const std::string& ttf : kept) fonts.emplace_back((const uint8_t*)ttf.data(), ttf.size());
+#ifdef __SWITCH__
+    // The console's own fonts, as the gate's screen reads them: the other scripts.
+    for (const PlSharedFontType type : { PlSharedFontType_Standard, PlSharedFontType_ChineseSimplified,
+                                         PlSharedFontType_ExtChineseSimplified, PlSharedFontType_ChineseTraditional,
+                                         PlSharedFontType_KO }) {
+        PlFontData data;
+        if (R_SUCCEEDED(plGetSharedFontByType(&data, type)) && data.address && data.size)
+            fonts.emplace_back((const uint8_t*)data.address, data.size);
+    }
+#endif
+    aurore::Logger::debug("forwarders: {} font(s) for the names on icons", fonts.size());
+    return fonts;
+}
+
+Icon icon_of(const forwarders::Made& m, const std::vector<uint8_t>& own)
+{
+    Icon out;
+    out.jpeg = own;
+    const bool library = forwarder_library::is_ref(m.icon);
+    // Its picture from PlayGuard's library, or from the SD card when it has
+    // one still there.
+    if (!m.icon.empty()) {
+        std::string bytes;
+        std::vector<uint8_t> icon;
+        if (library) {
+            const std::string id = forwarder_library::id_of(m.icon);
+            if (!id.empty() && paths::read_file(std::string(AURORE_ASSET("")) + forwarder_library::asset_of(id), bytes))
+                icon = forwarder_icon::normalize(std::vector<uint8_t>(bytes.begin(), bytes.end()));
+        } else {
+            const std::string p = nro::sd_path(m.icon);
+            if (!p.empty() && paths::read_file(on_sd(p), bytes))
+                icon = forwarder_icon::from_screenshot(std::vector<uint8_t>(bytes.begin(), bytes.end()), m.icon_x);
+        }
+        if (nro::icon_usable(icon)) out.jpeg = icon;
+        else {
+            out.lost = true;
+            aurore::Logger::warning("forwarders: {} unreadable, the .nro's icon instead", m.icon);
+        }
+    }
+    // Its name under the picture, then the badge of a protected one over
+    // both: drawn together, written as a JPEG once.
+    std::string badge;
+    if (m.pin && !paths::read_file(std::string(AURORE_ASSET("")) + forwarder_library::badge_asset(badge_style()), badge))
+        aurore::Logger::warning("forwarders: badge '{}' unreadable, {} made without it", badge_style(), m.nro);
+    const std::vector<uint8_t> dressed =
+        icon_name::dressed(out.jpeg, m.label ? m.name : std::string(), icon_fonts(), !(library && !out.lost),
+                           std::vector<uint8_t>(badge.begin(), badge.end()));
+    if (nro::icon_usable(dressed)) out.jpeg = dressed;
+    aurore::Logger::verbose("forwarders: icon of {}: picture '{}'{}, name on it {}, badge {}", m.nro,
+                            m.icon.empty() ? "the .nro's own" : m.icon, out.lost ? " (lost)" : "", m.label,
+                            m.pin ? badge_style() : "none");
+    return out;
+}
+
 // Builds and installs `m` from its .nro; says how it went (`done_text`, the
 // change history's `kind`), only when it fails with `quiet`. Protected with
 // the PIN, it goes through the gate as it is now (gate_nro).
@@ -236,35 +308,13 @@ bool install(const forwarders::Made& m, bool self, const char* kind, const std::
         ui::error("playguard/forwarders/add_err"_i18n, error);
         return false;
     }
-    // Its icon from PlayGuard's library, or from the album when it has one
-    // still there.
-    if (!m.icon.empty()) {
-        std::string bytes;
-        std::vector<uint8_t> icon;
-        if (forwarder_library::is_ref(m.icon)) {
-            const std::string id = forwarder_library::id_of(m.icon);
-            if (!id.empty() && paths::read_file(std::string(AURORE_ASSET("")) + forwarder_library::asset_of(id), bytes))
-                icon = forwarder_icon::normalize(std::vector<uint8_t>(bytes.begin(), bytes.end()));
-        } else {
-            const std::string p = nro::sd_path(m.icon);
-            if (!p.empty() && paths::read_file(on_sd(p), bytes))
-                icon = forwarder_icon::from_screenshot(std::vector<uint8_t>(bytes.begin(), bytes.end()), m.icon_x);
-        }
-        if (nro::icon_usable(icon)) info.icon = icon;
-        else aurore::Logger::warning("forwarders: {} unreadable, the .nro's icon instead", m.icon);
-    }
-    // Protected: the badge over it, on the HOME menu as in the list.
-    if (m.pin) {
-        std::string badge;
-        if (paths::read_file(std::string(AURORE_ASSET("")) + forwarder_library::BADGE, badge)) {
-            const std::vector<uint8_t> icon =
-                forwarder_icon::with_badge(info.icon, std::vector<uint8_t>(badge.begin(), badge.end()));
-            if (nro::icon_usable(icon)) info.icon = icon;
-        }
-    }
+    // Its picture, its name on it, the badge of a protected one: as the
+    // HOME menu shows it, and the list.
+    info.icon = icon_of(m, info.icon).jpeg;
     forwarders::Made made = m;
     made.loader = loader_id();   // the loader it is built with now
     made.badge = m.pin ? badge_id() : "";   // and the badge it carries
+    made.art = art_id(forwarders_logic::art_key(m.icon, self));   // and PlayGuard's drawing, when its icon is one
     std::string gate_argv;
     Gate gate;
     if (made.pin) {

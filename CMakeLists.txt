@@ -206,10 +206,9 @@ list(APPEND PLAYGUARD_SRC ${BOREALE_LINK_SRC})
 # JPEG writing for the NRO forwarders' icons (stb_image_write, from
 # Aurore's stb; extern/stb builds it).
 list(APPEND PLAYGUARD_SRC ${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/stb_image_write.c)
-# Fonts and JPEGs for the PIN gate's screen (core/gate_screen.c), on the console.
-if (PLATFORM_SWITCH)
-    list(APPEND PLAYGUARD_SRC ${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/pg_stb.c)
-endif ()
+# Fonts and JPEGs for the PIN gate's screen (core/gate_screen.c) on the
+# console, and fonts for a forwarder's name on its icon (util/icon_name.cpp).
+list(APPEND PLAYGUARD_SRC ${CMAKE_CURRENT_SOURCE_DIR}/extern/stb/pg_stb.c)
 
 program_target(${PROJECT_NAME} "${PLAYGUARD_SRC}")
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 23)

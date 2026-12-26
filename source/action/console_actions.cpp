@@ -59,7 +59,12 @@ void unlink(const std::string& source, std::function<void()> after)
 void delete_all(const std::string& source, std::function<void()> after)
 {
     if (ui::refuse_read_only()) return;
-    ui::confirm_danger("playguard/security/delete_body"_i18n, "playguard/security/delete_confirm"_i18n, [source, after]() {
+    // Deleting does not unlink the phone app: while it syncs, say so first.
+    std::string question = "playguard/security/delete_body"_i18n;
+    PctlStatus status;
+    pctl_status_fetch(&status);
+    if (pairing_state::syncs(status)) question += "\n\n" + "playguard/security/delete_linked"_i18n;
+    ui::confirm_danger(question, "playguard/security/delete_confirm"_i18n, [source, after]() {
         // Second, separate confirmation with a different button: this cannot be undone.
         aurore::sync([source, after]() {
             ui::confirm_danger("playguard/security/delete_body2"_i18n, "playguard/security/delete_confirm2"_i18n, [source, after]() {

@@ -20,6 +20,7 @@
 #include "action/forwarders_logic.hpp"
 #include "util/forwarder_gate.hpp"
 #include "util/forwarder_icon.hpp"
+#include "util/icon_name.hpp"
 #include "util/forwarder_library.hpp"
 #include "util/forwarders.hpp"
 #include "util/nro.hpp"
@@ -334,8 +335,11 @@ static void test_registry()
           found.closed_to == 420 && found.icon == b.icon && found.icon_x == forwarders::ICON_X_MIDDLE);
     // Its square elsewhere along the screenshot: kept; out of range, the middle's.
     b.icon_x = 75;
+    b.label = true;
+    b.art = "0123456789abcdef";
     CHECK(forwarders::save(b));
     CHECK(forwarders::find(b.id, &found) && found.icon_x == 75);
+    CHECK(found.label && found.art == "0123456789abcdef");   // its name on its icon, the drawing it was built from
     {
         auto list = forwarders::list();
         std::string text = forwarders::list_text(list);
@@ -855,11 +859,43 @@ static void test_to_make_again()
         for (const Row& r : of) out.push_back(r.id);
         return out;
     };
-    forwarders_logic::Build now{ "now", "gate", "badge", true };
+    forwarders_logic::Build now{ "now", "gate", "badge", true, {} };
     CHECK(ids(forwarders_logic::to_refresh(rows, all, now)) == (std::vector<uint64_t>{ 1, 3, 4 }));
     now.pinned = false;   // PlayGuard is the gate: it says nothing of the others
     CHECK(ids(forwarders_logic::to_refresh(rows, all, now)) == (std::vector<uint64_t>{ 1, 4 }));
     CHECK(forwarders_logic::to_refresh(rows, all, {}).empty());   // unknown here (the desktop)
+
+    // PlayGuard's drawings: an icon of its library, its own forwarder's.
+    using forwarders_logic::art_key;
+    using forwarders_logic::stale_art;
+    CHECK(art_key("lib:files", false) == "lib:files" && art_key("lib:files", true) == "lib:files");
+    CHECK(art_key("", true) == "self" && art_key("", false).empty());   // the .nro's own: only PlayGuard's is ours
+    CHECK(art_key("sdmc:/Nintendo/Album/2026/10/20/x.jpg", true).empty() && art_key("lib:nowhere", false).empty());
+    CHECK(stale_art("", "new") && stale_art("old", "new") && !stale_art("new", "new") && !stale_art("old", ""));
+    // Made again when the drawing changed: 2 carries an icon of the library
+    // drawn before, 1 is PlayGuard's own with its icon of before; a picture
+    // from the album is not ours to draw again, and one drawn now stays.
+    std::vector<forwarders::Made> drawn = { made(1, "now", false, "", "", false), made(2, "now", true, "gate", "badge", true),
+                                            made(3, "now", true, "gate", "badge", true), made(4, "now", true, "gate", "badge", true) };
+    drawn[1].icon = "lib:files";
+    drawn[1].art = "before";
+    drawn[2].icon = "sdmc:/Nintendo/Album/2026/10/20/x.jpg";
+    drawn[3].icon = "lib:saves";
+    drawn[3].art = "saves-now";
+    now = { "now", "gate", "badge", true, { { "lib:files", "files-now" }, { "lib:saves", "saves-now" }, { "self", "icon-now" } } };
+    CHECK(ids(forwarders_logic::to_refresh(rows, drawn, now)) == (std::vector<uint64_t>{ 1, 2 }));
+    forwarders_logic::Changes what = forwarders_logic::changes(drawn[1], false, now);
+    CHECK(what.art && !what.badge && !what.loader && !what.gate && what.any() && what.icon());
+    what = forwarders_logic::changes(drawn[2], false, now);
+    CHECK(!what.any() && !what.icon());
+    drawn[2].badge = "frame";   // the other style chosen: its badge only, its picture kept
+    what = forwarders_logic::changes(drawn[2], false, now);
+    CHECK(what.badge && !what.art && what.icon());
+    what = forwarders_logic::changes(drawn[0], true, now);
+    CHECK(what.art && !what.badge);
+    drawn[0].art = "icon-now";
+    CHECK(!forwarders_logic::changes(drawn[0], true, now).any());
+    CHECK(!forwarders_logic::changes(drawn[1], false, {}).any());   // unknown here
     CHECK(ids(forwarders_logic::to_remake(rows, all)) == (std::vector<uint64_t>{ 4 }));
 }
 
@@ -1023,11 +1059,53 @@ static void test_icon()
         }
     std::vector<uint8_t> badge;
     REQUIRE(stbi_write_png_to_func(append, &badge, 64, 64, 4, mark.data(), 64 * 4));
-    const std::vector<uint8_t> badged = forwarder_icon::with_badge(shrunk, badge);
+    const std::vector<uint8_t> badged = icon_name::dressed(shrunk, "", {}, false, badge);
     CHECK(nro::icon_usable(badged) && badged != shrunk);
     CHECK(colour_near(badged, 40, 40, 20, 60, 200) && colour_near(badged, 220, 220, 30, 200, 160));
     const std::vector<uint8_t> junk = { 1, 2 };
-    CHECK(forwarder_icon::with_badge(shrunk, junk) == shrunk && forwarder_icon::with_badge(junk, badge) == junk);
+    CHECK(icon_name::dressed(shrunk, "", {}, false, junk) == shrunk && icon_name::dressed(junk, "", {}, false, badge) == junk);
+    CHECK(icon_name::dressed(shrunk, "", {}, false, {}) == shrunk);   // nothing to add: as it is
+
+    // Its name under the picture, in Sora (the app's own file): light ink
+    // on the bottom band, nothing above it; no font, or no name: as it is.
+    std::string sora;
+    REQUIRE(paths::read_file("resources/font/sora_bold_latin.ttf", sora));
+    const icon_name::Fonts fonts = { std::span<const uint8_t>((const uint8_t*)sora.data(), sora.size()) };
+    const auto light = [](const std::vector<uint8_t>& jpeg, int x0, int x1, int y0, int y1) {
+        int w = 0, h = 0, n = 0, c = 0;
+        uint8_t* px = stbi_load_from_memory(jpeg.data(), (int)jpeg.size(), &w, &h, &c, 3);
+        for (int y = y0; px && y < y1; y++)
+            for (int x = x0; x < x1; x++) n += px[(y * w + x) * 3] > 190 && px[(y * w + x) * 3 + 1] > 190;
+        stbi_image_free(px);
+        return n;
+    };
+    const std::vector<uint8_t> named = icon_name::dressed(shrunk, "Sphaira", fonts, false, {});
+    CHECK(nro::icon_usable(named) && named != shrunk);
+    CHECK(light(named, 0, 256, 196, 240) > 300 && light(named, 0, 256, 0, 190) == 0);
+    CHECK(colour_near(named, 128, 60, 20, 60, 200));   // no shade asked: the picture as it was
+    CHECK(icon_name::dressed(shrunk, "Sphaira", {}, false, {}) == shrunk);
+    // Shaded: the band under the name darkens, the top does not.
+    const std::vector<uint8_t> shaded = icon_name::dressed(shrunk, "Sphaira", fonts, true, {});
+    CHECK(colour_near(shaded, 128, 60, 20, 60, 200) && !colour_near(shaded, 6, 250, 20, 60, 200));
+    // Beside a badge: kept to its left (the badge's corner stays green, no ink there).
+    const std::vector<uint8_t> both = icon_name::dressed(shrunk, "RetroArch", fonts, false, badge);
+    CHECK(colour_near(both, 220, 220, 30, 200, 160) && light(both, 180, 256, 128, 256) == 0 && light(both, 0, 178, 196, 240) > 300);
+    // A long one: smaller, then cut; it never leaves its room.
+    const std::vector<uint8_t> longer = icon_name::dressed(shrunk, "Homebrew App Store Deluxe Edition", fonts, false, {});
+    CHECK(light(longer, 0, 12, 0, 256) == 0 && light(longer, 244, 256, 0, 256) == 0 && light(longer, 14, 242, 196, 240) > 300);
+
+    // How it fits: the first size it fits at, then cut at the smallest.
+    const auto wide = [](const std::string& text, float size) { return (float)text.size() * size / 2; };   // half an em a byte
+    icon_name::Fit fit = icon_name::fit("Sphaira", 228, wide);
+    CHECK(fit.size == 34 && fit.text == "Sphaira");
+    fit = icon_name::fit("Homebrew Menu!", 228, wide);   // 14 x 17 = 238: too wide at 34, 196 at 28
+    CHECK(fit.size == 28 && fit.text == "Homebrew Menu!");
+    fit = icon_name::fit("A very long name of a homebrew", 228, wide);   // 30 x 10 = 300 at 20: cut
+    CHECK(fit.size == 20 && fit.text == "A very long name of\xE2\x80\xA6");   // 19 + 3 bytes: 220; no space before the "…"
+    fit = icon_name::fit("\xC3\x89t\xC3\xA9 \xC3\xA9t\xC3\xA9 \xC3\xA9t\xC3\xA9 \xC3\xA9t\xC3\xA9", 110, wide);
+    CHECK(fit.text == "\xC3\x89t\xC3\xA9 \xC3\xA9\xE2\x80\xA6");   // whole characters: 8 + 3 bytes
+    CHECK(icon_name::fit("", 228, wide).text.empty() && icon_name::fit("Name", 0, wide).text.empty());
+    CHECK(icon_name::fit("Name", 12, wide).text.empty());   // not even a letter and "…"
     // As pixels, for the icon sheet: half covered where the badge is half
     // transparent; a bad size left as it is.
     std::vector<uint8_t> grey(8 * 8 * 4, 100), half(8 * 8 * 4, 0);
@@ -1055,6 +1133,10 @@ static void test_library()
     }
     int w = 0, h = 0, comp = 0;
     CHECK(stbi_info((std::string("resources/") + lib::BADGE).c_str(), &w, &h, &comp) && comp == 4);
+    // The two styles, the hill for anything but "frame" (a damaged setting).
+    CHECK(stbi_info((std::string("resources/") + lib::BADGE_FRAME).c_str(), &w, &h, &comp) && comp == 4 && w == 256);
+    CHECK(lib::badge_asset("frame") == std::string(lib::BADGE_FRAME) && lib::badge_asset("hill") == std::string(lib::BADGE) &&
+          lib::badge_asset("") == std::string(lib::BADGE) && lib::badge_asset("other") == std::string(lib::BADGE));
 
     // Named in forwarders.json: "lib:<id>", an id no longer there none.
     CHECK(lib::ref_of("files") == "lib:files" && lib::asset_of("files") == "img/forwarder/files.png");

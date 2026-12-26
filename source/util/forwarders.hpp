@@ -64,7 +64,7 @@ struct Made
     // Album/…jpg"), of the SD card's icons folder or of its covers from Atlas
     // (atlas_covers::ref_of), or from PlayGuard's library ("lib:<id>",
     // forwarder_library), else the .nro's own. Protected, with a badge over
-    // it (forwarder_icon::with_badge).
+    // it (icon_name::dressed).
     std::string icon;
     // The loader it was built with (forwarder_flow::loader_id: 16 hex
     // digits of its SHA-256); empty for one made before it was kept. One
@@ -79,6 +79,15 @@ struct Made
     // Where its square sits along the screenshot: 0 its left edge, 100 its
     // right one (forwarder_icon::from_screenshot).
     int         icon_x = ICON_X_MIDDLE;
+    // Its name written on its icon, under the picture, as PlayGuard's own
+    // icon carries its name (util/icon_name.hpp).
+    bool        label = false;
+    // The drawing its icon was built from, when that drawing is PlayGuard's
+    // (one of its library, or its own icon for its own forwarder): 16 hex
+    // digits of the picture's SHA-256 (forwarder_flow::art_id); empty for any
+    // other icon, or made before it was kept. Another drawing is offered to
+    // be made again (forwarders_logic::stale_art).
+    std::string art;
     // How the HOME menu starts it, as sphaira's forwarder options: a user
     // picked at launch (its play time then that user's in the Activity),
     // screenshots and videos allowed (core/forwarder_pack.h's FWD_*).

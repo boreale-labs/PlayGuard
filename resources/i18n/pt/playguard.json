@@ -628,8 +628,12 @@
         "unlocked": "Controlo parental desbloqueado temporariamente.",
         "unlock_err": "Não foi possível desbloquear",
         "banner_action": "Reativar",
-        "delete": "Eliminar todo o controlo parental…",
-        "delete_body": "Eliminar todo o controlo parental?\n\nIsto apaga o PIN, todas as restrições e o limite de tempo de jogo. Não pode ser anulado, mas antes é guardada uma cópia de segurança das definições (sem o PIN) no cartão SD: Cópias › Restaurar cópia de segurança.",
+        "delete": "Eliminar o controlo parental da consola…",
+        "delete_body": "Eliminar o controlo parental da consola?\n\nO PIN, as restrições e o limite de tempo de jogo são apagados: depois, qualquer pessoa pode jogar a tudo, a qualquer hora e sem código. Os jogos e os dados guardados ficam.\n\nNão pode ser anulado, mas antes as definições (sem o PIN) são guardadas no cartão SD: Cópias de segurança › Restaurar uma cópia.",
+        "delete_nothing": "Nada para eliminar",
+        "delete_unknown": "Estado ilegível",
+        "delete_nothing_why": "Não há nada para eliminar: esta consola não tem PIN, restrições nem limite de tempo de jogo.",
+        "delete_linked": "A aplicação da Nintendo continua associada: na próxima sincronização pode voltar a impor limites. Para o evitar, desassocie-a primeiro (Proteção › App Controlo Parental).",
         "delete_body2": "Última verificação: eliminar tudo agora?",
         "delete_confirm": "Eliminar",
         "delete_confirm2": "Eliminar definitivamente",
@@ -1191,12 +1195,29 @@
         "patches_title": "Este forwarder ainda não arrancaria",
         "patches_anyway": "Adicioná-lo na mesma (arranca assim que os patches estiverem no lugar)",
         "patches_mixed": "O sys-patch está ativo, mas também há ficheiros sigpatch ({}) no cartão SD: uma causa conhecida de forwarders que não puderam ser iniciados. Ponha-os de parte (Consola › Informações › Patches de jogos) e reinicie a consola.",
-        "refresh": "Refazer os forwarders com este carregador",
-        "refresh_confirm": "Refazer estes forwarders com esta versão? {}: depois de refeitos, abrem o seu homebrew com o carregador dela, os protegidos exibem o seu selo e todos mantêm o nome, o ícone e as regras de PIN.",
-        "refresh_title": "Forwarders feitos com um carregador anterior",
-        "refresh_detail": "{}: feitos por um PlayGuard anterior. Depois de refeitos, abrem o seu homebrew com o carregador desta compilação.",
+        "refresh": "Refazer os forwarders",
+        "refresh_title": "Forwarders a refazer",
+        "refresh_detail": "{}: feitos por um PlayGuard anterior, ou com um ícone ou emblema desenhados antes. Refeitos, ficam com os desta versão.",
         "title": "Homebrews protegidos",
-        "rules": "Regras"
+        "rules": "Regras",
+        "badge_cell": "Emblema dos ícones protegidos",
+        "badge_hill": "Colina",
+        "badge_frame": "Moldura",
+        "badge_set": "Emblema: {}",
+        "badge_set_stale": "Emblema: {}. {} forwarder(s) ainda têm o outro: refaça-os pelo sino.",
+        "action_label": "Nome no ícone",
+        "label_on": "O nome de {} está agora escrito no ícone",
+        "label_off": "O nome de {} já não está no ícone",
+        "refresh_title_n": "Forwarders a refazer: {}",
+        "refresh_art": "Desenho novo",
+        "refresh_art_badge": "Desenho e emblema novos",
+        "refresh_badge": "Emblema novo",
+        "refresh_badge_kept": "Emblema novo, a sua imagem mantém-se",
+        "refresh_kept": "A sua imagem mantém-se",
+        "refresh_same": "Mesmo ícone",
+        "refresh_lost": "A imagem escolhida já não pode ser lida: o ícone do .nro toma o lugar dela",
+        "refresh_more": "E também: {}",
+        "refresh_keeps": "Refeitos, mantêm o nome, o ID do programa e as regras de PIN."
     },
     "hbmenu": {
         "section": "Menu homebrew",
@@ -2340,7 +2361,8 @@
             "what": "Levanta todas as restrições e o limite de tempo de jogo até os voltar a ativar, ou até a consola reiniciar."
         },
         "delete_all": {
-            "what": "Apaga da consola o PIN, todas as restrições e o limite de tempo de jogo. As definições, sem o PIN, são primeiro guardadas no cartão SD."
+            "what": "Apaga o controlo parental desta consola: o PIN, as restrições e o limite de tempo de jogo. Não é o mesmo que desassociar a aplicação da Nintendo, que tem o seu próprio ecrã (App Controlo Parental).",
+            "limits": "Antes, as definições, sem o PIN, são guardadas no cartão SD. Sem PIN, o homebrew protegido abre livremente. A linha fica cinzenta quando não há nada para eliminar."
         },
         "phone_app": {
             "what": "A aplicação Controlo Parental da Nintendo está associada a esta consola. Na próxima sincronização, pode substituir as definições feitas no PlayGuard. Desassocie-a aqui, mesmo sem ligação."
@@ -2358,6 +2380,10 @@
         "backup_restore": {
             "what": "Repõe o nível de restrição, as definições personalizadas, o modo VR e os limites diários de uma cópia, depois de mostrar o que mudaria.",
             "limits": "O PIN não está na cópia: defina-o de novo em Proteção se foi removido."
+        },
+        "forwarder_badge": {
+            "what": "O que é desenhado sobre o ícone de um homebrew protegido por PIN, no menu HOME.",
+            "practice": "“Colina” põe o escudo numa colina no canto; “Moldura” traça uma moldura fina à volta do ícone. Os forwarders já feitos mantêm o deles até serem refeitos: o sino propõe isso."
         }
     },
     "sections": {

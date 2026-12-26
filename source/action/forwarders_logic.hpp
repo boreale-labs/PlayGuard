@@ -8,6 +8,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -52,6 +53,7 @@ struct Row
     bool        custom_icon = false;   // its icon from the album or the library (forwarders::Made::icon)
     std::string icon;                  // that screenshot, "sdmc:/Nintendo/Album/…", or "lib:<id>"
     int         icon_x = forwarders::ICON_X_MIDDLE;   // where its square sits (forwarders::Made::icon_x)
+    bool        label = false;         // its name written on its icon (forwarders::Made::label)
     // How the HOME menu starts it (forwarders::Made::ask_user, …).
     bool        ask_user = false, screenshots = true, video = true;
 };
@@ -117,13 +119,34 @@ bool stale_gate(bool pin, const std::string& made, const std::string& current, b
 // the one this build draws, `current` (empty: unknown here, none).
 bool stale_badge(bool pin, const std::string& made, const std::string& current);
 
+// What names the drawing of PlayGuard's a forwarder's icon is built from:
+// "lib:<id>" for one of its library (`icon`, forwarders::Made::icon),
+// ART_SELF for PlayGuard's own forwarder with its own icon; "" for any other
+// picture (the .nro's, a screenshot, a file of the icons folder, a cover),
+// which is not PlayGuard's to draw again.
+constexpr const char* ART_SELF = "self";
+std::string art_key(const std::string& icon, bool self);
+// Whether an icon built from the drawing `made` (forwarder_flow::art_id;
+// empty: made before it was kept) is out of date against the one this build
+// carries, `current` (empty: unknown here, none): the library drawn again.
+bool stale_art(const std::string& made, const std::string& current);
+
 // What this build would make a forwarder with (forwarder_flow's loader_id,
-// gate_nro and badge_id).
+// gate_nro, badge_id and art_id).
 struct Build
 {
     std::string loader, gate, badge;
     bool        pinned = false;   // `gate` is the build's own file
+    std::map<std::string, std::string> art;   // by art_key: the drawings the forwarders made use
 };
+// What making a forwarder again changes in it, for the screen that asks.
+struct Changes
+{
+    bool loader = false, gate = false, badge = false, art = false;
+    bool any() const { return loader || gate || badge || art; }
+    bool icon() const { return badge || art; }   // what the HOME menu shows
+};
+Changes changes(const forwarders::Made& m, bool self, const Build& now);
 // Of `rows`, those made here from `made` with something else than `now` and
 // still on the HOME menu: to make again.
 std::vector<Row> to_refresh(const std::vector<Row>& rows, const std::vector<forwarders::Made>& made, const Build& now);

@@ -628,8 +628,12 @@
         "unlocked": "Ouderlijk toezicht tijdelijk ontgrendeld.",
         "unlock_err": "Kan niet ontgrendelen",
         "banner_action": "Weer inschakelen",
-        "delete": "Ouderlijk toezicht wissen…",
-        "delete_body": "Ouderlijk toezicht volledig verwijderen?\n\nHiermee worden de pincode, alle beperkingen en de speeltijdlimiet gewist. Dit kan niet ongedaan worden gemaakt, maar eerst wordt een back-up van de instellingen (zonder de pincode) op de SD-kaart opgeslagen: Back-ups › Back-up terugzetten.",
+        "delete": "Ouderlijk toezicht van de console wissen…",
+        "delete_body": "Ouderlijk toezicht van de console wissen?\n\nDe pincode, de beperkingen en de speeltijdlimiet worden gewist: daarna kan iedereen alles spelen, op elk moment en zonder code. Games en opslagdata blijven.\n\nDit kan niet ongedaan worden gemaakt, maar de instellingen (zonder pincode) worden eerst op de SD-kaart bewaard: Back-ups › Back-up terugzetten.",
+        "delete_nothing": "Niets te wissen",
+        "delete_unknown": "Status onleesbaar",
+        "delete_nothing_why": "Er is niets te wissen: deze console heeft geen pincode, geen beperkingen en geen speeltijdlimiet.",
+        "delete_linked": "De Nintendo-app blijft gekoppeld: bij de volgende synchronisatie kan ze weer limieten instellen. Ontkoppel ze eerst om dat te voorkomen (Bescherming › App Ouderlijk toezicht).",
         "delete_body2": "Laatste controle: nu alles verwijderen?",
         "delete_confirm": "Verwijderen",
         "delete_confirm2": "Definitief verwijderen",
@@ -1191,12 +1195,29 @@
         "patches_title": "Deze forwarder zou nog niet starten",
         "patches_anyway": "Toch toevoegen (hij start zodra de patches er zijn)",
         "patches_mixed": "sys-patch is actief, maar er staan ook sigpatch-bestanden ({}) op de SD-kaart: een bekende oorzaak van forwarders die niet konden worden gestart. Zet ze opzij (Console › Informatie › Gamepatches) en start de console opnieuw op.",
-        "refresh": "De forwarders opnieuw maken met deze loader",
-        "refresh_confirm": "Deze forwarders opnieuw maken met deze versie? {}: opnieuw gemaakt starten ze hun homebrew met haar loader, dragen de beveiligde haar badge en behouden ze allemaal hun naam, pictogram en pincoderegels.",
-        "refresh_title": "Forwarders gemaakt met een oudere loader",
-        "refresh_detail": "{}: gemaakt door een oudere PlayGuard. Opnieuw gemaakt starten ze hun homebrew met de loader van deze build.",
+        "refresh": "Forwarders opnieuw maken",
+        "refresh_title": "Forwarders opnieuw te maken",
+        "refresh_detail": "{}: gemaakt door een oudere PlayGuard, of met een eerder getekend pictogram of badge. Opnieuw gemaakt krijgen ze die van deze versie.",
         "title": "Beveiligde homebrews",
-        "rules": "Regels"
+        "rules": "Regels",
+        "badge_cell": "Badge op beveiligde pictogrammen",
+        "badge_hill": "Heuvel",
+        "badge_frame": "Kader",
+        "badge_set": "Badge: {}",
+        "badge_set_stale": "Badge: {}. {} forwarder(s) dragen nog de andere: maak ze opnieuw via de bel.",
+        "action_label": "Naam op het pictogram",
+        "label_on": "De naam van {} staat nu op het pictogram",
+        "label_off": "De naam van {} staat niet meer op het pictogram",
+        "refresh_title_n": "Opnieuw te maken forwarders: {}",
+        "refresh_art": "Nieuwe tekening",
+        "refresh_art_badge": "Nieuwe tekening en badge",
+        "refresh_badge": "Nieuwe badge",
+        "refresh_badge_kept": "Nieuwe badge, je afbeelding blijft",
+        "refresh_kept": "Je afbeelding blijft",
+        "refresh_same": "Zelfde pictogram",
+        "refresh_lost": "De gekozen afbeelding is niet meer leesbaar: het pictogram van de .nro komt ervoor in de plaats",
+        "refresh_more": "En ook: {}",
+        "refresh_keeps": "Opnieuw gemaakt behouden ze hun naam, programma-ID en pincoderegels."
     },
     "hbmenu": {
         "section": "Homebrewmenu",
@@ -2340,7 +2361,8 @@
             "what": "Heft alle beperkingen en de speeltijdlimiet op tot je ze weer inschakelt, of tot de console opnieuw start."
         },
         "delete_all": {
-            "what": "Wist de pincode, alle beperkingen en de speeltijdlimiet van de console. De instellingen, zonder de pincode, worden eerst op de SD-kaart bewaard."
+            "what": "Wist het ouderlijk toezicht van deze console: de pincode, de beperkingen en de speeltijdlimiet. Dit is niet hetzelfde als de Nintendo-app ontkoppelen; daarvoor is er een eigen scherm (App Ouderlijk toezicht).",
+            "limits": "De instellingen, zonder pincode, worden eerst op de SD-kaart bewaard. Zonder pincode gaat beschermde homebrew vrij open. De regel is grijs als er niets te wissen is."
         },
         "phone_app": {
             "what": "Nintendo's app voor ouderlijk toezicht is aan deze console gekoppeld. Bij de volgende synchronisatie kan die de instellingen uit PlayGuard overschrijven. Ontkoppel hem hier, ook offline."
@@ -2358,6 +2380,10 @@
         "backup_restore": {
             "what": "Zet het beperkingsniveau, de aangepaste instellingen, de VR-modus en de daglimieten van een back-up terug, nadat is getoond wat er zou veranderen.",
             "limits": "De pincode staat niet in een back-up: stel die opnieuw in bij Bescherming als hij verwijderd is."
+        },
+        "forwarder_badge": {
+            "what": "Wat in het HOME-menu over het pictogram van een met pincode beveiligde homebrew wordt getekend.",
+            "practice": "‘Heuvel’ zet het schild op een heuvel in de hoek; ‘Kader’ trekt een dun kader om het pictogram. Bestaande forwarders houden de hunne tot ze opnieuw zijn gemaakt: de bel stelt het voor."
         }
     },
     "sections": {

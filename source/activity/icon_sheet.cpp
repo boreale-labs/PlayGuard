@@ -756,7 +756,9 @@ class Sheet : public aurore::Box
             files.push_back(c.file);
             if (!c.lib.empty()) library.push_back(c.lib);   // right after the original
         }
-        aurore::async([this, weak, shots, files, library, read_own = this->subject.own, read_now = this->subject.now]() {
+        // The badge in the style chosen, as the forwarder will carry it.
+        const std::string badge_png = forwarder_library::badge_asset(forwarder_flow::badge_style());
+        aurore::async([this, weak, shots, files, library, badge_png, read_own = this->subject.own, read_now = this->subject.now]() {
             Pixels own, shown;
             own.rgba = forwarder_icon::rgba_of(read_own(), own.w, own.h);
             if (read_now) shown.rgba = forwarder_icon::rgba_of(read_now(), shown.w, shown.h);
@@ -769,7 +771,7 @@ class Sheet : public aurore::Box
                 icons->push_back(std::move(p));
             }
             Pixels mark;
-            mark.rgba = forwarder_icon::rgba_of(asset_bytes(forwarder_library::BADGE), mark.w, mark.h);
+            mark.rgba = forwarder_icon::rgba_of(asset_bytes(badge_png), mark.w, mark.h);
             // The icons first, whatever caps:a and ns answer (or wait for) below:
             // a cell is never blank because the games are slow to name.
             aurore::sync([this, weak, own, shown, icons, mark]() {

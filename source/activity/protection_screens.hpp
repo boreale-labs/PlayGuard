@@ -15,6 +15,7 @@
 #include <memory>
 #include <string>
 
+#include "action/settings_rules.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "view/settings_rows.hpp"
 
@@ -36,7 +37,8 @@ class ProtectionScreen : public aurore::Activity
 
   private:
     Kind       kind;
-    PctlStatus st = {};   // Custom's settings, as last read
+    PctlStatus st = {};   // Custom's settings and Advanced's state, as last read
+    settings_rules::Erasable erasable = settings_rules::Erasable::UNKNOWN;
     std::unique_ptr<settings_rows::Rows> rows;
     std::shared_ptr<bool> pickers = std::make_shared<bool>(true);   // the homebrews' pickers stop with the screen
     ui::Alive alive = ui::make_alive();

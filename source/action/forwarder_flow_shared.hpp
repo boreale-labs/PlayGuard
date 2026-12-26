@@ -14,6 +14,7 @@
 #include "action/forwarders_logic.hpp"
 #include "util/forwarders.hpp"
 #include "util/gate_tally.hpp"
+#include "util/icon_name.hpp"
 #include "util/nro.hpp"
 
 namespace forwarder_flow::detail
@@ -51,6 +52,22 @@ Gate gate_nro();
 // The gate files PlayGuard wrote that no forwarder starts any more: gone
 // (`current`: the path gate_nro() gave, so it is not worked out again).
 void tidy_gates(const std::string& current);
+
+// The fonts a name is written on an icon with (util/icon_name.hpp): Sora,
+// then the console's own for the other scripts (the app's text font on the
+// desktop). Read once.
+const icon_name::Fonts& icon_fonts();
+// The icon `m` is made with now, from `own` (its .nro's, as assets_of read
+// it): its picture when it has one (PlayGuard's library, a screenshot, a
+// file), its name on it when asked (Made::label), the badge in the style
+// chosen over it when protected. `lost`: it names a picture that is no
+// longer there or cannot be read, and gets `own` instead.
+struct Icon
+{
+    std::vector<uint8_t> jpeg;
+    bool                 lost = false;
+};
+Icon icon_of(const forwarders::Made& m, const std::vector<uint8_t>& own);
 
 // Builds and installs `m` from its .nro; says how it went (`done_text`, the
 // change history's `kind`, nullptr for none), only when it fails with `quiet`. Protected with

@@ -61,6 +61,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `week_start` | integer | the first day of the week, `0` Sunday to `6` Saturday: the days of the play timer, the hours of the week and the bedtime runs follow it. Absent until chosen, it is the language's (CLDR): Sunday for English, Canadian French, Japanese, Korean, Portuguese, Chinese; Monday for German, Spanish, French, Italian, Dutch, Russian. A value that is not a day reads as absent. | absent | Preferences › Language and calendar (*The week starts on*) |
 | `advanced` | boolean | shows the play timer's debug-class actions | `false` | Play timer › Advanced |
 | `auto_relock` | boolean | turns parental controls back on right after a change that needed the temporary unlock | `true` | Protection |
+| `forwarder_badge` | string | the badge drawn over the icon of a homebrew protected with the PIN: `"hill"` (the shield on a hill in the corner) or `"frame"` (a thin frame around the icon); another value reads as `"hill"`; forwarders already made keep theirs until made again | `"hill"` | Protection › Protected homebrew › Rules (*Badge on protected icons*) |
 | `pin_ask_again` | boolean | the PIN, once entered, holds 5 minutes instead of until PlayGuard closes: *Before a change* asks again after them, *To open PlayGuard* locks again after 5 minutes or more out of focus | `true` | Protection (*Ask for the PIN again after 5 minutes*) |
 | `pin_pauses` | boolean | once the PIN is entered, parental controls are paused (unlocked temporarily) while PlayGuard is open and in focus, so the time spent in it does not take from the child's; they come back on as it is left. Off, entering the PIN changes nothing on the console | `true` | Protection (*Pause parental controls while I'm in PlayGuard*) |
 | `onboarding_at_start` | boolean | *First steps* opens by itself at start-up while no PIN is set | `true` | First steps (*Show at start-up*) |
@@ -277,6 +278,7 @@ line; the order does not matter when it reads them:
   "hidden_tabs": [],
   "advanced": false,
   "auto_relock": true,
+  "forwarder_badge": "hill",
   "pin_ask_again": true,
   "pin_pauses": true,
   "onboarding_at_start": true,
