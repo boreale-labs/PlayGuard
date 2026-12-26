@@ -137,6 +137,14 @@ struct BonusRecord
 // is not over (or nothing planned), Later when the state cannot be read,
 // Forget when the limit changed since, Offer to put `base` back.
 Restore bonus_action(const BonusRecord& rec, const std::string& today, const PtState& pt, bool read_only);
+// The week `days` without that raise.
+void without_bonus(uint16_t days[7], const BonusRecord& rec);
+// The parent gives the weekdays of `set` (bit 0 = Sunday) the limits `days`:
+// true when that is, on `weekday`, the very `value` a record had written for one
+// day. The next day could not tell them apart and would take back the limit
+// given, so the record goes. Any other limit makes it Forget by itself, and an
+// undo still finds it.
+bool same_as_given(int weekday, uint16_t value, const uint16_t days[7], uint8_t set);
 // The days a bonus can be planned for: tomorrow and the five after (the
 // same weekday a week on would be today's), as dates and weekdays.
 struct PlanDay

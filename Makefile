@@ -296,6 +296,12 @@ sys_notes_SRC   := $(KIT)/util/date.cpp $(C)/util/safe_text.cpp $(C)/util/markdo
 sys_notes_FLAGS := $(TEST_CXXFLAGS) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 sys_notes_CSRC  := $(CALENDAR_C) $(PG)/core/console_info_pure.c library/boreale-link/source/bl_latest.c library/boreale-link/source/bl_kv.c
 sys_notes_CFLAGS := $(CALENDAR_CFLAGS) -Ilibrary/boreale-link/source
+limits_flow_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp source/util/rules_file.cpp source/util/rules_store.cpp source/util/week_start.cpp \
+                     $(addprefix source/action/,pt_logic.cpp week_budget_logic.cpp week_budget_flow.cpp pt_flow_extra.cpp pt_flow_restore.cpp) tests/limits_flow/test.cpp
+limits_flow_FLAGS := -Itests/limits_flow/stub $(TEST_CXXFLAGS)
+limits_flow_CSRC  := $(CALENDAR_C) $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/stubs/sysinfo_stub.c \
+                     $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c
+limits_flow_CFLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/pctl_session -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -I$(PG) -I$(PG)/sync -Ilibrary/boreale-link/source
 rules_store_SRC   := $(KIT)/util/paths.cpp source/util/rules_file.cpp source/util/rules_store.cpp tests/rules_store/test.cpp
 rules_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 rules_store_CSRC  := $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c

@@ -98,7 +98,7 @@ static void test_undo_days()
     CHECK(by("per_day") == 0x09);
     CHECK(by("uniform") == 0x09 && by("profile") == 0x09 && by("backup") == 0x09 && by("undo") == 0x09);
     // Written over the week for a time, or by the weekly limit: the console's alone.
-    CHECK(by("extra") == 0 && by("restore_bonus") == 0 && by("console_lock") == 0 && by("week_budget") == 0 && by("") == 0);
+    CHECK(by("bonus") != 0 && by("extra") == 0 && by("restore_bonus") == 0 && by("console_lock") == 0 && by("week_budget") == 0 && by("") == 0);
     CHECK(history_logic::undo_days(entry("level", { 1 }, { 3 })) == 0);
 }
 

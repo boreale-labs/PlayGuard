@@ -40,7 +40,9 @@ bool valid_period(const std::string& from, const std::string& to);
 // The limits to put back at the end of the period, when its profile is about
 // to be applied: `saved` (config schedule_prev) when the console already holds
 // the profile's limits (`profile`) and a first attempt had kept its own before
-// writing them (the apply went through, the record of it did not); else `live`.
-std::vector<int> prev_to_keep(const std::vector<int>& saved, const uint16_t live[7], const std::array<uint16_t, 7>& profile);
+// writing them (the apply went through, the record of it did not); else
+// `lasting`: `live` without what was given for one day only.
+std::vector<int> prev_to_keep(const std::vector<int>& saved, const uint16_t live[7], const std::array<uint16_t, 7>& lasting,
+                              const std::array<uint16_t, 7>& profile);
 
 }   // namespace schedule_logic

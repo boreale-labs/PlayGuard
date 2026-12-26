@@ -10,6 +10,7 @@
 #include "action/pin_lock.hpp"
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
+#include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
@@ -84,11 +85,10 @@ static bool s_restore_retry = false;
 // temporary unlock comes first, and the console is locked again right after.
 // `pt` was just read (restore_action said Offer). `asked`: from Today
 // or the bell, where a failure is said; at start-up it is only logged, and the
-// bell keeps its entry. `clear` drops the record once put back, `source` names
-// the change in the history (a planned bonus is put back the same way).
+// bell keeps its entry. `bonus`: a planned bonus, put back the same way, in
+// the week the rules hold the console to as well (plan_bonus).
 static void put_back_by_itself(const pt_logic::ExtraRecord& rec, const PtState& pt, bool asked,
-                               std::function<void()> refresh, std::function<void()> clear = clear_extra_record,
-                               const char* source = "restore_extra")
+                               std::function<void()> refresh, bool bonus = false)
 {
     if (!pt_logic::state_known(pt)) {
         s_restore_retry = true;
@@ -110,8 +110,9 @@ static void put_back_by_itself(const pt_logic::ExtraRecord& rec, const PtState& 
                       opened);
         return;
     }
-    const Result rc = write_days(days, source);
-    if (R_SUCCEEDED(rc)) clear();
+    const Result rc = bonus ? week_budget_flow::write_for_now(days, (uint8_t)(1u << wd), "restore_bonus")
+                            : write_days(days, "restore_extra");
+    if (R_SUCCEEDED(rc)) bonus ? clear_bonus_record() : clear_extra_record();
     const Result relock = own_relock(unlocked);
     const std::string done =
         aurore::getStr("playguard/dashboard/extra_restored", ui::day_name_in_text(wd), ui::fmt_limit(rec.base));
@@ -137,7 +138,8 @@ static void offer_bonus_restore(std::function<void()> refresh, bool asked)
     s_restore_retry = false;
     PtState pt;
     pctl_play_timer_query(&pt);
-    switch (pt_logic::bonus_action(bonus, ui::today_date(), pt, app::read_only())) {
+    // Compared with the week as set: a rule may hold that day lower.
+    switch (pt_logic::bonus_action(bonus, ui::today_date(), week_budget_flow::as_set(pt), app::read_only())) {
         case pt_logic::Restore::None:   return;
         case pt_logic::Restore::Later:  s_restore_retry = pt.fw_supported; return;
         case pt_logic::Restore::Forget: clear_bonus_record(); return;   // changed since
@@ -150,7 +152,7 @@ static void offer_bonus_restore(std::function<void()> refresh, bool asked)
     rec.value   = bonus.value;
     // On its weekday again (a week on) and below the time played: the next day.
     if (pt_logic::restore_way(rec, pt, ui::today_weekday(), false) == pt_logic::RestoreWay::Wait) return;
-    put_back_by_itself(rec, pt, asked, refresh, clear_bonus_record, "restore_bonus");
+    put_back_by_itself(rec, pt, asked, refresh, true);
 }
 
 void offer_extra_time_restore(std::function<void()> refresh, bool asked)

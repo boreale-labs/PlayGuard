@@ -44,8 +44,9 @@ std::vector<int> changed_days(const history::Entry& e);
 
 // The days the undo of a "limits" entry gives back to the week the parent set
 // (bit 0 = Sunday): the ones it changed, when the parent gave them. 0 for what
-// was written over that week for a time (extra time, a bonus, the lock, the
-// weekly limit itself), which only the console held.
+// was written over that week for a time (extra time, the lock, the weekly
+// limit itself), which only the console held. A planned bonus is in that week
+// until its day is over.
 uint8_t undo_days(const history::Entry& e);
 
 // What an entry is about, for the History screen's filter.

@@ -154,6 +154,16 @@ Restore bonus_action(const BonusRecord& rec, const std::string& today, const PtS
     return Restore::Offer;
 }
 
+void without_bonus(uint16_t days[7], const BonusRecord& rec)
+{
+    if (rec.weekday >= 0 && rec.weekday <= 6 && days[rec.weekday] == rec.value) days[rec.weekday] = rec.base;
+}
+
+bool same_as_given(int weekday, uint16_t value, const uint16_t days[7], uint8_t set)
+{
+    return weekday >= 0 && weekday <= 6 && (set & (1u << weekday)) && days[weekday] == value;
+}
+
 std::vector<PlanDay> bonus_days(const std::string& today, int today_weekday)
 {
     std::vector<PlanDay> out;

@@ -95,16 +95,11 @@ Now read_now()
     n.known = play_data::latest("");
     PtState pt;
     pctl_play_timer_query(&pt);
-    if (pt.valid)
-        for (int d = 0; d < 7; d++) n.week.push_back(pt.day_min[d] == PT_DAY_NOLIMIT ? 1440 : pt.day_min[d]);
-    backup::Snapshot s = backup_flow::capture();
-    // Under a weekly limit the console holds what is left of it: the week the
-    // parent set is the one to keep.
-    if (s.days && week_budget_flow::active()) {
-        const week_budget_flow::Status st = week_budget_flow::status(pt);
-        for (int d = 0; d < 7; d++) (*s.days)[(size_t)d] = st.nominal[d] >= 1440 ? PT_DAY_NOLIMIT : st.nominal[d];
-        klog::debug("backup", "full backup: the week kept is the one set, not the one left by the weekly limit");
+    if (pt.valid) {   // what rules turned on by a restore start from
+        const auto week = week_budget_flow::parent_week(pt);
+        n.week.assign(week.begin(), week.end());
     }
+    const backup::Snapshot s = backup_flow::capture();
     if (!s.empty()) n.controls = backup::to_json(s);
     config::Snapshot files;
     if (config::snapshot(files)) n.shared = files.shared;

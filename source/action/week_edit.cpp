@@ -82,12 +82,12 @@ void WeekEdit::read(const PtState& now)
     }
     bool edited[7];
     for (int d = 0; d < 7; d++) edited[d] = this->days[d] != this->base[d];
-    // While a weekly budget applies the console holds the week it lowered:
-    // the editor shows and saves the week the parent set (rules.json's).
+    // While a weekly budget applies the console holds the week it lowered (a
+    // pause, one day): the editor shows and saves the week the parent set.
+    const PtState set = week_budget_flow::as_set(this->pt);
     const week_budget_flow::Status budget = week_budget_flow::status(this->pt);
     this->budget_on = budget.rules_on && budget.budget_min > 0;
-    for (int d = 0; d < 7; d++)
-        this->base[d] = this->budget_on ? (budget.nominal[d] >= 1440 ? PT_DAY_NOLIMIT : budget.nominal[d]) : this->pt.day_min[d];
+    std::copy_n(set.day_min, 7, this->base);
     klog::verbose("tab", "week: read [{}] (budget {} min, rules on {}, unsaved changes kept {})", week_words::minutes(this->base),
                   (int)budget.budget_min, budget.rules_on, kept);
     for (int d = 0; d < 7; d++)
