@@ -628,7 +628,7 @@ void GameCheckActivity::show()
         if (this->cache.checked_at > 0) time_local_now(&now, nullptr);
         const std::string age = game_check_text::age_text(this->cache.checked_at, (int64_t)now, w);
         const std::string truncated = this->cache.truncated ? aurore::getStr("playguard/games/truncated", (int)count) : "";
-        const std::vector<std::string> notes = { truncated };
+        const std::vector<std::string> notes = { truncated, game_check_text::card_note(this->cache.games, hos, w) };
         if (clear) {
             this->all_clear.title->setText(found);
             this->all_clear.text->setText(game_check_text::result_line(age, true, "", notes));

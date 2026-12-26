@@ -768,6 +768,8 @@
         "note_clear": "Die Spiele, die das HOME-Menü nicht starten oder anzeigen kann, warum, und was zu tun ist.",
         "none": "Alle {} installierten Spiele scheinen in Ordnung.",
         "none_one": "Das installierte Spiel scheint in Ordnung.",
+        "card_absent_one": "Spiel auf Spielkarte: Legen Sie die Karte ein, um {} zu spielen. Steckt sie schon in der Konsole, nehmen Sie sie heraus und setzen Sie sie wieder ein.",
+        "card_absent": "Spiele auf Spielkarte: {}. Legen Sie die Karte eines Spiels ein, um es zu spielen.",
         "err_list": "Die installierten Spiele konnten nicht aufgelistet werden",
         "truncated": "Nur die ersten {} Spiele wurden geprüft.",
         "many": "Mehrere Spiele auf einmal: Prüfen Sie die SD-Karte an einem Computer auf Fehler und ob die Konsole vom selben Speicher ({} gerade) gestartet ist wie bei der Installation dieser Spiele. Ein von sysMMC installiertes Spiel funktioniert nicht unter emuMMC und umgekehrt.",
@@ -781,6 +783,10 @@
         "removed": "{} entfernt",
         "remove_err": "Das Spiel konnte nicht entfernt werden",
         "issues": {
+            "card": {
+                "fix": "Prüfen Sie, ob die Karte des Spiels eingelegt ist und gelesen wird (herausnehmen und wieder einsetzen), und installieren Sie dann das neueste Update. Nichts zu entfernen: Das Spiel ist auf seiner Karte.",
+                "fix_update": "Entfernen Sie das Update (Aktionen) und installieren Sie es erneut. Das Spiel selbst ist auf seiner Karte: Sonst ist nichts zu entfernen."
+            },
             "archived": {
                 "short": "Nichts installiert (gestrichelt)",
                 "cause": "Die Konsole listet das Spiel, aber nichts davon ist mehr installiert: Es wurde archiviert, oder seine Dateien wurden außerhalb der Konsole gelöscht.",
@@ -904,7 +910,7 @@
             "fix": "PlayGuard kann sie reparieren: A auf einem Spiel, dann die erste Schaltfläche.",
             "verify": "Die Konsole misstraut ihren Daten. Die Prüfung liest jede Datei und zeigt, ob das Spiel neu installiert werden muss; PlayGuard merkt sich das Ergebnis.",
             "reinstall": "Ihre Dateien fehlen oder sind unbrauchbar. Liste speichern, hier entfernen (ein Installer hält sie bis dahin für installiert) und dann über ihren Namen neu installieren.",
-            "system": "Die Spiele sind in Ordnung: Das Problem liegt an der Firmware der Konsole oder an der SD-Karte. Firmware aktualisieren oder vom Speicher starten, auf dem sie installiert wurden."
+            "system": "Die Spiele können in Ordnung sein: Ursache ist die Firmware der Konsole, die SD-Karte oder die Spielkarte. Firmware aktualisieren, vom Speicher starten, auf dem sie installiert wurden, oder die Karte prüfen."
         },
         "save_list": "Liste dieser Spiele speichern",
         "send_list": "Liste online senden",

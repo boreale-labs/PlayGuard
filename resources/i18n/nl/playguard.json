@@ -768,6 +768,8 @@
         "note_clear": "De games die het HOME-menu niet kan starten of tonen, waarom, en wat je kunt doen.",
         "none": "Alle {} geïnstalleerde games lijken in orde.",
         "none_one": "De geïnstalleerde game lijkt in orde.",
+        "card_absent_one": "Game op gamekaart: plaats de kaart om {} te spelen. Zit hij al in de console, haal hem er dan uit en plaats hem terug.",
+        "card_absent": "Games op gamekaart: {}. Plaats de kaart van een game om die te spelen.",
         "err_list": "De geïnstalleerde games konden niet worden opgesomd",
         "truncated": "Alleen de eerste {} games zijn gecontroleerd.",
         "many": "Meerdere games tegelijk: controleer de SD-kaart op een computer, en of de console is opgestart vanaf hetzelfde geheugen ({} nu) als toen deze games werden geïnstalleerd. Een game die vanaf sysMMC is geïnstalleerd werkt niet vanaf emuMMC, en andersom.",
@@ -781,6 +783,10 @@
         "removed": "{} verwijderd",
         "remove_err": "De game kon niet worden verwijderd",
         "issues": {
+            "card": {
+                "fix": "Controleer of de kaart van de game erin zit en wordt gelezen (eruit halen en terugplaatsen) en installeer daarna de nieuwste update. Niets te verwijderen: de game staat op zijn kaart.",
+                "fix_update": "Verwijder de update (Acties) en installeer die opnieuw. De game zelf staat op zijn kaart: verder valt er niets te verwijderen."
+            },
             "archived": {
                 "short": "Niets geïnstalleerd (gestippeld)",
                 "cause": "De console toont de game, maar er is niets meer van geïnstalleerd: hij is gearchiveerd, of de bestanden zijn buiten de console gewist.",
@@ -904,7 +910,7 @@
             "fix": "PlayGuard kan ze repareren: A op een game, dan de eerste knop.",
             "verify": "De console vertrouwt hun gegevens niet. De controle leest elk bestand en zegt of het spel opnieuw moet worden geïnstalleerd; PlayGuard onthoudt het resultaat.",
             "reinstall": "Hun bestanden ontbreken of zijn onbruikbaar. Sla hun lijst op, verwijder ze hier (tot dan ziet een installer ze als geïnstalleerd) en installeer ze opnieuw door op hun naam te zoeken.",
-            "system": "De games zijn in orde: de firmware van de console of de SD-kaart is het probleem. Werk de firmware bij, of start op de opslag waarop ze zijn geïnstalleerd."
+            "system": "De games kunnen in orde zijn: de oorzaak is de firmware van de console, de SD-kaart of de gamekaart. Werk de firmware bij, start op de opslag waarop ze zijn geïnstalleerd, of controleer de kaart."
         },
         "save_list": "Lijst van deze games opslaan",
         "send_list": "Lijst online versturen",

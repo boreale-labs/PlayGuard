@@ -768,6 +768,8 @@
         "note_clear": "The games the HOME menu cannot start or draw, why, and what to do.",
         "none": "All {} installed games look fine.",
         "none_one": "The installed game looks fine.",
+        "card_absent_one": "Game card game: insert the card to play {}. If it is already in the console, take it out and put it back.",
+        "card_absent": "Game card games: {}. Insert a game's card to play it.",
         "err_list": "The installed games could not be listed",
         "truncated": "Only the first {} games were checked.",
         "many": "Several games at once: check the SD card for errors on a computer, and that the console started on the same storage ({} now) as when these games were installed. A game installed from sysMMC does not work from emuMMC, and the other way round.",
@@ -781,6 +783,10 @@
         "removed": "{} removed",
         "remove_err": "Could not remove the game",
         "issues": {
+            "card": {
+                "fix": "Check that the game's card is in and read (take it out and put it back), then install the game's latest update. Nothing to remove: the game is on its card.",
+                "fix_update": "Remove the update (Actions), then install it again. The game itself is on its card: nothing else to remove."
+            },
             "archived": {
                 "short": "Nothing installed (dotted frame)",
                 "cause": "The console lists the game, but nothing of it is installed any more: it was archived, or its files were deleted outside the console.",
@@ -904,7 +910,7 @@
             "fix": "PlayGuard can repair these: A on a game, then its first button.",
             "verify": "The console suspects their data. Checking it reads every file and says whether to install the game again; PlayGuard remembers the result.",
             "reinstall": "Their files are gone or unusable. Save their list, remove them here (an installer counts them as installed until then), then install them again by searching for their name.",
-            "system": "The games are fine: the console's firmware or SD card is the problem. Update the firmware, or start on the storage they were installed on."
+            "system": "The games may be fine: the cause is the console's firmware, the SD card or the game card. Update the firmware, start from the memory they were installed on, or check the card."
         },
         "save_list": "Save the list of these games",
         "send_list": "Send the list online",

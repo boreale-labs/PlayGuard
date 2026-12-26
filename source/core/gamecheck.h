@@ -32,9 +32,14 @@ extern "C" {
 #define GC_STORAGE_GAMECARD 2
 #define GC_STORAGE_NAND     4
 #define GC_STORAGE_SD       5
+// What ns says of a game card game whose card it does not see: its content
+// is listed on no storage, its entry's last event is this one.
+#define GC_RECORD_CARD_MISSING 5
 
 // NsApplicationView flags qlaunch acts on (switchbrew, libnx-ext).
 #define GC_VIEW_HAS_MAIN_CONTENTS (1u << 1)
+#define GC_VIEW_IS_GAMECARD       (1u << 6)
+#define GC_VIEW_CARD_INSERTED     (1u << 7)   // only with IS_GAMECARD: this game's card is in the slot and read
 #define GC_VIEW_CAN_LAUNCH        (1u << 8)
 #define GC_VIEW_NEEDS_VERIFY      (1u << 13)
 
@@ -129,6 +134,13 @@ typedef enum {
     GC_ISSUE_COUNT
 } GameIssue;
 
+// A game that runs from its card: the game itself is installed neither in
+// the console's memory nor on the SD card (an update or add-ons may be).
+bool gamecheck_card_game(const GameFacts *g);
+// … and the console does not see that card (not inserted, or not read):
+// nothing of what needs the card is judged, and the game is never removed.
+bool gamecheck_card_absent(const GameFacts *g);
+
 // `current_hos`: the console's MAKEHOSVERSION.
 GameIssue gamecheck_classify(const GameFacts *g, u32 current_hos);
 
@@ -137,7 +149,7 @@ GameIssue gamecheck_classify(const GameFacts *g, u32 current_hos);
 u32 gamecheck_installed_version(const GameFacts *g);
 
 // What PlayGuard offers for a game with `issue` (GA_* bits).
-#define GA_REMOVE        (1u << 0)   // the whole game: not for one that is fine or whose SD card cannot be read
+#define GA_REMOVE        (1u << 0)   // the whole game: not for one that is fine, on a game card, or whose SD card cannot be read
 #define GA_REMOVE_UPDATE (1u << 1)   // only its update (not on a game card)
 #define GA_REMOVE_ADDON  (1u << 2)   // one of its add-ons (not on a game card)
 #define GA_RESET_LAUNCH  (1u << 3)   // the launch version back to the installed one
