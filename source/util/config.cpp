@@ -410,6 +410,7 @@ static void load_shared()
     read_int(j, "activity_period", c.activity_period);
     read_int(j, "week_start", c.week_start);
     read_bool(j, "games_grid", c.games_grid);
+    read_string(j, "games_order", c.games_order);
     read_bool(j, "check_grid", c.check_grid);
     read_string(j, "activity_account", c.activity_account);
     read_string(j, "activity_account_last", c.activity_account_last);
@@ -587,6 +588,7 @@ bool snapshot(Snapshot& snap)
     if (s_config.week_start >= 0) j["week_start"] = s_config.week_start;
     else j.erase("week_start");   // the file is the base of a save: a value no longer chosen must go
     j["games_grid"]      = s_config.games_grid;
+    j["games_order"]     = s_config.games_order;
     j["check_grid"]      = s_config.check_grid;
     // The covers from Atlas in place of the icons, a setting of the development
     // builds before 1.5.0. To go after April 2027.

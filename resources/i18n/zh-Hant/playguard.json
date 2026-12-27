@@ -482,7 +482,20 @@
         "views": {
             "0": "清單",
             "1": "圖示"
-        }
+        },
+        "show": "顯示",
+        "all": "全部",
+        "order": "排序",
+        "orders": {
+            "played": "玩得最多",
+            "recent": "最近玩過",
+            "name": "按名稱"
+        },
+        "reset": "預設",
+        "default_order": "「所有遊戲」的排序",
+        "next_filter": "下一個篩選",
+        "next_sort": "下一個排序",
+        "none_shown": "此期間沒有這一類內容。"
     },
     "restrictions": {
         "title": "年齡限制",

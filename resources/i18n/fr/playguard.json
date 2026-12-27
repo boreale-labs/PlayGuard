@@ -482,7 +482,20 @@
         "views": {
             "0": "Liste",
             "1": "Jaquettes"
-        }
+        },
+        "show": "Afficher",
+        "all": "Tous",
+        "order": "Ordre",
+        "orders": {
+            "played": "Les plus joués",
+            "recent": "Joués récemment",
+            "name": "Par nom"
+        },
+        "reset": "Par défaut",
+        "default_order": "Ordre de Tous les jeux",
+        "next_filter": "Filtre suivant",
+        "next_sort": "Tri suivant",
+        "none_shown": "Aucun titre de ce type sur cette période."
     },
     "restrictions": {
         "title": "Restrictions d'âge",

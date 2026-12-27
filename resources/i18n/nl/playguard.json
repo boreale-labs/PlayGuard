@@ -482,7 +482,20 @@
         "views": {
             "0": "Lijst",
             "1": "Covers"
-        }
+        },
+        "show": "Tonen",
+        "all": "Alle",
+        "order": "Volgorde",
+        "orders": {
+            "played": "Meest gespeeld",
+            "recent": "Onlangs gespeeld",
+            "name": "Op naam"
+        },
+        "reset": "Standaard",
+        "default_order": "Volgorde van Alle games",
+        "next_filter": "Volgend filter",
+        "next_sort": "Volgende volgorde",
+        "none_shown": "Niets van dit type in deze periode."
     },
     "restrictions": {
         "title": "Leeftijdsbeperkingen",

@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "action/games_logic.hpp"
 #include "tab/preferences_tab.hpp"
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
@@ -39,6 +40,11 @@ int start_index()
 
 std::string start_name() { return tab_name(config::START_TABS[start_index()]); }
 std::string week_start_name() { return ui::day_name(ui::week_first()); }
+std::string games_order_name()
+{
+    const auto order = games_logic::order_of_word(config::get().games_order);
+    return aurore::getStr(std::format("playguard/library/orders/{}", games_logic::ORDER_WORDS[static_cast<int>(order)]));
+}
 
 // The two switches of the intro and the shared look live in PlayGuard's config.
 prefs_rows::Hooks prefs_hooks()
@@ -105,7 +111,19 @@ Lines start_lines()
         });
     });
     tab.applies = []() { return !config::get().start_child; };
-    return { child, tab };
+    // The order Activity › All games opens in.
+    Line order = settings_lines::value("pf_games_order", "activity", "playguard/library/default_order"_i18n, games_order_name, [](std::function<void()> after) {
+        std::vector<std::string> labels;
+        for (const char* word : games_logic::ORDER_WORDS) labels.push_back(aurore::getStr(std::format("playguard/library/orders/{}", word)));
+        const int now = static_cast<int>(games_logic::order_of_word(config::get().games_order));
+        ui::pick("playguard/library/default_order"_i18n, labels, now, [after = std::move(after)](int i) {
+            klog::info("tab", "prefs: games order '{}' -> '{}'", config::get().games_order, games_logic::ORDER_WORDS[i]);
+            config::get().games_order = games_logic::ORDER_WORDS[i];
+            ui::save_config();
+            after();
+        });
+    });
+    return { child, tab, order };
 }
 
 // A notification kind of the bell (action/notices): its switch, saved at once.

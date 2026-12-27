@@ -482,7 +482,20 @@
         "views": {
             "0": "リスト",
             "1": "アイコン"
-        }
+        },
+        "show": "表示",
+        "all": "すべて",
+        "order": "並び順",
+        "orders": {
+            "played": "よく遊ぶ順",
+            "recent": "最近遊んだ順",
+            "name": "名前順"
+        },
+        "reset": "初期設定に戻す",
+        "default_order": "「すべてのゲーム」の並び順",
+        "next_filter": "次のフィルター",
+        "next_sort": "次の並び順",
+        "none_shown": "この期間にこの種類はありません。"
     },
     "restrictions": {
         "title": "年齢による制限",

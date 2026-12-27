@@ -50,6 +50,7 @@ struct Config : kit_settings::Settings
     int  week_start      = -1;
     int  activity_period = 1;          // Activity's period: 0 today, 1 last 7 days, 2 all time, 3 last 30 days
     bool games_grid      = true;       // Activity › All games as covers (false: a list)
+    std::string games_order = "played";   // the order All games opens in: "played", "recent" or "name" (games_logic)
     bool check_grid      = true;       // Console › Check the installed games as covers (false: a list)
     // Activity's account when PlayGuard starts: "last" (the one shown last,
     // activity_account_last), "" every account, or one account's uid as 32

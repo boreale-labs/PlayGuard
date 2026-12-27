@@ -410,6 +410,7 @@ DYNAMIC_KEYS = {
     "activity/none/": numbers(6),        # activity_tab.cpp: one per period (activity_summary::PERIODS)
     "activity/periods/": numbers(6),     # activity_tab.cpp: activity_summary::PERIODS
     "library/views/": numbers(2),        # games_activity.cpp: list, covers
+    "library/orders/": ["played", "recent", "name"],   # games_logic::ORDER_WORDS
     "days_short/": numbers(7),
     "restrictions/levels/": numbers(5),  # format_text.cpp, level_name: up to 4
     "history/filters/": numbers(enum_count("source/action/history_logic.hpp", "Filter")),
