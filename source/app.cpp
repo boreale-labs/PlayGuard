@@ -7,6 +7,7 @@
 #include <aurore/cadran/ui/live_prefs.hpp>
 #include <aurore/cadran/util/text.hpp>
 
+#include "action/nintendo_dns.hpp"
 #include "action/log_prefs_flow.hpp"
 #include "bl_notices.h"
 #include "core/platform.h"
@@ -51,6 +52,7 @@ bool init()
     if (switch2()) {
         klog::warn("app", "Switch 2: read-only (writing only from developer mode, after a confirmation)");
         set_read_only(true);
+        nintendo_dns::set_applies(false);   // Atmosphère's, not there
     }
     Result rc     = pctl_ops_init();
     s_init_result = (uint32_t)rc;

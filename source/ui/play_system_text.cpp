@@ -1,6 +1,7 @@
 // ui — compatibility, serial and game-patch lines as text (PlayGuard only: the
 // kit's ui/system_text.cpp has the firmware and storage ones).
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "app.hpp"
 #include "core/fw_policy.h"
 #include "ui/play_ui.hpp"
 
@@ -73,6 +74,10 @@ const RealSerial& real_serial(const SysInfo& info)
     static RealSerial r;
     if (read) return r;
     read = true;
+    if (app::switch2()) {   // no blanking to explain there
+        if (info.serial_valid && info.serial[0]) r.serial = info.serial;
+        return r;
+    }
     if (!(info.blank_valid && info.blank)) {
         // Not blanked: the system gives the real one.
         if (info.serial_valid && info.serial[0]) {

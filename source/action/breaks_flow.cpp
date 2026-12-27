@@ -1,6 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/breaks_flow.hpp"
 
+#include <utility>
 #include <aurore.hpp>
 
 #include <algorithm>
@@ -32,7 +33,10 @@ break_logic::Settings settings_of(const rules_file::Rules& r)
 std::string read_rules()
 {
     std::string text;
-    paths::read_file(rules_path(), text);
+    // A file that is there and empty is a broken one: said once a run.
+    static bool told = false;
+    if (paths::read_file(rules_path(), text) && text.empty() && !std::exchange(told, true))
+        klog::warn("rules", "rules.json is empty (0 bytes), read as no file");
     return text;
 }
 }   // namespace

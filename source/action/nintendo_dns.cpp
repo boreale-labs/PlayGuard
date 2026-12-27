@@ -19,12 +19,15 @@ std::string sd(const std::string& path)
     return root + (root.back() == '/' ? "" : "/") + path;
 }
 
+bool s_applies = true;
+
 // DNS.mitm turned off, and the hosts file Atmosphère reads.
 const dns_hosts::Seen& seen()
 {
     static const dns_hosts::Seen state = []() {
         dns_hosts::Seen out;
         std::string read;
+        if (!s_applies) return out;
         if (paths::read_file(sd("atmosphere/config/system_settings.ini"), read) && dns_hosts::mitm_disabled(read)) {
             out.mitm_off = true;
             aurore::Logger::debug("dns: DNS.mitm is turned off in system_settings.ini, no hosts file read");
@@ -72,6 +75,7 @@ bool redirected(const char* host)
     return hit;
 }
 
+void set_applies(bool applies) { s_applies = applies; }
 bool pctl_blocked() { return redirected(dns_hosts::PCTL_HOST); }
 bool time_blocked() { return redirected(dns_hosts::TIME_HOST); }
 

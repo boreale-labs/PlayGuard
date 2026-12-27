@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 29c7505f5605 -->
+<!-- translated from docs/features.md, sha256 2ea4f7bb86f2 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -621,7 +621,7 @@ Ce qui règle PlayGuard lui-même : un menu de quelques lignes, qui disent chacu
   - **Ordre de Tous les jeux** : l'ordre dans lequel *Activité › Tous les jeux* s'ouvre : les plus joués (par défaut), dernière partie ou nom. Réglage : `games_order` dans [config.md](../config.md).
   - **L'intro** au lancement : l'écran de chargement (son icône à l'anneau tournant, la barre, le cadran de Cadran à droite) pendant 0,8 seconde (activée par défaut ; Ⓐ *Passer* la termine, Ⓑ *Quitter* ferme PlayGuard, les deux dans les aides ; désactivée, PlayGuard s'ouvre dès qu'il est prêt).
 - **Manettes et veille** :
-  - **Lumière des manettes (bouton HOME)** (activé par défaut) : pendant une tâche longue (une mise à jour, une restauration, un import d'activité), le voyant HOME d'un Joy-Con droit ou d'une manette Pro pulse ; il clignote deux fois quand la tâche s'est bien passée, trois fois quand elle a échoué, jusqu'à ce que vous ayez vu le message, et reste allumé quand la console doit redémarrer (le module de secours a été mis à jour, des fichiers sigpatch ont été mis de côté) jusqu'au redémarrage. Activer l'interrupteur montre un éclair. La manette de la console en portable n'a pas de voyant HOME.
+  - **Lumière des manettes (bouton HOME)** (activé par défaut) : pendant une tâche longue (une mise à jour, une restauration, un import d'activité), le voyant HOME d'un Joy-Con droit ou d'une manette Pro pulse ; il clignote deux fois quand la tâche s'est bien passée, trois fois quand elle a échoué, jusqu'à ce que vous ayez vu le message, et reste allumé quand la console doit redémarrer (le module de secours a été mis à jour, des fichiers sigpatch ont été mis de côté) jusqu'au redémarrage. Activer l'interrupteur montre un éclair. La manette de la console en portable n'a pas de voyant HOME. Une Switch 2 refuse ce voyant : le réglage n’y existe pas.
   - **Retour haptique (vibration de la manette)** (activé par défaut) : une courte vibration quand vous confirmez un choix important, et quand une tâche se termine ou échoue. Jamais pour naviguer.
   - **Garder la console éveillée (consomme plus de batterie)** (désactivé par défaut) : la console ne se met pas en veille toute seule tant que PlayGuard est ouvert. Les tâches longues (mise à jour, restauration, import) la gardent éveillée d'elles-mêmes, quoi que dise ce réglage, et la relâchent à leur fin.
 - **Notifications** : les types de notifications (voir [plus haut](#comportement-des-entrées)), et :

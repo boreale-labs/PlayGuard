@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "app.hpp"
 #include "action/sys_update_flow.hpp"
 
 #include <aurore.hpp>
@@ -89,6 +90,7 @@ void note()
 
 void check()
 {
+    if (app::switch2()) return;   // no Atmosphère there, and no firmware to advise
     if (s_checking) {
         aurore::Logger::debug("system update check: already running");
         return;
@@ -129,6 +131,7 @@ void check()
 // newer; else what that check found; else nothing known.
 sys_updates::Latest latest_versions()
 {
+    if (app::switch2()) return {};
     const agent_latest::Reading r = agent_latest::read();
     const int64_t now = (int64_t)std::time(nullptr);
     if (agent_latest::versions_fresh(r, now) && r.checked >= s_own_at) return r.versions;
@@ -174,6 +177,10 @@ std::string with_latest(const char* which, const std::string& running, bool* new
 
 void at_start()
 {
+    if (app::switch2()) {
+        aurore::Logger::debug("system versions: Switch 2, no Atmosphère, hekate or firmware releases to follow");
+        return;
+    }
     // The release notes kept, read in the background for the entries below.
     sys_notes_flow::load();
     note();
