@@ -40,8 +40,7 @@
         "applied": "Guardado.",
         "read_only_note": "Modo de solo lectura: por ahora no se puede cambiar nada desde esta aplicación.",
         "switch2_note": "Nintendo Switch 2: aquí PlayGuard se inicia en solo lectura. La escritura no se ha comprobado en esta consola; el modo desarrollador permite activarla.",
-        "switch2_blocked": "No disponible en Switch 2 por ahora: PlayGuard solo cambia allí el nivel, sus restricciones y el temporizador de juego.",
-        "switch2_pin_wait": "La creación del PIN en una Switch 2 aún no se ha probado en este tipo de consola. Una próxima versión la activará."
+        "switch2_blocked": "No disponible en Switch 2 por ahora: PlayGuard solo cambia allí el PIN, el nivel, sus restricciones y el temporizador de juego."
     },
     "days_short": {
         "0": "Dom",
@@ -660,11 +659,7 @@
         "pin_err": "No se ha podido actualizar el PIN",
         "show_pin_change_body": "¿Cambiar el PIN ahora?\n\nPuede que otra persona lo haya visto.",
         "show_pin_change_confirm": "Cambiar",
-        "stays_off": "Sigue desactivado tras un cambio",
-        "switch2_pin_enter": "Elige un PIN (de 4 a 8 cifras)",
-        "switch2_pin_again": "Escribe el PIN otra vez",
-        "switch2_pin_mismatch": "Los dos PIN son distintos: no se ha cambiado nada",
-        "switch2_pin_digits": "Un PIN tiene de 4 a 8 cifras: no se ha cambiado nada"
+        "stays_off": "Sigue desactivado tras un cambio"
     },
     "session_pause": {
         "relock_failed": "No se pudo volver a bloquear el control parental. PlayGuard lo reintentará."
@@ -1503,8 +1498,8 @@
         "self_test_written": "Guardado en {}: pégalo en la pull request.",
         "self_test_not_written": "No guardado: {}",
         "self_test_tally": "{} correctas, {} a tener en cuenta, {} fallidas, {} sin comprobar",
-        "switch2_pin_body": "PlayGuard crea el PIN por sí mismo, sin la aplicación de Nintendo ni red. Aún se ha probado poco en Switch 2: anota el PIN antes de continuar.\n\nPara volver a no tener control parental, elimínalo desde Protección.",
-        "switch2_pin_confirm": "Elegir un PIN"
+        "switch2_pin_body": "Se abre la pantalla de PIN de la propia consola: sin la aplicación de Nintendo ni red. PlayGuard aún ha escrito poco en una Switch 2: anota el PIN antes de continuar. PlayGuard no puede eliminar el control parental en una Switch 2.",
+        "switch2_pin_confirm": "Abrir la pantalla del PIN"
     },
     "dev_build": {
         "open": "Instalar otra compilación",

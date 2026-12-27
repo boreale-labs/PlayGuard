@@ -2,8 +2,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/switch2_writes.hpp"
 
-#include <cstdlib>
-
 #include <aurore.hpp>
 
 #include "app.hpp"
@@ -31,20 +29,19 @@ template <typename Took> Result read_back(const char* what, Result rc, Took took
 }
 }   // namespace
 
-bool pin_open()
-{
-#ifndef __SWITCH__
-    if (std::getenv("PLAYGUARD_SIM_SWITCH2_PIN")) return true;
-#endif
-    return PIN_PROVEN;
-}
-
 bool refuse()
 {
     if (!app::switch2()) return false;
     klog::info("switch2", "refused: not available on a Switch 2");
     ui::info("playguard/common/switch2_blocked"_i18n);
     return true;
+}
+
+Result set_pin()
+{
+    const Result rc = pctl_set_pin();
+    if (rc == NXM_RC_CANCELLED) return rc;
+    return read_back("the PIN", rc, [](const PctlStatus& st) { return st.pin_length_ok && st.pin_length > 0; });
 }
 
 Result set_safety_level(u32 level)

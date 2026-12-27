@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 e3a5067cd4cf -->
+<!-- translated from docs/compatibility.md, sha256 0dba47a523a3 -->
 # Kompatibilität
 
 Unterstützte Firmware, Atmosphère und Launcher, emuMMC und sysMMC, und wie PlayGuard sich mit einem Ersatz-Sysmodul vergleicht. Zurück zum [README](../../README.md).
@@ -43,7 +43,7 @@ Das HOME-Menü prüft die Grenzen der Konsole, bevor ein Spiel startet, also mus
 
 ### Nintendo Switch 2
 
-Nicht unterstützt: Es gibt kein Atmosphère dafür. Eine experimentelle Version für eine Switch 2 mit kaiHEN lässt sich kompilieren; sie gehört nicht zu den Releases. Sie startet jedes Mal im Nur-Lese-Modus. Im Entwicklermodus kann *Nur-Lese-Modus* nach einer Warnung abgeschaltet werden: Die Einstellungen werden zuerst auf der SD-Karte gesichert, und nur die Stufe, ihre Beschränkungen und die Spielzeit lassen sich dann auf Wunsch ändern. Das Schreiben wurde auf keiner Konsole geprüft.
+Nicht unterstützt: Es gibt kein Atmosphère dafür. Eine experimentelle Version für eine Switch 2 mit kaiHEN lässt sich kompilieren; sie gehört nicht zu den Releases. Sie startet jedes Mal im Nur-Lese-Modus. Im Entwicklermodus kann *Nur-Lese-Modus* nach einer Warnung abgeschaltet werden: Die Einstellungen werden zuerst auf der SD-Karte gesichert, und nur die PIN (auf dem Bildschirm der Konsole eingegeben), die Stufe, ihre Beschränkungen und die Spielzeit lassen sich dann auf Wunsch ändern. Das Schreiben wurde auf keiner Konsole geprüft.
 
 ### Neuere Firmware
 

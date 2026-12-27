@@ -40,8 +40,7 @@
         "applied": "保存しました。",
         "read_only_note": "閲覧のみモードです。現在、このアプリからは何も変更できません。",
         "switch2_note": "Nintendo Switch 2：PlayGuardは読み取り専用で起動します。この本体での書き込みは未確認です。開発者モードで有効にできます。",
-        "switch2_blocked": "Switch 2では現在利用できません。PlayGuardが変更できるのは、制限レベル、その制限内容、プレイタイマーだけです。",
-        "switch2_pin_wait": "Switch 2でのPIN作成は、この種の本体ではまだ試されていません。今後のバージョンで有効になります。"
+        "switch2_blocked": "Switch 2では現在利用できません。PlayGuardが変更できるのは、PIN、制限レベル、その制限内容、プレイタイマーだけです。"
     },
     "days_short": {
         "0": "日",
@@ -660,11 +659,7 @@
         "pin_err": "暗証番号を更新できませんでした",
         "show_pin_change_body": "暗証番号を今すぐ変更しますか？\n\nほかの人に見られた可能性があります。",
         "show_pin_change_confirm": "変更",
-        "stays_off": "変更後も解除のまま",
-        "switch2_pin_enter": "PINを決めてください（4～8桁）",
-        "switch2_pin_again": "もう一度PINを入力してください",
-        "switch2_pin_mismatch": "2つのPINが一致しません。何も変更していません",
-        "switch2_pin_digits": "PINは4～8桁の数字です。何も変更していません"
+        "stays_off": "変更後も解除のまま"
     },
     "session_pause": {
         "relock_failed": "保護者による使用制限を再度ロックできませんでした。PlayGuardが再試行します。"
@@ -1503,8 +1498,8 @@
         "self_test_written": "{}に保存しました：プルリクエストに貼り付けてください。",
         "self_test_not_written": "保存できませんでした：{}",
         "self_test_tally": "成功{}、注意{}、失敗{}、未確認{}",
-        "switch2_pin_body": "PlayGuardがNintendoのアプリやネットワークなしでPINを設定します。Switch 2ではまだ十分に試されていません。続ける前にPINを控えてください。\n\n保護者による使用制限がない状態に戻すには、「保護」から削除してください。",
-        "switch2_pin_confirm": "PINを決める"
+        "switch2_pin_body": "本体のPIN入力画面が開きます。Nintendoのアプリもネットワークも不要です。Switch 2でのPlayGuardの書き込みはまだ十分に試されていません。続ける前にPINを控えてください。Switch 2では、PlayGuardは保護者による使用制限を削除できません。",
+        "switch2_pin_confirm": "PIN入力画面を開く"
     },
     "dev_build": {
         "open": "別のビルドをインストール",
