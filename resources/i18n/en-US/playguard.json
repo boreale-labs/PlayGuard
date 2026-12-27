@@ -482,7 +482,20 @@
         "views": {
             "0": "List",
             "1": "Covers"
-        }
+        },
+        "show": "Show",
+        "all": "All",
+        "order": "Order",
+        "orders": {
+            "played": "Most played",
+            "recent": "Played lately",
+            "name": "By name"
+        },
+        "reset": "Back to default",
+        "default_order": "All games: order",
+        "next_filter": "Next filter",
+        "next_sort": "Next order",
+        "none_shown": "Nothing of this kind over this period."
     },
     "restrictions": {
         "title": "Age restrictions",

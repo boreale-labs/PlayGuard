@@ -482,7 +482,20 @@
         "views": {
             "0": "Lista",
             "1": "Portadas"
-        }
+        },
+        "show": "Mostrar",
+        "all": "Todos",
+        "order": "Orden",
+        "orders": {
+            "played": "Los más jugados",
+            "recent": "Jugados hace poco",
+            "name": "Por nombre"
+        },
+        "reset": "Predeterminado",
+        "default_order": "Orden de Todos los juegos",
+        "next_filter": "Siguiente filtro",
+        "next_sort": "Siguiente orden",
+        "none_shown": "No hay nada de este tipo en este periodo."
     },
     "restrictions": {
         "title": "Restricciones de edad",

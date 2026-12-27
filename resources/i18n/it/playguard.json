@@ -482,7 +482,20 @@
         "views": {
             "0": "Elenco",
             "1": "Copertine"
-        }
+        },
+        "show": "Mostra",
+        "all": "Tutti",
+        "order": "Ordine",
+        "orders": {
+            "played": "I più giocati",
+            "recent": "Giocati di recente",
+            "name": "Per nome"
+        },
+        "reset": "Predefinito",
+        "default_order": "Ordine di Tutti i giochi",
+        "next_filter": "Filtro successivo",
+        "next_sort": "Ordine successivo",
+        "none_shown": "Niente di questo tipo in questo periodo."
     },
     "restrictions": {
         "title": "Limitazioni per età",

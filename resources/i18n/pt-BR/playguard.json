@@ -482,7 +482,20 @@
         "views": {
             "0": "Lista",
             "1": "Capas"
-        }
+        },
+        "show": "Mostrar",
+        "all": "Todos",
+        "order": "Ordem",
+        "orders": {
+            "played": "Os mais jogados",
+            "recent": "Jogados recentemente",
+            "name": "Por nome"
+        },
+        "reset": "Padrão",
+        "default_order": "Ordem de Todos os jogos",
+        "next_filter": "Próximo filtro",
+        "next_sort": "Próxima ordem",
+        "none_shown": "Nada desse tipo neste período."
     },
     "restrictions": {
         "title": "Restrições de idade",

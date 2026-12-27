@@ -1600,6 +1600,13 @@ def zl():
     pause(KEY_AFTER)
 
 
+def zr():
+    """ZR: Shift+R on the desktop build's keyboard."""
+    pause(KEY_BEFORE)
+    subprocess.run(["xdotool", "keydown", "shift", "keydown", "r", "sleep", "0.05", "keyup", "r", "keyup", "shift"], env=env)
+    pause(KEY_AFTER)
+
+
 def screen(name):
     """A screenshot of the screen without the footer (its clock follows the
     host), as <out-dir>/name.png."""
@@ -6052,6 +6059,16 @@ key("Escape")
 key("Escape")
 key("v")                   # All games as a list
 shot("28c_activity_games_list")
+# ZL takes what is shown (all, games, homebrew), ZR the order; both are said on the screen,
+# with the way back to the default.
+zl()
+shot("28d_activity_games_games_only")
+zr()
+shot("28e_activity_games_recent")
+zl()
+zl()                       # all again
+zr()
+zr()                       # most played again
 key("v")                   # covers again (the config keeps the choice)
 key("Escape")
 key_to_end("Up", hold=0.15)   # the top: the accounts' chips

@@ -15,11 +15,14 @@
 #include "action/games_logic.hpp"
 #include "action/play_data.hpp"
 #include "action/shown_account.hpp"
+#include "action/title_names.hpp"
 #include "activity/game_activity.hpp"
 #include "activity/game_check_activity.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_summary.hpp"
+#include "ui/shown_kinds_text.hpp"
 #include "util/config.hpp"
+#include "util/homebrew_view.hpp"
 #include "util/perf.hpp"
 #include "util/klog.hpp"
 
@@ -45,10 +48,35 @@ std::string period_label(int period)
 {
     return aurore::getStr(std::format("playguard/activity/periods/{}", period));
 }
+
+std::string order_label(games_logic::Order order)
+{
+    return aurore::getStr(std::format("playguard/library/orders/{}", games_logic::ORDER_WORDS[static_cast<int>(order)]));
+}
+
+std::string filter_label(shown_kinds::Kinds filter)
+{
+    return filter == shown_kinds::Kinds::Both ? "playguard/library/all"_i18n : shown_kinds::text(filter);
+}
+
+// What a filter shows: PlayGuard's own word on each title (a forwarder it
+// recorded is homebrew whatever its ID), as the Home Assistant link says it.
+bool shows(shown_kinds::Kinds filter, uint64_t id)
+{
+    if (filter == shown_kinds::Kinds::Both) return true;
+    const SyncTitleKind kind = title_names::kind(id);
+    const bool homebrew = kind == SyncTitle_Homebrew || kind == SyncTitle_PlayGuard;
+    return homebrew == (filter == shown_kinds::Kinds::Homebrews);
+}
+
+games_logic::Order chosen_order()
+{
+    return games_logic::order_of_word(config::get().games_order);
+}
 }   // namespace
 
 GamesActivity::GamesActivity(int shown_period, int account)
-    : period(shown_period), account_index(account)
+    : period(shown_period), account_index(account), order(chosen_order())
 {
 }
 
@@ -88,6 +116,24 @@ void GamesActivity::onContentAvailable()
     head->setBorderThickness(1);
     cadran::List::row(view_cell, "list", true);
     cadran::List::row(period_cell, "calendar", true);
+    filter_cell->registerClickAction([this](aurore::View*) {
+        klog::debug("games", "tap: filter_cell");
+        this->next_filter();
+        return true;
+    });
+    order_cell->registerClickAction([this](aurore::View*) {
+        klog::debug("games", "tap: order_cell");
+        this->next_order();
+        return true;
+    });
+    reset_cell->registerClickAction([this](aurore::View*) {
+        klog::debug("games", "tap: reset_cell");
+        this->reset_shown();
+        return true;
+    });
+    cadran::List::row(filter_cell, "list", true);
+    cadran::List::row(order_cell, "activity", true);
+    cadran::List::row(reset_cell, "refresh", true);
     // The games the HOME menu cannot start: the other screen about the
     // installed games (Console › Installed games), one A away.
     check_cell->registerClickAction([](aurore::View*) {
@@ -136,6 +182,42 @@ const PlayAccount* GamesActivity::account() const
     return this->account_index >= 0 && this->account_index < (int)all.size() ? &all[this->account_index] : nullptr;
 }
 
+void GamesActivity::next_filter()
+{
+    // All, games, homebrew, all again.
+    using shown_kinds::Kinds;
+    this->filter = this->filter == Kinds::Both ? Kinds::Games : this->filter == Kinds::Games ? Kinds::Homebrews : Kinds::Both;
+    klog::info("games", "shown: {}", shown_kinds::word(this->filter));
+    this->show_all = false;
+    aurore::sync(ui::guarded(this->alive, [this]() { this->rebuild(); }));
+}
+
+void GamesActivity::next_order()
+{
+    this->order = games_logic::next_order(this->order);
+    klog::info("games", "order: {}", games_logic::ORDER_WORDS[static_cast<int>(this->order)]);
+    aurore::sync(ui::guarded(this->alive, [this]() { this->rebuild(); }));
+}
+
+void GamesActivity::reset_shown()
+{
+    klog::info("games", "shown and order back to the default");
+    this->filter = shown_kinds::Kinds::Both;
+    this->order  = chosen_order();
+    this->show_all = false;
+    // The cell goes: the focus leaves it first.
+    if (aurore::Application::getCurrentFocus() == reset_cell.getView()) aurore::Application::giveFocus(filter_cell);
+    aurore::sync(ui::guarded(this->alive, [this]() { this->rebuild(); }));
+}
+
+void GamesActivity::show_choice()
+{
+    const int count = this->counts[static_cast<int>(this->filter)];
+    filter_cell->setDetailText(filter_label(this->filter) + " · " + std::to_string(count));
+    order_cell->setDetailText(order_label(this->order));
+    ui::set_visible(reset_cell, this->filter != shown_kinds::Kinds::Both || this->order != chosen_order());
+}
+
 void GamesActivity::set_hints()
 {
     // Ⓨ says what it switches to.
@@ -145,6 +227,14 @@ void GamesActivity::set_hints()
                               this->switch_view();
                               return true;
                           });
+    frame->registerAction("playguard/library/next_filter"_i18n, keys::NEXT_FILTER, [this](aurore::View*) {
+        this->next_filter();
+        return true;
+    });
+    frame->registerAction("playguard/library/next_sort"_i18n, keys::NEXT_SORT, [this](aurore::View*) {
+        this->next_order();
+        return true;
+    });
     frame->registerAction("playguard/activity/period"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
         this->pick_period();
         return true;
@@ -192,6 +282,27 @@ void GamesActivity::rebuild()
         now = activity_summary::ranked_games(*this->data, this->period, &this->extra);
         activity_summary::sort_by_play(now, this->period, false, &this->extra);
     }
+    // How many of each, then those shown, in the order chosen.
+    using shown_kinds::Kinds;
+    for (const Kinds k : { Kinds::Games, Kinds::Homebrews, Kinds::Both })
+        this->counts[static_cast<int>(k)] = (int)std::count_if(now.begin(), now.end(), [k](const GameStat* g) { return shows(k, g->app_id); });
+    std::erase_if(now, [this](const GameStat* g) { return !shows(this->filter, g->app_id); });
+    if (this->order != games_logic::Order::Played) {
+        std::vector<games_logic::Sortable> keys_of;
+        for (const GameStat* g : now) {
+            std::string named;
+            if (this->order == games_logic::Order::Name) {
+                // As shown, a title with no name of its own left empty.
+                const std::string shown = play_data::game_name(*g), own = play_data::known_name(*g);
+                named = own.empty() && shown == play_data::own_name(*g) ? std::string() : homebrew_view::same_name(shown);
+            }
+            keys_of.push_back({ g->last_played, std::move(named) });
+        }
+        std::vector<const GameStat*> sorted;
+        for (const size_t i : games_logic::ordered(keys_of, this->order)) sorted.push_back(now[i]);
+        now = std::move(sorted);
+    }
+    this->show_choice();
     ui::set_visible(progress.getView(), reading && now.empty());
 
     // The same games in the same order (a read in the background): only
@@ -225,7 +336,7 @@ void GamesActivity::build(u64 focus_id)
     bool focus_in_list = false;
     for (aurore::View* v = aurore::Application::getCurrentFocus(); v && !focus_in_list; v = v->getParent())
         focus_in_list = v == list.getView();
-    if (focus_in_list) aurore::Application::giveFocus(view_cell);
+    if (focus_in_list) aurore::Application::giveFocus(filter_cell);
     list->clearViews();
     this->entries.clear();
     this->more = nullptr;
@@ -250,7 +361,7 @@ void GamesActivity::build(u64 focus_id)
             const int up = games_logic::grid_neighbour(i, n, COLUMNS, -1);
             const int down = games_logic::grid_neighbour(i, n, COLUMNS, 1);
             if (up >= 0) cells[i]->setCustomNavigationRoute(aurore::FocusDirection::UP, cells[up]);
-            else cells[i]->setCustomNavigationRoute(aurore::FocusDirection::UP, view_cell.getView());
+            else cells[i]->setCustomNavigationRoute(aurore::FocusDirection::UP, view_cell.getView());   // the row right above
             if (down >= 0) cells[i]->setCustomNavigationRoute(aurore::FocusDirection::DOWN, cells[down]);
         }
     }
@@ -439,7 +550,9 @@ void GamesActivity::show_status()
     } else if (this->period == activity_summary::AllTime && R_FAILED(this->data->stats_rc)) {
         text = "playguard/activity/err_stats"_i18n + " — " + ui::rc_text(this->data->stats_rc);
     } else if (this->rows.empty()) {
-        text = aurore::getStr(std::format("playguard/activity/none/{}", this->period));
+        // Nothing played, or nothing of the kind shown.
+        text = this->counts[static_cast<int>(shown_kinds::Kinds::Both)] ? "playguard/library/none_shown"_i18n
+                                                                        : aurore::getStr(std::format("playguard/activity/none/{}", this->period));
         error = false;
     }
     status->setText(text);

@@ -482,7 +482,20 @@
         "views": {
             "0": "Liste",
             "1": "Cover"
-        }
+        },
+        "show": "Anzeigen",
+        "all": "Alle",
+        "order": "Reihenfolge",
+        "orders": {
+            "played": "Meistgespielt",
+            "recent": "Zuletzt gespielt",
+            "name": "Nach Name"
+        },
+        "reset": "Standard",
+        "default_order": "Reihenfolge unter Alle Spiele",
+        "next_filter": "Nächster Filter",
+        "next_sort": "Nächste Sortierung",
+        "none_shown": "Nichts dieser Art in diesem Zeitraum."
     },
     "restrictions": {
         "title": "Altersbeschränkungen",

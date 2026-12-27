@@ -30,6 +30,7 @@ The screenshots show the dark theme, PlayGuard's default.
 | **−** | *Preferences*, from any tab (in the footer, left out first when a screen's own keys need the room) |
 | **L** / **R** | The tab before or after at the top, round from the last to the first |
 | **L3** | Grid or list, on the games screens |
+| **ZL**, **ZR** | On *All games*: what is shown, and in what order |
 | **+** | Saves per-day limits (and the week edited on *Play timer*) |
 | **ZL** | *Help* on a setting with a **?** beside its name |
 | **ZR** | *Undo*, for a few seconds after a change is saved |
@@ -236,7 +237,7 @@ Then a line for each of what follows, on a screen of its own: *All games*, *Summ
 
 ### All games and a game's page
 
-- **All games**, on a screen of their own: every game played over the period, most played first, as a **grid of covers** or a **list** (L3 switches, and the choice is kept), with the selected game's figures always on top: its icon and name, the period's play time, all time, launches and last play. Ⓧ picks the period (the Activity tab follows). On a computer, typing the first letters of a name goes to the game, here and in *Installed games*. A line under them opens *Console › Installed games*.
+- **All games**, on a screen of their own: every game played over the period, most played first, as a **grid of covers** or a **list** (L3 switches, and the choice is kept), with the selected game's figures always on top: its icon and name, the period's play time, all time, launches and last play. Ⓧ picks the period (the Activity tab follows). On a computer, typing the first letters of a name goes to the game, here and in *Installed games*. A line under them opens *Console › Installed games*. **ZL** shows all, the games alone or the homebrew alone, each with its number; **ZR** orders them by most played, last played or name (a title with no name comes last). Both are said on the screen, with *Back to default* once one has changed; it always opens with everything, in the order set under *Preferences › At start-up*.
 - Icons are read around the selected game (not in applet mode, to spare memory); a grey controller stands in until one arrives, and for a game without one.
 - A large library shows its first 50 games, then *Show every game* (100 games at most in applet mode); the export always holds them all. PlayGuard reads 256 games at most (this week's first): beyond that, the Activity tab, All games and the export (not CSV) say that some are missing, and the all-time total leaves them out.
 - **Ⓐ on a game:** last and first play, launches and age rating, today's, the last seven days' and the all-time figures, the seven days as bars. Then a line each: *Sessions*, *Month by month* and *By user account* (their lists, each on its own screen), *Name and picture*; a homebrew has *Played by* first. Deleted games keep their all-time figures, even one deleted before PlayGuard was installed as long as the console's play log still names it, and their name once PlayGuard has seen it (else *Deleted game* and its title ID). The console's own programs (the HOME menu, the Album, the eShop…) are never counted as games: should one of their title IDs show, it is called by its name rather than as an unknown game, and an applet a newer firmware adds and PlayGuard does not know yet reads *System applet* with its title ID.
@@ -616,6 +617,7 @@ What sets PlayGuard itself up: a menu of a few lines, each saying what is set no
 - **At start-up**:
   - **Start on the child screen**: PlayGuard opens on the child screen (*The child screen*), off by default; the parent comes in with Ⓐ and the PIN, asked to turn this off too.
   - **Start on**: the tab PlayGuard opens on (*Today* by default; a value this version does not know falls back to *Today*). Not shown while the child screen comes first.
+  - **All games: order**: the order *Activity › All games* opens in: most played (default), last played or name. Setting: `games_order` in [config.md](config.md).
   - **The intro** at start-up: the loading screen (its icon with the ring turning, the bar, Cadran's dial on the right) for 0.8 seconds (on by default; Ⓐ *Skip* ends it, Ⓑ *Quit* closes PlayGuard, both named in the hints; off, PlayGuard opens as soon as it is ready).
 - **Controllers and sleep**:
   - **Controller light (HOME button)** (on by default): while something long runs (an update, a restore, an activity import) the HOME light of a right Joy-Con or a Pro Controller pulses; it flashes twice when the task ended well, blinks three times when it failed until you have seen the message, and stays lit when the console must be restarted (the recovery module was updated, sigpatch files were set aside) until it restarts. Turning the switch on shows one flash. The handheld's own controller has no HOME light.

@@ -1,5 +1,6 @@
 // GamesActivity — Activity › All games: every game played over the chosen
-// period, most played first, as a list or a grid of covers (Ⓨ switches, kept
+// period, most played first (or in the order chosen: Ⓩᴿ), games, homebrew or
+// both (Ⓩᴸ, always both when it opens: nothing stays hidden), as a list or a grid of covers (Ⓨ switches, kept
 // in the config), with the selected game's figures always on top (its icon
 // and name, the period's play time, all time, launches, last play). Ⓧ picks
 // the period, Ⓐ opens the game's own screen. The data is play_data's, for the
@@ -16,8 +17,11 @@
 
 #include <aurore/cadran/view/scroll_view.hpp>
 
+#include "action/games_logic.hpp"
+
 #include "util/activity_summary.hpp"
 #include "util/pctl_ops_c.hpp"
+#include "util/shown_kinds.hpp"
 #include "view/game_cell.hpp"
 #include "view/game_tile.hpp"
 #include "view/typed_box.hpp"
@@ -68,17 +72,26 @@ class GamesActivity : public aurore::Activity
     void apply_icons();
     void pick_period();
     void switch_view();
+    void next_filter();
+    void next_order();
+    // Both kinds, in the order chosen in Preferences.
+    void reset_shown();
+    // The cells that say what is shown, in what order, and the way back.
+    void show_choice();
 
     int period;
     int account_index;
     bool grid = true;
     bool show_all = false;
+    shown_kinds::Kinds filter = shown_kinds::Kinds::Both;
+    games_logic::Order order;
+    int counts[3] = {};   // of the period: games, homebrew, both (shown_kinds::Kinds)
     std::shared_ptr<const PlayStats> data;
     // The dated archive's side (Year, History, imports): kept with the games
     // of it that `data` has not, which `rows` may point into.
     std::shared_ptr<const activity_history::History> history;
     activity_summary::Extra extra;
-    std::vector<const GameStat*> rows;   // the games of the period, most played first (into `data`)
+    std::vector<const GameStat*> rows;   // the games of the period shown, in the order shown (into `data`)
     std::vector<Entry> entries;          // on screen, in the same order
     aurore::View* more = nullptr;          // "Show every game", after them, when rows are left out
     aurore::Box* grid_row = nullptr;       // the grid's row being filled
@@ -98,6 +111,9 @@ class GamesActivity : public aurore::Activity
     AURORE_BIND(aurore::DetailCell, view_cell,      "gs_view");
     AURORE_BIND(aurore::DetailCell, period_cell,    "gs_period_cell");
     AURORE_BIND(aurore::DetailCell, check_cell,     "gs_check");
+    AURORE_BIND(aurore::DetailCell, filter_cell,    "gs_filter");
+    AURORE_BIND(aurore::DetailCell, order_cell,     "gs_order");
+    AURORE_BIND(aurore::DetailCell, reset_cell,     "gs_reset");
     AURORE_BIND(aurore::Box,        content,        "gs_content");
     AURORE_BIND(aurore::Box,        progress,       "gs_progress");
     AURORE_BIND(TypedBox,           list,           "gs_list");

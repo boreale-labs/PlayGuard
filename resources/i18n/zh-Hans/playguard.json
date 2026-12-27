@@ -482,7 +482,20 @@
         "views": {
             "0": "列表",
             "1": "图标"
-        }
+        },
+        "show": "显示",
+        "all": "全部",
+        "order": "排序",
+        "orders": {
+            "played": "玩得最多",
+            "recent": "最近玩过",
+            "name": "按名称"
+        },
+        "reset": "默认",
+        "default_order": "“所有游戏”的排序",
+        "next_filter": "下一个筛选",
+        "next_sort": "下一个排序",
+        "none_shown": "此期间没有这一类内容。"
     },
     "restrictions": {
         "title": "年龄限制",
