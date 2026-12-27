@@ -132,6 +132,7 @@
   "autosync_off": {"label": "「インターネットで時計を合わせる」がオフ"},
   "network_offset": {"label": "ネットワーク時計の進み（秒）"},
   "ntp": {"label": "時刻サーバー", "options": {"": "応答する", "offline": "どれも応答しない"}},
+  "direct_link": {"label": "本体間の直接通信（画面はまだありません）", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "本体の時刻を固定", "help": "ブラウザーのタイムゾーンで指定します。"},
   "skip": {"label": "本体の時刻を進める（秒）", "help": "その間ずっとゲームを遊んでいたものとして、残り時間も同じだけ減ります。画面の下のボタンで進められます。"},
   "idle": {"label": "ソフトを起動していない"},

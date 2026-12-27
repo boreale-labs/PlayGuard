@@ -132,6 +132,7 @@
   "autosync_off": {"label": "\"Synchronise Clock via Internet\" off"},
   "network_offset": {"label": "Network clock ahead by (s)"},
   "ntp": {"label": "Time servers", "options": {"": "Answering", "offline": "None answers"}},
+  "direct_link": {"label": "Direct link between consoles (no screen yet)", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "Console time, frozen", "help": "In your browser's time zone."},
   "skip": {"label": "Console time moved on by (s)", "help": "A game played all along: the time left goes down by as much. The buttons under the screen move it on."},
   "idle": {"label": "No game running"},

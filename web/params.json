@@ -9,6 +9,7 @@
   {"name": "keep", "group": "app", "type": "bool", "sticky": true},
   {"name": "rec", "page": true, "group": "app", "type": "text"},
   {"name": "tour", "page": true, "group": "app", "type": "bool"},
+  {"name": "direct_link", "group": "console", "type": "select", "options": ["", "loop", "alone", "lost", "restricted", "unread", "airplane", "noradio", "slow", "stuck"]},
   {"name": "not_set_up", "group": "parental", "type": "bool"},
   {"name": "unlocked", "group": "parental", "type": "bool"},
   {"name": "timer_off", "group": "parental", "type": "bool"},

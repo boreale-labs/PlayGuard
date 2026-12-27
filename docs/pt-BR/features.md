@@ -28,7 +28,9 @@ As capturas de tela mostram o tema escuro, o padrão do PlayGuard (em inglês).
 | Ⓑ | Voltar ou cancelar (duas vezes na barra lateral para sair) |
 | Ⓧ | Atualizar (nas abas que leem o console) |
 | Ⓨ | Notificações, em qualquer aba |
-| **−** | Idioma e tema, em qualquer aba (no rodapé, são os primeiros a sair quando os botões da própria tela precisam do espaço) |
+| **−** | *Preferências*, em qualquer aba (no rodapé, são os primeiros a sair quando os botões da própria tela precisam do espaço) |
+| **L** / **R** | A aba anterior ou seguinte no topo, da última de volta à primeira |
+| **L3** | Grade ou lista, nas telas de jogos |
 | **+** | Salva os limites por dia (e a semana editada em *Tempo de jogo*) |
 | **ZL** | *Ajuda* sobre uma configuração com um **?** ao lado do nome |
 | **ZR** | *Desfazer*, por alguns segundos depois que uma mudança é salva |
@@ -36,7 +38,7 @@ As capturas de tela mostram o tema escuro, o padrão do PlayGuard (em inglês).
 O app é organizado em abas, como as Configurações do console; cada uma tem sua seção abaixo.
 
 - **O que falhou é dito em uma caixa de diálogo, o que deu certo em uma mensagem rápida.** Uma caixa de diálogo só diz o que vale para este console agora: que o jogo em andamento seria suspenso, só quando há um jogo aberto; que o app do celular poderia substituir uma mudança, só enquanto ele estiver vinculado e puder sincronizar.
-- **O cabeçalho** indica, em todas as abas, quando o controle parental está desbloqueado temporariamente (a etiqueta dele), e quando o app está somente leitura (a etiqueta diz então *Somente leitura*, e as ações que gravariam ficam em cinza e são recusadas, dizendo onde desativar); um toque nela leva aonde isso é desfeito (*Hoje › Reativar*, a tela de firmware ou *Desenvolvedor*). O rodapé mostra os botões que os abrem em qualquer aba: ⊖ para o idioma e o tema, Ⓨ para as notificações (com a contagem).
+- **O cabeçalho** indica, em todas as abas, quando o controle parental está desbloqueado temporariamente (a etiqueta dele), e quando o app está somente leitura (a etiqueta diz então *Somente leitura*, e as ações que gravariam ficam em cinza e são recusadas, dizendo onde desativar); um toque nela leva aonde isso é desfeito (*Hoje › Reativar*, a tela de firmware ou *Desenvolvedor*). O rodapé mostra os botões que os abrem em qualquer aba: ⊖ para as *Preferências*, Ⓨ para as notificações (com a contagem).
 - **No modo somente leitura**, as ações continuam no lugar, em cinza, e dizem por quê quando pressionadas.
 
 ## O visual: Cadran
@@ -65,7 +67,7 @@ O visual do PlayGuard se chama Cadran: uma barra de ícones para as abas, uma pa
 
 Um sino no cabeçalho, à esquerda da versão, reúne o que precisa do responsável; Ⓨ abre a lista em qualquer aba. O contador do sino conta todas as entradas da lista, a fazer ou para informação (*5* para duas coisas a fazer e três versões mais novas): âmbar enquanto houver uma a fazer, cinza quando há só informação. Marcar uma entrada como lida, ou ignorá-la, a tira da contagem. Os selos das abas contam só as entradas a fazer que pertencem a uma aba, então a soma deles pode ser menor que o número do sino: a lista diz isso na primeira linha (*7 notificações, 4 delas em abas*).
 
-À esquerda do sino, o idioma (o código dele, *FR*, *EN*…) e o tema (um sol para claro, uma lua para escuro, um círculo meio preenchido quando segue o console), depois o tamanho do texto (**AA**, com o A grande em verde-azulado enquanto o texto estiver maior): um toque abre a mesma lista de *Preferências*, e **−** oferece essas opções em qualquer aba. Um novo tema ou uma nova paleta vale na hora em todas as telas, sem refazer nada; um novo idioma também, com cada tela refeita na mesma aba e o foco na mesma linha, chinês e sua própria fonte incluídos. A lista de temas termina com a paleta ([mais abaixo](#preferências)).
+À esquerda do sino, o idioma (o código dele, *FR*, *EN*…) e o tema (um sol para claro, uma lua para escuro, um círculo meio preenchido quando segue o console), depois o tamanho do texto (**AA**, com o A grande em verde-azulado enquanto o texto estiver maior): um toque abre a mesma lista de *Preferências*, e **−** abre as *Preferências* em qualquer aba. Um novo tema ou uma nova paleta vale na hora em todas as telas, sem refazer nada; um novo idioma também, com cada tela refeita na mesma aba e o foco na mesma linha, chinês e sua própria fonte incluídos. A lista de temas termina com a paleta ([mais abaixo](#preferências)).
 
 ### A fazer
 
@@ -236,7 +238,7 @@ Abaixo, duas linhas abrem cada uma a sua própria tela: *Resumo* e *Horas de jog
 
 ### Todos os jogos e a página de um jogo
 
-- **Todos os jogos**, em uma tela própria: cada jogo jogado no período, os mais jogados primeiro, como **grade de capas** ou **lista** (Ⓨ alterna, e a escolha é mantida), com os números do jogo selecionado sempre no topo: ícone e nome, o tempo de jogo no período, desde sempre, as inicializações e a última vez que foi jogado. Ⓧ escolhe o período (a aba Atividade acompanha). Uma linha abaixo deles abre *Console › Jogos instalados*.
+- **Todos os jogos**, em uma tela própria: cada jogo jogado no período, os mais jogados primeiro, como **grade de capas** ou **lista** (L3 alterna, e a escolha é mantida), com os números do jogo selecionado sempre no topo: ícone e nome, o tempo de jogo no período, desde sempre, as inicializações e a última vez que foi jogado. Ⓧ escolhe o período (a aba Atividade acompanha). Uma linha abaixo deles abre *Console › Jogos instalados*.
 - Os ícones são lidos em torno do jogo selecionado (não no modo applet, para poupar memória); um controle cinza fica no lugar até o ícone chegar, e para um jogo que não tem ícone.
 - Uma biblioteca grande mostra os primeiros 50 jogos, depois *Mostrar todos os jogos* (no máximo 100 jogos no modo applet); a exportação sempre contém todos. O PlayGuard lê no máximo 256 jogos (os desta semana primeiro): além disso, a aba Atividade, Todos os jogos e a exportação (menos o CSV) avisam que alguns estão faltando, e o total desde sempre os deixa de fora.
 - **Ⓐ em um jogo:** a última e a primeira vez que foi jogado, inicializações e classificação indicativa, os números de hoje, dos últimos sete dias e de todo o período, os sete dias em barras. Depois, uma linha para cada coisa: *Sessões*, *Mês a mês* e *Por conta de usuário* (as listas, cada uma em sua tela), *Nome e imagem*; um homebrew tem *Jogado por* primeiro. Os jogos excluídos mantêm os números de sempre, mesmo um excluído antes de o PlayGuard ser instalado, desde que o registro de jogo do console ainda o mencione, e o nome, depois que o PlayGuard o viu (senão, *Jogo excluído* e o ID do título). Os programas do próprio console (o menu HOME, o Álbum, o Nintendo eShop…) nunca contam como jogos: se o ID do título de um deles aparecer, ele é chamado pelo nome em vez de aparecer como um jogo desconhecido, e um applet que um firmware mais novo acrescenta e o PlayGuard ainda não conhece aparece como *Applet do sistema* com o ID do título.

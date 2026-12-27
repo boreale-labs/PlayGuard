@@ -28,7 +28,9 @@ Die Screenshots zeigen das dunkle Design, die Voreinstellung von PlayGuard (auf 
 | Ⓑ | Zurück oder abbrechen (zweimal in der Seitenleiste zum Beenden) |
 | Ⓧ | Aktualisieren (in den Tabs, die die Konsole lesen) |
 | Ⓨ | Benachrichtigungen, aus jedem Tab |
-| **−** | Sprache und Design, aus jedem Tab (in der Fußzeile, als Erstes weggelassen, wenn die eigenen Tasten eines Bildschirms den Platz brauchen) |
+| **−** | *Optionen*, aus jedem Tab (in der Fußzeile, als Erstes weggelassen, wenn die eigenen Tasten eines Bildschirms den Platz brauchen) |
+| **L** / **R** | Der vorige oder nächste Tab oben, vom letzten wieder zum ersten |
+| **L3** | Raster oder Liste, auf den Spielebildschirmen |
 | **+** | Speichert die Limits pro Tag (und die in *Spielzeit* bearbeitete Woche) |
 | **ZL** | *Hilfe* zu einer Einstellung mit einem **?** neben ihrem Namen |
 | **ZR** | *Rückgängig*, einige Sekunden lang, nachdem eine Änderung gespeichert wurde |
@@ -36,7 +38,7 @@ Die Screenshots zeigen das dunkle Design, die Voreinstellung von PlayGuard (auf 
 Die App ist in Tabs gegliedert, wie die Systemeinstellungen; jeder hat unten seinen Abschnitt.
 
 - **Was fehlgeschlagen ist, steht in einem Dialog, was geklappt hat, in einer kurzen Meldung.** Ein Dialog sagt nur, was jetzt für diese Konsole gilt: dass das laufende Spiel unterbrochen würde, nur solange ein Spiel offen ist; dass die Smart-Geräte-App eine Änderung überschreiben könnte, nur solange sie verknüpft ist und synchronisieren kann.
-- **Die Kopfzeile** zeigt in jedem Tab an, solange der Jugendschutz vorübergehend aufgehoben ist (ihre Kapsel), und solange die App schreibgeschützt ist (ihre Kapsel sagt dann *Schreibgeschützt*; die Aktionen, die schreiben würden, sind ausgegraut und werden abgelehnt, mit dem Hinweis, wo es sich ausschalten lässt); ein Tippen darauf führt dorthin, wo es rückgängig gemacht wird (*Heute › Wieder aktivieren*, der Firmware-Bildschirm oder *Entwickler*). Die Fußzeile zeigt die Tasten, die sie aus jedem Tab öffnen: ⊖ für Sprache und Design, Ⓨ für die Benachrichtigungen (mit ihrer Anzahl).
+- **Die Kopfzeile** zeigt in jedem Tab an, solange der Jugendschutz vorübergehend aufgehoben ist (ihre Kapsel), und solange die App schreibgeschützt ist (ihre Kapsel sagt dann *Schreibgeschützt*; die Aktionen, die schreiben würden, sind ausgegraut und werden abgelehnt, mit dem Hinweis, wo es sich ausschalten lässt); ein Tippen darauf führt dorthin, wo es rückgängig gemacht wird (*Heute › Wieder aktivieren*, der Firmware-Bildschirm oder *Entwickler*). Die Fußzeile zeigt die Tasten, die sie aus jedem Tab öffnen: ⊖ für die *Optionen*, Ⓨ für die Benachrichtigungen (mit ihrer Anzahl).
 - **Im schreibgeschützten Modus** bleiben die Aktionen an ihrem Platz, ausgegraut, und sagen beim Drücken, warum.
 
 ## Das Aussehen: Cadran
@@ -65,7 +67,7 @@ Das Aussehen von PlayGuard heißt Cadran: eine schmale Leiste mit Symbolen für 
 
 Eine Glocke in der Kopfzeile, links von der Version, sammelt, was den Elternteil braucht; Ⓨ öffnet die Liste aus jedem Tab. Ihr Zähler zählt jeden Eintrag der Liste, ob zu erledigen oder zur Information (*5* bei zwei zu erledigenden Dingen und drei neueren Versionen): bernsteinfarben, solange eines zu erledigen ist, grau, wenn es nur Informationen gibt. Einen Eintrag als gelesen zu markieren oder ihn zu ignorieren nimmt ihn aus der Zählung. Die Abzeichen der Tabs zählen nur die zu erledigenden Einträge, die zu einem Tab gehören, daher kann ihre Summe kleiner sein als die Zahl der Glocke: Die Liste sagt das in ihrer ersten Zeile (*7 Benachrichtigungen, 4 davon in Tabs*).
 
-Links von der Glocke die Sprache (ihr Kürzel, *FR*, *EN*…) und das Design (eine Sonne für hell, ein Mond für dunkel, ein halb gefüllter Kreis, wenn es der Konsole folgt), dann die Textgröße (**AA**, dessen großes A in Petrol, solange der Text vergrößert ist): Ein Tippen öffnet dieselbe Liste wie in *Optionen*, und **−** bietet sie aus jedem Tab an. Ein neues Design oder eine neue Farbpalette wirkt sofort auf jedem Bildschirm, ohne dass etwas neu aufgebaut wird; eine neue Sprache ebenso, wobei jeder Bildschirm auf demselben Tab neu aufgebaut wird, mit dem Fokus auf derselben Zeile, Chinesisch und seine eigene Schrift eingeschlossen. Die Liste der Designs endet mit der Farbpalette ([unten](#optionen)).
+Links von der Glocke die Sprache (ihr Kürzel, *FR*, *EN*…) und das Design (eine Sonne für hell, ein Mond für dunkel, ein halb gefüllter Kreis, wenn es der Konsole folgt), dann die Textgröße (**AA**, dessen großes A in Petrol, solange der Text vergrößert ist): Ein Tippen öffnet dieselbe Liste wie in *Optionen*, und **−** öffnet die *Optionen* aus jedem Tab. Ein neues Design oder eine neue Farbpalette wirkt sofort auf jedem Bildschirm, ohne dass etwas neu aufgebaut wird; eine neue Sprache ebenso, wobei jeder Bildschirm auf demselben Tab neu aufgebaut wird, mit dem Fokus auf derselben Zeile, Chinesisch und seine eigene Schrift eingeschlossen. Die Liste der Designs endet mit der Farbpalette ([unten](#optionen)).
 
 ### Zu erledigen
 
@@ -236,7 +238,7 @@ Darunter öffnen zwei Zeilen je einen eigenen Bildschirm: *Übersicht* und *Spie
 
 ### Alle Spiele und die Seite eines Spiels
 
-- **Alle Spiele**, auf einem eigenen Bildschirm: jedes im Zeitraum gespielte Spiel, das meistgespielte zuerst, als **Raster aus Covern** oder als **Liste** (Ⓨ wechselt, und die Wahl wird gemerkt), mit den Zahlen des ausgewählten Spiels immer oben: sein Symbol und Name, die Spielzeit im Zeitraum, insgesamt, Starts und zuletzt gespielt. Ⓧ wählt den Zeitraum (der Tab Aktivität folgt). Eine Zeile darunter öffnet *Konsole › Installierte Spiele*.
+- **Alle Spiele**, auf einem eigenen Bildschirm: jedes im Zeitraum gespielte Spiel, das meistgespielte zuerst, als **Raster aus Covern** oder als **Liste** (L3 wechselt, und die Wahl wird gemerkt), mit den Zahlen des ausgewählten Spiels immer oben: sein Symbol und Name, die Spielzeit im Zeitraum, insgesamt, Starts und zuletzt gespielt. Ⓧ wählt den Zeitraum (der Tab Aktivität folgt). Eine Zeile darunter öffnet *Konsole › Installierte Spiele*.
 - Symbole werden rund um das ausgewählte Spiel gelesen (nicht im Applet-Modus, um Speicher zu sparen); ein grauer Controller steht da, bis eines ankommt, und für ein Spiel ohne Symbol.
 - Eine große Bibliothek zeigt ihre ersten 50 Spiele, dann *Alle Spiele anzeigen* (höchstens 100 Spiele im Applet-Modus); der Export enthält immer alle. PlayGuard liest höchstens 256 Spiele (die dieser Woche zuerst): Darüber hinaus sagen der Tab Aktivität, Alle Spiele und der Export (nicht CSV), dass welche fehlen, und die Gesamtsumme lässt sie weg.
 - **Ⓐ auf einem Spiel:** zuletzt und zuerst gespielt, Starts und Alterseinstufung, die Werte von heute, den letzten sieben Tagen und insgesamt, die sieben Tage als Balken. Dann je eine Zeile: *Sitzungen*, *Monat für Monat* und *Nach Nutzer* (ihre Listen, jede auf einem eigenen Bildschirm), *Name und Bild*; ein Homebrew hat zuerst *Gespielt von*. Gelöschte Spiele behalten ihre Gesamtwerte, auch eines, das gelöscht wurde, bevor PlayGuard installiert war, solange das Spielprotokoll der Konsole es noch nennt, und ihren Namen, sobald PlayGuard ihn gesehen hat (sonst *Gelöschtes Spiel* und seine Title-ID). Die eigenen Programme der Konsole (das HOME-Menü, das Album, der Nintendo eShop …) zählen nie als Spiele: Taucht die Title-ID eines davon auf, wird es bei seinem Namen genannt statt als unbekanntes Spiel, und ein Applet, das eine neuere Firmware hinzufügt und das PlayGuard noch nicht kennt, erscheint als *Systemanwendung* mit seiner Title-ID.

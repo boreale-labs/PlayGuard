@@ -28,7 +28,9 @@ As capturas de ecrã mostram o tema escuro, o predefinido do PlayGuard (em ingl�
 | Ⓑ | Voltar ou cancelar (duas vezes na barra lateral para sair) |
 | Ⓧ | Atualizar (nos separadores que leem a consola) |
 | Ⓨ | Notificações, a partir de qualquer separador |
-| **−** | Idioma e tema, a partir de qualquer separador (no rodapé, omitidos primeiro quando os botões do próprio ecrã precisam do espaço) |
+| **−** | *Preferências*, a partir de qualquer separador (no rodapé, omitidos primeiro quando os botões do próprio ecrã precisam do espaço) |
+| **L** / **R** | O separador anterior ou seguinte em cima, do último de volta ao primeiro |
+| **L3** | Grelha ou lista, nos ecrãs de jogos |
 | **+** | Guarda os limites por dia (e a semana editada em *Tempo de jogo*) |
 | **ZL** | *Ajuda* sobre uma definição com um **?** junto ao nome |
 | **ZR** | *Anular*, durante alguns segundos depois de guardada uma alteração |
@@ -36,7 +38,7 @@ As capturas de ecrã mostram o tema escuro, o predefinido do PlayGuard (em ingl�
 A aplicação está organizada em separadores, como as Definições da consola; cada um tem a sua secção abaixo.
 
 - **O que falhou é dito numa caixa de diálogo, o que correu bem numa mensagem breve.** Uma caixa de diálogo só diz o que se aplica a esta consola neste momento: que o jogo em curso seria suspenso, só enquanto há um jogo aberto; que a aplicação móvel poderia substituir uma alteração, só enquanto está associada e consegue sincronizar.
-- **O cabeçalho** indica, em todos os separadores, quando o controlo parental está desbloqueado temporariamente (a sua etiqueta), e quando a aplicação está só de leitura (a etiqueta diz então *Só de leitura*, e as ações que escreveriam ficam a cinzento e são recusadas, indicando onde se desativa); tocar-lhe leva ao sítio onde isso se desfaz (*Hoje › Reativar*, o ecrã do firmware ou *Programador*). O rodapé indica os botões que os abrem a partir de qualquer separador: ⊖ para o idioma e o tema, Ⓨ para as notificações (com o seu número).
+- **O cabeçalho** indica, em todos os separadores, quando o controlo parental está desbloqueado temporariamente (a sua etiqueta), e quando a aplicação está só de leitura (a etiqueta diz então *Só de leitura*, e as ações que escreveriam ficam a cinzento e são recusadas, indicando onde se desativa); tocar-lhe leva ao sítio onde isso se desfaz (*Hoje › Reativar*, o ecrã do firmware ou *Programador*). O rodapé indica os botões que os abrem a partir de qualquer separador: ⊖ para as *Preferências*, Ⓨ para as notificações (com o seu número).
 - **No modo só de leitura**, as ações ficam no lugar, a cinzento, e dizem porquê quando são premidas.
 
 ## O aspeto: Cadran
@@ -65,7 +67,7 @@ O aspeto do PlayGuard chama-se Cadran: uma barra de ícones para os separadores,
 
 Um sino no cabeçalho, à esquerda da versão, reúne o que precisa da intervenção do pai ou da mãe; Ⓨ abre a lista a partir de qualquer separador. O seu contador conta todas as entradas da lista, a fazer ou de informação (*5* para duas coisas a fazer e três versões mais recentes): âmbar enquanto há uma a fazer, cinzento quando há só informação. Marcar uma entrada como lida, ou ignorá-la, tira-a da contagem. Os distintivos dos separadores contam apenas as entradas a fazer que pertencem a um separador, por isso a sua soma pode ser inferior ao número do sino: a lista di-lo na primeira linha (*7 notificações, 4 delas em separadores*).
 
-À esquerda do sino, o idioma (o seu código, *FR*, *EN*…) e o tema (um sol para claro, uma lua para escuro, um círculo meio preenchido quando segue a consola), depois o tamanho do texto (**AA**, com o A grande a verde-azulado enquanto o texto está maior): um toque abre a mesma lista que em *Preferências*, e **−** propõe-nos a partir de qualquer separador. Um novo tema ou uma nova paleta tem efeito de imediato em todos os ecrãs, sem nada ser refeito; um novo idioma também, com cada ecrã refeito no mesmo separador e o foco na mesma linha, chinês e o seu próprio tipo de letra incluídos. A lista de temas termina com a paleta ([mais abaixo](#preferências)).
+À esquerda do sino, o idioma (o seu código, *FR*, *EN*…) e o tema (um sol para claro, uma lua para escuro, um círculo meio preenchido quando segue a consola), depois o tamanho do texto (**AA**, com o A grande a verde-azulado enquanto o texto está maior): um toque abre a mesma lista que em *Preferências*, e **−** abre as *Preferências* a partir de qualquer separador. Um novo tema ou uma nova paleta tem efeito de imediato em todos os ecrãs, sem nada ser refeito; um novo idioma também, com cada ecrã refeito no mesmo separador e o foco na mesma linha, chinês e o seu próprio tipo de letra incluídos. A lista de temas termina com a paleta ([mais abaixo](#preferências)).
 
 ### A fazer
 
@@ -236,7 +238,7 @@ Por baixo, duas linhas abrem cada uma o seu próprio ecrã: *Resumo* e *Horas de
 
 ### Todos os jogos e a página de um jogo
 
-- **Todos os jogos**, num ecrã próprio: cada jogo jogado no período, os mais jogados primeiro, como **grelha de capas** ou **lista** (Ⓨ alterna, e a escolha é mantida), com os números do jogo selecionado sempre no topo: o seu ícone e nome, o tempo de jogo no período, desde sempre, os arranques e a última vez que foi jogado. Ⓧ escolhe o período (o separador Atividade acompanha). Uma linha por baixo deles abre *Consola › Jogos instalados*.
+- **Todos os jogos**, num ecrã próprio: cada jogo jogado no período, os mais jogados primeiro, como **grelha de capas** ou **lista** (L3 alterna, e a escolha é mantida), com os números do jogo selecionado sempre no topo: o seu ícone e nome, o tempo de jogo no período, desde sempre, os arranques e a última vez que foi jogado. Ⓧ escolhe o período (o separador Atividade acompanha). Uma linha por baixo deles abre *Consola › Jogos instalados*.
 - Os ícones são lidos à volta do jogo selecionado (não no modo applet, para poupar memória); um comando cinzento ocupa o lugar até um chegar, e para um jogo sem ícone.
 - Uma biblioteca grande mostra os primeiros 50 jogos e depois *Mostrar todos os jogos* (100 jogos no máximo no modo applet); a exportação contém-nos sempre todos. O PlayGuard lê 256 jogos no máximo (os desta semana primeiro): para além disso, o separador Atividade, Todos os jogos e a exportação (exceto CSV) dizem que faltam alguns, e o total de sempre não os inclui.
 - **Ⓐ num jogo:** última e primeira vez que foi jogado, arranques e classificação etária, os números de hoje, dos últimos sete dias e de sempre, os sete dias em barras. Depois, uma linha para cada coisa: *Sessões*, *Mês a mês* e *Por conta* (as listas, cada uma no seu ecrã), *Nome e imagem*; um homebrew tem *Jogado por* primeiro. Os jogos eliminados mantêm os seus números de sempre, mesmo um eliminado antes de o PlayGuard ser instalado, desde que o registo de jogo da consola ainda o nomeie, e o seu nome desde que o PlayGuard o tenha visto (senão *Jogo eliminado* e o seu ID do título). Os programas da própria consola (o menu HOME, o Álbum, a Nintendo eShop…) nunca contam como jogos: se aparecer o ID do título de um deles, é chamado pelo seu nome em vez de aparecer como um jogo desconhecido, e um applet que um firmware mais recente acrescente e que o PlayGuard ainda não conheça aparece como *Applet do sistema* com o seu ID do título.

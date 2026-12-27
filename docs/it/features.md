@@ -28,7 +28,9 @@ Le schermate mostrano il tema scuro, quello predefinito di PlayGuard (in inglese
 | Ⓑ | Indietro o annulla (due volte sulla barra laterale per uscire) |
 | Ⓧ | Aggiorna (sulle schede che leggono la console) |
 | Ⓨ | Notifiche, da qualsiasi scheda |
-| **−** | Lingua e tema, da qualsiasi scheda (nel piè di pagina, i primi a essere tolti quando i tasti propri di una schermata hanno bisogno di spazio) |
+| **−** | *Preferenze*, da qualsiasi scheda (nel piè di pagina, i primi a essere tolti quando i tasti propri di una schermata hanno bisogno di spazio) |
+| **L** / **R** | La scheda precedente o successiva in alto, dall'ultima di nuovo alla prima |
+| **L3** | Griglia o elenco, nelle schermate dei giochi |
 | **+** | Salva i limiti per giorno (e la settimana modificata in *Tempo di gioco*) |
 | **ZL** | *Aiuto* su un'impostazione con un **?** accanto al nome |
 | **ZR** | *Annulla*, per qualche secondo dopo che una modifica è stata salvata |
@@ -36,7 +38,7 @@ Le schermate mostrano il tema scuro, quello predefinito di PlayGuard (in inglese
 L'app è organizzata in schede, come le Impostazioni di sistema; ognuna ha la sua sezione qui sotto.
 
 - **Ciò che non è riuscito viene detto in una finestra di dialogo, ciò che è riuscito in un avviso a comparsa.** Una finestra di dialogo dice solo ciò che vale per questa console adesso: che il gioco in corso verrebbe sospeso, solo mentre un gioco è aperto; che l'app Filtro famiglia potrebbe sovrascrivere una modifica, solo mentre è collegata e può sincronizzarsi.
-- **L'intestazione** indica, su ogni scheda, quando il filtro famiglia è sbloccato temporaneamente (la sua pillola), e quando l'app è in sola lettura (la pillola dice allora *Sola lettura*, e le azioni che scriverebbero sono in grigio e rifiutate indicando dove disattivarla); toccarla porta dove si annulla (*Oggi › Riattiva*, la schermata del firmware o *Sviluppatore*). Il piè di pagina indica i tasti che li aprono da qualsiasi scheda: ⊖ per la lingua e il tema, Ⓨ per le notifiche (con il loro numero).
+- **L'intestazione** indica, su ogni scheda, quando il filtro famiglia è sbloccato temporaneamente (la sua pillola), e quando l'app è in sola lettura (la pillola dice allora *Sola lettura*, e le azioni che scriverebbero sono in grigio e rifiutate indicando dove disattivarla); toccarla porta dove si annulla (*Oggi › Riattiva*, la schermata del firmware o *Sviluppatore*). Il piè di pagina indica i tasti che li aprono da qualsiasi scheda: ⊖ per le *Preferenze*, Ⓨ per le notifiche (con il loro numero).
 - **In sola lettura**, le azioni restano al loro posto, in grigio, e dicono perché quando le premi.
 
 ## L'aspetto: Cadran
@@ -65,7 +67,7 @@ L'aspetto di PlayGuard si chiama Cadran: una barra di icone per le schede, una t
 
 Una campanella nell'intestazione, a sinistra della versione, raccoglie ciò che richiede l'intervento del genitore; Ⓨ apre l'elenco da qualsiasi scheda. Il suo contatore conta ogni voce dell'elenco, da fare o per informazione (*5* per due cose da fare e tre versioni più recenti): è ambra finché ce n'è una da fare, grigio quando ci sono solo informazioni. Segnare una voce come letta, o ignorarla, la toglie dal conto. I badge delle schede contano solo le voci da fare che appartengono a una scheda, quindi la loro somma può essere inferiore al numero della campanella: l'elenco lo dice nella prima riga (*7 notifiche, 4 delle quali sulle schede*).
 
-A sinistra della campanella, la lingua (il suo codice, *FR*, *EN*…) e il tema (un sole per il chiaro, una luna per lo scuro, un cerchio pieno a metà quando segue la console), poi la dimensione del testo (**AA**, con la A grande in verde acqua quando il testo è ingrandito): un tocco apre lo stesso elenco di *Preferenze*, e **−** li offre da qualsiasi scheda. Un nuovo tema o una nuova tavolozza ha effetto subito su ogni schermata, senza rifare nulla; una nuova lingua anche, con ogni schermata rifatta sulla stessa scheda e il focus sulla stessa riga, cinese e il suo carattere compresi. L'elenco dei temi finisce con la tavolozza ([più sotto](#preferenze)).
+A sinistra della campanella, la lingua (il suo codice, *FR*, *EN*…) e il tema (un sole per il chiaro, una luna per lo scuro, un cerchio pieno a metà quando segue la console), poi la dimensione del testo (**AA**, con la A grande in verde acqua quando il testo è ingrandito): un tocco apre lo stesso elenco di *Preferenze*, e **−** apre le *Preferenze* da qualsiasi scheda. Un nuovo tema o una nuova tavolozza ha effetto subito su ogni schermata, senza rifare nulla; una nuova lingua anche, con ogni schermata rifatta sulla stessa scheda e il focus sulla stessa riga, cinese e il suo carattere compresi. L'elenco dei temi finisce con la tavolozza ([più sotto](#preferenze)).
 
 ### Da fare
 
@@ -236,7 +238,7 @@ Sotto, due righe aprono ciascuna una propria schermata: *Riepilogo* e *Orari di 
 
 ### Tutti i giochi e la pagina di un gioco
 
-- **Tutti i giochi**, in una schermata a parte: ogni gioco giocato nel periodo, i più giocati per primi, come **griglia di copertine** o come **elenco** (Ⓨ cambia, e la scelta viene ricordata), con i dati del gioco selezionato sempre in alto: icona e nome, il tempo di gioco del periodo, il totale di sempre, gli avvii e l'ultima partita. Ⓧ sceglie il periodo (la scheda Attività segue). Una riga sotto di essi apre *Console › Giochi installati*.
+- **Tutti i giochi**, in una schermata a parte: ogni gioco giocato nel periodo, i più giocati per primi, come **griglia di copertine** o come **elenco** (L3 cambia, e la scelta viene ricordata), con i dati del gioco selezionato sempre in alto: icona e nome, il tempo di gioco del periodo, il totale di sempre, gli avvii e l'ultima partita. Ⓧ sceglie il periodo (la scheda Attività segue). Una riga sotto di essi apre *Console › Giochi installati*.
 - Le icone vengono lette intorno al gioco selezionato (non in modalità applet, per risparmiare memoria); un controller grigio le sostituisce finché non arrivano, e per un gioco che non ne ha.
 - Una libreria grande mostra i primi 50 giochi, poi *Mostra tutti i giochi* (al massimo 100 giochi in modalità applet); l'esportazione li contiene sempre tutti. PlayGuard legge al massimo 256 giochi (prima quelli di questa settimana): oltre, la scheda Attività, Tutti i giochi e l'esportazione (non il CSV) dicono che ne mancano alcuni, e il totale di sempre li esclude.
 - **Ⓐ su un gioco:** ultima e prima partita, avvii e classificazione per età, le cifre di oggi, degli ultimi sette giorni e di sempre, i sette giorni a barre. Poi una riga per ciascuna cosa: *Sessioni*, *Mese per mese* e *Per utente* (i loro elenchi, ognuno su una sua schermata), *Nome e immagine*; un homebrew ha prima *Giocato da*. I giochi eliminati conservano i dati di sempre, anche uno eliminato prima dell'installazione di PlayGuard purché il registro di gioco della console lo nomini ancora, e il loro nome una volta che PlayGuard l'ha visto (altrimenti *Gioco eliminato* e il suo ID titolo). I programmi della console stessa (il menu HOME, l'Album, il Nintendo eShop…) non contano mai come giochi: se compare l'ID titolo di uno di essi, viene chiamato con il suo nome anziché come gioco sconosciuto, e un applet che un firmware più recente aggiunge e che PlayGuard non conosce ancora compare come *Applet di sistema* con il suo ID titolo.

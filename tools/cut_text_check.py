@@ -41,8 +41,8 @@ SIZES = ("normal", "large")
 HOME_LOOKS = ("mosaique", "horizon")   # the appearances with a main screen of their own
 CHOICE = "choice"          # as after an update, nothing set up: the look asked, where the settings went, the first steps
 TABS = 9                # the rail: Today … About
-PREFS_LINES = 7          # Preferences' menu: Appearance … Sidebar
-TEXT_SIZE = 2            # the one of them that opens a list (from 0)
+PREFS_LINES = 8          # Preferences' menu: Appearance … Sidebar
+LISTS = (2, 3)           # Text size and Density open a list, not a screen (from 0)
 TIMER_LINES = 7          # Play timer's lines: Per-day limits … Advanced (no pauses, the timer suspends)
 ABOUT_LINES = 4          # Help and about's lines that open a screen, developer mode on: Updates … Developer
 CONSOLE = 4              # the rail's tabs (from 0)
@@ -153,7 +153,7 @@ def walk_prefs():
         press("Down")
     press("Right")
     for line in range(PREFS_LINES):
-        if line != TEXT_SIZE:           # a list, not a screen
+        if line not in LISTS:           # a screen
             press("Return")
             time.sleep(TAB_WAIT_S)
             press("Escape")

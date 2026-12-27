@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "tab/activity_tab.hpp"
 
 #include <algorithm>
@@ -95,7 +96,7 @@ ActivityTab::ActivityTab()
     capped->setSingleLine(false);
     note->setSingleLine(false);
     // Ⓧ reads the data again, however recent the last read.
-    this->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
+    this->registerAction("playguard/hints/refresh"_i18n, keys::REFRESH, [this](aurore::View*) {
         klog::debug("tab", "activity: data read again (X)");
         this->pt_read = false;   // the limits too
         this->fetch(true);

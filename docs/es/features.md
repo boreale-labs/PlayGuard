@@ -28,7 +28,9 @@ Las capturas muestran el tema oscuro, el predeterminado de PlayGuard (en inglés
 | Ⓑ | Volver o cancelar (dos veces en la barra lateral para salir) |
 | Ⓧ | Actualizar (en las pestañas que leen la consola) |
 | Ⓨ | Notificaciones, desde cualquier pestaña |
-| **−** | Idioma y tema, desde cualquier pestaña (en el pie de página, lo primero que se omite cuando los botones propios de una pantalla necesitan el espacio) |
+| **−** | *Preferencias*, desde cualquier pestaña (en el pie de página, lo primero que se omite cuando los botones propios de una pantalla necesitan el espacio) |
+| **L** / **R** | La pestaña anterior o siguiente arriba, de la última a la primera |
+| **L3** | Cuadrícula o lista, en las pantallas de juegos |
 | **+** | Guarda los límites por día (y la semana editada en *Tiempo de juego*) |
 | **ZL** | *Ayuda* sobre un ajuste con un **?** junto a su nombre |
 | **ZR** | *Deshacer*, durante unos segundos después de guardar un cambio |
@@ -36,7 +38,7 @@ Las capturas muestran el tema oscuro, el predeterminado de PlayGuard (en inglés
 La aplicación está organizada en pestañas, como la configuración de la consola; cada una tiene su sección a continuación.
 
 - **Lo que ha fallado se indica en un cuadro de diálogo; lo que ha funcionado, en un aviso breve.** Un cuadro de diálogo solo dice lo que se aplica a esta consola en ese momento: que el juego en curso se suspendería, solo mientras hay un juego abierto; que la aplicación móvil podría sobrescribir un cambio, solo mientras está vinculada y puede sincronizarse.
-- **La cabecera** indica, en todas las pestañas, cuándo el control parental está desbloqueado temporalmente (su píldora), y cuándo la aplicación está en solo lectura (su píldora dice entonces *Solo lectura*, y las acciones que escribirían aparecen en gris y se rechazan indicando dónde desactivarlo); al tocarla, lleva a donde se deshace (*Hoy › Reactivar*, la pantalla del firmware o *Desarrollador*). El pie de página indica los botones que los abren desde cualquier pestaña: ⊖ para el idioma y el tema, Ⓨ para las notificaciones (con su número).
+- **La cabecera** indica, en todas las pestañas, cuándo el control parental está desbloqueado temporalmente (su píldora), y cuándo la aplicación está en solo lectura (su píldora dice entonces *Solo lectura*, y las acciones que escribirían aparecen en gris y se rechazan indicando dónde desactivarlo); al tocarla, lleva a donde se deshace (*Hoy › Reactivar*, la pantalla del firmware o *Desarrollador*). El pie de página indica los botones que los abren desde cualquier pestaña: ⊖ para *Preferencias*, Ⓨ para las notificaciones (con su número).
 - **En solo lectura**, las acciones siguen en su sitio, en gris, y explican por qué al pulsarlas.
 
 ## El aspecto: Cadran
@@ -65,7 +67,7 @@ El aspecto de PlayGuard se llama Cadran: una barra de iconos para las pestañas,
 
 Una campana en la cabecera, a la izquierda de la versión, reúne lo que requiere la atención del padre o la madre; Ⓨ abre la lista desde cualquier pestaña. Su contador cuenta todas las entradas de la lista, por hacer o de información (*5* para dos cosas por hacer y tres versiones más recientes): en ámbar mientras haya alguna por hacer, en gris cuando solo hay información. Marcar una entrada como leída, o ignorarla, la quita del recuento. Los contadores de las pestañas solo cuentan las entradas por hacer que pertenecen a una pestaña, así que su suma puede ser menor que el número de la campana: la lista lo dice en su primera línea (*7 notificaciones, 4 de ellas en las pestañas*).
 
-A la izquierda de la campana, el idioma (su código, *FR*, *EN*…) y el tema (un sol para el claro, una luna para el oscuro, un círculo medio lleno cuando sigue a la consola), y luego el tamaño del texto (**AA**, con su A grande en turquesa mientras el texto está agrandado): al tocarlos se abre la misma lista que en *Preferencias*, y **−** los ofrece desde cualquier pestaña. Un nuevo tema o una nueva paleta se aplica al instante en todas las pantallas, sin rehacer nada; un nuevo idioma también, y cada pantalla se rehace en la misma pestaña con el foco en la misma línea, chino y su propia fuente incluidos. La lista de temas termina con la paleta ([más abajo](#preferencias)).
+A la izquierda de la campana, el idioma (su código, *FR*, *EN*…) y el tema (un sol para el claro, una luna para el oscuro, un círculo medio lleno cuando sigue a la consola), y luego el tamaño del texto (**AA**, con su A grande en turquesa mientras el texto está agrandado): al tocarlos se abre la misma lista que en *Preferencias*, y **−** abre *Preferencias* desde cualquier pestaña. Un nuevo tema o una nueva paleta se aplica al instante en todas las pantallas, sin rehacer nada; un nuevo idioma también, y cada pantalla se rehace en la misma pestaña con el foco en la misma línea, chino y su propia fuente incluidos. La lista de temas termina con la paleta ([más abajo](#preferencias)).
 
 ### Por hacer
 
@@ -236,7 +238,7 @@ Debajo, dos líneas abren cada una su propia pantalla: *Resumen* y *Horas de jue
 
 ### Todos los juegos y la página de un juego
 
-- **Todos los juegos**, en una pantalla propia: cada juego jugado en el periodo, el más jugado primero, como **cuadrícula de portadas** o como **lista** (Ⓨ cambia, y la elección se conserva), con las cifras del juego seleccionado siempre arriba: su icono y su nombre, el tiempo de juego del periodo, el total, los inicios y la última partida. Ⓧ elige el periodo (la pestaña Actividad lo sigue). Una línea debajo abre *Consola › Juegos instalados*.
+- **Todos los juegos**, en una pantalla propia: cada juego jugado en el periodo, el más jugado primero, como **cuadrícula de portadas** o como **lista** (L3 cambia, y la elección se conserva), con las cifras del juego seleccionado siempre arriba: su icono y su nombre, el tiempo de juego del periodo, el total, los inicios y la última partida. Ⓧ elige el periodo (la pestaña Actividad lo sigue). Una línea debajo abre *Consola › Juegos instalados*.
 - Los iconos se leen alrededor del juego seleccionado (no en modo applet, para ahorrar memoria); un mando gris los sustituye hasta que llegan, y para un juego que no tiene.
 - Una biblioteca grande muestra sus 50 primeros juegos y luego *Mostrar todos los juegos* (100 juegos como máximo en modo applet); la exportación siempre los incluye todos. PlayGuard lee 256 juegos como máximo (primero los de esta semana): por encima, la pestaña Actividad, Todos los juegos y la exportación (salvo CSV) indican que faltan algunos, y el total de siempre los deja fuera.
 - **Ⓐ en un juego:** última y primera partida, inicios y clasificación por edad, las cifras de hoy, de los últimos siete días y de siempre, y los siete días en barras. Después, una línea para cada cosa: *Sesiones*, *Mes a mes* y *Por cuenta de usuario* (sus listas, cada una en su pantalla), *Nombre e imagen*; un homebrew tiene primero *Jugado por*. Los juegos eliminados conservan sus cifras de siempre, incluso uno eliminado antes de instalar PlayGuard mientras el registro de juego de la consola todavía lo nombre, y su nombre en cuanto PlayGuard lo ha visto (si no, *Juego eliminado* y su ID de título). Los programas de la propia consola (el menú HOME, el Álbum, Nintendo eShop…) nunca cuentan como juegos: si aparece el ID de título de alguno de ellos, se le llama por su nombre y no como un juego desconocido, y un applet que añade un firmware más reciente y que PlayGuard aún no conoce aparece como *Applet del sistema* con su ID de título.

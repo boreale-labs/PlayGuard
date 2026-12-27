@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "activity/forwarders_activity.hpp"
 
 #include <algorithm>
@@ -162,7 +163,7 @@ void ForwardersActivity::offer_undo(std::function<void()> undo)
     this->withdraw_undo();
     aurore::View* view = this->getContentView();
     std::weak_ptr<bool> weak = this->alive;
-    this->undo_action = view->registerAction("playguard/history/undo_hint"_i18n, aurore::BUTTON_RT, [this, weak, undo](aurore::View*) {
+    this->undo_action = view->registerAction("playguard/history/undo_hint"_i18n, keys::UNDO, [this, weak, undo](aurore::View*) {
         if (weak.expired()) return true;
         this->withdraw_undo();
         undo();

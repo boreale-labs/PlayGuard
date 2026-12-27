@@ -27,7 +27,9 @@ The screenshots show the dark theme, PlayGuard's default.
 | Ⓑ | Back or cancel (twice on the sidebar to exit) |
 | Ⓧ | Refresh (on the tabs that read the console) |
 | Ⓨ | Notifications, from any tab |
-| **−** | Language and theme, from any tab (in the footer, left out first when a screen's own keys need the room) |
+| **−** | *Preferences*, from any tab (in the footer, left out first when a screen's own keys need the room) |
+| **L** / **R** | The tab before or after at the top, round from the last to the first |
+| **L3** | Grid or list, on the games screens |
 | **+** | Saves per-day limits (and the week edited on *Play timer*) |
 | **ZL** | *Help* on a setting with a **?** beside its name |
 | **ZR** | *Undo*, for a few seconds after a change is saved |
@@ -35,7 +37,7 @@ The screenshots show the dark theme, PlayGuard's default.
 The app is organised in tabs, like System Settings; each has its section below.
 
 - **What failed is said in a dialog, what worked in a toast.** A dialog only says what applies to this console now: that the game in progress would be suspended, only while a game is open; that the companion app could overwrite a change, only while it is linked and can sync.
-- **The header** says, on every tab, while parental controls are temporarily unlocked (its pill), and while the app is read-only (its pill then says *Read-only*, the actions that would write greyed and refused with where to turn it off); a tap on it goes where it is undone (*Today › Turn back on*, the firmware screen or *Developer*). The footer shows the keys that open them from any tab: ⊖ for the language and theme, Ⓨ for the notifications (with their count).
+- **The header** says, on every tab, while parental controls are temporarily unlocked (its pill), and while the app is read-only (its pill then says *Read-only*, the actions that would write greyed and refused with where to turn it off); a tap on it goes where it is undone (*Today › Turn back on*, the firmware screen or *Developer*). The footer shows the keys that open them from any tab: ⊖ for *Preferences*, Ⓨ for the notifications (with their count).
 - **In read-only mode**, actions stay in place, greyed, and say why when pressed.
 
 ## The look: Cadran
@@ -64,7 +66,7 @@ PlayGuard's look is called Cadran: an icon rail for the tabs, a navy or cool-whi
 
 A bell in the header, left of the version, gathers what needs the parent; Ⓨ opens the list from any tab. Its badge counts every entry in the list, to do or for information (*5* for two things to do and three newer releases): amber while one is to do, grey when there is information alone. Marking an entry as read, or ignoring one, takes it off the count. The tabs' badges count only the entries to do that belong to a tab, so their sum can be lower than the bell's number: the list says so on its first line (*7 notifications, 4 of them on tabs*).
 
-Left of the bell, the language (its code, *FR*, *EN*…) and the theme (a sun for light, a moon for dark, a half-filled circle when it follows the console), then the text size (**AA**, its large A in teal while the text is larger): a tap opens the same list as *Preferences*, and **−** offers them from any tab. A new theme or palette takes effect at once on every screen, nothing made again; a new language too, every screen made again on the same tab with the focus on the same line, Chinese and its own font included. The theme list ends with the palette ([below](#preferences)).
+Left of the bell, the language (its code, *FR*, *EN*…) and the theme (a sun for light, a moon for dark, a half-filled circle when it follows the console), then the text size (**AA**, its large A in teal while the text is larger): a tap opens the same list as *Preferences*, and **−** opens *Preferences* from any tab. A new theme or palette takes effect at once on every screen, nothing made again; a new language too, every screen made again on the same tab with the focus on the same line, Chinese and its own font included. The theme list ends with the palette ([below](#preferences)).
 
 ### To do
 
@@ -234,7 +236,7 @@ Then a line for each of what follows, on a screen of its own: *All games*, *Summ
 
 ### All games and a game's page
 
-- **All games**, on a screen of their own: every game played over the period, most played first, as a **grid of covers** or a **list** (Ⓨ switches, and the choice is kept), with the selected game's figures always on top: its icon and name, the period's play time, all time, launches and last play. Ⓧ picks the period (the Activity tab follows). On a computer, typing the first letters of a name goes to the game, here and in *Installed games*. A line under them opens *Console › Installed games*.
+- **All games**, on a screen of their own: every game played over the period, most played first, as a **grid of covers** or a **list** (L3 switches, and the choice is kept), with the selected game's figures always on top: its icon and name, the period's play time, all time, launches and last play. Ⓧ picks the period (the Activity tab follows). On a computer, typing the first letters of a name goes to the game, here and in *Installed games*. A line under them opens *Console › Installed games*.
 - Icons are read around the selected game (not in applet mode, to spare memory); a grey controller stands in until one arrives, and for a game without one.
 - A large library shows its first 50 games, then *Show every game* (100 games at most in applet mode); the export always holds them all. PlayGuard reads 256 games at most (this week's first): beyond that, the Activity tab, All games and the export (not CSV) say that some are missing, and the all-time total leaves them out.
 - **Ⓐ on a game:** last and first play, launches and age rating, today's, the last seven days' and the all-time figures, the seven days as bars. Then a line each: *Sessions*, *Month by month* and *By user account* (their lists, each on its own screen), *Name and picture*; a homebrew has *Played by* first. Deleted games keep their all-time figures, even one deleted before PlayGuard was installed as long as the console's play log still names it, and their name once PlayGuard has seen it (else *Deleted game* and its title ID). The console's own programs (the HOME menu, the Album, the eShop…) are never counted as games: should one of their title IDs show, it is called by its name rather than as an unknown game, and an applet a newer firmware adds and PlayGuard does not know yet reads *System applet* with its title ID.
@@ -516,7 +518,7 @@ A line at the end of the screen opens *All games* (every game played, all accoun
 - **When it checks:** the last check shows at once; then only the games whose entry changed are checked again (every game once a day, after a firmware update, or with Ⓧ *Check again*), each shown as soon as it is checked. Ⓧ *Check again* opens a dialog: the games' covers leafed through, a bar and the count; *Cancel* stops after the game under way, what was checked stays. With no game listed yet, the covers go by in the card while it checks.
 - **All fine:** a card says how many games look fine and when they were checked, with one *Check again* (the footer does not repeat it) and, under it, *All games* (what the Activity tab lists). How long the check took goes to the diagnostic report, not to the screen.
 - Several broken games at once points to the SD card or to a game installed from the other storage (sysMMC / emuMMC).
-- Ⓡ shows the games as a **list** or as **covers** (icon, name and problem; the choice is kept), as *All games* does.
+- L3 shows the games as a **list** or as **covers** (icon, name and problem; the choice is kept), as *All games* does.
 
 ### System versions and information
 

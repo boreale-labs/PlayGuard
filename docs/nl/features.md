@@ -28,7 +28,9 @@ De schermafbeeldingen tonen het donkere thema, de standaard van PlayGuard (in he
 | Ⓑ | Terug of annuleren (twee keer in de zijbalk om af te sluiten) |
 | Ⓧ | Vernieuwen (op de tabbladen die de console lezen) |
 | Ⓨ | Meldingen, vanuit elk tabblad |
-| **−** | Taal en thema, vanuit elk tabblad (in de voettekst, als eerste weggelaten wanneer de eigen knoppen van een scherm de ruimte nodig hebben) |
+| **−** | *Voorkeuren*, vanuit elk tabblad (in de voettekst, als eerste weggelaten wanneer de eigen knoppen van een scherm de ruimte nodig hebben) |
+| **L** / **R** | Het vorige of volgende tabblad bovenaan, van het laatste weer naar het eerste |
+| **L3** | Raster of lijst, op de schermen met games |
 | **+** | Slaat de limieten per dag op (en de week die in *Speeltijdtimer* is bewerkt) |
 | **ZL** | *Hulp* bij een instelling met een **?** naast de naam |
 | **ZR** | *Ongedaan maken*, een paar seconden nadat een wijziging is opgeslagen |
@@ -36,7 +38,7 @@ De schermafbeeldingen tonen het donkere thema, de standaard van PlayGuard (in he
 De app is in tabbladen ingedeeld, zoals de systeeminstellingen; elk tabblad heeft hieronder een eigen sectie.
 
 - **Wat mislukt, staat in een dialoogvenster; wat lukt, in een korte melding.** Een dialoogvenster zegt alleen wat nu voor deze console geldt: dat de lopende game zou worden onderbroken, alleen zolang er een game open is; dat de smartphone-app een wijziging zou kunnen overschrijven, alleen zolang die gekoppeld is en kan synchroniseren.
-- **De kopregel** geeft op elk tabblad aan wanneer ouderlijk toezicht tijdelijk ontgrendeld is (met de pil), en wanneer de app alleen-lezen is (de pil zegt dan *Alleen-lezen*; acties die zouden schrijven zijn grijs en worden geweigerd, met waar je het uitzet); erop tikken brengt je naar de plek waar je het ongedaan maakt (*Vandaag › Weer inschakelen*, het firmwarescherm of *Ontwikkelaar*). De voettekst toont de knoppen die ze vanuit elk tabblad openen: ⊖ voor de taal en het thema, Ⓨ voor de meldingen (met hun aantal).
+- **De kopregel** geeft op elk tabblad aan wanneer ouderlijk toezicht tijdelijk ontgrendeld is (met de pil), en wanneer de app alleen-lezen is (de pil zegt dan *Alleen-lezen*; acties die zouden schrijven zijn grijs en worden geweigerd, met waar je het uitzet); erop tikken brengt je naar de plek waar je het ongedaan maakt (*Vandaag › Weer inschakelen*, het firmwarescherm of *Ontwikkelaar*). De voettekst toont de knoppen die ze vanuit elk tabblad openen: ⊖ voor *Voorkeuren*, Ⓨ voor de meldingen (met hun aantal).
 - **In alleen-lezenmodus** blijven de acties op hun plaats, grijs, en zeggen ze waarom als je erop drukt.
 
 ## Het uiterlijk: Cadran
@@ -65,7 +67,7 @@ Het uiterlijk van PlayGuard heet Cadran: een smalle balk met iconen voor de tabb
 
 Een bel in de kopregel, links van de versie, verzamelt wat de ouder moet doen; Ⓨ opent de lijst vanuit elk tabblad De badge telt elke melding in de lijst, te doen of ter informatie (*5* bij twee dingen te doen en drie nieuwere releases): oranje zolang er iets te doen is, grijs als er alleen informatie is. Een melding als gelezen markeren of negeren haalt haar uit de telling. De badges van de tabbladen tellen alleen de meldingen te doen die bij een tabblad horen, dus hun som kan lager zijn dan het getal op de bel: de lijst zegt dat op de eerste regel (*7 meldingen, 4 op tabbladen*).
 
-Links van de bel staan de taal (de code, *FR*, *EN*…) en het thema (een zon voor licht, een maan voor donker, een half gevulde cirkel als het de console volgt), en daarna de tekstgrootte (**AA**, met de grote A in blauwgroen zolang de tekst groter is): een tik opent dezelfde lijst als in *Voorkeuren*, en **−** biedt ze aan vanuit elk tabblad. Een nieuw thema of een nieuw palet geldt meteen op elk scherm, zonder dat er iets opnieuw wordt opgebouwd; een nieuwe taal ook, waarbij elk scherm op hetzelfde tabblad opnieuw wordt opgebouwd met de focus op dezelfde regel, Chinees en zijn eigen lettertype inbegrepen. De lijst met thema's eindigt met het palet ([hieronder](#voorkeuren)).
+Links van de bel staan de taal (de code, *FR*, *EN*…) en het thema (een zon voor licht, een maan voor donker, een half gevulde cirkel als het de console volgt), en daarna de tekstgrootte (**AA**, met de grote A in blauwgroen zolang de tekst groter is): een tik opent dezelfde lijst als in *Voorkeuren*, en **−** opent *Voorkeuren* vanuit elk tabblad. Een nieuw thema of een nieuw palet geldt meteen op elk scherm, zonder dat er iets opnieuw wordt opgebouwd; een nieuwe taal ook, waarbij elk scherm op hetzelfde tabblad opnieuw wordt opgebouwd met de focus op dezelfde regel, Chinees en zijn eigen lettertype inbegrepen. De lijst met thema's eindigt met het palet ([hieronder](#voorkeuren)).
 
 ### Te doen
 
@@ -236,7 +238,7 @@ Daaronder openen twee regels elk een eigen scherm: *Samenvatting* en *Speeltijde
 
 ### Alle games en de pagina van een game
 
-- **Alle games**, op een eigen scherm: elke game die in de periode is gespeeld, de meest gespeelde eerst, als **raster van covers** of als **lijst** (Ⓨ wisselt, en de keuze wordt onthouden), met de cijfers van de geselecteerde game altijd bovenaan: het icoontje en de naam, de speeltijd in de periode, in totaal, het aantal keer gestart en de laatste keer gespeeld. Ⓧ kiest de periode (het tabblad Activiteit volgt). Een regel eronder opent *Console › Geïnstalleerde games*.
+- **Alle games**, op een eigen scherm: elke game die in de periode is gespeeld, de meest gespeelde eerst, als **raster van covers** of als **lijst** (L3 wisselt, en de keuze wordt onthouden), met de cijfers van de geselecteerde game altijd bovenaan: het icoontje en de naam, de speeltijd in de periode, in totaal, het aantal keer gestart en de laatste keer gespeeld. Ⓧ kiest de periode (het tabblad Activiteit volgt). Een regel eronder opent *Console › Geïnstalleerde games*.
 - Icoontjes worden rond de geselecteerde game gelezen (niet in appletmodus, om geheugen te sparen); een grijze controller staat er tot er een binnenkomt, en bij een game zonder icoontje.
 - Een grote bibliotheek toont de eerste 50 games, dan *Alle games tonen* (hoogstens 100 games in appletmodus); de export bevat ze altijd allemaal. PlayGuard leest hoogstens 256 games (die van deze week eerst): daarboven melden het tabblad Activiteit, Alle games en de export (niet CSV) dat er enkele ontbreken, en het totaal van altijd laat ze weg.
 - **Ⓐ op een game:** laatst en eerst gespeeld, het aantal keer gestart en de leeftijdsclassificatie, de cijfers van vandaag, van de afgelopen zeven dagen en van altijd, de zeven dagen als staven. Daarna elk een regel: *Sessies*, *Maand per maand* en *Per gebruikersaccount* (hun lijsten, elk op een eigen scherm), *Naam en afbeelding*; een homebrew heeft eerst *Gespeeld door*. Verwijderde games houden hun totale cijfers, zelfs een game die werd verwijderd voordat PlayGuard was geïnstalleerd, zolang het speellog van de console hem nog noemt, en hun naam zodra PlayGuard die heeft gezien (anders *Verwijderde game* en de titel-ID). De eigen programma's van de console (het HOME-menu, het Album, de Nintendo eShop…) tellen nooit als games: verschijnt de titel-ID van een ervan, dan wordt het bij zijn naam genoemd in plaats van als onbekende game, en een applet die een nieuwere firmware toevoegt en die PlayGuard nog niet kent, heet *Systeemapplet* met zijn titel-ID.

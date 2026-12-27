@@ -1841,9 +1841,6 @@
         "offline": "離線：{} 儲存的說明。",
         "failed": "無法取得說明。按 X 重試。"
     },
-    "quick": {
-        "hint": "語言和主題"
-    },
     "notices": {
         "pin_missing": "尚未設定家長監護",
         "pin_missing_detail": "還沒有 PIN：主機未受保護。",

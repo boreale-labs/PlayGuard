@@ -132,6 +132,7 @@
   "autosync_off": {"label": "«Sincronizza l'orologio via Internet» disattivato"},
   "network_offset": {"label": "Orologio di rete avanti di (s)"},
   "ntp": {"label": "Server dell'ora", "options": {"": "Rispondono", "offline": "Nessuno risponde"}},
+  "direct_link": {"label": "Collegamento diretto tra console (ancora senza schermata)", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "Ora della console, bloccata", "help": "Nel fuso orario del browser."},
   "skip": {"label": "Ora della console avanti di (s)", "help": "Un gioco avviato per tutto il tempo: il tempo rimanente cala altrettanto. I pulsanti sotto lo schermo la mandano avanti."},
   "idle": {"label": "Nessun gioco in corso"},

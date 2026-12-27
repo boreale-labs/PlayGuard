@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "ui/keys.hpp"
 #include "tab/clock_tab.hpp"
 
 #include <algorithm>
@@ -119,7 +120,7 @@ ClockTab::ClockTab()
     // Clocks tick and a measurement expires: keep the screen current.
     this->enable_auto_refresh(1000);
     // Ⓧ reads the clocks again at once (the timer moves them forward between reads).
-    this->registerAction("playguard/hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
+    this->registerAction("playguard/hints/refresh"_i18n, keys::REFRESH, [this](aurore::View*) {
         klog::debug("tab", "clock: clocks read again (X)");
         this->snap_ok = false;
         this->refresh();

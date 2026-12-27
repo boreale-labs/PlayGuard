@@ -132,6 +132,7 @@
   "autosync_off": {"label": "«Синхронизировать часы через интернет» выключено"},
   "network_offset": {"label": "Сетевые часы спешат на (с)"},
   "ntp": {"label": "Серверы времени", "options": {"": "Отвечают", "offline": "Ни один не отвечает"}},
+  "direct_link": {"label": "Прямая связь между консолями (пока без экрана)", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "Время консоли, зафиксировано", "help": "В часовом поясе браузера."},
   "skip": {"label": "Часы консоли переведены вперёд на (с)", "help": "Всё это время идёт игра: оставшееся время уменьшается на столько же. Кнопки под экраном переводят часы."},
   "idle": {"label": "Никакая игра не запущена"},

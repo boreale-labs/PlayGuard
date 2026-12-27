@@ -132,6 +132,7 @@
   "autosync_off": {"label": "„Uhr über das Internet synchronisieren“ aus"},
   "network_offset": {"label": "Netzwerkuhr vor um (s)"},
   "ntp": {"label": "Zeitserver", "options": {"": "Antworten", "offline": "Keiner antwortet"}},
+  "direct_link": {"label": "Direktverbindung zwischen Konsolen (noch ohne Bildschirm)", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "Uhrzeit der Konsole, eingefroren", "help": "In der Zeitzone des Browsers."},
   "skip": {"label": "Uhrzeit der Konsole vorgestellt um (s)", "help": "Die ganze Zeit wird gespielt: Die Restzeit sinkt um ebenso viel. Die Tasten unter dem Bildschirm stellen sie vor."},
   "idle": {"label": "Kein Spiel läuft"},

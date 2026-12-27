@@ -1841,9 +1841,6 @@
         "offline": "Offline: note salvate il {}.",
         "failed": "Impossibile recuperare le note. Premi X per riprovare."
     },
-    "quick": {
-        "hint": "Lingua e tema"
-    },
     "notices": {
         "pin_missing": "Il filtro famiglia non è configurato",
         "pin_missing_detail": "Ancora nessun PIN: la console non è protetta.",

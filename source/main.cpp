@@ -82,6 +82,7 @@
 #include "tab/play_timer_tab.hpp"
 #include "tab/preferences_tab.hpp"
 #include "tab/protection_tab.hpp"
+#include "ui/keys.hpp"
 #include "ui/festive_overlay.hpp"
 #include "ui/play_ui.hpp"
 #include "util/appearance.hpp"
@@ -451,6 +452,7 @@ void register_views()
     aurore::Application::registerXMLView("BackupsTab",      BackupsTab::create);
     aurore::Application::registerXMLView("ConsoleTab",      ConsoleTab::create);
     aurore::Application::registerXMLView("ConnectionsTab",  ConnectionsTab::create);
+    keys::map_keyboard();   // L3 and R3 on a keyboard (desktop, web)
     aurore::Application::registerXMLView("PreferencesTab",  PreferencesTab::create);
     aurore::Application::registerXMLView("AboutTab",        AboutTab::create);
 

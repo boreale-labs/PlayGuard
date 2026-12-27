@@ -1841,9 +1841,6 @@
         "offline": "Offline: notes kept from {}.",
         "failed": "The notes could not be fetched. Press X to try again."
     },
-    "quick": {
-        "hint": "Language & theme"
-    },
     "notices": {
         "pin_missing": "Parental controls are not set up",
         "pin_missing_detail": "No PIN yet: the console is not protected.",

@@ -132,6 +132,7 @@
   "autosync_off": {"label": "« Synchroniser l'horloge via Internet » désactivé"},
   "network_offset": {"label": "Horloge réseau en avance de (s)"},
   "ntp": {"label": "Serveurs de temps", "options": {"": "Répondent", "offline": "Aucun ne répond"}},
+  "direct_link": {"label": "Liaison directe entre consoles (pas encore d’écran)", "options": {"": "L'autre console est là", "loop": "Boucle", "alone": "Personne ne vient", "lost": "Liaison perdue", "restricted": "Refusé par le contrôle parental", "unread": "Illisible", "airplane": "Mode avion", "noradio": "Pas de radio", "slow": "Lente", "stuck": "Le réseau ne revient pas"}},
   "now": {"label": "Heure de la console, figée", "help": "Dans le fuseau horaire du navigateur."},
   "skip": {"label": "Heure de la console avancée de (s)", "help": "Un jeu lancé pendant tout ce temps : le temps restant baisse d’autant. Les boutons sous l’écran l’avancent."},
   "idle": {"label": "Aucun jeu en cours"},
