@@ -16,7 +16,10 @@ boreale-link's own numbers (source=boreale-link), never by the app's:
 A release of the app (CARRY_RELEASE_ONLY=1, set by the Makefile) takes the
 first only. PlayGuard and Pulka have the same copy of this file.
 
-Usage: tools/carry_agent.py <folder to write exefs.nsp and version.txt in>
+`--switch2` carries the same agent as a kaiHEN plugin instead (boreale-link.nso,
+toolbox.json and version.txt), always compiled: no release publishes it yet.
+
+Usage: tools/carry_agent.py [--switch2] <folder to write the agent in>
 """
 import hashlib
 import json
@@ -119,6 +122,25 @@ def compile_agent(link, version, commit):
         return f.read(), channel
 
 
+def carry_switch2(dest):
+    """The agent as a kaiHEN plugin (Switch 2): always compiled, no release has one yet."""
+    shutil.rmtree(dest, ignore_errors=True)
+    version, commit = version_of(LINK), git(LINK, "rev-parse", "HEAD")
+    channel = "commit" if git(LINK, "status", "--porcelain", "--untracked-files=no") else "main"
+    subprocess.run([os.environ.get("MAKE", "make"), "--no-print-directory", "-C", os.path.join(LINK, "agent"), "-f", "switch2.mk",
+                    f"AGENT_VERSION={version}", f"AGENT_BUILD={version}-{channel}+{commit[:7]}",
+                    f"AGENT_SOURCE={SOURCE}", f"AGENT_CHANNEL={channel}"], check=True)
+    built = os.path.join(LINK, "agent", "out", "switch2", "kaihen", "plugins", SOURCE)
+    os.makedirs(dest)
+    for name in (f"{SOURCE}.nso", "toolbox.json"):
+        shutil.copyfile(os.path.join(built, name), os.path.join(dest, name))
+    with open(os.path.join(dest, f"{SOURCE}.nso"), "rb") as f:
+        nso = f.read()
+    with open(os.path.join(dest, "version.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(version_txt(version, commit, nso, channel, date_of(LINK)))
+    print(f"carry_agent: Switch 2 plugin {channel} {commit[:7]} ({len(nso)} bytes)")
+
+
 def main(dest):
     # What a build before left must not be taken for this one's.
     shutil.rmtree(dest, ignore_errors=True)
@@ -143,6 +165,9 @@ def main(dest):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) == 3 and sys.argv[1] == "--switch2":
+        carry_switch2(sys.argv[2])
+    elif len(sys.argv) == 2:
+        main(sys.argv[1])
+    else:
         sys.exit(__doc__)
-    main(sys.argv[1])

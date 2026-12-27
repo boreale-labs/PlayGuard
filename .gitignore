@@ -86,6 +86,7 @@ toolchain.txt
 /playguard-rescue.json
 /out-agent
 /build-agent
+/build-agent-switch2
 /smoke-rescue
 /smoke-devbuild
 /smoke-sync
