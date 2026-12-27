@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "app.hpp"
 #include "action/report_sections.hpp"
 #include "core/fw_policy.h"
 
@@ -104,9 +105,12 @@ void install()
     // homebrew menu's keeps cached lists, and the parental controls' session
     // (pctl_ops) has no lock: a screen reading at the same time would close it.
     using diagnostic::On;
-    diagnostic::add_section(&hbmenu_lock::report, On::UiThread, "report: homebrew menu");
-    diagnostic::add_section(&nintendo_dns::report, On::AnyThread, "report: DNS");
-    diagnostic::add_section(&agent_files_section, On::AnyThread, "report: agent files");
+    // The homebrew menu's lock, DNS.mitm and the agent are Atmosphère's.
+    if (!app::switch2()) {
+        diagnostic::add_section(&hbmenu_lock::report, On::UiThread, "report: homebrew menu");
+        diagnostic::add_section(&nintendo_dns::report, On::AnyThread, "report: DNS");
+        diagnostic::add_section(&agent_files_section, On::AnyThread, "report: agent files");
+    }
     diagnostic::add_section([]() {
         std::vector<char> buf(4096);
         time_clock_dump(buf.data(), buf.size());

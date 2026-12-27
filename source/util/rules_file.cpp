@@ -35,6 +35,8 @@ void breaks_of(const nlohmann::json& j, uint16_t* interval_min, uint16_t* pause_
 Rules parse(const std::string& text)
 {
     Rules r;
+    // What a reader gives when there is no file: nothing to tell.
+    if (text.empty()) return r;
     nlohmann::json j;
     if (!json_util::parse(text, &j) || !j.is_object()) {
         klog::warn("rules", "rules file ({} bytes) is not a JSON object, read as invalid", text.size());

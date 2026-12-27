@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "app.hpp"
 #include "action/games_logic.hpp"
 #include "tab/preferences_tab.hpp"
 
@@ -138,7 +139,9 @@ Line notice_line(const char* id, const char* icon, const std::string& title, boo
 
 Lines notice_lines()
 {
-    return { notice_line("pf_notices_system", "chip", "playguard/prefs/notices_system"_i18n, &config::Config::notices_system),
+    settings_lines::Line system = notice_line("pf_notices_system", "chip", "playguard/prefs/notices_system"_i18n, &config::Config::notices_system);
+    system.applies = []() { return !app::switch2(); };   // no system release followed there
+    return { system,
              notice_line("pf_notices_summary", "calendar", "playguard/prefs/notices_summary"_i18n, &config::Config::notices_summary),
              notice_line("pf_notices_reminders", "bell", "playguard/prefs/notices_reminders"_i18n, &config::Config::notices_reminders) };
 }

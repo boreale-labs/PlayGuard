@@ -49,9 +49,13 @@ void console(std::vector<Item>& out)
     const char* S = "Console";
     u32 pin_length = 0;
     const bool read = R_SUCCEEDED(pctl_lock_state(&pin_length, nullptr));
-    out.push_back({ S, !read ? Res::Warn : pin_length ? Res::Pass : Res::Fail,
-                    !read ? "The PIN could not be read" : pin_length ? "A PIN on the console" : "No PIN on the console: the gate has nothing to ask" });
-    switch (forwarders_logic::patches_state(ui::patch_report())) {
+    // No gate on a Switch 2: a console without a PIN is nothing to fix there.
+    const Res no_pin = app::switch2() ? Res::Skip : Res::Fail;
+    out.push_back({ S, !read ? Res::Warn : pin_length ? Res::Pass : no_pin,
+                    !read ? "The PIN could not be read" : pin_length ? "A PIN on the console"
+                    : app::switch2() ? "No PIN on the console" : "No PIN on the console: the gate has nothing to ask" });
+    // Signature patches are Atmosphère's: not looked for on a Switch 2.
+    if (!app::switch2()) switch (forwarders_logic::patches_state(ui::patch_report())) {
         case forwarders_logic::Patches::Ready: out.push_back({ S, Res::Pass, "Signature patches: ready for forwarders" }); break;
         case forwarders_logic::Patches::Unknown:
             out.push_back({ S, Res::Warn, "Signature patches: sys-patch at boot, its log not read" });
@@ -144,8 +148,11 @@ std::vector<Item> run()
 {
     std::vector<Item> out;
     console(out);
-    forwarders_part(out);
-    homebrew_menu(out);
+    // Forwarders and the homebrew menu's lock are Atmosphère's too.
+    if (!app::switch2()) {
+        forwarders_part(out);
+        homebrew_menu(out);
+    }
     return out;
 }
 
@@ -154,7 +161,9 @@ void open()
     const std::vector<Item> items = run();
     SysInfo si;
     sysinfo_get(&si);
-    const std::string storage = sysinfo_storage(&si) == SysStorage_EmuMMC ? "emuMMC"
+    // emuMMC and sysMMC are Atmosphère's words.
+    const std::string storage = app::switch2()                             ? "Switch 2"
+                                : sysinfo_storage(&si) == SysStorage_EmuMMC ? "emuMMC"
                                 : sysinfo_storage(&si) == SysStorage_SysMMC ? "sysMMC"
                                                                              : "storage unknown";
     const self_test_logic::Header h = { app::version(), ui::fw_text(si), storage, ui::now_stamp() };

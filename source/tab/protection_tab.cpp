@@ -95,6 +95,7 @@ Lines ProtectionTab::lines()
         aurore::Application::pushActivity(new ForwardersActivity());
     });
     homebrews.help = "playguard/help/homebrew_menu";
+    homebrews.applies = []() { return !app::switch2(); };   // Atmosphère's, none there
 
     // While linked, the phone app's next sync overwrites what is set here.
     Line phone = settings_lines::opens("sc_companion", "phone", "playguard/pairing/tile"_i18n, [this, na]() {
