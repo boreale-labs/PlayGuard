@@ -27,6 +27,8 @@ static struct {
     size_t got_pin_size;
     u16 pt_block[34];         /* what GetPlayTimerSettings (145601) returns */
     bool no_pin;              /* GetPinCodeLength (1206) returns 0 */
+    char set_pin[16];         /* what SetPinCode (1203) received */
+    bool pin_ignored;         /* 1203 answers OK but 1208 keeps the PIN before */
     unsigned auth_applets;    /* pctlauthShowForConfiguration calls */
     Result auth_result;       /* what it returns */
     unsigned checks;          /* calls of the change check below */
@@ -159,7 +161,7 @@ Result mock_dispatch(Service *srv, u32 command, void *out, size_t out_size,
     /* Inputs that only select what to read: the level (1034), the offset (1044). */
     const bool is_write = (in != NULL && command != 1460 && command != 1034 && command != 1044 &&
                            command != 1904) ||
-        command == 1007 || command == 1043 || command == 1941 || command == 1201 ||
+        command == 1007 || command == 1043 || command == 1941 || command == 1201 || command == 1203 ||
         command == 1451 || command == 1452;
     if (is_write) {
         model.writes++;
@@ -194,6 +196,14 @@ Result mock_dispatch(Service *srv, u32 command, void *out, size_t out_size,
         memcpy(model.got_pin, params.buffers[0].ptr, params.buffers[0].size);
         model.got_pin_size = params.buffers[0].size;
         model.unlocked = model.unlock_effective;
+        return 0;
+    }
+    if (command == 1203) {
+        CHECK(params.buffer_attrs[0] == (SfBufferAttr_HipcPointer | SfBufferAttr_In));
+        REQUIRE(params.buffers[0].ptr != NULL && params.buffers[0].size <= sizeof(model.set_pin));
+        memcpy(model.set_pin, params.buffers[0].ptr, params.buffers[0].size);
+        CHECK(model.set_pin[params.buffers[0].size - 1] == '\0');
+        if (!model.pin_ignored) model.pin = model.set_pin;
         return 0;
     }
     if (command == 1007) { model.unlocked = false; return 0; }
@@ -1521,6 +1531,30 @@ static void test_pin_hmac(void)
     CHECK(pctl_pin_hmac("m", 1, NULL) == NXM_RC_INVALID_ARGUMENT);
 }
 
+static void test_set_pin_code(void)
+{
+    core_set_read_only(false);
+    reset();
+    CHECK(pctl_set_pin_code("0123") == 0);
+    CHECK(strcmp(model.set_pin, "0123") == 0 && model.writes == 1 && model.refs == 0);
+
+    reset();
+    model.pin_ignored = true;
+    CHECK(pctl_set_pin_code("73919") == NXM_RC_NOT_APPLIED);
+
+    const char *bad[] = {"123", "123456789", "12a4", "", NULL};
+    for (unsigned i = 0; i < 5; i++) {
+        reset();
+        CHECK(pctl_set_pin_code(bad[i]) == NXM_RC_INVALID_ARGUMENT);
+        CHECK(model.ipc_calls == 0);
+    }
+
+    core_set_read_only(true);
+    reset();
+    CHECK(pctl_set_pin_code("0123") == NXM_RC_READ_ONLY && model.ipc_calls == 0);
+    core_set_read_only(false);
+}
+
 int main(void)
 {
     test_pin_weak();
@@ -1544,6 +1578,7 @@ int main(void)
     test_read_only();
     test_level_settings_and_rating_org();
     test_ask_pin();
+    test_set_pin_code();
     test_change_check();
     test_reveal_check();
     (void)assert_released;
