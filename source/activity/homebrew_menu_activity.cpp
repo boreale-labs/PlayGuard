@@ -52,7 +52,7 @@ void HomebrewMenuActivity::onContentAvailable()
     this->dressed = std::make_unique<cadran::List>(this->getContentView(), true);
     this->dressed->apply({ { "hm_lock", "lock" }, { "hm_protect_all", "shield" }, { "hm_check", "list" }, { "hm_rescue", "file" } });
     setting_help::attach(lock_cell.getView(), "playguard/help/homebrew_menu");
-    this->getContentView()->registerAction("playguard/forwarders/help"_i18n, keys::HELP, [](aurore::View*) {
+    this->getContentView()->registerAction("playguard/forwarders/help"_i18n, aurore::BUTTON_Y, [](aurore::View*) {
         ui::qr_dialog("playguard/forwarders/help_body"_i18n, app::doc_url("features", "forwarders"));
         return true;
     });

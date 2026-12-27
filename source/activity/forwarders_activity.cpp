@@ -148,7 +148,7 @@ void ForwardersActivity::onContentAvailable()
         this->show_patches();
     }
     // Y: what this screen does, in the guide (a QR code).
-    this->getContentView()->registerAction("playguard/forwarders/help"_i18n, keys::HELP, [](aurore::View*) {
+    this->getContentView()->registerAction("playguard/forwarders/help"_i18n, aurore::BUTTON_Y, [](aurore::View*) {
         ui::qr_dialog("playguard/forwarders/help_body"_i18n, app::doc_url("features", "forwarders"));
         return true;
     });
