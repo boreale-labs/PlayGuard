@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 a18aae8673fb -->
+<!-- translated from docs/compatibility.md, sha256 e3a5067cd4cf -->
 # Kompatibilität
 
 Unterstützte Firmware, Atmosphère und Launcher, emuMMC und sysMMC, und wie PlayGuard sich mit einem Ersatz-Sysmodul vergleicht. Zurück zum [README](../../README.md).

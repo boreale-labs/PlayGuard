@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 a18aae8673fb -->
+<!-- translated from docs/compatibility.md, sha256 e3a5067cd4cf -->
 # 相容性
 
 支援的韌體、Atmosphère 和啟動器，emuMMC 和 sysMMC，以及 PlayGuard 與替代型 sysmodule 的比較。返回 [README](../../README.md)。

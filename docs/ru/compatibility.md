@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 a18aae8673fb -->
+<!-- translated from docs/compatibility.md, sha256 e3a5067cd4cf -->
 # Совместимость
 
 Поддерживаемые прошивки, Atmosphère и загрузчики приложений, emuMMC и sysMMC, и чем PlayGuard отличается от заменяющего sysmodule. Назад к [README](../../README.md).
