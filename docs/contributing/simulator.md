@@ -37,6 +37,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `PLAYGUARD_SIM_MODEL=1` | The console's model, as `setsysGetProductModel` gives it (6, a Switch OLED, by default; the remote link's `system` document) |
 | `PLAYGUARD_SIM_BATTERY_PCT=15` | The battery's charge, in percent (87 by default, `none`: unknown; the remote link's `system` document, which says the console charges unless `PLAYGUARD_SIM_BATTERY` is set) |
 | `PLAYGUARD_SIM_NETWORK=ethernet` | The connection: `wifi` (the default), `ethernet` or `none` |
+| `PLAYGUARD_SIM_DIRECT_LINK=loop\|alone\|lost\|restricted\|unread\|airplane\|noradio\|slow\|stuck` | What the radio of a direct link does (the kit's `sim/sim_direct_link.c`); PlayGuard has no screen for it yet. The values as in the kit's `docs/direct-link.md` |
 | `PLAYGUARD_SIM_EMUMMC=1` | Running on emuMMC |
 | `PLAYGUARD_SIM_BLANK=1` | Atmosphère blanking the serial number |
 | `PLAYGUARD_SIM_APPLET=1` | Applet (album) mode |

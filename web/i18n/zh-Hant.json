@@ -132,6 +132,7 @@
   "autosync_off": {"label": "「透過網際網路同步時鐘」已關閉"},
   "network_offset": {"label": "網路時鐘快了（秒）"},
   "ntp": {"label": "時間伺服器", "options": {"": "有回應", "offline": "全部沒有回應"}},
+  "direct_link": {"label": "主機間直接連線（尚無畫面）", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "固定主機時間", "help": "依瀏覽器的時區。"},
   "skip": {"label": "主機時間往後推（秒）", "help": "期間一直在玩遊戲：剩餘時間也減少同樣多。畫面下方的按鈕可以往後推。"},
   "idle": {"label": "沒有執行中的遊戲"},

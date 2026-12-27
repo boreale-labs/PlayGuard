@@ -19,7 +19,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-#include "ui/keys.hpp"
 #include "sim/sim_archive.hpp"
 #endif
 #ifdef __EMSCRIPTEN__
@@ -83,6 +82,7 @@
 #include "tab/play_timer_tab.hpp"
 #include "tab/preferences_tab.hpp"
 #include "tab/protection_tab.hpp"
+#include "ui/keys.hpp"
 #include "ui/festive_overlay.hpp"
 #include "ui/play_ui.hpp"
 #include "util/appearance.hpp"

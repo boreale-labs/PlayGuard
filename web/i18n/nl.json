@@ -132,6 +132,7 @@
   "autosync_off": {"label": "'Klok synchroniseren via internet' uit"},
   "network_offset": {"label": "Netwerkklok voor met (s)"},
   "ntp": {"label": "Tijdservers", "options": {"": "Antwoorden", "offline": "Geen enkele antwoordt"}},
+  "direct_link": {"label": "Directe verbinding tussen consoles (nog zonder scherm)", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "Tijd van de console, bevroren", "help": "In de tijdzone van de browser."},
   "skip": {"label": "Tijd van de console vooruitgezet met (s)", "help": "Al die tijd wordt er gespeeld: de resterende tijd daalt evenveel. De knoppen onder het scherm zetten hem vooruit."},
   "idle": {"label": "Er draait geen game"},

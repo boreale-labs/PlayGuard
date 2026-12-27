@@ -132,6 +132,7 @@
   "autosync_off": {"label": "'인터넷으로 시계 맞추기' 꺼짐"},
   "network_offset": {"label": "네트워크 시계가 앞선 시간(초)"},
   "ntp": {"label": "시간 서버", "options": {"": "응답함", "offline": "아무것도 응답하지 않음"}},
+  "direct_link": {"label": "본체 간 직접 연결(아직 화면 없음)", "options": {"": "The other console is there", "loop": "Loop", "alone": "Nobody comes", "lost": "Link lost", "restricted": "Refused by parental controls", "unread": "Unreadable", "airplane": "Airplane mode", "noradio": "No radio", "slow": "Slow", "stuck": "Network never comes back"}},
   "now": {"label": "본체 시각 고정", "help": "브라우저의 시간대 기준입니다."},
   "skip": {"label": "본체 시각 앞당기기(초)", "help": "그동안 계속 게임을 플레이한 것으로 보고 남은 시간도 그만큼 줄어듭니다. 화면 아래 버튼으로 앞당길 수 있습니다."},
   "idle": {"label": "실행 중인 게임 없음"},
