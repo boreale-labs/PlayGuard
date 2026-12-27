@@ -3838,7 +3838,7 @@ if SWITCH2:
     wait_until("writing confirmed", lambda: logged("Switch 2: writing confirmed for this run"))
     wait_until("the backup first", lambda: logged("backup: saved to"))
     shot("08_switch2_writable")
-    # The PIN: PlayGuard's own path once proven on a Switch 2 (PLAYGUARD_SIM_SWITCH2_PIN), said as waiting until then.
+    # The PIN: the console's own screen, after a word on the risk.
     key("Escape")
     time.sleep(1)
     key("Left")
@@ -3851,13 +3851,10 @@ if SWITCH2:
     key("Return")
     time.sleep(1)
     shot("09_switch2_pin")
-    if env.get("PLAYGUARD_SIM_SWITCH2_PIN"):
-        key("Right")
-        key("Return")          # Choose a PIN
-        time.sleep(1)
-        shot("10_switch2_pin_entry")
-    elif logged("PIN set directly"):
-        fail("the PIN was set on a Switch 2 before its path is proven")
+    key("Right")
+    key("Return")              # the console's PIN screen
+    wait_until("the PIN read back", lambda: logged("write of the PIN done and read back"))
+    shot("10_switch2_pin_set")
     finish()
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))

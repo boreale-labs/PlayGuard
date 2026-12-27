@@ -88,14 +88,6 @@ Result pctl_set_pin(void)
     sim_end();
     return 0;
 }
-Result pctl_set_pin_code(const char *pin)
-{
-    RO_GUARD();
-    if (sim_fails("pin_entry")) return NXM_RC_NOT_APPLIED;
-    sim_begin()->console.pin_length = (uint32_t)strlen(pin);
-    sim_end();
-    return 0;
-}
 Result pctl_unlock_restriction_temporarily(void)
 {
     RO_GUARD();

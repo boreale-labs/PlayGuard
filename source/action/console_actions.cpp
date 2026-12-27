@@ -11,7 +11,6 @@
 #include "action/pairing_state.hpp"
 #include "action/session_pause.hpp"
 #include "ui/play_ui.hpp"
-#include "util/klog.hpp"
 #include "util/pctl_ops_c.hpp"
 
 using namespace aurore::literals;
@@ -28,59 +27,30 @@ void record(const char* kind, Result rc, const std::string& source)
     else history_flow::record_failure(kind, rc, {}, {}, source);
 }
 
-// A Switch 2 that never met the phone app has no other way to get a PIN: typed
-// twice here, set directly and read back. The PIN is never logged.
-void ask_pin_twice(const std::string& source, std::function<void()> after)
+// The system's own PIN screen, which blocks while shown; the session is released
+// first. On a Switch 2 a PIN is read back after it.
+void register_pin(const std::string& source, std::function<void()> after)
 {
-    auto* ime = aurore::Application::getImeManager();
-    ime->openForPassword(
-        [ime, source, after](std::string first) {
-            aurore::sync([ime, source, after, first]() {
-                const bool digits = first.size() >= 4 && first.size() <= 8 &&
-                                    first.find_first_not_of("0123456789") == std::string::npos;
-                if (!digits) {
-                    ui::info("playguard/security/switch2_pin_digits"_i18n);
-                    return;
-                }
-                ime->openForPassword(
-                    [source, after, first](std::string again) {
-                        if (again != first) {
-                            ui::info("playguard/security/switch2_pin_mismatch"_i18n);
-                            return;
-                        }
-                        const Result rc = pctl_set_pin_code(first.c_str());
-                        klog::info("switch2", "PIN set directly: 0x{:08X}", (unsigned)rc);
-                        record("pin", rc, source);
-                        ui::notify_result(rc, "playguard/security/pin_ok"_i18n, "playguard/security/pin_err"_i18n);
-                        if (after) after();
-                    },
-                    "playguard/security/switch2_pin_again"_i18n, "", 8);
-            });
-        },
-        "playguard/security/switch2_pin_enter"_i18n, "", 8);
-}
-}   // namespace
-
-void set_pin(const std::string& source, std::function<void()> after)
-{
-    if (ui::refuse_read_only()) return;
-    if (app::switch2()) {
-        if (!switch2_writes::pin_open()) {
-            ui::info("playguard/common/switch2_pin_wait"_i18n);
-            return;
-        }
-        ui::confirm_danger("playguard/dev/switch2_pin_body"_i18n, "playguard/dev/switch2_pin_confirm"_i18n,
-                           [source, after]() { aurore::sync([source, after]() { ask_pin_twice(source, after); }); });
-        return;
-    }
-    // Blocks while the system PIN applet is shown; the session is released first.
-    Result rc = pctl_set_pin();
+    Result rc = switch2_writes::set_pin();
     aurore::Logger::info("pctl_set_pin returned 0x{:08X}", (unsigned)rc);
     // Not recorded when it fails. Left with B: nothing changed, nothing to say.
     if (R_SUCCEEDED(rc)) history_flow::record_event("pin", source);
     if (rc != NXM_RC_CANCELLED)
         ui::notify_result(rc, "playguard/security/pin_ok"_i18n, "playguard/security/pin_err"_i18n);
     if (after) after();
+}
+}   // namespace
+
+void set_pin(const std::string& source, std::function<void()> after)
+{
+    if (ui::refuse_read_only()) return;
+    // A Switch 2 offline has no other way to get a PIN: its own screen, after a word on the risk.
+    if (app::switch2()) {
+        ui::confirm_danger("playguard/dev/switch2_pin_body"_i18n, "playguard/dev/switch2_pin_confirm"_i18n,
+                           [source, after]() { aurore::sync([source, after]() { register_pin(source, after); }); });
+        return;
+    }
+    register_pin(source, after);
 }
 
 void unlink(const std::string& source, std::function<void()> after)
@@ -104,10 +74,7 @@ void unlink(const std::string& source, std::function<void()> after)
 void delete_all(const std::string& source, std::function<void()> after)
 {
     if (ui::refuse_read_only()) return;
-    if (app::switch2() && !switch2_writes::pin_open()) {
-        switch2_writes::refuse();
-        return;
-    }
+    if (switch2_writes::refuse()) return;
     // Deleting does not unlink the phone app: while it syncs, say so first.
     std::string question = "playguard/security/delete_body"_i18n;
     PctlStatus status;

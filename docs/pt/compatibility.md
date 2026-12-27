@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 e3a5067cd4cf -->
+<!-- translated from docs/compatibility.md, sha256 0dba47a523a3 -->
 # Compatibilidade
 
 Firmware, Atmosphère e launchers suportados, emuMMC e sysMMC, e como o PlayGuard se compara com um sysmodule de substituição. Voltar ao [README](../../README.md).
@@ -43,7 +43,7 @@ Recomenda-se abrir o PlayGuard sobre um jogo (title override). A aplicação diz
 
 ### Nintendo Switch 2
 
-Não suportada: não há Atmosphère para ela. É possível compilar uma versão experimental para uma Switch 2 com kaiHEN; não faz parte das versões publicadas. Arranca só de leitura em cada abertura. No modo de programador, o *Modo só de leitura* pode ser desativado após um aviso: as definições são primeiro guardadas no cartão SD, e só o nível, as suas restrições e o tempo de jogo podem então ser alterados, a pedido. A escrita não foi verificada em nenhuma consola.
+Não suportada: não há Atmosphère para ela. É possível compilar uma versão experimental para uma Switch 2 com kaiHEN; não faz parte das versões publicadas. Arranca só de leitura em cada abertura. No modo de programador, o *Modo só de leitura* pode ser desativado após um aviso: as definições são primeiro guardadas no cartão SD, e só o PIN (escrito no ecrã da própria consola), o nível, as suas restrições e o tempo de jogo podem então ser alterados, a pedido. A escrita não foi verificada em nenhuma consola.
 
 ### Firmware mais recente
 

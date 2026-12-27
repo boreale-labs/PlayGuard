@@ -40,8 +40,7 @@
         "applied": "已保存。",
         "read_only_note": "只读模式：目前无法通过本应用进行任何更改。",
         "switch2_note": "Nintendo Switch 2：PlayGuard 在此以只读方式启动。尚未在此主机上验证写入；可在开发者模式中开启。",
-        "switch2_blocked": "暂时无法在 Switch 2 上使用：PlayGuard 在此只能修改限制级别、限制内容和游玩计时器。",
-        "switch2_pin_wait": "在 Switch 2 上创建 PIN 码尚未在此类主机上试验过。后续版本将启用此功能。"
+        "switch2_blocked": "暂时无法在 Switch 2 上使用：PlayGuard 在此只能修改 PIN 码、限制级别、限制内容和游玩计时器。"
     },
     "days_short": {
         "0": "周日",
@@ -660,11 +659,7 @@
         "pin_err": "无法更新PIN",
         "show_pin_change_body": "现在更改PIN吗？\n\n其他人可能已经看到了。",
         "show_pin_change_confirm": "更改",
-        "stays_off": "更改后保持解除",
-        "switch2_pin_enter": "请设置 PIN 码（4 至 8 位数字）",
-        "switch2_pin_again": "请再次输入 PIN 码",
-        "switch2_pin_mismatch": "两次输入的 PIN 码不同：未做任何更改",
-        "switch2_pin_digits": "PIN 码为 4 至 8 位数字：未做任何更改"
+        "stays_off": "更改后保持解除"
     },
     "session_pause": {
         "relock_failed": "无法重新锁定家长控制。PlayGuard 将重试。"
@@ -1503,8 +1498,8 @@
         "self_test_written": "已写入{}：请粘贴到拉取请求中。",
         "self_test_not_written": "未写入：{}",
         "self_test_tally": "通过{}，需注意{}，失败{}，未检查{}",
-        "switch2_pin_body": "PlayGuard 无需 Nintendo 应用或网络即可自行设置 PIN 码。此功能在 Switch 2 上试验还很少：请先记下 PIN 码再继续。\n\n如需恢复为没有家长控制，请在“保护”中删除。",
-        "switch2_pin_confirm": "设置 PIN 码"
+        "switch2_pin_body": "将打开主机自带的 PIN 码画面：无需 Nintendo 应用或网络。PlayGuard 在 Switch 2 上的写入试验还很少：请先记下 PIN 码再继续。PlayGuard 无法在 Switch 2 上删除家长控制。",
+        "switch2_pin_confirm": "打开 PIN 码画面"
     },
     "dev_build": {
         "open": "安装其他构建",
