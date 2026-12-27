@@ -40,7 +40,8 @@
         "applied": "Saved.",
         "read_only_note": "Read-only mode: nothing can be changed from this app for now.",
         "switch2_note": "Nintendo Switch 2: PlayGuard starts read-only here. Writing has not been checked on this console; the developer mode can turn it on.",
-        "switch2_blocked": "Not available on a Switch 2 for now: PlayGuard only changes the level, its restrictions and the play timer there. Set the PIN in the console's System Settings."
+        "switch2_blocked": "Not available on a Switch 2 for now: PlayGuard only changes the level, its restrictions and the play timer there.",
+        "switch2_pin_wait": "Creating the PIN on a Switch 2 has not been tried on this kind of console yet. A coming version will turn it on."
     },
     "days_short": {
         "0": "Sun",
@@ -659,7 +660,11 @@
         "pin_err": "Could not update the PIN",
         "show_pin_change_body": "Change the PIN now?\n\nSomeone else may have seen it.",
         "show_pin_change_confirm": "Change",
-        "stays_off": "Stays unlocked after a change"
+        "stays_off": "Stays unlocked after a change",
+        "switch2_pin_enter": "Choose a PIN (4 to 8 digits)",
+        "switch2_pin_again": "Type the PIN again",
+        "switch2_pin_mismatch": "The two PINs differ: nothing was changed",
+        "switch2_pin_digits": "A PIN has 4 to 8 digits: nothing was changed"
     },
     "session_pause": {
         "relock_failed": "Parental controls could not be locked again. PlayGuard will try again."
@@ -1497,7 +1502,9 @@
         "self_test": "Console self-test",
         "self_test_written": "Written to {}: paste it in the pull request.",
         "self_test_not_written": "Not written: {}",
-        "self_test_tally": "{} passed, {} to know, {} failed, {} not checked"
+        "self_test_tally": "{} passed, {} to know, {} failed, {} not checked",
+        "switch2_pin_body": "PlayGuard sets the PIN itself, without the Nintendo app or a network. This has not been widely tried on a Switch 2: write the PIN down before going on.\n\nTo come back to no parental controls, delete them from Protection.",
+        "switch2_pin_confirm": "Choose a PIN"
     },
     "dev_build": {
         "open": "Install another build",

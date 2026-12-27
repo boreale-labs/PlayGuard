@@ -19,6 +19,10 @@ bool redirected(const char* host);
 bool pctl_blocked();   // dns_hosts::PCTL_HOST
 bool time_blocked();   // dns_hosts::TIME_HOST
 
+// Off on a console without Atmosphère: its files are not read, nothing is
+// said to be redirected. Set before the first reading.
+void set_applies(bool applies);
+
 // Logs what was read (dns_hosts::summary()) and gives the diagnostic report
 // its section (report()).
 void at_start();

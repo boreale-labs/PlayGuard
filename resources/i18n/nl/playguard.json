@@ -40,7 +40,8 @@
         "applied": "Opgeslagen.",
         "read_only_note": "Alleen-lezenmodus: voorlopig kan er niets worden gewijzigd vanuit deze app.",
         "switch2_note": "Nintendo Switch 2: PlayGuard start hier als alleen-lezen. Schrijven is op deze console niet gecontroleerd; de ontwikkelaarsmodus kan het inschakelen.",
-        "switch2_blocked": "Voorlopig niet beschikbaar op een Switch 2: PlayGuard wijzigt daar alleen het niveau, de beperkingen en de speeltijd. De pincode stel je in via de systeeminstellingen."
+        "switch2_blocked": "Voorlopig niet beschikbaar op een Switch 2: PlayGuard wijzigt daar alleen het niveau, de beperkingen ervan en de speeltimer.",
+        "switch2_pin_wait": "Het aanmaken van de pincode op een Switch 2 is op dit type console nog niet geprobeerd. Een volgende versie zet het aan."
     },
     "days_short": {
         "0": "Zo",
@@ -659,7 +660,11 @@
         "pin_err": "Kan de pincode niet bijwerken",
         "show_pin_change_body": "Pincode nu wijzigen?\n\nIemand anders kan hem hebben gezien.",
         "show_pin_change_confirm": "Wijzigen",
-        "stays_off": "Blijft uit na een wijziging"
+        "stays_off": "Blijft uit na een wijziging",
+        "switch2_pin_enter": "Kies een pincode (4 tot 8 cijfers)",
+        "switch2_pin_again": "Typ de pincode opnieuw",
+        "switch2_pin_mismatch": "De twee pincodes verschillen: er is niets gewijzigd",
+        "switch2_pin_digits": "Een pincode heeft 4 tot 8 cijfers: er is niets gewijzigd"
     },
     "session_pause": {
         "relock_failed": "De ouderlijk toezicht kon niet opnieuw worden vergrendeld. PlayGuard probeert het opnieuw."
@@ -1497,7 +1502,9 @@
         "self_test": "Zelftest van de console",
         "self_test_written": "Opgeslagen in {}: plak het in de pull request.",
         "self_test_not_written": "Niet opgeslagen: {}",
-        "self_test_tally": "{} geslaagd, {} om te weten, {} mislukt, {} niet gecontroleerd"
+        "self_test_tally": "{} geslaagd, {} om te weten, {} mislukt, {} niet gecontroleerd",
+        "switch2_pin_body": "PlayGuard stelt de pincode zelf in, zonder de Nintendo-app of netwerk. Op een Switch 2 is dit nog weinig geprobeerd: noteer de pincode voordat je verdergaat.\n\nOm weer zonder ouderlijk toezicht te zijn, verwijder je het via Bescherming.",
+        "switch2_pin_confirm": "Pincode kiezen"
     },
     "dev_build": {
         "open": "Andere build installeren",

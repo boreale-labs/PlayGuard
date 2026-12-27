@@ -40,7 +40,8 @@
         "applied": "Gespeichert.",
         "read_only_note": "Schreibschutzmodus: Über diese App kann derzeit nichts geändert werden.",
         "switch2_note": "Nintendo Switch 2: PlayGuard startet hier im Nur-Lese-Modus. Das Schreiben wurde auf dieser Konsole nicht geprüft; der Entwicklermodus kann es einschalten.",
-        "switch2_blocked": "Auf der Switch 2 vorerst nicht verfügbar: PlayGuard ändert dort nur die Stufe, ihre Beschränkungen und die Spielzeit. Die PIN wird in den Konsoleneinstellungen festgelegt."
+        "switch2_blocked": "Auf einer Switch 2 derzeit nicht verfügbar: PlayGuard ändert dort nur die Stufe, ihre Einschränkungen und den Spielzeit-Timer.",
+        "switch2_pin_wait": "Das Anlegen der PIN auf einer Switch 2 wurde auf diesem Konsolentyp noch nicht erprobt. Eine kommende Version schaltet es frei."
     },
     "days_short": {
         "0": "So",
@@ -659,7 +660,11 @@
         "pin_err": "Geheimzahl konnte nicht aktualisiert werden",
         "show_pin_change_body": "Geheimzahl jetzt ändern?\n\nJemand anderes könnte sie gesehen haben.",
         "show_pin_change_confirm": "Ändern",
-        "stays_off": "Bleibt nach einer Änderung aufgehoben"
+        "stays_off": "Bleibt nach einer Änderung aufgehoben",
+        "switch2_pin_enter": "PIN wählen (4 bis 8 Ziffern)",
+        "switch2_pin_again": "PIN erneut eingeben",
+        "switch2_pin_mismatch": "Die beiden PINs sind verschieden: nichts wurde geändert",
+        "switch2_pin_digits": "Eine PIN hat 4 bis 8 Ziffern: nichts wurde geändert"
     },
     "session_pause": {
         "relock_failed": "Die Kindersicherung konnte nicht wieder gesperrt werden. PlayGuard versucht es erneut."
@@ -1497,7 +1502,9 @@
         "self_test": "Selbsttest der Konsole",
         "self_test_written": "Gespeichert in {}: in den Pull-Request einfügen.",
         "self_test_not_written": "Nicht gespeichert: {}",
-        "self_test_tally": "{} bestanden, {} zu beachten, {} fehlgeschlagen, {} nicht geprüft"
+        "self_test_tally": "{} bestanden, {} zu beachten, {} fehlgeschlagen, {} nicht geprüft",
+        "switch2_pin_body": "PlayGuard legt die PIN selbst an, ohne Nintendo-App und ohne Netzwerk. Auf einer Switch 2 ist das noch wenig erprobt: Notiere die PIN, bevor du fortfährst.\n\nUm wieder ohne Altersbeschränkungen zu sein, lösche sie unter Schutz.",
+        "switch2_pin_confirm": "PIN wählen"
     },
     "dev_build": {
         "open": "Anderen Build installieren",

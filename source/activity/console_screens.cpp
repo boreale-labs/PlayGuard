@@ -7,6 +7,7 @@
 
 #include <aurore.hpp>
 
+#include "app.hpp"
 #include "action/fw_gate.hpp"
 #include "action/sigpatch_flow.hpp"
 #include "action/sys_notes_flow.hpp"
@@ -85,6 +86,12 @@ Lines versions()
     // hekate: only when its bootloader/update.bin is on the SD card.
     hekate.applies   = []() { return !sys_update_flow::installed_hekate().empty(); };
     syspatch.applies = []() { return ui::patch_report().syspatch_installed; };
+    // A Switch 2 has none of these, and no release to offer: its firmware, as it is.
+    if (app::switch2())
+        return { settings_lines::value("cn_fw", "chip", "playguard/tools/firmware"_i18n,
+                                       []() { return sys_notes_flow::status(sys_notes::Which::Firmware).installed; }, [](After) {
+                     ui::info(ui::fw_text(system_info()));
+                 }) };
     return { version("cn_fw", "chip", "playguard/tools/firmware"_i18n, sys_notes::Which::Firmware),
              version("cn_ams", "bolt", "playguard/tools/atmosphere"_i18n, sys_notes::Which::Atmosphere), hekate, syspatch };
 }
@@ -142,6 +149,9 @@ Lines info()
         patches_note(&warn);
         return warn;
     };
+    // emuMMC and game patches are Atmosphère's.
+    storage.applies = []() { return !app::switch2(); };
+    patched.applies = []() { return !app::switch2(); };
     return { compat, storage, serial, patched };
 }
 }   // namespace

@@ -2,6 +2,8 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/switch2_writes.hpp"
 
+#include <cstdlib>
+
 #include <aurore.hpp>
 
 #include "app.hpp"
@@ -28,6 +30,14 @@ template <typename Took> Result read_back(const char* what, Result rc, Took took
     return rc;
 }
 }   // namespace
+
+bool pin_open()
+{
+#ifndef __SWITCH__
+    if (std::getenv("PLAYGUARD_SIM_SWITCH2_PIN")) return true;
+#endif
+    return PIN_PROVEN;
+}
 
 bool refuse()
 {

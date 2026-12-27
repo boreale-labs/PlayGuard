@@ -40,7 +40,8 @@
         "applied": "已儲存。",
         "read_only_note": "唯讀模式：目前無法透過本軟體變更任何設定。",
         "switch2_note": "Nintendo Switch 2：PlayGuard 在此以唯讀方式啟動。尚未在此主機上驗證寫入；可在開發者模式中開啟。",
-        "switch2_blocked": "Switch 2 上暫時無法使用：PlayGuard 在此只變更限制級別、其限制項目和遊戲時間。PIN 碼請在主機設定中設定。"
+        "switch2_blocked": "暫時無法在 Switch 2 上使用：PlayGuard 在此只能修改限制級別、限制內容和遊玩計時器。",
+        "switch2_pin_wait": "在 Switch 2 上建立 PIN 碼尚未在此類主機上試驗過。後續版本將啟用此功能。"
     },
     "days_short": {
         "0": "週日",
@@ -659,7 +660,11 @@
         "pin_err": "無法更新PIN碼",
         "show_pin_change_body": "現在變更PIN碼嗎？\n\n其他人可能已經看到了。",
         "show_pin_change_confirm": "變更",
-        "stays_off": "變更後保持解除"
+        "stays_off": "變更後保持解除",
+        "switch2_pin_enter": "請設定 PIN 碼（4 至 8 位數字）",
+        "switch2_pin_again": "請再次輸入 PIN 碼",
+        "switch2_pin_mismatch": "兩次輸入的 PIN 碼不同：未做任何變更",
+        "switch2_pin_digits": "PIN 碼為 4 至 8 位數字：未做任何變更"
     },
     "session_pause": {
         "relock_failed": "無法重新鎖定家長監護功能。PlayGuard 會再試一次。"
@@ -1497,7 +1502,9 @@
         "self_test": "主機自我檢測",
         "self_test_written": "已寫入{}：請貼到拉取請求中。",
         "self_test_not_written": "未寫入：{}",
-        "self_test_tally": "通過{}，需注意{}，失敗{}，未檢查{}"
+        "self_test_tally": "通過{}，需注意{}，失敗{}，未檢查{}",
+        "switch2_pin_body": "PlayGuard 不需 Nintendo 應用程式或網路即可自行設定 PIN 碼。此功能在 Switch 2 上試驗還很少：請先記下 PIN 碼再繼續。\n\n如需恢復為沒有家長監護，請在「保護」中刪除。",
+        "switch2_pin_confirm": "設定 PIN 碼"
     },
     "dev_build": {
         "open": "安裝其他建置",

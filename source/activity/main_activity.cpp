@@ -509,7 +509,7 @@ void MainActivity::start_steps()
             auto read = std::make_shared<Read>();
             read->data   = data_notice::scan();
             read->bell   = notice_sources::scan_start(crash_seen);
-            read->rescue_restart = rescue::scan_restart();
+            read->rescue_restart = !app::switch2() && rescue::scan_restart();
             aurore::Logger::debug("start-up: data notices read in {:.1f} ms",
                                   std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
             if (ui::quitting()) return;
@@ -533,7 +533,8 @@ void MainActivity::start_steps()
         forwarder_flow::prefetch_home_menu(std::move(finish));
     } });
     steps->push_back({ "Start-up: homebrew menu", []() {
-        hbmenu_lock::at_start([]() { aurore::Application::pushActivity(new ForwardersActivity()); });
+        if (!app::switch2())   // Atmosphère's homebrew menu, its lock and forwarders
+            hbmenu_lock::at_start([]() { aurore::Application::pushActivity(new ForwardersActivity()); });
         forwarder_flow::release_home_menu();
     } });
     // Connections' list of homebrews, read now on a task of its own: its
@@ -541,7 +542,9 @@ void MainActivity::start_steps()
     steps->push_back({ "Start-up: homebrews list", nullptr, [](std::function<void()> finish) {
         ConnectionsTab::prefetch_apps(std::move(finish));
     } });
-    steps->push_back({ "Start-up: DNS.mitm", []() { nintendo_dns::at_start(); } });
+    steps->push_back({ "Start-up: DNS.mitm", []() {
+        if (!app::switch2()) nintendo_dns::at_start();
+    } });
     steps->push_back({ "Start-up: reminders", [this]() {
         // Then, with nothing else in front: "What's new" after an update, else
         // the monthly "Support PlayGuard" reminder. The agent sysmodule on the

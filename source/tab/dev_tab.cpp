@@ -172,8 +172,13 @@ void DevTab::refresh()
                                        : "playguard/tools/mode_app"_i18n);
     data->setDetailText(paths::data_dir());
     firmware->setDetailText(ui::hos_text(si.hos_version));
-    ams->setDetailText(si.ams_valid ? std::format("{}.{}.{}", si.ams_major, si.ams_minor, si.ams_micro)
-                                    : "cadran/common/unavailable"_i18n);
+    if (app::switch2()) {   // no Atmosphère: what runs there instead
+        ams->setText("kaiHEN");
+        ams->setDetailText("Switch 2");
+    } else {
+        ams->setDetailText(si.ams_valid ? std::format("{}.{}.{}", si.ams_major, si.ams_minor, si.ams_micro)
+                                        : "cadran/common/unavailable"_i18n);
+    }
     dev_pt_log->setOn(cfg.pt_log, false);
     rows.refresh();
     // The block comparison reads what the phone app changes: only while it
