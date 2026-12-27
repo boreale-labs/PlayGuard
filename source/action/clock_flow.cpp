@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "action/clock_flow.hpp"
+#include "action/switch2_writes.hpp"
 
 #include <atomic>
 #include <format>
@@ -83,6 +84,7 @@ void written(const std::string& source, const TimeApply& a, const std::string& b
 // After the confirmation: the write itself, with its reports.
 void write_clock(const Measurement& m, const std::string& before, std::function<void(const std::string&)> done)
 {
+    if (switch2_writes::refuse()) return;
     if (seconds_left(m) <= 0) {
         done("playguard/clock/expired"_i18n);
         return;
@@ -95,6 +97,7 @@ void write_clock(const Measurement& m, const std::string& before, std::function<
 // The same with no server: the network clock takes the console clock.
 void copy_clock(const std::string& before, std::function<void(const std::string&)> done)
 {
+    if (switch2_writes::refuse()) return;
     TimeApply a;
     time_clock_set_to_user(&a);
     std::string message = result_message(a);
@@ -346,7 +349,7 @@ void offer_console_clock(const Measurement& m, std::function<void()> done)
 
 void guided(std::function<void()> done)
 {
-    if (ui::refuse_read_only()) return;
+    if (ui::refuse_read_only() || switch2_writes::refuse()) return;
     const std::string server = ntp_pick::current_server();
     ui::confirm(aurore::getStr("playguard/clock/guided_body", server), "playguard/clock/guided_measure"_i18n, [server, done]() {
         aurore::sync([server, done]() {

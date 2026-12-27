@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "activity/protection_screens.hpp"
+#include "action/switch2_writes.hpp"
 
 #include <iterator>
 #include <utility>
@@ -221,7 +222,7 @@ void ProtectionScreen::write_custom(const PctlCustomSettings& s, const std::stri
 void ProtectionScreen::apply_custom(const PctlCustomSettings& s)
 {
     const std::vector<int> before = history_flow::custom_values(this->st.settings);
-    const Result rc = pctl_set_custom_settings(&s);
+    const Result rc = switch2_writes::set_custom_settings(&s);
     if (R_FAILED(rc)) {
         klog::error("tab", "restrictions: custom settings write failed, rc 0x{:x}", (unsigned)rc);
         history_flow::record_failure("custom", rc, before, history_flow::custom_values(s));

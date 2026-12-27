@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "ui/keys.hpp"
+#include "action/switch2_writes.hpp"
 #include "action/history_flow.hpp"
 
 #include <algorithm>
@@ -98,12 +99,12 @@ std::vector<int> current(const std::string& kind)
 // they go through the play-timer gate).
 Result write_value(const std::string& kind, const std::vector<int>& v)
 {
-    if (kind == "level") return pctl_set_safety_level((uint32_t)v[0]);
-    if (kind == "org") return pctl_set_rating_org((uint32_t)v[0]);
-    if (kind == "vr") return pctl_set_stereo_vision_restricted(v[0] != 0);
+    if (kind == "level") return switch2_writes::set_safety_level((uint32_t)v[0]);
+    if (kind == "org") return switch2_writes::set_rating_org((uint32_t)v[0]);
+    if (kind == "vr") return switch2_writes::set_stereo_vision_restricted(v[0] != 0);
     if (kind == "custom") {
         PctlCustomSettings s = { (uint8_t)v[0], v[1] != 0, v[2] != 0 };
-        return pctl_set_custom_settings(&s);
+        return switch2_writes::set_custom_settings(&s);
     }
     return NXM_RC_INVALID_ARGUMENT;
 }

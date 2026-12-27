@@ -36,5 +36,7 @@ void restore(const backup::Snapshot& s, std::function<void()> refresh);
 // Before "Delete all parental controls": saves a backup, then runs `next`.
 // If the backup cannot be made, asks whether to go on without one.
 void backup_then(std::function<void()> next);
+// Saves the console's settings now, without a word: false and why in `*error`.
+bool save_current(std::string* error);
 
 }   // namespace backup_flow

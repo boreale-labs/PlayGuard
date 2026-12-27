@@ -1,6 +1,7 @@
 // console_actions — the shared parental-control actions (see console_actions.hpp).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/console_actions.hpp"
+#include "action/switch2_writes.hpp"
 
 #include <aurore.hpp>
 
@@ -29,6 +30,7 @@ void record(const char* kind, Result rc, const std::string& source)
 void set_pin(const std::string& source, std::function<void()> after)
 {
     if (ui::refuse_read_only()) return;
+    if (switch2_writes::refuse()) return;
     // Blocks while the system PIN applet is shown; the session is released first.
     Result rc = pctl_set_pin();
     aurore::Logger::info("pctl_set_pin returned 0x{:08X}", (unsigned)rc);
@@ -42,6 +44,7 @@ void set_pin(const std::string& source, std::function<void()> after)
 void unlink(const std::string& source, std::function<void()> after)
 {
     if (ui::refuse_read_only()) return;
+    if (switch2_writes::refuse()) return;
     // The block comparison needs the link: last chance to help decode the
     // settings. With Atmosphère's DNS blocking its server, the app neither
     // overwrites anything nor helps decode: the question alone.
@@ -59,6 +62,7 @@ void unlink(const std::string& source, std::function<void()> after)
 void delete_all(const std::string& source, std::function<void()> after)
 {
     if (ui::refuse_read_only()) return;
+    if (switch2_writes::refuse()) return;
     // Deleting does not unlink the phone app: while it syncs, say so first.
     std::string question = "playguard/security/delete_body"_i18n;
     PctlStatus status;

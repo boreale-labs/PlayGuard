@@ -43,7 +43,7 @@ Recomenda-se abrir o PlayGuard sobre um jogo (title override). A aplicação diz
 
 ### Nintendo Switch 2
 
-Não suportada: não existe Atmosphère para ela.
+Não suportada: não há Atmosphère para ela. É possível compilar uma versão experimental para uma Switch 2 com kaiHEN; não faz parte das versões publicadas. Arranca só de leitura em cada abertura. No modo de programador, o *Modo só de leitura* pode ser desativado após um aviso: as definições são primeiro guardadas no cartão SD, e só o nível, as suas restrições e o tempo de jogo podem então ser alterados, a pedido. A escrita não foi verificada em nenhuma consola.
 
 ### Firmware mais recente
 

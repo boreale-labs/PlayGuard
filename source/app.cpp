@@ -42,12 +42,14 @@ namespace app
 static bool     s_ok          = false;
 static uint32_t s_init_result = 0;
 static bool     s_dev_session = false;
+// The confirmation that lets a Switch 2 write was given, this run.
+static bool     s_switch2_writes = false;
 
 bool init()
 {
     // Before anything that could write: nothing on a Switch 2.
     if (switch2()) {
-        klog::warn("app", "Switch 2: read-only, it cannot be turned off");
+        klog::warn("app", "Switch 2: read-only (writing only from developer mode, after a confirmation)");
         set_read_only(true);
     }
     Result rc     = pctl_ops_init();
@@ -188,7 +190,17 @@ bool in_focus()
 }
 
 bool read_only()            { return core_read_only(); }
-void set_read_only(bool on) { core_set_read_only(on || switch2()); }
+void set_read_only(bool on)
+{
+    if (on) s_switch2_writes = false;   // asked again the next time
+    core_set_read_only(on || (switch2() && !(s_switch2_writes && dev_mode())));
+}
+
+void allow_switch2_writes()
+{
+    klog::warn("app", "Switch 2: writing confirmed for this run");
+    s_switch2_writes = true;
+}
 
 bool switch2()
 {
@@ -217,6 +229,7 @@ void set_dev_mode(bool on, bool persist, const std::string& saved_text, const st
     }
     // Debug and Verbose are developer levels: they go with the mode.
     log_prefs_flow::apply();
+    if (!on && switch2()) set_read_only(true);
 }
 
 }   // namespace app

@@ -43,7 +43,7 @@ El menú HOME es el que revisa los límites de la consola antes de iniciar un ju
 
 ### Nintendo Switch 2
 
-No es compatible: no existe Atmosphère para ella.
+No es compatible: no hay Atmosphère para ella. Se puede compilar una versión experimental para una Switch 2 con kaiHEN; no forma parte de las versiones publicadas. Se inicia en solo lectura cada vez. En el modo desarrollador, el *Modo de solo lectura* se puede desactivar tras una advertencia: primero se guarda la configuración en la tarjeta SD, y entonces solo se pueden cambiar el nivel, sus restricciones y el tiempo de juego, cuando lo pidas. La escritura no se ha verificado en ninguna consola.
 
 ### Firmware más reciente
 

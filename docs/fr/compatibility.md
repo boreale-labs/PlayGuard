@@ -43,7 +43,7 @@ C'est le menu HOME qui vérifie les limites de la console avant de lancer un jeu
 
 ### Nintendo Switch 2
 
-Non prise en charge : Atmosphère n'existe pas pour elle.
+Non prise en charge : Atmosphère n'existe pas pour elle. Une version expérimentale pour une Switch 2 sous kaiHEN peut être compilée ; elle ne fait pas partie des releases. Elle démarre en lecture seule à chaque lancement. En mode développeur, *Mode lecture seule* peut être désactivé après un avertissement : les réglages sont d'abord sauvegardés sur la carte SD, et seuls le niveau, ses restrictions et le temps de jeu sont alors modifiables, à la demande. L'écriture n'a été vérifiée sur aucune console.
 
 ### Firmware plus récent
 

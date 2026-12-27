@@ -44,7 +44,9 @@ static config::Config s_config;
 static bool s_pin = true;   // the PIN, when a change asks for it
 
 config::Config& config::get() { return s_config; }
+static bool s_switch2 = false;
 bool app::read_only() { return false; }
+bool app::switch2() { return s_switch2; }
 bool console_lock::active() { return s_config.console_lock; }
 pin_lock::Tightening::Tightening() {}
 pin_lock::Tightening::~Tightening() {}
@@ -209,6 +211,21 @@ static void test_planned_bonus_under_rules()
         CHECK(s_config.bonus_weekday == -1 && s_console.day_min[3] == 60 && rules_store::load().nominal[3] == 60);
         CHECK(!budget || console() == all(60));
     }
+}
+
+// A Switch 2 takes no write the parent did not ask for: nothing is put back by itself there.
+static void test_switch2_restores_only_when_asked()
+{
+    Home home("limits_switch2");
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    CHECK(s_console.day_min[1] == 75);
+    Home::day("2026-12-22", 2);
+    s_switch2 = true;
+    pt_flow::offer_extra_time_restore(nullptr);
+    CHECK(s_console.day_min[1] == 75 && s_config.extra_weekday == 1);
+    s_switch2 = false;
+    pt_flow::offer_extra_time_restore(nullptr);
+    CHECK(s_config.extra_weekday == -1);
 }
 
 static void test_bonus_cancelled()
@@ -458,6 +475,7 @@ int main()
     test_rules_need_the_pin();
     paths::set_nand("emummc");
     test_planned_bonus_under_rules();
+    test_switch2_restores_only_when_asked();
     test_bonus_cancelled();
     test_limit_given_ends_the_extra_time();
     test_today_outlives_the_week();

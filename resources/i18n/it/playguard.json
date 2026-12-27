@@ -39,7 +39,8 @@
         "quit": "Esci",
         "applied": "Salvato.",
         "read_only_note": "Modalità sola lettura: al momento non è possibile modificare nulla da questa applicazione.",
-        "switch2_note": "Nintendo Switch 2: qui PlayGuard si limita a leggere. Non è mai stato provato su questa console e non modifica nulla."
+        "switch2_note": "Nintendo Switch 2: qui PlayGuard si avvia in sola lettura. La scrittura non è stata verificata su questa console; la modalità sviluppatore consente di attivarla.",
+        "switch2_blocked": "Non disponibile su Switch 2 per ora: PlayGuard modifica solo il livello, le sue restrizioni e il tempo di gioco. Il PIN si imposta nelle impostazioni della console."
     },
     "days_short": {
         "0": "Dom",
@@ -168,7 +169,7 @@
         "untested": "Più recente della versione verificata ({})",
         "too_old": "Il tempo di gioco richiede 21.0.0+",
         "not_ams": "Atmosphère non rilevato",
-        "switch2": "Switch 2: sola lettura, non testato"
+        "switch2": "Switch 2: sola lettura per impostazione predefinita"
     },
     "play_timer": {
         "needs_agent": "Installa l’agente",
@@ -1440,6 +1441,8 @@
         "no_notes": "Non è stato possibile leggere le novità; sono su {}."
     },
     "dev": {
+        "switch2_write_body": "La scrittura non è stata verificata su Switch 2. Un filtro famiglia scritto male può bloccare la console: assicurati di conoscerne il PIN.\n\nLe impostazioni attuali vengono prima salvate sulla scheda SD. Poi non viene scritto nulla senza una tua azione. La sola lettura torna al prossimo avvio.",
+        "switch2_write_confirm": "Salva e consenti",
         "section": "Sviluppatore",
         "section_firmware": "Firmware",
         "report_title": "Rapporto di diagnostica",

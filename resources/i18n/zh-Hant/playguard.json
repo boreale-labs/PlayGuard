@@ -39,7 +39,8 @@
         "quit": "結束",
         "applied": "已儲存。",
         "read_only_note": "唯讀模式：目前無法透過本軟體變更任何設定。",
-        "switch2_note": "Nintendo Switch 2：PlayGuard 在此僅讀取資料。本應用程式從未在此主機上測試過，不會做任何變更。"
+        "switch2_note": "Nintendo Switch 2：PlayGuard 在此以唯讀方式啟動。尚未在此主機上驗證寫入；可在開發者模式中開啟。",
+        "switch2_blocked": "Switch 2 上暫時無法使用：PlayGuard 在此只變更限制級別、其限制項目和遊戲時間。PIN 碼請在主機設定中設定。"
     },
     "days_short": {
         "0": "週日",
@@ -168,7 +169,7 @@
         "untested": "比已確認版本新（{}）",
         "too_old": "遊玩時間限制需21.0.0+",
         "not_ams": "未偵測到Atmosphère",
-        "switch2": "Switch 2：唯讀，未測試"
+        "switch2": "Switch 2：預設唯讀"
     },
     "play_timer": {
         "needs_agent": "安裝代理",
@@ -1440,6 +1441,8 @@
         "no_notes": "無法讀取更新內容；可在 {} 查看。"
     },
     "dev": {
+        "switch2_write_body": "尚未在 Switch 2 上驗證寫入。寫入錯誤的親子監護可能會鎖住主機：請確認你知道它的 PIN 碼。\n\n會先將目前設定備份到 SD 卡。之後，未經你操作不會寫入任何內容。下次啟動時恢復唯讀。",
+        "switch2_write_confirm": "備份並允許",
         "section": "開發者",
         "section_firmware": "韌體",
         "report_title": "診斷報告",

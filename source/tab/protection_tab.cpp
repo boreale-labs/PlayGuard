@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "tab/protection_tab.hpp"
+#include "action/switch2_writes.hpp"
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 
@@ -90,6 +91,7 @@ Lines ProtectionTab::lines()
         return this->facts.no_pin ? std::string() : "playguard/hbmenu/menu_open"_i18n;
     }, [this]() {
         klog::debug("tab", "protection: protected homebrew opened (menu locked {})", this->hbmenu_locked);
+        if (!app::read_only() && switch2_writes::refuse()) return;
         aurore::Application::pushActivity(new ForwardersActivity());
     });
     homebrews.help = "playguard/help/homebrew_menu";

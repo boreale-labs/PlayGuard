@@ -43,7 +43,7 @@ Het HOME-menu controleert de grenzen van de console voordat een spel start, dus 
 
 ### Nintendo Switch 2
 
-Niet ondersteund: er bestaat geen Atmosphère voor.
+Niet ondersteund: er is geen Atmosphère voor. Een experimentele versie voor een Switch 2 met kaiHEN kan worden gecompileerd; die hoort niet bij de releases. Ze start elke keer als alleen-lezen. In de ontwikkelaarsmodus kan *Alleen-lezen* na een waarschuwing worden uitgeschakeld: de instellingen worden eerst op de SD-kaart opgeslagen, en daarna kunnen alleen het niveau, de beperkingen en de speeltijd worden gewijzigd, op verzoek. Schrijven is op geen enkele console gecontroleerd.
 
 ### Nieuwere firmware
 

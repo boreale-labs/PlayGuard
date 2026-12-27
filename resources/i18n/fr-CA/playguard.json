@@ -39,7 +39,8 @@
         "quit": "Quitter",
         "applied": "Enregistré.",
         "read_only_note": "Mode lecture seule : rien ne peut être modifié depuis l'application pour le moment.",
-        "switch2_note": "Nintendo Switch 2 : PlayGuard ne fait que lire ici. L'application n'a jamais été essayée sur cette console et ne modifie rien."
+        "switch2_note": "Nintendo Switch 2 : PlayGuard démarre ici en lecture seule. L'écriture n'a pas été vérifiée sur cette console ; le mode développeur permet de l'activer.",
+        "switch2_blocked": "Indisponible sur Switch 2 pour le moment : PlayGuard n'y modifie que le niveau, ses restrictions et le temps de jeu. Le code PIN se règle dans les paramètres de la console."
     },
     "days_short": {
         "0": "Dim",
@@ -168,7 +169,7 @@
         "untested": "Plus récent que la version vérifiée ({})",
         "too_old": "Le temps de jeu demande 21.0.0+",
         "not_ams": "Atmosphère non détecté",
-        "switch2": "Switch 2 : lecture seule, non testé"
+        "switch2": "Switch 2 : lecture seule par défaut"
     },
     "play_timer": {
         "needs_agent": "Installer l’agent",
@@ -1440,6 +1441,8 @@
         "no_notes": "Les nouveautés n'ont pas pu être lues ; elles sont sur {}."
     },
     "dev": {
+        "switch2_write_body": "Sur Switch 2, les écritures n'ont pas été vérifiées. Un contrôle parental mal écrit peut verrouiller la console : vérifiez que vous connaissez son code PIN.\n\nLes réglages actuels sont d'abord sauvegardés sur la carte SD. Ensuite, rien n'est écrit sans action de votre part. La lecture seule revient au prochain lancement.",
+        "switch2_write_confirm": "Sauvegarder et autoriser",
         "section": "Développeur",
         "section_firmware": "Micrologiciel",
         "report_title": "Rapport de diagnostic",

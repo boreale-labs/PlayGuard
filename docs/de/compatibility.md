@@ -43,7 +43,7 @@ Das HOME-Menü prüft die Grenzen der Konsole, bevor ein Spiel startet, also mus
 
 ### Nintendo Switch 2
 
-Nicht unterstützt: Für sie gibt es kein Atmosphère.
+Nicht unterstützt: Es gibt kein Atmosphère dafür. Eine experimentelle Version für eine Switch 2 mit kaiHEN lässt sich kompilieren; sie gehört nicht zu den Releases. Sie startet jedes Mal im Nur-Lese-Modus. Im Entwicklermodus kann *Nur-Lese-Modus* nach einer Warnung abgeschaltet werden: Die Einstellungen werden zuerst auf der SD-Karte gesichert, und nur die Stufe, ihre Beschränkungen und die Spielzeit lassen sich dann auf Wunsch ändern. Das Schreiben wurde auf keiner Konsole geprüft.
 
 ### Neuere Firmware
 
