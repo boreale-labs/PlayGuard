@@ -118,7 +118,7 @@ void RescueActivity::refresh()
     PctlStatus s;
     pctl_status_fetch(&s);
     const bool has_pin  = s.pin_length_ok && s.pin_length > 0;
-    const bool writable = !app::read_only();
+    const bool writable = !app::read_only() && !app::switch2();   // no module there
 
     // Short hints on the right, so a parent knows what each one does at a glance.
     reset_pin->setDetailText("playguard/rescue/hint/reset_pin"_i18n);

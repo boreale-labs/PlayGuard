@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "tab/restrictions_tab.hpp"
+#include "action/switch2_writes.hpp"
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
 #include <aurore/cadran/ui/cadran_kit.hpp>
@@ -101,7 +102,7 @@ RestrictionsTab::RestrictionsTab()
                      ui::confirm(pt_flow::with_link_note(aurore::getStr("playguard/restrictions/confirm_org",
                                                                       pctl_rating_org_name((uint32_t)index)), &this->st),
                                  "playguard/play_timer/confirm_set"_i18n, [this, index]() {
-                                     Result rc = pctl_set_rating_org((uint32_t)index);
+                                     Result rc = switch2_writes::set_rating_org((uint32_t)index);
                                      if (R_FAILED(rc)) klog::error("tab", "restrictions: organisation set failed, rc 0x{:x}", (unsigned)rc);
                                      else klog::info("tab", "restrictions: organisation set to {}", index);
                                      if (R_SUCCEEDED(rc) && this->st.rating_org_ok)
@@ -119,7 +120,7 @@ RestrictionsTab::RestrictionsTab()
 
     vr->init("playguard/restrictions/vr"_i18n, false, [this](bool on) {
         klog::info("tab", "restrictions: stereo vision restriction {} -> {}", !on, on);
-        Result rc = pctl_set_stereo_vision_restricted(on);
+        Result rc = switch2_writes::set_stereo_vision_restricted(on);
         if (R_FAILED(rc)) klog::error("tab", "restrictions: stereo vision set failed, rc 0x{:x}", (unsigned)rc);
         if (R_SUCCEEDED(rc)) history_flow::record_values("vr", { on ? 0 : 1 }, { on ? 1 : 0 });
         else history_flow::record_failure("vr", rc, { on ? 0 : 1 }, { on ? 1 : 0 });
@@ -256,7 +257,7 @@ void RestrictionsTab::choose_level(int index)
     body = pt_flow::with_link_note(body, &this->st);
     const int before = this->st.safety_level_ok ? (int)this->st.safety_level : -1;
     const auto apply = [this, index, before]() {
-        Result rc = pctl_set_safety_level((uint32_t)index);
+        Result rc = switch2_writes::set_safety_level((uint32_t)index);
         if (R_FAILED(rc)) klog::error("tab", "restrictions: level {} -> {} failed, rc 0x{:x}", before, index, (unsigned)rc);
         else klog::info("tab", "restrictions: level {} -> {} done", before, index);
         if (R_SUCCEEDED(rc) && before >= 0) history_flow::record_values("level", { before }, { index });

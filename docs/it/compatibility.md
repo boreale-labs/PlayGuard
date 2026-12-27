@@ -43,7 +43,7 @@ PlayGuard controlla che Atmosphère sia in esecuzione, non quale versione: conta
 
 ### Nintendo Switch 2
 
-Non supportata: Atmosphère non esiste per lei.
+Non supportata: non esiste Atmosphère per questa console. Si può compilare una versione sperimentale per una Switch 2 con kaiHEN; non fa parte delle release. Si avvia in sola lettura ogni volta. In modalità sviluppatore, la *Modalità di sola lettura* si può disattivare dopo un avviso: le impostazioni vengono prima salvate sulla scheda SD e solo il livello, le sue restrizioni e il tempo di gioco si possono poi modificare, su richiesta. La scrittura non è stata verificata su nessuna console.
 
 ### Firmware più recente
 

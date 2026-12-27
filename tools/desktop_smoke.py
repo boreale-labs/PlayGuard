@@ -246,7 +246,9 @@ one never answers, the old one back after 10 s and running again
 ("agent-rollback"), each in the history.
 
 The "switch2" scenario runs as on a Switch 2 under kaiHEN
-(PLAYGUARD_SIM_KAIHEN=1): read-only, said on the tabs, no Components line.
+(PLAYGUARD_SIM_KAIHEN=1): read-only, said on the tabs, no Components line;
+then the developer mode turns read-only off, only after a confirmation that a
+quick A cancels, with the settings backed up first.
 
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
@@ -3815,6 +3817,27 @@ if SWITCH2:
     key("Down")                # Connections: no Components line
     key("Right")
     shot("05_connections")
+    key("Left")
+    # Read-only stays unless the developer mode turns it off, after a confirmation and a backup.
+    key("Down", steps("connections", "about"))
+    key("Right")
+    key("y", 7)                # developer mode
+    go_to("Developer")
+    key("Return")
+    go_to("Read-only mode")
+    key("Return")
+    shot("06_switch2_confirm") # the real risk, said before anything changes
+    key("Return")              # a quick A: the first button, which cancels
+    time.sleep(1)
+    if logged("writing confirmed for this run", 2):
+        fail("a quick A on the confirmation allowed writing")
+    key("Return")              # asked again
+    shot("07_switch2_asked_again")
+    key("Right")
+    key("Return")              # Back up and allow
+    wait_until("writing confirmed", lambda: logged("Switch 2: writing confirmed for this run"))
+    wait_until("the backup first", lambda: logged("backup: saved to"))
+    shot("08_switch2_writable")
     finish()
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))

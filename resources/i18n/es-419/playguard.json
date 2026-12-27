@@ -39,7 +39,8 @@
         "quit": "Salir",
         "applied": "Guardado.",
         "read_only_note": "Modo de solo lectura: por ahora no se puede cambiar nada desde esta aplicación.",
-        "switch2_note": "Nintendo Switch 2: PlayGuard aquí solo lee. Nunca se probó en esta consola y no cambia nada."
+        "switch2_note": "Nintendo Switch 2: aquí PlayGuard se inicia en solo lectura. La escritura no se ha verificado en esta consola; el modo desarrollador permite activarla.",
+        "switch2_blocked": "No disponible en Switch 2 por ahora: PlayGuard solo cambia el nivel, sus restricciones y el tiempo de juego. El PIN se configura en la configuración de la consola."
     },
     "days_short": {
         "0": "Dom",
@@ -168,7 +169,7 @@
         "untested": "Más reciente que lo verificado ({})",
         "too_old": "El temporizador requiere 21.0.0+",
         "not_ams": "Atmosphère no detectado",
-        "switch2": "Switch 2: solo lectura, sin probar"
+        "switch2": "Switch 2: solo lectura por defecto"
     },
     "play_timer": {
         "needs_agent": "Instalar el agente",
@@ -1453,6 +1454,8 @@
         "no_notes": "No se pudieron leer los cambios; están en {}."
     },
     "dev": {
+        "switch2_write_body": "La escritura no se ha verificado en Switch 2. Un control parental mal escrito puede bloquear la consola: asegúrate de conocer su PIN.\n\nPrimero se guarda la configuración actual en la tarjeta SD. Después no se escribe nada sin que lo pidas. El modo de solo lectura vuelve en el próximo inicio.",
+        "switch2_write_confirm": "Guardar y permitir",
         "section": "Desarrollador",
         "section_firmware": "Firmware",
         "report_title": "Informe de diagnóstico",

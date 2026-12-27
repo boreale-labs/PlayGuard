@@ -87,6 +87,7 @@ bool ui::save_config_now()
 }
 config::Config& config::get() { return s_config; }
 bool app::read_only() { return false; }
+bool app::switch2() { return false; }
 std::shared_ptr<const PlayStats> play_data::latest(const Key&) { return nullptr; }
 bool pairing_state::syncs(const PctlStatus&) { return false; }
 void sync_flow::changed() {}

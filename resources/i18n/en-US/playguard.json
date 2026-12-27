@@ -39,7 +39,8 @@
         "quit": "Quit",
         "applied": "Saved.",
         "read_only_note": "Read-only mode: nothing can be changed from this app for now.",
-        "switch2_note": "Nintendo Switch 2: PlayGuard only reads here. It was never tested on this console and changes nothing."
+        "switch2_note": "Nintendo Switch 2: PlayGuard starts read-only here. Writing has not been checked on this console; the developer mode can turn it on.",
+        "switch2_blocked": "Not available on a Switch 2 for now: PlayGuard only changes the level, its restrictions and the play timer there. Set the PIN in the console's System Settings."
     },
     "days_short": {
         "0": "Sun",
@@ -168,7 +169,7 @@
         "untested": "Newer than checked ({})",
         "too_old": "Play timer needs 21.0.0+",
         "not_ams": "Atmosphère not detected",
-        "switch2": "Switch 2: read only, untested"
+        "switch2": "Switch 2: read-only by default"
     },
     "play_timer": {
         "needs_agent": "Install the agent",
@@ -1453,6 +1454,8 @@
         "no_notes": "What changed could not be read; it is on {}."
     },
     "dev": {
+        "switch2_write_body": "Writing has not been checked on a Switch 2. Parental controls written wrongly can lock the console: make sure you know its PIN.\n\nThe current settings are saved on the SD card first. Nothing is then written unless you ask for it. Read-only mode is back at the next launch.",
+        "switch2_write_confirm": "Back up and allow",
         "section": "Developer",
         "section_firmware": "Firmware",
         "report_title": "Diagnostic report",

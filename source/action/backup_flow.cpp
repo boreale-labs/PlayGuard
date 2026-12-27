@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/backup_flow.hpp"
+#include "action/switch2_writes.hpp"
 
 #include <algorithm>
 #include <aurore.hpp>
@@ -147,7 +148,7 @@ void write_all(const backup::Snapshot& s, const backup_logic::Selection& sel, bo
     };
     aurore::Logger::info("backup: restoring the backup of {}", s.created.empty() ? "?" : s.created);
     if (s.level && sel.level) {
-        const Result rc = pctl_set_safety_level(*s.level);
+        const Result rc = switch2_writes::set_safety_level(*s.level);
         check(rc, "playguard/restrictions/section_level"_i18n);
         if (R_SUCCEEDED(rc) && was.safety_level_ok)
             history_flow::record_values("level", { (int)was.safety_level }, { (int)*s.level }, "backup");
@@ -155,19 +156,19 @@ void write_all(const backup::Snapshot& s, const backup_logic::Selection& sel, bo
     // After the level: the service needs it first.
     if (sel.custom && s.level == PctlSafetyLevel_Custom && s.custom) {
         PctlCustomSettings cs = { s.custom->rating_age, s.custom->sns_restricted, s.custom->comm_restricted };
-        const Result crc = pctl_set_custom_settings(&cs);
+        const Result crc = switch2_writes::set_custom_settings(&cs);
         check(crc, "playguard/restrictions/section_custom"_i18n);
         if (R_SUCCEEDED(crc) && was.settings_ok)
             history_flow::record_values("custom", history_flow::custom_values(was.settings), history_flow::custom_values(cs), "backup");
     }
     if (s.vr_restricted.has_value() && sel.vr) {
-        const Result rc = pctl_set_stereo_vision_restricted(*s.vr_restricted);
+        const Result rc = switch2_writes::set_stereo_vision_restricted(*s.vr_restricted);
         check(rc, "playguard/restrictions/vr"_i18n);
         if (R_SUCCEEDED(rc) && was.stereo_vision_ok)
             history_flow::record_values("vr", { was.stereo_vision_restricted ? 1 : 0 }, { *s.vr_restricted ? 1 : 0 }, "backup");
     }
     if (s.rating_org && sel.org) {
-        const Result rc = pctl_set_rating_org(*s.rating_org);
+        const Result rc = switch2_writes::set_rating_org(*s.rating_org);
         check(rc, "playguard/restrictions/org"_i18n);
         if (R_SUCCEEDED(rc) && was.rating_org_ok)
             history_flow::record_values("org", { (int)was.rating_org }, { (int)*s.rating_org }, "backup");
@@ -189,7 +190,7 @@ void write_all(const backup::Snapshot& s, const backup_logic::Selection& sel, bo
 // is the parent's to put back (its checks first): only said.
 void offer_forwarders(const backup::Snapshot& s, bool put_back)
 {
-    if (!s.forwarders || app::read_only()) return;
+    if (!s.forwarders || app::read_only() || app::switch2()) return;
     // Not chosen: left as they are; the lock is said all the same.
     const std::vector<forwarders::Made> missing =
         put_back ? forwarder_flow::missing_from(s.forwarders->made) : std::vector<forwarders::Made>{};
@@ -220,7 +221,7 @@ void restore(const backup::Snapshot& s, std::function<void()> refresh)
 {
     if (ui::refuse_read_only()) return;
     const std::vector<forwarders::Made> missing =
-        (s.forwarders && !app::read_only()) ? forwarder_flow::missing_from(s.forwarders->made) : std::vector<forwarders::Made>{};
+        (s.forwarders && !app::read_only() && !app::switch2()) ? forwarder_flow::missing_from(s.forwarders->made) : std::vector<forwarders::Made>{};
     partial_restore_flow::Request req;
     req.title = "playguard/backup/pick_title"_i18n + " · " + (s.created.empty() ? "?" : s.created);
     req.items = items_of(s, missing.size());
@@ -356,6 +357,11 @@ void choose_and_restore(std::function<void()> refresh)
         if (!entry.first) ui::notify("playguard/backup/unreadable_file"_i18n);
         else restore(entry.second, refresh);
     }, false);
+}
+
+bool save_current(std::string* error)
+{
+    return !save_snapshot(error).empty();
 }
 
 void backup_then(std::function<void()> next)

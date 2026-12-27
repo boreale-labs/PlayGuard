@@ -39,7 +39,8 @@
         "quit": "退出",
         "applied": "已保存。",
         "read_only_note": "只读模式：目前无法通过本应用进行任何更改。",
-        "switch2_note": "Nintendo Switch 2：PlayGuard 在此只读取数据。本应用从未在该主机上测试过，不会做任何更改。"
+        "switch2_note": "Nintendo Switch 2：PlayGuard 在此以只读方式启动。尚未在此主机上验证写入；可在开发者模式中开启。",
+        "switch2_blocked": "Switch 2 上暂不可用：PlayGuard 在此只更改限制级别、其限制项和游戏时间。PIN 码请在主机设置中设定。"
     },
     "days_short": {
         "0": "周日",
@@ -168,7 +169,7 @@
         "untested": "高于已验证版本（{}）",
         "too_old": "游戏时间需21.0.0+",
         "not_ams": "未检测到Atmosphère",
-        "switch2": "Switch 2：只读，未测试"
+        "switch2": "Switch 2：默认只读"
     },
     "play_timer": {
         "needs_agent": "安装代理",
@@ -1453,6 +1454,8 @@
         "no_notes": "无法读取更新内容；可在 {} 查看。"
     },
     "dev": {
+        "switch2_write_body": "尚未在 Switch 2 上验证写入。写入错误的家长控制可能会锁住主机：请确认你知道它的 PIN 码。\n\n会先将当前设置备份到 SD 卡。之后，未经你操作不会写入任何内容。下次启动时恢复只读。",
+        "switch2_write_confirm": "备份并允许",
         "section": "开发者",
         "section_firmware": "固件",
         "report_title": "诊断报告",

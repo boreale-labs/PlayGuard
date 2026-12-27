@@ -6,6 +6,7 @@
 #include <aurore/cadran/ui/cadran_list.hpp>
 
 #include "action/self_test.hpp"
+#include "action/backup_flow.hpp"
 #include "action/cleanup_flow.hpp"
 #include "action/dev_build_flow.hpp"
 #include "action/fw_gate.hpp"
@@ -54,14 +55,26 @@ dev_rows::Hooks dev_hooks()
     };
     h.confirm_read_only_off = [](std::function<void()> allow) {
         if (app::switch2()) {
-            klog::info("tab", "dev: read-only mode stays on, a Switch 2");
-            ui::info("playguard/common/switch2_note"_i18n);
+            klog::info("tab", "dev: leaving read-only asked on a Switch 2");
+            ui::confirm_danger("playguard/dev/switch2_write_body"_i18n, "playguard/dev/switch2_write_confirm"_i18n, [allow]() {
+                // The settings as they are, on the SD card, before anything can change them.
+                std::string error;
+                if (!backup_flow::save_current(&error)) {
+                    klog::error("tab", "dev: Switch 2 stays read-only, the settings were not saved: {}", error);
+                    ui::error("playguard/backup/save_err"_i18n, error);
+                    return;
+                }
+                ui::notify("playguard/backup/saved"_i18n);
+                app::allow_switch2_writes();
+                allow();
+            });
             return;
         }
         const auto then = [allow]() {
             klog::info("tab", "dev: read-only mode turned off after confirmation");
             allow();
-            pt_flow::relock_if_interrupted();   // kept while read-only
+            // On a Switch 2 turning read-only off writes nothing: Today offers to lock again.
+            if (!app::switch2()) pt_flow::relock_if_interrupted();   // kept while read-only
         };
         // Untested firmware: same warning as "Continue at my own risk".
         klog::debug("tab", "dev: leaving read-only asked (untested firmware {})", fw_gate::needed());

@@ -1,7 +1,7 @@
 # Thin shim over CMake — the real build is in CMakeLists.txt.
 #
 #   make              -> ./playguard.nro            (needs devkitPro, DEVKITPRO set)
-#   make switch2      -> ./playguard-switch2.nro  (Switch 2, needs ounce-devkit; compiles only, read-only)
+#   make switch2      -> ./playguard-switch2.nro  (Switch 2, needs ounce-devkit; read-only unless turned off in developer mode)
 #   make dist         -> ./playguard.zip            (unzip onto the SD card root)
 #   make rescue       -> sysmodule/out/playguard-rescue.nsp (the recovery sysmodule; needs devkitPro)
 #   make dist-rescue  -> ./playguard-rescue.zip     (the recovery sysmodule, SD card layout; its manifest, playguard-rescue.json)
