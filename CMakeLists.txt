@@ -8,7 +8,7 @@ set(AURORE_LIBRARY ${CMAKE_CURRENT_SOURCE_DIR}/library/aurore/library)
 # OpenGL: mesa (libEGL + libglapi) was ~5 MB of the 9.4 MB .nro and most of
 # the start-up time. -DAURORE_GRAPHICS=GL3 (make GL=1) builds the OpenGL
 # variant. Set before Aurore's options so this default wins.
-if (AURORE_PLATFORM STREQUAL "SWITCH" AND NOT AURORE_GRAPHICS)
+if (AURORE_PLATFORM MATCHES "^SWITCH2?$" AND NOT AURORE_GRAPHICS)   # a Switch 2 is drawn with drako3d, deko3d's API
     set(AURORE_GRAPHICS DEKO3D CACHE STRING "" FORCE)
 endif ()
 
@@ -43,7 +43,7 @@ endif ()
 # variables they set.
 include(${AURORE_LIBRARY}/cmake/commonOption.cmake)
 
-# Sets up the devkitPro cross-toolchain when AURORE_PLATFORM=SWITCH.
+# Sets up the devkitPro cross-toolchain when AURORE_PLATFORM=SWITCH (SWITCH2: ounce-devkit's, `make switch2`).
 include(${AURORE_LIBRARY}/cmake/toolchain.cmake)
 
 project(playguard LANGUAGES CXX C)
@@ -393,8 +393,9 @@ set(ASSEMBLE_RESOURCES
     # the icon without the name (images/icon-512.png): the screens say it.
     COMMAND ${CMAKE_COMMAND} -E copy ${PROJECT_ICON} ${MERGED_RESOURCES}/img/home_icon.jpg
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/images/icon-512.png ${MERGED_RESOURCES}/img/app_icon.png
-    # The optional sysmodules, when built (make rescue / make agent).
-    COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DDEST=${MERGED_RESOURCES}/sysmodules
+    # The optional sysmodules, when built (make rescue / make agent); none on a
+    # Switch 2, which has no Atmosphère to run them.
+    COMMAND ${CMAKE_COMMAND} -DSKIP_SYSMODULES=${PLATFORM_SWITCH2} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DDEST=${MERGED_RESOURCES}/sysmodules
             -DAPP_VERSION=${APP_VERSION} -DAPP_COMMIT=${APP_COMMIT}
             -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/bundle_sysmodules.cmake)
 
@@ -434,22 +435,35 @@ if (PLAYGUARD_WEB)
 endif ()
 
 if (PLATFORM_SWITCH)
-    # The program of the NRO forwarders PlayGuard installs (core/forwarder.h)
-    # rides in the .nro (romfs:/forwarder/main and main.npdm), built by
-    # forwarder/'s Makefile.
-    find_program(PLAYGUARD_MAKE NAMES make gmake)
-    set(FORWARDER_OUT ${CMAKE_CURRENT_SOURCE_DIR}/forwarder/out)
-    add_custom_target(playguard_forwarder
-        COMMAND ${PLAYGUARD_MAKE} --no-print-directory -C ${CMAKE_CURRENT_SOURCE_DIR}/forwarder
-        BYPRODUCTS ${FORWARDER_OUT}/forwarder.nso ${FORWARDER_OUT}/forwarder.npdm
-        COMMENT "Building the NRO forwarders' loader")
-    # The gate a forwarder protected with the PIN starts first (core/gate.h):
-    # romfs:/gate/gate.nro, written to config/playguard/ when one is made.
-    set(GATE_NRO ${CMAKE_CURRENT_SOURCE_DIR}/gate/out/gate.nro)
-    add_custom_target(playguard_gate
-        COMMAND ${PLAYGUARD_MAKE} --no-print-directory -C ${CMAKE_CURRENT_SOURCE_DIR}/gate
-        BYPRODUCTS ${GATE_NRO}
-        COMMENT "Building the forwarders' PIN gate")
+    # The forwarders and their PIN gate are a Switch 1 mechanism, built with
+    # libnx's own makefiles: a Switch 2 build carries neither.
+    set(PLAYGUARD_FORWARDER_TARGETS)
+    set(PLAYGUARD_FORWARDER_FILES)
+    if (NOT PLATFORM_SWITCH2)
+        # The program of the NRO forwarders PlayGuard installs (core/forwarder.h)
+        # rides in the .nro (romfs:/forwarder/main and main.npdm), built by
+        # forwarder/'s Makefile.
+        find_program(PLAYGUARD_MAKE NAMES make gmake)
+        set(FORWARDER_OUT ${CMAKE_CURRENT_SOURCE_DIR}/forwarder/out)
+        add_custom_target(playguard_forwarder
+            COMMAND ${PLAYGUARD_MAKE} --no-print-directory -C ${CMAKE_CURRENT_SOURCE_DIR}/forwarder
+            BYPRODUCTS ${FORWARDER_OUT}/forwarder.nso ${FORWARDER_OUT}/forwarder.npdm
+            COMMENT "Building the NRO forwarders' loader")
+        # The gate a forwarder protected with the PIN starts first (core/gate.h):
+        # romfs:/gate/gate.nro, written to config/playguard/ when one is made.
+        set(GATE_NRO ${CMAKE_CURRENT_SOURCE_DIR}/gate/out/gate.nro)
+        add_custom_target(playguard_gate
+            COMMAND ${PLAYGUARD_MAKE} --no-print-directory -C ${CMAKE_CURRENT_SOURCE_DIR}/gate
+            BYPRODUCTS ${GATE_NRO}
+            COMMENT "Building the forwarders' PIN gate")
+        set(PLAYGUARD_FORWARDER_TARGETS playguard_forwarder playguard_gate)
+        set(PLAYGUARD_FORWARDER_FILES
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/forwarder
+            COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.nso ${MERGED_RESOURCES}/forwarder/main
+            COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.npdm ${MERGED_RESOURCES}/forwarder/main.npdm
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/gate
+            COMMAND ${CMAKE_COMMAND} -E copy ${GATE_NRO} ${MERGED_RESOURCES}/gate/gate.nro)
+    endif ()
     # The .nro is not compressed: the catalogs (indented in the sources) go
     # into its RomFS as <name>.json.z, which Aurore inflates
     # (tools/pack_catalogs.py, on the assembled copy). Without Python the
@@ -461,16 +475,12 @@ if (PLATFORM_SWITCH)
         message(WARNING "No Python: the catalogs go into the .nro's RomFS as they are (about 2.3 MB larger)")
         set(PACK_CATALOGS)
     endif ()
-    add_custom_target(${PROJECT_NAME}.nro ALL DEPENDS ${PROJECT_NAME} playguard_forwarder playguard_gate
+    add_custom_target(${PROJECT_NAME}.nro ALL DEPENDS ${PROJECT_NAME} ${PLAYGUARD_FORWARDER_TARGETS}
         COMMAND ${NX_NACPTOOL_EXE} --create "PlayGuard" "${PROJECT_AUTHOR}"
                 "${APP_VERSION}" ${PROJECT_NAME}.nacp --titleid=${PROJECT_TITLEID}
         ${ASSEMBLE_RESOURCES}
         ${PACK_CATALOGS}
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/forwarder
-        COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.nso ${MERGED_RESOURCES}/forwarder/main
-        COMMAND ${CMAKE_COMMAND} -E copy ${FORWARDER_OUT}/forwarder.npdm ${MERGED_RESOURCES}/forwarder/main.npdm
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/gate
-        COMMAND ${CMAKE_COMMAND} -E copy ${GATE_NRO} ${MERGED_RESOURCES}/gate/gate.nro
+        ${PLAYGUARD_FORWARDER_FILES}
         COMMAND ${CMAKE_COMMAND} -E remove -f ${MERGED_RESOURCES}/font/aurore_text.ttf ${MERGED_RESOURCES}/font/aurore_buttons.ttf
                 ${MERGED_RESOURCES}/font/OFL-PromptFont.txt
         COMMAND ${NX_ELF2NRO_EXE} ${PROJECT_NAME}.elf ${PROJECT_NAME}.nro

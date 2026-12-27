@@ -38,7 +38,8 @@
         "custom": "Personnalisé…",
         "quit": "Quitter",
         "applied": "Enregistré.",
-        "read_only_note": "Mode lecture seule : rien ne peut être modifié depuis l'application pour le moment."
+        "read_only_note": "Mode lecture seule : rien ne peut être modifié depuis l'application pour le moment.",
+        "switch2_note": "Nintendo Switch 2 : PlayGuard ne fait que lire ici. L'application n'a jamais été essayée sur cette console et ne modifie rien."
     },
     "days_short": {
         "0": "Dim",
@@ -166,7 +167,8 @@
         "ok": "Vérifié",
         "untested": "Plus récent que la version vérifiée ({})",
         "too_old": "Le temps de jeu demande 21.0.0+",
-        "not_ams": "Atmosphère non détecté"
+        "not_ams": "Atmosphère non détecté",
+        "switch2": "Switch 2 : lecture seule, non testé"
     },
     "play_timer": {
         "needs_agent": "Installer l’agent",

@@ -11,11 +11,13 @@
 #include "bl_notices.h"
 #include "core/platform.h"
 #include "core/sim_env.h"
+#include "core/sys_platform.h"
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
 #include "util/app_build.hpp"
 #include "util/config.hpp"
 #include "util/developer_mode.hpp"
+#include "util/klog.hpp"
 #include "util/pctl_ops_c.hpp"
 
 #ifndef APP_VERSION
@@ -43,6 +45,11 @@ static bool     s_dev_session = false;
 
 bool init()
 {
+    // Before anything that could write: nothing on a Switch 2.
+    if (switch2()) {
+        klog::warn("app", "Switch 2: read-only, it cannot be turned off");
+        set_read_only(true);
+    }
     Result rc     = pctl_ops_init();
     s_init_result = (uint32_t)rc;
     s_ok          = R_SUCCEEDED(rc);
@@ -181,7 +188,18 @@ bool in_focus()
 }
 
 bool read_only()            { return core_read_only(); }
-void set_read_only(bool on) { core_set_read_only(on); }
+void set_read_only(bool on) { core_set_read_only(on || switch2()); }
+
+bool switch2()
+{
+#ifdef __SWITCH2__
+    return true;
+#else
+    // The Switch 1 build run on a Switch 2 under kaiHEN, too.
+    static const bool is = sys_platform_get_is_switch2();
+    return is;
+#endif
+}
 
 bool dev_mode() { return s_dev_session || developer_mode::on(); }
 

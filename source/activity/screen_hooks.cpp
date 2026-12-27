@@ -314,6 +314,7 @@ void install_screen_hooks()
     a.also_at_start = []() {
         sys_update_flow::at_start();
         ha_update_flow::at_start();
+        if (app::switch2()) return;     // no module to offer there
         components_setup::install();
         component_flow::at_start();     // the agent, the recovery module: there too
     };

@@ -245,6 +245,9 @@ new agent must be in place and answering ("agent-update"), or, when the new
 one never answers, the old one back after 10 s and running again
 ("agent-rollback"), each in the history.
 
+The "switch2" scenario runs as on a Switch 2 under kaiHEN
+(PLAYGUARD_SIM_KAIHEN=1): read-only, said on the tabs, no Components line.
+
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
 the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt),
@@ -252,7 +255,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|switch2|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -311,6 +314,7 @@ CADRANLARGE = SCENARIO == "cadranlarge"
 HIDDENTABS = SCENARIO == "hiddentabs"
 MOSAIC = SCENARIO == "mosaic"
 HORIZON = SCENARIO == "horizon"
+SWITCH2 = SCENARIO == "switch2"
 FIRSTLOOK = SCENARIO == "firstlook"
 UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
@@ -918,6 +922,10 @@ if HIDDENTABS:
     # Three tabs hidden (Activity, History, Boréale) and one of them chosen to start on: Today opens.
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "hidden_tabs": ["activity", "history", "boreale"], "start_tab": "history"}, open(config_file, "w"))
+if SWITCH2:
+    env.setdefault("PLAYGUARD_SIM_KAIHEN", "1")
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
 if MOSAIC:
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "hidden_tabs": ["activity"], "look_extra": {"schema": 1, "values": {"kit/appearance": "mosaique"}}}, open(config_file, "w"))
@@ -3782,6 +3790,25 @@ if HIDDENTABS:
         if kept.get("hidden_tabs") != ["activity", "console", "connections"] or kept.get("start_tab") != "backups":
             fail("the tabs of before were not taken over: " + repr({k: kept.get(k) for k in ("hidden_tabs", "start_tab")}))
     finish(check_sidebar_log)
+if SWITCH2:
+    wait_until("read-only said", lambda: logged("Switch 2: read-only"))
+    shot("01_today")
+    key("Down", 2)             # Play timer
+    key("Right")
+    shot("02_play_timer")
+    key("Left")
+    key("Down")                # Protection
+    key("Right")
+    shot("03_protection")
+    key("Left")
+    key("Down")                # Console
+    key("Right")
+    shot("04_console")
+    key("Left")
+    key("Down")                # Connections: no Components line
+    key("Right")
+    shot("05_connections")
+    finish()
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))
     shot("01_home")            # Today in the middle has the focus

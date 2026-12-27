@@ -38,7 +38,8 @@
         "custom": "自定义…",
         "quit": "退出",
         "applied": "已保存。",
-        "read_only_note": "只读模式：目前无法通过本应用进行任何更改。"
+        "read_only_note": "只读模式：目前无法通过本应用进行任何更改。",
+        "switch2_note": "Nintendo Switch 2：PlayGuard 在此只读取数据。本应用从未在该主机上测试过，不会做任何更改。"
     },
     "days_short": {
         "0": "周日",
@@ -166,7 +167,8 @@
         "ok": "已验证",
         "untested": "高于已验证版本（{}）",
         "too_old": "游戏时间需21.0.0+",
-        "not_ams": "未检测到Atmosphère"
+        "not_ams": "未检测到Atmosphère",
+        "switch2": "Switch 2：只读，未测试"
     },
     "play_timer": {
         "needs_agent": "安装代理",
