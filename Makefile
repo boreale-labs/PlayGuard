@@ -80,11 +80,12 @@ all: rescue agent
 	@cp $(BUILD)/$(TARGET).nacp $(TARGET).nacp
 
 # The same app for the Switch 2 (ounce-devkit's libounce, drawn with drako3d;
-# Aurore's docs/platforms.md). No agent and no recovery module (no Atmosphère),
-# no forwarders, and the app stays read-only there (util/platform_lock.hpp).
+# Aurore's docs/platforms.md). No recovery module (no Atmosphère); the agent is
+# carried as a kaiHEN plugin (Connections installs it); no forwarders, and the app stays read-only there (util/platform_lock.hpp).
 # The build has never run on a console. The result is playguard-switch2.nro.
 SWITCH2_BUILD := build-switch2
 switch2:
+	@MAKE="$(MAKE)" python3 tools/carry_agent.py --switch2 $(AGENT_CARRIED)-switch2
 	@. "$$DEVKITPRO/switch2vars.sh" && aarch64-none-elf-cmake -B $(SWITCH2_BUILD) -S . -DAURORE_PLATFORM=SWITCH2 \
 	    -DAURORE_GRAPHICS=DEKO3D $(CMAKE_ARGS) && cmake --build $(SWITCH2_BUILD) --target $(TARGET).nro -j $(JOBS)
 	@cp $(SWITCH2_BUILD)/$(TARGET).nro $(TARGET)-switch2.nro
@@ -329,6 +330,8 @@ nintendo_dns_SRC   := $(KIT)/util/paths.cpp source/util/dns_hosts.cpp source/act
 nintendo_dns_FLAGS := -Itests/nintendo_dns/stub $(TEST_CXXFLAGS)
 agent_watch_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp source/action/agent_watch.cpp tests/agent_watch/test.cpp
 agent_watch_FLAGS := -Itests/nintendo_dns/stub $(TEST_CXXFLAGS)
+hen_plugin_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/hen_plugin.cpp tests/hen_plugin/test.cpp
+hen_plugin_FLAGS := $(TEST_CXXFLAGS)
 ntp_client_SRC   := source/util/ntp_client.cpp source/util/lingering.cpp $(KIT)/sim/sim_net.cpp $(KIT)/sim/sim_env.cpp $(KIT)/util/paths.cpp tests/ntp_client/test.cpp
 ntp_client_CSRC  := library/boreale-link/source/bl_ntp.c library/boreale-link/source/bl_trace.c library/boreale-link/source/bl_net.c
 sys_notes_net_SRC   := $(KIT)/util/date.cpp $(C)/util/safe_text.cpp $(C)/util/markdown.cpp $(KIT)/util/update.cpp source/util/sys_updates.cpp source/util/sys_notes.cpp source/util/sys_notes_net.cpp tests/sys_notes_net/test.cpp
@@ -604,9 +607,10 @@ check: test
 
 clean:
 	@echo clean ...
-	@rm -rf $(BUILD) $(DESKTOP) $(WEB) $(SWITCH2_BUILD) $(TARGET)-switch2.nro out out-rescue out-agent $(AGENT_CARRIED) $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
+	@rm -rf $(BUILD) $(DESKTOP) $(WEB) $(SWITCH2_BUILD) $(TARGET)-switch2.nro out out-rescue out-agent $(AGENT_CARRIED) $(AGENT_CARRIED)-switch2 $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
 	@$(MAKE) --no-print-directory -C sysmodule/rescue clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) clean 2>/dev/null || true
+	@$(MAKE) --no-print-directory -C $(AGENT_DIR) -f switch2.mk clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C forwarder clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C gate clean 2>/dev/null || true
 

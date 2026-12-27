@@ -11,6 +11,7 @@
 #include "action/components_setup.hpp"
 #include "action/lantern_server_flow.hpp"
 #include "action/message_links.hpp"
+#include "action/switch2_agent.hpp"
 #include "action/sync_flow.hpp"
 #include "activity/lantern_server_activity.hpp"
 #include "activity/settings_activity.hpp"
@@ -21,6 +22,7 @@
 #include "util/component_install.hpp"
 #include "util/klog.hpp"
 #include "util/launcher.hpp"
+#include "util/modules.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
 #include "util/sync_files.hpp"
@@ -86,9 +88,13 @@ Lines ConnectionsTab::menu()
     // PlayGuard's (action/components_setup). None on a Switch 2: no Atmosphère.
     Line components = settings_lines::opens("bh_components", "bolt", "kit/component/title"_i18n, {}, []() { component_flow::open(); });
     components.applies = []() { return !app::switch2(); };
+    // Its agent is a kaiHEN plugin instead (action/switch2_agent).
+    Line plugin = settings_lines::opens("bh_agent2", "bolt", modules::get(modules::Id::Agent).title, {}, []() { switch2_agent::open(); });
+    plugin.applies = []() { return app::switch2(); };
     return { settings_lines::opens("bh_remote", "home", "playguard/sync/title"_i18n, {}, []() { aurore::Application::pushActivity(new SyncActivity()); }),
              settings_lines::opens("bh_server", "server", "playguard/server/title"_i18n, {}, []() { aurore::Application::pushActivity(new LanternServerActivity()); }),
              components,
+             plugin,
              homebrews };
 }
 
@@ -138,7 +144,7 @@ void ConnectionsTab::show_link()
 // several); else those installed.
 void ConnectionsTab::show_components()
 {
-    if (app::switch2()) return;
+    if (app::switch2()) return this->say("bh_agent2", switch2_agent::summary(), CALM);
     std::vector<std::string> news, names, installed;
     for (const component_flow::Entry* e : component_flow::entries()) {
         const char*       color = nullptr;

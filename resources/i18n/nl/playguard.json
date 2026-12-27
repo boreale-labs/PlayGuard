@@ -2148,6 +2148,28 @@
         "failed": "De sigpatch-bestanden zijn niet allemaal verplaatst: {}",
         "done": "De sigpatch-bestanden zijn opzijgezet. Start de console opnieuw op en probeer de forwarder daarna nog eens."
     },
+    "agent2": {
+        "state": "Status",
+        "not_installed": "Niet geïnstalleerd",
+        "running": "Actief",
+        "stopped": "Gestopt",
+        "old_hen": "Vereist een nieuwere kaiHEN (20261219 of later)",
+        "no_hen": "kaiHEN antwoordt niet",
+        "about": "De agent houdt de verbinding op afstand terwijl PlayGuard gesloten is. Op een Switch 2 is het een kaiHEN-plugin: hij start nooit met de console, alleen van hieruit.",
+        "install": "Installeren",
+        "update": "Bijwerken",
+        "installed_ok": "De agent is geïnstalleerd",
+        "start": "Starten",
+        "start_body": "De agent is nog niet op een console geprobeerd. Loopt de console vast, houd dan de aan/uit-knop ingedrukt om hem uit te zetten: de agent start niet vanzelf.",
+        "started": "De agent is actief",
+        "stop": "Stoppen",
+        "stopped_ok": "De agent is gestopt",
+        "remove": "Verwijderen",
+        "remove_body": "De agent van de SD-kaart verwijderen?",
+        "removed_ok": "De agent is verwijderd",
+        "busy": "kaiHEN is nog bezig met de agent",
+        "failed": "Dat is niet gelukt"
+    },
     "boreale": {
         "others": "Andere Boréale-homebrews",
         "open_manual": "Open {} via het homebrewmenu."

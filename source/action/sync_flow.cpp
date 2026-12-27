@@ -888,7 +888,8 @@ void agent_stopping(std::function<void()> then)
     // whether or not PlayGuard has a session on it (another homebrew may have
     // installed it): it leaves the broker, "offline" said, and stays away until
     // it is stopped or told to come back (the kit's agent_manage_flow does, at its end).
-    if (bl_relay_available() && bl_relay_shutdown() == 0) {
+    // None on a Switch 2 (no bl:link): the plugin says "offline" when kaiHEN stops it.
+    if (!app::switch2() && bl_relay_available() && bl_relay_shutdown() == 0) {
         wait_offline_control(20, std::move(then));
         return;
     }

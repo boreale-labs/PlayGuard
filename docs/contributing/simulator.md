@@ -19,6 +19,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `PLAYGUARD_SIM_AMS_GIT=1a2b3c4d` | Not the console: the revision of the running Atmosphère build, as the kit reads it (the restart notice and the report compare it with the one on the card); none by default |
 | `PLAYGUARD_SIM_BATTERY_LOW=1` | Not the console: the controllers' battery is low, so the HOME light (Preferences › Controllers and sleep) holds back from lighting up |
 | `PLAYGUARD_SIM_KAIHEN=1` | Not the console: a Switch 2 under kaiHEN, no Atmosphère (the kit's platform detection) |
+| `PLAYGUARD_SIM_HEN=running` | What kaiHEN says of the agent's plugin on a Switch 2: `running`, `stopped` or `old` (unset: no kaiHEN). Starting and stopping change it |
 | `PLAYGUARD_SIM_KEEP_AWAKE_FAIL=1` | Not the console: the system refuses to turn the automatic sleep off (a system older than 5.0.0), to see the journal say so once |
 | `PLAYGUARD_SIM_HOME_BLOCK_FAIL=1` | Not the console: the system refuses to block the HOME button during a critical write (applet mode, a system that is too old), to see the journal say so once while the exit is still held back |
 | `PLAYGUARD_SIM_RESTART_FAIL=1` | Not the console: it refuses to restart, for the components screens (read by the kit) |

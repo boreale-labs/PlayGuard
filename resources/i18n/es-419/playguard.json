@@ -2148,6 +2148,28 @@
         "failed": "No se movieron todos los archivos sigpatch: {}",
         "done": "Los archivos sigpatch se apartaron. Reinicia la consola y vuelve a probar el forwarder."
     },
+    "agent2": {
+        "state": "Estado",
+        "not_installed": "No instalado",
+        "running": "En ejecución",
+        "stopped": "Detenido",
+        "old_hen": "Se necesita un kaiHEN más reciente (20261219 o posterior)",
+        "no_hen": "kaiHEN no responde",
+        "about": "El agente mantiene la conexión remota mientras PlayGuard está cerrado. En una Switch 2 es un plugin de kaiHEN: nunca arranca con la consola, solo desde aquí.",
+        "install": "Instalar",
+        "update": "Actualizar",
+        "installed_ok": "El agente está instalado",
+        "start": "Iniciar",
+        "start_body": "El agente todavía no se probó en una consola. Si se congela, mantén presionado el botón de encendido para apagarla: el agente no arranca solo.",
+        "started": "El agente está en ejecución",
+        "stop": "Detener",
+        "stopped_ok": "El agente está detenido",
+        "remove": "Quitar",
+        "remove_body": "¿Quitar el agente de la tarjeta SD?",
+        "removed_ok": "El agente se quitó",
+        "busy": "kaiHEN todavía está ocupado con el agente",
+        "failed": "No funcionó"
+    },
     "boreale": {
         "others": "Otros homebrews de Boréale",
         "open_manual": "Abre {} desde el menú de homebrew."
