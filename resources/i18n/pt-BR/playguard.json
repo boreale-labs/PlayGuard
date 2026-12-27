@@ -40,7 +40,8 @@
         "applied": "Salvo.",
         "read_only_note": "Modo somente leitura: por enquanto, nada pode ser alterado por este app.",
         "switch2_note": "Nintendo Switch 2: aqui o PlayGuard inicia em somente leitura. A escrita não foi verificada neste console; o modo desenvolvedor permite ativá-la.",
-        "switch2_blocked": "Indisponível no Switch 2 por enquanto: o PlayGuard só altera o nível, as restrições dele e o tempo de jogo. O PIN é definido nas configurações do console."
+        "switch2_blocked": "Indisponível no Switch 2 por enquanto: nele o PlayGuard só altera o nível, suas restrições e o temporizador de jogo.",
+        "switch2_pin_wait": "A criação do PIN em um Switch 2 ainda não foi testada neste tipo de console. Uma próxima versão vai ativá-la."
     },
     "days_short": {
         "0": "Dom",
@@ -659,7 +660,11 @@
         "pin_err": "Não foi possível atualizar o PIN",
         "show_pin_change_body": "Alterar o PIN agora?\n\nOutra pessoa pode ter visto.",
         "show_pin_change_confirm": "Alterar",
-        "stays_off": "Continua desativado após uma alteração"
+        "stays_off": "Continua desativado após uma alteração",
+        "switch2_pin_enter": "Escolha um PIN (4 a 8 dígitos)",
+        "switch2_pin_again": "Digite o PIN novamente",
+        "switch2_pin_mismatch": "Os dois PINs são diferentes: nada foi alterado",
+        "switch2_pin_digits": "Um PIN tem de 4 a 8 dígitos: nada foi alterado"
     },
     "session_pause": {
         "relock_failed": "Não foi possível bloquear o controle dos pais novamente. O PlayGuard vai tentar de novo."
@@ -1497,7 +1502,9 @@
         "self_test": "Autoteste do console",
         "self_test_written": "Salvo em {}: cole no pull request.",
         "self_test_not_written": "Não salvo: {}",
-        "self_test_tally": "{} aprovados, {} para saber, {} com falha, {} não verificados"
+        "self_test_tally": "{} aprovados, {} para saber, {} com falha, {} não verificados",
+        "switch2_pin_body": "O PlayGuard define o PIN sozinho, sem o app da Nintendo nem rede. Isso ainda foi pouco testado no Switch 2: anote o PIN antes de continuar.\n\nPara voltar a não ter controle dos pais, apague-o em Proteção.",
+        "switch2_pin_confirm": "Escolher um PIN"
     },
     "dev_build": {
         "open": "Instalar outra compilação",
