@@ -74,7 +74,6 @@ void unlink(const std::string& source, std::function<void()> after)
 void delete_all(const std::string& source, std::function<void()> after)
 {
     if (ui::refuse_read_only()) return;
-    if (switch2_writes::refuse()) return;
     // Deleting does not unlink the phone app: while it syncs, say so first.
     std::string question = "playguard/security/delete_body"_i18n;
     PctlStatus status;
@@ -86,7 +85,7 @@ void delete_all(const std::string& source, std::function<void()> after)
             ui::confirm_danger("playguard/security/delete_body2"_i18n, "playguard/security/delete_confirm2"_i18n, [source, after]() {
                 // A backup first, so the settings can come back (Backups › Restore a backup).
                 backup_flow::backup_then([source, after]() {
-                    Result rc = pctl_delete_parental_controls();
+                    Result rc = switch2_writes::delete_all();
                     record("delete", rc, source);
                     ui::notify_result(rc, "playguard/security/deleted"_i18n, "playguard/security/delete_err"_i18n);
                     if (after) after();

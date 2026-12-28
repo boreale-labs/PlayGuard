@@ -40,7 +40,7 @@
         "applied": "Saved.",
         "read_only_note": "Read-only mode: nothing can be changed from this app for now.",
         "switch2_note": "Nintendo Switch 2: PlayGuard starts read-only here. Writing has not been checked on this console; the developer mode can turn it on.",
-        "switch2_blocked": "Not available on a Switch 2 for now: PlayGuard only changes the PIN, the level, its restrictions and the play timer there."
+        "switch2_blocked": "Not available on a Switch 2 for now: PlayGuard there only changes the PIN, the level, its restrictions and the play timer, or deletes the parental controls."
     },
     "days_short": {
         "0": "Sun",
@@ -1498,7 +1498,7 @@
         "self_test_written": "Written to {}: paste it in the pull request.",
         "self_test_not_written": "Not written: {}",
         "self_test_tally": "{} passed, {} to know, {} failed, {} not checked",
-        "switch2_pin_body": "The console's own PIN screen opens: no Nintendo app or network is needed. PlayGuard has not widely tried writing on a Switch 2: write the PIN down before going on. PlayGuard cannot delete parental controls on a Switch 2.",
+        "switch2_pin_body": "The console's own PIN screen opens: no Nintendo app or network is needed. PlayGuard has not widely tried writing on a Switch 2: write the PIN down before going on.",
         "switch2_pin_confirm": "Open the PIN screen"
     },
     "dev_build": {

@@ -40,7 +40,7 @@
         "applied": "Enregistré.",
         "read_only_note": "Mode lecture seule : rien ne peut être modifié depuis l'application pour le moment.",
         "switch2_note": "Nintendo Switch 2 : PlayGuard démarre ici en lecture seule. L'écriture n'a pas été vérifiée sur cette console ; le mode développeur permet de l'activer.",
-        "switch2_blocked": "Indisponible sur Switch 2 pour le moment : PlayGuard n'y modifie que le code PIN, le niveau, ses restrictions et le temps de jeu."
+        "switch2_blocked": "Indisponible sur Switch 2 pour le moment : PlayGuard n'y modifie que le code PIN, le niveau, ses restrictions et le temps de jeu, ou supprime le contrôle parental."
     },
     "days_short": {
         "0": "Dim",
@@ -1498,7 +1498,7 @@
         "self_test_written": "Écrit dans {} : à coller dans la pull request.",
         "self_test_not_written": "Non écrit : {}",
         "self_test_tally": "{} réussis, {} à savoir, {} en échec, {} non vérifiés",
-        "switch2_pin_body": "L'écran de code PIN de la console s'ouvre : ni application Nintendo ni réseau. L'écriture par PlayGuard est encore peu essayée sur Switch 2 : notez le code avant de continuer. PlayGuard ne peut pas supprimer le contrôle parental sur Switch 2.",
+        "switch2_pin_body": "L'écran de code PIN de la console s'ouvre : ni application Nintendo ni réseau. L'écriture par PlayGuard est encore peu essayée sur Switch 2 : notez le code avant de continuer.",
         "switch2_pin_confirm": "Ouvrir l'écran du PIN"
     },
     "dev_build": {

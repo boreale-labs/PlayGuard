@@ -40,7 +40,7 @@
         "applied": "已保存。",
         "read_only_note": "只读模式：目前无法通过本应用进行任何更改。",
         "switch2_note": "Nintendo Switch 2：PlayGuard 在此以只读方式启动。尚未在此主机上验证写入；可在开发者模式中开启。",
-        "switch2_blocked": "暂时无法在 Switch 2 上使用：PlayGuard 在此只能修改 PIN 码、限制级别、限制内容和游玩计时器。"
+        "switch2_blocked": "暂时无法在 Switch 2 上使用：PlayGuard 在此只能修改 PIN 码、限制级别、限制内容和游玩计时器，或删除家长控制。"
     },
     "days_short": {
         "0": "周日",
@@ -1498,7 +1498,7 @@
         "self_test_written": "已写入{}：请粘贴到拉取请求中。",
         "self_test_not_written": "未写入：{}",
         "self_test_tally": "通过{}，需注意{}，失败{}，未检查{}",
-        "switch2_pin_body": "将打开主机自带的 PIN 码画面：无需 Nintendo 应用或网络。PlayGuard 在 Switch 2 上的写入试验还很少：请先记下 PIN 码再继续。PlayGuard 无法在 Switch 2 上删除家长控制。",
+        "switch2_pin_body": "将打开主机自带的 PIN 码画面：无需 Nintendo 应用或网络。PlayGuard 在 Switch 2 上的写入试验还很少：请先记下 PIN 码再继续。",
         "switch2_pin_confirm": "打开 PIN 码画面"
     },
     "dev_build": {
