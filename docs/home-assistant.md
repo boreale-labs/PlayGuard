@@ -85,7 +85,9 @@ handle the topics yourself; with the Home Assistant integration it is greyed,
 the integration's option *Replace the console's own Home Assistant device*
 decides). It is the console as Nintendo names it, its model
 (*Nintendo Switch – OLED Model*, HEG-001) and its system as its firmware
-(*23.0.1 · Atmosphère 1.12.1*); PlayGuard is where it comes from.
+(*23.0.1 · Atmosphère 1.12.1*); PlayGuard is where it comes from. A Switch 2
+says so (*Nintendo Switch 2*, BEE-001), with kaiHEN's release in place of
+Atmosphère's (*23.0.1 · kaiHEN 20261219.1*) and no hekate version.
 
 | Kind | Entities |
 |---|---|

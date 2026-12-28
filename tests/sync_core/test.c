@@ -782,7 +782,7 @@ static void test_discovery(void)
                         "\"stat_t\":\"boreale/a1b2c3d4/system\",\"val_tpl\":\"{{ value_json.power.battery_pct }}\""));
     CHECK(contains(buf, "\"stat_t\":\"boreale/a1b2c3d4/playguard/games\",\"val_tpl\":\"{{ value_json.installed }}\""));
     CHECK(contains(buf, "\"val_tpl\":\"{{ value_json.hardware.serial }}\",\"ent_cat\":\"diagnostic\",\"en\":false"));
-    CHECK(contains(buf, "\"oled\",\"other\"],\"ent_cat\":\"diagnostic\",\"en\":false"));
+    CHECK(contains(buf, "\"oled\",\"other\",\"switch2\"],\"ent_cat\":\"diagnostic\",\"en\":false"));
     CHECK(contains(buf, "\"stat_cla\":\"measurement\"},\"playguard_charging\""));
     CHECK(contains(buf, "\"unit_of_meas\":\"\xc2\xb0" "C\",\"dev_cla\":\"temperature\""));
     CHECK(n < SYNC_SCRATCH_SIZE * 3 / 4);   // room to grow
@@ -857,6 +857,13 @@ static void test_discovery(void)
         sync_device_of(&si, &live, &dev);
         CHECK(sync_discovery_build(&d, buf, sizeof(buf)) > 0 && contains(buf, models[i].dev));
     }
+    // A Switch 2: no Atmosphère, kaiHEN's release from its card.
+    si.ams_valid = false;
+    live.model = ConsoleModel_Switch2;
+    snprintf(live.kaihen, sizeof(live.kaihen), "20261219.1");
+    sync_device_of(&si, &live, &dev);
+    CHECK(sync_discovery_build(&d, buf, sizeof(buf)) > 0
+          && contains(buf, "\"mdl\":\"Nintendo Switch 2\",\"mdl_id\":\"BEE-001\",\"sw\":\"20.1.5 \xc2\xb7 kaiHEN 20261219.1\"}"));
     d.device = NULL;
 
     // Without profiles, no profile select (nothing to choose from): removed.
@@ -901,7 +908,7 @@ static void test_discovery(void)
     sync_conf_device_name(&c, "Switch de Léa", name, sizeof(name));
     CHECK(!strcmp(name, "Nintendo Switch (emuMMC)"));
     c.publish_hardware = true;
-    SyncDevice nicknamed = { ConsoleModel_Oled, 0, 0, "Switch de Léa" };
+    SyncDevice nicknamed = { ConsoleModel_Oled, 0, 0, "Switch de Léa", "" };
     d.device = &nicknamed;
     n = sync_discovery_build(&d, buf, sizeof(buf));
     CHECK(n > 0 && contains(buf, "\"name\":\"Switch de Léa (emuMMC)\""));
@@ -1305,6 +1312,17 @@ static void test_system_document(void)
     l.charger = 0;
     n = sync_system_build(&s, buf, sizeof(buf));
     CHECK(contains(buf, "\"charging\":false,\"charger\":\"none\""));
+    // A Switch 1 says nothing of kaiHEN; a Switch 2 names itself, no hekate.
+    CHECK(!contains(buf, "\"kaihen\""));
+    l.model = ConsoleModel_Switch2;
+    snprintf(l.kaihen, sizeof(l.kaihen), "20261219.1");
+    sys.is_atmosphere = sys.ams_valid = false;
+    n = sync_system_build(&s, buf, sizeof(buf));
+    CHECK(n > 0 && contains(buf, "\"platform\":\"switch2\"") && contains(buf, "\"model\":\"switch2\""));
+    CHECK(contains(buf, "\"atmosphere\":null,\"hekate\":null,\"kaihen\":\"20261219.1\""));
+    l.model = ConsoleModel_Oled;
+    l.kaihen[0] = '\0';
+    sys.is_atmosphere = sys.ams_valid = true;
     CHECK(!sync_system_build(&s, buf, 64));   // too small: nothing
 
     // What is not published reads as unknown; PlayGuard's versions stay.
