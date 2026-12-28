@@ -92,8 +92,8 @@ Nintendo la nomme, son modèle (*Nintendo Switch – OLED Model*, HEG-001) et so
 système comme firmware (*23.0.1 · Atmosphère 1.12.1*) ; PlayGuard en est
 l'origine. Une
 Switch 2 se présente comme telle (*Nintendo Switch 2*, BEE-001), avec la release
-de kaiHEN à la place de celle d'Atmosphère (*23.0.1 · kaiHEN 20261219.1*) et sans
-version d'hekate.
+de kaiHEN à la place de celle d'Atmosphère, avec son fork quand on peut le savoir
+(*23.0.1 · kaiHEN 20261219.1 (Sean)*), et sans version d'hekate.
 
 | Type | Entités |
 |---|---|

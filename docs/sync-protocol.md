@@ -320,7 +320,10 @@ with the state. Every unknown value is `null`.
   `versions.hekate` are `null`, and `versions.kaihen` (a key added to schema 1,
   absent on a Switch) is the release of kaiHEN on the SD card, from the
   `version` of `kaihen/system.json`; `null` when it cannot be read. It follows
-  `publish_hardware`, as the other versions do.
+  `publish_hardware`, as the other versions do. `versions.kaihen_fork` (the
+  same) says whose kaiHEN runs: `sean`, `okaihen`, `ouncebrew` (the original)
+  or `unknown` when the release alone does not tell. The discovery device's
+  firmware names it too.
 - `versions.hekate`: the SD card's `bootloader/update.bin`. `app`: PlayGuard's
   (from the agent: the one its last session said). `agent`: `null` without it.
 - `hardware.model`: `erista` (the first Switch), `mariko` (its 2019

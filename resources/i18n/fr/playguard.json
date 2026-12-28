@@ -2151,6 +2151,7 @@
         "done": "Les fichiers sigpatches sont mis de côté. Redémarrez la console, puis relancez le forwarder."
     },
     "agent2": {
+        "unknown_fork": "{} · fork inconnu",
         "state": "État",
         "not_installed": "Pas installé",
         "running": "En marche",

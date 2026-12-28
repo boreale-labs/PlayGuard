@@ -2151,6 +2151,7 @@
         "done": "The sigpatch files are set aside. Restart the console, then try the forwarder again."
     },
     "agent2": {
+        "unknown_fork": "{} · unknown fork",
         "state": "State",
         "not_installed": "Not installed",
         "running": "Running",

@@ -2151,6 +2151,7 @@
         "done": "Os ficheiros sigpatch foram postos de parte. Reinicie a consola e volte a experimentar o forwarder."
     },
     "agent2": {
+        "unknown_fork": "{} · fork desconhecido",
         "state": "Estado",
         "not_installed": "Não instalado",
         "running": "Em execução",

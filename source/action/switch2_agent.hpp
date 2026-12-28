@@ -15,5 +15,7 @@ namespace switch2_agent
 std::string summary();
 // Its screen.
 void open();
+// kaiHEN's release and whose it is ("20261219.1 (Sean)"), "—" when unknown.
+std::string hen_release();
 
 }   // namespace switch2_agent

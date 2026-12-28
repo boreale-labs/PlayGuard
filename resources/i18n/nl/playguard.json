@@ -2151,6 +2151,7 @@
         "done": "De sigpatch-bestanden zijn opzijgezet. Start de console opnieuw op en probeer de forwarder daarna nog eens."
     },
     "agent2": {
+        "unknown_fork": "{} · onbekende fork",
         "state": "Status",
         "not_installed": "Niet geïnstalleerd",
         "running": "Actief",

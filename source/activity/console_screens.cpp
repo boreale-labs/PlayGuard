@@ -8,6 +8,7 @@
 #include <aurore.hpp>
 
 #include "app.hpp"
+#include "action/switch2_agent.hpp"
 #include "action/fw_gate.hpp"
 #include "action/sigpatch_flow.hpp"
 #include "action/sys_notes_flow.hpp"
@@ -91,7 +92,8 @@ Lines versions()
         return { settings_lines::value("cn_fw", "chip", "playguard/tools/firmware"_i18n,
                                        []() { return sys_notes_flow::status(sys_notes::Which::Firmware).installed; }, [](After) {
                      ui::info(ui::fw_text(system_info()));
-                 }) };
+                 }),
+                 settings_lines::value("cn_hen", "bolt", "kaiHEN", switch2_agent::hen_release, [](After after) { after(); }) };
     return { version("cn_fw", "chip", "playguard/tools/firmware"_i18n, sys_notes::Which::Firmware),
              version("cn_ams", "bolt", "playguard/tools/atmosphere"_i18n, sys_notes::Which::Atmosphere), hekate, syspatch };
 }

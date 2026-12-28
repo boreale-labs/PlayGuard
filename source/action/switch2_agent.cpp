@@ -10,6 +10,7 @@
 #include "action/pin_lock.hpp"
 #include "action/sync_flow.hpp"
 #include "activity/settings_activity.hpp"
+#include "core/console_info.h"
 #include "ui/play_ui.hpp"
 #include "util/hen.hpp"
 #include "util/hen_plugin.hpp"
@@ -158,6 +159,10 @@ Lines lines()
                                             ui::info("playguard/agent2/about"_i18n);
                                             after();
                                         }));
+    out.push_back(settings_lines::value("s2_hen", "bolt", "kaiHEN", hen_release, [](std::function<void()> after) {
+        ui::info("playguard/agent2/about"_i18n);
+        after();
+    }));
 
     Line put = settings_lines::value(
         "s2_install", "download", "playguard/agent2/install"_i18n, []() { return carried().version; },
@@ -203,6 +208,22 @@ Lines lines()
     return out;
 }
 }   // namespace
+
+std::string hen_release()
+{
+    // Read once: the release only changes with a restart.
+    static const std::string text = []() -> std::string {
+        ConsoleLive live;
+        console_live_init(&live);
+        console_live_read(&live);
+        if (!live.kaihen[0]) return "—";
+        const std::string fork = live.kaihen_fork;
+        if (fork == "sean") return std::string(live.kaihen) + " (Sean)";
+        if (fork == "okaihen" || fork == "ouncebrew") return std::string(live.kaihen) + " (" + fork + ")";
+        return aurore::getStr("playguard/agent2/unknown_fork", std::string(live.kaihen));
+    }();
+    return text;
+}
 
 std::string summary()
 {

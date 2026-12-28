@@ -861,9 +861,10 @@ static void test_discovery(void)
     si.ams_valid = false;
     live.model = ConsoleModel_Switch2;
     snprintf(live.kaihen, sizeof(live.kaihen), "20261219.1");
+    snprintf(live.kaihen_fork, sizeof(live.kaihen_fork), "sean");
     sync_device_of(&si, &live, &dev);
     CHECK(sync_discovery_build(&d, buf, sizeof(buf)) > 0
-          && contains(buf, "\"mdl\":\"Nintendo Switch 2\",\"mdl_id\":\"BEE-001\",\"sw\":\"20.1.5 \xc2\xb7 kaiHEN 20261219.1\"}"));
+          && contains(buf, "\"mdl\":\"Nintendo Switch 2\",\"mdl_id\":\"BEE-001\",\"sw\":\"20.1.5 \xc2\xb7 kaiHEN 20261219.1 (Sean)\"}"));
     d.device = NULL;
 
     // Without profiles, no profile select (nothing to choose from): removed.
@@ -1316,12 +1317,13 @@ static void test_system_document(void)
     CHECK(!contains(buf, "\"kaihen\""));
     l.model = ConsoleModel_Switch2;
     snprintf(l.kaihen, sizeof(l.kaihen), "20261219.1");
+    snprintf(l.kaihen_fork, sizeof(l.kaihen_fork), "okaihen");
     sys.is_atmosphere = sys.ams_valid = false;
     n = sync_system_build(&s, buf, sizeof(buf));
     CHECK(n > 0 && contains(buf, "\"platform\":\"switch2\"") && contains(buf, "\"model\":\"switch2\""));
-    CHECK(contains(buf, "\"atmosphere\":null,\"hekate\":null,\"kaihen\":\"20261219.1\""));
+    CHECK(contains(buf, "\"atmosphere\":null,\"hekate\":null,\"kaihen\":\"20261219.1\",\"kaihen_fork\":\"okaihen\""));
     l.model = ConsoleModel_Oled;
-    l.kaihen[0] = '\0';
+    l.kaihen[0] = l.kaihen_fork[0] = '\0';
     sys.is_atmosphere = sys.ams_valid = true;
     CHECK(!sync_system_build(&s, buf, 64));   // too small: nothing
 

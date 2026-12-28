@@ -2151,6 +2151,7 @@
         "done": "Die Sigpatch-Dateien sind beiseitegelegt. Starten Sie die Konsole neu und versuchen Sie den Forwarder dann erneut."
     },
     "agent2": {
+        "unknown_fork": "{} · unbekannter Fork",
         "state": "Status",
         "not_installed": "Nicht installiert",
         "running": "Läuft",

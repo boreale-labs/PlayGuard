@@ -3813,10 +3813,22 @@ if SWITCH2:
     key("Down")                # Console
     key("Right")
     shot("04_console")
+    go_to("System versions", "Up")   # the firmware and kaiHEN's release
+    key("Return")
+    time.sleep(1.2)
+    shot("04b_versions")
+    key("Escape")
+    time.sleep(1)
     key("Left")
     key("Down")                # Connections: no Components line
     key("Right")
     shot("05_connections")
+    go_to("Boreale Link")      # the kaiHEN plugin's screen: its state, and whose kaiHEN
+    key("Return")
+    time.sleep(1.2)
+    shot("05b_agent")
+    key("Escape")
+    time.sleep(1)
     key("Left")
     # Read-only stays unless the developer mode turns it off, after a confirmation and a backup.
     key("Down", steps("connections", "about"))
