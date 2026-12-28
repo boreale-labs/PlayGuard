@@ -561,7 +561,11 @@ void agent_tick()
         aurore::Logger::debug("sync: PlayGuard {} the foreground, telling the agent", fg ? "is in" : "left");
         if (!sync_agent::ok(agent_client::set_foreground(fg), "foreground")) return;
         A().fg = fg ? 1 : 0;
-        if (fg) s_dirty = true;   // back in front: PlayGuard reads the console again
+        if (fg) {
+            s_dirty = true;   // back in front: PlayGuard reads the console again
+            sync_agent::adopt();   // what the agent did while it was away
+            if (!A().active) return;
+        }
     }
     AgentStatus st;
     if (!sync_agent::ok(agent_client::status(&st), "status")) return;

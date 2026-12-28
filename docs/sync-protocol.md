@@ -884,15 +884,18 @@ newer ones: `ReloadConfig`), imports
 **An open session means PlayGuard is running.** While it is in the foreground
 it is the only process that reads pctl: the agent publishes what it pushes.
 In the background, or once the session closes (exit or crash), the agent
-reads the console again by itself. Orders received while a session is open
-are handed to PlayGuard, which carries them out with its own policy, history
-and records; those still out when the session closes are answered `waiting`
-and come back from the broker for the agent.
+reads the console again by itself, carries out the orders and applies the local
+rules. Orders received while PlayGuard is in the foreground are handed to it,
+which carries them out with its own policy, history and records. When it leaves
+the foreground, the orders it has not taken yet come back to the agent; those
+still out when the session closes are answered `waiting` and come back from the
+broker for the agent. Back in the foreground, PlayGuard adopts the agent's
+records and imports `agent_events.log`, as when its session opens.
 
 | Id | Command | In | Out | Effect |
 |---|---|---|---|---|
 | 0 | `Hello` | `AgentHello`: protocol, PlayGuard's full build (same text as the registry's `version`) | `AgentHelloReply`: protocol, the agent's version, console id, online | Opens PlayGuard's session. Another protocol gets the reply (PlayGuard offers to update the agent) and no session. |
-| 1 | `SetForeground` | `u8` | | In the foreground PlayGuard reads and pushes; in the background the agent reads. |
+| 1 | `SetForeground` | `u8` | | In the foreground PlayGuard reads, pushes and takes the orders; in the background the agent does. |
 | 2 | `PushState` | buffer: JSON | | Publish `state` now. PlayGuard pushes it when it changes, and every `poll_s` for a fresh time stamp. |
 | 3 | `PushActivity` | buffer: JSON | | Publish `activity` now. |
 | 4 | `PushNames` | buffer: JSON | | Publish `names`. |

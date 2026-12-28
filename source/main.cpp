@@ -351,6 +351,12 @@ aurore::Activity* choose_first()
     pin_lock::install();
     // ... and again after a while away, over whatever is open.
     pin_lock::watch_focus([]() { LockActivity::lock_again(); });
+    // Back from the HOME menu, the agent may have carried out orders: its
+    // records are taken before anything here writes nro_state.txt over them
+    // (subscribed before session_pause, which saves as it pauses again).
+    aurore::Application::getWindowFocusChangedEvent()->subscribe([](bool focused) {
+        if (focused && sync_files::take_agent_records(config::get())) ui::save_config();
+    });
     // The PIN entered pauses parental controls while PlayGuard is open; left
     // or closed, they are back on (after the lock screen's own check).
     session_pause::install();
