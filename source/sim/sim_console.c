@@ -34,6 +34,11 @@ void console_live_read(ConsoleLive *out)
     }
     // Started five hours ago, to the minute (stable from one document to the next).
     out->uptime_s = 5 * 3600 + (uint64_t)(time(NULL) % 60);
+    if (sim_env_flag("PLAYGUARD_SIM_KAIHEN")) {   // a Switch 2 under Sean's kaiHEN
+        out->model = ConsoleModel_Switch2;
+        snprintf(out->kaihen, sizeof(out->kaihen), "%s", "20261219.1");
+        snprintf(out->kaihen_fork, sizeof(out->kaihen_fork), "%s", "sean");
+    }
 }
 
 void console_nickname_read(char out[0x80])

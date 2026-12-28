@@ -2151,6 +2151,7 @@
         "done": "sigpatchファイルを退避しました。本体を再起動してから、もう一度フォワーダーを試してください。"
     },
     "agent2": {
+        "unknown_fork": "{}・フォーク不明",
         "state": "状態",
         "not_installed": "未インストール",
         "running": "実行中",

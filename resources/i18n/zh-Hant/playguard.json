@@ -2151,6 +2151,7 @@
         "done": "Sigpatch檔案已移到一旁。請重新啟動主機，然後再試一次轉發器。"
     },
     "agent2": {
+        "unknown_fork": "{} · 未知分支",
         "state": "狀態",
         "not_installed": "未安裝",
         "running": "執行中",

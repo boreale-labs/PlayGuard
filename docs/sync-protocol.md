@@ -216,7 +216,8 @@ platform:
 {"schema": 1, "platform": "switch", "modules": {"playguard": {"schema": 1, "version": "1.4.0"}}}
 ```
 
-`platform` (`switch`) is also in the `system` document. Each module gives
+`platform` is `switch`, or `switch2` on a Switch 2; it is also in the `system`
+document. Each module gives
 the `schema` of its documents (`state`'s) and its version. `playguard` is
 listed only while its module runs: an agent carries it when PlayGuard's
 registry file (`config/boreale/apps/playguard.conf`) has `publish=1` and
@@ -315,10 +316,18 @@ with the state. Every unknown value is `null`.
   serves) and `module` (PlayGuard's module runs; the same as `capabilities`
   listing it). An integration can say that the agent is too old for a homebrew.
   A key added to schema 1.
+- On a Switch 2 (`platform` `switch2`): `versions.atmosphere` and
+  `versions.hekate` are `null`, and `versions.kaihen` (a key added to schema 1,
+  absent on a Switch) is the release of kaiHEN on the SD card, from the
+  `version` of `kaihen/system.json`; `null` when it cannot be read. It follows
+  `publish_hardware`, as the other versions do. `versions.kaihen_fork` (the
+  same) says whose kaiHEN runs: `sean`, `okaihen`, `ouncebrew` (the original)
+  or `unknown` when the release alone does not tell. The discovery device's
+  firmware names it too.
 - `versions.hekate`: the SD card's `bootloader/update.bin`. `app`: PlayGuard's
   (from the agent: the one its last session said). `agent`: `null` without it.
 - `hardware.model`: `erista` (the first Switch), `mariko` (its 2019
-  revision), `lite`, `oled`, `other` (a development unit). `nickname`: System
+  revision), `lite`, `oled`, `other` (a development unit), `switch2`. `nickname`: System
   Settings' console nickname. `region`: `jpn`, `usa`, `eur`, `aus`, `htk`
   (Hong Kong, Taiwan, Korea), `chn`. `system`: `sysmmc` or `emummc`.
 - `hardware.serial`: only when `sync.conf`'s `publish_serial` is on

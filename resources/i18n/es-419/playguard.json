@@ -2151,6 +2151,7 @@
         "done": "Los archivos sigpatch se apartaron. Reinicia la consola y vuelve a probar el forwarder."
     },
     "agent2": {
+        "unknown_fork": "{} · fork desconocido",
         "state": "Estado",
         "not_installed": "No instalado",
         "running": "En ejecución",
