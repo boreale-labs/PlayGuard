@@ -40,7 +40,7 @@
         "applied": "Opgeslagen.",
         "read_only_note": "Alleen-lezenmodus: voorlopig kan er niets worden gewijzigd vanuit deze app.",
         "switch2_note": "Nintendo Switch 2: PlayGuard start hier als alleen-lezen. Schrijven is op deze console niet gecontroleerd; de ontwikkelaarsmodus kan het inschakelen.",
-        "switch2_blocked": "Voorlopig niet beschikbaar op een Switch 2: PlayGuard wijzigt daar alleen de pincode, het niveau, de beperkingen ervan en de speeltimer."
+        "switch2_blocked": "Voorlopig niet beschikbaar op een Switch 2: PlayGuard wijzigt daar alleen de pincode, het niveau, de beperkingen ervan en de speeltimer, of verwijdert het ouderlijk toezicht."
     },
     "days_short": {
         "0": "Zo",
@@ -1498,7 +1498,7 @@
         "self_test_written": "Opgeslagen in {}: plak het in de pull request.",
         "self_test_not_written": "Niet opgeslagen: {}",
         "self_test_tally": "{} geslaagd, {} om te weten, {} mislukt, {} niet gecontroleerd",
-        "switch2_pin_body": "Het pincodescherm van de console wordt geopend: zonder Nintendo-app of netwerk. Schrijven met PlayGuard is op een Switch 2 nog weinig geprobeerd: noteer de pincode voordat je verdergaat. PlayGuard kan het ouderlijk toezicht op een Switch 2 niet verwijderen.",
+        "switch2_pin_body": "Het pincodescherm van de console wordt geopend: zonder Nintendo-app of netwerk. Schrijven met PlayGuard is op een Switch 2 nog weinig geprobeerd: noteer de pincode voordat je verdergaat.",
         "switch2_pin_confirm": "Pincodescherm openen"
     },
     "dev_build": {

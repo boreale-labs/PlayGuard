@@ -44,6 +44,12 @@ Result set_pin()
     return read_back("the PIN", rc, [](const PctlStatus& st) { return st.pin_length_ok && st.pin_length > 0; });
 }
 
+Result delete_all()
+{
+    return read_back("the deletion", pctl_delete_parental_controls(),
+                     [](const PctlStatus& st) { return st.pin_length_ok && st.pin_length == 0; });
+}
+
 Result set_safety_level(u32 level)
 {
     return read_back("the level", pctl_set_safety_level(level),

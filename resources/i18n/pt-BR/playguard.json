@@ -40,7 +40,7 @@
         "applied": "Salvo.",
         "read_only_note": "Modo somente leitura: por enquanto, nada pode ser alterado por este app.",
         "switch2_note": "Nintendo Switch 2: aqui o PlayGuard inicia em somente leitura. A escrita não foi verificada neste console; o modo desenvolvedor permite ativá-la.",
-        "switch2_blocked": "Indisponível no Switch 2 por enquanto: Nele o PlayGuard só altera o PIN, o nível, suas restrições e o temporizador de jogo."
+        "switch2_blocked": "Indisponível no Switch 2 por enquanto: nele o PlayGuard só altera o PIN, o nível, suas restrições e o temporizador de jogo, ou apaga o controle dos pais."
     },
     "days_short": {
         "0": "Dom",
@@ -1498,7 +1498,7 @@
         "self_test_written": "Salvo em {}: cole no pull request.",
         "self_test_not_written": "Não salvo: {}",
         "self_test_tally": "{} aprovados, {} para saber, {} com falha, {} não verificados",
-        "switch2_pin_body": "A tela de PIN do próprio console é aberta: sem o app da Nintendo nem rede. A escrita pelo PlayGuard ainda foi pouco testada no Switch 2: anote o PIN antes de continuar. O PlayGuard não consegue apagar o controle dos pais em um Switch 2.",
+        "switch2_pin_body": "A tela de PIN do próprio console é aberta: sem o app da Nintendo nem rede. A escrita pelo PlayGuard ainda foi pouco testada no Switch 2: anote o PIN antes de continuar.",
         "switch2_pin_confirm": "Abrir a tela do PIN"
     },
     "dev_build": {

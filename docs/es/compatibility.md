@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 0dba47a523a3 -->
+<!-- translated from docs/compatibility.md, sha256 37eeb464c8b9 -->
 # Compatibilidad
 
 Firmware, Atmosphère y lanzadores compatibles, emuMMC y sysMMC, y cómo se compara PlayGuard con un sysmodule de sustitución. Volver al [README](../../README.md).
@@ -43,7 +43,7 @@ El menú HOME es el que comprueba los límites de la consola antes de iniciar un
 
 ### Nintendo Switch 2
 
-No es compatible: no hay Atmosphère para ella. Se puede compilar una versión experimental para una Switch 2 con kaiHEN; no forma parte de las versiones publicadas. Se inicia en solo lectura cada vez. En el modo desarrollador, el *Modo de solo lectura* se puede desactivar tras una advertencia: primero se guardan los ajustes en la tarjeta SD, y entonces solo se pueden cambiar el PIN (escrito en la pantalla de la propia consola), el nivel, sus restricciones y el tiempo de juego, cuando lo pidas. La escritura no se ha comprobado en ninguna consola.
+No es compatible: no hay Atmosphère para ella. Se puede compilar una versión experimental para una Switch 2 con kaiHEN; no forma parte de las versiones publicadas. Se inicia en solo lectura cada vez. En el modo desarrollador, el *Modo de solo lectura* se puede desactivar tras una advertencia: primero se guardan los ajustes en la tarjeta SD, y entonces solo se pueden cambiar el PIN (escrito en la pantalla de la propia consola), el nivel, sus restricciones y el tiempo de juego, cuando lo pidas. El control parental también se puede eliminar, tras dos confirmaciones y una copia de seguridad. La escritura no se ha comprobado en ninguna consola.
 
 ### Firmware más reciente
 

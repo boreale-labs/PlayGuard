@@ -40,7 +40,7 @@
         "applied": "Salvato.",
         "read_only_note": "Modalità sola lettura: al momento non è possibile modificare nulla da questa applicazione.",
         "switch2_note": "Nintendo Switch 2: qui PlayGuard si avvia in sola lettura. La scrittura non è stata verificata su questa console; la modalità sviluppatore consente di attivarla.",
-        "switch2_blocked": "Per ora non disponibile su Switch 2: lì PlayGuard modifica solo il PIN, il livello, le sue restrizioni e il timer di gioco."
+        "switch2_blocked": "Per ora non disponibile su Switch 2: lì PlayGuard modifica solo il PIN, il livello, le sue restrizioni e il timer di gioco, oppure elimina il filtro famiglia."
     },
     "days_short": {
         "0": "Dom",
@@ -1498,7 +1498,7 @@
         "self_test_written": "Salvato in {}: incollalo nella pull request.",
         "self_test_not_written": "Non salvato: {}",
         "self_test_tally": "{} superati, {} da sapere, {} falliti, {} non verificati",
-        "switch2_pin_body": "Si apre la schermata del PIN della console: senza app Nintendo né rete. La scrittura di PlayGuard su Switch 2 è ancora poco provata: annota il PIN prima di continuare. Su Switch 2 PlayGuard non può eliminare il filtro famiglia.",
+        "switch2_pin_body": "Si apre la schermata del PIN della console: senza app Nintendo né rete. La scrittura di PlayGuard su Switch 2 è ancora poco provata: annota il PIN prima di continuare.",
         "switch2_pin_confirm": "Apri la schermata del PIN"
     },
     "dev_build": {

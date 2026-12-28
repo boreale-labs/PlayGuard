@@ -248,7 +248,8 @@ one never answers, the old one back after 10 s and running again
 The "switch2" scenario runs as on a Switch 2 under kaiHEN
 (PLAYGUARD_SIM_KAIHEN=1): read-only, said on the tabs, no Components line;
 then the developer mode turns read-only off, only after a confirmation that a
-quick A cancels, with the settings backed up first.
+quick A cancels, with the settings backed up first; the PIN is then set on the
+console's screen and everything deleted, each read back.
 
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
@@ -3867,6 +3868,24 @@ if SWITCH2:
     key("Return")              # the console's PIN screen
     wait_until("the PIN read back", lambda: logged("write of the PIN done and read back"))
     shot("10_switch2_pin_set")
+    # Deleting it all: two confirmations, the settings saved first, read back with no PIN left.
+    key("Escape")
+    time.sleep(1)
+    go_to("Advanced")
+    key("Return")
+    time.sleep(1.2)
+    go_to("Delete parental controls from this console…")
+    key("Return")
+    time.sleep(1)
+    shot("11_switch2_delete")
+    key("Right")
+    key("Return")
+    time.sleep(1.2)
+    shot("12_switch2_delete_again")
+    key("Right")
+    key("Return")
+    wait_until("the deletion read back", lambda: logged("write of the deletion done and read back"))
+    shot("13_switch2_deleted")
     finish()
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))
