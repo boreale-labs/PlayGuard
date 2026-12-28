@@ -45,8 +45,8 @@ void flush_finals();
 // PlayGuard's session on the agent ends.
 void leave();
 void lost();
-// What the agent did while PlayGuard was closed, into PlayGuard's records
-// and history.
+// What the agent did while PlayGuard was closed or behind the HOME menu, into
+// PlayGuard's records and history.
 void adopt();
 
 }   // namespace sync_agent
