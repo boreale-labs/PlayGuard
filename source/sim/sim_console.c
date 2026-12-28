@@ -36,9 +36,8 @@ void console_live_read(ConsoleLive *out)
     out->uptime_s = 5 * 3600 + (uint64_t)(time(NULL) % 60);
     if (sim_env_flag("PLAYGUARD_SIM_KAIHEN")) {   // a Switch 2 under Sean's kaiHEN
         out->model = ConsoleModel_Switch2;
-        const char *fork = sim_env("PLAYGUARD_SIM_KAIHEN_FORK");
         snprintf(out->kaihen, sizeof(out->kaihen), "%s", "20261219.1");
-        snprintf(out->kaihen_fork, sizeof(out->kaihen_fork), "%s", fork ? fork : "sean");
+        snprintf(out->kaihen_fork, sizeof(out->kaihen_fork), "%s", "sean");
     }
 }
 
