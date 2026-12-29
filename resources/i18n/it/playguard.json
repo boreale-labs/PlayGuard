@@ -2238,6 +2238,7 @@
         "note_signed_out": "Il server non accetta più l'accesso di questa console. Accedi di nuovo per continuare.",
         "find": "Cerca su questa rete",
         "type": "Inserisci il suo indirizzo",
+        "other": "Usa un altro server",
         "sign_in_again": "Accedi di nuovo",
         "forget": "Scollega questo server",
         "forget_ask": "Scollegare {}?\n\nNon gli viene più inviato nulla. L'accesso di questa console viene revocato lì, e ciò che condivideva viene cancellato; possono restare totali senza nomi. I backup che ha già restano lì: per cancellarli, apri prima Backup cifrati.",

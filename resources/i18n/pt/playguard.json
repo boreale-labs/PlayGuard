@@ -2238,6 +2238,7 @@
         "note_signed_out": "O servidor já não aceita o acesso desta consola. Inicie sessão de novo para continuar.",
         "find": "Procurar nesta rede",
         "type": "Introduzir o endereço",
+        "other": "Usar outro servidor",
         "sign_in_again": "Iniciar sessão de novo",
         "forget": "Desligar este servidor",
         "forget_ask": "Desligar {}?\n\nNada mais lhe é enviado. O acesso desta consola é retirado lá, e o que ela partilhava é apagado; podem ficar totais sem nomes. As cópias que já tem ficam lá: para as apagar, abra primeiro Cópias encriptadas.",

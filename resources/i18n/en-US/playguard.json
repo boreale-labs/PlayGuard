@@ -2238,6 +2238,7 @@
         "note_signed_out": "The server no longer takes this console's access. Sign in again to go on.",
         "find": "Find on this network",
         "type": "Enter its address",
+        "other": "Use another server",
         "sign_in_again": "Sign in again",
         "forget": "Disconnect this server",
         "forget_ask": "Disconnect {}?\n\nNothing more is sent to it. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",

@@ -2238,6 +2238,7 @@
         "note_signed_out": "O servidor não aceita mais o acesso deste console. Entre de novo para continuar.",
         "find": "Procurar nesta rede",
         "type": "Digitar o endereço",
+        "other": "Usar outro servidor",
         "sign_in_again": "Entrar de novo",
         "forget": "Desconectar este servidor",
         "forget_ask": "Desconectar {}?\n\nNada mais é enviado para ele. O acesso deste console é retirado lá, e o que ele compartilhava é apagado; totais sem nomes podem ficar. Os backups que ele já tem ficam lá: para apagá-los, abra antes Backups criptografados.",

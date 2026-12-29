@@ -2238,6 +2238,7 @@
         "note_signed_out": "Der Server akzeptiert den Zugang dieser Konsole nicht mehr. Melden Sie sich neu an, um fortzufahren.",
         "find": "In diesem Netzwerk suchen",
         "type": "Adresse eingeben",
+        "other": "Anderen Server verwenden",
         "sign_in_again": "Neu anmelden",
         "forget": "Diesen Server trennen",
         "forget_ask": "{} trennen?\n\nEs wird nichts mehr an ihn gesendet. Der Zugang dieser Konsole wird dort entzogen, und was sie geteilt hat, wird gelöscht; Summen ohne Namen können bleiben. Die Sicherungen, die er schon hat, bleiben dort: Um sie zu löschen, öffnen Sie zuerst Verschlüsselte Sicherungen.",

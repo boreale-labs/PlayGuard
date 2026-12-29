@@ -2238,6 +2238,7 @@
         "note_signed_out": "El servidor ya no acepta el acceso de esta consola. Vuelve a iniciar sesión para continuar.",
         "find": "Buscar en esta red",
         "type": "Escribir su dirección",
+        "other": "Usar otro servidor",
         "sign_in_again": "Volver a iniciar sesión",
         "forget": "Desconectar este servidor",
         "forget_ask": "¿Desconectar {}?\n\nYa no se le envía nada. El acceso de esta consola se retira allí, y lo que compartía se borra; pueden quedar totales sin nombres. Las copias que ya tiene se quedan allí: para borrarlas, abre antes Copias cifradas.",

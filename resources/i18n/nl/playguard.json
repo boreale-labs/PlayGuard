@@ -2238,6 +2238,7 @@
         "note_signed_out": "De server accepteert de toegang van deze console niet meer. Meld je opnieuw aan om door te gaan.",
         "find": "Zoeken op dit netwerk",
         "type": "Zijn adres invoeren",
+        "other": "Een andere server gebruiken",
         "sign_in_again": "Opnieuw aanmelden",
         "forget": "Deze server loskoppelen",
         "forget_ask": "{} loskoppelen?\n\nEr wordt niets meer naartoe gestuurd. De toegang van deze console wordt daar ingetrokken en wat ze deelde, wordt gewist; totalen zonder namen kunnen blijven. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",

@@ -2238,6 +2238,7 @@
         "note_signed_out": "Le serveur n'accepte plus l'accès de cette console. Reconnectez-vous pour continuer.",
         "find": "Chercher sur ce réseau",
         "type": "Saisir son adresse",
+        "other": "Utiliser un autre serveur",
         "sign_in_again": "Se reconnecter",
         "forget": "Déconnecter ce serveur",
         "forget_ask": "Déconnecter {} ?\n\nPlus rien ne lui est envoyé. L'accès de cette console y est retiré, et ce qu'elle partageait est effacé ; des totaux sans nom peuvent rester. Les sauvegardes qu'il a déjà y restent : pour les effacer, ouvrez d'abord Sauvegardes chiffrées.",

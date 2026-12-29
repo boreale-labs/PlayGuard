@@ -4765,8 +4765,27 @@ if SERVER_BACKUP:
     key("Return")
     time.sleep(1)
     before_leaving = kept()
-    go_to("Disconnect this server")
+    # Another Boréale app's server in the shared list: it can be picked, and disconnecting this one keeps it.
+    other = "aaaaaaaaaaaaaaaa"
+    with open(lantern_file(data_dir, "servers.json"), encoding="utf-8") as f:
+        shared = json.load(f)
+    shared["servers"].append({"id": other, "name": "Office shelf", "lan_url": "https://office.example.org", "uid": "office-uid"})
+    with open(lantern_file(data_dir, "servers.json"), "w", encoding="utf-8") as f:
+        json.dump(shared, f)
+    key("Escape")
+    time.sleep(1)
+    key("Return")
+    time.sleep(1)
     shot("23_server")
+    go_to("Use another server")
+    key("Return")
+    time.sleep(1)
+    shot("23b_other_servers")
+    key("Escape")
+    time.sleep(1)
+    key("Return")
+    time.sleep(1)
+    go_to("Disconnect this server")
     key("Return")
     time.sleep(1)
     shot("24_disconnect_ask")
@@ -4774,8 +4793,9 @@ if SERVER_BACKUP:
     key("Return")
     time.sleep(2)
     shot("25_disconnected")
-    if json.load(open(lantern_file(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
-        fail("the server is still there once disconnected")
+    left = [s["id"] for s in json.load(open(lantern_file(data_dir, "servers.json"), encoding="utf-8")).get("servers", [])]
+    if left != [other]:
+        fail("disconnecting did not leave the other app's server alone: " + repr(left))
     if kept() != before_leaving:
         fail("disconnecting changed the backups on the server: " + repr(kept()))
     if json.load(open(os.path.join(shelf_dir, "state.json"), encoding="utf-8")).get("devices"):
