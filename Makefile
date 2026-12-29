@@ -252,6 +252,7 @@ break_logic_SRC   := source/action/break_logic.cpp source/util/rules_file.cpp te
 settings_rules_SRC   := source/action/settings_rules.cpp tests/settings_rules/test.cpp
 console_lock_logic_SRC   := source/action/console_lock_logic.cpp tests/console_lock_logic/test.cpp
 history_logic_SRC   := $(KIT)/util/date.cpp source/action/history_logic.cpp tests/history_logic/test.cpp
+server_in_use_SRC   := source/action/server_in_use.cpp $(KIT)/lantern_kit/servers.cpp $(KIT)/lantern_kit/server.cpp library/aurore/library/lib/cadran/util/safe_text.cpp $(KIT)/util/paths.cpp tests/server_in_use/test.cpp
 self_test_logic_SRC   := source/action/self_test_logic.cpp tests/self_test_logic/test.cpp
 gate_tally_SRC   := $(KIT)/util/date.cpp source/util/gate_tally.cpp tests/gate_tally/test.cpp
 timer_health_logic_SRC   := source/action/timer_health_logic.cpp tests/timer_health_logic/test.cpp

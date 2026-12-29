@@ -74,6 +74,7 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ *Message settings › Shown at most as › Full screen*: a message asked for on the whole screen opens once as PlayGuard starts, image and buttons included; with the PIN asked to open PlayGuard or a start on the child screen, never before the parent is in; with PlayGuard opened over a game, never.
 - ☐ With a server that asks what a console may share: the question comes once after the sign-in, or as PlayGuard starts; *No thanks* and leaving it need no PIN, *Turn it all on* does. The server's page then shows the console's version and model, Atmosphère and the minutes by week, the same as *Activity* shows for a whole week, and nothing of the homebrews.
 - ☐ *Connections › Lantern server › Sharing with the server*: one thing turned off leaves the server's page, then all of it, without the PIN. Nothing is sent with PlayGuard opened over a game. *Disconnect this server* takes the console off the server's list; with the server off, PlayGuard disconnects all the same and says that the access is still there.
+- ☐ Servers shared between the apps (needs a Pulka that shares them too): paired in PlayGuard, Pulka has it without signing in, and the server lists the console once; removed in either, gone from both; a console that had a list in each app keeps one entry per server after both were opened.
 
 ## Afterwards
 

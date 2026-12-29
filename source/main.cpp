@@ -45,6 +45,7 @@
 #include "action/log_logic.hpp"
 #include "action/log_prefs_flow.hpp"
 #include "action/log_prune_flow.hpp"
+#include "action/lantern_server_flow.hpp"
 #include "action/migration_flow.hpp"
 #include "action/notice_sources.hpp"
 #include "action/pin_lock.hpp"
@@ -682,6 +683,9 @@ int main(int argc, char* argv[])
     // What PlayGuard adds to the diagnostic report (util/diagnostics.hpp).
     report_sections::install();
     server_backup_flow::install();
+    // The Lantern servers are every Boréale app's: after the migrations and the
+    // choice of the system, before anything reads them.
+    lantern_server_flow::share_servers();
     // Under logs/ but not logs: the block reference and its interrupted
     // write (util/pt_block.hpp), which "Delete the log files" leaves.
     data_cleanup::keep_log("play_timer/block.json");

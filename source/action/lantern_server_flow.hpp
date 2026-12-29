@@ -20,6 +20,10 @@
 namespace lantern_server_flow
 {
 
+// Once at start-up, after the migrations and before anything reads them: the
+// servers this PlayGuard kept go to the list every Boréale app shares.
+void share_servers();
+// The one PlayGuard talks to (action/server_in_use).
 std::optional<lantern_kit::Server> current();
 std::string name_of(const lantern_kit::Server& server);   // its name, else its address
 

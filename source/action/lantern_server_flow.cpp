@@ -11,10 +11,12 @@
 #include "action/app_backup_flow.hpp"
 #include "action/lantern_find_flow.hpp"
 #include "action/lantern_sign_in_flow.hpp"
+#include "action/server_in_use.hpp"
 #include "action/maintenance_flow.hpp"
 #include "action/notices.hpp"
 #include "action/server_messages_flow.hpp"
 #include "action/server_sharing_flow.hpp"
+#include "lantern_kit/backup_choice.hpp"
 #include "lantern_kit/backup_offer.hpp"
 #include "lantern_kit/platform.hpp"
 #include "lantern_kit/sign_in_attempt.hpp"
@@ -56,19 +58,36 @@ bool save(const std::vector<Server>& servers)
     return false;
 }
 
+void use(const std::string& uid)
+{
+    std::string why;
+    if (!server_in_use::save(uid, &why)) klog::warn("lantern", "server in use not kept: {}", why);
+}
+
+// The server of this id off the list, the other apps' servers kept.
+bool drop(const std::string& id)
+{
+    std::vector<Server> kept = lantern_kit::load_servers();
+    std::erase_if(kept, [&](const Server& s) { return s.id == id; });
+    return save(kept);
+}
+
 void sign_in(const Server& server, bool added, std::function<void()> changed)
 {
     lantern_sign_in_flow::start(server, [added, id = server.id, changed = std::move(changed)](bool signed_in) {
         // One that was never signed in to is no use: gone, as before it was tried.
-        if (!signed_in && added) {
-            std::vector<Server> kept = lantern_kit::load_servers();
-            std::erase_if(kept, [&](const Server& s) { return s.id == id; });
-            (void)save(kept);
-        }
+        if (!signed_in && added) (void)drop(id);
         klog::info("lantern", "server {}: {}", added ? "added" : "signed in to again", signed_in ? "signed in" : "not signed in");
         forget_seen();
         // As it is now: its uid is new.
-        const std::optional<Server> fresh = signed_in ? current() : std::nullopt;
+        std::optional<Server> fresh;
+        if (signed_in) {
+            const std::vector<Server> all = lantern_kit::load_servers();
+            if (const Server* now = lantern_kit::find_server(all, id)) {
+                fresh = *now;
+                use(now->uid);
+            }
+        }
         if (fresh) server_messages_flow::forget(*fresh);
         if (changed) changed();
         if (fresh) server_sharing_flow::ask(*fresh);
@@ -81,7 +100,9 @@ void add(const std::string& name, const server_address::Address& address, std::f
     s.id   = lantern_kit::new_server_id();
     s.name = name;   // none: signing in gives it the one the server has
     (address.lan ? s.lan_url : s.wan_url) = address.url;
-    if (save({ s })) sign_in(s, true, std::move(changed));
+    std::vector<Server> all = lantern_kit::load_servers();
+    all.push_back(s);
+    if (save(all)) sign_in(s, true, std::move(changed));
 }
 
 void type_address(std::function<void()> changed)
@@ -94,12 +115,34 @@ void find(std::function<void()> changed)
     lantern_find_flow::find([changed = std::move(changed)](const lantern_find_flow::Picked& server) { add(server.name, { server.url, true }, changed); });
 }
 
+// PlayGuard talks to another server of the shared list from now on.
+void switch_to(const Server& from, const Server& to, const std::function<void()>& changed)
+{
+    use(to.uid);
+    klog::info("lantern", "another server of the list used{}", to.uid.empty() ? ", not signed in to" : "");
+    forget_seen();
+    server_messages_flow::forget(from);
+    if (to.uid.empty()) return sign_in(to, false, changed);
+    if (changed) changed();
+    server_sharing_flow::ask(to);
+}
+
+void pick_server(const Server& current_server, std::function<void()> changed)
+{
+    std::vector<ui::Choice> choices;
+    for (const Server& s : lantern_kit::load_servers())
+        if (s.id != current_server.id)
+            choices.emplace_back(name_of(s), [current_server, s, changed]() { switch_to(current_server, s, changed); }, "home");
+    ui::pick_actions("playguard/server/other"_i18n, choices);
+}
+
 void disconnect(const Server& server, std::function<void()> changed)
 {
-    ui::confirm_danger(aurore::getStr("playguard/server/forget_ask", name_of(server)), "playguard/server/forget"_i18n,
+    ui::confirm_danger(aurore::getStr("playguard/server/forget_ask", name_of(server)) + "\n\n" + lantern_sign_in_flow::removal_note(),
+                       "playguard/server/forget"_i18n,
                        [server, changed = std::move(changed)]() {
                            lantern_sign_in_flow::leave(server, [server, changed](bool left) {
-                               if (left && save({})) klog::info("lantern", "server disconnected");
+                               if (left && drop(server.id)) klog::info("lantern", "server disconnected");
                                forget_seen();
                                server_messages_flow::forget(server);
                                if (changed) changed();
@@ -108,11 +151,16 @@ void disconnect(const Server& server, std::function<void()> changed)
 }
 }   // namespace
 
+void share_servers()
+{
+    server_in_use::keep_own();
+    // PlayGuard keeps nothing by a server's id: the renamed ones are not used.
+    (void)lantern_sign_in_flow::share_servers();
+}
+
 std::optional<Server> current()
 {
-    const std::vector<Server> all = lantern_kit::load_servers();
-    if (all.empty()) return std::nullopt;
-    return all.front();
+    return server_in_use::pick(lantern_kit::load_servers(), server_in_use::load(), lantern_kit::load_choice().server);
 }
 
 std::string name_of(const Server& server)
@@ -129,11 +177,11 @@ void manage(std::function<void()> changed)
                                 { ui::Choice("playguard/server/find"_i18n, [changed]() { find(changed); }, "home"),
                                   ui::Choice("playguard/server/type"_i18n, [changed]() { type_address(changed); }, "pencil") },
                                 "playguard/server/connect_why"_i18n);
-    ui::pick_actions(name_of(*server),
-                     { ui::Choice("playguard/server/sign_in_again"_i18n, [server, changed]() { sign_in(*server, false, changed); }, "key"),
-                       ui::Choice("playguard/server/forget"_i18n, [server, changed]() { disconnect(*server, changed); }, "trash", "", "",
-                                  ui::Choice::Tone::DANGER) },
-                     text::short_url(server->lan_url.empty() ? server->wan_url : server->lan_url));
+    std::vector<ui::Choice> choices{ ui::Choice("playguard/server/sign_in_again"_i18n, [server, changed]() { sign_in(*server, false, changed); }, "key") };
+    if (lantern_kit::load_servers().size() > 1)
+        choices.emplace_back("playguard/server/other"_i18n, [server, changed]() { pick_server(*server, changed); }, "home");
+    choices.emplace_back("playguard/server/forget"_i18n, [server, changed]() { disconnect(*server, changed); }, "trash", "", "", ui::Choice::Tone::DANGER);
+    ui::pick_actions(name_of(*server), choices, text::short_url(server->lan_url.empty() ? server->wan_url : server->lan_url));
 }
 
 void sign_in_again(std::function<void()> changed)
