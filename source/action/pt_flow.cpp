@@ -16,12 +16,14 @@
 #include "action/console_lock.hpp"
 #include "action/history_flow.hpp"
 #include "action/pairing_state.hpp"
+#include "action/pin_lock.hpp"
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
 #include "action/sync_flow.hpp"
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "core/platform.h"
+#include "sync/sync_exec.h"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/klog.hpp"
@@ -181,6 +183,14 @@ Result clear_days(const std::string& source)
     return rc;
 }
 
+// Locked again after a write that interrupted the timer: started again if
+// the console left it off (sync_exec.h). It only tightens, so no PIN.
+static void resume_after_relock()
+{
+    pin_lock::Tightening no_pin;
+    sync_exec_resume_timer();
+}
+
 static void offer_relock(std::function<void()> after)
 {
     auto* dialog = ui::dialog("playguard/play_timer/relock/body"_i18n + " " + "playguard/play_timer/unsaved"_i18n);
@@ -193,7 +203,10 @@ static void offer_relock(std::function<void()> after)
     dialog->addButton("playguard/play_timer/relock/later"_i18n, later);
     dialog->addButton("playguard/play_timer/relock/now"_i18n, [after]() {
         Result rc = pctl_relock();
-        if (R_SUCCEEDED(rc)) set_relock_pending(false);
+        if (R_SUCCEEDED(rc)) {
+            set_relock_pending(false);
+            resume_after_relock();
+        }
         ui::notify_result(rc, "playguard/toast/relocked"_i18n, "playguard/toast/relock_err"_i18n);
         if (after) after();
     });
@@ -217,7 +230,10 @@ void finish_write(Result rc, bool did_unlock, const std::string& ok_text,
     // unlock stays until the console is locked again (or the user says later).
     if (config::get().auto_relock) {
         Result relock = pctl_relock();
-        if (R_SUCCEEDED(relock)) set_relock_pending(false);
+        if (R_SUCCEEDED(relock)) {
+            set_relock_pending(false);
+            resume_after_relock();
+        }
         if (R_SUCCEEDED(rc) && R_SUCCEEDED(relock)) {
             ui::notify(ok_text + " " + "playguard/toast/relocked"_i18n, ui::Toast::Done);
         } else {

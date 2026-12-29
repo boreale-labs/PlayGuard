@@ -102,6 +102,12 @@ Public reference: [switchbrew, Parental Control services](https://switchbrew.org
 **Never call 1456 or 1951**: they are the 18.0.0–20.5.0 "old" variants and
 close the session on 21.0.0+.
 
+With a bedtime set, the timer has been seen to stay off after a write made
+under a temporary unlock and the lock that follows: 1453 keeps reading
+`false` and the "time's up" screen stays, until bedtime is turned off
+(observed on a Switch Lite, 2026-12-29, PlayGuard#867). PlayGuard then calls
+1451; that it brings the timer back is not yet checked on a console.
+
 ### Writing safely
 
 Writing the settings while the timer counts down destabilises Atmosphère.
