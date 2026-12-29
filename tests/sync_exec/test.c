@@ -28,6 +28,7 @@ static struct {
     u16 block[34];
     int bed_day;                 // the day 1954/1956/1957 report
     u32 fail_command;            // that command returns MOCK_ERROR
+    bool no_restart;             // a block written stops the timer until 1451
     u32 cmds[64];                // writes, in order
     unsigned n_cmds;
 } model;
@@ -127,7 +128,7 @@ Result mock_dispatch(Service *srv, u32 command, void *out, size_t out_size, cons
     case 195101:
         REQUIRE(in_size == 0x44);
         memcpy(model.block, in, in_size);
-        model.enabled = model.block[0] != 0;
+        model.enabled = !model.no_restart && model.block[0] != 0;
         return 0;
     case 1033: CHECK(in_size == 4); model.safety_level = *(const u32 *)in; return 0;
     case 1036: {
@@ -142,6 +143,7 @@ Result mock_dispatch(Service *srv, u32 command, void *out, size_t out_size, cons
     case 1953: CHECK(in_size == 1); model.alarm_disabled = *(const u8 *)in; return 0;
     case 1201: model.unlocked = model.unlock_effective; return 0;
     case 1007: model.unlocked = false; return 0;
+    case 1451: model.enabled = true; return 0;
     default: break;
     }
     if (out == NULL) return 0;
@@ -499,6 +501,39 @@ static void test_restrictions(void)
     CHECK(!out.applied && out.reason == SyncReason_PctlError && out.rc == MOCK_ERROR);
 }
 
+// PlayGuard#867: with a bedtime set, the console does not start its timer
+// again after a write and the lock, and "time's up" stays.
+static void test_timer_started_again(void)
+{
+    SyncOutcome out;
+    reset();
+    sync_records_clear(&rec);
+    run("bedtime_alarm", "21:00:00", &out);
+    model.no_restart = true;
+    model.restricted = false;
+    model.n_cmds = 0;
+    run("limit_mon", "90", &out);
+    const u32 started[] = { 1201, 195101, 1007, 1451 };
+    CHECK(out.applied && cmds_are(started, 4) && model.enabled && !model.unlocked);
+
+    // Not without a bedtime: the console does it itself.
+    reset();
+    sync_records_clear(&rec);
+    model.no_restart = true;
+    run("limit_mon", "90", &out);
+    CHECK(out.applied && model.n_cmds == 3);
+
+    // Still unlocked, the lock having failed: nothing started.
+    reset();
+    sync_records_clear(&rec);
+    run("bedtime_alarm", "21:00:00", &out);
+    model.no_restart = true;
+    model.fail_command = 1007;
+    model.n_cmds = 0;
+    run("limit_mon", "90", &out);
+    CHECK(out.relock_failed && model.n_cmds == 3);
+}
+
 static void test_alarm_and_bedtime(void)
 {
     SyncOutcome out;
@@ -805,6 +840,7 @@ int main(void)
     test_console_lock();
     test_restrictions();
     test_alarm_and_bedtime();
+    test_timer_started_again();
     test_profiles_and_unlock();
     test_records_saved_first();
     test_days_taken_first();

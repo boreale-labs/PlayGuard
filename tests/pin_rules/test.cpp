@@ -109,6 +109,7 @@ extern "C" {
 bool platform_game_open(bool*) { return false; }
 void platform_exit_to_home(void) {}
 void sync_exec_parent_week(const PtState* pt, const SyncRecords*, uint16_t out[7]) { std::memcpy(out, pt->day_min, sizeof(pt->day_min)); }
+void sync_exec_resume_timer(void) {}
 void sync_outcome_init(SyncOutcome* out) { *out = {}; }
 void pctl_play_timer_query(PtState* out) { *out = s_console; }
 void pctl_status_fetch(PctlStatus* out)
