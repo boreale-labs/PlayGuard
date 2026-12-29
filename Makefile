@@ -1,7 +1,7 @@
 # Thin shim over CMake — the real build is in CMakeLists.txt.
 #
 #   make              -> ./playguard.nro            (needs devkitPro, DEVKITPRO set)
-#   make switch2      -> ./playguard-switch2.nro  (Switch 2, needs ounce-devkit; read-only unless turned off in developer mode)
+#   make switch2      -> ./playguard-switch2.nro  (Switch 2, needs ounce-devkit)
 #   make dist         -> ./playguard.zip            (unzip onto the SD card root)
 #   make rescue       -> sysmodule/out/playguard-rescue.nsp (the recovery sysmodule; needs devkitPro)
 #   make dist-rescue  -> ./playguard-rescue.zip     (the recovery sysmodule, SD card layout; its manifest, playguard-rescue.json)
@@ -81,7 +81,7 @@ all: rescue agent
 
 # The same app for the Switch 2 (ounce-devkit's libounce, drawn with drako3d;
 # Aurore's docs/platforms.md). No recovery module (no Atmosphère); the agent is
-# carried as a kaiHEN plugin (Connections installs it); no forwarders, and the app stays read-only there (util/platform_lock.hpp).
+# carried as a kaiHEN plugin (Connections installs it); no forwarders; it writes there as on a Switch 1.
 # The build has never run on a console. The result is playguard-switch2.nro.
 SWITCH2_BUILD := build-switch2
 switch2:

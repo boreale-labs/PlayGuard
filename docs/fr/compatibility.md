@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 37eeb464c8b9 -->
+<!-- translated from docs/compatibility.md, sha256 677ad8507052 -->
 # Compatibilité
 
 Firmwares, Atmosphère et lanceurs pris en charge, emuMMC et sysMMC, et la comparaison avec un sysmodule de remplacement. Retour au [README](../../README.md).
@@ -43,7 +43,7 @@ C'est le menu HOME qui vérifie les limites de la console avant de lancer un jeu
 
 ### Nintendo Switch 2
 
-Non prise en charge : Atmosphère n'existe pas pour elle. Une version expérimentale pour une Switch 2 sous kaiHEN peut être compilée ; elle ne fait pas partie des releases. Elle démarre en lecture seule à chaque lancement. En mode développeur, *Mode lecture seule* peut être désactivé après un avertissement : les réglages sont d'abord sauvegardés sur la carte SD, et seuls le code PIN (saisi sur l'écran de la console), le niveau, ses restrictions et le temps de jeu sont alors modifiables, à la demande. Le contrôle parental peut aussi être supprimé, après deux confirmations et une sauvegarde. L'écriture n'a été vérifiée sur aucune console. Rien de ce qui touche à Atmosphère (versions, correctifs de signature, forwarders, redirection DNS) n’y est vérifié ni affiché. *Connexions › Boreale Link* y installe, démarre, arrête et retire l'agent, sous forme de plugin kaiHEN qui ne démarre jamais avec la console ; il faut kaiHEN 20261219 ou après, et lui non plus n'a été essayé sur aucune console.
+Non prise en charge : Atmosphère n'existe pas pour elle. Une version expérimentale pour une Switch 2 sous kaiHEN peut être compilée ; elle ne fait pas partie des releases. Elle écrit comme sur une Switch 1, sans mode développeur : le code PIN (sur l'écran de la console), le niveau et ses restrictions, le temps de jeu, le temps en plus, les ordres à distance et la suppression du contrôle parental. L'horloge de la console, la dissociation de l'application du téléphone et la suppression de jeux n'y sont pas disponibles. Une sonde a vérifié la plupart de ces écritures sur le firmware 23.0.1 ; celles de PlayGuard lui-même n'ont été vérifiées sur aucune console, et sur un autre firmware il demande avant d'écrire. Rien de ce qui touche à Atmosphère (versions, correctifs de signature, forwarders, redirection DNS) n’y est vérifié ni affiché. *Connexions › Boreale Link* y installe, démarre, arrête et retire l'agent, sous forme de plugin kaiHEN qui ne démarre jamais avec la console ; il faut kaiHEN 20261219 ou après, et lui non plus n'a été essayé sur aucune console.
 
 ### Firmware plus récent
 

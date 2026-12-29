@@ -116,7 +116,6 @@ void TabBase::onChildFocusGained(aurore::View* directChild, aurore::View* focuse
 void TabBase::update_ro_note()
 {
     if (auto* note = dynamic_cast<aurore::Label*>(this->getView("tab_ro_note"))) {
-        if (app::switch2()) note->setText("playguard/common/switch2_note"_i18n);
         ui::set_visible(note, app::read_only());
     }
 }

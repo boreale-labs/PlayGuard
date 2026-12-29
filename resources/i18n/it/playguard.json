@@ -39,8 +39,7 @@
         "quit": "Esci",
         "applied": "Salvato.",
         "read_only_note": "Modalità sola lettura: al momento non è possibile modificare nulla da questa applicazione.",
-        "switch2_note": "Nintendo Switch 2: qui PlayGuard si avvia in sola lettura. La scrittura non è stata verificata su questa console; la modalità sviluppatore consente di attivarla.",
-        "switch2_blocked": "Per ora non disponibile su Switch 2: lì PlayGuard modifica solo il PIN, il livello, le sue restrizioni e il timer di gioco, oppure elimina il filtro famiglia."
+        "switch2_blocked": "Per ora non disponibile su Switch 2."
     },
     "days_short": {
         "0": "Dom",
@@ -169,7 +168,7 @@
         "untested": "Più recente della versione verificata ({})",
         "too_old": "Il tempo di gioco richiede 21.0.0+",
         "not_ams": "Atmosphère non rilevato",
-        "switch2": "Switch 2: sola lettura per impostazione predefinita"
+        "switch2": "Switch 2: firmware non verificato"
     },
     "play_timer": {
         "needs_agent": "Installa l’agente",
@@ -1454,8 +1453,6 @@
         "no_notes": "Non è stato possibile leggere le novità; sono su {}."
     },
     "dev": {
-        "switch2_write_body": "La scrittura non è stata verificata su Switch 2. Un filtro famiglia scritto male può bloccare la console: assicurati di conoscerne il PIN.\n\nLe impostazioni attuali vengono prima salvate sulla scheda SD. Poi non viene scritto nulla senza una tua azione. La sola lettura torna al prossimo avvio.",
-        "switch2_write_confirm": "Salva e consenti",
         "section": "Sviluppatore",
         "section_firmware": "Firmware",
         "report_title": "Rapporto di diagnostica",
@@ -1497,9 +1494,7 @@
         "self_test": "Autotest della console",
         "self_test_written": "Salvato in {}: incollalo nella pull request.",
         "self_test_not_written": "Non salvato: {}",
-        "self_test_tally": "{} superati, {} da sapere, {} falliti, {} non verificati",
-        "switch2_pin_body": "Si apre la schermata del PIN della console: senza app Nintendo né rete. La scrittura di PlayGuard su Switch 2 è ancora poco provata: annota il PIN prima di continuare.",
-        "switch2_pin_confirm": "Apri la schermata del PIN"
+        "self_test_tally": "{} superati, {} da sapere, {} falliti, {} non verificati"
     },
     "dev_build": {
         "open": "Installa un'altra build",

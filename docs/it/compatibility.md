@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 37eeb464c8b9 -->
+<!-- translated from docs/compatibility.md, sha256 677ad8507052 -->
 # Compatibilità
 
 Firmware, Atmosphère e launcher supportati, emuMMC e sysMMC, e come PlayGuard si confronta con un sysmodule sostitutivo. Torna al [README](../../README.md).
@@ -43,7 +43,7 @@ PlayGuard controlla che Atmosphère sia in esecuzione, non quale versione: conta
 
 ### Nintendo Switch 2
 
-Non supportata: non esiste Atmosphère per questa console. Si può compilare una versione sperimentale per una Switch 2 con kaiHEN; non fa parte delle release. Si avvia in sola lettura ogni volta. In modalità sviluppatore, la *Modalità di sola lettura* si può disattivare dopo un avviso: le impostazioni vengono prima salvate sulla scheda SD e solo il PIN (digitato nella schermata della console), il livello, le sue restrizioni e il tempo di gioco si possono poi modificare, su richiesta. Il filtro famiglia si può anche eliminare, dopo due conferme e un backup. La scrittura non è stata verificata su nessuna console.
+Non supportata: non esiste Atmosphère per questa console. Si può compilare una versione sperimentale per una Switch 2 con kaiHEN; non fa parte delle release. Scrive come su una Switch 1, senza modalità sviluppatore: il PIN (nella schermata della console), il livello e le sue restrizioni, il tempo di gioco, il tempo extra, i comandi a distanza e l'eliminazione del filtro famiglia. L'orologio della console, lo scollegamento dell'app del telefono e la rimozione dei giochi lì non sono disponibili. Una sonda ha verificato la maggior parte di queste scritture con il firmware 23.0.1; quelle di PlayGuard non sono state verificate su nessuna console, e con un altro firmware chiede prima di scrivere.
 
 ### Firmware più recente
 

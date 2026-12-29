@@ -246,10 +246,9 @@ one never answers, the old one back after 10 s and running again
 ("agent-rollback"), each in the history.
 
 The "switch2" scenario runs as on a Switch 2 under kaiHEN
-(PLAYGUARD_SIM_KAIHEN=1): read-only, said on the tabs, no Components line;
-then the developer mode turns read-only off, only after a confirmation that a
-quick A cancels, with the settings backed up first; the PIN is then set on the
-console's screen and everything deleted, each read back.
+(PLAYGUARD_SIM_KAIHEN=1, firmware 23.0.1): written as a Switch 1, no
+Components line; the PIN is set on the console's screen and everything
+deleted, each read back.
 
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
@@ -927,6 +926,7 @@ if HIDDENTABS:
     json.dump({"schema": 1, "hidden_tabs": ["activity", "history", "boreale"], "start_tab": "history"}, open(config_file, "w"))
 if SWITCH2:
     env.setdefault("PLAYGUARD_SIM_KAIHEN", "1")
+    env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")   # the firmware tried on a console
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
 if MOSAIC:
@@ -3801,7 +3801,6 @@ if HIDDENTABS:
             fail("the tabs of before were not taken over: " + repr({k: kept.get(k) for k in ("hidden_tabs", "start_tab")}))
     finish(check_sidebar_log)
 if SWITCH2:
-    wait_until("read-only said", lambda: logged("Switch 2: read-only"))
     shot("01_today")
     key("Down", 2)             # Play timer
     key("Right")
@@ -3831,43 +3830,16 @@ if SWITCH2:
     key("Escape")
     time.sleep(1)
     key("Left")
-    # Read-only stays unless the developer mode turns it off, after a confirmation and a backup.
-    key("Down", steps("connections", "about"))
-    key("Right")
-    key("y", 7)                # developer mode
-    go_to("Developer")
-    key("Return")
-    go_to("Read-only mode")
-    key("Return")
-    shot("06_switch2_confirm") # the real risk, said before anything changes
-    key("Return")              # a quick A: the first button, which cancels
-    time.sleep(1)
-    if logged("writing confirmed for this run", 2):
-        fail("a quick A on the confirmation allowed writing")
-    key("Return")              # asked again
-    shot("07_switch2_asked_again")
-    key("Right")
-    key("Return")              # Back up and allow
-    wait_until("writing confirmed", lambda: logged("Switch 2: writing confirmed for this run"))
-    wait_until("the backup first", lambda: logged("backup: saved to"))
-    shot("08_switch2_writable")
-    # The PIN: the console's own screen, after a word on the risk.
-    key("Escape")
-    time.sleep(1)
-    key("Left")
-    key("Up", steps("protection", "about"))
+    # Written as on a Switch 1: the PIN on the console's own screen, read back.
+    key("Up", steps("protection", "connections"))
     key("Right")
     go_to("PIN")
     key("Return")
     time.sleep(1.2)
     go_to("Set or change the PIN")
     key("Return")
-    time.sleep(1)
-    shot("09_switch2_pin")
-    key("Right")
-    key("Return")              # the console's PIN screen
     wait_until("the PIN read back", lambda: logged("write of the PIN done and read back"))
-    shot("10_switch2_pin_set")
+    shot("06_switch2_pin_set")
     # Deleting it all: two confirmations, the settings saved first, read back with no PIN left.
     key("Escape")
     time.sleep(1)
@@ -3877,15 +3849,15 @@ if SWITCH2:
     go_to("Delete parental controls from this console…")
     key("Return")
     time.sleep(1)
-    shot("11_switch2_delete")
+    shot("07_switch2_delete")
     key("Right")
     key("Return")
     time.sleep(1.2)
-    shot("12_switch2_delete_again")
+    shot("08_switch2_delete_again")
     key("Right")
     key("Return")
     wait_until("the deletion read back", lambda: logged("write of the deletion done and read back"))
-    shot("13_switch2_deleted")
+    shot("09_switch2_deleted")
     finish()
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))

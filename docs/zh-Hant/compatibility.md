@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 37eeb464c8b9 -->
+<!-- translated from docs/compatibility.md, sha256 677ad8507052 -->
 # 相容性
 
 支援的韌體、Atmosphère 和啟動器，emuMMC 和 sysMMC，以及 PlayGuard 與替代型 sysmodule 的比較。返回 [README](../../README.md)。
@@ -43,7 +43,7 @@ PlayGuard 只檢查 Atmosphère 是否在執行，不檢查它的版本：重要
 
 ### Nintendo Switch 2
 
-不支援：Switch 2 沒有 Atmosphère。可以為執行 kaiHEN 的 Switch 2 編譯實驗版本，它不包含在發行版中。每次啟動都是唯讀。在開發者模式中，經過警告後可以關閉唯讀模式：設定會先備份到 SD 卡，之後只能按你的操作變更 PIN 碼（在主機內建畫面輸入）、限制級別、其限制項目和遊戲時間。經過兩次確認並備份後，也可以刪除家長監護。寫入尚未在任何主機上驗證。
+不支援：Switch 2 沒有 Atmosphère。可以為執行 kaiHEN 的 Switch 2 編譯實驗版本，它不包含在發行版中。它像在 Switch 1 上一樣寫入，不需開發者模式：PIN 碼（在主機內建畫面設定）、限制級別及其限制項目、遊戲時間、額外時間、遠端指令以及刪除家長監護。主機時鐘、解除手機應用程式連結和刪除遊戲在此無法使用。其中大部分寫入已用檢測工具在 23.0.1 韌體上驗證；PlayGuard 本身的寫入尚未在主機上驗證，其他韌體上寫入前會先詢問。
 
 ### 韌體比較新
 

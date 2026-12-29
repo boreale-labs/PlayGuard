@@ -22,6 +22,7 @@ std::string compat_text(const SysInfo& info, const char** color)
     const std::string tested = hos_text(PCTL_FW_TESTED_MAX);
     switch (sysinfo_compat(&info)) {
         case SysCompat_Ok:
+        case SysCompat_Switch2ReadOnly:   // the kit's name: a firmware PlayGuard writes on
             if (color) *color = "cadran/teal";
             return "playguard/compat/ok"_i18n;
         case SysCompat_UntestedNewer:
@@ -30,7 +31,6 @@ std::string compat_text(const SysInfo& info, const char** color)
         case SysCompat_PlayTimerUnsupported:
             if (color) *color = "cadran/amber";
             return "playguard/compat/too_old"_i18n;
-        case SysCompat_Switch2ReadOnly:
         case SysCompat_Switch2Outside:
             if (color) *color = "cadran/amber";
             return "playguard/compat/switch2"_i18n;

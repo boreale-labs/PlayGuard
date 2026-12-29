@@ -293,7 +293,7 @@ void build_state()
     s.nickname = nickname;
     s.app_version = version.c_str();
     s.agent_version = A().active ? A().hello.version : nullptr;
-    s.read_only = app::read_only() || app::switch2();
+    s.read_only = app::read_only();
     s.status = &st;
     s.timer = &pt;
     s.spent_ok = R_SUCCEEDED(sample.session_rc) && R_SUCCEEDED(sample.spent_rc);
@@ -351,10 +351,10 @@ void build_state()
         const auto now = Clock::now();
         const int every = s_conf.poll_s > 2 ? s_conf.poll_s - 1 : 1;
         if (body == s_state_body && now - A().state_at < std::chrono::seconds(every)) return;
-        if (s_read_only_sent != ((app::read_only() || app::switch2()) ? 1 : 0)) {
+        if (s_read_only_sent != (app::read_only() ? 1 : 0)) {
             // nro_state.txt says it (ui::on_mode_changed): the agent reads it
             // again and its discovery follows.
-            s_read_only_sent = (app::read_only() || app::switch2()) ? 1 : 0;
+            s_read_only_sent = app::read_only() ? 1 : 0;
             sync_agent::ok(agent_client::reload(), "reload");
         }
         if (A().active && sync_agent::ok(agent_client::push(AgentCmd_PushState, doc), "state")) {
@@ -370,9 +370,9 @@ void build_state()
     s_shared->system = system;
     s_shared->device = device;
     s_shared->state_at = Clock::now();
-    s_shared->read_only = app::read_only() || app::switch2();
-    if (s_read_only_sent != ((app::read_only() || app::switch2()) ? 1 : 0)) {
-        s_read_only_sent = (app::read_only() || app::switch2()) ? 1 : 0;
+    s_shared->read_only = app::read_only();
+    if (s_read_only_sent != (app::read_only() ? 1 : 0)) {
+        s_read_only_sent = app::read_only() ? 1 : 0;
         s_shared->discovery_changed = true;
         wake(*s_shared);
     }
@@ -499,15 +499,6 @@ void next_order()
         finish_order(o, export_report(), generation);
         return;
     }
-    // On a Switch 2 the console changes only when asked on the console.
-    if (app::switch2()) {
-        SyncOutcome out;
-        sync_outcome_init(&out);
-        out.reason = SyncReason_ReadOnly;
-        aurore::Logger::info("sync: order refused, a Switch 2 takes none");
-        finish_order(o, out, generation);
-        return;
-    }
     sync_orders::run(o, s_conf.policy, s_conf.remote_timer_writes,
                      [o, generation](const SyncOutcome& out) { finish_order(o, out, generation); });
 }
@@ -631,7 +622,7 @@ void launch()
     auto sh = std::make_shared<Shared>();
     sh->pump = pump;
     sh->conf = s_link;
-    sh->read_only = app::read_only() || app::switch2();
+    sh->read_only = app::read_only();
     // What the first discovery needs, before the worker connects.
     const auto list = profiles::list();
     s_profiles_sent = list;
@@ -656,7 +647,7 @@ void launch()
     s_names_sent.clear();
     s_week_sent.clear();
     s_state_body.clear();
-    s_read_only_sent = (app::read_only() || app::switch2()) ? 1 : 0;
+    s_read_only_sent = app::read_only() ? 1 : 0;
     aurore::Logger::info("sync: remote link started (port {}{})", s_conf.port, s_conf.tls ? ", TLS" : "");
     on_play_data();
 }
@@ -731,7 +722,7 @@ bool agent_join()
     s_names_sent.clear();
     s_week_sent.clear();
     s_state_body.clear();
-    s_read_only_sent = (app::read_only() || app::switch2()) ? 1 : 0;
+    s_read_only_sent = app::read_only() ? 1 : 0;
     s_profiles_known = false;
     aurore::Logger::info("session: the agent {} holds the link", A().hello.version);
     sync_agent::adopt();
@@ -761,7 +752,7 @@ void apply_conf()
     std::lock_guard<std::mutex> lk(s_shared->m);
     s_shared->conf = s_link;
     s_shared->reconf = true;
-    s_shared->read_only = app::read_only() || app::switch2();
+    s_shared->read_only = app::read_only();
     wake(*s_shared);
 }
 

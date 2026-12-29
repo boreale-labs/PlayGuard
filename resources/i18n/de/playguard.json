@@ -39,8 +39,7 @@
         "quit": "Beenden",
         "applied": "Gespeichert.",
         "read_only_note": "Schreibschutzmodus: Über diese App kann derzeit nichts geändert werden.",
-        "switch2_note": "Nintendo Switch 2: PlayGuard startet hier im Nur-Lese-Modus. Das Schreiben wurde auf dieser Konsole nicht geprüft; der Entwicklermodus kann es einschalten.",
-        "switch2_blocked": "Auf einer Switch 2 derzeit nicht verfügbar: PlayGuard ändert dort nur die PIN, die Stufe, ihre Einschränkungen und den Spielzeit-Timer oder löscht die Altersbeschränkungen."
+        "switch2_blocked": "Auf einer Switch 2 derzeit nicht verfügbar."
     },
     "days_short": {
         "0": "So",
@@ -169,7 +168,7 @@
         "untested": "Neuer als geprüft ({})",
         "too_old": "Spielzeit erfordert 21.0.0+",
         "not_ams": "Atmosphère nicht erkannt",
-        "switch2": "Switch 2: standardmäßig nur Lesen"
+        "switch2": "Switch 2: Firmware nicht geprüft"
     },
     "play_timer": {
         "needs_agent": "Agent installieren",
@@ -1454,8 +1453,6 @@
         "no_notes": "Die Änderungen konnten nicht gelesen werden; sie stehen auf {}."
     },
     "dev": {
-        "switch2_write_body": "Das Schreiben wurde auf der Switch 2 nicht geprüft. Falsch geschriebene Altersbeschränkungen können die Konsole sperren: Stellen Sie sicher, dass Sie die PIN kennen.\n\nDie aktuellen Einstellungen werden zuerst auf der SD-Karte gesichert. Danach wird nichts ohne Ihre Aktion geschrieben. Beim nächsten Start gilt wieder der Nur-Lese-Modus.",
-        "switch2_write_confirm": "Sichern und erlauben",
         "section": "Entwickler",
         "section_firmware": "Firmware",
         "report_title": "Diagnosebericht",
@@ -1497,9 +1494,7 @@
         "self_test": "Selbsttest der Konsole",
         "self_test_written": "Gespeichert in {}: in den Pull-Request einfügen.",
         "self_test_not_written": "Nicht gespeichert: {}",
-        "self_test_tally": "{} bestanden, {} zu beachten, {} fehlgeschlagen, {} nicht geprüft",
-        "switch2_pin_body": "Der PIN-Bildschirm der Konsole wird geöffnet: ohne Nintendo-App und ohne Netzwerk. Das Schreiben durch PlayGuard ist auf einer Switch 2 noch wenig erprobt: Notiere die PIN, bevor du fortfährst.",
-        "switch2_pin_confirm": "PIN-Bildschirm öffnen"
+        "self_test_tally": "{} bestanden, {} zu beachten, {} fehlgeschlagen, {} nicht geprüft"
     },
     "dev_build": {
         "open": "Anderen Build installieren",

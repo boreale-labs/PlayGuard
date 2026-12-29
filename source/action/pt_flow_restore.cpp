@@ -157,7 +157,6 @@ static void offer_bonus_restore(std::function<void()> refresh, bool asked)
 
 void offer_extra_time_restore(std::function<void()> refresh, bool asked)
 {
-    if (app::switch2() && !asked) return;   // there, only when the parent asks
     const pt_logic::ExtraRecord rec = extra_record();
     // No extra time to put back (yet): a bonus planned may be.
     if (rec.weekday < 0 || rec.weekday > 6 || !pt_logic::day_over(rec.date, ui::today_date())) {

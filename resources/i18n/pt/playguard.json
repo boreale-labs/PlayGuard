@@ -39,8 +39,7 @@
         "quit": "Sair",
         "applied": "Guardado.",
         "read_only_note": "Modo só de leitura: por enquanto, nada pode ser alterado a partir desta aplicação.",
-        "switch2_note": "Nintendo Switch 2: aqui o PlayGuard arranca só de leitura. A escrita não foi verificada nesta consola; o modo de programador permite ativá-la.",
-        "switch2_blocked": "Indisponível na Switch 2 por agora: aí o PlayGuard só altera o PIN, o nível, as suas restrições e o temporizador de jogo, ou elimina o controlo parental."
+        "switch2_blocked": "Indisponível na Switch 2 por agora."
     },
     "days_short": {
         "0": "Dom",
@@ -169,7 +168,7 @@
         "untested": "Mais recente do que o verificado ({})",
         "too_old": "O temporizador requer 21.0.0+",
         "not_ams": "Atmosphère não encontrado",
-        "switch2": "Switch 2: só de leitura por predefinição"
+        "switch2": "Switch 2: firmware não verificado"
     },
     "play_timer": {
         "needs_agent": "Instalar o agente",
@@ -1454,8 +1453,6 @@
         "no_notes": "Não foi possível ler as novidades; estão em {}."
     },
     "dev": {
-        "switch2_write_body": "A escrita não foi verificada na Switch 2. Um controlo parental mal escrito pode bloquear a consola: confirme que sabe o PIN.\n\nAs definições atuais são primeiro guardadas no cartão SD. Depois, nada é escrito sem uma ação sua. O modo só de leitura volta no próximo arranque.",
-        "switch2_write_confirm": "Guardar e permitir",
         "section": "Programador",
         "section_firmware": "Firmware",
         "report_title": "Relatório de diagnóstico",
@@ -1497,9 +1494,7 @@
         "self_test": "Autoteste da consola",
         "self_test_written": "Guardado em {}: cole-o no pull request.",
         "self_test_not_written": "Não guardado: {}",
-        "self_test_tally": "{} aprovados, {} a saber, {} falhados, {} não verificados",
-        "switch2_pin_body": "Abre-se o ecrã do PIN da própria consola: sem a aplicação Nintendo nem rede. A escrita pelo PlayGuard ainda foi pouco experimentada na Switch 2: anote o PIN antes de continuar.",
-        "switch2_pin_confirm": "Abrir o ecrã do PIN"
+        "self_test_tally": "{} aprovados, {} a saber, {} falhados, {} não verificados"
     },
     "dev_build": {
         "open": "Instalar outra compilação",

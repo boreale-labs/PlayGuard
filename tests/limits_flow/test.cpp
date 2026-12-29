@@ -213,21 +213,6 @@ static void test_planned_bonus_under_rules()
     }
 }
 
-// A Switch 2 takes no write the parent did not ask for: nothing is put back by itself there.
-static void test_switch2_restores_only_when_asked()
-{
-    Home home("limits_switch2");
-    pt_flow::add_extra_minutes(s_console, 15, nullptr);
-    CHECK(s_console.day_min[1] == 75);
-    Home::day("2026-12-22", 2);
-    s_switch2 = true;
-    pt_flow::offer_extra_time_restore(nullptr);
-    CHECK(s_console.day_min[1] == 75 && s_config.extra_weekday == 1);
-    s_switch2 = false;
-    pt_flow::offer_extra_time_restore(nullptr);
-    CHECK(s_config.extra_weekday == -1);
-}
-
 static void test_bonus_cancelled()
 {
     Home home("limits_bonus_cancel");
@@ -475,7 +460,6 @@ int main()
     test_rules_need_the_pin();
     paths::set_nand("emummc");
     test_planned_bonus_under_rules();
-    test_switch2_restores_only_when_asked();
     test_bonus_cancelled();
     test_limit_given_ends_the_extra_time();
     test_today_outlives_the_week();
