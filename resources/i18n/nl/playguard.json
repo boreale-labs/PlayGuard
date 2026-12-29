@@ -39,8 +39,7 @@
         "quit": "Afsluiten",
         "applied": "Opgeslagen.",
         "read_only_note": "Alleen-lezenmodus: voorlopig kan er niets worden gewijzigd vanuit deze app.",
-        "switch2_note": "Nintendo Switch 2: PlayGuard start hier als alleen-lezen. Schrijven is op deze console niet gecontroleerd; de ontwikkelaarsmodus kan het inschakelen.",
-        "switch2_blocked": "Voorlopig niet beschikbaar op een Switch 2: PlayGuard wijzigt daar alleen de pincode, het niveau, de beperkingen ervan en de speeltimer, of verwijdert het ouderlijk toezicht."
+        "switch2_blocked": "Voorlopig niet beschikbaar op een Switch 2."
     },
     "days_short": {
         "0": "Zo",
@@ -169,7 +168,7 @@
         "untested": "Nieuwer dan gecontroleerd ({})",
         "too_old": "Speeltijdtimer vereist 21.0.0+",
         "not_ams": "Atmosphère niet gedetecteerd",
-        "switch2": "Switch 2: standaard alleen-lezen"
+        "switch2": "Switch 2: firmware niet gecontroleerd"
     },
     "play_timer": {
         "needs_agent": "Agent installeren",
@@ -1454,8 +1453,6 @@
         "no_notes": "Wat er veranderd is, kon niet worden gelezen; het staat op {}."
     },
     "dev": {
-        "switch2_write_body": "Schrijven is niet gecontroleerd op een Switch 2. Verkeerd geschreven ouderlijk toezicht kan de console vergrendelen: zorg dat je de pincode kent.\n\nDe huidige instellingen worden eerst op de SD-kaart opgeslagen. Daarna wordt niets geschreven zonder dat jij erom vraagt. Bij de volgende start is alles weer alleen-lezen.",
-        "switch2_write_confirm": "Opslaan en toestaan",
         "section": "Ontwikkelaar",
         "section_firmware": "Firmware",
         "report_title": "Diagnoserapport",
@@ -1497,9 +1494,7 @@
         "self_test": "Zelftest van de console",
         "self_test_written": "Opgeslagen in {}: plak het in de pull request.",
         "self_test_not_written": "Niet opgeslagen: {}",
-        "self_test_tally": "{} geslaagd, {} om te weten, {} mislukt, {} niet gecontroleerd",
-        "switch2_pin_body": "Het pincodescherm van de console wordt geopend: zonder Nintendo-app of netwerk. Schrijven met PlayGuard is op een Switch 2 nog weinig geprobeerd: noteer de pincode voordat je verdergaat.",
-        "switch2_pin_confirm": "Pincodescherm openen"
+        "self_test_tally": "{} geslaagd, {} om te weten, {} mislukt, {} niet gecontroleerd"
     },
     "dev_build": {
         "open": "Andere build installeren",

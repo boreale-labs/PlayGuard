@@ -41,8 +41,7 @@ bool wanted()
     in.in_focus = s_focused && app::in_focus();
     in.holds = s_holds;
     in.application = !si.applet_mode;
-    // On a Switch 2 nothing is written that the parent did not ask for.
-    in.read_only = app::read_only() || app::switch2();
+    in.read_only = app::read_only();
     in.quitting = s_quitting;
     return !s_failed && !s_stopped && session_pause_logic::wanted(in);
 }

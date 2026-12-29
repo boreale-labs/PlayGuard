@@ -39,8 +39,7 @@
         "quit": "Quitter",
         "applied": "Enregistré.",
         "read_only_note": "Mode lecture seule : rien ne peut être modifié depuis l'application pour le moment.",
-        "switch2_note": "Nintendo Switch 2 : PlayGuard démarre ici en lecture seule. L'écriture n'a pas été vérifiée sur cette console ; le mode développeur permet de l'activer.",
-        "switch2_blocked": "Indisponible sur Switch 2 pour le moment : PlayGuard n'y modifie que le code PIN, le niveau, ses restrictions et le temps de jeu, ou supprime le contrôle parental."
+        "switch2_blocked": "Indisponible sur Switch 2 pour le moment."
     },
     "days_short": {
         "0": "Dim",
@@ -169,7 +168,7 @@
         "untested": "Plus récent que la version vérifiée ({})",
         "too_old": "Le temps de jeu demande 21.0.0+",
         "not_ams": "Atmosphère non détecté",
-        "switch2": "Switch 2 : lecture seule par défaut"
+        "switch2": "Switch 2 : firmware non vérifié"
     },
     "play_timer": {
         "needs_agent": "Installer l’agent",
@@ -1454,8 +1453,6 @@
         "no_notes": "Les nouveautés n'ont pas pu être lues ; elles sont sur {}."
     },
     "dev": {
-        "switch2_write_body": "Sur Switch 2, les écritures n'ont pas été vérifiées. Un contrôle parental mal écrit peut verrouiller la console : vérifiez que vous connaissez son code PIN.\n\nLes réglages actuels sont d'abord sauvegardés sur la carte SD. Ensuite, rien n'est écrit sans action de votre part. La lecture seule revient au prochain lancement.",
-        "switch2_write_confirm": "Sauvegarder et autoriser",
         "section": "Développeur",
         "section_firmware": "Firmware",
         "report_title": "Rapport de diagnostic",
@@ -1497,9 +1494,7 @@
         "self_test": "Auto-test de la console",
         "self_test_written": "Écrit dans {} : à coller dans la pull request.",
         "self_test_not_written": "Non écrit : {}",
-        "self_test_tally": "{} réussis, {} à savoir, {} en échec, {} non vérifiés",
-        "switch2_pin_body": "L'écran de code PIN de la console s'ouvre : ni application Nintendo ni réseau. L'écriture par PlayGuard est encore peu essayée sur Switch 2 : notez le code avant de continuer.",
-        "switch2_pin_confirm": "Ouvrir l'écran du PIN"
+        "self_test_tally": "{} réussis, {} à savoir, {} en échec, {} non vérifiés"
     },
     "dev_build": {
         "open": "Installer un autre build",

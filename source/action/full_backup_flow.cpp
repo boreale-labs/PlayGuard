@@ -1,6 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/full_backup_flow.hpp"
-#include "action/switch2_writes.hpp"
 
 #include <algorithm>
 #include <aurore.hpp>
@@ -516,7 +515,6 @@ std::shared_ptr<const full_backup::Contents> read(const std::string& bytes, std:
 void restore(const full_backup::Contents& from, const std::string& name, std::function<void()> refresh)
 {
     if (ui::refuse_read_only() || s_busy) return;
-    if (switch2_writes::refuse()) return;
     auto r = std::make_shared<Restore>();
     r->name = name;
     r->from = from;

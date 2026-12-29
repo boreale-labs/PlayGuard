@@ -39,8 +39,7 @@
         "quit": "Sair",
         "applied": "Salvo.",
         "read_only_note": "Modo somente leitura: por enquanto, nada pode ser alterado por este app.",
-        "switch2_note": "Nintendo Switch 2: aqui o PlayGuard inicia em somente leitura. A escrita não foi verificada neste console; o modo desenvolvedor permite ativá-la.",
-        "switch2_blocked": "Indisponível no Switch 2 por enquanto: nele o PlayGuard só altera o PIN, o nível, suas restrições e o temporizador de jogo, ou apaga o controle dos pais."
+        "switch2_blocked": "Indisponível no Switch 2 por enquanto."
     },
     "days_short": {
         "0": "Dom",
@@ -169,7 +168,7 @@
         "untested": "Mais recente que o verificado ({})",
         "too_old": "Tempo de jogo requer 21.0.0+",
         "not_ams": "Atmosphère não detectado",
-        "switch2": "Switch 2: somente leitura por padrão"
+        "switch2": "Switch 2: firmware não verificado"
     },
     "play_timer": {
         "needs_agent": "Instalar o agente",
@@ -1454,8 +1453,6 @@
         "no_notes": "Não foi possível ler as novidades; elas estão em {}."
     },
     "dev": {
-        "switch2_write_body": "A escrita não foi verificada no Switch 2. Um controle parental gravado errado pode bloquear o console: confira se você sabe o PIN.\n\nAs configurações atuais são salvas primeiro no cartão SD. Depois, nada é gravado sem uma ação sua. A somente leitura volta na próxima inicialização.",
-        "switch2_write_confirm": "Salvar e permitir",
         "section": "Desenvolvedor",
         "section_firmware": "Firmware",
         "report_title": "Relatório de diagnóstico",
@@ -1497,9 +1494,7 @@
         "self_test": "Autoteste do console",
         "self_test_written": "Salvo em {}: cole no pull request.",
         "self_test_not_written": "Não salvo: {}",
-        "self_test_tally": "{} aprovados, {} para saber, {} com falha, {} não verificados",
-        "switch2_pin_body": "A tela de PIN do próprio console é aberta: sem o app da Nintendo nem rede. A escrita pelo PlayGuard ainda foi pouco testada no Switch 2: anote o PIN antes de continuar.",
-        "switch2_pin_confirm": "Abrir a tela do PIN"
+        "self_test_tally": "{} aprovados, {} para saber, {} com falha, {} não verificados"
     },
     "dev_build": {
         "open": "Instalar outra compilação",

@@ -44,12 +44,6 @@ void register_pin(const std::string& source, std::function<void()> after)
 void set_pin(const std::string& source, std::function<void()> after)
 {
     if (ui::refuse_read_only()) return;
-    // A Switch 2 offline has no other way to get a PIN: its own screen, after a word on the risk.
-    if (app::switch2()) {
-        ui::confirm_danger("playguard/dev/switch2_pin_body"_i18n, "playguard/dev/switch2_pin_confirm"_i18n,
-                           [source, after]() { aurore::sync([source, after]() { register_pin(source, after); }); });
-        return;
-    }
     register_pin(source, after);
 }
 

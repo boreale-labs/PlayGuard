@@ -48,7 +48,8 @@ bool needed()
 {
     SysInfo si;
     sysinfo_get(&si);
-    return sysinfo_compat(&si) == SysCompat_UntestedNewer;
+    const SysCompat compat = sysinfo_compat(&si);
+    return compat == SysCompat_UntestedNewer || compat == SysCompat_Switch2Outside;
 }
 
 std::string firmware()

@@ -61,17 +61,11 @@ constexpr const char* HA_RELEASES_URL = "https://github.com/boreale-labs/boreale
 // and the tabs hide their write controls. On at launch when the firmware is
 // newer than the checked one, until the firmware screen says otherwise.
 // After a change, call ui::on_mode_changed() to update what is on screen.
-// On a Switch 2 it is on at every launch, and set_read_only(false) changes
-// nothing there unless the developer mode is on and allow_switch2_writes()
-// was called since read-only was last turned on.
 void        set_read_only(bool on);
-// The parent confirmed writing on a Switch 2 (tab/dev_tab, after a backup).
-void        allow_switch2_writes();
-
 // True on a Switch 2 (ounce-devkit's build, or boreale-kit's sys_platform):
-// PlayGuard has no Atmosphère under it there, and its writes were not checked:
-// read-only by default. No agent, no recovery module; what may be written once
-// read-only is turned off: action/switch2_writes.hpp.
+// PlayGuard has no Atmosphère under it there. It writes as on a Switch 1, the
+// console's settings read back after each write (action/switch2_writes.hpp).
+// No recovery module; what no write was proven for stays refused there.
 bool        switch2();
 
 // Developer mode: the developer tools at the end of Help and about › Help & diagnostics, and the

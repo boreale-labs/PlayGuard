@@ -110,7 +110,13 @@ Result write_alarm_disabled(bool disabled, const std::string& source)
         klog::warn("alarm", "not turned off: {}", before.valid ? "the console only warns when the time is up" : "settings unread");
         return before.valid ? NXM_RC_INVALID_ARGUMENT : NXM_RC_STATE_UNKNOWN;
     }
-    const Result rc = pctl_play_timer_set_alarm_disabled(disabled);
+    Result rc = pctl_play_timer_set_alarm_disabled(disabled);
+    // A Switch 2 was seen taking "off" and reading "on": read back there.
+    if (R_SUCCEEDED(rc) && app::switch2()) {
+        PtState now;
+        pctl_play_timer_query(&now);
+        if (!now.alarm_disabled_valid || now.alarm_disabled != disabled) rc = NXM_RC_NOT_APPLIED;
+    }
     if (R_SUCCEEDED(rc)) klog::info("alarm", "{}", disabled ? "turned off" : "turned on");
     else klog::error("alarm", "not written: rc 0x{:X}", (unsigned)rc);
     if (R_SUCCEEDED(rc) && before.alarm_disabled_valid)

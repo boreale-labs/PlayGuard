@@ -39,8 +39,7 @@
         "quit": "Quit",
         "applied": "Saved.",
         "read_only_note": "Read-only mode: nothing can be changed from this app for now.",
-        "switch2_note": "Nintendo Switch 2: PlayGuard starts read-only here. Writing has not been checked on this console; the developer mode can turn it on.",
-        "switch2_blocked": "Not available on a Switch 2 for now: PlayGuard there only changes the PIN, the level, its restrictions and the play timer, or deletes the parental controls."
+        "switch2_blocked": "Not available on a Switch 2 for now."
     },
     "days_short": {
         "0": "Sun",
@@ -169,7 +168,7 @@
         "untested": "Newer than checked ({})",
         "too_old": "Play timer needs 21.0.0+",
         "not_ams": "Atmosphère not detected",
-        "switch2": "Switch 2: read-only by default"
+        "switch2": "Switch 2: firmware not checked"
     },
     "play_timer": {
         "needs_agent": "Install the agent",
@@ -1454,8 +1453,6 @@
         "no_notes": "What changed could not be read; it is on {}."
     },
     "dev": {
-        "switch2_write_body": "Writing has not been checked on a Switch 2. Parental controls written wrongly can lock the console: make sure you know its PIN.\n\nThe current settings are saved on the SD card first. Nothing is then written unless you ask for it. Read-only mode is back at the next launch.",
-        "switch2_write_confirm": "Back up and allow",
         "section": "Developer",
         "section_firmware": "Firmware",
         "report_title": "Diagnostic report",
@@ -1497,9 +1494,7 @@
         "self_test": "Console self-test",
         "self_test_written": "Written to {}: paste it in the pull request.",
         "self_test_not_written": "Not written: {}",
-        "self_test_tally": "{} passed, {} to know, {} failed, {} not checked",
-        "switch2_pin_body": "The console's own PIN screen opens: no Nintendo app or network is needed. PlayGuard has not widely tried writing on a Switch 2: write the PIN down before going on.",
-        "switch2_pin_confirm": "Open the PIN screen"
+        "self_test_tally": "{} passed, {} to know, {} failed, {} not checked"
     },
     "dev_build": {
         "open": "Install another build",

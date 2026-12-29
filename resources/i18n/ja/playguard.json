@@ -39,8 +39,7 @@
         "quit": "終了",
         "applied": "保存しました。",
         "read_only_note": "閲覧のみモードです。現在、このアプリからは何も変更できません。",
-        "switch2_note": "Nintendo Switch 2：PlayGuardは読み取り専用で起動します。この本体での書き込みは未確認です。開発者モードで有効にできます。",
-        "switch2_blocked": "Switch 2では現在利用できません。PlayGuardにできるのは、PIN、制限レベル、その制限内容、プレイタイマーの変更と、保護者による使用制限の削除だけです。"
+        "switch2_blocked": "Switch 2では現在利用できません。"
     },
     "days_short": {
         "0": "日",
@@ -169,7 +168,7 @@
         "untested": "未確認（{}まで確認済み）",
         "too_old": "プレイ時間は21.0.0以降が必要",
         "not_ams": "Atmosphèreが見つかりません",
-        "switch2": "Switch 2：初期状態は読み取り専用"
+        "switch2": "Switch 2：未確認のファームウェア"
     },
     "play_timer": {
         "needs_agent": "エージェントをインストール",
@@ -1454,8 +1453,6 @@
         "no_notes": "変更点を読み込めませんでした。{} で確認できます。"
     },
     "dev": {
-        "switch2_write_body": "Switch 2での書き込みは未確認です。保護者による使用制限が誤って書き込まれると、本体がロックされるおそれがあります。暗証番号を知っていることを確認してください。\n\n先に現在の設定をSDカードに保存します。その後、操作しない限り何も書き込みません。次回起動時は読み取り専用に戻ります。",
-        "switch2_write_confirm": "保存して許可",
         "section": "開発者",
         "section_firmware": "ファームウェア",
         "report_title": "診断レポート",
@@ -1497,9 +1494,7 @@
         "self_test": "本体のセルフテスト",
         "self_test_written": "{}に保存しました：プルリクエストに貼り付けてください。",
         "self_test_not_written": "保存できませんでした：{}",
-        "self_test_tally": "成功{}、注意{}、失敗{}、未確認{}",
-        "switch2_pin_body": "本体のPIN入力画面が開きます。Nintendoのアプリもネットワークも不要です。Switch 2でのPlayGuardの書き込みはまだ十分に試されていません。続ける前にPINを控えてください。",
-        "switch2_pin_confirm": "PIN入力画面を開く"
+        "self_test_tally": "成功{}、注意{}、失敗{}、未確認{}"
     },
     "dev_build": {
         "open": "別のビルドをインストール",

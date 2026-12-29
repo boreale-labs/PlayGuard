@@ -1,9 +1,8 @@
-// switch2_writes — what PlayGuard may change on a Switch 2 once read-only
-// mode is turned off there (developer mode, after a confirmation): the
-// parental-control settings and their deletion, each write asked for by the
-// parent. What has no proven role there stays refused (unlinking, the clock,
-// forwarders, removing games), and nothing is written on its own. The PIN is set
-// by the parent on the console's own screen.
+// switch2_writes — the parental-control writes, read back on a Switch 2: the
+// console there has no tested record of them beyond one probe run, so a write
+// it does not report is said to have failed. What no write was proven for stays
+// refused there (unlinking, the clock, removing games); Atmosphère's own
+// (forwarders, the recovery module) is not offered.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 

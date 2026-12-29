@@ -43,7 +43,7 @@ bool allowed()
     // No Atmosphère under a Switch 2: nothing to install a module into.
     if (app::switch2()) {
         aurore::Logger::info("components: change refused, a Switch 2");
-        ui::notify("playguard/common/switch2_note"_i18n);
+        ui::notify("playguard/common/switch2_blocked"_i18n);
         return false;
     }
     if (pin_lock::allow_change()) return true;
