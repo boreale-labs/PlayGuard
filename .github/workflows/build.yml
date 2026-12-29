@@ -405,7 +405,7 @@ jobs:
     needs: [ changes ]
     if: needs.changes.outputs.host == 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    timeout-minutes: 30   # a changed header misses main's ccache: two cold builds and the fuzzers passed 20
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_BASEDIR: ${{ github.workspace }}
