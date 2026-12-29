@@ -2231,7 +2231,7 @@
         "backups": "Encrypted backups",
         "not_connected": "Not connected",
         "signed_out": "Sign in again",
-        "connect_why": "Connect PlayGuard to your own Lantern server. What that server can do for PlayGuard shows here.",
+        "connect_why": "Connect PlayGuard to your own Lantern server. What that server can do for PlayGuard shows here. The other Boréale apps of this console use it too.",
         "note_asking": "Asking the server what it can do for PlayGuard…",
         "note_nothing": "This server has nothing for PlayGuard at the moment.",
         "note_silent": "The server does not answer at the moment.",
@@ -2240,7 +2240,7 @@
         "type": "Enter its address",
         "sign_in_again": "Sign in again",
         "forget": "Disconnect this server",
-        "forget_ask": "Disconnect {}?\n\nPlayGuard sends it nothing more. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",
+        "forget_ask": "Disconnect {}?\n\nNothing more is sent to it. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",
         "save_failed": "The server could not be saved",
         "what": "play history, limits and settings"
     },

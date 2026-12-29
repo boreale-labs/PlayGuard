@@ -2231,7 +2231,7 @@
         "backups": "Versleutelde back-ups",
         "not_connected": "Niet verbonden",
         "signed_out": "Meld je opnieuw aan",
-        "connect_why": "Verbind PlayGuard met je eigen Lantern-server. Wat die server voor PlayGuard kan doen, staat dan hier.",
+        "connect_why": "Verbind PlayGuard met je eigen Lantern-server. Wat die server voor PlayGuard kan doen, staat dan hier. De andere Boréale-apps op deze console gebruiken hem ook.",
         "note_asking": "De server wordt gevraagd wat hij voor PlayGuard kan doen…",
         "note_nothing": "Deze server heeft op dit moment niets voor PlayGuard.",
         "note_silent": "De server antwoordt op dit moment niet.",
@@ -2240,7 +2240,7 @@
         "type": "Zijn adres invoeren",
         "sign_in_again": "Opnieuw aanmelden",
         "forget": "Deze server loskoppelen",
-        "forget_ask": "{} loskoppelen?\n\nPlayGuard stuurt er niets meer naartoe. De toegang van deze console wordt daar ingetrokken en wat ze deelde, wordt gewist; totalen zonder namen kunnen blijven. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",
+        "forget_ask": "{} loskoppelen?\n\nEr wordt niets meer naartoe gestuurd. De toegang van deze console wordt daar ingetrokken en wat ze deelde, wordt gewist; totalen zonder namen kunnen blijven. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",
         "save_failed": "De server kon niet worden opgeslagen",
         "what": "speelgeschiedenis, limieten en instellingen"
     },

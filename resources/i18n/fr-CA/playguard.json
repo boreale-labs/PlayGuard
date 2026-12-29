@@ -2231,7 +2231,7 @@
         "backups": "Sauvegardes chiffrées",
         "not_connected": "Non connecté",
         "signed_out": "À reconnecter",
-        "connect_why": "Connectez PlayGuard à votre propre serveur Lantern. Ce que ce serveur peut faire pour PlayGuard s'affiche ici.",
+        "connect_why": "Connectez PlayGuard à votre propre serveur Lantern. Ce que ce serveur peut faire pour PlayGuard s'affiche ici. Les autres applications Boréale de cette console l'utilisent aussi.",
         "note_asking": "PlayGuard demande au serveur ce qu'il peut faire pour lui…",
         "note_nothing": "Ce serveur ne propose rien à PlayGuard pour le moment.",
         "note_silent": "Le serveur ne répond pas pour le moment.",
@@ -2240,7 +2240,7 @@
         "type": "Saisir son adresse",
         "sign_in_again": "Se reconnecter",
         "forget": "Déconnecter ce serveur",
-        "forget_ask": "Déconnecter {} ?\n\nPlayGuard ne lui envoie plus rien. L'accès de cette console y est retiré, et ce qu'elle partageait est effacé ; des totaux sans nom peuvent rester. Les sauvegardes qu'il a déjà y restent : pour les effacer, ouvrez d'abord Sauvegardes chiffrées.",
+        "forget_ask": "Déconnecter {} ?\n\nPlus rien ne lui est envoyé. L'accès de cette console y est retiré, et ce qu'elle partageait est effacé ; des totaux sans nom peuvent rester. Les sauvegardes qu'il a déjà y restent : pour les effacer, ouvrez d'abord Sauvegardes chiffrées.",
         "save_failed": "Le serveur n'a pas pu être enregistré",
         "what": "historique de jeu, limites et réglages"
     },

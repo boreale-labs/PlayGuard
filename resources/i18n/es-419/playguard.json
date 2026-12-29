@@ -2231,7 +2231,7 @@
         "backups": "Respaldos cifrados",
         "not_connected": "Sin conectar",
         "signed_out": "Vuelve a iniciar sesión",
-        "connect_why": "Conecta PlayGuard a tu propio servidor Lantern. Lo que ese servidor puede hacer por PlayGuard aparece aquí.",
+        "connect_why": "Conecta PlayGuard a tu propio servidor Lantern. Lo que ese servidor puede hacer por PlayGuard aparece aquí. Las demás apps Boréale de esta consola también lo usan.",
         "note_asking": "Preguntando al servidor qué puede hacer por PlayGuard…",
         "note_nothing": "Este servidor no ofrece nada a PlayGuard por ahora.",
         "note_silent": "El servidor no responde por ahora.",
@@ -2240,7 +2240,7 @@
         "type": "Escribir su dirección",
         "sign_in_again": "Volver a iniciar sesión",
         "forget": "Desconectar este servidor",
-        "forget_ask": "¿Desconectar {}?\n\nPlayGuard ya no le envía nada. El acceso de esta consola se retira allí, y lo que compartía se borra; pueden quedar totales sin nombres. Los respaldos que ya tiene se quedan allí: para borrarlos, abre antes Respaldos cifrados.",
+        "forget_ask": "¿Desconectar {}?\n\nYa no se le envía nada. El acceso de esta consola se retira allí, y lo que compartía se borra; pueden quedar totales sin nombres. Los respaldos que ya tiene se quedan allí: para borrarlos, abre antes Respaldos cifrados.",
         "save_failed": "No se pudo guardar el servidor",
         "what": "historial de juego, límites y configuración"
     },

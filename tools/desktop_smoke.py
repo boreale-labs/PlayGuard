@@ -372,6 +372,13 @@ def github_sign_in():
         f.write("ghu_smoke")
 
 
+def lantern_file(data_dir, name):
+    """servers.json and lantern.json are every Boréale app's (sd:/config/boreale/), the rest PlayGuard's."""
+    if name in ("servers.json", "lantern.json", "lantern-leaving.json", "companions.json"):
+        return os.path.join(data_dir, "sd", "config", "boreale", name)
+    return os.path.join(data_dir, name)
+
+
 def with_look(config, look="boreale"):
     """`config` with an appearance chosen, when it has none."""
     extra = config.setdefault("look_extra", {"schema": 1, "values": {}})
@@ -1043,7 +1050,7 @@ if SERVER_BACKUP:
     vault_file = os.path.join(data_dir, "sd", "config", "boreale", "backup_key.json")
     names_file = os.path.join(nand_dir, "game_names.json")
     shutil.rmtree(shelf_dir, ignore_errors=True)
-    for path in [vault_file] + [os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json")]:
+    for path in [vault_file] + [lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json")]:
         if os.path.exists(path):
             os.remove(path)
     os.makedirs(nand_dir, exist_ok=True)
@@ -1056,7 +1063,7 @@ if SERVER_MESSAGES:
     shelf_dir = os.path.join(data_dir, "sim_lantern")
     settings_file = os.path.join(data_dir, "sd", "config", "boreale", "messages.json")
     shutil.rmtree(shelf_dir, ignore_errors=True)
-    for path in [settings_file, config_file] + [os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json")]:
+    for path in [settings_file, config_file] + [lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json")]:
         if os.path.exists(path):
             os.remove(path)
 if SERVER_SHARING:
@@ -1066,7 +1073,7 @@ if SERVER_SHARING:
     shelf_dir = os.path.join(data_dir, "sim_lantern")
     shutil.rmtree(shelf_dir, ignore_errors=True)
     for path in [config_file, os.path.join(data_dir, "sd", "config", "boreale", "console_ids.json"), os.path.join(nand_dir, "play_journal.json")] + [
-            os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
+            lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
         if os.path.exists(path):
             os.remove(path)
 if SERVER_MAINTENANCE:
@@ -1078,7 +1085,7 @@ if SERVER_MAINTENANCE:
     shelf_dir = os.path.join(data_dir, "sim_lantern")
     shutil.rmtree(shelf_dir, ignore_errors=True)
     for path in [os.path.join(data_dir, "sd", "config", "boreale", "messages.json")] + [
-            os.path.join(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
+            lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
         if os.path.exists(path):
             os.remove(path)
     os.makedirs(data_dir, exist_ok=True)
@@ -4739,7 +4746,7 @@ if SERVER_BACKUP:
     # which disconnecting takes this one.
     signed = {}
     for name in ("servers.json", "lantern.json", "backups.json", "sim_lantern/state.json"):
-        with open(os.path.join(data_dir, name), "rb") as f:
+        with open(lantern_file(data_dir, name), "rb") as f:
             signed[name] = f.read()
     key("Down", 2)             # Stop the backups
     key("Return")
@@ -4767,7 +4774,7 @@ if SERVER_BACKUP:
     key("Return")
     time.sleep(2)
     shot("25_disconnected")
-    if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+    if json.load(open(lantern_file(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
         fail("the server is still there once disconnected")
     if kept() != before_leaving:
         fail("disconnecting changed the backups on the server: " + repr(kept()))
@@ -4778,7 +4785,7 @@ if SERVER_BACKUP:
         refused by a server that takes no new ones, which the bell says."""
         def start(mode, name, done):
             for path, data in signed.items():
-                with open(os.path.join(data_dir, path), "wb") as f:
+                with open(lantern_file(data_dir, path), "wb") as f:
                     f.write(data)
             choice = json.loads(signed["backups.json"])
             choice.update(sent=choice["sent"] - 2 * 86400, print="another")
@@ -5037,7 +5044,7 @@ if SERVER_SHARING:
         key("Right")
         key("Return")
         for _ in range(60):
-            if not json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+            if not json.load(open(lantern_file(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
                 break
             time.sleep(0.5)
         time.sleep(1)
@@ -5047,14 +5054,14 @@ if SERVER_SHARING:
         kept = json.load(f)
     if kept["devices"] or kept["withdrawn"] != ["sim-token-1"] or "telemetry" in kept:
         fail("the server still has this console: " + repr(kept))
-    if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+    if json.load(open(lantern_file(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
         fail("the server is still in servers.json")
     # Shared again, then disconnected while the server does not answer.
     connect("12_question_again", "13_accepted_again")
     with open(os.path.join(shelf_dir, "down"), "w"):
         pass
     goodbye(False)
-    if json.load(open(os.path.join(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
+    if json.load(open(lantern_file(data_dir, "servers.json"), encoding="utf-8")).get("servers"):
         fail("the server that does not answer is still in servers.json")
     finish()
 if SERVER_MAINTENANCE:

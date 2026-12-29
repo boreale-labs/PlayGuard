@@ -2231,7 +2231,7 @@
         "backups": "加密備份",
         "not_connected": "未連線",
         "signed_out": "請重新登入",
-        "connect_why": "將 PlayGuard 連線到你自己的 Lantern 伺服器。該伺服器能為 PlayGuard 做的事會顯示在這裡。",
+        "connect_why": "將 PlayGuard 連線到你自己的 Lantern 伺服器。該伺服器能為 PlayGuard 做的事會顯示在這裡。本機的其他 Boréale 應用程式也會使用它。",
         "note_asking": "正在詢問伺服器能為 PlayGuard 做什麼…",
         "note_nothing": "此伺服器目前沒有可供 PlayGuard 使用的功能。",
         "note_silent": "伺服器目前沒有回應。",
@@ -2240,7 +2240,7 @@
         "type": "輸入位址",
         "sign_in_again": "重新登入",
         "forget": "中斷此伺服器的連線",
-        "forget_ask": "中斷與 {} 的連線？\n\nPlayGuard 不再向它傳送任何內容。本機的存取權會在那裡撤銷，已分享的內容會被刪除；不含姓名的總計可能會保留。它已有的備份會保留在那裡：要刪除它們，請先開啟「加密備份」。",
+        "forget_ask": "中斷與 {} 的連線？\n\n不再向它傳送任何內容。本機的存取權會在那裡撤銷，已分享的內容會被刪除；不含姓名的總計可能會保留。它已有的備份會保留在那裡：要刪除它們，請先開啟「加密備份」。",
         "save_failed": "無法儲存伺服器",
         "what": "活動紀錄、限制和設定"
     },
