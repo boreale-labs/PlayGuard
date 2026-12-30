@@ -61,6 +61,7 @@
 #include "action/server_backup_flow.hpp"
 #include "action/server_screen.hpp"
 #include "action/session_pause.hpp"
+#include "action/switch2_agent.hpp"
 #include "action/sync_flow.hpp"
 #include "action/time_up_screen.hpp"
 #include "activity/init_error_activity.hpp"
@@ -350,6 +351,8 @@ aurore::Activity* choose_first()
         sysinfo_version_string(si.hos_version, fw, sizeof(fw));
         sync_files::set_console(fw, app::read_only());
         sync_files::export_nro_state();
+        // The words of the Switch 2's cards follow the console's language.
+        if (app::switch2() && sync_files::load_agent().notify) switch2_agent::write_card_words();
     }
     // PIN › Protect PlayGuard with the PIN: checked before every change from now on;
     // "To open PlayGuard" starts on the lock screen.

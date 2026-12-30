@@ -43,7 +43,7 @@ Het HOME-menu controleert de grenzen van de console voordat een spel start, dus 
 
 ### Nintendo Switch 2
 
-Niet ondersteund: er is geen Atmosphère voor. Een experimentele versie voor een Switch 2 met kaiHEN kan worden gecompileerd; die hoort niet bij de releases. Ze schrijft zoals op een Switch 1, zonder ontwikkelaarsmodus: de pincode (op het scherm van de console), het niveau en de beperkingen, de speeltijd, extra tijd, opdrachten op afstand en het verwijderen van het ouderlijk toezicht. De klok van de console, het loskoppelen van de telefoonapp en het verwijderen van games zijn daar niet beschikbaar. Een testprogramma controleerde de meeste van deze schrijfacties met firmware 23.0.1; die van PlayGuard zelf zijn op geen enkele console gecontroleerd, en bij andere firmware vraagt het eerst.
+Niet ondersteund: er is geen Atmosphère voor. Een experimentele versie voor een Switch 2 met kaiHEN kan worden gecompileerd; die hoort niet bij de releases. Ze schrijft zoals op een Switch 1, zonder ontwikkelaarsmodus: de pincode (op het scherm van de console), het niveau en de beperkingen, de speeltijd, extra tijd, opdrachten op afstand en het verwijderen van het ouderlijk toezicht. De klok van de console, het loskoppelen van de telefoonapp en het verwijderen van games zijn daar niet beschikbaar. Een testprogramma controleerde de meeste van deze schrijfacties met firmware 23.0.1; die van PlayGuard zelf zijn op geen enkele console gecontroleerd, en bij andere firmware vraagt het eerst. De agent kan daar ook kort een melding over het spel tonen (nog 10 minuten, extra tijd, limiet of bedtijd met het alarm uit): standaard uit, aan te zetten op het scherm van de agent, en nog niet op een console geprobeerd.
 
 ### Nieuwere firmware
 

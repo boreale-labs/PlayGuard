@@ -976,15 +976,16 @@ if SWITCH2:
     env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")   # the firmware tried on a console
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
-if SWITCH2HEN:
-    env.setdefault("PLAYGUARD_SIM_KAIHEN", "old")
-    env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")
-    env.setdefault("PLAYGUARD_SIM_HEN", "stopped")
-    # The agent already on the card: with a kaiHEN new enough it could be started.
+if SWITCH2 or SWITCH2HEN:
+    # The agent already on the card (made up): its screen offers what goes with it.
     agent_dir = os.path.join(run_dir, "playguard_data", "sd", "kaihen", "plugins", "boreale-link")
     os.makedirs(agent_dir, exist_ok=True)
     with open(os.path.join(agent_dir, "boreale-link.nso"), "wb") as f:
         f.write(b"NSO0 made up")
+if SWITCH2HEN:
+    env.setdefault("PLAYGUARD_SIM_KAIHEN", "old")
+    env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")
+    env.setdefault("PLAYGUARD_SIM_HEN", "stopped")
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
 if MOSAIC:
@@ -4114,6 +4115,16 @@ if SWITCH2:
     key("Return")
     time.sleep(1.2)
     shot("05b_agent")
+    # The cards on the screen: off until turned on, then their words and agent.conf written.
+    go_to("Cards on the screen")
+    key("Return")
+    boreale = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale")
+    def written(name, needle):
+        path = os.path.join(boreale, name)
+        return os.path.exists(path) and needle in open(path, encoding="utf-8").read()
+    wait_until("the cards turned on", lambda: written("agent.conf", "notify=1") and written("agent-cards.txt", "warning={} min left today"))
+    time.sleep(0.6)
+    shot("05c_cards_on")
     key("Escape")
     time.sleep(1)
     key("Left")

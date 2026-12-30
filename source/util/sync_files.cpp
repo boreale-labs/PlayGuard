@@ -15,6 +15,8 @@
 #include "bl_agent_conf.h"
 #include "bl_console_id.h"
 #include "bl_log.h"
+#include "bl_kv.h"
+#include "sync/sync_cards.h"
 #include "sync/sync_discovery.h"
 #include "util/json_util.hpp"
 #include "util/klog.hpp"
@@ -208,7 +210,7 @@ AgentSettings load_agent()
     bl_agent_conf_defaults(&a);
     std::string text;
     if (paths::read_file(agent_file(), text)) bl_agent_conf_parse(&a, text.data(), text.size());
-    return {a.check_versions, a.check_clock, a.ntp_server};
+    return {a.check_versions, a.check_clock, a.ntp_server, a.notify};
 }
 
 bool agent_written_by_newer()
@@ -235,6 +237,7 @@ bool save_agent(const AgentSettings& s, std::string* error)
     }
     bl_agent_conf_set_check_versions(&a, s.check_versions);
     bl_agent_conf_set_check_clock(&a, s.check_clock);
+    bl_agent_conf_set_notify(&a, s.notify);
     if (!bl_agent_conf_set_ntp_server(&a, s.ntp_server.c_str())) {
         klog::warn("link", "settings not saved: {}", "not a valid server name");
         if (error) *error = "not a valid server name";
@@ -254,6 +257,63 @@ bool save_agent(const AgentSettings& s, std::string* error)
     if (written) klog::info("link", "{} written ({} bytes)", file, text.size());
     else klog::error("link", "{} not written{}", file, error ? ": " + *error : std::string());
     return written;
+}
+
+std::string cards_file()
+{
+    std::string root = paths::sd_root();
+    if (root.empty() || root.back() != '/') root += '/';
+    return root + SYNC_CARDS_FILE;
+}
+
+bool save_cards_words(const CardWords& w, std::string* error)
+{
+    const std::string file = cards_file();
+    if (refuse_unreadable(file, "agent-cards.txt", error)) return false;
+    std::string old;
+    paths::read_file(file, old);
+
+    const std::pair<const char*, const std::string*> words[] = {
+        { "warning_title", &w.warning_title }, { "warning", &w.warning }, { "added_title", &w.added_title },
+        { "added", &w.added }, { "blocked_title", &w.blocked_title }, { "limit", &w.limit }, { "bedtime", &w.bedtime },
+    };
+    // The keys this version writes are dropped from what is kept.
+    struct Read
+    {
+        BlKvFile file;
+        const std::pair<const char*, const std::string*>* words;
+        size_t count;
+    } read;
+    char kept[2048];
+    bl_kv_file_init(&read.file, kept, sizeof(kept));
+    read.words = words;
+    read.count = std::size(words);
+    bl_kv_read(&read.file, old.data(), old.size(), [](void* ctx, const char* key, const char* value) {
+        Read& r = *static_cast<Read*>(ctx);
+        for (size_t i = 0; i < r.count; i++)
+            if (std::strcmp(key, r.words[i].first) == 0) return;
+        bl_kv_keep(&r.file, key, value);
+    }, &read);
+    if (!bl_kv_may_rewrite(&read.file, SYNC_CARDS_SCHEMA)) {
+        klog::warn("link", "{} left as it is: written by a newer version", file);
+        if (error) *error = "agent-cards.txt left as it is: written by a newer version";
+        return false;
+    }
+
+    std::string text = "schema=" + std::to_string(SYNC_CARDS_SCHEMA) + "\n";
+    for (const auto& [key, value] : words) text += std::string(key) + "=" + *value + "\n";
+    text += read.file.kept;
+    if (text == old) {
+        klog::verbose("link", "{} already says this", file);
+        return true;
+    }
+    paths::ensure_dir(file.substr(0, file.rfind('/')));
+    if (!paths::atomic_write(file, text, error)) {
+        klog::error("link", "{} not written{}", file, error ? ": " + *error : std::string());
+        return false;
+    }
+    klog::info("link", "{} written ({} bytes)", file, text.size());
+    return true;
 }
 
 bool save_agent_log(const std::string& level, int max_kb, int keep_files, bool* changed, std::string* error)

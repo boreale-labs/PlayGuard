@@ -82,6 +82,9 @@ bool install(const std::string& sd_root, const std::string& name, const Bundle& 
     if (!paths::ensure_dir(folder + "/flags")) return fail(error, "the plugin's folder cannot be made");
     // The flags and toolbox.json first: a .nso never sits there without them.
     sysmodule::forget_files();
+    // What the plugin's cards are made of keeps its licences beside it (absent in a copy built without them).
+    std::string licenses;
+    if (paths::read_file(b.dir + "/" + LICENSES, licenses) && !paths::atomic_write(folder + "/" + LICENSES, licenses, error)) return false;
     const bool ok = paths::atomic_write(folder + "/flags/manual.flag", "", error) &&
                     paths::atomic_write(folder + "/toolbox.json", toolbox, error) &&
                     paths::atomic_write(nso(folder, name), program, error) &&
