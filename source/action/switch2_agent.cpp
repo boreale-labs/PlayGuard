@@ -31,6 +31,7 @@ using settings_lines::Lines;
 constexpr long POLL_MS    = 500;
 constexpr int  POLL_TRIES = 80;   // kaiHEN may wait for a game launch first
 constexpr Result TIMED_OUT = 0xEA01;   // the kernel's "timed out"
+constexpr Result STILL_CLOSING = 0xd5c;   // KAIHEN_RESULT_PLUGIN_STILL_RUNNING: asked to close, not gone after 5 s
 
 bool s_busy = false;
 
@@ -54,6 +55,44 @@ void record(const char* what)
     history_flow::record_event("module", "",
                                aurore::getStr(std::string("playguard/modules/done/") + what,
                                               modules::get(modules::Id::Agent).title));
+}
+
+// Read once: what runs only changes with a restart.
+ConsoleKaihen support()
+{
+    static const ConsoleKaihen s = []() {
+        const ConsoleKaihen read = console_kaihen_support_read();
+        if (read == ConsoleKaihen_Old || read == ConsoleKaihen_Restart)
+            klog::warn("agent", "Switch 2: kaiHEN older than {}{}: the agent is not started", CONSOLE_KAIHEN_MIN,
+                       read == ConsoleKaihen_Restart ? " is running (the card is newer: restart)" : "");
+        else
+            klog::debug("agent", "Switch 2: kaiHEN {}", read == ConsoleKaihen_Ok ? "supported" : "release not known");
+        return read;
+    }();
+    return s;
+}
+
+// What to tell instead of starting it: the state's words and the explanation.
+// Empty keys when kaiHEN is new enough, or nothing says it is not.
+struct Need
+{
+    const char* state = nullptr;
+    const char* body  = nullptr;
+};
+Need need()
+{
+    if (support() == ConsoleKaihen_Restart) return { "playguard/agent2/kaihen_restart", "playguard/agent2/kaihen_restart_body" };
+    if (support() == ConsoleKaihen_Old || hen::running(name()) == hen::Run::TooOld)
+        return { "playguard/agent2/kaihen_needed", "playguard/agent2/kaihen_needed_body" };
+    return {};
+}
+
+void explain(const std::function<void()>& after)
+{
+    const Need n = need();
+    klog::debug("agent", "Switch 2: explaining: {}", n.body ? n.body : "what the agent does");
+    ui::info(aurore::getStr(n.body ? n.body : "playguard/agent2/about"));
+    after();
 }
 
 bool allowed()
@@ -84,6 +123,9 @@ void ended(Result rc, const std::string& ok, const char* what, const std::functi
     if (R_SUCCEEDED(rc)) {
         ui::notify(ok);
         record(what);
+    } else if (rc == STILL_CLOSING) {
+        klog::info("agent", "Switch 2: the agent is still closing");
+        ui::info("playguard/agent2/still_closing"_i18n);
     } else {
         klog::warn("agent", "Switch 2: {} failed: 0x{:08X}", what, (unsigned)rc);
         ui::error("playguard/agent2/failed"_i18n, rc);
@@ -114,13 +156,13 @@ void stop_then(std::function<void(Result)> done)
 
 std::string state_text()
 {
-    if (!on_card().installed) return "playguard/agent2/not_installed"_i18n;
-    switch (hen::running(name())) {
-        case hen::Run::Yes: return "playguard/agent2/running"_i18n;
-        case hen::Run::No: return "playguard/agent2/stopped"_i18n;
-        case hen::Run::TooOld: return "playguard/agent2/old_hen"_i18n;
-        case hen::Run::Unreachable: break;
-    }
+    const bool     installed = on_card().installed;
+    const hen::Run run       = installed ? hen::running(name()) : hen::Run::No;
+    klog::verbose("agent", "Switch 2: installed {}, running state {}", installed, static_cast<int>(run));
+    if (run == hen::Run::Yes) return "playguard/agent2/running"_i18n;
+    if (const Need n = need(); n.state) return aurore::getStr(n.state);
+    if (!installed) return "playguard/agent2/not_installed"_i18n;
+    if (run == hen::Run::No) return "playguard/agent2/stopped"_i18n;
     return "playguard/agent2/no_hen"_i18n;
 }
 
@@ -155,14 +197,9 @@ Lines lines()
 {
     Lines out;
     out.push_back(settings_lines::value("s2_state", "chip", "playguard/agent2/state"_i18n, state_text,
-                                        [](std::function<void()> after) {
-                                            ui::info("playguard/agent2/about"_i18n);
-                                            after();
-                                        }));
-    out.push_back(settings_lines::value("s2_hen", "bolt", "kaiHEN", hen_release, [](std::function<void()> after) {
-        ui::info("playguard/agent2/about"_i18n);
-        after();
-    }));
+                                        [](std::function<void()> after) { explain(after); }));
+    out.push_back(settings_lines::value("s2_hen", "bolt", "kaiHEN", hen_release,
+                                        [](std::function<void()> after) { explain(after); }));
 
     Line put = settings_lines::value(
         "s2_install", "download", "playguard/agent2/install"_i18n, []() { return carried().version; },
@@ -177,10 +214,11 @@ Lines lines()
 
     Line start = settings_lines::value("s2_start", "bolt", "playguard/agent2/start"_i18n, {}, [](std::function<void()> after) {
         if (!allowed()) return;
+        if (need().state) return explain(after);
         ui::confirm_danger("playguard/agent2/start_body"_i18n, "playguard/agent2/start"_i18n,
                            [after]() { start_now(after); });
     });
-    start.applies = []() { return on_card().installed && hen::running(name()) == hen::Run::No; };
+    start.applies = []() { return on_card().installed && !need().state && hen::running(name()) == hen::Run::No; };
     out.push_back(start);
 
     Line stop = settings_lines::value("s2_stop", "stop", "playguard/agent2/stop"_i18n, {}, [](std::function<void()> after) {
@@ -228,6 +266,11 @@ std::string hen_release()
 std::string summary()
 {
     return state_text();
+}
+
+bool kaihen_todo()
+{
+    return need().state != nullptr;
 }
 
 void open()
