@@ -2495,7 +2495,7 @@
         "empty_offline": "Der Broker ist gerade nicht erreichbar: Die anderen Konsolen erscheinen, sobald die Verbindung steht.",
         "empty_blocked": "Die anderen Konsolen des Brokers werden hier aufgelistet.",
         "note": "Eine Verknüpfung gilt, sobald beide Konsolen sie bestätigt haben. Bei drei Konsolen wird jedes Paar verknüpft: Nimm die hier angezeigten Anfragen an.",
-        "note_time": "Tageslimits, Schlafenszeit, Wochenlimit und Pausen sind auf allen verknüpften Konsolen gleich: Ändere sie auf einer beliebigen. Extrazeit gilt für die Gruppe. Eine Konsole im Ruhemodus oder ohne Netz kostet die anderen ihren Offline-Puffer. Die Eltern-PIN wird nie geteilt.",
+        "note_time": "Tageslimits, Schlafenszeit (je Tag), Wochenlimit, Pausen, was am Ende der Zeit passiert und der Alarm sind auf allen verknüpften Konsolen gleich: Ändere sie auf einer beliebigen. Extrazeit gilt für die Gruppe. Eine Konsole im Ruhemodus oder ohne Netz kostet die anderen ihren Offline-Puffer. Die PIN wird nie geteilt.",
         "state": {
             "request": "Fragt eine Verknüpfung an",
             "waiting": "Wartet auf ihre Antwort",
@@ -2561,6 +2561,7 @@
         "not_told": "Die Konsolen sind verknüpft und haben dieselben Spielzeit-Einstellungen. Der Agent hat die heutige Zeit noch nicht berechnet.",
         "extra_today": "Darin {} Extrazeit für die Gruppe.",
         "settings_waiting": "Einstellungen auf {} geändert: Diese Konsole übernimmt sie, wenn du PlayGuard verlässt.",
-        "this_console_only": "Nur auf dieser Konsole: Die anderen verknüpften Konsolen behalten ihre Zeit."
+        "this_console_only": "Nur auf dieser Konsole: Die anderen verknüpften Konsolen behalten ihre Zeit.",
+        "own_stopped": "Diese Konsole wurde für heute angehalten: Diese Zeit bleibt auf dieser Konsole."
     }
 }

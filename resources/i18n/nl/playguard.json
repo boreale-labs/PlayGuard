@@ -2495,7 +2495,7 @@
         "empty_offline": "De broker is nu niet bereikbaar: de andere consoles verschijnen zodra de verbinding er weer is.",
         "empty_blocked": "De andere consoles van de broker komen hier te staan.",
         "note": "Een koppeling geldt zodra beide consoles ze hebben bevestigd. Met drie consoles wordt elk paar gekoppeld: aanvaard de verzoeken die hier staan.",
-        "note_time": "Daglimieten, bedtijd, weeklimiet en pauzes zijn op elke gekoppelde console gelijk: wijzig ze op een willekeurige. Extra tijd geldt voor de groep. Een console in slaapstand of zonder netwerk kost de andere zijn offlinebuffer. De ouderpincode wordt nooit gedeeld.",
+        "note_time": "Daglimieten, bedtijd (per dag), de weeklimiet, pauzes, wat er gebeurt als de tijd om is en het alarm zijn op elke gekoppelde console gelijk: wijzig ze op een willekeurige console. Extra tijd geldt voor de groep. Een console in slaapstand of zonder netwerk kost de andere zijn offlinebuffer. De pincode wordt nooit gedeeld.",
         "state": {
             "request": "Vraagt een koppeling",
             "waiting": "Wacht op haar antwoord",
@@ -2561,6 +2561,7 @@
         "not_told": "De consoles zijn gekoppeld en hebben dezelfde speeltijdinstellingen. De agent heeft de tijd van vandaag nog niet berekend.",
         "extra_today": "Inclusief {} extra tijd voor de groep.",
         "settings_waiting": "Instellingen gewijzigd op {}: deze console neemt ze over als je PlayGuard verlaat.",
-        "this_console_only": "Alleen op deze console: de andere gekoppelde consoles houden hun tijd."
+        "this_console_only": "Alleen op deze console: de andere gekoppelde consoles houden hun tijd.",
+        "own_stopped": "Deze console is voor vandaag gestopt: deze tijd blijft op deze console."
     }
 }

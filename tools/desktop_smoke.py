@@ -2883,6 +2883,9 @@ if LINKED:
     wait_log("the agent told", "sim agent: reload")
     time.sleep(4)              # the toast gone, the agent's files read again
     shot("04_linked")          # the week shared, 40 min of today played on the Switch 2
+    go_to("When the time is up")
+    time.sleep(1)
+    shot("04b_group_settings") # bedtime, time up and alarm, shared with the group
     go_to("Offline buffer")
     key("Return")
     time.sleep(1)

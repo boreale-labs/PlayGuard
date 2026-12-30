@@ -14,6 +14,8 @@
 #include "action/session_pause.hpp"
 #include "action/session_pause_logic.hpp"
 #include "ui/play_ui.hpp"
+#include "util/klog.hpp"
+#include "util/group_store.hpp"
 #include "util/config.hpp"
 #include "util/date.hpp"
 #include "util/profiles.hpp"
@@ -288,7 +290,12 @@ void run(const Order& o, SyncPolicy policy, bool remote_timer_writes, std::funct
         done(out);
         return;
     }
-    const std::string body = aurore::getStr("playguard/sync/ask_body", describe(o.intent));
+    std::string body = aurore::getStr("playguard/sync/ask_body", describe(o.intent));
+    // Confirmed here, extra time is this console's (the agent shares it under "auto" only).
+    if (o.intent.kind == SyncIntent_BonusTime && group_store::shared()) {
+        klog::debug("group", "extra time order asked on the console: it stays this console's");
+        body += "\n\n" + "playguard/linked/this_console_only"_i18n;
+    }
     ui::confirm(body, "playguard/sync/ask_confirm"_i18n,
                 [o, remote_timer_writes, done]() { done(execute(o, remote_timer_writes)); },
                 [done]() {
@@ -346,13 +353,16 @@ void import(const sync_files::AgentEvent& ev, const std::string& when)
     out.source = ev.source.c_str();
     out.console_lock_after = ev.console_lock_after;
     // A play-time setting the agent took from a linked console (entities
-    // "group_limits", "group_bedtime", "group_bedtime_end"): the payload is
-    // that console's id, said by its name.
+    // "group_limits", "group_bedtime", "group_bedtime_end", "group_alarm"):
+    // the payload is that console's id, said by its name.
     if (ev.source == "group") {
         const std::string from = linked_flow::name_of_id(ev.payload);
+        aurore::Logger::verbose("sync: a setting taken from a linked console (change {})", (int)out.change);
         if (out.change == SyncChange_Limits)
             history_flow::record_values("limits", values(out.before, 7), values(out.after, 7), "group", from, when);
-        else
+        else if (out.change == SyncChange_Alarm) {
+            if (out.before[0] >= 0) history_flow::record_values("alarm", { out.before[0] }, { out.after[0] }, "group", from, when);
+        } else
             history_flow::record_event("bedtime", "group", from, when);
         return;
     }

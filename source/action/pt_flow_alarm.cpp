@@ -12,6 +12,7 @@
 #include "action/pt_logic.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
+#include "util/group_store.hpp"
 #include "util/klog.hpp"
 
 using namespace aurore::literals;
@@ -81,6 +82,7 @@ void choose_time_up(const PtState& pt, std::function<void()> refresh)
                                       : "playguard/play_timer/time_up_suspend_body"_i18n;
         if (alarm_only && alarm_is_off) body += "\n\n" + "playguard/play_timer/alarm_stays_on"_i18n;
         if (!alarm_only && breaks_flow::load().enabled) body += "\n\n" + "playguard/breaks/blocked_suspend"_i18n;
+        if (group_store::shared()) body += "\n\n" + "playguard/linked/applies_to_all"_i18n;
         confirm_write(body, "playguard/play_timer/confirm_set"_i18n, [alarm_only, refresh](bool did_unlock) {
             const Result rc = write_alarm_only(alarm_only, "");
             finish_write(rc, did_unlock, "playguard/common/applied"_i18n, "playguard/play_timer/write_err"_i18n, refresh);
@@ -132,7 +134,8 @@ void set_alarm(bool on, const std::string& source, std::function<void()> refresh
 {
     if (ui::refuse_read_only()) return;
     klog::debug("alarm", "set {} asked by \"{}\"", on ? "on" : "off", source);
-    const std::string body = on ? "playguard/play_timer/alarm_on_body"_i18n : "playguard/play_timer/alarm_off_body"_i18n;
+    std::string body = on ? "playguard/play_timer/alarm_on_body"_i18n : "playguard/play_timer/alarm_off_body"_i18n;
+    if (group_store::shared()) body += "\n\n" + "playguard/linked/applies_to_all"_i18n;
     const std::string label = on ? "playguard/play_timer/alarm_on_confirm"_i18n : "playguard/play_timer/alarm_off_confirm"_i18n;
     confirm_write(body, label, [on, source, refresh](bool did_unlock) {
         const Result rc = write_alarm_disabled(!on, source);
