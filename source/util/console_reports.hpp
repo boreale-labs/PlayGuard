@@ -1,6 +1,7 @@
 // console_reports — what other players say of a firmware on their console, shown
 // on the firmware screen (activity/firmware_gate_activity). They inform only:
-// the user still chooses, and nothing is unlocked by them.
+// the user still chooses, and nothing is unlocked by them (only the list of
+// util/validated_fw lifts read-only).
 // The file is console-reports.json of the branch `console-reports`, written by
 // tools/console_reports.py from answers anyone can give: only counts are kept,
 // no text of it is ever shown, and its size is bounded. tally() is plain C++

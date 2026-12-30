@@ -74,7 +74,8 @@
         "risk_confirm": "繼續（風險自負）",
         "remember": "針對此韌體與此版本記住這個選擇",
         "note": "之後可從「主機 › 資訊 › 相容性」回到此畫面。",
-        "update_toast": "PlayGuard {}支援韌體{}：請前往「說明與關於 › 更新 › 檢查更新」。"
+        "update_toast": "PlayGuard {}支援韌體{}：請前往「說明與關於 › 更新 › 檢查更新」。",
+        "validated_toast": "韌體 {} 現已確認：可在「主機 › 資訊 › 相容性」變更你的選擇。"
     },
     "home": {
         "clock": "時鐘",
@@ -179,7 +180,8 @@
         "untested": "比已確認版本新（{}）",
         "too_old": "遊玩時間限制需21.0.0+",
         "not_ams": "未偵測到Atmosphère",
-        "switch2": "Switch 2：韌體未經驗證"
+        "switch2": "Switch 2：韌體未經驗證",
+        "validated": "已由玩家回報確認"
     },
     "play_timer": {
         "needs_agent": "安裝代理",
@@ -803,6 +805,7 @@
         "tile_behind": "落後 {} 個版本",
         "compat": "相容性",
         "compat_ok_info": "此韌體已與PlayGuard確認相容：可使用所有功能。",
+        "compat_validated_info": "PlayGuard作者已查核玩家對此韌體的回報，並將它加入已確認清單：可使用所有功能。每次啟動時都會讀取清單；沒有網路連線時，PlayGuard會恢復唯讀，直到你做出選擇。",
         "mode": "啟動模式",
         "mode_app": "應用程式（完整記憶體）",
         "mode_forwarder": "應用程式，從HOME圖示開啟（完整記憶體）",

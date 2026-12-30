@@ -90,11 +90,14 @@ format's own page ([`config.md`](../config.md),
 
 `validated-firmware.json` lists the firmwares above `PCTL_FW_TESTED_MAX` that
 players' reports and the maintainer have validated, one exact version an
-entry. The app will read it from
+entry. The app reads it (`source/util/validated_fw`), at each start on such a
+firmware and keeping no copy, from
 `https://raw.githubusercontent.com/boreale-labs/PlayGuard/main/validated-firmware.json`:
 an entry applies when the console model and the firmware match and the app is
 at least `min_app`. A file that is absent, unreadable or of a newer `schema`
-validates nothing; an entry or a key that is not understood is skipped.
+validates nothing (nor does one without `"schema": 1`); an entry or a key that
+is not understood is skipped. It lifts the firmware screen and read-only mode,
+unless the user had a choice remembered.
 
 Reports only propose. Once a day, and at each console report,
 `.github/workflows/console-reports.yml` runs `tools/validated_firmware.py`:

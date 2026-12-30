@@ -74,7 +74,8 @@
         "risk_confirm": "继续（风险自负）",
         "remember": "针对此系统版本和应用版本记住此选择",
         "note": "可从“主机 › 信息 › 兼容性”返回此画面。",
-        "update_toast": "PlayGuard {}支持系统版本{}：帮助与关于 › 更新 › 检查更新。"
+        "update_toast": "PlayGuard {}支持系统版本{}：帮助与关于 › 更新 › 检查更新。",
+        "validated_toast": "固件 {} 现已通过验证：可在“主机 › 信息 › 兼容性”中更改你的选择。"
     },
     "home": {
         "clock": "时钟",
@@ -179,7 +180,8 @@
         "untested": "高于已验证版本（{}）",
         "too_old": "游戏时间需21.0.0+",
         "not_ams": "未检测到Atmosphère",
-        "switch2": "Switch 2：固件未经验证"
+        "switch2": "Switch 2：固件未经验证",
+        "validated": "已通过玩家反馈验证"
     },
     "play_timer": {
         "needs_agent": "安装代理",
@@ -803,6 +805,7 @@
         "tile_behind": "落后 {} 个版本",
         "compat": "兼容性",
         "compat_ok_info": "此系统版本已通过PlayGuard验证：所有功能均可使用。",
+        "compat_validated_info": "PlayGuard作者核对了玩家对此固件的反馈，并将其加入已验证列表：所有功能均可使用。每次启动时都会读取该列表；没有网络连接时，PlayGuard会恢复只读，直到你作出选择。",
         "mode": "启动模式",
         "mode_app": "应用（完整内存）",
         "mode_forwarder": "应用，从HOME图标打开（完整内存）",

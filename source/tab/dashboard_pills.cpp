@@ -3,6 +3,7 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "tab/dashboard_tab.hpp"
 #include "core/fw_policy.h"
+#include "util/validated_fw.hpp"
 
 #include <utility>
 
@@ -134,7 +135,7 @@ void DashboardTab::show_pills()
     // The firmware's compatibility: the firmware with it when all is fine.
     const char* c = "cadran/text2";
     const std::string compat = ui::compat_text(si, &c);
-    show(this->compat_pill, sysinfo_compat(&si) != SysCompat_Ok, "playguard/dashboard/compat"_i18n, compat, c,
+    show(this->compat_pill, sysinfo_compat(&si) != SysCompat_Ok && !validated_fw::in_effect(), "playguard/dashboard/compat"_i18n, compat, c,
          ui::fw_text(si) + " · " + compat);
     // The phone app only while it can overwrite what is set here.
     const PctlStatus& s = this->status;

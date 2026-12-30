@@ -10,6 +10,7 @@
 #include "app.hpp"
 #include "action/switch2_agent.hpp"
 #include "action/fw_gate.hpp"
+#include "util/validated_fw.hpp"
 #include "action/sigpatch_flow.hpp"
 #include "action/sys_notes_flow.hpp"
 #include "action/sys_update_flow.hpp"
@@ -112,11 +113,12 @@ Lines info()
         const SysInfo si = system_info();
         klog::debug("tab", "console: compatibility pressed (firmware gate needed {})", fw_gate::needed());
         if (fw_gate::needed()) aurore::Application::pushActivity(new FirmwareGateActivity());
+        else if (validated_fw::in_effect()) ui::info("playguard/tools/compat_validated_info"_i18n);
         else ui::info(sysinfo_compat(&si) == SysCompat_Ok ? "playguard/tools/compat_ok_info"_i18n : ui::fw_text(si) + " · " + ui::compat_text(si));
     });
     compat.todo = []() {
         const SysInfo si = system_info();
-        return sysinfo_compat(&si) != SysCompat_Ok;
+        return sysinfo_compat(&si) != SysCompat_Ok && !validated_fw::in_effect();
     };
 
     // The other system's parental controls, when there is one.
