@@ -2447,6 +2447,9 @@
         },
         "linked_reserved": {
             "what": "Uma parte do tempo comum guardada para uma consola que nunca está online e, por isso, não pode ser ligada: mantém o seu próprio limite fixo, e essa parte é retirada do tempo comum das outras."
+        },
+        "linked_people": {
+            "what": "O PlayGuard propõe as contas com o mesmo nome em várias consolas, sem contar acentos nem maiúsculas. Nada é associado sem a sua confirmação. As outras associam-se à mão, uma linha de cada vez."
         }
     },
     "sections": {
@@ -2556,6 +2559,35 @@
             "other_group": "Esta consola está ligada noutro grupo. Desligue-a primeiro desse grupo.",
             "no_week": "Não é possível ler os limites do temporizador desta consola.",
             "no_id": "Esta consola ainda não tem identificador no broker. Ative primeiro a ligação dela (Ligações › Home Assistant)."
+        },
+        "people": {
+            "section": "Quem joga",
+            "here": "Esta consola",
+            "unmatched": "Não associada",
+            "apart": "À parte",
+            "unnamed": "Conta sem nome",
+            "propose": "Associar contas pelo nome",
+            "matches_one": "1 associação por confirmar",
+            "matches": "{} associações por confirmar",
+            "propose_ask": "Contar estas contas como a mesma pessoa?",
+            "propose_line": "{}: {}",
+            "propose_yes": "Associar",
+            "separate_ask": "Separar as contas de {}? Cada uma passa a contar à parte.",
+            "separate": "Separar",
+            "same_as": "A mesma pessoa que {}",
+            "keep_apart": "Deixar à parte",
+            "nothing": "Não há conta de outra consola para associar a {}.",
+            "pick_about": "Quem joga com esta conta?",
+            "about": "Associe as contas de uma mesma pessoa em várias consolas, para que o tempo de jogo conte em conjunto. Uma conta com outro nome continua associada.",
+            "waiting": "As contas de {} ainda não chegaram.",
+            "newer": "Quem joga foi escrito por um PlayGuard mais recente: fica como está.",
+            "not_possible": "Essa associação não é possível.",
+            "done": {
+                "matched": "Contas associadas",
+                "separated": "Contas de {} separadas",
+                "joined": "{} associada a {}",
+                "apart": "{} deixada à parte"
+            }
         },
         "settings_on": "Mesmas definições em {} consolas",
         "applies_to_all": "Consolas ligadas: aplica-se a todas",
