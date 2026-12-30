@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 1b5903043a97 -->
+<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
 # Installatie
 
 Hoe je PlayGuard installeert, bijwerkt en verwijdert, en wat het op de SD-kaart schrijft. Eenmaal geïnstalleerd: [aan de slag](getting-started.md). Terug naar de [README](../../README.md).
@@ -18,7 +18,7 @@ Open PlayGuard daarna **boven een game**, met de gebruiker van een ouder ([waaro
 ## Bijwerken
 
 - **In PlayGuard:** *Hulp en info › Updates › Bijwerken met* kiest hoe — in PlayGuard zelf (het downloadt de release, controleert hem, vervangt zichzelf en herstart), sphaira, de Homebrew App Store of met de hand. Met *Elke dag op updates controleren* aan opent PlayGuard op de nieuwe release als die er is.
-- **De herstel-sysmodule** volgt de versie van PlayGuard: pak na elke update de `playguard-rescue.zip` van die release opnieuw uit (of *Bijwerken* in *Verbindingen › Onderdelen*), en start de console daarna opnieuw op.
+- **De herstel-sysmodule** heeft een eigen versie, die alleen verandert als de module verandert: de meeste updates van PlayGuard laten hem met rust. Biedt *Verbindingen › Onderdelen* *Bijwerken* aan (met de hand: als de `version.txt` in de `playguard-rescue.zip` van de release een hoger nummer noemt dan die op de kaart), installeer hem dan en start de console opnieuw op.
 - **De agent voor de verbinding op afstand** wordt, als hij is geïnstalleerd, bij de volgende start aangeboden om bij te werken als PlayGuard een nieuwere meebrengt ([Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed), in het Engels).
 - Instellingen, geschiedenis, profielen en back-ups blijven bewaard: ze staan in `sd:/config/playguard/`, niet naast de app.
 

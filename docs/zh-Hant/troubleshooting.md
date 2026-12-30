@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # 疑難排解
 
 重新取得被鎖住的主機的控制權、常見問題、回報錯誤，以及開發者模式。返回 [README](../../README.md)。
@@ -21,7 +21,7 @@ PlayGuard 只能看到它所執行的那個系統的家長監護：**emuMMC 和 
 
 這時 PlayGuard 本身無法啟動。請**事先**安裝選用的復原 sysmodule（*連線 › 元件*，或手動安裝 `playguard-rescue.zip`）；被鎖住時，在 SD 卡上放一個空的 `config/playguard/RESCUE` 檔案再開機——它會解除主機的鎖定，讓 PlayGuard 可以開啟。請見 [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)（英文）。
 
-這個模組必須跟上 PlayGuard 的版本：每次更新 PlayGuard，都要重新解壓縮該版本的 `playguard-rescue.zip`（或在*連線 › 元件*中選*更新*），然後重新啟動主機。舊版模組留下的報告 PlayGuard 無法驗證：這時復原畫面不會提供任何操作，只會說明模組版本較舊；在更新模組之前，再次使用 `RESCUE` 也會得到相同的結果。
+這個模組有自己的版本號，只有模組變更時才會提升：當*連線 › 元件*提供更新時（手動安裝：當該版本 `playguard-rescue.zip` 中的 `version.txt` 版本號高於卡上的時），裝上它並重新啟動主機。舊版模組留下的報告 PlayGuard 無法驗證：這時復原畫面不會提供任何操作，只會說明模組版本較舊；在更新模組之前，再次使用 `RESCUE` 也會得到相同的結果。
 
 ### Homebrew 選單已鎖定
 

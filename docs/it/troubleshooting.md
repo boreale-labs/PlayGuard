@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # Risoluzione dei problemi
 
 Riprendere il controllo di una console bloccata, i problemi comuni, segnalare un bug, e la modalità sviluppatore. Torna al [README](../../README.md).
@@ -21,7 +21,7 @@ Conosci il PIN, ma l'app Filtro famiglia del proprietario precedente è ancora c
 
 In questo caso PlayGuard stesso non può avviarsi. Installa il sysmodule di ripristino facoltativo **in anticipo** (*Connessioni › Componenti*, o `playguard-rescue.zip` a mano); una volta bloccato, metti un file vuoto `config/playguard/RESCUE` sulla scheda SD e avvia la console — sblocca la console perché PlayGuard possa aprirsi. Vedi [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (in inglese).
 
-Il modulo deve seguire la versione di PlayGuard: a ogni aggiornamento di PlayGuard, estrai di nuovo il `playguard-rescue.zip` di quella versione (oppure *Aggiorna* in *Connessioni › Componenti*), poi riavvia la console. Un modulo più vecchio lascia un rapporto che PlayGuard non può verificare: la schermata di recupero allora non propone nulla, dice che il modulo è più vecchio, e rifare `RESCUE` dà lo stesso risultato finché non viene aggiornato.
+Il modulo ha una versione propria, che cambia solo quando cambia il modulo: quando *Connessioni › Componenti* propone un aggiornamento (a mano: quando il `version.txt` nel `playguard-rescue.zip` della release riporta un numero più alto di quello sulla scheda), installalo e riavvia la console. Un modulo più vecchio lascia un rapporto che PlayGuard non può verificare: la schermata di recupero allora non propone nulla, dice che il modulo è più vecchio, e rifare `RESCUE` dà lo stesso risultato finché non viene aggiornato.
 
 ### Menu homebrew bloccato
 

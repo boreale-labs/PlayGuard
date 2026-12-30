@@ -111,7 +111,9 @@ RESCUE_TID := 4200000000505247
 # compares with the one it carries. Beside the zip,
 # playguard-rescue.json says which build the .nsp is and the format of the
 # proof it writes (tools/rescue_manifest.py).
-RESCUE_VERSION := $(shell sed -n 's/^set(VERSION_[A-Z]* "\([0-9]*\)").*/\1/p' CMakeLists.txt | paste -sd.)
+# Its own version, not the app's (sysmodule/rescue/version.json, tools/rescue_version.py).
+RESCUE_VERSION := $(shell sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' sysmodule/rescue/version.json)
+RESCUE_PROOF    = $(shell sed -n 's/^\#define RESCUE_PROOF_FORMAT *\([0-9]*\).*/\1/p' library/boreale-link/modules/playguard/core/rescue.h)
 rescue:
 	@$(MAKE) --no-print-directory -C sysmodule/rescue
 
@@ -132,8 +134,8 @@ dist-rescue: rescue
 	@printf '{\n  "name": "PlayGuard rescue",\n  "tid": "%s",\n  "requires_reboot": true\n}\n' $(RESCUE_TID) \
 		> out-rescue/atmosphere/contents/$(RESCUE_TID)/toolbox.json
 	@cp LICENSE out-rescue/atmosphere/contents/$(RESCUE_TID)/LICENSE.txt
-	@printf 'version=%s\ncommit=%s\nsha256=%s\nsource=playguard\nchannel=release\n' '$(RESCUE_VERSION)' "$$(git rev-parse HEAD 2>/dev/null)" \
-		"$$(sha256sum sysmodule/rescue/out/playguard-rescue.nsp | cut -d' ' -f1)" > out-rescue/atmosphere/contents/$(RESCUE_TID)/version.txt
+	@printf 'version=%s\ncommit=%s\nsha256=%s\nsource=playguard-rescue\nchannel=release\nprotocol=%s\ntakes_over=playguard\n' '$(RESCUE_VERSION)' "$$(git rev-parse HEAD 2>/dev/null)" \
+		"$$(sha256sum sysmodule/rescue/out/playguard-rescue.nsp | cut -d' ' -f1)" '$(RESCUE_PROOF)' > out-rescue/atmosphere/contents/$(RESCUE_TID)/version.txt
 	@cd out-rescue && $(ZIP_TREE) ../playguard-rescue.zip
 	@python3 tools/rescue_manifest.py sysmodule/rescue/out/playguard-rescue.nsp playguard-rescue.json --commit '$(PLAYGUARD_COMMIT)'
 
@@ -404,7 +406,7 @@ log_upload_CSRC  := library/boreale-link/source/bl_kv.c library/boreale-link/sou
 log_upload_CFLAGS := -std=gnu11 -Ilibrary/boreale-link/source
 # A secret sealed for this console: AES and HMAC, and the console's key
 # (the desktop build's random one: sim/sim_device_key.cpp).
-SECRET_BOX := $(KIT)/util/secret_box.cpp $(KIT)/util/aes.cpp $(KIT)/sim/sim_device_key.cpp
+SECRET_BOX := $(KIT)/util/secret_box.cpp $(KIT)/core/sealed_box.c $(KIT)/util/aes.cpp $(KIT)/sim/sim_device_key.cpp
 # The download and its resume: without PLAYGUARD_SIM_DEV_BUILDS the desktop
 # build takes the console's path, here against a fake http::download and
 # http::redirect in the test (-D__SWITCH__ would reach date.cpp's switch.h).
@@ -630,6 +632,7 @@ check: test
 	python3 tools/test_boreale_shot.py
 	python3 tools/test_pack_catalogs.py
 	python3 tools/test_rescue_manifest.py
+	python3 tools/test_rescue_version.py
 	python3 tools/test_carry_agent.py
 	python3 tools/test_validated_firmware.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync

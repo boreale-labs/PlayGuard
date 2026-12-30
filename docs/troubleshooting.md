@@ -20,7 +20,7 @@ You know the PIN, but the previous owner's phone app is still linked (unlinking 
 
 PlayGuard itself cannot start then. Install the optional recovery sysmodule **beforehand** (*Connections › Components*, or `playguard-rescue.zip` by hand); when locked out, drop an empty `config/playguard/RESCUE` file on the SD card and boot — it unlocks the console so PlayGuard can open. See [`sysmodule/rescue/README.md`](../sysmodule/rescue/README.md).
 
-The module must follow PlayGuard's version: with each PlayGuard update, extract that release's `playguard-rescue.zip` again (or *Update* in *Connections › Components*), then restart the console. An older module leaves a report PlayGuard cannot check: the recovery screen then offers nothing, says the module is older, and doing `RESCUE` again gives the same until it is updated.
+The module has a version of its own, which changes only when the module does: when *Connections › Components* offers an update (by hand: when the `version.txt` in the release's `playguard-rescue.zip` says a higher number than the one on the card), put it in place and restart the console. An older module leaves a report PlayGuard cannot check: the recovery screen then offers nothing, says the module is older, and doing `RESCUE` again gives the same until it is updated.
 
 ### Homebrew menu locked
 

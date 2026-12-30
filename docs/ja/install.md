@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 1b5903043a97 -->
+<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
 # インストール
 
 PlayGuard のインストール、アップデート、削除の方法と、PlayGuard が SD カードに書き込むファイルについて説明します。インストールしたら、[はじめに](getting-started.md)へ。トップページは [README](../../README.md)。
@@ -18,7 +18,7 @@ PlayGuard のインストール、アップデート、削除の方法と、Play
 ## アップデート
 
 - **PlayGuard で：** *ヘルプと情報 › アップデート › アップデート方法* で方法を選びます。PlayGuard 内で（リリースをダウンロードして確認し、自分を置き換えて再起動します）、sphaira、Homebrew App Store、手動のどれかです。*毎日アップデートを確認* がオンなら、新しいリリースがあるとき、PlayGuard はそのリリースの画面で開きます。
-- **リカバリー sysmodule** は PlayGuard のバージョンに合わせます。アップデートのたびに、そのリリースの `playguard-rescue.zip` を展開し直し（または *接続 › コンポーネント* で *更新*）、本体を再起動してください。
+- **リカバリー sysmodule** には独自のバージョンがあり、モジュールが変わったときだけ上がります。PlayGuard のアップデートのほとんどはこれを変えません。*接続 › コンポーネント* に *更新* が出たら（手動の場合: リリースの `playguard-rescue.zip` にある `version.txt` の番号がカードのものより大きいとき）、入れ替えて本体を再起動してください。
 - **リモート接続のエージェント** は、インストールしてあれば、PlayGuard がより新しいものを含むとき、次の起動時に提案されます（[Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed)、英語）。
 - 設定、履歴、プリセット、バックアップはそのまま残ります。アプリの隣ではなく、`sd:/config/playguard/` にあるからです。
 

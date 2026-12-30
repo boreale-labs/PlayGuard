@@ -42,7 +42,7 @@ class Manifest(unittest.TestCase):
         digest = hashlib.sha256(NSP).hexdigest()
         self.assertEqual(m["schema"], 1)
         self.assertEqual(m["name"] + ".json", "playguard-rescue.json")
-        self.assertRegex(m["version"], r"^\d+\.\d+\.\d+$")
+        self.assertEqual(m["version"], json.loads(text("sysmodule/rescue/version.json"))["version"])
         self.assertEqual(m["commit"], COMMIT)
         self.assertRegex(m["kit"], r"^[0-9a-f]{40}$")
         self.assertEqual(m["sha256"], digest)

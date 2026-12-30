@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # 문제 해결
 
 잠긴 본체를 다시 쓰는 방법, 자주 있는 문제, 버그 신고, 개발자 모드를 설명합니다. 처음으로 돌아가기: [README](../../README.md).
@@ -21,7 +21,7 @@ PIN은 알지만 이전 소유자의 스마트폰 앱이 아직 연동되어 있
 
 이때는 PlayGuard 자체가 시작되지 않습니다. 선택 사항인 복구 sysmodule을 **미리** 설치해 두세요(*연결 › 구성 요소* 또는 `playguard-rescue.zip`으로 직접). 잠겼을 때 SD 카드에 빈 `config/playguard/RESCUE` 파일을 넣고 부팅하면 본체의 잠금이 풀려 PlayGuard를 열 수 있습니다. [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)(영어)를 참고하세요.
 
-이 모듈은 PlayGuard 버전에 맞춰야 합니다. PlayGuard를 업데이트할 때마다 그 버전의 `playguard-rescue.zip`을 다시 압축 해제하고(또는 *연결 › 구성 요소*에서 *업데이트*), 본체를 다시 시작하세요. 오래된 모듈이 남긴 보고서는 PlayGuard가 확인할 수 없습니다. 이때 복구 화면은 아무것도 제안하지 않고 모듈이 오래되었다고 알려 주며, 모듈을 업데이트할 때까지는 `RESCUE`를 다시 해도 결과가 같습니다.
+이 모듈에는 자체 버전이 있으며 모듈이 바뀔 때만 올라갑니다. *연결 › 구성 요소*에 업데이트가 표시되면(직접 설치: 릴리스의 `playguard-rescue.zip`에 있는 `version.txt` 번호가 카드의 것보다 클 때) 설치하고 본체를 다시 시작하세요. 오래된 모듈이 남긴 보고서는 PlayGuard가 확인할 수 없습니다. 이때 복구 화면은 아무것도 제안하지 않고 모듈이 오래되었다고 알려 주며, 모듈을 업데이트할 때까지는 `RESCUE`를 다시 해도 결과가 같습니다.
 
 ### Homebrew 메뉴 잠김
 

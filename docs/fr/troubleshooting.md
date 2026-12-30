@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 e0670635973c -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # Dépannage
 
 Reprendre la main sur une console bloquée, les problèmes courants, signaler un bug, et le mode développeur. Retour au [README](../../README.md).
@@ -21,7 +21,7 @@ Vous connaissez le code PIN, mais l'application mobile de l'ancien propriétaire
 
 PlayGuard lui-même ne peut pas démarrer. Installez **à l'avance** le module système de récupération optionnel (*Connexions › Composants*, ou `playguard-rescue.zip` à la main) ; une fois bloqué, déposez un fichier vide `config/playguard/RESCUE` sur la carte SD et démarrez — il déverrouille la console pour que PlayGuard puisse s'ouvrir. Voir [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (en anglais).
 
-Le module doit suivre la version de PlayGuard : à chaque mise à jour de PlayGuard, extrayez à nouveau le `playguard-rescue.zip` de cette version (ou *Mettre à jour* dans *Connexions › Composants*), puis redémarrez la console. Un module plus ancien laisse un rapport que PlayGuard ne peut pas vérifier : l'écran de récupération ne propose alors rien, dit que le module est plus ancien, et refaire `RESCUE` donne le même résultat tant qu'il n'est pas mis à jour.
+Le module a sa propre version, qui ne change que si le module change : quand *Connexions › Composants* propose une mise à jour (à la main : quand le `version.txt` du `playguard-rescue.zip` de la release porte un numéro plus grand que celui de la carte), installez-la, puis redémarrez la console. Un module plus ancien laisse un rapport que PlayGuard ne peut pas vérifier : l'écran de récupération ne propose alors rien, dit que le module est plus ancien, et refaire `RESCUE` donne le même résultat tant qu'il n'est pas mis à jour.
 
 ### Menu homebrew verrouillé
 
