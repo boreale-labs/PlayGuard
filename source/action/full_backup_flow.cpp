@@ -196,6 +196,14 @@ bool restore_settings(const Restore& r)
     return true;
 }
 
+// The link with the other consoles does not come back with a restore: how to make it again.
+void explain_relink(const Restore& r)
+{
+    if (!full_backup::needs_relink(r.from, r.now.console)) return;
+    klog::info("backup", "restore: the backup's console was linked, this one is not: how to link again is told");
+    ui::info(aurore::getStr("playguard/full_backup/relink"));
+}
+
 // The screens read again, then the parental controls.
 void after_restore(const RestorePtr& r, const std::vector<std::string>& ids, full_backup::Report report)
 {
@@ -234,6 +242,7 @@ void after_restore(const RestorePtr& r, const std::vector<std::string>& ids, ful
             ui::error("playguard/full_backup/restore_err"_i18n, problems);
         } else ui::notify(aurore::getStr(look ? "playguard/full_backup/restored_settings" : "playguard/full_backup/restored"), ui::Toast::Done);
         if (controls) backup_flow::restore(r->controls, r->refresh);
+        explain_relink(*r);
     });
 }
 
@@ -241,7 +250,10 @@ void apply(const RestorePtr& r, const std::vector<std::string>& ids)
 {
     // The parental controls alone: their own list asks, writes and is undone
     // from the history; nothing else changes.
-    if (ids.size() == 1 && ids.front() == CONTROLS) return backup_flow::restore(r->controls, r->refresh);
+    if (ids.size() == 1 && ids.front() == CONTROLS) {
+        backup_flow::restore(r->controls, r->refresh);
+        return explain_relink(*r);
+    }
     if (s_busy) return;
     if (!pin_lock::confirm()) {
         klog::info("backup", "restore refused: no PIN");

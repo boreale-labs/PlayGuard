@@ -98,6 +98,7 @@ View parse_view(const std::string& text)
             c.online = tri(e, "online");
             c.group = json_util::string_at(e, "group");
             c.time_rev = (uint32_t)std::max(int_or(e, "time_rev", 0), 0);
+            c.refused = json_util::flag_at(e, "refused");
             v.consoles.push_back(std::move(c));
         }
     }
@@ -158,6 +159,9 @@ std::vector<Console> consoles(const SyncGroup& mine, const View& view)
             c.status = Status::Seen;   // no entry here any more: not a member
         }
         if (c.status != Status::Linked) c.online = -1;
+        // Only of a console merely seen: asked again, its old answer is over.
+        c.refused = c.refused && c.status == Status::Seen;
+        if (c.refused) klog::verbose("group", "console ..{}: it refused the link asked", c.id.substr(c.id.size() - 2));
         c.same_group = c.status == Status::Seen && has && active(mine) && c.group == mine.id;
         out.push_back(std::move(c));
     }

@@ -175,6 +175,49 @@ void test_files()
     CHECK(names.size() == 6 && names[1].starts_with("playguard_20261222") && names[3] == "before_restore_20261205_183000.zip" && is_before(names[3]));
 }
 
+std::string group(const char* state, int schema = 1)
+{
+    return R"({"schema":)" + std::to_string(schema) + R"(,"id":"7f3a9c21","rev":2,"members":[{"id":"1a2b3c4d","state":")" + state + R"("}]})";
+}
+
+std::string backed_up(const char* name, const std::string& group_json, std::string* print = nullptr)
+{
+    Card card(name);
+    if (!group_json.empty()) fs::write(sys("group.json"), group_json);
+    std::string error;
+    const std::string bytes = make(when(), "1.5.0", console("aaaa", 10800, 7200), "", "{}", false, &error, print);
+    REQUIRE(!bytes.empty());
+    return bytes;
+}
+
+// The link between consoles is only told: never carried, never written back.
+void test_linked_consoles()
+{
+    std::string alone, with;
+    const Contents linked = opened(backed_up("full_link_a", group("linked"), &with));
+    CHECK(linked.linked);
+    for (const auto& [name, text] : linked.pack.files) CHECK(text.find("1a2b3c4d") == std::string::npos);
+    CHECK(!opened(backed_up("full_link_b", "", &alone)).linked);
+    CHECK(with != alone);   // a link made or left is something that changed
+    CHECK(!opened(backed_up("full_link_c", group("asked"))).linked);        // nothing confirmed
+    CHECK(!opened(backed_up("full_link_d", group("linked", 9))).linked);    // a newer version's: not read
+
+    const Console here = console("aaaa", 10900, 7300);
+    {
+        Card card("full_link_e");   // a new SD card: to be linked again, by hand
+        CHECK(needs_relink(linked, here));
+        restore_both(linked, here, choose(linked, here, Origin::Same));
+        CHECK(!fs::exists(sys("group.json")));
+    }
+    {
+        Card card("full_link_f");   // still linked here: nothing to say, and the group stays as it is
+        fs::write(sys("group.json"), group("linked"));
+        CHECK(!needs_relink(linked, here));
+        restore_both(linked, here, choose(linked, here, Origin::Same));
+        CHECK(fs::read(sys("group.json")) == group("linked"));
+    }
+}
+
 void test_same_console()
 {
     std::string bytes;
@@ -536,6 +579,7 @@ int main()
     test_content();
     test_print();
     test_files();
+    test_linked_consoles();
     test_same_console();
     test_other_console();
     test_reset();

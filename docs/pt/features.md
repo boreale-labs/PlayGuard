@@ -566,6 +566,7 @@ Ligue as consolas em que a mesma criança joga, por exemplo uma Switch e uma Swi
 - **As ordens do Home Assistant para todo o grupo** (tempo extra, margem offline) são executadas de imediato quando a consola que as recebe executa ordens sem perguntar. Com *Perguntar na consola*, o PlayGuard diz o que a ordem muda em todas as consolas ligadas e pede o PIN parental; se for recusada, nada muda em lado nenhum. O tempo extra enviado a uma só consola ligada e confirmado nela também é do grupo. A ordem espera que o PlayGuard esteja aberto nessa consola.
 - Uma ligação vale quando as duas consolas a confirmaram. Com três consolas, liga-se cada par: aceite os pedidos mostrados aqui.
 - Uma consola em modo de descanso, desligada ou sem rede custa às outras a sua margem offline até voltar. O PIN nunca é partilhado.
+- Se a outra consola recusar, a linha dessa consola diz *Recusou o pedido*; Ⓐ volta a pedir. Uma cópia completa nunca repõe a ligação: se a consola da cópia estava ligada e esta não, a reposição indica-o. Peça então a ligação a partir de uma consola que continue no grupo, para manter as definições dele; se esta consola substituir outra, desligue aí a antiga.
 
 ### No seu próprio servidor
 

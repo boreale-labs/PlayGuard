@@ -1462,7 +1462,8 @@
         "before_err": "No se pudo guardar primero lo que hay ahora: no se restauró nada",
         "restored": "Copia restaurada.",
         "restored_settings": "Copia restaurada. Algunos ajustes se aplican la próxima vez que se abra PlayGuard.",
-        "restore_err": "No se restauró todo"
+        "restore_err": "No se restauró todo",
+        "relink": "La consola de esta copia estaba vinculada a otras. El vínculo no se restaura.\n\nPara volver a vincular esta consola, abre Conexiones › Consolas vinculadas en una consola que siga en el grupo y solicita el vínculo desde allí: la consola que lo solicita impone sus ajustes de tiempo, así se conservan los del grupo.\n\nSi esta consola sustituye a otra, desvincula allí la antigua."
     },
     "update": {
         "title": "Actualización disponible"
@@ -2531,7 +2532,8 @@
             "online": "Vinculada, en línea",
             "offline": "Vinculada, sin conexión",
             "linked": "Vinculada",
-            "settings_waiting": "Vinculada, ajustes nuevos en camino"
+            "settings_waiting": "Vinculada, ajustes nuevos en camino",
+            "refused": "Ha rechazado la solicitud"
         },
         "cap": "Margen sin conexión",
         "reserved": "Parte guardada para una consola nunca en línea",

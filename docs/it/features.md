@@ -566,6 +566,7 @@ Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una 
 - **I comandi di Home Assistant per tutto il gruppo** (tempo extra, margine offline) vengono eseguiti subito quando la console che li riceve esegue i comandi senza chiedere. Con *Chiedi sulla console*, PlayGuard dice cosa cambia il comando su tutte le console collegate e chiede il PIN dei filtri famiglia; se rifiutato, non cambia nulla da nessuna parte. Anche il tempo extra inviato a una sola console collegata e confermato su di essa vale per il gruppo. Il comando attende che PlayGuard sia aperto su quella console.
 - Un collegamento vale quando entrambe le console l’hanno confermato. Con tre console, ogni coppia si collega: accetta le richieste mostrate qui.
 - Una console in standby, spenta o senza rete costa alle altre il suo margine offline finché non torna. Il PIN non viene mai condiviso.
+- Se l'altra console rifiuta, la riga di quella console dice *Ha rifiutato la richiesta*; Ⓐ lo chiede di nuovo. Un backup completo non ripristina mai il collegamento: se la console del backup era collegata e questa no, il ripristino lo segnala. Chiedi allora il collegamento da una console rimasta nel gruppo, per conservarne le impostazioni; se questa console ne sostituisce un'altra, scollega lì quella vecchia.
 
 ### Sul tuo server
 

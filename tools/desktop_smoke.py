@@ -245,7 +245,7 @@ goes on with the console's week), the accounts of the same name matched
 by name and by hand (people.json), the offline buffer changed, a link asked of
 the other Switch, Play timer shows the shared limit, an order for the group
 is accepted and another declined (the link asks first), and the Switch 2 is
-unlinked, each change in the history.
+unlinked, then a link asked of a console that refuses it, each change in the history.
 
 The "agent-update" and "agent-rollback" scenarios start with an old agent
 on the simulated SD card (it speaks another protocol) and a new one carried
@@ -820,7 +820,8 @@ if LINKED:
     put_agent()
     env.setdefault("PLAYGUARD_SIM_AGENT", "running")
     env.setdefault("PLAYGUARD_SIM_MODULES", "agent:running")
-    env.setdefault("PLAYGUARD_SIM_GROUP", "7b21c9d4|Mia's Switch 2|switch2|asks|40|Alice,Mia;3e9a0f52|Living room Switch|oled|seen")
+    env.setdefault("PLAYGUARD_SIM_GROUP", "7b21c9d4|Mia's Switch 2|switch2|asks|40|Alice,Mia;3e9a0f52|Living room Switch|oled|seen;"
+                                           "5d4c3b2a|Leo's Switch Lite|lite|refuses")
     # An order for the group, handed over while PlayGuard runs (the agent under "ask").
     order_file = os.path.join(run_dir, "agent_order.txt")
     if os.path.exists(order_file):
@@ -3088,6 +3089,16 @@ if LINKED:
     wait_until("the Switch 2 unlinked in group.json", lambda: member("7b21c9d4") in ("left", None))
     time.sleep(4)
     shot("10_unlinked")
+    go_to("Leo's Switch Lite")  # one that says no
+    key("Return")
+    time.sleep(1)
+    key("Right")               # Ask for the link (Cancel has the focus)
+    key("Return")
+    wait_log("the refusal", "sim agent: group: refused (5d4c3b2a)")
+    if member("5d4c3b2a") is not None:
+        fail(f"a refused request is still in group.json: {group()}")
+    time.sleep(4)
+    shot("11_refused")         # said on its line, to be asked again if wanted
 
     def checked():
         try:
@@ -3095,8 +3106,8 @@ if LINKED:
         except (OSError, ValueError) as e:
             fail(f"no history written: {e}")
         kinds = [e.get("kind") for e in entries]
-        if kinds.count("group") != 7:
-            fail(f"expected 7 group entries in the history (accepted, two matches, history, buffer, asked, unlinked), got {kinds}")
+        if kinds.count("group") != 8:
+            fail(f"expected 8 group entries in the history (accepted, two matches, history, buffer, asked, unlinked, asked), got {kinds}")
         if any(a["console"] == "7b21c9d4" for p in persons() for a in p["accounts"]):
             fail(f"the accounts of the unlinked console are still in people.json: {persons()}")
         # A request still waits: the rules stay on for the day it is accepted.
@@ -4804,7 +4815,8 @@ if ACTIVITY_IMPORT:
 if FULL_BACKUP:
     # Backups › Full backup: everything saved in one file, read here as any zip; then three files made
     # from it: a damaged one and one of a newer version, both refused, and another console's, restored
-    # (its accounts, what it changes, the parts), the state before kept and nothing secret in any file.
+    # (its accounts, what it changes, the parts; it was linked, so how to link again is said), the state
+    # before kept and nothing secret in any file.
     time.sleep(3)
     def read_pack(path):
         with zipfile.ZipFile(path) as z:
@@ -4863,7 +4875,8 @@ if FULL_BACKUP:
         game.upper(): {"name": "The karts", "original": "Star Kart Racers"}, "050537E2542E2000": {"name": "My files", "original": "sphaira"}}}).encode()
     settings = dict(json.loads(files["settings.json"]), extra_amounts=[10, 20, 30], games_grid=False)
     theirs["settings.json"] = json.dumps(settings).encode()
-    there = dict(manifest, about=dict(manifest["about"], console="another-console"), created="2026-11-02 19:05")
+    there = dict(manifest, about=dict(manifest["about"], console="another-console", linked="1"),
+                 created="2026-11-02 19:05")
     write_pack("playguard_20990103_000000.zip", dict(there, schema=2), theirs)
     with open(os.path.join(full_dir, mine), "rb") as f:
         whole = f.read()
@@ -4915,8 +4928,12 @@ if FULL_BACKUP:
     key("Return")
     wait_until("the state kept before the restore", lambda: packs("before_restore_"), 20)
     wait_until("the restore", lambda: "The karts" in open(names_file, encoding="utf-8").read(), 20)
+    wait_log("how to link again", "how to link again is told")
     time.sleep(2)
-    shot("13_restored")
+    shot("13_restored")        # it was linked, this one is not: how to link again
+    if os.path.exists(os.path.join(nand_dir, "group.json")):
+        fail("a restore wrote a group")
+    key("Return")
     kept, before_files = read_pack(os.path.join(full_dir, packs("before_restore_")[0]))
     if b"File manager" not in before_files["systems/sysmmc/game_names.json"] or b"The karts" in before_files["systems/sysmmc/game_names.json"]:
         fail("the state kept is not the one before the restore")

@@ -566,6 +566,7 @@ Vincule os consoles em que a mesma criança joga, por exemplo um Switch e um Swi
 - **As ordens do Home Assistant para todo o grupo** (tempo extra, margem offline) são executadas na hora quando o console que as recebe executa ordens sem perguntar. Com *Perguntar no console*, o PlayGuard diz o que a ordem muda em todos os consoles vinculados e pede o PIN parental; se recusada, nada muda em lugar nenhum. O tempo extra enviado a um só console vinculado e confirmado nele também é do grupo. A ordem espera o PlayGuard estar aberto naquele console.
 - Um vínculo vale quando os dois consoles o confirmaram. Com três consoles, cada par é vinculado: aceite os pedidos mostrados aqui.
 - Um console em modo de repouso, desligado ou sem rede custa aos outros a sua margem offline até voltar. O PIN nunca é compartilhado.
+- Se o outro console recusar, a linha desse console diz *Recusou o pedido*; Ⓐ pede de novo. Um backup completo nunca restaura o vínculo: se o console do backup estava vinculado e este não, a restauração avisa. Peça então o vínculo por um console que continue no grupo, para manter as configurações dele; se este console substitui outro, desvincule o antigo por lá.
 
 ### No seu próprio servidor
 

@@ -566,6 +566,7 @@ Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een 
 - **Opdrachten van Home Assistant voor de hele groep** (extra tijd, offlinebuffer) worden meteen uitgevoerd als de console die ze ontvangt opdrachten zonder vragen uitvoert. Bij *Vragen op de console* zegt PlayGuard wat de opdracht op alle gekoppelde consoles verandert en vraagt het de pincode van het ouderlijk toezicht; bij weigeren verandert er nergens iets. Extra tijd die naar één gekoppelde console is gestuurd en daar bevestigd, geldt ook voor de groep. De opdracht wacht tot PlayGuard op die console open is.
 - Een koppeling geldt zodra beide consoles ze hebben bevestigd. Met drie consoles wordt elk paar gekoppeld: aanvaard de verzoeken die hier staan.
 - Een console in slaapstand, uitgeschakeld of zonder netwerk kost de andere zijn offlinebuffer tot hij terug is. De pincode wordt nooit gedeeld.
+- Weigert de andere console, dan staat op de regel van die console *Heeft het verzoek geweigerd*; Ⓐ vraagt opnieuw. Een volledige back-up zet de koppeling nooit terug: was de console van de back-up gekoppeld en deze niet, dan meldt het terugzetten dat. Vraag de koppeling dan aan vanaf een console die nog in de groep zit, zodat de instellingen van de groep behouden blijven; vervangt deze console een andere, ontkoppel daar dan de oude.
 
 ### Op je eigen server
 

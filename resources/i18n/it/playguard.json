@@ -1462,7 +1462,8 @@
         "before_err": "Impossibile salvare prima ciò che c'è ora: non è stato ripristinato nulla",
         "restored": "Backup ripristinato.",
         "restored_settings": "Backup ripristinato. Alcune impostazioni valgono dal prossimo avvio di PlayGuard.",
-        "restore_err": "Non è stato ripristinato tutto"
+        "restore_err": "Non è stato ripristinato tutto",
+        "relink": "La console di questo backup era collegata ad altre. Il collegamento non viene ripristinato.\n\nPer collegare di nuovo questa console, apri Connessioni › Console collegate su una console rimasta nel gruppo e chiedi il collegamento da lì: la console che lo chiede impone le proprie impostazioni di tempo, così restano quelle del gruppo.\n\nSe questa console ne sostituisce un'altra, scollega lì quella vecchia."
     },
     "update": {
         "title": "Aggiornamento disponibile"
@@ -2531,7 +2532,8 @@
             "online": "Collegata, online",
             "offline": "Collegata, offline",
             "linked": "Collegata",
-            "settings_waiting": "Collegata, nuove impostazioni in arrivo"
+            "settings_waiting": "Collegata, nuove impostazioni in arrivo",
+            "refused": "Ha rifiutato la richiesta"
         },
         "cap": "Margine offline",
         "reserved": "Parte tenuta per una console mai online",

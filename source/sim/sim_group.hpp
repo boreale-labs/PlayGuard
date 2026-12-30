@@ -11,6 +11,7 @@
 //   asks     it asks this console for a link, into its own group (2 h every day);
 //   accepts  it accepts what this console asks: linked and online once asked;
 //   away     the same, but offline since long: its offline buffer is set aside;
+//   refuses  it refuses what this console asks;
 //   ingroup  a member of the group of the console that `asks`, not linked to
 //            this one yet.
 // e.g. "1a2b3c4d|Lea's Switch 2|switch2|accepts|40;77aa01ff|Living room|oled|seen".

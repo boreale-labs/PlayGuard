@@ -26,6 +26,11 @@
 // settings: the backup's win, what it does not have stays. Files of a newer
 // version are left as they are.
 //
+// The link between consoles (group.json) is never in it and never written by
+// a restore: the others drop a console as soon as its card stops naming them,
+// and old settings could overwrite the group's. The file only says that the
+// console was linked, so that a restore can tell how to link again.
+//
 // Reads and writes the SD card, never the console: host-tested
 // (tests/full_backup). Called off the UI thread, with no write pending.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
@@ -105,6 +110,7 @@ struct Contents
     Console console;              // the one that made it
     std::string controls;         // "" none
     bool settings = false;
+    bool linked = false;          // it was linked to other consoles
 };
 backup_pack::Status open(const std::string& bytes, Contents* out);
 
@@ -125,6 +131,10 @@ struct Accounts
     std::map<std::string, std::string> names, uids;
 };
 Accounts match_accounts(const Contents& from, const Console& here, const std::map<std::string, std::string>& chosen = {});
+
+// The backup's console was linked and this one is not: to be said, with how to
+// link again (Connections › Linked consoles).
+bool needs_relink(const Contents& from, const Console& here);
 
 // The parts a parent picks from.
 namespace part
