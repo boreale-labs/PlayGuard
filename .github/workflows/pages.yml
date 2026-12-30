@@ -35,7 +35,8 @@ concurrency:
 jobs:
   # Each release's simulator, kept with the release (an artifact lasts 30
   # days): the one web.yml built for the release's commit on main, attached
-  # as playguard-simulator.zip to the latest releases that have none yet
+  # as playguard-simulator.zip to the latest releases that have none yet, a
+  # draft waiting to be published included (published, it takes no new file)
   # (from 1.3.0 on: 1.2.0 had no simulator), then published below in
   # simulator/<tag>/, which the simulator offers beside main's.
   release-simulator:
@@ -61,7 +62,10 @@ jobs:
         run: |
           set -euo pipefail
           runs="repos/$REPO/actions/workflows/web.yml/runs"
-          for tag in $(gh release list -R "$REPO" --limit 3 --exclude-drafts --json tagName --jq '.[].tagName'); do
+          # release-please's drafts are pre-releases; another draft is someone's
+          # own, and a locked (immutable) release can be given nothing.
+          for tag in $(gh release list -R "$REPO" --limit 3 --json tagName,isDraft,isPrerelease,isImmutable \
+                         --jq '.[] | select((.isDraft | not) or .isPrerelease) | select(.isImmutable | not) | .tagName'); do
             if gh release view "$tag" -R "$REPO" --json assets --jq '.assets[].name' | grep -qx playguard-simulator.zip; then
               continue
             fi
@@ -97,6 +101,7 @@ jobs:
     permissions:
       actions: write         # the artifacts of web.yml's and build.yml's runs; a web run when the site is behind
       contents: write        # a release published once its site is out (last step)
+      discussions: write     # its discussion, opened then (a draft has none)
       pages: write
       id-token: write
       pull-requests: write   # the link on the pull request
@@ -143,7 +148,10 @@ jobs:
             rm -rf site/simulator/dev/shots
             releases='[]'
             latest=""
-            for tag in $(gh release list -R "$REPO" --limit 20 --exclude-drafts --json tagName --jq '.[].tagName'); do
+            # A release still in draft too: the site is out with it before it
+            # is published.
+            for tag in $(gh release list -R "$REPO" --limit 20 --json tagName,isDraft,isPrerelease \
+                           --jq '.[] | select((.isDraft | not) or .isPrerelease) | .tagName'); do
               gh release download "$tag" -R "$REPO" -p playguard-simulator.zip -D "release-$tag" 2>/dev/null || continue
               mkdir -p "site/simulator/$tag"
               unzip -q "release-$tag/playguard-simulator.zip" -d "site/simulator/$tag"
@@ -227,12 +235,13 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - if: failure() && steps.deploy_3.outcome == 'failure'
         run: echo "::error::The site was not published after 3 attempts, see the errors above. The next publication includes everything again (Actions › pages › Run workflow)."
-      # A release stays a pre-release (release-please.yml) until the build's
-      # release job laid out its page (its title "PlayGuard X.Y.Z", the job's
-      # last change to it, after the assets) and the site just published was
-      # built from its commit or a later one; then it is published as the
-      # latest. Whichever of the two ends last does it: the release job
-      # starts this workflow, the site's web run does too.
+      # A release stays a draft pre-release (release-please.yml) until the
+      # build's release job laid out its page (its title "PlayGuard X.Y.Z", the
+      # job's last change to it, after the assets), its simulator is attached
+      # (the job above) and the site just published was built from its commit
+      # or a later one; then it is published as the latest, with its
+      # discussion, and takes no new file. Whichever ends last does it: the
+      # release job starts this workflow, the site's web run does too.
       # A token of the release GitHub App limited to boreale-labs/boreale
       # (Contents: read and write, the only permission the dispatch needs).
       - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -255,17 +264,25 @@ jobs:
           # rebuilds and shows the release. Without the app, boreale.dev
           # catches up within a day.
           BOREALE_TOKEN: ${{ steps.boreale-token.outputs.token }}
+          CATEGORY: ${{ vars.RELEASE_DISCUSSION_CATEGORY || 'Announcements' }}
         run: |
           set -euo pipefail
           site=$(gh api "repos/$REPO/actions/runs/$MAIN_RUN" --jq .head_sha)
           behind=0
-          gh release list -R "$REPO" --limit 5 --exclude-drafts --json tagName,isPrerelease \
+          gh release list -R "$REPO" --limit 5 --json tagName,isPrerelease \
               --jq '.[] | select(.isPrerelease) | .tagName' > prereleases.txt
           while read -r tag <&3; do
             title=$(gh release view "$tag" -R "$REPO" --json name --jq .name)
             if [[ "$title" != "PlayGuard "* ]]; then echo "$tag: its page is not laid out yet"; continue; fi
             if ! gh release view "$tag" -R "$REPO" --json assets --jq '.assets[].name' | grep -qx playguard.zip; then
               echo "$tag: no playguard.zip yet"; continue
+            fi
+            draft=$(gh release view "$tag" -R "$REPO" --json isDraft --jq .isDraft)
+            # Published, it takes no new file: its simulator has to be there.
+            if [ "$draft" = true ] \
+                && ! gh release view "$tag" -R "$REPO" --json assets --jq '.assets[].name' | grep -qx playguard-simulator.zip; then
+              echo "::warning::$tag stays a draft: no simulator attached yet (the web run of its commit must succeed)"
+              continue
             fi
             sha=$(gh api "repos/$REPO/commits/$tag" --jq .sha)
             status=$(gh api "repos/$REPO/compare/$sha...$site" --jq .status 2>/dev/null || true)
@@ -279,7 +296,15 @@ jobs:
               behind=1
               continue
             fi
-            gh release edit "$tag" -R "$REPO" --prerelease=false --latest
+            publish=(--draft=false --prerelease=false --latest)
+            if [ "$draft" = true ] && [ "$CATEGORY" != none ]; then
+              if ! gh release edit "$tag" -R "$REPO" "${publish[@]}" --discussion-category "$CATEGORY"; then
+                echo "::warning::$tag: no discussion: is there a \"$CATEGORY\" category (RELEASE_DISCUSSION_CATEGORY)?"
+                gh release edit "$tag" -R "$REPO" "${publish[@]}"
+              fi
+            else
+              gh release edit "$tag" -R "$REPO" "${publish[@]}"
+            fi
             echo "$tag: published (assets, page and site out)" >> "$GITHUB_STEP_SUMMARY"
             if [ -n "$BOREALE_TOKEN" ]; then
               GH_TOKEN="$BOREALE_TOKEN" gh api repos/boreale-labs/boreale/dispatches -f event_type=release > /dev/null \
@@ -295,7 +320,7 @@ jobs:
           if [ -n "$latest" ]; then
             [ -d "site/docs/$latest" ] || behind=1
             if gh release view "$latest" -R "$REPO" --json assets --jq '.assets[].name' | grep -qx playguard-simulator.zip \
-                && [ "$(jq -r '.[0].tag // empty' site/simulator/releases.json 2>/dev/null)" != "$latest" ]; then
+                && ! jq -e --arg tag "$latest" 'any(.[]; .tag == $tag)' site/simulator/releases.json > /dev/null 2>&1; then
               behind=1
             fi
           fi
