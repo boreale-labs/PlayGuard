@@ -2522,7 +2522,7 @@
         "empty_offline": "O broker está inacessível no momento: os outros consoles aparecem quando a conexão voltar.",
         "empty_blocked": "Os outros consoles do broker serão listados aqui.",
         "note": "Um vínculo vale quando os dois consoles o confirmaram. Com três consoles, cada par é vinculado: aceite os pedidos mostrados aqui.",
-        "note_time": "Os limites diários, a hora de dormir, o limite semanal e as pausas são iguais em todos os consoles vinculados: altere-os em qualquer um. O tempo extra vale para o grupo. Um console em modo de repouso ou sem rede custa aos outros a margem offline dele. O PIN nunca é compartilhado.",
+        "note_time": "Os limites diários, a hora de dormir (dia a dia), o limite semanal, as pausas, o que acontece quando o tempo acaba e o alarme são iguais em todos os consoles vinculados: altere em qualquer um. O tempo extra é do grupo. Um console em repouso ou sem rede custa aos outros a margem offline dele. O PIN nunca é compartilhado.",
         "state": {
             "request": "Pede um vínculo",
             "waiting": "Aguardando a resposta dele",
@@ -2618,6 +2618,7 @@
         "extra_today": "Inclui {} de tempo extra para o grupo.",
         "settings_waiting": "Configurações alteradas em {}: este console as adota quando você sair do PlayGuard.",
         "this_console_only": "Só neste console: os outros consoles vinculados mantêm o tempo deles.",
+        "own_stopped": "Este console foi parado por hoje: este tempo fica neste console.",
         "history": {
             "section": "Tempo de jogo dos outros consoles",
             "note": "A Atividade mostra o grupo todo. Cada console envia o que nele foi jogado enquanto os dois estão conectados, um dia por vez. Este console guarda uma cópia no cartão SD, apagada ao desvincular.",

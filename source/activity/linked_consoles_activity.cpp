@@ -8,6 +8,7 @@
 
 #include "action/component_flow.hpp"
 #include "action/components_setup.hpp"
+#include "action/pt_flow.hpp"
 #include "action/switch2_agent.hpp"
 #include "activity/sync_activity.hpp"
 #include "app.hpp"
@@ -123,6 +124,7 @@ void LinkedConsolesActivity::again()
 void LinkedConsolesActivity::read()
 {
     this->st = linked_flow::status();
+    pctl_play_timer_query(&this->pt);
     this->people = linked_flow::people(this->st);
     this->linked.clear();
     this->histories.clear();
@@ -417,7 +419,36 @@ Lines LinkedConsolesActivity::settings_lines_()
     };
     conflict.todo = []() { return true; };
     conflict.greyed = greyed;
-    return { cap, reserved, conflict };
+    // The settings of the console itself that the group keeps the same, as this
+    // one holds them; the days' limits, the week and the pauses have their screens.
+    const auto again = [this]() { return std::function<void()>(ui::guarded(this->alive, [this]() { this->refresh(); })); };
+    Line bedtime = settings_lines::value("lk_bedtime", "moon", "playguard/play_timer/section_bedtime"_i18n, [this]() {
+        return pt_flow::bedtime_text(this->pt);
+    }, [this, again](std::function<void()>) {
+        klog::debug("linked", "tap: bedtime");
+        pt_flow::choose_bedtime(this->pt, again());
+    });
+    bedtime.applies = [this, has_group]() { return has_group() && this->pt.valid && this->pt.bedtime_valid; };
+    bedtime.greyed = greyed;
+    bedtime.help = "playguard/help/bedtime";
+    Line time_up = settings_lines::value("lk_time_up", "timer", "playguard/play_timer/time_up_title"_i18n, [this]() {
+        return pt_flow::time_up_text(this->pt);
+    }, [this, again](std::function<void()>) {
+        klog::debug("linked", "tap: when the time is up");
+        pt_flow::choose_time_up(this->pt, again());
+    });
+    time_up.applies = [this, has_group]() { return has_group() && this->pt.valid && pt_configured(this->pt.block); };
+    time_up.greyed = greyed;
+    Line alarm = settings_lines::toggle("lk_alarm", "bell", "playguard/play_timer/alarm"_i18n,
+                                        [this]() { return !(this->pt.alarm_disabled_valid && this->pt.alarm_disabled); },
+                                        [again](bool on) {
+        klog::debug("linked", "tap: the alarm {}", on ? "on" : "off");
+        pt_flow::set_alarm(on, "", again());
+    });
+    alarm.applies = [this, has_group]() { return has_group() && this->pt.alarm_disabled_valid; };
+    alarm.greyed = greyed;
+    alarm.help = "playguard/help/alarm";
+    return { bedtime, time_up, alarm, cap, reserved, conflict };
 }
 
 // "Off" (when `off`), the quick durations, the one set when it is none of them, another one.

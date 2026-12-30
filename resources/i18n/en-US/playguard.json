@@ -2522,7 +2522,7 @@
         "empty_offline": "The broker cannot be reached for now: the other consoles will show once the link is up.",
         "empty_blocked": "The other consoles of the broker will be listed here.",
         "note": "A link holds once both consoles have confirmed it. With three consoles, each pair is linked: accept the requests shown here.",
-        "note_time": "Daily limits, bedtime, the weekly limit and pauses are the same on every linked console: change them on any one. Extra time counts for the group. A console that sleeps or loses the network costs the others its offline buffer. The parental PIN is never shared.",
+        "note_time": "Daily limits, bedtime (day by day), the weekly limit, breaks, what happens when the time is up and the alarm are the same on every linked console: change them on any of them. Extra time goes to the group. A console asleep or off the network costs the others its offline buffer. The PIN is never shared.",
         "state": {
             "request": "Asks for a link",
             "waiting": "Waiting for its answer",
@@ -2618,6 +2618,7 @@
         "extra_today": "Includes {} of extra time for the group.",
         "settings_waiting": "Settings changed on {}: this console takes them when you leave PlayGuard.",
         "this_console_only": "On this console only: the other linked consoles keep their time.",
+        "own_stopped": "This console was stopped for today: this time stays on this console.",
         "history": {
             "section": "Play time of the other consoles",
             "note": "Activity shows the whole group. Each console sends what it played while both are connected, one day at a time. This console keeps a copy on its SD card, removed when unlinked.",

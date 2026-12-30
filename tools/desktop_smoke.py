@@ -2921,10 +2921,10 @@ if LINKED:
     time.sleep(4)
     shot("04e_by_hand")
     go_to("Mia's Switch 2")    # Down from who plays: the history kept of the Switch 2
-    shot("04f_history")
+    shot("04g_history")
     key("Return")
     time.sleep(1)
-    shot("04g_history_pick")   # Recent days, the default, ticked
+    shot("04h_history_pick")   # Recent days, the default, ticked
     for _ in range(5):
         key("Down")            # Everything
     key("Return")
@@ -2937,7 +2937,10 @@ if LINKED:
 
     wait_until("the history choice in group_history.json", lambda: any(c.get("id") == "7b21c9d4" and c.get("mode") == "all" for c in kept()))
     time.sleep(4)
-    shot("04h_history_all")    # everything asked, with the days held
+    shot("04i_history_all")    # everything asked, with the days held
+    go_to("When the time is up")
+    time.sleep(1)
+    shot("04f_group_settings") # bedtime, time up and alarm, shared with the group
     go_to("Offline buffer")
     key("Return")
     time.sleep(1)
