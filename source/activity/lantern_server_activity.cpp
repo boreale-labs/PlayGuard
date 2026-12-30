@@ -32,8 +32,12 @@ bool signed_out()
     return mine && (mine->uid.empty() || lantern_server_flow::seen().answer == Answer::SIGNED_OUT);
 }
 
-bool has_messages() { return connected() && !signed_out() && message_links::shown(); }
-bool has_backups() { return connected() && server_backup_flow::shown(); }
+bool away() { return connected() && !signed_out() && lantern_server_flow::seen().answer == Answer::AWAY; }
+bool held() { return connected() && !signed_out() && lantern_server_flow::seen().held && !away(); }
+bool terms_due() { return held() || away(); }
+
+bool has_messages() { return connected() && !signed_out() && !terms_due() && message_links::shown(); }
+bool has_backups() { return connected() && !terms_due() && server_backup_flow::shown(); }
 bool has_sharing() { return connected() && !signed_out() && lantern_server_flow::seen().sharing != sharing::Offer::NONE; }
 
 std::string server_name()
@@ -52,6 +56,9 @@ std::string note()
     if (signed_out()) return "playguard/server/note_signed_out"_i18n;
     // Under way or planned: said over what the server offers, which stays.
     if (const std::string said = lantern_server_flow::maintenance_note(); !said.empty()) return said;
+    // Not a breakdown: what it requires, and what this app does without it.
+    if (const auto mine = lantern_server_flow::current(); mine && terms_due())
+        return kit_text::str(away() ? "terms/away" : "terms/line_held", lantern_server_flow::name_of(*mine));
     const Answer answer = lantern_server_flow::seen().answer;
     if (answer == Answer::SILENT) return "playguard/server/note_silent"_i18n;
     if (has_messages() || has_backups() || has_sharing()) return "";
@@ -61,8 +68,11 @@ std::string note()
 
 std::string LanternServerActivity::summary(bool& todo)
 {
-    todo = signed_out() || notices::count_of({ "server_backup" }) > 0;
-    return in_maintenance() ? kit_text::str("maintenance/now") : server_name();
+    todo = signed_out() || held() || notices::count_of({ "server_backup" }) > 0;
+    if (in_maintenance()) return kit_text::str("maintenance/now");
+    if (held()) return "playguard/server/held"_i18n;
+    if (away()) return "playguard/server/away"_i18n;
+    return server_name();
 }
 
 Lines LanternServerActivity::server_lines()
@@ -85,6 +95,13 @@ Lines LanternServerActivity::server_lines()
         lantern_server_flow::try_again(this->changed());
     });
     again.applies    = in_maintenance;
+    Line terms       = settings_lines::opens("sv_terms", "shield", kit_text::str("terms/see"), {}, [this]() {
+        klog::info("server", "Lantern server: what it requires asked");
+        // Nothing owed any more (the server dropped it): the setting brings it back.
+        if (lantern_server_flow::seen().owes) server_sharing_flow::terms(this->changed());
+        else server_sharing_flow::open();
+    });
+    terms.applies    = terms_due;
     Line messages    = settings_lines::opens("sv_messages", "bell", "kit/messages/title"_i18n, message_links::detail, [this]() {
         klog::info("server", "Lantern server: messages asked");
         message_links::open(this->changed());
@@ -107,7 +124,7 @@ Lines LanternServerActivity::server_lines()
     });
     shared.applies   = has_sharing;
     shared.help      = "playguard/help/server_sharing";
-    return { connect, server, again, messages, backups, shared };
+    return { connect, server, again, terms, messages, backups, shared };
 }
 
 void LanternServerActivity::onContentAvailable()
@@ -149,8 +166,11 @@ void LanternServerActivity::refresh()
     ui::set_visible(text.getView(), !says.empty());
     text->setText(says);
     this->rows->refresh();
-    this->rows->cell("sv_server")->detail->setThemeColor("textColor", out ? "cadran/amber" : "cadran/text2");
+    this->rows->cell("sv_server")->detail->setThemeColor("textColor", out || held() ? "cadran/amber" : "cadran/text2");
     this->rows->cell("sv_backups")->detail->setThemeColor("textColor", notices::count_of({ "server_backup" }) > 0 ? "cadran/amber" : "cadran/text2");
     lantern_server_flow::look(this->changed());
     message_links::look(this->changed());
+    // Found holding: what it requires, once a run, over this screen only.
+    if (held() && lantern_server_flow::seen().owes && ui::on_top(this))
+        server_sharing_flow::terms_once(lantern_server_flow::current()->uid, this->changed());
 }

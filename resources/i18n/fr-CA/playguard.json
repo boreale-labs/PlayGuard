@@ -2249,6 +2249,8 @@
         "forget": "Déconnecter ce serveur",
         "forget_ask": "Déconnecter {} ?\n\nPlus rien ne lui est envoyé. L'accès de cette console y est retiré, et ce qu'elle partageait est effacé ; des totaux sans nom peuvent rester. Les sauvegardes qu'il a déjà y restent : pour les effacer, ouvrez d'abord Sauvegardes chiffrées.",
         "save_failed": "Le serveur n'a pas pu être enregistré",
+        "held": "Attend votre accord",
+        "away": "Plus utilisé par PlayGuard",
         "what": "historique de jeu, limites et réglages"
     },
     "help": {

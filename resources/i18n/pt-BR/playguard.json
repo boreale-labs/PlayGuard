@@ -2249,6 +2249,8 @@
         "forget": "Desconectar este servidor",
         "forget_ask": "Desconectar {}?\n\nNada mais é enviado para ele. O acesso deste console é retirado lá, e o que ele compartilhava é apagado; totais sem nomes podem ficar. Os backups que ele já tem ficam lá: para apagá-los, abra antes Backups criptografados.",
         "save_failed": "Não foi possível salvar o servidor",
+        "held": "Aguardando seu consentimento",
+        "away": "O PlayGuard não usa mais",
         "what": "histórico de jogo, limites e configurações"
     },
     "help": {

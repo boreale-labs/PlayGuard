@@ -264,7 +264,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|switch2|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|switch2|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -342,6 +342,7 @@ FULL_BACKUP = SCENARIO == "full_backup"
 SERVER_BACKUP = SCENARIO == "server_backup"
 SERVER_MESSAGES = SCENARIO == "server_messages"
 SERVER_SHARING = SCENARIO == "server_sharing"
+SERVER_TERMS = SCENARIO == "server_terms"
 SERVER_MAINTENANCE = SCENARIO == "server_maintenance"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
@@ -1095,6 +1096,16 @@ if SERVER_MESSAGES:
 if SERVER_SHARING:
     # A Lantern server that asks what the console may share; nothing of an earlier run.
     env["PLAYGUARD_SIM_LANTERN"] = "messages-sharing"
+    data_dir = os.path.join(run_dir, "playguard_data")
+    shelf_dir = os.path.join(data_dir, "sim_lantern")
+    shutil.rmtree(shelf_dir, ignore_errors=True)
+    for path in [config_file, os.path.join(data_dir, "sd", "config", "boreale", "console_ids.json"), os.path.join(nand_dir, "play_journal.json")] + [
+            lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
+        if os.path.exists(path):
+            os.remove(path)
+if SERVER_TERMS:
+    # A Lantern server whose owner requires some of what the console may share; nothing of an earlier run.
+    env["PLAYGUARD_SIM_LANTERN"] = "messages-sharing-requires"
     data_dir = os.path.join(run_dir, "playguard_data")
     shelf_dir = os.path.join(data_dir, "sim_lantern")
     shutil.rmtree(shelf_dir, ignore_errors=True)
@@ -5104,6 +5115,119 @@ if SERVER_MESSAGES:
             fail("a message came over the child screen")
         start("28_no_messages", {"start_tab": "connections"}, mode="open", then=after("29_no_row", "Right", "Down", "Return"))
     finish(next_starts)
+if SERVER_TERMS:
+    # A server that requires choices: shown before the code, refused (nothing sent, no code), then agreed to
+    # (the code waiting, then entered, with the time left); then a requirement this console no longer meets:
+    # the server holds it, PlayGuard says so, refused (not called any more), and agreed to again.
+    time.sleep(3)
+    def pairing(state):
+        """How the sim's pairing goes: None approves it."""
+        os.makedirs(shelf_dir, exist_ok=True)
+        path = os.path.join(shelf_dir, "pairing")
+        if state is None:
+            os.remove(path)
+        else:
+            with open(path, "w") as f:
+                f.write(state)
+    def wait_log(text, seconds=30):
+        end = time.time() + seconds
+        while text not in journal_text():
+            if time.time() > end:
+                fail(f"never logged: {text}")
+            time.sleep(0.25)
+        time.sleep(2)
+    def connect():
+        key("Return")          # Connect a server
+        key("Return")          # Find on this network
+        time.sleep(1.5)
+        key("Return")
+        time.sleep(4)
+    pairing("waiting")
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    go_to("Lantern server")
+    key("Return")
+    pause(KEY_BEFORE)
+    connect()
+    shot("01_agreement_first")
+    key("Return")              # See what it asks for
+    time.sleep(2)
+    shot("01b_before_the_code")
+    key("Right")
+    key("Down")                # Refuse
+    shot("01c_refuse")
+    key("Return")
+    time.sleep(2)
+    shot("02_refused")
+    if os.path.exists(os.path.join(shelf_dir, "signed_in")):
+        fail("signed in although what is required was refused")
+    key("Return")
+    time.sleep(2)
+    connect()
+    key("Return")
+    time.sleep(2)
+    key("Right")               # Agree and connect
+    key("Return")
+    time.sleep(3)
+    shot("03_code_waiting")
+    pairing("seen")
+    time.sleep(4)
+    shot("04_code_entered")
+    pairing(None)
+    time.sleep(8)
+    shot("05_connected")
+    key("Return")              # the line "one more thing" asks
+    key("Right")
+    key("Return")              # Accept
+    time.sleep(3)
+
+    def next_start():
+        """The same server, this console's agreement gone, as for a requirement added since it connected."""
+        global proc
+        os.remove(lantern_file(data_dir, "sharing.json"))
+        os.remove(exit_status_file)
+        proc = subprocess.Popen(wrapper + RECORD + cmd[len(wrapper):], cwd=run_dir, env=env, stdout=log,
+                                stderr=subprocess.STDOUT, start_new_session=True)
+        time.sleep(6)
+        shot("06_asked_at_start")
+        key("Escape")
+        time.sleep(1)
+        key("Down", steps("dashboard", "connections"))
+        key("Right")
+        shot("07_connections_held")
+        go_to("Lantern server")
+        key("Return")
+        time.sleep(3)
+        shot("08_shown_once")
+        key("Escape")
+        time.sleep(2)
+        shot("09_held")
+        go_to("See what it asks for", most=8)
+        key("Return")
+        time.sleep(2)
+        key("Right")
+        key("Down")
+        key("Return")          # Refuse
+        time.sleep(2)
+        shot("10_refused")
+        key("Return")
+        time.sleep(3)
+        shot("11_away")
+        if not any(e.get("away") for e in json.load(open(lantern_file(data_dir, "sharing.json"), encoding="utf-8"))["servers"].values()):
+            fail("refused, and the server is still called")
+        go_to("See what it asks for", most=8)
+        key("Return")
+        time.sleep(2)
+        key("Right")
+        key("Return")          # Agree
+        time.sleep(4)
+        shot("12_back")
+        if any(e.get("away") for e in json.load(open(lantern_file(data_dir, "sharing.json"), encoding="utf-8"))["servers"].values()):
+            fail("agreed again, and the server is still not called")
+        os.killpg(proc.pid, signal.SIGTERM)
+        check_exit()
+
+    finish(next_start)
 if SERVER_SHARING:
     # What a server asks of the console: asked once after the sign-in, nothing sent before; all of it accepted,
     # what then leaves; the setting, one thing stopped, then everything; and the server disconnected, there too.

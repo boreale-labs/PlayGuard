@@ -15,6 +15,7 @@
 #include "activity/lantern_server_activity.hpp"
 #include "lantern_kit/backup_choice.hpp"
 #include "lantern_kit/platform.hpp"
+#include "lantern_kit/session.hpp"
 #include "ui/play_ui.hpp"
 #include "util/keep_awake.hpp"
 #include "util/klog.hpp"
@@ -69,6 +70,11 @@ void start()
     const std::optional<lantern_kit::Server> server = lantern_server_flow::current();
     if (!server || lantern_kit::load_choice().server.empty()) {
         klog::verbose("backup", "of the day: no server agreed to");
+        return;
+    }
+    // Not a failed backup: this app calls that server no more.
+    if (lantern_kit::stays_away(server->uid)) {
+        klog::info("backup", "of the day: the server is not called, what it requires was refused");
         return;
     }
     app_backup_flow::start_daily(*server, app_of(nullptr),

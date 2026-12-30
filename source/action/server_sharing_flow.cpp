@@ -7,6 +7,7 @@
 #include <format>
 #include <mutex>
 #include <optional>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -23,11 +24,14 @@
 #include "core/sys_platform.h"
 #include "core/sysinfo.h"
 #include "core/sysmodule_nx.h"
+#include "lantern_kit/platform.hpp"
+#include "lantern_kit/session.hpp"
 #include "lantern_kit/sharing.hpp"
 #include "ui/play_ui.hpp"
 #include "util/activity_archive.hpp"
 #include "util/console_telemetry.hpp"
 #include "util/date.hpp"
+#include "kit_text.hpp"
 #include "util/klog.hpp"
 #include "util/modules.hpp"
 #include "util/paths.hpp"
@@ -47,6 +51,7 @@ constexpr auto READ_WITHIN = std::chrono::hours(12);
 bool                             s_started = false;
 bool                             s_sending = false;
 std::optional<Clock::time_point> s_tried;
+std::set<std::string>            s_terms_shown;   // by uid, this run (UI thread)
 
 // What the document is filled from, noted on the UI thread for the thread that
 // sends it.
@@ -138,6 +143,11 @@ std::optional<Server> signed_in()
 }
 }   // namespace
 
+void install()
+{
+    sharing_flow::set_app(app_of());
+}
+
 void start(aurore::Activity* main)
 {
     s_started = true;
@@ -179,9 +189,52 @@ void open()
     if (const auto server = signed_in()) sharing_flow::open(*server, app_of());
 }
 
-sharing::Offer offer(const Server& server)
+Standing standing(const Server& server)
 {
-    return sharing_flow::offer(server, app_of());
+    Standing out;
+    if (server.uid.empty()) return out;
+    const sharing_flow::App app = app_of();
+    // The date only dates download speeds, which PlayGuard does not read.
+    const auto today = []() { return std::chrono::year_month_day(std::chrono::floor<std::chrono::days>(std::chrono::system_clock::now())); };
+    const sharing::State state = lantern_kit::Sharing(server, app.homebrew, app.reads, lantern_kit::make_world, today).load();
+    out.offer = state.on.empty() ? state.offer : sharing::Offer::ASKS;   // something on: a setting to stop it
+    out.held  = state.held;
+    out.owes  = !sharing::owed(state).empty();
+    out.away  = lantern_kit::stays_away(server.uid);
+    klog::debug("sharing", "standing: held {}, owes {}, away {}", out.held, out.owes, out.away);
+    // Told once by the read that sees it: said here too, not lost.
+    if (state.stopped_elsewhere && !ui::quitting())
+        aurore::sync([name = lantern_server_flow::name_of(server)]() {
+            ui::notice("shield", ui::Check::Warn, kit_text::str("terms/stopped_elsewhere"), kit_text::str("terms/stopped_elsewhere_text", name));
+        });
+    return out;
+}
+
+void terms(std::function<void()> done)
+{
+    if (ui::refuse_read_only()) return;
+    const auto server = signed_in();
+    if (!server) return;
+    klog::info("sharing", "what the server requires asked for");
+    s_terms_shown.insert(server->uid);
+    sharing_flow::held(*server, app_of(), [server = *server, done = std::move(done)]() {
+        // Agreed: the document that holds what is required opens the server again.
+        ui::in_background("Sharing", [server, done, app = app_of()]() {
+            const SharingSent how = sharing_flow::send_if_due(server, app);
+            klog::verbose("sharing", "after the question: {}", lantern_kit::name(how));
+            if (ui::quitting()) return;
+            aurore::sync([done]() {
+                if (done) done();
+            });
+        });
+    });
+}
+
+void terms_once(const std::string& uid, std::function<void()> done)
+{
+    if (uid.empty() || s_terms_shown.contains(uid) || app::read_only()) return;
+    klog::info("sharing", "the server holds this app: what it requires is shown, once for this run");
+    terms(std::move(done));
 }
 
 }   // namespace server_sharing_flow
