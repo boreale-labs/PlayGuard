@@ -52,6 +52,11 @@ int main()
     CHECK(read(folder + "/boreale-link.nso") == "first");
     CHECK(hen_plugin::install("sd", name, second, &error));
     CHECK(read(folder + "/boreale-link.nso") == "second");
+    CHECK(!paths::file_exists(folder + "/" + hen_plugin::LICENSES));
+    // The notices of its cards go with a copy that carries them.
+    CHECK(paths::atomic_write(std::string("carried/") + hen_plugin::LICENSES, "MIT, made up"));
+    CHECK(hen_plugin::install("sd", name, second, &error));
+    CHECK(read(folder + "/" + hen_plugin::LICENSES) == "MIT, made up");
 
     CHECK(hen_plugin::remove("sd", name, &error));
     CHECK(!hen_plugin::state("sd", name).installed);

@@ -2178,6 +2178,12 @@
         "done": "Les fichiers sigpatches sont mis de côté. Redémarrez la console, puis relancez le forwarder."
     },
     "agent2": {
+        "cards": "Cartes à l'écran",
+        "card_title": "Temps de jeu",
+        "card_warning": "Plus que {} min aujourd'hui",
+        "card_added": "{} min de plus aujourd'hui",
+        "card_limit": "Le temps de jeu du jour est écoulé",
+        "card_bedtime": "C'est l'heure du coucher",
         "unknown_fork": "{} · fork inconnu",
         "state": "État",
         "not_installed": "Pas installé",
@@ -2272,6 +2278,10 @@
         "age": {
             "what": "Un logiciel classé au-dessus de cet âge demande le code PIN avant de démarrer.",
             "practice": "L'âge est celui donné à chaque jeu par l'organisme choisi dans « Organisme de classification ». Avec un niveau prédéfini, le changer fait passer le niveau à « Personnalisé »."
+        },
+        "agent_cards": {
+            "what": "L'agent affiche une courte carte par-dessus le jeu quand il reste 10 minutes de jeu aujourd'hui, quand du temps est ajouté pour la journée, et quand la limite ou le coucher est atteint alors que l'alarme de la console est coupée. Désactivé par défaut.",
+            "practice": "Pas encore essayé sur console. Pendant qu'une carte est à l'écran, d'autres affichages du système, comme le volume ou le clavier, peuvent être masqués. L'agent doit être lancé."
         },
         "agent_checks": {
             "what": "L'agent fait ces vérifications lui-même, même quand PlayGuard est fermé, et relit ce fichier quand il change. Les deux sont actives par défaut. L'horloge est seulement comparée, jamais réglée."

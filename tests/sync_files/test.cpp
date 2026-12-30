@@ -16,6 +16,7 @@
 #include <unistd.h>
 
 #include "bl_console_id.h"
+#include "sync/sync_cards.h"
 #include "util/config.hpp"
 #include "util/paths.hpp"
 #include "util/sync_files.hpp"
@@ -493,6 +494,48 @@ static void test_unreadable()
     }
 }
 
+// The Switch 2's cards: notify off unless turned on, their words as the agent's
+// reader takes them, keys it does not know kept, a newer file left as it is.
+static void test_cards()
+{
+    const std::string agent = sync_files::agent_file();
+    std::remove(agent.c_str());
+    sync_files::AgentSettings a = sync_files::load_agent();
+    CHECK(!a.notify);
+    a.notify = true;
+    CHECK(sync_files::save_agent(a) && sync_files::load_agent().notify);
+    std::remove(agent.c_str());
+
+    const std::string file = sync_files::cards_file();
+    std::remove(file.c_str());
+    const sync_files::CardWords words { "Temps de jeu", "Plus que {} min", "Temps de jeu", "{} min de plus",
+                                        "Temps de jeu", "Temps écoulé", "Au lit" };
+    CHECK(sync_files::save_cards_words(words));
+    std::string text;
+    CHECK(paths::read_file(file, text) && text.rfind("schema=1\n", 0) == 0);
+    SyncCardTexts read;
+    sync_cards_texts(&read, text.data(), text.size());
+    char title[SYNC_CARDS_TITLE_MAX], said[SYNC_CARDS_TEXT_MAX];
+    const SyncCard warning { SyncCard_Warning, 10 };
+    sync_cards_words(&read, &warning, title, said);
+    CHECK(std::string(title) == "Temps de jeu" && std::string(said) == "Plus que 10 min");
+    const SyncCard bedtime { SyncCard_Bedtime, -1 };
+    sync_cards_words(&read, &bedtime, title, said);
+    CHECK(std::string(said) == "Au lit");
+
+    CHECK(paths::atomic_write(file, text + "future_key=7\n"));
+    CHECK(sync_files::save_cards_words(words));
+    CHECK(paths::read_file(file, text) && text.find("future_key=7\n") != std::string::npos);
+    CHECK(text.find("warning=") == text.rfind("warning="));
+
+    const std::string newer = "schema=2\nwarning=later\n";
+    CHECK(paths::atomic_write(file, newer));
+    std::string err;
+    CHECK(!sync_files::save_cards_words(words, &err) && !err.empty());
+    CHECK(paths::read_file(file, text) && text == newer);
+    std::remove(file.c_str());
+}
+
 // agent.conf, the agent's own settings: both checks on without a file, a save
 // keeps what it does not know, a newer version's file is read but never written.
 static void test_agent()
@@ -666,6 +709,7 @@ int main()
     test_link();
     test_unreadable();
     test_agent();
+    test_cards();
     test_records();
     test_nro_state();
     test_failure_said();

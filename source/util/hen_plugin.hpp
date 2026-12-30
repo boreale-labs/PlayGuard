@@ -14,6 +14,8 @@ namespace hen_plugin
 
 // The folder's name, which kaiHEN lists it under.
 inline constexpr const char* AGENT = "boreale-link";
+// The notices of what the plugin's cards on the screen are made of, when the copy has them.
+inline constexpr const char* LICENSES = "sw2-notify-lib-LICENSES.md";
 
 std::string dir(const std::string& sd_root, const std::string& name);
 

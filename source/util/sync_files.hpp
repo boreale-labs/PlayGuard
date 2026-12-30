@@ -70,10 +70,23 @@ struct AgentSettings
     bool check_versions = true;
     bool check_clock = true;
     std::string ntp_server;   // never empty: the default pool when none is set
+    bool notify = false;      // cards on the screen (Switch 2 only), off unless turned on
 };
 AgentSettings load_agent();
 bool agent_written_by_newer();
 bool save_agent(const AgentSettings& s, std::string* error = nullptr);
+
+// What the agent's cards on the screen say (Switch 2): config/boreale/agent-cards.txt,
+// in the console's language, read by boreale-link's sync_cards. `{}` in
+// `warning` and `added` stands for the minutes.
+struct CardWords
+{
+    std::string warning_title, warning, added_title, added, blocked_title, limit, bedtime;
+};
+std::string cards_file();
+// Written only when it differs; keys it does not know are kept. False, with
+// `error`, when it could not be written or a newer version wrote the file.
+bool save_cards_words(const CardWords& words, std::string* error = nullptr);
 
 // The agent's journal (agent.conf's log_level, log_max_kb, log_keep_files;
 // Preferences › Logs): written only when it differs from what the file says
