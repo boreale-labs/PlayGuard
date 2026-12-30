@@ -316,5 +316,5 @@ int main()
     test_ledger();
     test_order();
     test_take_days();
-    CHECK_DONE("week_budget_logic");
+    return CHECK_DONE("week_budget_logic");
 }

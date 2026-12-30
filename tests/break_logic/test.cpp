@@ -254,5 +254,5 @@ int main()
         CHECK(rules_with(R"({"schema":2,"nominal":[1,1,1,1,1,1,1]})", cfg(30, 5), week, true).status == Write::Status::Newer);
     }
 
-    CHECK_DONE("break_logic");
+    return CHECK_DONE("break_logic");
 }

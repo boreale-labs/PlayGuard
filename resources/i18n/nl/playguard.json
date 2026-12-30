@@ -2447,6 +2447,9 @@
         },
         "linked_reserved": {
             "what": "Een deel van de gedeelde tijd voor een console die nooit online is en dus niet gekoppeld kan worden: ze houdt haar eigen vaste limiet, en dat deel gaat van de gedeelde tijd van de andere af."
+        },
+        "linked_people": {
+            "what": "PlayGuard stelt de accounts voor die op meerdere consoles dezelfde naam hebben, zonder op accenten en hoofdletters te letten. Niets wordt gekoppeld zonder je bevestiging. De andere koppel je met de hand, regel voor regel."
         }
     },
     "sections": {
@@ -2556,6 +2559,35 @@
             "other_group": "Deze console is in een andere groep gekoppeld. Ontkoppel ze daar eerst.",
             "no_week": "De timerlimieten van deze console kunnen niet worden gelezen.",
             "no_id": "Deze console heeft nog geen kenmerk op de broker. Zet eerst haar verbinding aan (Verbindingen › Home Assistant)."
+        },
+        "people": {
+            "section": "Wie speelt",
+            "here": "Deze console",
+            "unmatched": "Niet gekoppeld",
+            "apart": "Apart",
+            "unnamed": "Account zonder naam",
+            "propose": "Accounts op naam koppelen",
+            "matches_one": "1 koppeling te bevestigen",
+            "matches": "{} koppelingen te bevestigen",
+            "propose_ask": "Deze accounts als dezelfde persoon tellen?",
+            "propose_line": "{}: {}",
+            "propose_yes": "Koppelen",
+            "separate_ask": "De accounts van {} scheiden? Elk account telt dan apart.",
+            "separate": "Scheiden",
+            "same_as": "Dezelfde persoon als {}",
+            "keep_apart": "Apart houden",
+            "nothing": "Geen account van een andere console om aan {} te koppelen.",
+            "pick_about": "Wie speelt met dit account?",
+            "about": "Koppel de accounts van één persoon op meerdere consoles, zodat de speeltijd samen telt. Een hernoemd account blijft gekoppeld.",
+            "waiting": "De accounts van {} zijn nog niet binnen.",
+            "newer": "Wie speelt is geschreven door een nieuwere PlayGuard: het blijft zoals het is.",
+            "not_possible": "Die koppeling is niet mogelijk.",
+            "done": {
+                "matched": "Accounts gekoppeld",
+                "separated": "Accounts van {} gescheiden",
+                "joined": "{} gekoppeld aan {}",
+                "apart": "{} apart gehouden"
+            }
         },
         "settings_on": "Dezelfde instellingen op {} consoles",
         "applies_to_all": "Gekoppelde consoles: dit geldt voor allemaal",

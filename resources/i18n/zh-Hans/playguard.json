@@ -2447,6 +2447,9 @@
         },
         "linked_reserved": {
             "what": "为一台从不联网、因而无法关联的主机保留的一部分共用时间：它保持自己的固定限制，这部分时间会从其他主机的共用时间中扣除。"
+        },
+        "linked_people": {
+            "what": "PlayGuard 会提出在多台主机上同名的用户（忽略大小写和重音符号）。未经你确认不会做任何对应。其余用户请逐行手动对应。"
         }
     },
     "sections": {
@@ -2556,6 +2559,35 @@
             "other_group": "这台主机已在另一个小组中关联。请先在那里解除关联。",
             "no_week": "无法读取这台主机的计时器限制。",
             "no_id": "这台主机在broker 上还没有标识。请先开启它的连接（连接 › Home Assistant）。"
+        },
+        "people": {
+            "section": "谁在玩",
+            "here": "本机",
+            "unmatched": "未对应",
+            "apart": "单独",
+            "unnamed": "未命名的用户",
+            "propose": "按名称对应用户",
+            "matches_one": "1 项对应待确认",
+            "matches": "{} 项对应待确认",
+            "propose_ask": "将这些用户算作同一个人？",
+            "propose_line": "{}：{}",
+            "propose_yes": "对应",
+            "separate_ask": "分开 {} 的用户？之后每个用户单独计算。",
+            "separate": "分开",
+            "same_as": "与 {} 是同一个人",
+            "keep_apart": "保持单独",
+            "nothing": "没有可与 {} 对应的其他主机用户。",
+            "pick_about": "谁在使用这个用户？",
+            "about": "将同一个人在多台主机上的用户对应起来，以便合并计算游戏时间。用户改名后仍保持对应。",
+            "waiting": "尚未收到 {} 的用户。",
+            "newer": "“谁在玩”由更新版本的 PlayGuard 写入，保持原样。",
+            "not_possible": "无法这样对应。",
+            "done": {
+                "matched": "已对应用户",
+                "separated": "已分开 {} 的用户",
+                "joined": "已将 {} 与 {} 对应",
+                "apart": "{} 保持单独"
+            }
         },
         "settings_on": "{}台主机使用相同设置",
         "applies_to_all": "已关联的主机：对所有主机生效",

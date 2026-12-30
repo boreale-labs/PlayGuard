@@ -14,10 +14,12 @@
 
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <string>
 #include <vector>
 
 #include "action/linked_logic.hpp"
+#include "action/people_logic.hpp"
 
 namespace linked_flow
 {
@@ -77,5 +79,23 @@ void set_reserved(uint16_t minutes, std::function<void()> done);
 // Two consoles changed the settings at once (the common time says
 // `conflict`): this console's are saved again, as a newer revision all take.
 void save_again(std::function<void()> done);
+
+// Who plays on the group's consoles (boreale-link's people.json).
+struct People
+{
+    bool shown = false;      // at least one console is linked
+    bool newer = false;      // people.json is a newer version's: shown, never changed
+    std::string self;
+    std::map<std::string, std::string> consoles;   // the linked ones' names, by id
+    std::vector<std::string> waiting;              // linked consoles whose accounts are not received yet
+    people_logic::View view;
+    std::vector<people_logic::Proposal> proposals;
+};
+People people(const Status& st);
+
+// A change of who plays, like the group's: `change` edits the table read again
+// (false: nothing to do); `said` goes to the history and the toast.
+void change_people(const std::function<bool(SyncPeople&, const people_logic::NewId&)>& change, const std::string& said,
+                   std::function<void()> done);
 
 }   // namespace linked_flow

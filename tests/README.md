@@ -39,6 +39,8 @@ The suites check with `CHECK(expr)` from [`check.h`](../library/boreale-kit/test
 the expression is always evaluated (also under `-DNDEBUG`), a failure prints
 file:line and the expression and the suite goes on, and `main()` ends with
 `return CHECK_DONE("... passed");`, non-zero when any check failed.
+`tools/check_sources.py` refuses a `CHECK_DONE` that is not returned: such a
+suite would pass whatever its checks say.
 `if (!CHECK(p)) return;` stops a test whose next line needs `p`; `REQUIRE(expr)`
 stops the program (a mock handed a bad pointer, a setup step everything needs).
 

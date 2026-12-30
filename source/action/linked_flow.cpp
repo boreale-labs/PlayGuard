@@ -5,6 +5,8 @@
 
 #include <algorithm>
 #include <chrono>
+#include <format>
+#include <map>
 #include <optional>
 #include <utility>
 
@@ -16,10 +18,12 @@
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "core/platform.h"
+#include "core/playstats.h"
 #include "ui/play_ui.hpp"
 #include "util/agent_client.hpp"
 #include "util/group_store.hpp"
 #include "util/klog.hpp"
+#include "util/people_store.hpp"
 #include "util/rules_store.hpp"
 #include "util/settings_lines.hpp"
 #include "util/sync_files.hpp"
@@ -139,6 +143,8 @@ bool commit(group_store::Loaded& l, const std::string& said)
         return false;
     }
     if (!holds) rules_release();
+    // Nothing is kept of a console unlinked here; who plays goes with the group.
+    people_store::prune(holds ? l.group : SyncGroup{});
     s_recent.reset();
     history_flow::record_event("group", "", said);
     ui::notify(said);
@@ -378,6 +384,93 @@ void set_reserved(uint16_t minutes, std::function<void()> done)
 {
     setting("reserved part", [minutes](SyncGroup& g) { return sync_group_set_reserved(&g, minutes); },
             aurore::getStr("playguard/linked/done/reserved", minutes_text(minutes)), done);
+}
+
+People people(const Status& st)
+{
+    People p;
+    if (!st.group.valid || !st.group.id[0] || st.newer || st.self.empty()) return p;
+    std::vector<std::string> consoles = { st.self };
+    for (const Console& c : st.consoles)
+        if (c.status == linked_logic::Status::Linked) consoles.push_back(c.id);
+    if (consoles.size() < 2) return p;
+    p.shown = true;
+    p.self = st.self;
+
+    PlayAccount buf[PLAYSTATS_MAX_ACCOUNTS];
+    Result      rc = 0;
+    const size_t n = playstats_accounts(buf, PLAYSTATS_MAX_ACCOUNTS, &rc);
+    if (R_FAILED(rc)) klog::warn("people", "this console's accounts not read (0x{:08X})", (unsigned)rc);
+    std::vector<people_logic::Account> accounts;
+    for (size_t i = 0; i < n; i++)
+        accounts.push_back({ st.self, std::format("{:016x}{:016x}", buf[i].uid[0], buf[i].uid[1]), buf[i].nickname });
+    for (const Console& c : st.consoles) {
+        if (c.status != linked_logic::Status::Linked) continue;
+        const std::vector<people_logic::Account> theirs = people_logic::parse_names(c.id, people_store::names_text(c.id));
+        if (theirs.empty()) p.waiting.push_back(name_of(c));
+        accounts.insert(accounts.end(), theirs.begin(), theirs.end());
+        p.consoles[c.id] = name_of(c);
+    }
+    const people_store::Loaded l = people_store::load();
+    p.newer = l.people.newer;
+    // A table left from another group is not this group's.
+    SyncPeople table = l.people;
+    if (std::string_view(table.group) != st.group.id) sync_people_clear(&table);
+    p.view = people_logic::view(table, accounts, consoles);
+    p.proposals = people_logic::proposals(p.view);
+    klog::debug("people", "{} account(s) of {} console(s): {} person(s), {} apart, {} not matched, {} proposal(s), {} console(s) without accounts",
+                accounts.size(), consoles.size(), p.view.persons.size(), p.view.apart.size(), p.view.unmatched.size(), p.proposals.size(),
+                p.waiting.size());
+    return p;
+}
+
+void change_people(const std::function<bool(SyncPeople&, const people_logic::NewId&)>& change, const std::string& said,
+                   std::function<void()> done)
+{
+    if (!allowed("who plays")) return finish(done);
+    const Status st = status();
+    group_store::Loaded g = group_store::load();
+    if (g.group.newer || !g.group.valid || !g.group.id[0] || st.self.empty()) {
+        klog::warn("people", "no group to match accounts in");
+        ui::info(g.group.newer ? "playguard/linked/err/newer"_i18n : "playguard/linked/err/no_group"_i18n);
+        return finish(done);
+    }
+    people_store::Loaded l = people_store::load();   // read again: the agent may have taken a newer one
+    if (l.people.newer) {
+        ui::info("playguard/linked/people/newer"_i18n);
+        return finish(done);
+    }
+    if (std::string_view(l.people.group) != g.group.id) {
+        sync_people_clear(&l.people);
+        l.raw.clear();
+    }
+    bool failed = false;
+    const people_logic::NewId new_id = [&failed]() {
+        uint8_t random[4] = {};
+        if (!platform_random(random, sizeof(random))) failed = true;
+        return linked_logic::group_id(random);
+    };
+    const bool changed = change(l.people, new_id);
+    if (failed) {
+        klog::error("people", "no random bytes for a person's id");
+        ui::error("playguard/sync/no_random"_i18n);
+        return finish(done);
+    }
+    if (!changed) {
+        klog::debug("people", "already so, or no room: nothing written");
+        ui::info("playguard/linked/people/not_possible"_i18n);
+        return finish(done);
+    }
+    sync_people_stamp(&l.people, g.group.id, st.self.c_str());
+    std::string why;
+    if (!people_store::save(l, &why)) {
+        ui::error("playguard/linked/err/save"_i18n, why);
+        return finish(done);
+    }
+    history_flow::record_event("group", "", said);
+    tell_agent();
+    ui::notify(said);
+    finish(done);
 }
 
 void save_again(std::function<void()> done)

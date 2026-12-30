@@ -241,7 +241,8 @@ Connections › Home Assistant, and close its session at exit.
 The "linked" scenario runs with the simulated agent and two other consoles
 on its broker (PLAYGUARD_SIM_GROUP): from Connections › Linked consoles, the
 request of the Switch 2 is accepted (group.json joins its group, rules.json
-goes on with the console's week), the offline buffer changed, a link asked of
+goes on with the console's week), the accounts of the same name matched
+by name and by hand (people.json), the offline buffer changed, a link asked of
 the other Switch, Play timer shows the shared limit, and the Switch 2 is
 unlinked, each change in the history.
 
@@ -812,7 +813,7 @@ if LINKED:
     put_agent()
     env.setdefault("PLAYGUARD_SIM_AGENT", "running")
     env.setdefault("PLAYGUARD_SIM_MODULES", "agent:running")
-    env.setdefault("PLAYGUARD_SIM_GROUP", "7b21c9d4|Mia's Switch 2|switch2|asks|40;3e9a0f52|Living room Switch|oled|seen")
+    env.setdefault("PLAYGUARD_SIM_GROUP", "7b21c9d4|Mia's Switch 2|switch2|asks|40|Alice,Mia;3e9a0f52|Living room Switch|oled|seen")
     os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
     write_link_conf(f"enabled=1\nhost=127.0.0.1\nport=1\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n")
     open(sync_conf, "w").write("policy=auto\npoll_s=10\n")
@@ -2894,9 +2895,34 @@ if LINKED:
     wait_log("the agent told", "sim agent: reload")
     time.sleep(4)              # the toast gone, the agent's files read again
     shot("04_linked")          # the week shared, 40 min of today played on the Switch 2
+    people_json = os.path.join(nand_dir, "people.json")
+
+    def persons():
+        try:
+            return json.load(open(people_json)).get("people", [])
+        except (OSError, ValueError):
+            return []
+
+    go_to("Match accounts by name")
+    key("Return")
+    time.sleep(1)
+    shot("04b_match_ask")       # Alice with Alice, the only shared name
+    key("Right")               # Match (Cancel has the focus)
+    key("Return")
+    wait_until("the accounts matched in people.json", lambda: len([p for p in persons() if len(p["accounts"]) == 2]) == 1)
+    time.sleep(4)
+    go_to("Mia")
+    shot("04c_matched")         # Alice matched; Léo and Mia alone
+    key("Return")
+    time.sleep(1)
+    shot("04d_who")             # the same person as Léo, or on its own
+    key("Return")              # the same person as Léo: matched by hand
+    wait_until("Mia matched with Léo in people.json", lambda: len([p for p in persons() if len(p["accounts"]) == 2]) == 2)
+    time.sleep(4)
+    shot("04e_by_hand")
     go_to("When the time is up")
     time.sleep(1)
-    shot("04b_group_settings") # bedtime, time up and alarm, shared with the group
+    shot("04f_group_settings") # bedtime, time up and alarm, shared with the group
     go_to("Offline buffer")
     key("Return")
     time.sleep(1)
@@ -2959,8 +2985,10 @@ if LINKED:
         except (OSError, ValueError) as e:
             fail(f"no history written: {e}")
         kinds = [e.get("kind") for e in entries]
-        if kinds.count("group") != 4:
-            fail(f"expected 4 group entries in the history (accepted, buffer, asked, unlinked), got {kinds}")
+        if kinds.count("group") != 6:
+            fail(f"expected 6 group entries in the history (accepted, two matches, buffer, asked, unlinked), got {kinds}")
+        if any(a["console"] == "7b21c9d4" for p in persons() for a in p["accounts"]):
+            fail(f"the accounts of the unlinked console are still in people.json: {persons()}")
         # A request still waits: the rules stay on for the day it is accepted.
         if not json.load(open(group_rules)).get("active"):
             fail("rules.json was turned off while a request still waits")

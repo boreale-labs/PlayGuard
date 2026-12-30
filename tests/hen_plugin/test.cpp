@@ -56,5 +56,5 @@ int main()
     CHECK(hen_plugin::remove("sd", name, &error));
     CHECK(!hen_plugin::state("sd", name).installed);
     CHECK(paths::file_exists("carried/boreale-link.nso"));
-    CHECK_DONE("hen_plugin");
+    return CHECK_DONE("hen_plugin");
 }

@@ -240,5 +240,5 @@ int main()
     test_today();
     test_extra_ceiling();
     test_newer_settings();
-    CHECK_DONE("linked_logic");
+    return CHECK_DONE("linked_logic");
 }

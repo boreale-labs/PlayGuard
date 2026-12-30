@@ -63,21 +63,34 @@ std::string says(const Console& c, const linked_flow::Status& st)
 }
 }   // namespace
 
+// A line of the accounts' section: a person, or an account alone.
+namespace
+{
+std::string account_slot(size_t i)
+{
+    return std::format("lk_a{}", i);
+}
+}   // namespace
+
 void LinkedConsolesActivity::onContentAvailable()
 {
     klog::debug("linked", "LinkedConsolesActivity: opened");
     status->setSingleLine(false);
     empty->setSingleLine(false);
     note->setSingleLine(false);
+    people_note->setSingleLine(false);
     this->read();
     aurore::View* screen = this->getContentView();
     needs = std::make_unique<settings_rows::Rows>(needs_box.getView(), this->needs_lines());
     cadran::List(screen, needs_box.getView()).apply(needs->icons());
     consoles = std::make_unique<settings_rows::Rows>(consoles_box.getView(), this->console_lines());
     cadran::List(screen, consoles_box.getView()).apply(consoles->icons());
+    accounts = std::make_unique<settings_rows::Rows>(people_box.getView(), this->people_lines());
+    cadran::List(screen, people_box.getView()).apply(accounts->icons());
     settings = std::make_unique<settings_rows::Rows>(settings_box.getView(), this->settings_lines_());
     cadran::List(screen, settings_box.getView()).apply(settings->icons());
     cadran::List::section(consoles_header.getView());
+    cadran::List::section(people_header.getView());
     cadran::List::section(settings_header.getView());
     screen->registerAction("hints/refresh"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
         klog::debug("linked", "X: read again");
@@ -108,6 +121,7 @@ void LinkedConsolesActivity::read()
 {
     this->st = linked_flow::status();
     pctl_play_timer_query(&this->pt);
+    this->people = linked_flow::people(this->st);
 }
 
 Lines LinkedConsolesActivity::needs_lines()
@@ -148,6 +162,144 @@ Lines LinkedConsolesActivity::console_lines()
         lines.push_back(std::move(line));
     }
     return lines;
+}
+
+std::string LinkedConsolesActivity::where(const people_logic::Account& a) const
+{
+    if (a.console == this->people.self) return "playguard/linked/people/here"_i18n;
+    const auto it = this->people.consoles.find(a.console);
+    return it != this->people.consoles.end() ? it->second : std::string();
+}
+
+namespace
+{
+// The line `i` of the section: a matched person, else an account alone (not
+// matched first, then the ones kept apart).
+struct Row
+{
+    const people_logic::Person*  person = nullptr;
+    const people_logic::Account* account = nullptr;
+    bool apart = false;
+};
+Row row_at(const people_logic::View& v, size_t i)
+{
+    if (i < v.persons.size()) return { &v.persons[i], nullptr, false };
+    i -= v.persons.size();
+    if (i < v.unmatched.size()) return { nullptr, &v.unmatched[i], false };
+    i -= v.unmatched.size();
+    if (i < v.apart.size()) return { nullptr, &v.apart[i], true };
+    return {};
+}
+
+std::string account_name(const people_logic::Account& a)
+{
+    return a.name.empty() ? "playguard/linked/people/unnamed"_i18n : a.name;
+}
+}   // namespace
+
+Lines LinkedConsolesActivity::people_lines()
+{
+    Lines lines;
+    Line proposed = settings_lines::value("lk_propose", "check", "playguard/linked/people/propose"_i18n, [this]() {
+        return this->people.proposals.size() == 1 ? "playguard/linked/people/matches_one"_i18n
+                                                  : aurore::getStr("playguard/linked/people/matches", (int)this->people.proposals.size());
+    }, [this](std::function<void()>) { this->press_proposals(); });
+    proposed.applies = [this]() { return !this->people.proposals.empty() && !this->people.newer; };
+    proposed.todo = []() { return true; };
+    proposed.greyed = []() { return app::read_only(); };
+    proposed.help = "playguard/help/linked_people";
+    lines.push_back(std::move(proposed));
+    for (size_t i = 0; i < PEOPLE_SLOTS; i++) {
+        Line line = settings_lines::value(account_slot(i), "gamepad", " ", [this, i]() {
+            const Row r = row_at(this->people.view, i);
+            if (r.person) {
+                std::vector<std::string> parts;
+                for (const people_logic::Account& a : r.person->accounts) parts.push_back(this->where(a));
+                return settings_lines::summary(parts);
+            }
+            if (!r.account) return std::string();
+            return settings_lines::summary({ this->where(*r.account), r.apart ? "playguard/linked/people/apart"_i18n
+                                                                              : "playguard/linked/people/unmatched"_i18n });
+        }, [this, i](std::function<void()>) { this->press_account(i); });
+        line.named = [this, i]() {
+            const Row r = row_at(this->people.view, i);
+            return r.person ? r.person->name : r.account ? account_name(*r.account) : std::string(" ");
+        };
+        line.applies = [this, i]() { const Row r = row_at(this->people.view, i); return r.person || r.account; };
+        line.greyed = [this]() { return app::read_only() || this->people.newer; };
+        lines.push_back(std::move(line));
+    }
+    return lines;
+}
+
+// Every proposed match, said in full, then confirmed in one go.
+void LinkedConsolesActivity::press_proposals()
+{
+    if (ui::refuse_read_only() || this->people.proposals.empty()) return;
+    klog::debug("people", "tap: {} proposed match(es)", this->people.proposals.size());
+    std::string body = "playguard/linked/people/propose_ask"_i18n;
+    for (const people_logic::Proposal& p : this->people.proposals) {
+        std::vector<std::string> parts;
+        for (const people_logic::Account& a : p.accounts) parts.push_back(this->where(a));
+        body += "\n" + aurore::getStr("playguard/linked/people/propose_line", p.name, settings_lines::summary(parts));
+    }
+    const auto after = ui::guarded(this->alive, [this]() { this->refresh(); });
+    ui::confirm(body, "playguard/linked/people/propose_yes"_i18n, [list = this->people.proposals, after]() {
+        linked_flow::change_people([list](SyncPeople& t, const people_logic::NewId& id) { return people_logic::apply(t, list, id); },
+                                   "playguard/linked/people/done/matched"_i18n, after);
+    });
+}
+
+void LinkedConsolesActivity::press_account(size_t slot)
+{
+    const Row r = row_at(this->people.view, slot);
+    if ((!r.person && !r.account) || ui::refuse_read_only()) return;
+    const auto after = ui::guarded(this->alive, [this]() { this->refresh(); });
+    if (this->people.newer) return ui::info("playguard/linked/people/newer"_i18n);
+    if (r.person) {
+        klog::debug("people", "tap: a person in slot {}", slot);
+        const people_logic::Person person = *r.person;
+        std::string body = aurore::getStr("playguard/linked/people/separate_ask", person.name);
+        for (const people_logic::Account& a : person.accounts)
+            body += "\n" + aurore::getStr("playguard/linked/people/propose_line", account_name(a), this->where(a));
+        ui::confirm(body, "playguard/linked/people/separate"_i18n, [person, after]() {
+            linked_flow::change_people([person](SyncPeople& t, const people_logic::NewId& id) { return people_logic::separate(t, person, id); },
+                                       aurore::getStr("playguard/linked/people/done/separated", person.name), after);
+        });
+        return;
+    }
+    klog::debug("people", "tap: an account alone in slot {}", slot);
+    const people_logic::Account account = *r.account;
+    const std::string           name = account_name(account);
+    std::vector<ui::Choice>     choices;
+    // A person without an account of that console yet, then the accounts alone of the other consoles.
+    for (const people_logic::Person& p : this->people.view.persons) {
+        if (std::ranges::any_of(p.accounts, [&](const people_logic::Account& a) { return a.console == account.console; })) continue;
+        choices.emplace_back(aurore::getStr("playguard/linked/people/same_as", p.name),
+                             [account, person = p.id, pname = p.name, name, after]() {
+                                 linked_flow::change_people([account, person](SyncPeople& t, const people_logic::NewId&) {
+                                     return people_logic::join(t, person, account);
+                                 }, aurore::getStr("playguard/linked/people/done/joined", name, pname), after);
+                             }, "check");
+    }
+    std::vector<people_logic::Account> others = this->people.view.unmatched;
+    others.insert(others.end(), this->people.view.apart.begin(), this->people.view.apart.end());
+    for (const people_logic::Account& o : others) {
+        if (o.console == account.console) continue;
+        choices.emplace_back(aurore::getStr("playguard/linked/people/same_as", account_name(o)),
+                             [account, o, name, other = account_name(o), after]() {
+                                 linked_flow::change_people([account, o](SyncPeople& t, const people_logic::NewId& id) {
+                                     return people_logic::match(t, account, o, id);
+                                 }, aurore::getStr("playguard/linked/people/done/joined", name, other), after);
+                             }, "check", this->where(o));
+    }
+    if (!r.apart)
+        choices.emplace_back("playguard/linked/people/keep_apart"_i18n, [account, name, after]() {
+            linked_flow::change_people([account](SyncPeople& t, const people_logic::NewId& id) { return people_logic::keep_apart(t, account, id); },
+                                       aurore::getStr("playguard/linked/people/done/apart", name), after);
+        }, "stop");
+    if (choices.empty()) return ui::info(aurore::getStr("playguard/linked/people/nothing", name));
+    ui::pick_actions(settings_lines::summary({ name, this->where(account) }), choices, "playguard/linked/people/pick_about"_i18n);
 }
 
 Lines LinkedConsolesActivity::settings_lines_()
@@ -298,7 +450,20 @@ void LinkedConsolesActivity::refresh()
     if (s.consoles.size() > SLOTS) klog::warn("linked", "{} consoles, {} shown", s.consoles.size(), SLOTS);
     needs->refresh();
     consoles->refresh();
+    accounts->refresh();
     settings->refresh();
+
+    const linked_flow::People& who = this->people;
+    ui::set_visible(people_header.getView(), who.shown);
+    ui::set_visible(people_box.getView(), who.shown);
+    ui::set_visible(people_note.getView(), who.shown);
+    if (who.shown) {
+        std::string about = who.newer ? "playguard/linked/people/newer"_i18n : "playguard/linked/people/about"_i18n;
+        for (const std::string& name : who.waiting) about += "\n" + aurore::getStr("playguard/linked/people/waiting", name);
+        ui::set_text(people_note, about);
+        const size_t rows = who.view.persons.size() + who.view.unmatched.size() + who.view.apart.size();
+        if (rows > PEOPLE_SLOTS) klog::warn("people", "{} lines of accounts, {} shown", rows, PEOPLE_SLOTS);
+    }
 
     // The top: what is missing, else the group's time today, else what the screen is for.
     using Kind = linked_logic::Today::Kind;

@@ -156,5 +156,5 @@ int main()
     run("report", scenario_report_with_log);
     run("said once", scenario_said_once);
     run("other", scenario_unknown_nand);
-    CHECK_DONE("nintendo_dns");
+    return CHECK_DONE("nintendo_dns");
 }
