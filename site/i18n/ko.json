@@ -296,7 +296,9 @@
   "reports_more": "다른 펌웨어 버전, 답변: {n}",
   "reports_typed": "이 펌웨어에 대한 방문자 답변: {n}",
   "reports_author": "제작자",
+  "reports_changed": "자녀 보호 설정을 변경한 답변: {n}",
+  "reports_tried": "설정을 변경함",
   "reports_write": "결과 알려주기",
-  "reports_how": "GitHub 계정이 필요합니다. 답변은 공개되며 양식은 영어입니다. 본체, 펌웨어, PlayGuard 버전마다 가장 최근 답변 하나만 셉니다. 몇 분 뒤에 여기에 표시됩니다.",
-  "reports_from": "답변은 이 페이지를 열 때 GitHub에서 불러옵니다."
+  "reports_how": "GitHub 계정이 필요합니다. 답변은 공개되며 양식은 영어입니다. 콘솔과 펌웨어마다 가장 최근 답변 하나만 셉니다. 몇 분 뒤 여기에 표시됩니다.",
+  "reports_from": "답변은 이 페이지를 열 때 GitHub에서 읽어 옵니다. Bivouac의 PlayGuard 페이지에 남긴 답변은 하루에 한 번 더해집니다."
 }

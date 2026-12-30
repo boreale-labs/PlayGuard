@@ -290,6 +290,8 @@ pre.has-copy { position: relative; padding-right: 96px; }
 .rp-head span, .rp .rp-what, .rp .rp-count, .rp .rp-one, .rp .rp-how { color: var(--muted); font-size: 0.9375rem; }
 .rp .rp-count { margin-bottom: 10px; }
 .rp .rp-one { margin-top: 12px; }
+.rp .rp-changed { margin-top: 12px; font-size: 0.9375rem; }
+.rp-tried { color: var(--muted); font-size: 0.9375rem; }
 .rp .rp-tally { display: grid; gap: 10px; }
 .rp-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; }
 .rp-zero { color: var(--muted); }

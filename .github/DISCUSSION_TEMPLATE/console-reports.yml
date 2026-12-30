@@ -8,7 +8,8 @@ body:
       value: |
         Tried PlayGuard on your console? Say how it went: the console, the versions and the result show on the
         [compatibility page](https://guard.boreale.dev/docs/compatibility/), with your GitHub name. The text
-        below is not copied there.
+        below is not copied there. One answer counts per console and firmware: your latest, here or on
+        PlayGuard's [Bivouac sheet](https://bivouac.boreale.dev/app/playguard/).
 
         Data for a [roadmap item](https://github.com/boreale-labs/PlayGuard/blob/main/ROADMAP.md#waiting-on-data-from-a-console)
         goes here too: most of it comes from *Preferences › Help & diagnostics › Developer › Compare the
@@ -56,6 +57,17 @@ body:
         - "It works, with problems"
         - "It does not work"
         - "Only data for the roadmap"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: changed
+    attributes:
+      label: Did you change a parental control setting?
+      description: With PlayGuard, on this console and firmware. A PIN, a time limit or a restriction set, changed or removed.
+      options:
+        - "Yes, I changed one"
+        - "No, I changed none"
     validations:
       required: true
 

@@ -39,8 +39,38 @@ class Reports(unittest.TestCase):
         for said in ({"version": "latest"}, {"firmware": "the last one"}, {"result": "Only data for the roadmap"}, {"console": "3DS"}):
             self.assertIsNone(c.report(body(**said)), said)
 
-    def test_one_per_account_console_firmware_and_version(self):
-        found = c.gather([thread(), thread(at="2027-01-02T10:00:00Z", result="It does not work"), thread(author="bob"),
+    def test_a_setting_changed(self):
+        asked = lambda answer: c.report(body() + f"\n\n### {c.CHANGED_FIELD}\n\n{answer}").get("tried")
+        self.assertEqual([asked(c.CHANGED), asked(c.UNCHANGED), c.report(body()).get("tried")], ["changed", None, None])
+        for said in (c.CHANGED, c.UNCHANGED):
+            self.assertIn(f'- "{said}"', FORM)
+        self.assertIn(f"label: {c.CHANGED_FIELD}\n", FORM)
+
+    def test_bivouac_answers_are_added(self):
+        def answer(author="Ada", at="2027-01-03T10:00:00Z", **said):
+            return {"author": author, "at": at, "url": "https://github.com/boreale-labs/Bivouac/discussions/1",
+                    "console": "switch", "firmware": "23.0.1", "version": "v1.4.0", "result": "partly", **said}
+        works = {"schema": 1, "open": True, "unknown": 1, "sheets": {"playguard": [
+            answer(tried="changed", unknown=1), answer("bob", tried="used"), answer("cyd", firmware=""),
+            answer("dee", console="ps5"), answer("eve", at="2026-01-01T00:00:00Z")], "other": [answer("fay")]}}
+        found = {one["author"]: one for one in c.gather([thread(), thread(author="eve")], works)}
+        self.assertEqual(sorted(found), ["Ada", "bob", "eve"])
+        self.assertEqual((found["Ada"]["result"], found["Ada"]["tried"], found["Ada"]["version"]), ("partly", "changed", "1.4.0"))
+        self.assertNotIn("tried", found["bob"])
+        self.assertEqual(found["eve"]["result"], "works")
+
+    def test_bivouac_file_absent_or_newer(self):
+        def missing(request, timeout):
+            raise c.urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+        def broken(request, timeout):
+            raise c.urllib.error.HTTPError(request.full_url, 503, "Unavailable", {}, None)
+        self.assertIsNone(c.read_works(missing))
+        self.assertRaises(c.urllib.error.HTTPError, c.read_works, broken)
+        for works in (None, [], {"schema": 2, "sheets": {"playguard": [{}]}}, {"schema": 1, "sheets": {}}):
+            self.assertEqual(c.from_bivouac(works), [], works)
+
+    def test_one_per_account_console_and_firmware(self):
+        found = c.gather([thread(), thread(at="2027-01-02T10:00:00Z", version="1.5.0", result="It does not work"), thread(author="bob"),
                           thread(author="eve", closed=True), thread(author="eve", category="general")])
         self.assertEqual([(one["author"], one["result"]) for one in found], [("ada", "fails"), ("bob", "works")])
 

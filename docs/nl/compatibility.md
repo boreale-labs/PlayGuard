@@ -12,7 +12,7 @@ Ondersteunde firmware, Atmosphère en launchers, emuMMC en sysMMC, en hoe PlayGu
 - **Firmware 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira en de Homebrew App Store
 
-**Zou moeten werken, niet getest** — niets in PlayGuard sluit deze uit, maar nog niemand heeft ze gemeld ([meldingen welkom](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)). Elke firmware heeft een Atmosphère nodig die hem opstart: de vermelde of een nieuwere.
+**Zou moeten werken, niet getest** — niets in PlayGuard sluit deze uit, maar nog niemand heeft ze gemeld ([meldingen welkom](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)). Elke firmware heeft een Atmosphère nodig die hem opstart: de vermelde of een nieuwere. De compatibiliteitspagina van de website toont deze meldingen samen met die op de [Bivouac-pagina](https://bivouac.boreale.dev/app/playguard/) van PlayGuard.
 
 - **Firmware 23.0.0** — Atmosphère 1.12.0. Dezelfde opdrachten als 23.0.1 in de tabel van [switchbrew](https://switchbrew.org/wiki/Parental_Control_services).
 - **Firmware 21.0.0 → 21.2.0** — Atmosphère 1.10.x. Alle functies.

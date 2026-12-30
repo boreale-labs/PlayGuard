@@ -12,7 +12,7 @@
 - **ファームウェア 22.0.0、22.1.0、22.5.0** — Atmosphère 1.11.x
 - hbmenu、sphaira、Homebrew App Store
 
-**動くはずだが未確認** — PlayGuard 側にこれらを妨げるものはありませんが、まだ報告がありません（[報告をお待ちしています](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)）。どのファームウェアにも、それを起動できる Atmosphère が必要です。記載のバージョンか、それより新しいものです。
+**動くはずだが未確認** — PlayGuard 側にこれらを妨げるものはありませんが、まだ報告がありません（[報告をお待ちしています](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)）。どのファームウェアにも、それを起動できる Atmosphère が必要です。記載のバージョンか、それより新しいものです。ウェブサイトの互換性ページには、これらの報告と [Bivouac の PlayGuard ページ](https://bivouac.boreale.dev/app/playguard/)に寄せられた報告がまとめて表示されます。
 
 - **ファームウェア 23.0.0** — Atmosphère 1.12.0。[switchbrew](https://switchbrew.org/wiki/Parental_Control_services) の表では、23.0.1 と同じコマンドです。
 - **ファームウェア 21.0.0 → 21.2.0** — Atmosphère 1.10.x。すべての機能が使えます。

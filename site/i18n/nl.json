@@ -296,7 +296,9 @@
   "reports_more": "Andere firmwareversies, antwoorden: {n}",
   "reports_typed": "Antwoorden van bezoekers over deze firmware: {n}",
   "reports_author": "Auteur",
+  "reports_changed": "Hebben een instelling voor ouderlijk toezicht gewijzigd: {n}",
+  "reports_tried": "heeft een instelling gewijzigd",
   "reports_write": "Vertel hoe het ging",
-  "reports_how": "Je hebt een GitHub-account nodig. Het antwoord is openbaar en het formulier is in het Engels. Per console, firmware en PlayGuard-versie telt er één: het laatste. Het verschijnt hier enkele minuten later.",
-  "reports_from": "De antwoorden worden bij het openen van deze pagina van GitHub gelezen."
+  "reports_how": "Een GitHub-account is nodig. Het antwoord is openbaar en het formulier is in het Engels. Per console en firmware telt er één: het laatste. Het verschijnt hier een paar minuten later.",
+  "reports_from": "De antwoorden worden van GitHub gelezen wanneer deze pagina opent. Die op de Bivouac-pagina van PlayGuard komen er eens per dag bij."
 }

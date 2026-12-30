@@ -296,7 +296,9 @@
   "reports_more": "その他のファームウェア、回答数：{n}",
   "reports_typed": "このファームウェアについての訪問者の回答：{n}",
   "reports_author": "作者",
+  "reports_changed": "保護者による制限の設定を変更した回答: {n}",
+  "reports_tried": "設定を変更",
   "reports_write": "結果を報告する",
-  "reports_how": "GitHubアカウントが必要です。回答は公開され、フォームは英語です。本体、ファームウェア、PlayGuardのバージョンごとに最新の1件が数えられます。数分後にここに表示されます。",
-  "reports_from": "回答はこのページを開いたときにGitHubから読み込まれます。"
+  "reports_how": "GitHub アカウントが必要です。回答は公開され、フォームは英語です。本体とシステムバージョンごとに、最新の1件だけを数えます。数分後にここに表示されます。",
+  "reports_from": "回答はこのページを開くときに GitHub から読み込まれます。Bivouac の PlayGuard ページに寄せられた回答は1日1回追加されます。"
 }
