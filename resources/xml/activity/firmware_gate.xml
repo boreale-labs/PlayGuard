@@ -27,10 +27,47 @@
             paddingBottom="@style/aurore/sidebar/padding_bottom"
             paddingLeft="@style/aurore/sidebar/padding_left">
 
-            <aurore:Label id="fg_headline" text="" fontSize="26" marginBottom="12"/>
-            <aurore:Label id="fg_body" text="" marginBottom="16"/>
-            <aurore:Label id="fg_status" text="@i18n/playguard/fw_gate/status_checking" fontSize="20" marginBottom="16" textColor="@theme/cadran/text3"/>
-            <aurore:Label id="fg_reports" text="@i18n/playguard/fw_gate/reports_checking" fontSize="20" marginBottom="16" textColor="@theme/cadran/text3"/>
+            <!-- What happened: an amber badge, the firmware and what it means. -->
+            <aurore:Box axis="row" alignItems="flexStart" cornerRadius="@style/cadran/radius/card" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/amber_line" borderThickness="1" paddingTop="20" paddingBottom="20" paddingLeft="22" paddingRight="22" marginBottom="12">
+                <aurore:Box width="56" height="56" shrink="0" cornerRadius="28" backgroundColor="@theme/cadran/amber_surf" justifyContent="center" alignItems="center" marginRight="20">
+                    <CadranIcon icon="alert" width="30" height="30" color="@theme/cadran/amber"/>
+                </aurore:Box>
+                <aurore:Box axis="column" alignItems="stretch" grow="1.0" width="0">
+                    <aurore:Label id="fg_headline" text="" fontSize="26" marginBottom="6"/>
+                    <aurore:Label id="fg_body" text="" fontSize="18" textColor="@theme/cadran/text2"/>
+                    <aurore:Label id="fg_status" text="@i18n/playguard/fw_gate/status_checking" fontSize="18" marginTop="8" textColor="@theme/cadran/teal"/>
+                </aurore:Box>
+            </aurore:Box>
+
+            <!-- Other players' reports: four counts, or a line when there are none to show. -->
+            <aurore:Box axis="column" alignItems="stretch" cornerRadius="@style/cadran/radius/card" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/line" borderThickness="1" paddingTop="16" paddingBottom="16" paddingLeft="22" paddingRight="22" marginBottom="16">
+                <aurore:Box axis="row" alignItems="center">
+                    <aurore:Label id="fg_reports_title" text="" fontSize="18" grow="1.0" width="0" marginRight="12"/>
+                    <aurore:Box shrink="0" axis="row" alignItems="center" height="28" cornerRadius="14" paddingLeft="12" paddingRight="12" backgroundColor="@theme/cadran/amber_surf">
+                        <aurore:Label text="@i18n/playguard/fw_gate/reports_unverified" fontSize="14" singleLine="true" textColor="@theme/cadran/amber"/>
+                    </aurore:Box>
+                </aurore:Box>
+                <aurore:Label id="fg_reports" text="@i18n/playguard/fw_gate/reports_checking" fontSize="18" marginTop="8" textColor="@theme/cadran/text3"/>
+                <aurore:Box id="fg_tiles" axis="row" alignItems="stretch" marginTop="12" visibility="gone">
+                    <aurore:Box axis="column" alignItems="center" grow="1.0" width="0" cornerRadius="14" backgroundColor="@theme/cadran/surf2" paddingTop="10" paddingBottom="10" paddingLeft="8" paddingRight="8" marginRight="10">
+                        <aurore:Label id="fg_n_changed" text="0" fontSize="32" singleLine="true"/>
+                        <aurore:Label text="@i18n/playguard/fw_gate/reports_changed" fontSize="15" marginTop="2" horizontalAlign="center" textColor="@theme/cadran/text2"/>
+                    </aurore:Box>
+                    <aurore:Box axis="column" alignItems="center" grow="1.0" width="0" cornerRadius="14" backgroundColor="@theme/cadran/surf2" paddingTop="10" paddingBottom="10" paddingLeft="8" paddingRight="8" marginRight="10">
+                        <aurore:Label id="fg_n_works" text="0" fontSize="32" singleLine="true"/>
+                        <aurore:Label text="@i18n/playguard/fw_gate/reports_works" fontSize="15" marginTop="2" horizontalAlign="center" textColor="@theme/cadran/text2"/>
+                    </aurore:Box>
+                    <aurore:Box axis="column" alignItems="center" grow="1.0" width="0" cornerRadius="14" backgroundColor="@theme/cadran/surf2" paddingTop="10" paddingBottom="10" paddingLeft="8" paddingRight="8" marginRight="10">
+                        <aurore:Label id="fg_n_partly" text="0" fontSize="32" singleLine="true"/>
+                        <aurore:Label text="@i18n/playguard/fw_gate/reports_partly" fontSize="15" marginTop="2" horizontalAlign="center" textColor="@theme/cadran/text2"/>
+                    </aurore:Box>
+                    <aurore:Box axis="column" alignItems="center" grow="1.0" width="0" cornerRadius="14" backgroundColor="@theme/cadran/surf2" paddingTop="10" paddingBottom="10" paddingLeft="8" paddingRight="8">
+                        <aurore:Label id="fg_n_fails" text="0" fontSize="32" singleLine="true"/>
+                        <aurore:Label text="@i18n/playguard/fw_gate/reports_fails" fontSize="15" marginTop="2" horizontalAlign="center" textColor="@theme/cadran/text2"/>
+                    </aurore:Box>
+                </aurore:Box>
+            </aurore:Box>
+
             <aurore:DetailCell id="fg_update"/>
             <aurore:Header title="@i18n/playguard/fw_gate/section_continue" marginTop="16" marginBottom="8"/>
             <aurore:DetailCell id="fg_read_only" title="@i18n/playguard/fw_gate/read_only"/>
