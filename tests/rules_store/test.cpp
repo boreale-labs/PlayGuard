@@ -133,5 +133,5 @@ int main()
     test_newer_never_overwritten();
     test_state();
     test_unusable();
-    CHECK_DONE("rules_store");
+    return CHECK_DONE("rules_store");
 }

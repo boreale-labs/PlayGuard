@@ -46,5 +46,5 @@ int main()
     test_defaults();
     test_first();
     test_places();
-    CHECK_DONE("week_start");
+    return CHECK_DONE("week_start");
 }

@@ -84,5 +84,5 @@ int main()
     CHECK(agent_watch::read(r.seen, "2026-12-22").gone);
     CHECK(logged('W', "") == 2);
 
-    CHECK_DONE("agent_watch");
+    return CHECK_DONE("agent_watch");
 }

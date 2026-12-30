@@ -80,5 +80,5 @@ int main()
     test_no_server();
     test_stop_while_waiting();
     test_simulated_offline();
-    CHECK_DONE("ntp_client");
+    return CHECK_DONE("ntp_client");
 }
