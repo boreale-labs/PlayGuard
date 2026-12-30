@@ -47,7 +47,7 @@ Non supportata: non esiste Atmosphère per questa console. Si può compilare una
 
 ### Firmware più recente
 
-Oltre il firmware più recente testato su una console, PlayGuard si apre in **sola lettura** e controlla se una versione più recente lo supporta. Se c'è, propone di aggiornare (in PlayGuard stesso, con sphaira o con l'Homebrew App Store). Altrimenti scegli tu: sola lettura, sola lettura con gli strumenti per sviluppatori (per indagare sul firmware), o tutte le funzioni a tuo rischio. La scelta può essere ricordata per quel firmware e quella versione dell'app; *Console › Compatibilità* riapre la schermata.
+Oltre il firmware più recente testato su una console, PlayGuard si apre in **sola lettura** e controlla se una versione più recente lo supporta. Se c'è, propone di aggiornare (in PlayGuard stesso, con sphaira o con l'Homebrew App Store). Altrimenti scegli tu: sola lettura, sola lettura con gli strumenti per sviluppatori (per indagare sul firmware), o tutte le funzioni a tuo rischio. La scelta può essere ricordata per quel firmware e quella versione dell'app; *Console › Compatibilità* riapre la schermata. La schermata conta anche le segnalazioni di altri giocatori per questo firmware e questo modello di console (quanti dicono che funziona, con o senza un'impostazione del filtro famiglia modificata, quanti hanno avuto problemi): servono solo a informare e non sbloccano nulla. Vengono lette da un file su GitHub all'apertura della schermata; senza connessione, la schermata lo dice e tutto il resto funziona come sempre.
 
 ### emuMMC e sysMMC
 
@@ -55,7 +55,7 @@ Ognuno ha il proprio filtro famiglia, e PlayGuard vede solo quello del sistema s
 
 ### La console rischia il ban?
 
-PlayGuard non contatta mai Nintendo: online raggiunge solo server dell'ora pubblici, GitHub (aggiornamenti, e i rapporti che invii), switchbrew (il firmware più recente e le sue note di rilascio) e la CDN dell'Homebrew App Store, `switch.cdn.fortheusers.org` (la versione di PlayGuard che propone). A far bannare le console è un firmware personalizzato o un'emuMMC che si collega a Nintendo ([FAQ di switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), in inglese). Nessun ban legato a modifiche del filtro famiglia o dell'orologio è documentato; non è una garanzia.
+PlayGuard non contatta mai Nintendo: online raggiunge solo server dell'ora pubblici, GitHub (le segnalazioni di altri giocatori su un firmware più recente, aggiornamenti, e i rapporti che invii), switchbrew (il firmware più recente e le sue note di rilascio) e la CDN dell'Homebrew App Store, `switch.cdn.fortheusers.org` (la versione di PlayGuard che propone). A far bannare le console è un firmware personalizzato o un'emuMMC che si collega a Nintendo ([FAQ di switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), in inglese). Nessun ban legato a modifiche del filtro famiglia o dell'orologio è documentato; non è una garanzia.
 
 ### Una console senza Internet
 

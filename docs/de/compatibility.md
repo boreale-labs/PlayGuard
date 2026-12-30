@@ -47,7 +47,7 @@ Nicht unterstützt: Es gibt kein Atmosphère dafür. Eine experimentelle Version
 
 ### Neuere Firmware
 
-Oberhalb der neuesten auf einer Konsole getesteten Firmware öffnet PlayGuard **schreibgeschützt** und prüft, ob eine neuere Version sie unterstützt. Wenn ja, bietet es ein Update an (in PlayGuard selbst, über sphaira oder den Homebrew App Store). Sonst wählen Sie: schreibgeschützt, schreibgeschützt mit den Entwicklerwerkzeugen (um die Firmware zu untersuchen) oder alle Funktionen auf eigene Gefahr. Die Wahl kann für diese Firmware und App-Version gemerkt werden; *Konsole › Kompatibilität* bringt den Bildschirm zurück.
+Oberhalb der neuesten auf einer Konsole getesteten Firmware öffnet PlayGuard **schreibgeschützt** und prüft, ob eine neuere Version sie unterstützt. Wenn ja, bietet es ein Update an (in PlayGuard selbst, über sphaira oder den Homebrew App Store). Sonst wählen Sie: schreibgeschützt, schreibgeschützt mit den Entwicklerwerkzeugen (um die Firmware zu untersuchen) oder alle Funktionen auf eigene Gefahr. Die Wahl kann für diese Firmware und App-Version gemerkt werden; *Konsole › Kompatibilität* bringt den Bildschirm zurück. Dieser Bildschirm zählt auch die Berichte anderer Spieler zu dieser Firmware und diesem Konsolenmodell (wie viele melden, dass es funktioniert, mit oder ohne geänderte Einstellung der Altersbeschränkungen, wie viele Probleme hatten): Sie informieren nur und schalten nichts frei. Sie werden beim Öffnen des Bildschirms aus einer Datei auf GitHub gelesen; ohne Verbindung sagt der Bildschirm das, und alles andere funktioniert wie gewohnt.
 
 ### emuMMC und sysMMC
 
@@ -55,7 +55,7 @@ Jede hat ihren eigenen Jugendschutz, und PlayGuard sieht nur den des Systems, au
 
 ### Kann die Konsole dadurch gesperrt werden?
 
-PlayGuard kontaktiert nie Nintendo: Online erreicht es nur öffentliche Zeitserver, GitHub (Updates und die Berichte, die Sie senden), switchbrew (die neueste Firmware und ihre Versionshinweise) und das CDN des Homebrew App Store, `switch.cdn.fortheusers.org` (die Version von PlayGuard, die er anbietet). Gesperrt werden Konsolen, deren Custom Firmware oder emuMMC sich mit Nintendo verbindet ([switchbrew-FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), auf Englisch). Eine Sperre wegen Änderungen am Jugendschutz oder an der Uhr ist nicht dokumentiert; eine Garantie ist das nicht.
+PlayGuard kontaktiert nie Nintendo: Online erreicht es nur öffentliche Zeitserver, GitHub (Berichte anderer Spieler zu einer neueren Firmware, Updates und die Berichte, die Sie senden), switchbrew (die neueste Firmware und ihre Versionshinweise) und das CDN des Homebrew App Store, `switch.cdn.fortheusers.org` (die Version von PlayGuard, die er anbietet). Gesperrt werden Konsolen, deren Custom Firmware oder emuMMC sich mit Nintendo verbindet ([switchbrew-FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), auf Englisch). Eine Sperre wegen Änderungen am Jugendschutz oder an der Uhr ist nicht dokumentiert; eine Garantie ist das nicht.
 
 ### Eine Konsole ohne Internet
 

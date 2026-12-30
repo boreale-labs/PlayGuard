@@ -47,7 +47,7 @@ Non prise en charge : Atmosphère n'existe pas pour elle. Une version expérimen
 
 ### Firmware plus récent
 
-Au-delà du plus récent firmware testé sur console, PlayGuard s'ouvre **en lecture seule** et vérifie si une version plus récente le prend en charge. Si c'est le cas, il propose de mettre à jour (dans PlayGuard même, avec sphaira ou le Homebrew App Store). Sinon, vous choisissez : lecture seule, lecture seule avec les outils développeur (pour diagnostiquer le firmware), ou toutes les fonctions à vos risques. Le choix peut être mémorisé pour ce firmware et cette version de l'application ; *Console › Compatibilité* rouvre l'écran.
+Au-delà du plus récent firmware testé sur console, PlayGuard s'ouvre **en lecture seule** et vérifie si une version plus récente le prend en charge. Si c'est le cas, il propose de mettre à jour (dans PlayGuard même, avec sphaira ou le Homebrew App Store). Sinon, vous choisissez : lecture seule, lecture seule avec les outils développeur (pour diagnostiquer le firmware), ou toutes les fonctions à vos risques. Le choix peut être mémorisé pour ce firmware et cette version de l'application ; *Console › Compatibilité* rouvre l'écran. Cet écran compte aussi les retours d'autres joueurs pour ce firmware et ce modèle de console (combien disent que ça marche, avec ou sans réglage du contrôle parental modifié, combien ont eu des problèmes) : ils informent seulement et ne débloquent rien. Ils sont lus dans un fichier sur GitHub à l'ouverture de l'écran ; hors ligne, l'écran le dit et tout le reste fonctionne pareil.
 
 ### emuMMC et sysMMC
 
@@ -55,7 +55,7 @@ Chacune a son propre contrôle parental, et PlayGuard ne voit que celui du syst�
 
 ### Risque de bannissement ?
 
-PlayGuard ne contacte jamais Nintendo : en ligne, il ne joint que des serveurs de temps publics, GitHub (mises à jour, et les rapports que vous envoyez), switchbrew (le dernier firmware et ses notes de version) et le CDN du Homebrew App Store, `switch.cdn.fortheusers.org` (la version de PlayGuard qu'il propose). Ce qui fait bannir une console, c'est un firmware modifié ou une emuMMC qui se connecte à Nintendo ([FAQ switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), en anglais). Aucun bannissement lié à un changement du contrôle parental ou de l'horloge n'est documenté ; ce n'est pas une garantie.
+PlayGuard ne contacte jamais Nintendo : en ligne, il ne joint que des serveurs de temps publics, GitHub (les retours d'autres joueurs sur un firmware plus récent, mises à jour, et les rapports que vous envoyez), switchbrew (le dernier firmware et ses notes de version) et le CDN du Homebrew App Store, `switch.cdn.fortheusers.org` (la version de PlayGuard qu'il propose). Ce qui fait bannir une console, c'est un firmware modifié ou une emuMMC qui se connecte à Nintendo ([FAQ switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), en anglais). Aucun bannissement lié à un changement du contrôle parental ou de l'horloge n'est documenté ; ce n'est pas une garantie.
 
 ### Une console sans Internet
 

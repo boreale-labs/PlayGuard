@@ -75,6 +75,7 @@
   {"name": "dev_builds", "live": true, "group": "updates", "type": "select", "options": ["", "sample", "offline"], "values": {"sample": "/app/samples/dev_builds"}},
   {"name": "dev_builds_delay", "live": true, "group": "updates", "type": "number", "min": 0},
   {"name": "atlas", "live": true, "group": "updates", "type": "select", "options": ["", "sample", "offline"], "values": {"sample": "/app/samples/atlas"}},
+  {"name": "reports", "live": true, "group": "console", "type": "select", "options": ["", "sample", "offline"], "values": {"sample": "/app/samples/reports"}},
   {"name": "lantern", "live": true, "group": "console", "type": "select", "options": ["", "closed", "off", "old", "down"]},
   {"name": "github_login", "live": true, "group": "updates", "type": "select", "options": ["", "ok", "denied", "offline"]},
   {"name": "paste", "live": true, "group": "updates", "type": "text", "placeholder": "https://gist.github.com/u/ab12", "suggestions": ["offline"]},

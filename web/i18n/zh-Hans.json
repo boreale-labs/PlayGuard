@@ -152,6 +152,7 @@
   "dev_builds": {"label": "开发版本（GitHub API）", "options": {"": "无法访问", "sample": "示例响应", "offline": "离线"}},
   "dev_builds_delay": {"label": "GitHub 每次响应延迟（毫秒）"},
   "atlas": {"label": "游戏封面（Atlas、wsrv.nl）", "options": {"": "无法访问", "sample": "示例响应", "offline": "离线"}},
+  "reports": {"label": "其他玩家的反馈（固件界面）", "options": {"": "无法访问", "sample": "示例回应", "offline": "离线"}},
   "lantern": {"label": "Lantern 服务器", "options": {"": "接受备份", "closed": "不接受新备份", "off": "不提供备份", "old": "需要重新登录", "down": "无响应"}},
   "github_login": {"label": "登录 GitHub", "options": {"": "无法访问", "ok": "已批准", "denied": "已拒绝", "offline": "离线"}},
   "paste": {"label": "“在线发送报告”的响应"},

@@ -152,6 +152,7 @@
   "dev_builds": {"label": "개발 빌드(GitHub API)", "options": {"": "연결 불가", "sample": "예시 응답", "offline": "오프라인"}},
   "dev_builds_delay": {"label": "GitHub 응답마다 지연(ms)"},
   "atlas": {"label": "게임 커버 (Atlas, wsrv.nl)", "options": {"": "연결 불가", "sample": "예시 응답", "offline": "오프라인"}},
+  "reports": {"label": "다른 플레이어의 보고(펌웨어 화면)", "options": {"": "연결 불가", "sample": "예시 응답", "offline": "오프라인"}},
   "lantern": {"label": "Lantern 서버", "options": {"": "백업 받음", "closed": "새 백업 안 받음", "off": "백업 제공 안 함", "old": "다시 로그인 필요", "down": "응답 없음"}},
   "github_login": {"label": "GitHub 로그인", "options": {"": "연결 불가", "ok": "승인됨", "denied": "거부됨", "offline": "오프라인"}},
   "paste": {"label": "'온라인으로 보고서 보내기'의 응답"},

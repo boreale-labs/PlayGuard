@@ -47,7 +47,7 @@ PlayGuard 检查的是 Atmosphère 是否在运行，而不是它的版本：重
 
 ### 更新的系统版本
 
-系统版本比在主机上测试过的最新版本还新时，PlayGuard 会以**只读**方式打开，并检查是否有更新的发布版本支持它。如果有，它会提示更新（在 PlayGuard 内，或通过 sphaira 或 Homebrew App Store）。否则由你选择：只读、只读并带开发者工具（用于研究这个系统版本），或使用所有功能，风险自负。可以针对该系统版本和应用版本记住这个选择；*主机 › 兼容性* 会重新显示这个画面。
+系统版本比在主机上测试过的最新版本还新时，PlayGuard 会以**只读**方式打开，并检查是否有更新的发布版本支持它。如果有，它会提示更新（在 PlayGuard 内，或通过 sphaira 或 Homebrew App Store）。否则由你选择：只读、只读并带开发者工具（用于研究这个系统版本），或使用所有功能，风险自负。可以针对该系统版本和应用版本记住这个选择；*主机 › 兼容性* 会重新显示这个画面。该界面还会统计其他玩家对此固件和主机型号的反馈数量（改过或未改家长控制设置而可用的数量、遇到问题的数量）：仅供参考，不会因此解锁任何功能。界面打开时从 GitHub 上的文件读取；离线时界面会提示，其他一切照常。
 
 ### emuMMC 和 sysMMC
 
@@ -55,7 +55,7 @@ PlayGuard 检查的是 Atmosphère 是否在运行，而不是它的版本：重
 
 ### 主机会被封禁吗？
 
-PlayGuard 从不连接任天堂：联网时，它只访问公共时间服务器、GitHub（更新，以及你发送的报告）、switchbrew（最新固件及其版本说明）和 Homebrew App Store 的 CDN `switch.cdn.fortheusers.org`（其中提供的 PlayGuard 版本）。导致主机被封的是带着自制固件或 emuMMC 连接任天堂（[switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html)）。目前没有因修改家长控制或时钟而被封的记录；但这不是保证。
+PlayGuard 从不连接任天堂：联网时，它只访问公共时间服务器、GitHub（其他玩家对更新固件的反馈、更新，以及你发送的报告）、switchbrew（最新固件及其版本说明）和 Homebrew App Store 的 CDN `switch.cdn.fortheusers.org`（其中提供的 PlayGuard 版本）。导致主机被封的是带着自制固件或 emuMMC 连接任天堂（[switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html)）。目前没有因修改家长控制或时钟而被封的记录；但这不是保证。
 
 ### 不联网的主机
 

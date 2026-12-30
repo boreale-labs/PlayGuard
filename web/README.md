@@ -173,7 +173,9 @@ flags are boreale-site's `fonts/twemoji-flags.woff2` (Twemoji's 15, CC-BY
   23.0.0 and 23.0.1, `dev_builds=sample` two releases, main's builds and a
   pull request's, installable (the *Updates to install* preset sets them with
   the rest), `atlas=sample` the covers of nine games (a forwarder's
-  *Change the icon › Game covers (Atlas)*, once asked for; drawn by `tools/sim_art.py`). Their variables also take `offline` or nothing.
+  *Change the icon › Game covers (Atlas)*, once asked for; drawn by `tools/sim_art.py`), `reports=sample` other
+  players' made-up reports for firmware 24.0.0 (the firmware screen, with
+  `fw=24.0.0`). Their variables also take `offline` or nothing.
 - `<body data-playguard>` says where PlayGuard is: `loading`, `running`,
   `ready` (its first screen is up, `start-up: first screen ready` in its
   log), `error`.

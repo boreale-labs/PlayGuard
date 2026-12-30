@@ -152,6 +152,7 @@
   "dev_builds": {"label": "Builds de développement (API GitHub)", "options": {"": "Injoignable", "sample": "Réponses d’exemple", "offline": "Hors ligne"}},
   "dev_builds_delay": {"label": "Chaque réponse de GitHub retardée de (ms)"},
   "atlas": {"label": "Jaquettes des jeux (Atlas, wsrv.nl)", "options": {"": "Injoignable", "sample": "Réponses d’exemple", "offline": "Hors ligne"}},
+  "reports": {"label": "Retours d’autres joueurs (écran du firmware)", "options": {"": "Injoignable", "sample": "Réponses d’exemple", "offline": "Hors ligne"}},
   "lantern": {"label": "Serveur Lantern", "options": {"": "Accepte les sauvegardes", "closed": "Pas de nouvelle sauvegarde", "off": "Ne propose pas les sauvegardes", "old": "Demande de se reconnecter", "down": "Ne répond pas"}},
   "github_login": {"label": "Connexion GitHub", "options": {"": "Injoignable", "ok": "Approuvée", "denied": "Refusée", "offline": "Hors ligne"}},
   "paste": {"label": "Réponse à « Envoyer un rapport en ligne »"},
