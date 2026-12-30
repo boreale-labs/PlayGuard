@@ -555,7 +555,7 @@ static void setup(bool timer_writes, SyncPolicy policy)
     BlIo io = { NULL, io_open, io_write, io_read, io_close };
     SyncHost h = { NULL,           h_state,     h_activity,  h_order, h_report,      h_profiles,
                    h_conf_changed, h_read_only, h_now_posix, h_log,   h_integration, h_system,
-                   h_device,       h_notices, NULL,        NULL,    NULL,          NULL };
+                   h_device,       h_notices, NULL,        NULL,    NULL,          NULL,   NULL };
     sync_engine_init(&engine, &conf, io, &h, clock_ms, "app", "1.1.0");
 }
 
@@ -1019,7 +1019,7 @@ static void test_custom_discovery_prefix(void)
     BlIo io = { NULL, io_open, io_write, io_read, io_close };
     SyncHost h = { NULL,           h_state,     h_activity,  h_order, h_report,      h_profiles,
                    h_conf_changed, h_read_only, h_now_posix, h_log,   h_integration, h_system,
-                   h_device,       h_notices, NULL,        NULL,    NULL,          NULL };
+                   h_device,       h_notices, NULL,        NULL,    NULL,          NULL,   NULL };
     sync_engine_init(&engine, &conf, io, &h, clock_ms, "app", "1.1.0");
     turns(3);
     CHECK(sync_engine_online(&engine) && find_retained("ha/device/boreale_a1b2c3d4/config"));

@@ -9,6 +9,8 @@
 #include <aurore/cadran/ui/cadran_modal.hpp>
 
 #include "action/console_lock.hpp"
+#include "action/history_flow.hpp"
+#include "action/linked_logic.hpp"
 #include "action/pin_lock.hpp"
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
@@ -16,6 +18,9 @@
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
+#include "util/group_store.hpp"
+#include "util/klog.hpp"
+#include "util/rules_store.hpp"
 
 using namespace aurore::literals;
 
@@ -135,10 +140,68 @@ static bool save_bonus_record(const pt_logic::BonusRecord& rec)
 static void plan_bonus(std::function<void()> refresh);
 static void cancel_bonus(std::function<void()> refresh);
 
+// Extra time on a linked console is the whole group's: group.json takes it,
+// once (the others get it from this console's card, and what one of them plays
+// of it is not the others' any more). PlayGuard being open, the agent writes no
+// limit here, so today's is raised now, to what the agent would give this
+// console; the agent corrects it from then on. `base`: today's limit in the
+// week the parent set.
+static void add_group_extra(int wd, const std::string& date, uint16_t base, uint16_t extra, std::function<void()> refresh)
+{
+    const linked_logic::Common common = linked_logic::parse_common(group_store::common_text());
+    const group_store::Loaded seen = group_store::load();
+    const uint16_t had = sync_group_extra(&seen.group, date.c_str());
+    const int day = common.valid && common.quota_min > 0 ? common.quota_min : base;
+    const std::string body = aurore::getStr("playguard/dashboard/extra_body_group", ui::fmt_limit(extra), ui::day_name_in_text(wd),
+                                            ui::fmt_limit((uint16_t)(day + had)), ui::fmt_limit((uint16_t)std::min(day + had + extra, 1440)));
+    klog::debug("group", "extra time: {} min asked for the group ({} given today already)", extra, had);
+    confirm_write(body, "playguard/dashboard/extra_confirm"_i18n, [refresh, wd, date, base, extra, common](bool did_unlock) {
+        const auto failed = [did_unlock, refresh](Result rc) {
+            finish_write(rc, did_unlock, "", "playguard/play_timer/write_err"_i18n, refresh);
+        };
+        if (const Result gate = core_change_allowed(); R_FAILED(gate)) return failed(gate);
+        PtState now;
+        pctl_play_timer_query(&now);
+        group_store::Loaded l = group_store::load();   // read again: the agent may have changed it
+        if (!now.valid) return failed(NXM_RC_STATE_UNKNOWN);
+        if (!sync_group_add_extra(&l.group, date.c_str(), extra)) {
+            klog::warn("group", "extra time: not added to the group (no group, or the day is already at its most)");
+            return failed(NXM_RC_STATE_UNKNOWN);
+        }
+        // This console's own extra time of today stays on top of the group's.
+        const pt_logic::ExtraRecord rec = extra_record();
+        const int own = pt_logic::recorded_today(rec, wd, date) && rec.value > rec.base ? rec.value - rec.base : 0;
+        const int ceiling = linked_logic::extra_ceiling(common, sync_group_extra(&l.group, date.c_str()));
+        const int wanted = ceiling >= 0 ? ceiling + own : now.day_min[wd] + extra;
+        uint16_t days[7];
+        for (int d = 0; d < 7; d++) days[d] = now.day_min[d];
+        // Never lower than what the console holds: extra time takes nothing away.
+        days[wd] = (uint16_t)std::max<int>(now.day_min[wd], std::min(wanted, 1439));
+        const bool raise = days[wd] != now.day_min[wd];
+        if (raise)
+            if (const Result rc = write_days(days, "extra"); R_FAILED(rc)) return failed(rc);
+        std::string error;
+        if (!group_store::save(l, &error)) {
+            klog::error("group", "extra time: group.json not saved: {}", error);
+            if (raise) write_days(now.day_min, "restore_extra");
+            return failed(NXM_RC_NOT_SAVED);
+        }
+        // A limit above the parent's week is recorded as the rules' own, or it
+        // would stay there once the consoles are unlinked.
+        if (raise && days[wd] > base && !rules_store::record_raised(rules_store::load(), wd, days[wd], &error))
+            klog::warn("group", "extra time: the raised limit is not recorded for the agent: {}", error);
+        klog::info("group", "extra time: {} min given to the group, today's limit here {} -> {}", extra, now.day_min[wd], days[wd]);
+        history_flow::record_event("group", "", aurore::getStr("playguard/linked/done/extra", ui::fmt_limit(extra)));
+        finish_write(0, did_unlock, aurore::getStr("playguard/linked/done/extra", ui::fmt_limit(extra)),
+                     "playguard/play_timer/write_err"_i18n, refresh);
+    });
+}
+
 // `extra` minutes more today (weekday `wd`, on `date`), after the
 // confirmation (the picker below, or an amount's chip on Today).
 static void add_extra(int wd, const std::string& date, uint16_t base, uint16_t extra, std::function<void()> refresh)
 {
+    if (group_store::shared()) return add_group_extra(wd, date, base, extra, std::move(refresh));
     // What gets put back later is the limit before any extra time today.
     const pt_logic::ExtraRecord rec = extra_record();
     const bool again = pt_logic::recorded_today(rec, wd, date);
@@ -255,6 +318,8 @@ static void plan_bonus(std::function<void()> refresh)
             PtState live;
             pctl_play_timer_query(&live);
             if (const std::string note = week_budget_flow::note(live); !note.empty()) body += "\n\n" + note;
+            // That day's limit is one of the group's settings.
+            if (group_store::shared()) body += "\n\n" + "playguard/linked/applies_to_all"_i18n;
             confirm_write(body, "playguard/dashboard/extra_confirm"_i18n, [day, base, value, refresh](bool did_unlock) {
                 PtState now;
                 pctl_play_timer_query(&now);
@@ -295,8 +360,9 @@ static void cancel_bonus(std::function<void()> refresh)
 {
     const pt_logic::BonusRecord rec = bonus_record();
     if (rec.weekday < 0) return;
-    const std::string body = aurore::getStr("playguard/dashboard/bonus_cancel_body", ui::day_name(rec.weekday),
-                                          "+" + ui::fmt_limit((uint16_t)(rec.value - rec.base)), ui::fmt_limit(rec.base));
+    std::string body = aurore::getStr("playguard/dashboard/bonus_cancel_body", ui::day_name(rec.weekday),
+                                      "+" + ui::fmt_limit((uint16_t)(rec.value - rec.base)), ui::fmt_limit(rec.base));
+    if (group_store::shared()) body += "\n\n" + "playguard/linked/applies_to_all"_i18n;
     confirm_write(body, "playguard/dashboard/bonus_cancel"_i18n, [rec, refresh](bool did_unlock) {
         PtState now;
         pctl_play_timer_query(&now);
@@ -358,6 +424,8 @@ static void stop_at(const PtState& pt, int wd, const std::string& date, uint16_t
     if (pt.alarm_only) body += "\n\n" + "playguard/dashboard/stop_alarm_only"_i18n;
     else if (value == 0 && pt_logic::suspend_warning_min(pt, wd, new_days) < 0)
         body += " " + "playguard/play_timer/unsaved"_i18n;
+    // For this console alone: the group shares settings, not a stop.
+    if (group_store::shared()) body += "\n\n" + "playguard/linked/this_console_only"_i18n;
     confirm_write(body, "playguard/dashboard/stop_confirm"_i18n, [refresh, wd, date, base, original, value](bool did_unlock) {
         PtState now;
         pctl_play_timer_query(&now);

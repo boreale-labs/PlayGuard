@@ -15,6 +15,7 @@
 
 #include "action/breaks_flow.hpp"
 #include "action/console_lock.hpp"
+#include "action/history_flow.hpp"
 #include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_flow.hpp"
@@ -23,6 +24,7 @@
 #include "app.hpp"
 #include "sync/sync_rules.h"
 #include "ui/play_ui.hpp"
+#include "util/group_store.hpp"
 #include "util/paths.hpp"
 #include "util/rules_store.hpp"
 #include "util/sync_files.hpp"
@@ -51,6 +53,8 @@ bool console_lock::active() { return s_config.console_lock; }
 pin_lock::Tightening::Tightening() {}
 pin_lock::Tightening::~Tightening() {}
 std::shared_ptr<const PlayStats> play_data::latest(const Key&) { return nullptr; }
+static std::vector<std::string> s_history;   // the kinds of what was recorded
+void history_flow::record_event(const char* kind, const std::string&, const std::string&, const std::string&) { s_history.emplace_back(kind); }
 extern "C" Result core_change_allowed(void) { return s_pin ? 0 : NXM_RC_NOT_CONFIRMED; }
 extern "C" void pctl_play_timer_query(PtState* out) { *out = s_console; }
 
@@ -455,6 +459,47 @@ static void test_rules_need_the_pin()
     }
 }
 
+static uint16_t given(const char* date)
+{
+    const group_store::Loaded l = group_store::load();
+    return sync_group_extra(&l.group, date);
+}
+
+// In a group, extra time goes to the group, counted once, and this console's
+// limit of the day follows what is shared, less what the others used of it.
+static void test_group_extra()
+{
+    Home home("limits_group_extra");
+    rules(0, 0);
+    group_store::Loaded l = group_store::load();
+    sync_group_clear(&l.group);
+    l.group.valid = true;
+    std::snprintf(l.group.id, sizeof(l.group.id), "7f3a9c21");
+    std::snprintf(l.group.members[0].id, sizeof(l.group.members[0].id), "c1d2e3f4");
+    l.group.members[0].state = SyncMember_Linked;
+    l.group.n_members = 1;
+    CHECK(group_store::save(l));
+    CHECK(group_store::shared());
+    fs::write(group_store::common_file(), R"({"schema":1,"status":"ok","quota_min":60,"others_min":20})");
+    s_console.day_min[1] = 40;   // the agent's: 60 shared, 20 used elsewhere
+    s_history.clear();
+    pt_flow::add_extra_minutes(s_console, 30, nullptr);
+    CHECK(given("2026-12-21") == 30);
+    CHECK(s_console.day_min[1] == 70);   // 60 + 30 - 20
+    CHECK(s_config.extra_weekday == -1);   // not this console's own extra time
+    CHECK(s_history == std::vector<std::string>{ "group" });
+    // Above the parent's week: the rules' own, so it goes back another day.
+    agent();
+    Home::day("2026-12-28", 1);
+    agent();
+    CHECK(s_console.day_min[1] == 60 && rules_store::load().nominal[1] == 60);
+
+    // A refused PIN gives nothing.
+    s_pin = false;
+    pt_flow::add_extra_minutes(s_console, 15, nullptr);
+    CHECK(given("2026-12-28") == 0);
+}
+
 int main()
 {
     test_rules_need_the_pin();
@@ -467,5 +512,6 @@ int main()
     test_pause_is_not_the_limit();
     test_more_time_during_a_pause();
     test_week_kept();
+    test_group_extra();
     return CHECK_DONE("limits_flow: all tests passed");
 }

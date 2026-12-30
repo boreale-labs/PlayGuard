@@ -116,7 +116,8 @@ constexpr std::string_view KINDS[] = { "limits", "level", "custom", "org", "vr",
 constexpr std::string_view SOURCES[] = { "uniform", "day", "per_day", "week_budget", "extra", "stop", "restore_extra", "bonus", "restore_bonus", "schedule_end",
                                 "remove", "backup", "undo", "first_steps", "overview", "console_lock", "notices",
                                 "rescue", "keep_alarm", "remote", "remote_extra", "remote_stop", "remote_console_lock",
-                                "remote_restore_extra" };
+                                "remote_restore_extra",
+                                "group" };
 
 bool listed(std::span<const std::string_view> list, std::string_view s)
 {

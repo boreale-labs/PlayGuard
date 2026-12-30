@@ -36,7 +36,7 @@ def main():
     folder = Path(sys.argv[1] if len(sys.argv) > 1 else "build/host-tests/sync")
     docs = {}
     for name in ("discovery.json", "state.json", "state_empty.json", "activity.json", "system.json",
-                 "system_empty.json", "games.json"):
+                 "system_empty.json", "games.json", "common.json"):
         path = folder / name
         if not path.exists():
             fail(f"{path} is missing: run make test first")
@@ -62,7 +62,8 @@ def main():
     if keys_of(docs["system_empty.json"]) != system_keys:
         fail("the system document read with nothing available has other keys than a full one")
     # The keys of the document each state topic carries.
-    topic_keys = {"state": state_keys, "system": system_keys, "games": keys_of(docs["games.json"])}
+    topic_keys = {"state": state_keys, "system": system_keys, "games": keys_of(docs["games.json"]),
+                  "common": keys_of(docs["common.json"])}
     uniq = set()
     for oid, c in cmps.items():
         if not re.fullmatch(r"[a-z0-9_]+", oid):

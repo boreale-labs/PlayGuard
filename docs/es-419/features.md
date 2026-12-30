@@ -543,13 +543,13 @@ Lo que une esta consola con otra cosa, una línea para cada una con su estado al
 
 ### Consolas vinculadas
 
-Vincula las consolas en las que juega un mismo niño, una Switch y una Switch 2 por ejemplo, para que compartan un solo tiempo de juego al día. El vínculo se solicita aquí y se acepta en la otra consola, cada una con su PIN.
+Vincula las consolas en las que juega un mismo niño, por ejemplo una Switch y una Switch 2: tienen los mismos ajustes de tiempo de juego y comparten el límite de cada día. Un vínculo se pide aquí y se acepta en la otra consola, cada una con su PIN parental.
 
-- **Tiempo de juego común al día**: El tiempo de juego que las consolas vinculadas comparten en un día: lo que se juega en una se descuenta a las demás. Con 2 h al día, 40 min jugados en la Switch dejan 1 h 20 en la Switch 2. El agente Boréale de cada consola baja el límite del día a lo que el grupo le deja, y nunca lo sube por encima del límite fijado para ese día. Las consolas se avisan a través del broker, en un minuto aproximadamente: si se juega en dos consolas a la vez, el tiempo común puede superarse unos minutos. El tiempo extra dado en una consola es solo de esa consola.
+- **Ajustes del grupo**: los límites diarios, la hora de dormir, el límite semanal y las pausas son los mismos en cada consola vinculada. Cámbialos en cualquiera de ellas o desde Home Assistant: el cambio vale para todas en cuanto se sale de PlayGuard en ellas. El tiempo extra dado hoy vale para el grupo y cuenta una sola vez; *No jugar más hoy* se queda en la consola donde se elige. Lo que se juega en una se descuenta a las otras: con 2 h al día, 40 minutos en la Switch dejan 1 h 20 en la Switch 2.
 - **Margen sin conexión**: Lo que una consola puede jugar todavía del tiempo común cuando ha perdido a las demás (sin red, broker parado). Mientras tanto, las demás consolas le reservan ese mismo tiempo, para que el grupo nunca juegue más que el tiempo común. Una consola en reposo o apagada cuesta por tanto su margen a las demás hasta que vuelve. Con 0 no se reserva nada, y una consola sola no juega más.
 - **Parte guardada para una consola nunca en línea**: Una parte del tiempo común guardada para una consola que nunca está en línea y por eso no puede vincularse: conserva su propio límite fijo, y esa parte se descuenta del tiempo común de las demás.
 - Un vínculo vale cuando las dos consolas lo han confirmado. Con tres consolas, cada par se vincula: acepta las solicitudes que aparecen aquí.
-- Una consola en reposo, apagada o sin red cuesta su margen sin conexión a las demás hasta que vuelve. El tiempo extra dado en una consola es solo de esa consola. El PIN nunca se comparte.
+- Una consola en reposo, apagada o sin red cuesta a las otras su margen sin conexión hasta que vuelve. El PIN nunca se comparte.
 
 ### En tu propio servidor
 

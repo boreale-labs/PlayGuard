@@ -53,3 +53,11 @@ class LinkedConsolesActivity : public aurore::Activity
     AURORE_BIND(aurore::Box,    settings_box, "lk_settings");
     AURORE_BIND(aurore::Label,  note,     "lk_note");
 };
+
+namespace linked_screens
+{
+// On a screen of play-time settings: the line `lk_shared` of its XML, shown
+// while this console is linked (what is set there applies to every linked
+// console), which opens the linked consoles. `shown` false keeps it hidden.
+void shared_line(aurore::Activity& screen, bool shown = true);
+}   // namespace linked_screens

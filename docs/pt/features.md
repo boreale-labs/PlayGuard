@@ -543,13 +543,13 @@ O que liga esta consola a outra coisa, uma linha para cada com o seu estado no f
 
 ### Consolas ligadas
 
-Ligue as consolas em que a mesma criança joga, por exemplo uma Switch e uma Switch 2, para partilharem um só tempo de jogo por dia. A ligação pede-se aqui e aceita-se na outra consola, cada uma com o seu PIN.
+Ligue as consolas em que a mesma criança joga, por exemplo uma Switch e uma Switch 2: mantêm as mesmas definições de tempo de jogo e partilham o limite de cada dia. Uma ligação pede-se aqui e aceita-se na outra consola, cada uma com o seu PIN.
 
-- **Tempo de jogo comum por dia**: O tempo de jogo que as consolas ligadas partilham num dia: o que se joga numa é retirado às outras. Com 2 h por dia, 40 min jogados na Switch deixam 1 h 20 na Switch 2. O agente Boréale de cada consola baixa o limite do dia para o que o grupo lhe deixa, e nunca o sobe acima do limite definido para esse dia. As consolas avisam-se pelo broker, em cerca de um minuto: se se jogar em duas consolas ao mesmo tempo, o tempo comum pode ser ultrapassado em alguns minutos. O tempo extra dado numa consola só vale para essa consola.
+- **Definições do grupo**: os limites diários, a hora de dormir, o limite semanal e as pausas são os mesmos em cada consola ligada. Altere-os em qualquer uma ou no Home Assistant: a alteração vale para todas assim que o PlayGuard for fechado nelas. O tempo extra dado hoje vale para o grupo e conta uma só vez; *Terminar o jogo por hoje* fica na consola onde é escolhido. O que se joga numa é retirado às outras: com 2 h por dia, 40 minutos na Switch deixam 1 h 20 na Switch 2.
 - **Margem offline**: O que uma consola ainda pode jogar do tempo comum quando perdeu as outras (sem rede, broker parado). Entretanto, as outras consolas guardam-lhe o mesmo tempo, para que o grupo nunca jogue mais do que o tempo comum. Uma consola em modo de descanso ou desligada custa, por isso, a sua margem às outras até voltar. Com 0, nada é guardado, e uma consola sozinha deixa de jogar.
 - **Parte guardada para uma consola nunca online**: Uma parte do tempo comum guardada para uma consola que nunca está online e, por isso, não pode ser ligada: mantém o seu próprio limite fixo, e essa parte é retirada do tempo comum das outras.
 - Uma ligação vale quando as duas consolas a confirmaram. Com três consolas, liga-se cada par: aceite os pedidos mostrados aqui.
-- Uma consola em modo de descanso, desligada ou sem rede custa a sua margem offline às outras até voltar. O tempo extra dado numa consola só vale para essa consola. O PIN nunca é partilhado.
+- Uma consola em modo de descanso, desligada ou sem rede custa às outras a sua margem offline até voltar. O PIN nunca é partilhado.
 
 ### No seu próprio servidor
 

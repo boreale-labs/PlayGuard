@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "activity/play_timer_breaks_activity.hpp"
+#include "activity/linked_consoles_activity.hpp"
 
 #include <algorithm>
 #include <iterator>
@@ -37,6 +38,7 @@ int index_of(const std::vector<int>& values, int value)
 
 void PlayTimerBreaksActivity::onContentAvailable()
 {
+    linked_screens::shared_line(*this);
     klog::debug("play_timer_breaks", "PlayTimerBreaksActivity: opened");
     state->setSingleLine(false);
     interval->registerClickAction([this](aurore::View*) {

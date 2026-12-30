@@ -12,6 +12,7 @@
 #include "activity/sync_activity.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
+#include "util/group_store.hpp"
 #include "util/klog.hpp"
 
 using namespace aurore::literals;
@@ -23,7 +24,6 @@ using Status = linked_logic::Status;
 namespace
 {
 // The quick choices, minutes: the pickers' rows before "Another duration".
-const std::vector<uint16_t> QUOTAS = { 60, 90, 120, 180, 240 };
 const std::vector<uint16_t> BUFFERS = { 0, 5, 10, 15, 30, 60 };
 const std::vector<uint16_t> RESERVES = { 30, 60, 90, 120 };
 // The agent's documents are read again while the screen is on top.
@@ -46,6 +46,9 @@ std::string says(const Console& c, const linked_flow::Status& st)
                                                                                     : "playguard/linked/state/seen"_i18n });
         case Status::Linked: break;
     }
+    // Linked and there, with other settings than this console's: on their way.
+    if (c.online == 1 && c.time_rev != 0 && st.time_rev != 0 && c.time_rev != st.time_rev)
+        return "playguard/linked/state/settings_waiting"_i18n;
     // Linked: what the common time knows of it today, else whether it is there.
     for (const linked_logic::Member& m : st.common.members) {
         if (m.id != c.id) continue;
@@ -148,19 +151,7 @@ Lines LinkedConsolesActivity::console_lines()
 Lines LinkedConsolesActivity::settings_lines_()
 {
     const auto has_group = [this]() { return this->st.group.valid && this->st.group.id[0] != '\0' && !this->st.newer; };
-    const auto has_quota = [this, has_group]() { return has_group() && this->st.group.quota_min > 0; };
     const auto greyed = []() { return app::read_only(); };
-    Line quota = settings_lines::value("lk_quota", "timer", "playguard/linked/quota"_i18n, [this]() {
-        return this->st.group.quota_min ? ui::fmt_played(this->st.group.quota_min) : "playguard/common/off"_i18n;
-    }, [this](std::function<void()>) {
-        klog::debug("linked", "tap: shared play time");
-        this->pick_minutes("playguard/linked/quota"_i18n, QUOTAS, this->st.group.quota_min, true, [this](uint16_t v) {
-            linked_flow::set_quota(v, ui::guarded(this->alive, [this]() { this->refresh(); }));
-        });
-    });
-    quota.applies = has_group;
-    quota.greyed = greyed;
-    quota.help = "playguard/help/linked_quota";
     Line cap = settings_lines::value("lk_cap", "shield", "playguard/linked/cap"_i18n, [this]() {
         return ui::fmt_played(sync_group_offline_cap(&this->st.group));
     }, [this](std::function<void()>) {
@@ -169,7 +160,7 @@ Lines LinkedConsolesActivity::settings_lines_()
             linked_flow::set_offline_cap(v, ui::guarded(this->alive, [this]() { this->refresh(); }));
         });
     });
-    cap.applies = has_quota;
+    cap.applies = has_group;
     cap.greyed = greyed;
     cap.help = "playguard/help/linked_cap";
     Line reserved = settings_lines::value("lk_reserved", "lock", "playguard/linked/reserved"_i18n, [this]() {
@@ -180,7 +171,7 @@ Lines LinkedConsolesActivity::settings_lines_()
             linked_flow::set_reserved(v, ui::guarded(this->alive, [this]() { this->refresh(); }));
         });
     });
-    reserved.applies = has_quota;
+    reserved.applies = has_group;
     reserved.greyed = greyed;
     reserved.help = "playguard/help/linked_reserved";
     // Two consoles changed the settings at once: the stricter ones hold until one is saved again.
@@ -191,10 +182,15 @@ Lines LinkedConsolesActivity::settings_lines_()
             linked_flow::save_again(ui::guarded(this->alive, [this]() { this->refresh(); }));
         }));
     });
-    conflict.applies = [this, has_quota]() { return has_quota() && this->st.common.valid && this->st.common.conflict; };
+    // Newer play-time settings not taken yet also read as a conflict, and settle
+    // by themselves: saving again is for the group's own settings.
+    conflict.applies = [this, has_group]() {
+        return has_group() && this->st.common.valid && this->st.common.conflict &&
+               !linked_logic::newer_settings(this->st.time_rev, this->st.consoles);
+    };
     conflict.todo = []() { return true; };
     conflict.greyed = greyed;
-    return { quota, cap, reserved, conflict };
+    return { cap, reserved, conflict };
 }
 
 // "Off" (when `off`), the quick durations, the one set when it is none of them, another one.
@@ -241,8 +237,7 @@ void LinkedConsolesActivity::press(size_t slot)
             break;
         }
         case Status::Request: {
-            const std::string detail = c.quota_min > 0 ? aurore::getStr("playguard/linked/accept/quota", ui::fmt_played((uint16_t)c.quota_min))
-                                                       : "playguard/linked/accept/no_quota"_i18n;
+            const std::string detail = aurore::getStr("playguard/linked/accept/settings", name);
             ui::pick_actions(name, {
                 ui::Choice("playguard/linked/accept/yes"_i18n, [c, after]() { linked_flow::accept(c, after); }, "check", detail),
                 ui::Choice("playguard/linked/accept/no"_i18n, [c, after]() { linked_flow::leave(c, after); }, "stop", "", "",
@@ -289,6 +284,8 @@ void LinkedConsolesActivity::refresh()
         color = "cadran/amber";
     } else if (s.today.kind != Kind::Off) {
         text = linked_flow::today_line(s);
+        if (s.today.extra_min > 0)
+            text += "\n" + aurore::getStr("playguard/linked/extra_today", ui::fmt_played((uint16_t)s.today.extra_min));
         if (s.today.kind == Kind::Known && s.today.left_min >= 0)
             text += "\n" + aurore::getStr("playguard/linked/left_here", ui::fmt_played((uint16_t)s.today.left_min));
         if (s.today.kind == Kind::Known && !s.today.applied) {
@@ -302,10 +299,13 @@ void LinkedConsolesActivity::refresh()
             color = "cadran/amber";
         }
     } else if (s.linked > 0) {
-        text = "playguard/linked/no_quota"_i18n;
+        text = s.common.valid ? "playguard/linked/no_limit_today"_i18n : "playguard/linked/not_told"_i18n;
     } else {
         text = "playguard/linked/about"_i18n;
     }
+    // Settings changed on another console wait for PlayGuard to be left.
+    if (const Console* from = s.newer ? nullptr : linked_logic::newer_settings(s.time_rev, s.consoles))
+        text += "\n" + aurore::getStr("playguard/linked/settings_waiting", linked_flow::name_of(*from));
     ui::set_text(status, text);
     status->setThemeColor("textColor", color);
 
@@ -318,7 +318,27 @@ void LinkedConsolesActivity::refresh()
     const bool group = s.group.valid && s.group.id[0] != '\0' && !s.newer;
     ui::set_visible(settings_header.getView(), group);
     ui::set_visible(settings_box.getView(), group);
-    ui::set_text(note, group && s.group.quota_min > 0 ? "playguard/linked/note_time"_i18n : "playguard/linked/note"_i18n);
-    klog::debug("linked", "shown: {} console(s), {} linked, group {}, quota {} min, common time {}", s.consoles.size(), s.linked,
-                group ? "set" : "none", s.group.quota_min, sync_common_status_name(s.common.status));
+    ui::set_text(note, group && s.linked > 0 ? "playguard/linked/note_time"_i18n : "playguard/linked/note"_i18n);
+    klog::debug("linked", "shown: {} console(s), {} linked, group {}, settings revision {}, common time {}", s.consoles.size(), s.linked,
+                group ? "set" : "none", s.time_rev, sync_common_status_name(s.common.status));
 }
+
+namespace linked_screens
+{
+
+void shared_line(aurore::Activity& screen, bool shown)
+{
+    auto* cell = dynamic_cast<aurore::DetailCell*>(screen.getContentView()->getView("lk_shared"));
+    if (!cell) return;
+    const bool linked = shown && group_store::shared();
+    ui::set_visible(cell, linked);
+    if (!linked) return;
+    klog::debug("linked", "settings screen: the group line is shown");
+    cell->registerClickAction([](aurore::View*) {
+        klog::debug("linked", "tap: the group line of a settings screen");
+        aurore::Application::pushActivity(new LinkedConsolesActivity());
+        return true;
+    });
+}
+
+}   // namespace linked_screens

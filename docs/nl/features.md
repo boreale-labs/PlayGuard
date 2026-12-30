@@ -543,13 +543,13 @@ Wat deze console met iets anders verbindt, elk op een eigen regel met de status 
 
 ### Gekoppelde consoles
 
-Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een Switch 2, zodat ze één speeltijd per dag delen. Een koppeling wordt hier gevraagd en op de andere console aanvaard, elk met haar pincode.
+Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een Switch 2: ze houden dezelfde speeltijdinstellingen en delen de limiet van elke dag. Een koppeling vraag je hier aan en accepteer je op de andere console, elk met zijn eigen pincode.
 
-- **Gedeelde speeltijd per dag**: De speeltijd die de gekoppelde consoles op een dag delen: wat op de ene wordt gespeeld, gaat van de andere af. Met 2 u per dag laten 40 min op de Switch nog 1 u 20 over op de Switch 2. De Boréale-agent van elke console verlaagt de daglimiet tot wat de groep overlaat, en verhoogt die nooit boven de limiet die voor die dag is ingesteld. De consoles melden het elkaar via de broker, in ongeveer een minuut: wordt er op twee consoles tegelijk gespeeld, dan kan de gedeelde tijd een paar minuten worden overschreden. Extra tijd op een console geldt alleen voor die console.
+- **Instellingen van de groep**: daglimieten, bedtijd, weeklimiet en pauzes zijn op elke gekoppelde console hetzelfde. Wijzig ze op een willekeurige console of in Home Assistant: de wijziging geldt voor allemaal zodra PlayGuard daar is verlaten. Extra tijd die vandaag wordt gegeven geldt voor de groep en telt één keer; *Vandaag niet meer spelen* blijft op de console waar je het kiest. Wat op de ene wordt gespeeld, gaat van de andere af: met 2 u per dag laten 40 minuten op de Switch nog 1 u 20 over op de Switch 2.
 - **Offlinebuffer**: Wat een console nog van de gedeelde tijd mag spelen als ze de andere kwijt is (geen netwerk, broker uit). Intussen houden de andere consoles dezelfde tijd voor haar apart, zodat de groep nooit meer speelt dan de gedeelde tijd. Een console in slaapstand of uitgeschakeld kost de andere dus haar buffer tot ze terug is. Bij 0 wordt niets apart gehouden, en speelt een console alleen niets meer.
 - **Deel voor een console die nooit online is**: Een deel van de gedeelde tijd voor een console die nooit online is en dus niet gekoppeld kan worden: ze houdt haar eigen vaste limiet, en dat deel gaat van de gedeelde tijd van de andere af.
 - Een koppeling geldt zodra beide consoles ze hebben bevestigd. Met drie consoles wordt elk paar gekoppeld: aanvaard de verzoeken die hier staan.
-- Een console in slaapstand, uitgeschakeld of zonder netwerk kost de andere haar offlinebuffer tot ze terug is. Extra tijd op een console geldt alleen voor die console. De pincode wordt nooit gedeeld.
+- Een console in slaapstand, uitgeschakeld of zonder netwerk kost de andere zijn offlinebuffer tot hij terug is. De pincode wordt nooit gedeeld.
 
 ### Op je eigen server
 

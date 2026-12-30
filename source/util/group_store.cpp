@@ -24,6 +24,16 @@ std::string common_file()
     return paths::nand_dir() + "/sync/common.json";
 }
 
+namespace
+{
+std::function<void()> s_tell;
+}
+
+void on_saved(std::function<void()> tell)
+{
+    s_tell = std::move(tell);
+}
+
 Loaded load()
 {
     Loaded l;
@@ -36,8 +46,8 @@ Loaded load()
     if (l.group.newer) klog::warn("group", "group.json was written by a newer version ({} bytes): read as no group, left alone", l.raw.size());
     else if (!l.group.valid) klog::warn("group", "group.json is not readable ({} bytes): read as no group", l.raw.size());
     else
-        klog::debug("group", "group.json read: group {}, {} member(s), quota {} min, revision {}", l.group.id[0] ? "set" : "none",
-                    l.group.n_members, l.group.quota_min, l.group.rev);
+        klog::debug("group", "group.json read: group {}, {} member(s), revision {}", l.group.id[0] ? "set" : "none",
+                    l.group.n_members, l.group.rev);
     return l;
 }
 
@@ -53,6 +63,7 @@ bool save(const Loaded& l, std::string* error)
         const bool gone = std::remove(file().c_str()) == 0;
         std::remove((file() + ".tmp").c_str());
         klog::info("group", "no member left: group.json {}", gone ? "removed" : "was not there");
+        if (s_tell) s_tell();
         return true;
     }
     char   out[SYNC_GROUP_FILE_MAX];
@@ -73,8 +84,8 @@ bool save(const Loaded& l, std::string* error)
         klog::error("group", "group.json not written: {}", why);
         return false;
     }
-    klog::info("group", "group.json written ({} bytes): {} member(s), quota {} min, revision {}", n, l.group.n_members, l.group.quota_min,
-               l.group.rev);
+    klog::info("group", "group.json written ({} bytes): {} member(s), revision {}", n, l.group.n_members, l.group.rev);
+    if (s_tell) s_tell();
     return true;
 }
 
@@ -92,6 +103,12 @@ std::string common_text()
     paths::read_file(common_file(), text);
     klog::verbose("group", "common.json: {} bytes", text.size());
     return text;
+}
+
+bool shared()
+{
+    const Loaded l = load();
+    return l.group.valid && !l.group.newer && l.group.id[0] && sync_group_active(&l.group);
 }
 
 bool holds_rules()

@@ -8,6 +8,7 @@
 #include "action/breaks_flow.hpp"
 #include "action/week_budget_flow.hpp"
 #include "action/history_flow.hpp"
+#include "action/linked_flow.hpp"
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/session_pause.hpp"
@@ -344,6 +345,17 @@ void import(const sync_files::AgentEvent& ev, const std::string& when)
     for (size_t i = 0; i < ev.after.size() && i < 7; i++) out.after[i] = ev.after[i];
     out.source = ev.source.c_str();
     out.console_lock_after = ev.console_lock_after;
+    // A play-time setting the agent took from a linked console (entities
+    // "group_limits", "group_bedtime", "group_bedtime_end"): the payload is
+    // that console's id, said by its name.
+    if (ev.source == "group") {
+        const std::string from = linked_flow::name_of_id(ev.payload);
+        if (out.change == SyncChange_Limits)
+            history_flow::record_values("limits", values(out.before, 7), values(out.after, 7), "group", from, when);
+        else
+            history_flow::record_event("bedtime", "group", from, when);
+        return;
+    }
     record(o, out, nullptr, when);
 }
 
