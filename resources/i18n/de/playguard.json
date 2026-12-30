@@ -2257,26 +2257,8 @@
         "write_err": "Die Pausen konnten nicht auf der SD-Karte gespeichert werden."
     },
     "server": {
-        "title": "Lantern-Server",
-        "off_title": "Noch nicht verbunden",
-        "connect": "Server verbinden",
         "backups": "Verschlüsselte Sicherungen",
-        "not_connected": "Nicht verbunden",
         "signed_out": "Neu anmelden",
-        "connect_why": "Verbinden Sie PlayGuard mit Ihrem eigenen Lantern-Server. Was dieser Server für PlayGuard tun kann, steht dann hier. Auch die anderen Boréale-Apps dieser Konsole nutzen ihn.",
-        "note_asking": "PlayGuard fragt den Server, was er für PlayGuard tun kann…",
-        "note_nothing": "Dieser Server bietet PlayGuard derzeit nichts an.",
-        "note_silent": "Der Server antwortet derzeit nicht.",
-        "note_signed_out": "Der Server akzeptiert den Zugang dieser Konsole nicht mehr. Melden Sie sich neu an, um fortzufahren.",
-        "find": "In diesem Netzwerk suchen",
-        "type": "Adresse eingeben",
-        "other": "Anderen Server verwenden",
-        "sign_in_again": "Neu anmelden",
-        "forget": "Diesen Server trennen",
-        "forget_ask": "{} trennen?\n\nEs wird nichts mehr an ihn gesendet. Der Zugang dieser Konsole wird dort entzogen, und was sie geteilt hat, wird gelöscht; Summen ohne Namen können bleiben. Die Sicherungen, die er schon hat, bleiben dort: Um sie zu löschen, öffnen Sie zuerst Verschlüsselte Sicherungen.",
-        "save_failed": "Der Server konnte nicht gespeichert werden",
-        "held": "Wartet auf deine Zustimmung",
-        "away": "Von PlayGuard nicht mehr genutzt",
         "what": "Spielverlauf, Limits und Einstellungen"
     },
     "help": {
@@ -2416,9 +2398,6 @@
         },
         "server_messages": {
             "what": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten."
-        },
-        "server_sharing": {
-            "what": "Sie entscheiden, was diese Konsole dem Server mitteilt. Die PIN wird vor einem Ja verlangt, nie zum Beenden."
         },
         "restrictions": {
             "what": "Was das Kind ohne Geheimzahl öffnen und tun darf: eine fertige Stufe nach Alter oder „Nutzerdefiniert“, deren Einstellungen Sie einzeln wählen. Auch das Alterseinstufungssystem und der VR-Modus stehen dort.",

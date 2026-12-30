@@ -2257,26 +2257,8 @@
         "write_err": "The pauses could not be saved to the SD card."
     },
     "server": {
-        "title": "Lantern server",
-        "off_title": "Not connected yet",
-        "connect": "Connect a server",
         "backups": "Encrypted backups",
-        "not_connected": "Not connected",
         "signed_out": "Sign in again",
-        "connect_why": "Connect PlayGuard to your own Lantern server. What that server can do for PlayGuard shows here. The other Boréale apps of this console use it too.",
-        "note_asking": "Asking the server what it can do for PlayGuard…",
-        "note_nothing": "This server has nothing for PlayGuard at the moment.",
-        "note_silent": "The server does not answer at the moment.",
-        "note_signed_out": "The server no longer takes this console's access. Sign in again to go on.",
-        "find": "Find on this network",
-        "type": "Enter its address",
-        "other": "Use another server",
-        "sign_in_again": "Sign in again",
-        "forget": "Disconnect this server",
-        "forget_ask": "Disconnect {}?\n\nNothing more is sent to it. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",
-        "save_failed": "The server could not be saved",
-        "held": "Waiting for your agreement",
-        "away": "No longer used by PlayGuard",
         "what": "play history, limits and settings"
     },
     "help": {
@@ -2416,9 +2398,6 @@
         },
         "server_messages": {
             "what": "The people who run this server can write to you here, and you can answer."
-        },
-        "server_sharing": {
-            "what": "You choose what this console tells the server. The PIN is asked before a yes, never to stop."
         },
         "restrictions": {
             "what": "What the child may open and do without the PIN: a ready-made level by age, or Custom, whose settings you choose one by one. The rating organisation and VR mode are there too.",

@@ -5,15 +5,11 @@
 // the homebrews are another app's to say.
 //
 // The PIN before a yes, never to refuse nor to stop. Nothing is sent while a
-// game is open. UI thread only, but for offer().
+// game is open. UI thread only.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
-#include <functional>
-#include <string>
-
 #include "lantern_kit/servers.hpp"
-#include "util/sharing.hpp"
 
 namespace aurore
 {
@@ -37,22 +33,5 @@ void tick();
 void ask(const lantern_kit::Server& server);
 // The setting: what is on, to change or stop.
 void open();
-
-// Where this console stands with `server`.
-struct Standing
-{
-    sharing::Offer offer = sharing::Offer::NONE;   // whether a menu names the sharing
-    bool held = false;   // it answers this app nothing until what it requires is agreed to
-    bool owes = false;   // something it requires is not agreed to
-    bool away = false;   // this app calls it no more: what it requires was refused or stopped
-};
-// Blocking, off the UI thread.
-Standing standing(const lantern_kit::Server& server);
-
-// "This server now asks…", for one that holds this app or that it stays away
-// from: agreeing brings it back. `done` once answered or left.
-void terms(std::function<void()> done);
-// The same by itself, once a run for each server, when it is found holding.
-void terms_once(const std::string& uid, std::function<void()> done);
 
 }   // namespace server_sharing_flow

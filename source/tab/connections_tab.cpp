@@ -11,10 +11,11 @@
 #include "action/components_setup.hpp"
 #include "action/lantern_server_flow.hpp"
 #include "action/message_links.hpp"
+#include "action/server_screen.hpp"
+#include "action/servers_flow.hpp"
 #include "action/switch2_agent.hpp"
 #include "action/sync_flow.hpp"
 #include "action/linked_flow.hpp"
-#include "activity/lantern_server_activity.hpp"
 #include "activity/linked_consoles_activity.hpp"
 #include "activity/settings_activity.hpp"
 #include "activity/sync_activity.hpp"
@@ -69,7 +70,7 @@ ConnectionsTab::ConnectionsTab()
     : TabBase("xml/tab/connections.xml", false), list(this), rows(this->list.content(), this->menu())
 {
     this->list.apply(this->rows.icons());
-    this->mark(this->rows.cell("bh_server"), { "server_backup" });
+    this->mark(this->rows.cell("sl_servers"), { "server_backup" });
     // The list again: built anew when the language changed, its words are to be
     // read in the new one. Before the line says anything.
     components_setup::install();
@@ -105,7 +106,7 @@ Lines ConnectionsTab::menu()
     };
     return { settings_lines::opens("bh_remote", "home", "playguard/sync/title"_i18n, {}, []() { aurore::Application::pushActivity(new SyncActivity()); }),
              linked,
-             settings_lines::opens("bh_server", "server", "playguard/server/title"_i18n, {}, []() { aurore::Application::pushActivity(new LanternServerActivity()); }),
+             server_screen::line(),
              components,
              plugin,
              homebrews };
@@ -132,13 +133,9 @@ void ConnectionsTab::refresh()
     }
     aurore::Logger::verbose("connections: SD card read for the components and the homebrews");
     this->show_components();
-    bool              todo   = false;
-    const std::string server = LanternServerActivity::summary(todo);
-    // Its unread messages first: they are what one opens it for.
-    const std::string unread = !todo && message_links::shown() ? message_links::detail() : "";
-    this->say("bh_server", unread.empty() ? server : unread, todo ? TODO : CALM);
-    lantern_server_flow::look(this->server_changed());
+    servers_flow::look();
     message_links::look(this->server_changed());
+    lantern_server_flow::look(this->server_changed());
     this->read_homebrews();
     this->rows.refresh();
     this->list.sync();
@@ -174,7 +171,7 @@ void ConnectionsTab::show_components()
     this->say("bh_components", installed.empty() ? kit_text::str("component/not_installed") : settings_lines::summary(installed), CALM);
 }
 
-// refresh(), the server said again at once: it is read from the SD card.
+// refresh() at once: what a server has to say is read from the SD card.
 std::function<void()> ConnectionsTab::server_changed()
 {
     return ui::guarded(this->alive, [this]() {

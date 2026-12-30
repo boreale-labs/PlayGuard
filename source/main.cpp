@@ -59,6 +59,7 @@
 #include "action/rollback_flow.hpp"
 #include "action/rollback_hooks.hpp"
 #include "action/server_backup_flow.hpp"
+#include "action/server_screen.hpp"
 #include "action/session_pause.hpp"
 #include "action/sync_flow.hpp"
 #include "action/time_up_screen.hpp"
@@ -693,6 +694,7 @@ int main(int argc, char* argv[])
     // choice of the system, before anything reads them.
     lantern_server_flow::share_servers();
     server_sharing_flow::install();
+    server_screen::install();
     // Under logs/ but not logs: the block reference and its interrupted
     // write (util/pt_block.hpp), which "Delete the log files" leaves.
     data_cleanup::keep_log("play_timer/block.json");

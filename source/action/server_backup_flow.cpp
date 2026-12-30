@@ -12,7 +12,8 @@
 #include "action/lantern_server_flow.hpp"
 #include "action/notices.hpp"
 #include "action/pin_lock.hpp"
-#include "activity/lantern_server_activity.hpp"
+#include "action/servers_flow.hpp"
+#include "kit_text.hpp"
 #include "lantern_kit/backup_choice.hpp"
 #include "lantern_kit/platform.hpp"
 #include "lantern_kit/session.hpp"
@@ -78,7 +79,9 @@ void start()
         return;
     }
     app_backup_flow::start_daily(*server, app_of(nullptr),
-                                 { notices::open_label("playguard/server/title"_i18n), []() { aurore::Application::pushActivity(new LanternServerActivity("sv_backups")); } },
+                                 { notices::open_label(kit_text::str("servers/title")), []() {
+                                     if (const auto used = lantern_server_flow::current()) servers_flow::open_server(used->id);
+                                 } },
                                  []() { ui::refresh_shown_tab(); });
 }
 

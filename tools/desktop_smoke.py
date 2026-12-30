@@ -1618,6 +1618,23 @@ def go_to(label, direction="Down", most=25):
         fail(f"no line {label!r} reached with {direction} (the focus on {focused()!r})")
 
 
+def add_server():
+    """From Connections' line, the Lantern servers' list (empty): finds the made-up one and keeps it, up to
+    its sign-in screen."""
+    key("Return")              # the list, on "Find on this network"
+    pause(KEY_BEFORE)
+    key("Return")
+    time.sleep(1.5)
+    key("Return")              # the one found
+
+
+def server_page():
+    """From the list just after a server was added: its page."""
+    key("Up")                  # its card, above "Find on this network"
+    key("Return")
+    time.sleep(2)
+
+
 def homebrew_menu(direction="Down"):
     """From Protected homebrew, opens the homebrew menu's own screen: the focus
     on its card."""
@@ -4896,13 +4913,11 @@ if SERVER_BACKUP:
         return sorted(n for n in os.listdir(shelf_dir) if n.endswith(".bak")) if os.path.isdir(shelf_dir) else []
     key("Down", steps("dashboard", "connections"))
     key("Right")
-    go_to("Lantern server")
+    go_to("Lantern servers")
     shot("01_history")
-    key("Return")              # its screen: only how to connect one
+    key("Return")              # the list: none yet
     pause(KEY_BEFORE)
-    shot("01_not_connected")
-    key("Return")              # Connect a server
-    shot("02_connect")
+    shot("01_no_server")
     key("Return")              # Find on this network
     time.sleep(1.5)
     shot("03_found")
@@ -4914,6 +4929,8 @@ if SERVER_BACKUP:
     shot("05_signed_in")
     key("Return")
     time.sleep(2)
+    shot("05b_list")
+    server_page()
     go_to("Encrypted backups")
     shot("06_offered")
     key("Return")
@@ -5005,47 +5022,77 @@ if SERVER_BACKUP:
         fail("the backups are still agreed to after Stop")
     if len(kept()) != 1:
         fail("Stop erased the backup it was to keep")
-    key("Escape")
-    time.sleep(1)
-    go_to("Connection", "Up")
-    key("Return")
+    key("Escape")              # the server's page
     time.sleep(1)
     before_leaving = kept()
-    # Another Boréale app's server in the shared list: it can be picked, and disconnecting this one keeps it.
+    # Another Boréale app's server in the shared list: this one is renamed, the other moved to another
+    # address and used here instead, then this one removed, which keeps the other.
     other = "aaaaaaaaaaaaaaaa"
+    def listed():
+        with open(lantern_file(data_dir, "servers.json"), encoding="utf-8") as f:
+            return json.load(f).get("servers", [])
     with open(lantern_file(data_dir, "servers.json"), encoding="utf-8") as f:
         shared = json.load(f)
-    shared["servers"].append({"id": other, "name": "Office shelf", "lan_url": "https://office.example.org", "uid": "office-uid"})
+    mine = shared["servers"][0]["id"]
+    shared["servers"].append({"id": other, "name": "Office shelf", "lan_url": "https://office.example.org"})
     with open(lantern_file(data_dir, "servers.json"), "w", encoding="utf-8") as f:
         json.dump(shared, f)
+    key("Escape")              # the list
+    time.sleep(3)
+    shot("23_two_servers")
+    server_page()              # the first card: this one
+    go_to("Name", "Down")
+    key("Return")
+    time.sleep(1)
+    for _ in range(40):
+        key("BackSpace")
+    for c in "attic":
+        key(c)
+    key("Return")
+    time.sleep(1.5)
+    shot("23b_renamed")
+    wait_until("the new name in servers.json", lambda: listed()[0].get("name") == "attic")
     key("Escape")
     time.sleep(1)
+    key("Down")                # the other one's card
+    key("Return")
+    time.sleep(1.5)
+    shot("23c_other_server")
+    go_to("Addresses")
     key("Return")
     time.sleep(1)
-    shot("23_server")
-    go_to("Use another server")
+    key("Return")              # On this network
+    time.sleep(1)
+    for _ in range(60):
+        key("BackSpace")
+    pause(KEY_BEFORE)          # typed: ":" and "/" need their Shift
+    subprocess.run(["xdotool", "type", "--delay", "60", "https://office2.example.org"], env=env)
+    time.sleep(1)
+    key("Return")
+    time.sleep(1.5)
+    shot("23d_address")
+    wait_until("the new address in servers.json", lambda: listed()[1].get("lan_url") == "https://office2.example.org")
+    key("Escape")              # the addresses
+    time.sleep(1)
+    key("Escape")              # the list
+    time.sleep(1)
+    key("Return")              # this one's page again
+    time.sleep(1.5)
+    go_to("Remove this server")
     key("Return")
     time.sleep(1)
-    shot("23b_other_servers")
-    key("Escape")
-    time.sleep(1)
-    key("Return")
-    time.sleep(1)
-    go_to("Disconnect this server")
-    key("Return")
-    time.sleep(1)
-    shot("24_disconnect_ask")
+    shot("24_remove_ask")
     key("Right")
     key("Return")
-    time.sleep(2)
-    shot("25_disconnected")
-    left = [s["id"] for s in json.load(open(lantern_file(data_dir, "servers.json"), encoding="utf-8")).get("servers", [])]
+    time.sleep(3)
+    shot("25_removed")
+    left = [s["id"] for s in listed()]
     if left != [other]:
-        fail("disconnecting did not leave the other app's server alone: " + repr(left))
-    if kept() != before_leaving:
-        fail("disconnecting changed the backups on the server: " + repr(kept()))
+        fail("removing did not leave the other app's server alone: " + repr(left))
+    if mine in left or kept() != before_leaving:
+        fail("removing changed the backups on the server: " + repr(kept()))
     if json.load(open(os.path.join(shelf_dir, "state.json"), encoding="utf-8")).get("devices"):
-        fail("disconnecting did not withdraw the console's access")
+        fail("removing did not withdraw the console's access")
     def next_starts():
         """The backup of the day: sent at the next start once a day has gone by and something changed, then
         refused by a server that takes no new ones, which the bell says."""
@@ -5086,16 +5133,13 @@ if SERVER_MESSAGES:
             return json.load(f)
     key("Down", steps("dashboard", "connections"))
     key("Right")
-    go_to("Lantern server")
-    key("Return")              # its screen
-    pause(KEY_BEFORE)
-    key("Return")              # Connect a server
-    key("Return")              # Find on this network
-    time.sleep(1.5)
-    key("Return")
+    go_to("Lantern servers")
+    add_server()
     wait_log("the sign-in", "signed in, uid kept", 15)
     time.sleep(1)
     key("Return")
+    time.sleep(2)
+    server_page()
     wait_log("the look at the messages", "this console has no right to them, signing in again asks for it", 15)
     time.sleep(1)
     go_to("Messages")
@@ -5242,18 +5286,18 @@ if SERVER_TERMS:
                 fail(f"never logged: {text}")
             time.sleep(0.25)
         time.sleep(2)
-    def connect():
-        key("Return")          # Connect a server
-        key("Return")          # Find on this network
-        time.sleep(1.5)
-        key("Return")
+    def connect(again=False):
+        if again:              # refused: the server stays on the list, its page signs in
+            server_page()
+            go_to("Sign in", "Down")
+            key("Return")
+        else:
+            add_server()
         time.sleep(4)
     pairing("waiting")
     key("Down", steps("dashboard", "connections"))
     key("Right")
-    go_to("Lantern server")
-    key("Return")
-    pause(KEY_BEFORE)
+    go_to("Lantern servers")
     connect()
     shot("01_agreement_first")
     key("Return")              # See what it asks for
@@ -5267,9 +5311,11 @@ if SERVER_TERMS:
     shot("02_refused")
     if os.path.exists(os.path.join(shelf_dir, "signed_in")):
         fail("signed in although what is required was refused")
+    key("Down")                # Back: the server stays on the list
     key("Return")
     time.sleep(2)
-    connect()
+    shot("02b_list")
+    connect(again=True)
     key("Return")
     time.sleep(2)
     key("Right")               # Agree and connect
@@ -5301,12 +5347,12 @@ if SERVER_TERMS:
         key("Down", steps("dashboard", "connections"))
         key("Right")
         shot("07_connections_held")
-        go_to("Lantern server")
+        go_to("Lantern servers")
         key("Return")
         time.sleep(3)
-        shot("08_shown_once")
-        key("Escape")
-        time.sleep(2)
+        shot("08_list_held")
+        key("Return")          # its page
+        time.sleep(3)
         shot("09_held")
         go_to("See what it asks for", most=8)
         key("Return")
@@ -5349,8 +5395,7 @@ if SERVER_SHARING:
             time.sleep(0.5)
         fail(f"{what}: the server has {told()!r}")
     def connect(question, accepted):
-        """Signs in from the server's screen, then accepts all it asks for; what it was then told."""
-        key("Return")
+        """Adds the server from the list, then accepts all it asks for; what it was then told."""
         key("Return")          # Find on this network
         time.sleep(1.5)
         key("Return")
@@ -5369,8 +5414,8 @@ if SERVER_SHARING:
         return kept
     key("Down", steps("dashboard", "connections"))
     key("Right")
-    go_to("Lantern server")
-    key("Return")              # its screen, on Connect a server
+    go_to("Lantern servers")
+    key("Return")              # the list
     pause(KEY_BEFORE)
     kept = connect("01_question", "02_accepted")
     document = kept["document"]
@@ -5380,6 +5425,7 @@ if SERVER_SHARING:
         fail("the system says more than its version, its model, Atmosphère and the agent: " + repr(document["system"]))
     if not document["play"]["titles"] or any(set(t) != {"title_id", "weeks"} for t in document["play"]["titles"]):
         fail("the minutes by week are not there, or say more than the game and the week: " + repr(document["play"]))
+    server_page()
     go_to("Sharing with the server")
     shot("03_history")
     key("Return")
@@ -5409,14 +5455,14 @@ if SERVER_SHARING:
     shot("09_all_stopped")
 
     def goodbye(up):
-        """Disconnects the server: its access and what was shared go there too, or what the person is told
+        """Removes the server: its access and what was shared go there too, or what the person is told
         when it does not answer."""
         if up:
             key("Escape")      # the setting
             time.sleep(1)
-            go_to("Connection", direction="Up")
-        key("Return")
-        go_to("Disconnect this server", most=4)
+        else:
+            server_page()
+        go_to("Remove this server")
         key("Return")
         time.sleep(1)
         shot("10_disconnect" if up else "14_disconnect_down")
@@ -5453,19 +5499,15 @@ if SERVER_MAINTENANCE:
     key("Down", steps("play_timer", "connections"))
     key("Return")
     time.sleep(1)
-    go_to("Lantern server")
-    key("Return")              # its screen, on Connect a server
-    pause(KEY_BEFORE)
-    key("Return")
-    key("Return")              # Find on this network
-    time.sleep(1.5)
-    key("Return")
+    go_to("Lantern servers")
+    add_server()
     wait_log("the sign-in", "signed in, uid kept", 15)
     time.sleep(3)
     key("Right")               # what it asks to know: no, thanks
     key("Down")
     key("Return")
     time.sleep(2)
+    server_page()
     go_to("Messages")
     shot("01_no_maintenance")
     put_in("planned")
@@ -5487,10 +5529,13 @@ if SERVER_MAINTENANCE:
     key("Return")
     time.sleep(3)
     shot("05_still")
+    key("Escape")              # the list
+    time.sleep(2)
+    shot("05b_list_maintenance")
     key("Escape")
     time.sleep(4)
     shot("06_connections")
-    go_to("Lantern server")
+    go_to("Lantern servers")
     key("Return")
     time.sleep(1)
     os.remove(flag)

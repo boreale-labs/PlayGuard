@@ -56,7 +56,6 @@ ACTION_SCREENS = {
                                   "activity/console_screens.hpp",               # Console's Information
                                   "tab/clock_tab.hpp"},
     "source/action/profile_flow.cpp": {"activity/profiles_activity.hpp"},       # the profiles' screen
-    "source/action/server_backup_flow.cpp": {"activity/lantern_server_activity.hpp"},   # what the backup's notice opens
     "source/action/switch2_agent.cpp": {"activity/settings_activity.hpp"},       # the Switch 2 agent's screen
     "source/action/sys_notes_flow.cpp": {"activity/sys_notes_activity.hpp"},    # the release notes' screen
 }

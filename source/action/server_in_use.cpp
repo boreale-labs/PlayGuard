@@ -49,4 +49,12 @@ void keep_own()
     if (!save(own.front().uid, &why)) klog::warn("lantern", "server in use not kept: {}", why);
 }
 
+bool takes_over(const std::vector<lantern_kit::Server>& servers, const std::string& kept, const std::string& signed_uid)
+{
+    if (kept.empty() || kept == signed_uid) return true;
+    for (const lantern_kit::Server& s : servers)
+        if (s.uid == kept) return false;
+    return true;
+}
+
 }   // namespace server_in_use
