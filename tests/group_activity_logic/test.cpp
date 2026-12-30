@@ -196,5 +196,5 @@ int main()
     test_partial_and_holes();
     test_choices();
     test_progress();
-    CHECK_DONE("group_activity_logic");
+    return CHECK_DONE("group_activity_logic");
 }
