@@ -8,8 +8,10 @@
 #include <format>
 #include <map>
 #include <optional>
+#include <set>
 #include <utility>
 
+#include "action/group_activity.hpp"
 #include "action/history_flow.hpp"
 #include "action/settings_facts.hpp"
 #include "action/sync_agent.hpp"
@@ -17,10 +19,13 @@
 #include "action/sync_id.hpp"
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
+#include "core/local_time.h"
 #include "core/platform.h"
 #include "core/playstats.h"
 #include "ui/play_ui.hpp"
 #include "util/agent_client.hpp"
+#include "util/date.hpp"
+#include "util/group_history_store.hpp"
 #include "util/group_store.hpp"
 #include "util/klog.hpp"
 #include "util/people_store.hpp"
@@ -145,6 +150,11 @@ bool commit(group_store::Loaded& l, const std::string& said)
     if (!holds) rules_release();
     // Nothing is kept of a console unlinked here; who plays goes with the group.
     people_store::prune(holds ? l.group : SyncGroup{});
+    std::set<std::string> members;
+    for (size_t i = 0; holds && i < l.group.n_members; i++)
+        if (l.group.members[i].state != SyncMember_Left) members.insert(l.group.members[i].id);
+    group_history_store::prune(members);
+    group_activity::drop();
     s_recent.reset();
     history_flow::record_event("group", "", said);
     ui::notify(said);
@@ -479,6 +489,62 @@ void save_again(std::function<void()> done)
         g.rev++;   // the same settings, as a revision above the other console's
         return true;
     }, "playguard/linked/done/saved_again"_i18n, done);
+}
+
+namespace
+{
+int64_t today_number()
+{
+    u64 now = 0;
+    LocalTime local{};
+    if (!time_local_now(&now, &local) || !now) return 0;
+    return date::days_from_civil({ local.year, local.month, local.day });
+}
+}   // namespace
+
+History history(const std::string& console)
+{
+    History h;
+    h.today    = today_number();
+    h.choice   = group_activity::choice_of(group_history_store::text(), console, h.today);
+    h.progress = group_activity::progress(group_history_store::index_text(console));
+    return h;
+}
+
+std::string back_words(const group_activity::Choice& c)
+{
+    using group_activity::Back;
+    switch (c.back) {
+        case Back::None: return "playguard/linked/history/none"_i18n;
+        case Back::All: return "playguard/linked/history/all"_i18n;
+        case Back::Recent: return "playguard/linked/history/recent"_i18n;
+        default: return aurore::getStr("playguard/linked/history/from", ui::day_text(c.from));
+    }
+}
+
+void set_history(const Console& c, group_activity::Back back, std::function<void()> done)
+{
+    if (!allowed("how far back")) return finish(done);
+    const int64_t today = today_number();
+    if (!today) {
+        klog::warn("group", "history choice not saved: the date is not known");
+        ui::error("playguard/linked/err/save"_i18n, "");
+        return finish(done);
+    }
+    std::string why;
+    if (!group_history_store::choose(c.id, back, today, &why)) {
+        ui::error("playguard/linked/err/save"_i18n, why);
+        return finish(done);
+    }
+    const std::string said = aurore::getStr("playguard/linked/history/done", name_of(c),
+                                            back_words(group_activity::choice_of(group_history_store::text(), c.id, today)));
+    klog::info("group", "history of console ··{}: choice {}", tail(c.id), (int)back);
+    group_activity::drop();
+    s_recent.reset();
+    history_flow::record_event("group", "", said);
+    ui::notify(said);
+    tell_agent();   // it reads the choice at its next turn: now
+    finish(done);
 }
 
 }   // namespace linked_flow

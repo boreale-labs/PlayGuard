@@ -5,7 +5,10 @@
      console's play data, the games most played over the period as cards
      (tab/activity_tab.cpp fills ac_cards); under them the ways to every game
      of the period (activity/games.xml), to its days and figures
-     (activity/play_summary.xml) and to the hours played (activity/play_hours.xml). -->
+     (activity/play_summary.xml) and to the hours played (activity/play_hours.xml).
+     With consoles linked, a chip chooses whose play time: this console (all of
+     the above) or the group, one console or one person (ac_group, filled by
+     tab/activity_group.cpp). -->
 
 <aurore:Box
     width="auto"
@@ -29,6 +32,11 @@
             <aurore:Box id="ac_head" axis="column" alignItems="stretch">
                 <aurore:Box axis="row" alignItems="center" marginBottom="14">
                     <aurore:Box id="ac_accounts" axis="row" alignItems="center" grow="1.0" width="0"/>
+                    <aurore:Box id="ac_scope" focusable="true" hideHighlightBackground="true" highlightCornerRadius="22" shrink="0" axis="row" alignItems="center" height="44" paddingLeft="18" paddingRight="18" cornerRadius="22" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/line" borderThickness="1" marginRight="10" visibility="gone">
+                        <CadranIcon icon="gamepad" width="18" height="18" marginRight="10"/>
+                        <aurore:Label id="ac_scope_label" text="" fontSize="16" marginRight="8" singleLine="true"/>
+                        <CadranIcon icon="chevron-down" width="16" height="16"/>
+                    </aurore:Box>
                     <aurore:Box id="ac_period" focusable="true" hideHighlightBackground="true" highlightCornerRadius="22" shrink="0" axis="row" alignItems="center" height="44" paddingLeft="18" paddingRight="18" cornerRadius="22" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/line" borderThickness="1" marginRight="10">
                         <aurore:Label id="ac_period_label" text="" fontSize="16" marginRight="8" singleLine="true"/>
                         <CadranIcon icon="chevron-down" width="16" height="16"/>
@@ -45,6 +53,7 @@
 
                 <aurore:Label id="ac_new_account" text="" fontSize="20" marginBottom="12" textColor="@theme/cadran/amber"/>
 
+                <aurore:Box id="ac_local" axis="column" alignItems="stretch">
                 <aurore:Box axis="row" alignItems="stretch" marginBottom="14">
                     <aurore:Box axis="column" alignItems="flexStart" grow="1.0" width="0" backgroundColor="@theme/cadran/surf" borderColor="@theme/cadran/line" borderThickness="1" cornerRadius="@style/cadran/radius/card" paddingTop="18" paddingBottom="18" paddingLeft="24" paddingRight="24" marginRight="14">
                         <aurore:Label text="@i18n/playguard/activity/today" fontSize="15" textColor="@theme/cadran/text2" singleLine="true"/>
@@ -84,6 +93,8 @@
                 <aurore:Label id="ac_games_title" text="" fontSize="16" textColor="@theme/cadran/text2" marginBottom="10"/>
                 <aurore:Label id="ac_games_note" text="" fontSize="16" textColor="@theme/cadran/text2" marginBottom="6"/>
                 <aurore:Box id="ac_cards" axis="column" alignItems="stretch"/>
+                </aurore:Box>
+                <aurore:Box id="ac_group" axis="column" alignItems="stretch" visibility="gone"/>
             </aurore:Box>
 
             <aurore:DetailCell id="ac_games" title="@i18n/playguard/library/open" marginTop="4"/>

@@ -257,7 +257,7 @@
  "week_text": "Two hours on school nights, three on weekends, and a bedtime. A small optional module adds a limit for the whole week, if you want one.",
  "week_alt": "The Rules screen: an arc for each day of the week with its limit and the time played, then the bedtime and the other rules",
  "activity_title": "Know what they play",
- "activity_text": "The time spent on each game, for each user, this week beside the last.",
+ "activity_text": "The time spent on each game, for each user, this week beside the last. With linked consoles, the whole group, each console or one person.",
  "activity_alt": "The Week screen: the play time of each of the last seven days as bars over the water, and the games of the day chosen",
  "ha_title": "Say yes without getting up",
  "ha_text": "With Home Assistant, see the time left on your phone, give fifteen minutes or stop play. The link is off until you turn it on, and stays on your own network.",

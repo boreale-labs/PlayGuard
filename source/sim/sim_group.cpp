@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstring>
 #include <ctime>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -14,7 +15,11 @@
 #include "core/sim_env.h"
 #include "sync/sync_common.h"
 #include "sync/sync_group.h"
+#include "sync/sync_group_activity.h"
 #include "sync/sync_time.h"
+#include "util/date.hpp"
+#include "util/group_history_store.hpp"
+#include "sim/sim_state.h"
 #include "util/group_store.hpp"
 #include "util/paths.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -176,6 +181,109 @@ void write(const std::string& path, const std::string& text)
     if (!paths::ensure_dir(paths::nand_dir() + "/sync") || !paths::atomic_write(path, text, &why))
         aurore::Logger::warning("sim agent: {} not written: {}", path, why);
 }
+
+// The made-up games of a linked console (two that this console has too, one of
+// its own), and the minutes of each on a day `ago` days back: the same at every
+// run, some days without play.
+struct SimGame
+{
+    const char* id;
+    const char* name;
+};
+constexpr SimGame GAMES[] = { { "0100a1b2c3d40000", "Star Kart Racers" }, { "0100a1b2c3d41000", "Island Builders" },
+                              { "0100a1b2c3d4d000", "Moon Racer" } };
+
+uint32_t sim_seconds(int ago, size_t game, int today_min)
+{
+    if (ago == 0) return game == 0 ? (uint32_t)(today_min - today_min / 4) * 60 : game == 2 ? (uint32_t)(today_min / 4) * 60 : 0;
+    const uint32_t mix = (uint32_t)(ago * 37 + game * 17) % 11;
+    return mix < 4 ? 0 : (mix * 5 + (game == 0 ? 10 : 0)) * 60;
+}
+
+// What the agent keeps of a linked console (peers/<id>/): as far back as
+// group_history.json says, up to the 75 days this made-up console has.
+void write_play(const Fake& k, bool away)
+{
+    using group_activity::Back;
+    constexpr int HELD = 75, BROKER = 14;
+    const std::time_t now = (std::time_t)sim_base_now();   // the simulated console's date
+    std::tm           tm{};
+    localtime_r(&now, &tm);
+    const int64_t day = date::days_from_civil({ tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday });
+    const group_activity::Choice choice = group_activity::choice_of(group_history_store::text(), k.id, day);
+    if (choice.back == Back::None) {
+        sync_ga_store_erase((paths::nand_dir() + "/sync/peers").c_str(), k.id.c_str());
+        return;
+    }
+    int back = BROKER;
+    if (choice.back == Back::All) back = HELD;
+    else if (choice.back != Back::Recent) {
+        int64_t from = 0;
+        if (date::day_number(choice.from, &from)) back = (int)std::min<int64_t>(day - from + 1, HELD);
+    }
+    const int ended = away ? 3 : 0;   // an absent console's last news, days ago
+    const std::string dir = group_history_store::peer_dir(k.id);
+    std::string       why;
+    if (!paths::ensure_dir(paths::nand_dir() + "/sync/peers") || !paths::ensure_dir(dir)) return;
+    write_names(k);
+
+    std::map<int, std::string> years;
+    uint32_t bytes = 0;
+    for (int ago = back - 1; ago > ended; ago--) {
+        const date::Ymd   d = date::civil_from_days(day - ago);
+        const std::string text = date::format(d);
+        std::string&      rows = years[d.year];
+        for (size_t g = 0; g < std::size(GAMES); g++) {
+            const uint32_t seconds = sim_seconds(ago, g, k.played);
+            if (!seconds) continue;
+            // The first account plays two days out of three, the second the rest.
+            const size_t who = k.accounts.size() > 1 && (ago + (int)g) % 3 == 0 ? 1 : 0;
+            char uid[33];
+            std::snprintf(uid, sizeof(uid), "%.8s%024zx", k.id.c_str(), who + 1);
+            rows += std::string(rows.empty() ? "" : ",\n") + "{\"date\":\"" + text + "\",\"title_id\":\"" + GAMES[g].id + "\",\"name\":\"" +
+                    GAMES[g].name + "\"" + (k.accounts.empty() ? "" : ",\"account\":\"" + k.accounts[who] + "\",\"uid\":\"" + uid + "\"") +
+                    ",\"seconds\":" + std::to_string(seconds) + "}";
+        }
+    }
+    for (const auto& [year, rows] : years) {
+        const std::string doc = "{\"schema\":1,\"source\":\"console:" + k.id + "\",\"rows\":[\n" + rows + "\n]}\n";
+        bytes += (uint32_t)doc.size();
+        if (!paths::atomic_write(dir + "/" + std::to_string(year) + ".json", doc, &why))
+            aurore::Logger::warning("sim agent: a year of a linked console not written: {}", why);
+    }
+
+    // Its `activity` document: today's, or the last one before it went.
+    std::string apps, per_account;
+    uint32_t    total = 0;
+    for (size_t g = 0; g < std::size(GAMES); g++) {
+        const uint32_t seconds = sim_seconds(ended, g, k.played);
+        if (!seconds) continue;
+        total += seconds;
+        apps += std::string(apps.empty() ? "" : ",") + "{\"app_id\":\"" + GAMES[g].id + "\",\"s\":" + std::to_string(seconds) + "}";
+    }
+    if (!k.accounts.empty()) {
+        char uid[33];
+        std::snprintf(uid, sizeof(uid), "%.8s%024zx", k.id.c_str(), (size_t)1);
+        per_account = std::string("{\"uid\":\"") + uid + "\",\"s\":" + std::to_string(total) + "}";
+    }
+    write(dir + "/today.json", "{\"schema\":1,\"local_date\":\"" + date::format(date::civil_from_days(day - ended)) + "\",\"total_s\":" +
+                                   std::to_string(total) + ",\"per_app\":[" + apps + "],\"per_account\":[" + per_account + "]}");
+
+    static SyncGaIndex x;
+    x = SyncGaIndex{};
+    x.valid = true;
+    x.n_covered = 1;
+    const std::string from = date::format(date::civil_from_days(day - back + 1));
+    const std::string to = date::format(date::civil_from_days(day - std::max(ended, 1)));
+    std::snprintf(x.covered[0].from, sizeof(x.covered[0].from), "%s", from.c_str());
+    std::snprintf(x.covered[0].to, sizeof(x.covered[0].to), "%s", to.c_str());
+    x.bytes = bytes;
+    x.state = choice.back == Back::Recent ? SyncGaAsk_Idle : SyncGaAsk_Done;
+    static char out[3072];
+    const size_t n = sync_ga_index_build(&x, k.id.c_str(), out, sizeof(out));
+    write(dir + "/index.json", std::string(out, n));
+    aurore::Logger::info("sim agent: play time of a linked console put away: {} day(s)", back);
+}
 }   // namespace
 
 bool on()
@@ -213,7 +321,7 @@ void turn()
         const SyncGroupMember* m = l.group.valid ? sync_group_member(&l.group, k.id.c_str()) : nullptr;
         if (!m || m->state != SyncMember_Linked) continue;
         const bool away = k.role == "away";
-        if (!k.accounts.empty()) write_names(k);
+        write_play(k, away);
         sync_group_peers_availability(&peers, &l.group, self.c_str(), k.id.c_str(), away ? "offline" : "online", away ? 7 : 6,
                                       away ? 1 : now);
         const std::string state = std::string("{\"schema\":1,\"ts\":") + std::to_string((long long)std::time(nullptr)) + ",\"local_date\":\"" + date +

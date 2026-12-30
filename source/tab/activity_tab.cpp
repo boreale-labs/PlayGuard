@@ -15,6 +15,7 @@
 #include "action/activity_import.hpp"
 #include "action/export_flow.hpp"
 #include "action/game_icons.hpp"
+#include "action/group_activity.hpp"
 #include "action/homebrews.hpp"
 #include "action/outside_watch.hpp"
 #include "action/play_data.hpp"
@@ -42,6 +43,9 @@ constexpr float  WEEK_BAR_MAX = 56.0f;
 constexpr float  SPARK_MAX = 40.0f;
 // The accounts' avatars, in turn (no picture of theirs is read).
 const char* const AVATARS[] = { "cadran/avatar0", "cadran/avatar1", "cadran/avatar2", "cadran/avatar3" };
+
+// Whose play time is shown (activity_scope), for this run.
+std::string s_scope = activity_scope::HERE;
 
 // What Activity starts on (config's activity_account): the last one shown,
 // every account or one.
@@ -91,6 +95,12 @@ ActivityTab::ActivityTab()
         return true;
     });
     this->build_chips();
+    scope_chip->registerClickAction([this](aurore::View*) {
+        klog::debug("tab", "activity: scope picker opened");
+        this->choose_scope();
+        return true;
+    });
+    this->group = std::make_unique<ActivityGroupPanel>(group_box.getView(), [this](const std::string& scope) { this->set_scope(scope); });
 
     status->setSingleLine(false);
     capped->setSingleLine(false);
@@ -100,6 +110,7 @@ ActivityTab::ActivityTab()
         klog::debug("tab", "activity: data read again (X)");
         this->pt_read = false;   // the limits too
         this->fetch(true);
+        if (this->group_scope()) this->fetch_group();
         return true;
     });
     account_default->registerClickAction([this](aurore::View*) {
@@ -150,6 +161,7 @@ ActivityTab::ActivityTab()
         }
         klog::debug("tab", "activity: new play data, rebuild");
         this->rebuild();
+        if (this->group_scope()) this->fetch_group();
     });
     // The account it starts on, once per run (the sidebar keeps the one chosen).
     shown_account::start();
@@ -204,8 +216,104 @@ void ActivityTab::refresh()
         this->stale = false;
         aurore::sync(ui::guarded(this->alive, [this]() { this->rebuild(); }));
     }
+    // The linked consoles answer while the screen is away: read again.
+    this->apply_scope();
+    if (this->group_scope()) this->fetch_group();
     if (play_data::fresh(shown_account::key(), MAX_AGE)) return;
     this->fetch(false);
+}
+
+bool ActivityTab::group_scope() const
+{
+    return s_scope != activity_scope::HERE;
+}
+
+void ActivityTab::apply_scope()
+{
+    const bool linked = group_activity::available();
+    if (!linked && this->group_scope()) {
+        klog::info("tab", "activity: no linked console left: back to this console");
+        s_scope = activity_scope::HERE;
+    }
+    const auto data = group_activity::latest();
+    if (data && this->group_scope() && !activity_scope::exists(*data, s_scope)) {
+        klog::info("tab", "activity: what was chosen is gone: all linked consoles");
+        s_scope = activity_scope::ALL;
+    }
+    const bool here = !this->group_scope();
+    ui::set_visible(scope_chip.getView(), linked);
+    if (linked) scope_label->setText(activity_scope::label(data.get(), s_scope));
+    // The account chips, the import, the export and the screens behind the
+    // figures are this console's.
+    for (aurore::Box* chip : this->chips) ui::set_visible(chip, here);
+    ui::set_visible_all({ { import_chip.getView(), here }, { export_chip.getView(), here }, { local_box.getView(), here },
+                          { games.getView(), here }, { note.getView(), here }, { group_box.getView(), !here },
+                          { account_default.getView(), here && play_data::accounts().size() > 1 } });
+    if (!here) {
+        ui::set_visible_all({ { summary.getView(), false }, { hours.getView(), false }, { homebrews.getView(), false },
+                              { progress.getView(), false }, { capped, false }, { status, false }, { new_account, false } });
+        this->group->show(data, s_scope, this->period);
+    } else {
+        ui::set_visible(new_account, !new_account->getFullText().empty());
+    }
+}
+
+void ActivityTab::choose_scope()
+{
+    const auto data = group_activity::latest();
+    if (!data) {
+        // The names of the consoles and persons come with the read.
+        group_activity::fetch(ui::guarded(this->alive, [this]() {
+            if (group_activity::latest()) this->choose_scope();
+        }));
+        return;
+    }
+    const auto scopes = activity_scope::list(*data);
+    std::vector<std::string> labels;
+    int selected = 0;
+    for (size_t i = 0; i < scopes.size(); i++) {
+        labels.push_back(scopes[i].second);
+        if (scopes[i].first == s_scope) selected = (int)i;
+    }
+    ui::pick("playguard/activity/group/pick"_i18n, labels, selected, ui::guarded(this->alive, [this, scopes](int index) {
+        if (index < 0 || index >= (int)scopes.size()) return;
+        this->set_scope(scopes[index].first);
+    }));
+}
+
+void ActivityTab::set_scope(const std::string& scope)
+{
+    if (scope == s_scope) return;
+    klog::info("tab", "activity: scope changed ({} -> {})", s_scope.substr(0, 2), scope.substr(0, 2));
+    s_scope = scope;
+    this->rebuild();
+    if (this->group_scope()) this->fetch_group();
+    aurore::Application::giveFocus(scope_chip.getView());
+}
+
+void ActivityTab::fetch_group()
+{
+    if (!group_activity::available()) return;
+    // A person's games are told per account: this console's accounts of
+    // theirs are read on their own.
+    const auto data = group_activity::latest();
+    if (data && s_scope.starts_with("p:") && !data->consoles.empty())
+        for (const group_activity::Person& p : data->persons) {
+            if (p.name != s_scope.substr(2)) continue;
+            for (const PlayAccount& a : play_data::accounts()) {
+                const std::string uid = std::format("{:016x}{:016x}", a.uid[0], a.uid[1]);
+                if (p.who.accounts.count({ data->consoles[0].id, uid }) && !play_data::fresh(play_data::key_of(&a), MAX_AGE))
+                    play_data::fetch(&a);
+            }
+        }
+    if (!play_data::fresh("", MAX_AGE) && !play_data::busy("")) play_data::fetch(nullptr);
+    group_activity::fetch(ui::guarded(this->alive, [this]() {
+        if (!ui::on_top(this->getParentActivity())) {
+            this->stale = true;
+            return;
+        }
+        this->apply_scope();
+    }));
 }
 
 void ActivityTab::fetch(bool shown)
@@ -216,7 +324,7 @@ void ActivityTab::fetch(bool shown)
     const bool nothing = !shown_account::stats();
     klog::debug("tab", "activity: read asked (spinner {}, nothing shown yet {})", shown, nothing);
     if (shown) this->spinner = true;
-    if (shown || nothing) {
+    if ((shown || nothing) && !this->group_scope()) {
         ui::set_visible(progress.getView(), true);
         ui::set_visible(status, false);
     }
@@ -231,6 +339,11 @@ void ActivityTab::rebuild()
     if (!reading) this->spinner = false;
     const std::shared_ptr<const PlayStats> data = shown_account::stats();
     this->kept = data;   // the cards point into it
+    struct Scope   // after the figures below have set what is in sight
+    {
+        ActivityTab* tab;
+        ~Scope() { tab->apply_scope(); }
+    } const scope{ this };
     // Who plays the homebrews: once one was played, on a console with accounts to choose from.
     const size_t given_to_none = homebrews::without_account();
     ui::set_visible(homebrews.getView(), given_to_none > 0 || !homebrews::list().empty());

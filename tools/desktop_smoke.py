@@ -2920,6 +2920,24 @@ if LINKED:
     wait_until("Mia matched with Léo in people.json", lambda: len([p for p in persons() if len(p["accounts"]) == 2]) == 2)
     time.sleep(4)
     shot("04e_by_hand")
+    go_to("Mia's Switch 2")    # Down from who plays: the history kept of the Switch 2
+    shot("04g_history")
+    key("Return")
+    time.sleep(1)
+    shot("04h_history_pick")   # Recent days, the default, ticked
+    for _ in range(5):
+        key("Down")            # Everything
+    key("Return")
+
+    def kept():
+        try:
+            return json.load(open(os.path.join(nand_dir, "group_history.json"))).get("consoles", [])
+        except (OSError, ValueError):
+            return []
+
+    wait_until("the history choice in group_history.json", lambda: any(c.get("id") == "7b21c9d4" and c.get("mode") == "all" for c in kept()))
+    time.sleep(4)
+    shot("04i_history_all")    # everything asked, with the days held
     go_to("When the time is up")
     time.sleep(1)
     shot("04f_group_settings") # bedtime, time up and alarm, shared with the group
@@ -2941,6 +2959,33 @@ if LINKED:
     shot("07_asked")           # waiting for its answer
     key("Escape")
     key("Left")
+    key("Up", steps("activity", "connections"))
+    key("Right")
+    time.sleep(1.5)
+    shot("07b_activity_here")  # this console's own figures, and the chip to see the group's
+    key("Right", 3)            # past the accounts, to the chip
+    key("Return")
+    time.sleep(1)
+    shot("07c_scope")          # this console, all of them, one console, one person
+    key("Down")                # All linked consoles
+    key("Return")
+    time.sleep(2)
+    shot("07d_group")          # the group's figures, each console's part said
+    key("Down", 2)             # the cards: this console, then the Switch 2
+    shot("07e_group_consoles")
+    key("Down", 4)             # who played, then the games
+    shot("07f_group_games")
+    key("Return")
+    time.sleep(1)
+    shot("07g_group_game")     # how long on each console
+    key("Return")
+    time.sleep(1)
+    key("Up", 4)
+    key("Return")              # the Switch 2 alone
+    time.sleep(1.5)
+    shot("07h_one_console")
+    key("Left")
+    key("Down", steps("activity", "connections"))
     key("Up", steps("play_timer", "connections"))
     key("Right")
     time.sleep(1)
@@ -2985,8 +3030,8 @@ if LINKED:
         except (OSError, ValueError) as e:
             fail(f"no history written: {e}")
         kinds = [e.get("kind") for e in entries]
-        if kinds.count("group") != 6:
-            fail(f"expected 6 group entries in the history (accepted, two matches, buffer, asked, unlinked), got {kinds}")
+        if kinds.count("group") != 7:
+            fail(f"expected 7 group entries in the history (accepted, two matches, history, buffer, asked, unlinked), got {kinds}")
         if any(a["console"] == "7b21c9d4" for p in persons() for a in p["accounts"]):
             fail(f"the accounts of the unlinked console are still in people.json: {persons()}")
         # A request still waits: the rules stay on for the day it is accepted.

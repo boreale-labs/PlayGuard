@@ -329,6 +329,11 @@ linked_logic_SRC   := source/action/linked_logic.cpp tests/linked_logic/test.cpp
 linked_logic_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 linked_logic_CSRC  := $(PG)/sync/sync_group.c $(PG)/sync/sync_time.c $(PG)/sync/sync_common.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_kv.c
 linked_logic_CFLAGS := $(limits_flow_CFLAGS)
+# The group's play time: the linked consoles' files added up, and how far back theirs is taken.
+group_activity_logic_SRC   := $(KIT)/util/date.cpp source/action/group_activity_logic.cpp tests/group_activity_logic/test.cpp
+group_activity_logic_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -I$(PG)/sync -Ilibrary/boreale-link/source
+group_activity_logic_CSRC  := $(KIT)/core/calendar.c $(PG)/sync/sync_group_activity.c $(PG)/sync/sync_group.c $(PG)/sync/sync_time.c $(PG)/sync/sync_week.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_trace.c library/boreale-link/source/bl_kv.c
+group_activity_logic_CFLAGS := $(limits_flow_CFLAGS)
 people_logic_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/profiles.cpp source/action/people_logic.cpp tests/people_logic/test.cpp
 people_logic_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 people_logic_CSRC  := $(PG)/sync/sync_group.c $(PG)/sync/sync_time.c $(PG)/sync/sync_people.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c

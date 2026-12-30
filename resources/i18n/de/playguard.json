@@ -474,6 +474,28 @@
             "loading": "Spielprotokoll der Konsole wird gelesen … {} %",
             "none": "Keine Sitzung dieses Spiels im Protokoll der Konsole.",
             "note": "Aus dem Spielprotokoll der Konsole, Beginn: {}. Die Konsole löscht mit der Zeit ihre ältesten Einträge, daher kann die Summe der Sitzungen unter der Gesamtzeit liegen. Eine Pause unter 5 Minuten bleibt Teil der Sitzung."
+        },
+        "group": {
+            "here": "Diese Konsole",
+            "all": "Alle verknüpften Konsolen",
+            "pick": "Wessen Spielzeit",
+            "reading": "Spielzeit der Gruppe wird gelesen…",
+            "this_console": "Diese Konsole",
+            "homebrews": "Homebrews",
+            "unknown_game": "Unbekanntes Spiel",
+            "by_console": "Nach Konsole",
+            "by_person": "Wer gespielt hat",
+            "today_is": "Heute {}",
+            "week_is": "7 Tage {}",
+            "last_news": "letzte Nachricht {}",
+            "never": "Noch nichts von {} empfangen.",
+            "no_news": "Keine Nachricht von {} seit {}: Was bis dahin gespielt wurde, zählt mit.",
+            "since": "{}: Verlauf erst ab {}.",
+            "holes": "{}: Es fehlen Tage, sie zählen nicht als spielfrei.",
+            "none": "In diesem Zeitraum nichts gespielt.",
+            "more": "und {} weitere Spiele",
+            "imports": "Aus einer Datei importierte Zeit zählt hier nicht.",
+            "partial": "An manchen Tagen sind die Spiele nicht je Person bekannt: Die Summen sind vollständig."
         }
     },
     "library": {
@@ -2596,6 +2618,29 @@
         "extra_today": "Darin {} Extrazeit für die Gruppe.",
         "settings_waiting": "Einstellungen auf {} geändert: Diese Konsole übernimmt sie, wenn du PlayGuard verlässt.",
         "this_console_only": "Nur auf dieser Konsole: Die anderen verknüpften Konsolen behalten ihre Zeit.",
-        "own_stopped": "Diese Konsole wurde für heute angehalten: Diese Zeit bleibt auf dieser Konsole."
+        "own_stopped": "Diese Konsole wurde für heute angehalten: Diese Zeit bleibt auf dieser Konsole.",
+        "history": {
+            "section": "Spielzeit der anderen Konsolen",
+            "note": "Die Aktivität zeigt die ganze Gruppe. Jede Konsole sendet Tag für Tag, was auf ihr gespielt wurde, solange beide verbunden sind. Diese Konsole behält eine Kopie auf ihrer SD-Karte, die beim Trennen gelöscht wird.",
+            "recent": "Letzte Tage",
+            "none": "Nichts",
+            "days14": "Letzte 14 Tage",
+            "days30": "Letzte 30 Tage",
+            "days90": "Letzte 90 Tage",
+            "year": "Letztes Jahr",
+            "all": "Alles",
+            "from": "Ab {}",
+            "asking": "angefragt",
+            "receiving": "{} von {} Tagen",
+            "refused": "sie veröffentlicht ihre Spielzeit nicht",
+            "held_one": "1 Tag",
+            "held": "{} Tage",
+            "size": "{} KB",
+            "pick": "Verlauf von {}",
+            "erase_all": "Alles, was diese Konsole zur Spielzeit von {} gespeichert hat, wird gelöscht. Ihr eigener Verlauf bleibt.",
+            "erase_older": "Die Tage der Spielzeit von {} vor dem gewählten Datum werden auf dieser Konsole gelöscht. Ihr eigener Verlauf bleibt.",
+            "erase_yes": "Löschen",
+            "done": "Verlauf von {}: {}"
+        }
     }
 }

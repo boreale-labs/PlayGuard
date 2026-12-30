@@ -262,6 +262,8 @@ Por baixo, duas linhas abrem cada uma o seu próprio ecrã: *Resumo* e *Horas de
 - Abre logo com os últimos números lidos (guardados no cartão SD entre utilizações), atualizados em segundo plano quando têm mais de um minuto; Ⓧ volta a lê-los já, com um indicador de carregamento.
 - Os tempos são aproximados se o relógio da consola foi alterado.
 
+**Consolas associadas:** com consolas associadas, *Atividade* mostra também todo o grupo, uma consola ou uma pessoa, indicando de que consola vem cada tempo e sem contar nada duas vezes. O histórico das outras consolas a guardar escolhe-se em *Ligações* (*Tempo de jogo das outras consolas*).
+
 ## Tempo de jogo — a semana é o editor
 
 *[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=play_timer&utm_source=github&utm_medium=docs)*

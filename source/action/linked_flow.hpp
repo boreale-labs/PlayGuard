@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 
+#include "action/group_activity_logic.hpp"
 #include "action/linked_logic.hpp"
 #include "action/people_logic.hpp"
 
@@ -79,6 +80,21 @@ void set_reserved(uint16_t minutes, std::function<void()> done);
 // Two consoles changed the settings at once (the common time says
 // `conflict`): this console's are saved again, as a newer revision all take.
 void save_again(std::function<void()> done);
+
+// How far back a linked console's play time is taken (group_history.json),
+// what the agent has of it, and today's day number.
+struct History
+{
+    group_activity::Choice   choice;
+    group_activity::Progress progress;
+    int64_t                  today = 0;
+};
+History history(const std::string& console);
+// Takes `back` of `c`'s play time from now on: the PIN, the file, the history
+// and the toast. What it would erase is asked first by the screen.
+void set_history(const linked_logic::Console& c, group_activity::Back back, std::function<void()> done);
+// The choice in words: "Recent days", "From 30 Nov", "Everything"…
+std::string back_words(const group_activity::Choice& c);
 
 // Who plays on the group's consoles (boreale-link's people.json).
 struct People

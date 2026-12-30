@@ -262,6 +262,8 @@ Darunter öffnen zwei Zeilen je einen eigenen Bildschirm: *Übersicht* und *Spie
 - Öffnet sofort mit den zuletzt gelesenen Zahlen (zwischen den Starts auf der SD-Karte aufbewahrt), im Hintergrund aktualisiert, wenn sie älter als eine Minute sind; Ⓧ liest sie sofort neu, mit einer Ladeanzeige.
 - Zeiten sind ungefähr, wenn die Konsolenuhr geändert wurde.
 
+**Verknüpfte Konsolen:** Sind Konsolen verknüpft, zeigt *Aktivität* auch die ganze Gruppe, eine Konsole oder eine Person, mit der Herkunft jeder Zeit und nichts doppelt gezählt. Wie viel Verlauf der anderen Konsolen behalten wird, wird unter *Verbindungen* gewählt (*Spielzeit der anderen Konsolen*).
+
 ## Spielzeit — die Woche ist der Editor
 
 *[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=play_timer&utm_source=github&utm_medium=docs)*
