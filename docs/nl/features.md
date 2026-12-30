@@ -541,6 +541,16 @@ Wat deze console met iets anders verbindt, elk op een eigen regel met de status 
 - **Nu synchroniseren**: alles wordt opnieuw gepubliceerd.
 - **Geavanceerd**: de volledige status, het logboek (een eigen scherm: filteren, exporteren), de id van de console, de MQTT-versie, het voorvoegsel van de topics, de detectie door Home Assistant (grijs zodra de Home Assistant-integratie er is: dan beslist haar eigen optie, Ⓐ zegt welke) en, zolang die aan staat, het voorvoegsel ervan.
 
+### Gekoppelde consoles
+
+Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een Switch 2, zodat ze één speeltijd per dag delen. Een koppeling wordt hier gevraagd en op de andere console aanvaard, elk met haar pincode.
+
+- **Gedeelde speeltijd per dag**: De speeltijd die de gekoppelde consoles op een dag delen: wat op de ene wordt gespeeld, gaat van de andere af. Met 2 u per dag laten 40 min op de Switch nog 1 u 20 over op de Switch 2. De Boréale-agent van elke console verlaagt de daglimiet tot wat de groep overlaat, en verhoogt die nooit boven de limiet die voor die dag is ingesteld. De consoles melden het elkaar via de broker, in ongeveer een minuut: wordt er op twee consoles tegelijk gespeeld, dan kan de gedeelde tijd een paar minuten worden overschreden. Extra tijd op een console geldt alleen voor die console.
+- **Offlinebuffer**: Wat een console nog van de gedeelde tijd mag spelen als ze de andere kwijt is (geen netwerk, broker uit). Intussen houden de andere consoles dezelfde tijd voor haar apart, zodat de groep nooit meer speelt dan de gedeelde tijd. Een console in slaapstand of uitgeschakeld kost de andere dus haar buffer tot ze terug is. Bij 0 wordt niets apart gehouden, en speelt een console alleen niets meer.
+- **Deel voor een console die nooit online is**: Een deel van de gedeelde tijd voor een console die nooit online is en dus niet gekoppeld kan worden: ze houdt haar eigen vaste limiet, en dat deel gaat van de gedeelde tijd van de andere af.
+- Een koppeling geldt zodra beide consoles ze hebben bevestigd. Met drie consoles wordt elk paar gekoppeld: aanvaard de verzoeken die hier staan.
+- Een console in slaapstand, uitgeschakeld of zonder netwerk kost de andere haar offlinebuffer tot ze terug is. Extra tijd op een console geldt alleen voor die console. De pincode wordt nooit gedeeld.
+
 ### Op je eigen server
 
 - **Op je eigen server** (*Lantern-server*): met een eigen Lantern-server die back-ups van apps bewaart (Lantern is nog een concept), stuurt PlayGuard er diezelfde volledige back-up naartoe, eerst op de console versleuteld: de server kan hem niet lezen. *Een server verbinden*, dan *Zoeken op dit netwerk* of *Zijn adres invoeren* (alleen `https://`), daarna keur je de aanmelding goed op een telefoon of met een uitnodigingscode. *Versleutelde back-ups* verschijnt alleen als de server ze aanbiedt.

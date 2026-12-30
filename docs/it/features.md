@@ -541,6 +541,16 @@ Ciò che collega questa console a qualcos'altro, una riga ciascuno con il suo st
 - **Sincronizza ora**: tutto viene pubblicato di nuovo.
 - **Avanzate**: lo stato completo, il registro (una schermata a parte: filtro, esportazione), l'ID della console, la versione di MQTT, il prefisso dei topic, il rilevamento di Home Assistant (in grigio quando c'è l'integrazione di Home Assistant: decide la sua opzione, Ⓐ dice quale) e, mentre è attivo, il suo prefisso.
 
+### Console collegate
+
+Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una Switch 2, perché condividano un solo tempo di gioco al giorno. Il collegamento si chiede qui e si accetta sull’altra console, ognuna con il proprio PIN.
+
+- **Tempo di gioco comune al giorno**: Il tempo di gioco che le console collegate condividono in un giorno: ciò che si gioca su una viene tolto alle altre. Con 2 h al giorno, 40 min giocati sulla Switch lasciano 1 h 20 sulla Switch 2. L’agente Boréale di ogni console abbassa il limite del giorno a ciò che il gruppo le lascia, e non lo alza mai sopra il limite impostato per quel giorno. Le console si avvisano tramite il broker, in circa un minuto: se si gioca su due console insieme, il tempo comune può essere superato di qualche minuto. Il tempo extra dato su una console vale solo per quella console.
+- **Margine offline**: Ciò che una console può ancora giocare del tempo comune quando ha perso le altre (niente rete, broker fermo). Nel frattempo le altre console le tengono da parte lo stesso tempo, così il gruppo non gioca mai più del tempo comune. Una console in standby o spenta costa quindi il suo margine alle altre finché non torna. A 0 non si tiene da parte nulla, e una console da sola non gioca più.
+- **Parte tenuta per una console mai online**: Una parte del tempo comune tenuta per una console che non è mai online e quindi non può essere collegata: mantiene il proprio limite fisso, e quella parte viene tolta dal tempo comune delle altre.
+- Un collegamento vale quando entrambe le console l’hanno confermato. Con tre console, ogni coppia si collega: accetta le richieste mostrate qui.
+- Una console in standby, spenta o senza rete costa il suo margine offline alle altre finché non torna. Il tempo extra dato su una console vale solo per quella console. Il PIN non viene mai condiviso.
+
 ### Sul tuo server
 
 - **Sul tuo server** (*Server Lantern*): con un tuo server Lantern che conserva i backup delle app (Lantern è ancora una bozza), PlayGuard gli invia questo stesso backup completo, cifrato prima sulla console: il server non può leggerlo. *Collega un server*, poi *Cerca su questa rete* o *Inserisci il suo indirizzo* (solo `https://`), poi l'accesso si approva da un telefono o con un codice di invito. *Backup cifrati* appare solo se il server li offre.

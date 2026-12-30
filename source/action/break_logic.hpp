@@ -82,7 +82,8 @@ struct Write
     Status status = Status::Ok;
     std::string text;
 };
-Write rules_with(const std::string& text, const Settings& s, const uint16_t (&week)[7], bool week_ok);
+// `group`: the consoles linked to this one keep the file on too (util/group_store).
+Write rules_with(const std::string& text, const Settings& s, const uint16_t (&week)[7], bool week_ok, bool group = false);
 
 // Why the pauses cannot work now, in the order the screen says it.
 enum class Block

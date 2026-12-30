@@ -1,0 +1,72 @@
+// linked_flow — the consoles linked to this one, as the screens use them:
+// what group.json and the agent's two documents say now, and the changes a
+// parent makes behind the PIN (ask for a link, accept or refuse one, unlink,
+// the play time the group shares in a day, the offline buffer, the part kept
+// for a console that never comes online). The rules are boreale-link's
+// (sync_group.h, sync_common.h) and action/linked_logic; the agent carries
+// them out: it publishes this console's card, reads the others', and lowers
+// the day's limit to what the group leaves. PlayGuard only writes group.json,
+// keeps rules.json on for it, and asks the agent to read both again.
+// UI thread only.
+// Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#pragma once
+
+#include <cstdint>
+#include <functional>
+#include <string>
+#include <vector>
+
+#include "action/linked_logic.hpp"
+
+namespace linked_flow
+{
+
+struct Status
+{
+    bool agent = false;      // the Boréale agent is installed or runs: it holds the group
+    bool link = false;       // the link with the broker is on
+    bool online = false;     // and up now
+    bool newer = false;      // group.json is a newer version's: shown, never changed
+    bool view_ok = false;    // the agent wrote what it sees
+    SyncGroup group{};       // group.json (cleared: none)
+    std::string self;        // this console's id on the broker ("" not known yet)
+    std::vector<linked_logic::Console> consoles;
+    linked_logic::Common common;
+    linked_logic::Today  today;
+    size_t linked = 0;
+};
+Status status();
+// The same, read at most every three seconds: for a menu's line, read again
+// with each refresh of its tab. A change made here drops it.
+const Status& recent();
+
+// A console as a line names it: its name, else "Console ··4d".
+std::string name_of(const linked_logic::Console& c);
+// Its model in words ("Switch 2"), "" when not known.
+std::string model_of(const linked_logic::Console& c);
+
+// The group in a few words, for a menu's line: "2 consoles · 2 h a day",
+// "1 request", "" with nothing to say.
+std::string summary(const Status& st, bool* todo = nullptr);
+// The group's time today, for the play timer: "Shared limit: 2 h, 40 min of it
+// played on another console"; "" without a quota.
+std::string today_line(const Status& st);
+// The same in a few words, for a line's value: "2 h, 40 min of it elsewhere".
+std::string today_short(const Status& st);
+
+// Each asks what it must (read-only mode, the PIN), writes group.json, keeps
+// rules.json on, records the change in the history, tells the agent and says
+// the outcome; `done` runs after, whatever it was.
+void ask(const linked_logic::Console& c, std::function<void()> done);
+void accept(const linked_logic::Console& c, std::function<void()> done);
+// Refuses a request, takes one back, or unlinks.
+void leave(const linked_logic::Console& c, std::function<void()> done);
+// The group's settings, each a new revision the other consoles take.
+void set_quota(uint16_t minutes, std::function<void()> done);
+void set_offline_cap(uint16_t minutes, std::function<void()> done);
+void set_reserved(uint16_t minutes, std::function<void()> done);
+// Two consoles changed the settings at once (the common time says
+// `conflict`): this console's are saved again, as a newer revision all take.
+void save_again(std::function<void()> done);
+
+}   // namespace linked_flow

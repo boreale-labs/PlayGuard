@@ -1,0 +1,55 @@
+// LinkedConsolesActivity — Connections › Linked consoles: the consoles of the
+// same broker this one shares its play time with (a child's Switch and
+// Switch 2, say). Each console seen is a line that asks for a link, accepts
+// or refuses one, or unlinks; a link holds once both consoles confirmed it,
+// each behind its own parental PIN. Under them the group's settings: the play
+// time shared in a day, the offline buffer a console keeps when it loses the
+// others, the part kept for a console that never comes online. The Boréale
+// agent carries it out (action/linked_flow); without it, or without the
+// broker, the screen says what is missing and opens the way to it.
+// Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#pragma once
+
+#include <aurore.hpp>
+#include <aurore/cadran/ui/guarded.hpp>
+#include <memory>
+
+#include "action/linked_flow.hpp"
+#include "view/settings_rows.hpp"
+
+class LinkedConsolesActivity : public aurore::Activity
+{
+  public:
+    CONTENT_FROM_XML_RES("activity/linked_consoles.xml");
+
+    void onContentAvailable() override;
+    void onResume() override;
+
+    // The most consoles the screen lists: the eight the agent keeps in mind
+    // and the members it never saw.
+    static constexpr size_t SLOTS = 12;
+
+  private:
+    linked_flow::Status st;
+    std::unique_ptr<settings_rows::Rows> needs, consoles, settings;
+    ui::Alive alive = ui::make_alive();
+
+    void read();
+    void refresh();
+    void again();
+    void press(size_t slot);
+    void pick_minutes(const std::string& title, const std::vector<uint16_t>& quick, uint16_t now, bool off,
+                      std::function<void(uint16_t)> set);
+    settings_lines::Lines needs_lines();
+    settings_lines::Lines console_lines();
+    settings_lines::Lines settings_lines_();
+
+    AURORE_BIND(aurore::Label,  status,   "lk_status");
+    AURORE_BIND(aurore::Box,    needs_box, "lk_needs");
+    AURORE_BIND(aurore::Header, consoles_header, "lk_consoles_header");
+    AURORE_BIND(aurore::Box,    consoles_box, "lk_consoles");
+    AURORE_BIND(aurore::Label,  empty,    "lk_empty");
+    AURORE_BIND(aurore::Header, settings_header, "lk_settings_header");
+    AURORE_BIND(aurore::Box,    settings_box, "lk_settings");
+    AURORE_BIND(aurore::Label,  note,     "lk_note");
+};

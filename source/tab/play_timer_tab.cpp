@@ -24,6 +24,8 @@
 #include "activity/play_timer_perday_activity.hpp"
 #include "activity/play_timer_screens.hpp"
 #include "activity/week_budget_activity.hpp"
+#include "action/linked_flow.hpp"
+#include "activity/linked_consoles_activity.hpp"
 #include "app.hpp"
 #include "tab/clock_tab.hpp"
 #include "ui/play_ui.hpp"
@@ -118,6 +120,15 @@ Lines PlayTimerTab::lines()
     budget.help    = "playguard/help/week_budget";
     // The week and the pauses are the agent's: none on a Switch 2 (no Atmosphère).
     budget.applies = when(Setting::WeekLimit);
+    // The play time shared with the consoles linked to this one: shown while a group has one.
+    Line common = settings_lines::opens("pt_linked", "users", "playguard/linked/timer_title"_i18n,
+                                        []() { return linked_flow::today_short(linked_flow::recent()); }, []() {
+        klog::debug("tab", "play timer: linked consoles opened");
+        aurore::Application::pushActivity(new LinkedConsolesActivity());
+    });
+    common.applies = []() { return linked_flow::recent().today.kind != linked_logic::Today::Kind::Off; };
+    common.todo    = []() { return linked_flow::recent().today.degraded || !linked_flow::recent().today.applied; };
+    common.help    = "playguard/help/linked_quota";
     const auto opens_screen = [](PlayTimerScreen::Kind kind) {
         return [kind]() { aurore::Application::pushActivity(new PlayTimerScreen(kind)); };
     };
@@ -149,7 +160,7 @@ Lines PlayTimerTab::lines()
     clock.help       = "playguard/help/clock";
     Line advanced    = settings_lines::opens("pt_advanced", "settings", "playguard/play_timer/section_advanced"_i18n, {}, opens_screen(PlayTimerScreen::Kind::ADVANCED));
     advanced.applies = fw_ok;
-    return { days, budget, bed, time_up, breaks, extra, clock, advanced };
+    return { days, budget, common, bed, time_up, breaks, extra, clock, advanced };
 }
 
 PlayTimerTab::PlayTimerTab()

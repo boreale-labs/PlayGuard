@@ -139,7 +139,7 @@ static void store(history::Entry e)
     // change changed nothing). An optional module installed or removed
     // changes nothing it watches.
     if (!text::starts_with(e.kind, "outside_") && !text::starts_with(e.kind, "gate_") && e.kind != "new_account" &&
-        e.kind != "module" && e.result.empty())
+        e.kind != "module" && e.kind != "group" && e.result.empty())
         outside_watch::own_change();
     if (e.when.empty()) e.when = ui::now_stamp();
     e.version = app::version();

@@ -12,6 +12,7 @@
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/date.hpp"
+#include "util/group_store.hpp"
 #include "util/klog.hpp"
 #include "util/config.hpp"
 #include "util/rules_store.hpp"
@@ -454,8 +455,8 @@ void set_budget(const PtState& pt, uint16_t minutes, std::function<void()> done)
     }
     r.week_first_day = first_day(r);   // a budget already set keeps its week
     r.week_budget_min = minutes;
-    // Another rule (the pauses) keeps the file on when the budget goes.
-    r.active = minutes > 0 || (r.breaks_interval_min > 0 && r.breaks_pause_min > 0);
+    // Another rule (the pauses, the consoles linked to this one) keeps the file on when the budget goes.
+    r.active = minutes > 0 || (r.breaks_interval_min > 0 && r.breaks_pause_min > 0) || group_store::holds_rules();
     auto days = week_to_hold(pt, minutes, r.nominal, r.week_first_day);
     // Block all games stays on: the agent holds the week once it is lifted.
     if (config::get().console_lock) std::copy(pt.day_min, pt.day_min + 7, days.begin());

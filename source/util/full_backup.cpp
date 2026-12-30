@@ -456,7 +456,8 @@ void restore_rules(const std::string& text, const std::string& dir, const Choice
         std::copy(choice.week.begin(), choice.week.end(), mine.nominal);
         mine.valid = true;
     }
-    mine.active = on;
+    // The consoles linked to this one keep the file on (group.json is there while a link is).
+    mine.active = on || (mine.valid && mine.active && !read(dir + "/group.json").empty());
     mine.breaks_interval_min = kept.breaks_interval_min;
     mine.breaks_pause_min = kept.breaks_pause_min;
     mine.week_budget_min = kept.week_budget_min;

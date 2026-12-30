@@ -541,6 +541,16 @@ O que liga este console a outra coisa, uma linha para cada com o estado no fim: 
 - **Sincronizar agora**: tudo é publicado de novo.
 - **Avançado**: o estado completo, o registro (uma tela própria: filtrar, exportar), o ID do console, a versão do MQTT, o prefixo dos tópicos, a descoberta pelo Home Assistant (em cinza quando a integração do Home Assistant está presente: quem decide é a opção dela, Ⓐ diz qual) e, enquanto ela estiver ativada, o prefixo dela.
 
+### Consoles vinculados
+
+Vincule os consoles em que a mesma criança joga, por exemplo um Switch e um Switch 2, para que dividam um só tempo de jogo por dia. O vínculo é pedido aqui e aceito no outro console, cada um com o próprio PIN.
+
+- **Tempo de jogo em comum por dia**: O tempo de jogo que os consoles vinculados dividem em um dia: o que se joga em um é descontado dos outros. Com 2 h por dia, 40 min jogados no Switch deixam 1 h 20 no Switch 2. O agente Boréale de cada console reduz o limite do dia para o que o grupo deixa para ele, e nunca o aumenta acima do limite definido para esse dia. Os consoles se avisam pelo broker, em cerca de um minuto: se alguém jogar em dois consoles ao mesmo tempo, o tempo em comum pode ser ultrapassado em alguns minutos. O tempo extra dado em um console só vale para esse console.
+- **Margem offline**: O que um console ainda pode jogar do tempo em comum quando perdeu os outros (sem rede, broker parado). Enquanto isso, os outros consoles reservam o mesmo tempo para ele, para que o grupo nunca jogue mais do que o tempo em comum. Um console em modo de repouso ou desligado custa, portanto, a margem dele aos outros até voltar. Com 0, nada é reservado, e um console sozinho não joga mais.
+- **Parte reservada para um console nunca online**: Uma parte do tempo em comum reservada para um console que nunca fica online e, por isso, não pode ser vinculado: ele mantém o próprio limite fixo, e essa parte é descontada do tempo em comum dos outros.
+- Um vínculo vale quando os dois consoles o confirmaram. Com três consoles, cada par é vinculado: aceite os pedidos mostrados aqui.
+- Um console em modo de repouso, desligado ou sem rede custa a margem offline dele aos outros até voltar. O tempo extra dado em um console só vale para esse console. O PIN nunca é compartilhado.
+
 ### No seu próprio servidor
 
 - **No seu próprio servidor** (*Servidor Lantern*): com um servidor Lantern seu que guarde os backups dos aplicativos (o Lantern ainda é um rascunho), o PlayGuard envia a ele este mesmo backup completo, criptografado antes no console: o servidor não consegue ler. *Conectar um servidor*, depois *Procurar nesta rede* ou *Digitar o endereço* (apenas `https://`); depois a entrada é aprovada em um celular ou com um código de convite. *Backups criptografados* só aparece se o servidor os oferecer.

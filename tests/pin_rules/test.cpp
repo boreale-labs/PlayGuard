@@ -318,7 +318,7 @@ struct Writer
 };
 
 static const Writer WRITERS[] = {
-    { R"(rules_store::save\()", { { "action/week_budget_flow.cpp", { 9, By::Action } } } },
+    { R"(rules_store::save\()", { { "action/week_budget_flow.cpp", { 9, By::Action } }, { "action/linked_flow.cpp", { 2, By::Above } } } },
     { R"(atomic_write\(rules_path\(\))", { { "action/breaks_flow.cpp", { 1, By::Action } } } },
     { R"(profiles::(save|remove)\()", { { "activity/profiles_activity.cpp", { 2, By::Above } } } },
     { R"((config::get\(\)|cfg|c)\.(pin_lock|pin_ask_again|pin_pauses) += )", { { "action/pin_lock.cpp", { 3, By::Action } } } },
