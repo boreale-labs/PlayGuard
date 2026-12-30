@@ -10,6 +10,7 @@
 
 #include "action/history_flow.hpp"
 #include "action/pt_logic.hpp"
+#include "action/time_up_screen.hpp"
 #include "ui/play_ui.hpp"
 #include "util/date.hpp"
 #include "util/klog.hpp"
@@ -52,6 +53,7 @@ Result write_bedtime(const PtBedtime bed[7], const std::string& source)
     pctl_play_timer_query(&before);
     klog::debug("bedtime", "write from \"{}\": {} (state {})", source, before.valid ? bedtime_text(before) : "?", before.valid ? "read" : "unreadable");
     const Result rc = pctl_play_timer_set_bedtime(bed, ui::today_weekday());
+    if (R_SUCCEEDED(rc)) time_up_screen::forget();
     if (R_SUCCEEDED(rc) && before.valid) {
         PtState after = before;
         for (int n = 0; n < 7; n++) after.bed[n] = bed[n];

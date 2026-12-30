@@ -24,6 +24,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "action/time_up_screen.hpp"
 #include "action/breaks_flow.hpp"
 #include "action/console_lock.hpp"
 #include "action/history_flow.hpp"
@@ -91,6 +92,12 @@ bool app::switch2() { return false; }
 std::shared_ptr<const PlayStats> play_data::latest(const Key&) { return nullptr; }
 bool pairing_state::syncs(const PctlStatus&) { return false; }
 void sync_flow::changed() {}
+// The "time's up" screen (action/time_up_screen): no rule of its own to check.
+void time_up_screen::before_write() {}
+void time_up_screen::limits_written() {}
+void time_up_screen::after_write(std::function<void()>) {}
+void time_up_screen::settle(std::function<void()>) {}
+void time_up_screen::forget() {}
 void session_pause::pin_entered() {}
 void session_pause::setting_changed() {}
 void history_flow::offer_undo(std::function<void()>) {}

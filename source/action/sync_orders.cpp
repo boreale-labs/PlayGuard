@@ -12,6 +12,7 @@
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/session_pause.hpp"
+#include "action/time_up_screen.hpp"
 #include "action/session_pause_logic.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
@@ -208,6 +209,12 @@ SyncOutcome execute(const Order& o, bool remote_timer_writes)
     ctx.days_done = days_done;
     ctx.parent_today = parent_today;
 
+    // A recorded bedtime goes back before the order, and an order that writes
+    // one replaces it; the screen is closed after, without blocking.
+    SyncBedtime bedtime{};
+    time_up_screen::bind(ctx, bedtime);
+    const bool restricted = time_up_screen::restricted_now();
+
     PtState before{};
     if (kind == SyncIntent_Bedtime || kind == SyncIntent_BedtimeEnd || kind == SyncIntent_BedtimeEnabled)
         pctl_play_timer_query(&before);
@@ -218,6 +225,7 @@ SyncOutcome execute(const Order& o, bool remote_timer_writes)
     if (sync_files::records_into(rec, cfg)) ui::save_config();
     record(o, out, &before);
     log_result(o, out);
+    time_up_screen::close(restricted, out);
     return out;
 }
 

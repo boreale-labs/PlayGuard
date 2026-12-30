@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 ba40458b1c78 -->
+<!-- translated from docs/features.md, sha256 f0e04eb8197c -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -201,6 +201,7 @@ La console affiche « temps écoulé », puis suspend le jeu (sans « continuer 
   - après du temps en plus, de lui-même, sans question ni code PIN (il ne fait que baisser la limite, comme la réactivation du contrôle parental), en déverrouillant un instant si le minuteur décompte et en reverrouillant aussitôt. Il attend tant qu'il ne peut pas écrire (mode lecture seule, firmware non pris en charge, *Bloquer tous les jeux* activé) et, une semaine plus tard le même jour, tant que la limite plus basse arrêterait le jeu en cours (alors le lendemain). Pour garder plus de temps un jour donné, changez la limite de ce jour ;
   - après *Arrêter le jeu pour aujourd'hui*, il demande s'il faut garder 0 ou remettre la limite (avec le code PIN, comme tout changement qui relève une limite), ou la remet comme tout changement (*Temps de jeu › Temps en plus › Remettre la limite d'office après un arrêt du jeu*) ; remettre « sans limite » est toujours demandé.
 - **Du temps en plus un autre jour** (*Temps en plus › Un autre jour…*, en fin de liste) : demain ou l'un des cinq jours suivants, chacun avec sa limite, puis la durée. La limite de ce jour est relevée tout de suite, pour cette date seulement, et remise d'elle-même (elle ne fait que baisser) à la prochaine ouverture de PlayGuard une fois la journée passée — pas sur une console où PlayGuard n'est pas ouvert, où le même jour suivant la garde aussi. Un seul à la fois : la liste propose alors de le retirer (sa limite remise aussitôt). Une modification de la limite de ce jour entre-temps (la semaine, un profil…) l'emporte : rien n'est remis.
+- **L'écran « temps écoulé » de la console**, quand un coucher est réglé : après un changement qui redonne du temps, la console garde cet écran. PlayGuard le ferme en coupant le coucher du jour 5 secondes puis en le remettant, une fois le contrôle parental reverrouillé (pas pendant les heures du coucher). Le coucher est d'abord noté sur la carte SD : il revient même si PlayGuard est fermé entre-temps.
 
 ### L'écran enfant
 

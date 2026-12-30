@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 02a315d21705 -->
+<!-- translated from docs/features.md, sha256 f0e04eb8197c -->
 # Functies
 
 Wat elk tabblad doet, hoe PlayGuard veilig schrijft, en wat de console als speeltijd telt. Nieuw met PlayGuard? Begin met [aan de slag](getting-started.md). Terug naar de [README](../../README.md).
@@ -201,6 +201,7 @@ De console toont "Tijd is om" en onderbreekt daarna de game (geen "doorgaan") of
   - na extra tijd vanzelf, zonder vraag en zonder pincode (het verlaagt de limiet alleen, net als ouderlijk toezicht weer inschakelen), en het ontgrendelt even als de timer telt om meteen weer te vergrendelen. Het wacht zolang het niet kan schrijven (alleen-lezenmodus, een firmware die het niet ondersteunt, *Alle games blokkeren* aan) en, een week later op dezelfde dag, zolang de lagere limiet de lopende game zou stoppen (dan de dag erna). Wil je op een dag meer tijd houden, wijzig dan de limiet van die dag;
   - na *Vandaag niet meer spelen* vraagt het of het 0 moet houden of de limiet moet terugzetten (met de pincode, zoals elke wijziging die een limiet verhoogt), of zet het de limiet terug zoals elke wijziging (*Speeltijdtimer › Extra tijd › Limiet vanzelf terug na "Vandaag niet meer spelen"*); het terugzetten van "geen limiet" wordt altijd gevraagd.
 - **Extra tijd op een andere dag** (*Extra tijd › Een andere dag…*, aan het einde van de lijst): morgen of een van de vijf dagen daarna, elk met zijn limiet erbij, dan de hoeveelheid. De limiet van die dag wordt nu verhoogd, alleen voor die datum, en vanzelf teruggezet (het verlaagt de limiet alleen) de volgende keer dat PlayGuard wordt geopend nadat de dag voorbij is — niet op een console waarop PlayGuard niet wordt geopend; daar houdt ook dezelfde dag van de week erna hem. Eén tegelijk: de lijst biedt dan aan om hem te verwijderen (de limiet meteen terug). Een wijziging van de limiet van die dag in de tussentijd (de week, een profiel…) gaat voor: er wordt niets teruggezet.
+- **Het scherm ‘Tijd is om’ van de console**, als er een bedtijd is ingesteld: na een wijziging die weer tijd geeft, laat de console dat scherm staan. PlayGuard sluit het door de bedtijd van vandaag 5 seconden uit te zetten en weer in te stellen, zodra het ouderlijk toezicht weer vergrendeld is (niet tijdens de bedtijd). De bedtijd wordt eerst op de SD-kaart genoteerd en komt ook terug als PlayGuard tussendoor wordt afgesloten.
 
 ### Het kinderscherm
 

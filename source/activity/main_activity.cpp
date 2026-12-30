@@ -28,6 +28,7 @@
 #include "action/notices.hpp"
 #include "action/play_data.hpp"
 #include "action/pt_flow.hpp"
+#include "action/time_up_screen.hpp"
 #include "action/rescue.hpp"
 #include "action/rollback_flow.hpp"
 #include "action/schedule_flow.hpp"
@@ -418,6 +419,7 @@ void MainActivity::onContentAvailable()
         const std::string today = ui::today_date();
         pt_flow::keep_end_signalled();   // the companion app may have changed what happens when the time is up
         schedule_flow::check(false);   // asked once a day, when nothing else was in front
+        time_up_screen::restore();     // only when a bedtime could not be set again
         if (today == this->day) {
             pt_flow::retry_extra_time_restore();   // only after a state that could not be read
             return;

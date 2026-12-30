@@ -61,6 +61,7 @@
 #include "action/server_backup_flow.hpp"
 #include "action/session_pause.hpp"
 #include "action/sync_flow.hpp"
+#include "action/time_up_screen.hpp"
 #include "activity/init_error_activity.hpp"
 #include "activity/loading_activity.hpp"
 #include "activity/lock_activity.hpp"
@@ -383,6 +384,8 @@ aurore::Activity* choose_first()
     // screen, so a lock screen left with B does not leave the console
     // unlocked. Not after a confirmed recovery unlock: that one is wanted.
     if (!(confirmed && report->mode == RescueMode_Unlock)) pt_flow::relock_if_interrupted();
+    // A bedtime left off to close the "time's up" screen (stopped mid-way).
+    time_up_screen::restore();
     if (report) return new RescueActivity(*report, confirmed, old_module);
     // Start on the child screen: instead of the lock screen, whose PIN its
     // Ⓐ asks for as the parent comes in.
@@ -487,6 +490,7 @@ void shut_down()
     // that the screen is gone (pt_flow.hpp).
     session_pause::end();
     pt_flow::lock_at_exit_if_asked();
+    time_up_screen::at_exit();
 
     sync_flow::stop();   // the remote link: "offline" while the network is still up
     // Network tasks still running (an update check, a sign-in waiting for its
