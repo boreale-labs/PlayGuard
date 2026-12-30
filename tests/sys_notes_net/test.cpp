@@ -156,7 +156,7 @@ int main()
     test_firmware();
     test_firmware_pages();
     test_firmware_failures();
-    CHECK_DONE("sys_notes_net");
+    return CHECK_DONE("sys_notes_net");
 }
 #else
 // The desktop: a folder of files in place of the network.
@@ -191,6 +191,6 @@ static void test_sim()
 int main()
 {
     test_sim();
-    CHECK_DONE("sys_notes_sim");
+    return CHECK_DONE("sys_notes_sim");
 }
 #endif

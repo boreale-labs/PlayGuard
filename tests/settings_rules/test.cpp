@@ -130,9 +130,11 @@ void test_erasable()
 {
     using settings_rules::Erasable;
     Facts f;
-    CHECK(erasable(f) == Erasable::UNKNOWN);   // nothing read
+    // Nothing read, as settings_facts says it. The defaults of Facts say the
+    // opposite (a PIN and a limit), to hide no setting.
+    f.pin_known = f.timer_read = f.configured = false;
+    CHECK(erasable(f) == Erasable::UNKNOWN);
     f.no_pin = f.no_level = f.timer_read = true;
-    f.configured = false;
     CHECK(erasable(f) == Erasable::NOTHING);
     // Any one of the three is something to delete.
     f.configured = true;
@@ -171,5 +173,5 @@ int main()
     test_agent();
     test_erasable();
     test_fallback();
-    CHECK_DONE("settings_rules");
+    return CHECK_DONE("settings_rules");
 }

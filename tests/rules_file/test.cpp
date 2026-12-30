@@ -118,5 +118,5 @@ int main()
     test_schema();
     test_damaged();
     test_rewrite_keeps_unknown();
-    CHECK_DONE("rules_file");
+    return CHECK_DONE("rules_file");
 }

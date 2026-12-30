@@ -249,5 +249,5 @@ int main()
     test_firmware();
     test_ids();
     test_list();
-    CHECK_DONE("game_check_text assertions passed");
+    return CHECK_DONE("game_check_text assertions passed");
 }
