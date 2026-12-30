@@ -3006,7 +3006,7 @@ if MODULES:
     key("Return")
     shot("07_agent")             # the latest needs a newer PlayGuard: the one before it is offered
     key_to_end("Down")
-    shot("09_agent_end")         # its releases, what each one needs
+    shot("08_agent_end")         # its releases, what each one needs
 
     def recorded():
         try:
@@ -3081,10 +3081,10 @@ if FORWARDERS:
     key("Return")              # Add it anyway (no signature patches here, as for PlayGuard's)
     shot("07_name")            # its name from its .nro, to change or keep
     key("Return")              # kept
-    shot("09_who")             # who plays it: nobody, an account, or asked at each launch
+    shot("08_who")             # who plays it: nobody, an account, or asked at each launch
     go_to("Alice")
     key("Return")
-    shot("09_confirm")         # what the HOME menu will show: its icon, name and publisher
+    shot("08_confirm")         # what the HOME menu will show: its icon, name and publisher
     key("Right")               # Add
     key("Return")
     time.sleep(3)
@@ -3093,10 +3093,10 @@ if FORWARDERS:
     with open(os.path.join(nand_dir, "homebrew_owners.json"), encoding="utf-8") as f:
         if [e.get("account") for e in json.load(f)["titles"].values()] != ["%016X%016X" % (1, 1)]:
             fail("Star Atlas's play time was not given to Alice when its forwarder was made")
-    shot("10_two")             # by group: PlayGuard, Star Atlas (without the PIN), Save Keeper (another app's)
+    shot("09_two")             # by group: PlayGuard, Star Atlas (without the PIN), Save Keeper (another app's)
     key("Down")                # Star Atlas
     key("Return")
-    shot("11_actions")         # the sheet: its icon; Details, Rename, Change the publisher, Change the icon; Ask for the PIN (off); Install again, Delete
+    shot("10_actions")         # the sheet: its icon; Details, Rename, Change the publisher, Change the icon; Ask for the PIN (off); Install again, Delete
     def version_of_made(name):
         try:
             return [e.get("version", "") for e in json.load(open(made_file)).get("forwarders", []) if e.get("name") == name]
@@ -3151,7 +3151,7 @@ if FORWARDERS:
     key("Return")              # its sheet again
     go_to("Ask for the PIN")   # its switch, off
     key("Return")
-    shot("12_pin_confirm")     # what it asks, and the homebrew menu still starting it
+    shot("11_pin_confirm")     # what it asks, and the homebrew menu still starting it
     key("Right")               # Protect with the PIN
     key("Return")
     time.sleep(3)
@@ -3159,7 +3159,7 @@ if FORWARDERS:
         fail("Star Atlas was not protected with the PIN: " + repr(protected()))
     if len(recorded("protect_forwarder")) != 1 or [n for _, n in made()] != ["PlayGuard", "Star Atlas"]:
         fail("the protection is not in the change history: " + repr(recorded("protect_forwarder")))
-    shot("13_protected")       # Star Atlas: On the HOME menu · PIN, the focus on it
+    shot("12_protected")       # Star Atlas: On the HOME menu · PIN, the focus on it
     key("Return")
     go_to("Delete")
     key("Return")
@@ -3177,7 +3177,7 @@ if FORWARDERS:
     time.sleep(3)
     if len(recorded("remove_forwarder")) != 2 or made() != [(self_id, "PlayGuard")]:
         fail("the other app's forwarder was not deleted: " + repr(recorded("remove_forwarder")))
-    shot("14_left")            # PlayGuard alone
+    shot("13_left")            # PlayGuard alone
     # A 32-bit homebrew (the last of the list): refused with its reason, before anything is made.
     go_to("Another homebrew")
     key("Return")
@@ -3316,7 +3316,7 @@ if HBMENU:
     key("Return")
     go_to("Tries this week")
     key("Return")
-    shot("09_week")            # sphaira: refused 3 times on the 7th, opened once
+    shot("08_week")            # sphaira: refused 3 times on the 7th, opened once
     key("Return")              # OK
     key("Escape")
     homebrew_menu("Up")
@@ -3345,7 +3345,7 @@ if HBMENU:
     shot("07_unlocked")
     go_to("Check the homebrew menu")
     key("Return")
-    shot("10_check_open")      # not locked, said first; the album and R open; Lock offered; the module of PlayGuard 1.2.0
+    shot("09_check_open")      # not locked, said first; the album and R open; Lock offered; the module of PlayGuard 1.2.0
     finish()
 if HOMEBREW:
     # A pause lifted, hours it never opens, the pause's rule, an icon from the
@@ -3670,7 +3670,7 @@ if CADRAN:
     if focused() != "Lantern":
         fail(f"the other homebrews did not open on Lantern (the focus on {focused()!r})")
     time.sleep(0.6)
-    shot("11_homebrews")
+    shot("10_homebrews")
     key("Escape")
     key("Left")                # the sidebar
     key("Down", steps("connections", "about"))  # back on About, as the lines below expect
@@ -3684,14 +3684,14 @@ if CADRAN:
     key("Right")               # Show the child
     key("Return")
     time.sleep(1)              # the screen's own entrance over
-    shot("12_child")
+    shot("11_child")
     key("Return")              # A: back to the parent, the PIN first
     time.sleep(1)
     if not alive() or not logged("pctl_ask_pin returned"):
         fail("the child screen did not ask for the PIN to go back")
     if not logged("session pause: parental controls paused"):
         fail("the PIN entered did not pause parental controls")
-    shot("13_today_again")
+    shot("12_today_again")
 
     # The week edited with the stick: Monday +30 min, saved at once: paused,
     # the timer needs no unlock (the "smoke" scenario has that dialog).
@@ -3701,7 +3701,7 @@ if CADRAN:
     key("Up", 12)              # to the top: the week, on Monday
     key("Return")              # A: edit the day
     key("Up", 2)               # +30 min
-    shot("14_week_edit")
+    shot("13_week_edit")
     key("Return")              # A: done
     key("Down")                # Discard, then Save
     key("Right")
@@ -4017,11 +4017,11 @@ if SWITCH2:
     key("Right")
     key("Return")
     time.sleep(1.2)
-    shot("09_switch2_delete_again")
+    shot("08_switch2_delete_again")
     key("Right")
     key("Return")
     wait_until("the deletion read back", lambda: logged("write of the deletion done and read back"))
-    shot("10_switch2_deleted")
+    shot("09_switch2_deleted")
     finish()
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))
@@ -4050,7 +4050,7 @@ if MOSAIC:
     key("Up")                  # its choices: Boréale above Mosaic
     key("Return")
     time.sleep(1)              # every screen made again
-    shot("09_sidebar")
+    shot("08_sidebar")
     for needle in ("tile 'activity' opened", "tile 'dashboard' opened", "tile 'protection' opened"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
@@ -4075,21 +4075,21 @@ if HORIZON:
     key("Down")                # the accounts: every one of them first
     key("Right")
     key("Return")              # Alice's week, no limit over it
-    shot("09_account")
+    shot("08_account")
     key("Left")
     key("Return")              # everyone again
     key("r")                   # the rules
-    shot("10_rules")
+    shot("09_rules")
     key("Return")              # A: Sunday edited with the stick
     key("Up", 2)               # + 30 min
-    shot("11_rules_edit")
+    shot("10_rules_edit")
     key("Return")              # done with Sunday
     key("Down")                # Discard, Save
     key("Right")
-    shot("12_rules_changed")
+    shot("11_rules_changed")
     key("l")                   # the week, and back: the change is still there
     key("r")
-    shot("13_rules_kept")
+    shot("12_rules_kept")
     key("Escape")              # B: Today, then twice to quit: not without a word about the change
     key("Escape", 2)
     wait_until("what is not saved asked about", lambda: logged("not saved, asked"))
@@ -4098,7 +4098,7 @@ if HORIZON:
     key("r", 2)                # the rules, the change still there
     key("p")                   # +: saved, controls being paused already
     wait_until("the week written", lambda: logged("week: written"))
-    shot("14_rules_saved")
+    shot("13_rules_saved")
     key("Escape")              # B: Today
     shot("14_back")
     time.sleep(2)           # "Per-day limits applied." still fading on a slow machine
@@ -4168,7 +4168,7 @@ if CADRANLARGE:
     key("Right")
     shot("07_about")
     open_prefs("Help & diagnostics")
-    shot("09_help")            # its title after where it opened from
+    shot("08_help")            # its title after where it opened from
     key("Escape")
     key("Left")
     key("Up", steps("dashboard", "about"))   # Today
@@ -4334,7 +4334,7 @@ if HELP:
     key("Up", steps("play_timer", "protection"))
     key("Right")
     go_to("Per-day limits", "Up")
-    shot("09_timer_blocked")
+    shot("08_timer_blocked")
     key("Return")              # to Protection, on the switch
     wait_until("Protection on the switch", lambda: focused() == "Block all games")
     finish()
@@ -4735,30 +4735,30 @@ if FULL_BACKUP:
     key("Down")
     key("Return")
     time.sleep(2)
-    shot("09_accounts")
+    shot("08_accounts")
     key("Up")                  # Lilou: nobody of that name here
     key("Return")
     go_to("Alice")
-    shot("10_account_pick")
+    shot("09_account_pick")
     key("Return")
     time.sleep(1)
     key("Down")                # Continue
     key("Return")
     time.sleep(2)
-    shot("11_summary")
+    shot("10_summary")
     key("Right")
     key("Return")
     time.sleep(1)
-    shot("12_parts")
+    shot("11_parts")
     key_to_end("Down")
     key("Return")              # Restore the chosen ones
-    shot("13_confirm")
+    shot("12_confirm")
     key("Right")
     key("Return")
     wait_until("the state kept before the restore", lambda: packs("before_restore_"), 20)
     wait_until("the restore", lambda: "The karts" in open(names_file, encoding="utf-8").read(), 20)
     time.sleep(2)
-    shot("14_restored")
+    shot("13_restored")
     kept, before_files = read_pack(os.path.join(full_dir, packs("before_restore_")[0]))
     if b"File manager" not in before_files["systems/sysmmc/game_names.json"] or b"The karts" in before_files["systems/sysmmc/game_names.json"]:
         fail("the state kept is not the one before the restore")
@@ -4832,18 +4832,18 @@ if SERVER_BACKUP:
     shot("07_sign_in_again")
     key("Return")
     time.sleep(6)
-    shot("09_no_backup")
+    shot("08_no_backup")
     key("Return")              # Back up now
     time.sleep(1)
-    shot("11_agree")
+    shot("10_agree")
     key("Right")
     key("Return")
     time.sleep(1.5)
     words = phrase()
-    shot("12_phrase")
+    shot("11_phrase")
     key("Return")              # I have written it down
     time.sleep(1)
-    shot("13_check")
+    shot("12_check")
     def type_group(text):
         key("Return")
         time.sleep(1)
@@ -4859,7 +4859,7 @@ if SERVER_BACKUP:
         key("Return")
         type_group(words[int(asked.group(1)) - 1])
     time.sleep(3)
-    shot("14_sent")
+    shot("13_sent")
     if len(kept()) != 1:
         fail(f"not one backup on the server: {kept()}")
     with open(os.path.join(shelf_dir, kept()[0]), "rb") as f:
@@ -5051,13 +5051,13 @@ if SERVER_MESSAGES:
         fail("the answer did not reach the server: " + repr(shelf().get("chosen")))
     key("Up", 7)
     time.sleep(1)
-    shot("09_older")
+    shot("08_older")
     key("Down", 6)             # one with three buttons, two of which PlayGuard has no screen for
     time.sleep(1)
     shot("08b_buttons")
     key("p")
     time.sleep(1.5)
-    shot("10_settings")
+    shot("09_settings")
     if shelf().get("seen"):
         fail("a message was said seen before the account agreed to it")
     # Off then on again: the settings file the next starts read is there even when the sharing question, opened
@@ -5074,14 +5074,14 @@ if SERVER_MESSAGES:
     key("Right")
     key("Return")              # Yes, say it
     time.sleep(2)
-    shot("11_agreed")
+    shot("10_agreed")
     if not shelf().get("views"):
         fail("the agreement to say what was seen did not reach the server")
     key("Escape")
     time.sleep(1)
     key("Escape")
     time.sleep(1)
-    shot("12_connections_read")
+    shot("11_connections_read")
     key("Escape")              # the Lantern server's lines, then Connections
 
     def next_starts():
@@ -5195,7 +5195,7 @@ if SERVER_SHARING:
     key("Return")
     wait_told("the time played stopped", lambda t: "play" not in t["document"])
     time.sleep(1.5)
-    shot("09_stopped")
+    shot("08_stopped")
     key("Right")
     key("Down", 3)             # Stop and erase it all
     key("Return")
@@ -5204,7 +5204,7 @@ if SERVER_SHARING:
     key("Return")
     wait_told("everything stopped", lambda t: "document" not in t)
     time.sleep(1.5)
-    shot("10_all_stopped")
+    shot("09_all_stopped")
 
     def goodbye(up):
         """Disconnects the server: its access and what was shared go there too, or what the person is told
@@ -5217,7 +5217,7 @@ if SERVER_SHARING:
         go_to("Disconnect this server", most=4)
         key("Return")
         time.sleep(1)
-        shot("11_disconnect" if up else "14_disconnect_down")
+        shot("10_disconnect" if up else "14_disconnect_down")
         key("Right")
         key("Return")
         for _ in range(60):
@@ -5225,7 +5225,7 @@ if SERVER_SHARING:
                 break
             time.sleep(0.5)
         time.sleep(1)
-        shot("12_disconnected" if up else "15_disconnected_down")
+        shot("11_disconnected" if up else "15_disconnected_down")
     goodbye(True)
     with open(os.path.join(shelf_dir, "state.json"), encoding="utf-8") as f:
         kept = json.load(f)
@@ -5400,14 +5400,14 @@ if HOMEBREW_OWNER:
     go_to("By user account")
     key("Return")
     time.sleep(1)
-    shot("09_game_accounts")
+    shot("08_game_accounts")
     key("Escape")
     key("Up", 12)
     key("Return")              # taken back
     key("Up", 3)
     key("Return")
     time.sleep(1)
-    shot("10_taken_back")
+    shot("09_taken_back")
     if json.load(open(owners_file, encoding="utf-8")).get("titles"):
         fail("sphaira is still given to an account")
     finish()
@@ -5449,9 +5449,9 @@ if GAME_SESSIONS:
     time.sleep(2)
     key_to_end("Down")
     sessions("07_alice_game")
-    shot("09_alice")
+    shot("08_alice")
     key("Down", 8)
-    shot("10_alice_latest")
+    shot("09_alice_latest")
     finish()
 if GAME_NAMES:
     # Activity › All games, a game's screen › Rename: the name typed over its own, seen there, in
@@ -5523,7 +5523,7 @@ if GAME_NAMES:
                     fail(f"the name chosen is in {f}")
     key("Escape", 2)
     time.sleep(1)
-    shot("09_homebrew_list")
+    shot("08_homebrew_list")
     finish()
 if GAME_COVERS:
     # Activity › All games, a game's screen › Change the picture: the files that cannot be used refused,
@@ -5576,7 +5576,7 @@ if GAME_COVERS:
     shot("07b_game_chosen")    # the poster on its screen too
     key("Escape")
     time.sleep(1)
-    shot("09_covers_chosen")
+    shot("08_covers_chosen")
     key("Right", 4)            # sphaira's cover
     key("Return")
     time.sleep(1)
@@ -5589,7 +5589,7 @@ if GAME_COVERS:
     key("Right")               # "a harbour", the first by name
     key("Return")
     time.sleep(3)
-    shot("10_homebrew")
+    shot("09_homebrew")
     both = {"050537E2542E2000", "0505A1B2C3D4E000"}
     if {t: p for t, p in chosen().items() if t != game} != {t: ("a harbour.jpg", 50) for t in both}:
         fail(f"sphaira's two forwarders do not share the picture: {chosen()}")
@@ -5597,7 +5597,7 @@ if GAME_COVERS:
         fail(f"the copies do not match: {copies()}")
     key("Escape", 2)
     time.sleep(1)
-    shot("11_homebrew_covers")
+    shot("10_homebrew_covers")
     key("Left", 4)
     key("Return")
     time.sleep(1)
@@ -5607,7 +5607,7 @@ if GAME_COVERS:
     go_to("Restore the original icon")
     key("Return")
     time.sleep(3)
-    shot("12_restored")
+    shot("11_restored")
     if game in chosen() or game in copies():
         fail(f"the game kept its picture: {chosen()}, copies {copies()}")
     finish()
