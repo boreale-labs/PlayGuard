@@ -11,6 +11,7 @@ Errors:
   (CMakeLists.txt, which leaves source/core/*.c out and adds those back by
   hand: the simulator shares them) unless NOT_ON_DESKTOP says why, or from
   the host tests' sources (Makefile); a name below that is no file any more;
+- a suite of tests/ that does not return what CHECK_DONE says: it cannot fail;
 - a submodule of library/ (every one .gitmodules lists: Aurore, boreale-kit,
   boreale-link, boreale-site) pointing at a commit that is no `vX.Y.Z` tag of
   its repository (a release of the app follows the releases of its libraries;
@@ -187,6 +188,15 @@ def check_library_tag(path, url):
 
 for lib_path, lib_url in submodules():
     check_library_tag(lib_path, lib_url)
+
+# ------------------------------------------------------------- host tests
+# CHECK_DONE (boreale-kit's tests/check.h) hands main() the exit status: not
+# returned, the suite says how many checks failed and still passes.
+UNRETURNED = re.compile(r"^(?![ \t]*(?://|\*|#))(?![^\n]*\breturn[ \t]+CHECK_DONE\b)[^\n]*\bCHECK_DONE[ \t]*\(", re.M)
+for rel, text in sources("tests"):
+    for match in UNRETURNED.finditer(text):
+        line = text.count("\n", 0, match.start()) + 1
+        errors.append(f"{rel}:{line}: CHECK_DONE without `return`: the suite passes whatever its checks say")
 
 for e in errors:
     print("ERROR:", e)

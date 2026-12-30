@@ -114,5 +114,5 @@ int main()
     test_newer_left_alone();
     test_unreadable_is_absent();
     test_empty_removes();
-    CHECK_DONE("group_store");
+    return CHECK_DONE("group_store");
 }

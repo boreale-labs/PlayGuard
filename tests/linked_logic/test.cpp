@@ -207,5 +207,5 @@ int main()
     test_accept();
     test_same_group();
     test_today();
-    CHECK_DONE("linked_logic");
+    return CHECK_DONE("linked_logic");
 }
