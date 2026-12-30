@@ -63,6 +63,20 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   in landscape (`viewport-fit=cover`, `env(safe-area-inset-*)`), each page's
   sections folded under its first paragraph, and nothing wider than the
   screen (a long `code` breaks). The home page's screens are cut for it.
+- **Console reports** (`/docs/compatibility/`): what visitors say of their
+  own try, by console and firmware, with who said it, the PlayGuard and
+  Atmosphère (kaiHEN) versions and the date. It counts and never concludes:
+  what is supported stays what the page says above. An answer is a discussion
+  of the *Console reports* category, made with its form
+  (`.github/DISCUSSION_TEMPLATE/console-reports.yml`, which also takes the
+  roadmap's data). `.github/workflows/console-reports.yml` runs
+  `tools/console_reports.py` on each discussion event and once a day, and
+  writes the answers (no free text) in `console-reports.json`
+  (`schema` 1) on the branch `console-reports`; `site/assets/reports.js` reads
+  it from `raw.githubusercontent.com` when the page opens, the one address
+  that page may reach besides Umami. Nothing is published again for an answer.
+  Without the file, or with a newer `schema`, the block stays hidden. A
+  closed discussion does not count.
 - **For a parent in a hurry**: *Locked out?* under the home page's
   question on a forgotten PIN; a check on the compatibility page (a firmware typed, what
   PlayGuard does on it, from `library/boreale-link/modules/playguard/core/fw_policy.h`'s limits as
@@ -270,7 +284,8 @@ pages; no framework, nothing to install but that.
   (`app::doc_url()`), the release notes `utm_source=release`.
 - **A Content-Security-Policy** on every page (a `<meta>`: GitHub Pages sends
   no headers): only the site's own files, no inline script or style; the one
-  address it may send to is Umami's (`connect-src`). The
+  address it may send to is Umami's (`connect-src`; the compatibility page
+  also reads the console reports). The
   JSON-LD blocks are data, not scripts: the policy does not apply to them. A page
   needing something else (a script inline, a file from another site) is
   blocked: put it in `site/assets/`. The pages also use

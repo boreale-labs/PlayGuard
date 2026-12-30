@@ -270,3 +270,44 @@ pre.has-copy { position: relative; padding-right: 96px; }
   .prose :is(h2, h3) { break-after: avoid; }
   .prose :is(pre, table), .shots figure, .callout { break-inside: avoid; }
 }
+
+/* ---- Console reports on the compatibility page (reports.js): each result has its shape as well as its colour. */
+.rp { margin-block: 28px; }
+.rp[hidden] { display: none; }
+.rp-works { --rp: oklch(0.76 0.15 155); }
+.rp-partly { --rp: oklch(0.8 0.14 80); }
+.rp-fails { --rp: oklch(0.72 0.16 28); }
+@media (prefers-color-scheme: light) { .rp-works { --rp: oklch(0.52 0.13 155); } .rp-partly { --rp: oklch(0.55 0.12 70); } .rp-fails { --rp: oklch(0.52 0.18 28); } }
+.rp .rp-title { margin: 0 0 4px; }
+.rp p { margin: 0; }
+.rp .rp-lede { margin-bottom: 14px; color: var(--muted); }
+.prose .rp ul, .rp ul { margin: 0; padding: 0; list-style: none; }
+.rp li, .rp li + li { margin: 0; }
+.rp ul.rp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 14px; margin-bottom: 14px; }
+.rp-card { min-width: 0; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--round-card); background: var(--surface); }
+.rp-card.rp-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.rp .rp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.rp-head span, .rp .rp-what, .rp .rp-count, .rp .rp-one, .rp .rp-how { color: var(--muted); font-size: 0.9375rem; }
+.rp .rp-count { margin-bottom: 10px; }
+.rp .rp-one { margin-top: 12px; }
+.rp .rp-tally { display: grid; gap: 10px; }
+.rp-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; }
+.rp-zero { color: var(--muted); }
+.rp-mark { flex: none; box-sizing: border-box; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--rp); fill: none; stroke: var(--bg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rp-zero .rp-mark { background: var(--muted); }
+.rp-bar { grid-column: 2 / -1; display: block; width: 100%; height: 6px; border-radius: 999px; }
+.rp-track { fill: color-mix(in srgb, var(--text) 10%, transparent); }
+.rp-bar rect:not(.rp-track) { fill: var(--rp); }
+.rp-lines li { display: flex; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.rp-lines li > div { min-width: 0; }
+.rp-lines .rp-mark { margin-top: 3px; }
+.rp .rp-lines p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.rp-name { display: inline-block; min-width: 0; padding-block: 2px; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.rp-badge { padding: 1px 10px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 0.8125rem; font-weight: 700; }
+.rp-more summary { min-height: 24px; margin-bottom: 14px; color: var(--link); cursor: pointer; }
+.rp-found { margin-bottom: 14px; }
+.rp .rp-how { margin-top: 8px; }
+.rp-typed { display: inline-block; padding-block: 2px; }
+.rp-typed:empty { display: none; }
+@media (forced-colors: active) { .rp-badge, .rp-mark { border: 1px solid CanvasText; } .rp-bar rect:not(.rp-track) { fill: CanvasText; } }
+@media print { .rp { display: none !important; } }

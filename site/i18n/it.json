@@ -283,5 +283,20 @@
  "step_first_text": "PlayGuard chiede un PIN e un limite per la giornata. Per stasera basta così.",
  "close_title": "Pronto prima di stasera",
  "close_text": "Installalo ora, o guarda prima tutte le schermate.",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "Sulle console dei visitatori",
+  "reports_text": "Cosa dicono i visitatori della loro prova. Ogni risposta è l'esperienza di una persona, non una prova: non cambia la compatibilità indicata sopra.",
+  "reports_count": "Risposte: {n}",
+  "reports_empty": "Nessuno ha ancora detto come funziona sulla propria console. L'hai provato? La tua risposta aiuterà il prossimo.",
+  "reports_one": "Una sola risposta: dice com'è andata a una persona, niente di più.",
+  "reports_works": "Funziona",
+  "reports_partly": "Funziona, con problemi",
+  "reports_fails": "Non funziona",
+  "reports_firmware": "Firmware {version}",
+  "reports_more": "Altre versioni del firmware, risposte: {n}",
+  "reports_typed": "Risposte dei visitatori su questo firmware: {n}",
+  "reports_author": "Autore",
+  "reports_write": "Racconta com'è andata",
+  "reports_how": "Serve un account GitHub. La risposta è pubblica e il modulo è in inglese. Ne conta una per console, firmware e versione di PlayGuard: l'ultima. Compare qui pochi minuti dopo.",
+  "reports_from": "Le risposte vengono lette da GitHub all'apertura di questa pagina."
 }

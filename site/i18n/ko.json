@@ -283,5 +283,20 @@
  "step_first_text": "PlayGuard가 PIN과 하루 제한 시간을 묻습니다. 오늘 저녁은 그것으로 충분합니다.",
  "close_title": "오늘 저녁 전에 준비 끝",
  "close_text": "지금 설치하거나, 먼저 모든 화면을 둘러보세요.",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "방문자의 본체에서는",
+  "reports_text": "방문자가 직접 사용해 본 결과입니다. 각 답변은 한 사람의 경험일 뿐 증거가 아니며, 위에 안내된 지원 범위를 바꾸지 않습니다.",
+  "reports_count": "답변: {n}",
+  "reports_empty": "아직 자신의 본체에서 어떻게 동작하는지 알려준 사람이 없습니다. 써 보셨나요? 답변이 다음 사람에게 도움이 됩니다.",
+  "reports_one": "답변이 하나뿐입니다. 한 사람의 결과일 뿐입니다.",
+  "reports_works": "작동함",
+  "reports_partly": "작동하지만 문제 있음",
+  "reports_fails": "작동하지 않음",
+  "reports_firmware": "펌웨어 {version}",
+  "reports_more": "다른 펌웨어 버전, 답변: {n}",
+  "reports_typed": "이 펌웨어에 대한 방문자 답변: {n}",
+  "reports_author": "제작자",
+  "reports_write": "결과 알려주기",
+  "reports_how": "GitHub 계정이 필요합니다. 답변은 공개되며 양식은 영어입니다. 본체, 펌웨어, PlayGuard 버전마다 가장 최근 답변 하나만 셉니다. 몇 분 뒤에 여기에 표시됩니다.",
+  "reports_from": "답변은 이 페이지를 열 때 GitHub에서 불러옵니다."
 }

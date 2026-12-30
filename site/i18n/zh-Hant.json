@@ -283,5 +283,20 @@
  "step_first_text": "PlayGuard 會要求設定 PIN 碼和當天上限。今晚這樣就夠了。",
  "close_title": "今晚之前就能準備好",
  "close_text": "現在就安裝，或先看看所有畫面。",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "訪客的主機上",
+  "reports_text": "訪客分享自己的試用結果。每則回答只是一個人的經驗，並非證明：不會改變上面列出的支援範圍。",
+  "reports_count": "回答數：{n}",
+  "reports_empty": "還沒有人分享在自己主機上的執行情況。試過了嗎？你的回答能幫助下一個人。",
+  "reports_one": "只有一則回答：它只說明一個人的情況。",
+  "reports_works": "可以運作",
+  "reports_partly": "可以運作，但有問題",
+  "reports_fails": "無法運作",
+  "reports_firmware": "韌體 {version}",
+  "reports_more": "其他韌體版本，回答數：{n}",
+  "reports_typed": "訪客關於此韌體的回答：{n}",
+  "reports_author": "作者",
+  "reports_write": "回報結果",
+  "reports_how": "需要 GitHub 帳號。回答會公開，表單為英文。每部主機、韌體與 PlayGuard 版本只計最新一則。幾分鐘後會顯示在這裡。",
+  "reports_from": "開啟本頁時從 GitHub 讀取回答。"
 }

@@ -283,5 +283,20 @@
  "step_first_text": "暗証番号と今日の制限時間を決めます。今夜はそれだけで十分です。",
  "close_title": "今夜までに間に合います",
  "close_text": "今すぐインストールするか、先にすべての画面を見てみてください。",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "訪問者の本体では",
+  "reports_text": "訪問者が自分で試した結果です。それぞれ一人の体験であり、証明ではありません。上の対応状況は変わりません。",
+  "reports_count": "回答数：{n}",
+  "reports_empty": "まだ誰も自分の本体での動作を報告していません。試しましたか？あなたの回答が次の人の助けになります。",
+  "reports_one": "回答は1件だけです。一人の結果を示すにすぎません。",
+  "reports_works": "動作する",
+  "reports_partly": "動作するが、問題あり",
+  "reports_fails": "動作しない",
+  "reports_firmware": "ファームウェア {version}",
+  "reports_more": "その他のファームウェア、回答数：{n}",
+  "reports_typed": "このファームウェアについての訪問者の回答：{n}",
+  "reports_author": "作者",
+  "reports_write": "結果を報告する",
+  "reports_how": "GitHubアカウントが必要です。回答は公開され、フォームは英語です。本体、ファームウェア、PlayGuardのバージョンごとに最新の1件が数えられます。数分後にここに表示されます。",
+  "reports_from": "回答はこのページを開いたときにGitHubから読み込まれます。"
 }
