@@ -2129,8 +2129,7 @@
             "inaccurate": "未同步 · 請在下方設定"
         },
         "about": {
-            "tagline": "Nintendo Switch 家長監護 · 自由軟體（GPLv3）",
-            "version": "版本 {}"
+            "tagline": "Nintendo Switch 家長監護 · 自由軟體（GPLv3）"
         },
         "child": {
             "title": "今天還剩",
@@ -2223,10 +2222,6 @@
         "removed_ok": "代理程式已移除",
         "busy": "kaiHEN 仍在處理代理程式",
         "failed": "操作未成功"
-    },
-    "boreale": {
-        "others": "其他 Boréale 自製軟體",
-        "open_manual": "請從自製軟體選單開啟 {}。"
     },
     "kit": {
         "link": {

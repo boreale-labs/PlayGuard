@@ -2129,8 +2129,7 @@
             "inaccurate": "未同期・下で合わせる"
         },
         "about": {
-            "tagline": "Nintendo Switch のみまもり設定・フリーソフトウェア（GPLv3）",
-            "version": "バージョン {}"
+            "tagline": "Nintendo Switch のみまもり設定・フリーソフトウェア（GPLv3）"
         },
         "child": {
             "title": "今日の残り時間",
@@ -2223,10 +2222,6 @@
         "removed_ok": "エージェントを削除しました",
         "busy": "kaiHENがまだエージェントを処理中です",
         "failed": "うまくいきませんでした"
-    },
-    "boreale": {
-        "others": "ほかのBoréale homebrew",
-        "open_manual": "Homebrew メニューから {} を開いてください。"
     },
     "kit": {
         "link": {

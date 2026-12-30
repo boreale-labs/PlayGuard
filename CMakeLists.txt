@@ -379,6 +379,9 @@ set(ASSEMBLE_RESOURCES
     # The palette Landscape, its pictures with it.
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${BOREALE_KIT}/../looks/landscape ${MERGED_RESOURCES}/themes/landscape
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_RESOURCES} ${MERGED_RESOURCES}
+    # Boréale's sites, as the screen of the Boréale universe lists them.
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/boreale
+    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/simulator/sites.json ${MERGED_RESOURCES}/boreale/sites.json
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/i18n/en-GB
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/en-GB-playguard.json ${MERGED_RESOURCES}/i18n/en-GB/playguard.json
     # About shows the latest releases from it (util/changelog.cpp).

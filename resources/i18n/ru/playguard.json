@@ -2129,8 +2129,7 @@
             "inaccurate": "не синхронизированы · настройте ниже"
         },
         "about": {
-            "tagline": "Родительский контроль для Nintendo Switch · свободная программа (GPLv3)",
-            "version": "Версия {}"
+            "tagline": "Родительский контроль для Nintendo Switch · свободная программа (GPLv3)"
         },
         "child": {
             "title": "Сегодня у тебя осталось",
@@ -2223,10 +2222,6 @@
         "removed_ok": "Агент удалён",
         "busy": "kaiHEN ещё занят агентом",
         "failed": "Не получилось"
-    },
-    "boreale": {
-        "others": "Другие homebrew Boréale",
-        "open_manual": "Откройте {} из меню хоумбрю."
     },
     "kit": {
         "link": {

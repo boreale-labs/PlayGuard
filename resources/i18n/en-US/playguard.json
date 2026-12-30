@@ -2129,8 +2129,7 @@
             "inaccurate": "not synced · set it below"
         },
         "about": {
-            "tagline": "Parental controls for Nintendo Switch · free software (GPLv3)",
-            "version": "Version {}"
+            "tagline": "Parental controls for Nintendo Switch · free software (GPLv3)"
         },
         "child": {
             "title": "Time left today",
@@ -2223,10 +2222,6 @@
         "removed_ok": "The agent is removed",
         "busy": "kaiHEN is still busy with the agent",
         "failed": "That did not work"
-    },
-    "boreale": {
-        "others": "Other Boréale homebrews",
-        "open_manual": "Open {} from the homebrew menu."
     },
     "kit": {
         "link": {

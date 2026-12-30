@@ -2129,8 +2129,7 @@
             "inaccurate": "동기화 안 됨 · 아래에서 설정"
         },
         "about": {
-            "tagline": "Nintendo Switch 자녀 보호 · 자유 소프트웨어 (GPLv3)",
-            "version": "버전 {}"
+            "tagline": "Nintendo Switch 자녀 보호 · 자유 소프트웨어 (GPLv3)"
         },
         "child": {
             "title": "오늘 남은 시간",
@@ -2223,10 +2222,6 @@
         "removed_ok": "에이전트를 삭제했습니다",
         "busy": "kaiHEN이 아직 에이전트를 처리하고 있습니다",
         "failed": "실패했습니다"
-    },
-    "boreale": {
-        "others": "다른 Boréale 홈브루",
-        "open_manual": "홈브류 메뉴에서 {}을(를) 여세요."
     },
     "kit": {
         "link": {

@@ -3808,16 +3808,17 @@ if CADRAN:
         shot(f"{i:02d}_{tab}_end")
         key("Left")            # back to the sidebar
 
-    # Connections › Other Boréale homebrews: the made-up Lantern, PlayGuard not among them.
+    # Connections › The Boréale universe: the made-up Lantern first, PlayGuard not among the homebrews.
     key("Up", steps("connections", "about"))   # the sidebar, from About up to Connections
     key("Right")               # its first line, Home Assistant
-    go_to("Other Boréale homebrews")
+    go_to("The Boréale universe")
     key("Return")
     pause(KEY_BEFORE)
-    if focused() != "Lantern":
-        fail(f"the other homebrews did not open on Lantern (the focus on {focused()!r})")
+    time.sleep(0.6)            # its lines are cards, which the focus log does not name
+    shot("10_universe")
+    key("Down", 2)             # past Lantern, onto a site: its code beside the list
     time.sleep(0.6)
-    shot("10_homebrews")
+    shot("10b_universe_site")
     key("Escape")
     key("Left")                # the sidebar
     key("Down", steps("connections", "about"))  # back on About, as the lines below expect

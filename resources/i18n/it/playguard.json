@@ -2129,8 +2129,7 @@
             "inaccurate": "non sincronizzato · regolalo qui sotto"
         },
         "about": {
-            "tagline": "Filtro famiglia per Nintendo Switch · software libero (GPLv3)",
-            "version": "Versione {}"
+            "tagline": "Filtro famiglia per Nintendo Switch · software libero (GPLv3)"
         },
         "child": {
             "title": "Oggi ti rimane",
@@ -2223,10 +2222,6 @@
         "removed_ok": "L'agente è stato rimosso",
         "busy": "kaiHEN è ancora occupato con l'agente",
         "failed": "Non ha funzionato"
-    },
-    "boreale": {
-        "others": "Altri homebrew Boréale",
-        "open_manual": "Apri {} dal menu degli homebrew."
     },
     "kit": {
         "link": {

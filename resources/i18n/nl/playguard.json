@@ -2129,8 +2129,7 @@
             "inaccurate": "niet gesynchroniseerd · stel hieronder in"
         },
         "about": {
-            "tagline": "Ouderlijk toezicht voor Nintendo Switch · vrije software (GPLv3)",
-            "version": "Versie {}"
+            "tagline": "Ouderlijk toezicht voor Nintendo Switch · vrije software (GPLv3)"
         },
         "child": {
             "title": "Vandaag heb je nog",
@@ -2223,10 +2222,6 @@
         "removed_ok": "De agent is verwijderd",
         "busy": "kaiHEN is nog bezig met de agent",
         "failed": "Dat is niet gelukt"
-    },
-    "boreale": {
-        "others": "Andere Boréale-homebrews",
-        "open_manual": "Open {} via het homebrewmenu."
     },
     "kit": {
         "link": {

@@ -532,7 +532,7 @@ PlayGuard 作为应用运行时，它自己的时间也会计入，所以今天�
 
 ### 系统版本和信息
 
-- **系统版本、Atmosphère、hekate**（SD 卡上有它的 `bootloader/update.bin` 时）**和 sys-patch**（已安装时；版本取自它的 `config/sys-patch/log.ini`），每一项在 *系统版本* 中占一行，显示已安装的版本；上次检查更新发现新版本时它变为琥珀色（结果保存在 SD 卡的 `cache/sys_latest.json` 中，因此打开 PlayGuard 时立即显示它，无需等待新的检查），并在后面写明新版本（*23.0.1 · 23.1.0 已发布*，落后不止一个版本时还会显示落后几个版本）：当最新的系统版本需要先更新 Atmosphère 或 hekate，或者它们尚不支持该系统版本时，系统版本的版本说明（Ⓐ）和通知铃铛会说明原因。在版本说明画面上，系统版本的警告（为什么需要更新的 Atmosphère 或 hekate）只显示在需要它的那个版本的标签页上；系统版本、Atmosphère 或 hekate 的更新版本带有一个打开 **AIO Switch Updater** 的按钮（用于下载或更新），系统版本还带有 **Daybreak**（用于安装），各自仅在其 `.nro` 位于 SD 卡上时显示；如果 PlayGuard 是从 Homebrew 菜单启动的，会把控制权交给它（和 *其他 Boréale 自制软件* 一样），否则会提示从那里打开。
+- **系统版本、Atmosphère、hekate**（SD 卡上有它的 `bootloader/update.bin` 时）**和 sys-patch**（已安装时；版本取自它的 `config/sys-patch/log.ini`），每一项在 *系统版本* 中占一行，显示已安装的版本；上次检查更新发现新版本时它变为琥珀色（结果保存在 SD 卡的 `cache/sys_latest.json` 中，因此打开 PlayGuard 时立即显示它，无需等待新的检查），并在后面写明新版本（*23.0.1 · 23.1.0 已发布*，落后不止一个版本时还会显示落后几个版本）：当最新的系统版本需要先更新 Atmosphère 或 hekate，或者它们尚不支持该系统版本时，系统版本的版本说明（Ⓐ）和通知铃铛会说明原因。在版本说明画面上，系统版本的警告（为什么需要更新的 Atmosphère 或 hekate）只显示在需要它的那个版本的标签页上；系统版本、Atmosphère 或 hekate 的更新版本带有一个打开 **AIO Switch Updater** 的按钮（用于下载或更新），系统版本还带有 **Daybreak**（用于安装），各自仅在其 `.nro` 位于 SD 卡上时显示；如果 PlayGuard 是从 Homebrew 菜单启动的，会把控制权交给它（和 *Boréale 宇宙* 一样），否则会提示从那里打开。
 - **版本说明：** 在每一项上按 Ⓐ 会打开它们：已安装的版本一个标签页，每个较新版本各一个（最多五个），剩下的标签页给较旧的版本（共六个；Ⓛ / Ⓡ 在它们之间切换），打开时显示下一个版本，带有标签（已安装的版本带勾号、较新的版本带闪光标记、支持的最新系统版本、安全修复、家长控制有变更）、按原样发布的说明（英文）、*在线查看*（二维码）以及获取时间。Atmosphère、hekate 和 sys-patch 的说明来自它们的 GitHub 发布页（sys-patch 的来自 `impeeza/sys-patch`），系统版本的来自 switchbrew；它们保存在 SD 卡上供离线阅读，每天重新获取一次（按 Ⓧ 立即获取）。
 - **兼容性**（在 *信息* 中）：PlayGuard 是否已在此系统版本上验证过，未验证时为琥珀色（按 Ⓐ 查看详细说明），然后是 **存储**（emuMMC 或 sysMMC；另一个系统有自己的家长控制时，按 Ⓐ 会说明）。
 - 主机的**真实序列号**，中间部分被遮住，单独一行（在 emuMMC 上 Atmosphère 没有隐藏它时为琥珀色，按 Ⓐ 会先说明）：隐藏时，从 Atmosphère 保存在 `atmosphere/automatic_backups/` 中的 PRODINFO 备份读取（SD 卡上有多份时，按设备 ID 选用这台主机的那一份）。按 Ⓐ 会完整显示它以及它的来源。
@@ -542,7 +542,7 @@ PlayGuard 作为应用运行时，它自己的时间也会计入，所以今天�
 
 *[在模拟器中试试 ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-把本主机与其他事物连接起来的每一项各占一行，行尾显示其状态：*Home Assistant*、你自己的 *Lantern 服务器*、PlayGuard 安装的 *组件*，以及存在时的 *其他 Boréale 自制软件*。
+把本主机与其他事物连接起来的每一项各占一行，行尾显示其状态：*Home Assistant*、你自己的 *Lantern 服务器*、PlayGuard 安装的 *组件*，以及 *Boréale 宇宙*。
 
 ### Home Assistant
 
@@ -590,9 +590,9 @@ PlayGuard 作为应用运行时，它自己的时间也会计入，所以今天�
 
 代理程序当场替换：新版本在 10 秒内没有响应时，会恢复之前的版本。恢复模块只在主机启动时起作用：*需要重启* 会一直显示，直到重启为止。在 *用PIN保护PlayGuard* 开启时，每项更改都要求输入 PIN。来自开发版本的代理程序显示它的提交（*main 2bef168*），绝不会显示发布版本号。
 
-### 其他 Boréale 自制软件
+### Boréale 宇宙
 
-*其他 Boréale 自制软件 ›* 列出主机上除 PlayGuard 外安装的 Boréale 系列自制软件（每个在启动时把自己添加进去，`config/boreale/apps/`），各带版本；只有存在这样的自制软件时才显示这一行。在其中一个上按 Ⓐ，会在 PlayGuard 关闭后启动它；如果 PlayGuard 不是从 Homebrew 菜单启动的，会提示你从那里打开。从 SD 卡删除的自制软件会从列表中消失。
+*Boréale 宇宙 ›* 打开所有 Boréale 自制软件共用的画面。它先列出主机上安装的同系列其他自制软件（每个在启动时把自己添加到 `config/boreale/apps/`），各带版本；然后是 Boréale 的各个网站，附有用途，尚未发布的还标明状态（预览、草稿、即将推出）。列表旁会把所选行的网址显示为二维码，用手机扫描即可；在网站上按 Ⓐ 可放大。在自制软件上按 Ⓐ，会在 PlayGuard 关闭后启动它；如果 PlayGuard 不是从 Homebrew 菜单启动的，会提示从那里打开。从 SD 卡删除的自制软件会从列表中消失。这一行会列出已安装自制软件的名称。
 
 ## 备份 — 设置的副本，以及 PlayGuard 更改过的内容
 
