@@ -20,6 +20,7 @@
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
 #include "action/sync_flow.hpp"
+#include "action/time_up_screen.hpp"
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "core/platform.h"
@@ -99,6 +100,7 @@ void confirm_write(const std::string& body_in, const std::string& confirm_label,
                 ui::refuse(gate);
                 return;
             }
+            time_up_screen::before_write();
             write(false);
         };
         if (body.empty()) {
@@ -130,6 +132,7 @@ void confirm_write(const std::string& body_in, const std::string& confirm_label,
             ui::error("playguard/play_timer/gate/failed"_i18n, rc);
             return;
         }
+        time_up_screen::before_write();
         write(true);
     };
     ui::confirm(text, "playguard/play_timer/gate/confirm"_i18n, unlock_and_write, nullptr, danger);
@@ -157,6 +160,7 @@ Result write_days(const uint16_t days[7], const std::string& source, const std::
     const Result rc = pctl_play_timer_set_days(days);
     klog::info("limits", "daily limits written by {} -> {:#010x}: {}", source, (unsigned)rc, days_minutes(days));
     if (R_SUCCEEDED(rc)) limits_replaced(source);
+    if (R_SUCCEEDED(rc)) time_up_screen::limits_written();
     if (R_SUCCEEDED(rc) && before.valid)
         history_flow::record_values("limits", history_flow::days_values(before.day_min), history_flow::days_values(days),
                                     source, detail);
@@ -173,6 +177,7 @@ Result clear_days(const std::string& source)
     const Result rc = pctl_play_timer_clear();
     klog::info("limits", "daily limits cleared by {} -> {:#010x}", source, (unsigned)rc);
     if (R_SUCCEEDED(rc)) limits_replaced(source);
+    if (R_SUCCEEDED(rc)) time_up_screen::forget();   // no bedtime left to bring back
     uint16_t none[7];
     for (auto& d : none) d = PT_DAY_NOLIMIT;
     if (R_SUCCEEDED(rc) && before.valid)
@@ -206,6 +211,7 @@ static void offer_relock(std::function<void()> after)
         if (R_SUCCEEDED(rc)) {
             set_relock_pending(false);
             resume_after_relock();
+            time_up_screen::settle(after);
         }
         ui::notify_result(rc, "playguard/toast/relocked"_i18n, "playguard/toast/relock_err"_i18n);
         if (after) after();
@@ -221,6 +227,7 @@ void finish_write(Result rc, bool did_unlock, const std::string& ok_text,
     sync_flow::changed();
     if (R_SUCCEEDED(rc)) history_flow::offer_undo(refresh);
     if (!did_unlock) {
+        time_up_screen::after_write(refresh);
         ui::notify_result(rc, ok_text, error_prefix);
         if (refresh) refresh();
         return;
@@ -234,6 +241,7 @@ void finish_write(Result rc, bool did_unlock, const std::string& ok_text,
             set_relock_pending(false);
             resume_after_relock();
         }
+        time_up_screen::after_write(refresh);
         if (R_SUCCEEDED(rc) && R_SUCCEEDED(relock)) {
             ui::notify(ok_text + " " + "playguard/toast/relocked"_i18n, ui::Toast::Done);
         } else {
@@ -246,6 +254,7 @@ void finish_write(Result rc, bool did_unlock, const std::string& ok_text,
         if (refresh) refresh();
         return;
     }
+    time_up_screen::after_write(refresh);   // still unlocked: once locked
     ui::notify_result(rc, ok_text, error_prefix);
     if (refresh) refresh();
     offer_relock(refresh);

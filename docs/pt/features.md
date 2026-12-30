@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 02a315d21705 -->
+<!-- translated from docs/features.md, sha256 9db205786c3c -->
 # Funcionalidades
 
 O que faz cada separador, como o PlayGuard escreve em segurança e o que a consola conta como tempo de jogo. Novo no PlayGuard? Comece por [como começar](getting-started.md). Voltar ao [README](../../README.md).
@@ -201,6 +201,7 @@ A consola mostra "Tempo esgotado" e depois suspende o jogo (sem "continuar") ou 
   - depois de tempo extra, sozinho, sem perguntar e sem PIN (só baixa o limite, como reativar o controlo parental), desbloqueando por um instante se o temporizador estiver a contar e voltando logo a bloquear. Espera enquanto não puder escrever (modo só de leitura, um firmware que não suporta, *Bloquear todos os jogos* ativo) e, uma semana depois no mesmo dia, enquanto o limite mais baixo pararia o jogo em curso (então no dia seguinte). Para manter mais tempo num dia, altere o limite desse dia;
   - depois de *Terminar o jogo por hoje*, pergunta se deve manter 0 ou repor o limite (com o PIN, como qualquer alteração que sobe um limite), ou repõe-no como qualquer alteração (*Tempo de jogo › Tempo extra › Repor o limite após "Terminar o jogo por hoje"*); repor "sem limite" é sempre perguntado.
 - **Tempo extra noutro dia** (*Tempo extra › Outro dia…*, no fim da sua lista): amanhã ou um dos cinco dias seguintes, cada um listado com o seu limite, e depois a quantidade. O limite desse dia é aumentado já, só para essa data, e reposto sozinho (só baixa o limite) da próxima vez que o PlayGuard for aberto depois de o dia terminar — não numa consola onde o PlayGuard não é aberto, onde o mesmo dia da semana seguinte também o mantém. Um de cada vez: a lista propõe então retirá-lo (com o limite reposto de imediato). Uma alteração do limite desse dia entretanto (a semana, um perfil…) prevalece: nada é reposto.
+- **O ecrã «tempo esgotado» da consola**, com uma hora de deitar definida: após uma alteração que devolve tempo, a consola mantém esse ecrã. O PlayGuard fecha-o desativando a hora de deitar de hoje durante 5 segundos e repondo-a, depois de o controlo parental voltar a ser bloqueado (não durante essas horas). A hora é anotada primeiro no cartão SD, por isso volta mesmo que o PlayGuard seja fechado entretanto.
 
 ### O ecrã da criança
 

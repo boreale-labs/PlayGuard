@@ -104,9 +104,15 @@ close the session on 21.0.0+.
 
 With a bedtime set, the timer has been seen to stay off after a write made
 under a temporary unlock and the lock that follows: 1453 keeps reading
-`false` and the "time's up" screen stays, until bedtime is turned off
-(observed on a Switch Lite, 2026-12-29, PlayGuard#867). PlayGuard then calls
-1451; that it brings the timer back is not yet checked on a console.
+`false` and the "time's up" screen stays (observed on a Switch Lite,
+2026-12-29, PlayGuard#867). PlayGuard then calls 1451, which starts the timer
+again but leaves the screen up. Turning today's bedtime off and setting it
+again closes it (seen on two consoles; why is not known). After a limit write
+that lifts a restriction, and once the console is locked again, PlayGuard and
+the agent do that with a 5 s gap, unless the time is within the bedtime's
+hours. The bedtime is recorded first in `nand/<system>/sync/bedtime_off.txt`
+and set again after a stop or a crash (boreale-link `docs/reference.md`). The
+close is not yet checked on a console.
 
 ### Writing safely
 

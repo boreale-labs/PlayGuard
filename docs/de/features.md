@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 02a315d21705 -->
+<!-- translated from docs/features.md, sha256 9db205786c3c -->
 # Funktionen
 
 Was jeder Tab macht, wie PlayGuard sicher schreibt, und was die Konsole als Spielzeit zählt. Neu bei PlayGuard? Beginnen Sie mit dem [Einstieg](getting-started.md). Zurück zum [README](../../README.md).
@@ -201,6 +201,7 @@ Die Konsole zeigt „Zeit ist um“ an und unterbricht dann das Spiel (ohne „W
   - nach Zusatzzeit von selbst, ohne Frage und ohne Geheimzahl (es senkt das Limit nur, wie das Wiederaktivieren des Jugendschutzes); es hebt die Sperre kurz auf, wenn der Timer zählt, und sperrt sofort wieder. Es wartet, solange es nicht schreiben kann (schreibgeschützter Modus, eine Firmware, die es nicht unterstützt, *Alle Spiele sperren* an) und, eine Woche später am selben Wochentag, solange das niedrigere Limit das laufende Spiel beenden würde (dann am nächsten Tag). Um an einem Tag mehr Zeit zu behalten, ändern Sie das Limit dieses Tages;
   - nach *Heute nicht mehr spielen* fragt es, ob 0 bleiben oder das Limit zurückgesetzt werden soll (mit der Geheimzahl, wie jede Änderung, die ein Limit erhöht), oder setzt es wie jede Änderung zurück (*Spielzeit › Zusatzzeit › Limit nach Spielstopp automatisch zurücksetzen*); ein Zurücksetzen auf „kein Limit“ wird immer erfragt.
 - **Zusatzzeit an einem anderen Tag** (*Zusatzzeit › Ein anderer Tag…*, am Ende ihrer Liste): morgen oder einer der fünf Tage danach, jeder mit seinem Limit aufgeführt, dann die Menge. Das Limit dieses Tages wird sofort erhöht, nur für dieses Datum, und von selbst zurückgesetzt (es senkt das Limit nur), wenn PlayGuard nach Ablauf des Tages das nächste Mal geöffnet wird — nicht auf einer Konsole, auf der PlayGuard nicht geöffnet wird; dort behält es auch derselbe Wochentag danach. Immer nur eine: Die Liste bietet dann an, sie zu entfernen (ihr Limit sofort zurückgesetzt). Eine zwischenzeitliche Änderung des Limits dieses Tages (die Woche, ein Profil…) hat Vorrang: Es wird nichts zurückgesetzt.
+- **Der Bildschirm „Zeit ist um“ der Konsole**, wenn eine Schlafenszeit eingestellt ist: Nach einer Änderung, die wieder Zeit gibt, bleibt er stehen. PlayGuard schließt ihn, indem es die heutige Schlafenszeit für 5 Sekunden ausschaltet und wieder einstellt, sobald die Altersbeschränkungen wieder gesperrt sind (nicht während der Schlafenszeit). Sie wird vorher auf der SD-Karte vermerkt und kommt auch zurück, wenn PlayGuard dazwischen beendet wird.
 
 ### Der Kinderbildschirm
 

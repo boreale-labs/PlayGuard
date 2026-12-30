@@ -7,6 +7,7 @@
 #include "action/pt_flow.hpp"
 #include "action/pt_flow_internal.hpp"
 #include "action/session_pause_logic.hpp"
+#include "action/time_up_screen.hpp"
 #include "app.hpp"
 #include "core/sysinfo.h"
 #include "ui/play_ui.hpp"
@@ -92,7 +93,10 @@ void relock()
     s_relock_failures = 0;
     aurore::Logger::info("session pause: parental controls back on");
     pt_flow::set_relock_pending(false);
-    if (!s_quitting) shown(false);
+    if (s_quitting) return;   // time_up_screen::at_exit
+    shown(false);
+    // A limit raised while paused, on a console that blocked play.
+    time_up_screen::settle([]() { ui::refresh_shown_tab(); });
 }
 
 void resume()
