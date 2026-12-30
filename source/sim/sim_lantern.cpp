@@ -76,7 +76,32 @@ std::optional<Maintenance> maintenance()
 constexpr int RETRY = 5;   // seconds
 
 bool with_messages(const std::string& m) { return m.starts_with("messages"); }
-bool with_sharing(const std::string& m) { return m == "messages-sharing"; }
+bool with_sharing(const std::string& m) { return m.starts_with("messages-sharing"); }
+// "messages-sharing-requires": its owner requires the system and the view, and proposes the time played and
+// the statistics; "…-requires-soon": the same from a day two weeks away. The pairing then goes as
+// <data folder>/sim_lantern/pairing says ("waiting", "seen", "refused", "expired"), and is approved without it.
+bool requires_some(const std::string& m) { return m.starts_with("messages-sharing-requires"); }
+nlohmann::json asks(const std::string& m)
+{
+    nlohmann::json t = telemetry::offer();
+    t["required"]     = { "system", "view" };
+    t["proposed"]     = { "play", "statistics" };
+    t["history_days"] = 365;
+    if (m.ends_with("-soon")) {
+        const std::time_t day = std::time(nullptr) + 14 * 86400;
+        char              text[32];
+        std::strftime(text, sizeof text, "%Y-%m-%dT00:00:00Z", std::gmtime(&day));
+        t["held_from"] = text;
+    }
+    return { { "telemetry", t } };
+}
+std::string pairing_said()
+{
+    std::string what;
+    if (!paths::read_file(paths::data_dir() + "/sim_lantern/pairing", what)) return "";
+    while (!what.empty() && (what.back() == '\n' || what.back() == ' ')) what.pop_back();
+    return what;
+}
 
 std::string dir() { return paths::data_dir() + "/sim_lantern"; }
 
@@ -162,6 +187,12 @@ class Shelf final : public lantern::Transport
         if (closed && closed->active)
             return answer(h, 503, nlohmann::json{ { "schema", 1 }, { "type", "about:blank" }, { "title", "In maintenance" }, { "status", 503 },
                                                   { "code", "maintenance" }, { "maintenance", told(*closed, signed_in) } }.dump(), "application/problem+json", RETRY);
+        if (has("/v1/pairing") && r.method == lantern::Method::post && requires_some(m) && !m.ends_with("-soon")) {
+            nlohmann::json said;
+            if (!json_util::parse(body_of(r), &said) || !said.contains("agreed"))
+                return answer(h, 403, nlohmann::json{ { "schema", 1 }, { "status", 403 }, { "code", "agreement_required" }, { "asks", asks(m) } }.dump(),
+                              "application/problem+json");
+        }
         if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
         if (has("/v1/account/devices/current") && r.method == lantern::Method::delete_) return sign_out(h, access);
@@ -248,6 +279,7 @@ class Shelf final : public lantern::Transport
             doc["features"]["messages"] = 1;
             doc["limits"].update(messages::limits());
         }
+        if (requires_some(m)) doc["asks"] = asks(m);
         if (signed_in && with_sharing(m)) {
             doc["features"]["telemetry"] = 1;
             doc["telemetry"] = telemetry::offer();
@@ -268,7 +300,14 @@ class Shelf final : public lantern::Transport
     // Approved by itself, after the time it takes to look at the code.
     static lantern::Result<void> poll(lantern::ResponseHandler& h, const std::string& m)
     {
-        if (++s_asked < 3) return answer(h, 202, "");
+        if (requires_some(m)) {
+            const std::string said = pairing_said();
+            const int         left = std::max(0, 600 - 2 * ++s_asked);
+            if (said == "refused" || said == "expired")
+                return answer(h, 410, nlohmann::json{ { "schema", 1 }, { "status", 410 }, { "code", "gone" }, { "pairing", said } }.dump(), "application/problem+json");
+            if (said == "waiting" || said == "seen" || s_asked < 6)
+                return answer(h, 202, nlohmann::json{ { "schema", 1 }, { "state", said.empty() ? (s_asked < 3 ? "waiting" : "seen") : said }, { "expires", left } }.dump());
+        } else if (++s_asked < 3) return answer(h, 202, "");
         const std::string before = dir() + "/signed_in";
         const bool        first = !paths::exists_or_pending(before);
         if (paths::ensure_dir(dir())) (void)paths::atomic_write(before, "1");

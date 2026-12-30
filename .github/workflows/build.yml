@@ -184,7 +184,7 @@ jobs:
       # remote link against a real broker (Mosquitto, MQTT 5.0 and 3.1.1), a
       # simulated agent sysmodule, and the optional modules.
       SHARDS: |
-        default: smoke forged activity_history server_sharing server_maintenance
+        default: smoke forged activity_history server_sharing server_terms server_maintenance
         games: games quit_check bedtime breaks help homebrew_owner game_sessions
         cadran: cadran lock startchild startchildunlocked loading startgate
         states: gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept

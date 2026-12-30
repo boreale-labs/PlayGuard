@@ -2244,6 +2244,8 @@
         "forget": "Scollega questo server",
         "forget_ask": "Scollegare {}?\n\nNon gli viene più inviato nulla. L'accesso di questa console viene revocato lì, e ciò che condivideva viene cancellato; possono restare totali senza nomi. I backup che ha già restano lì: per cancellarli, apri prima Backup cifrati.",
         "save_failed": "Impossibile salvare il server",
+        "held": "In attesa del tuo consenso",
+        "away": "PlayGuard non lo usa più",
         "what": "cronologia di gioco, limiti e impostazioni"
     },
     "help": {

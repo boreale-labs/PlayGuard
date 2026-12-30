@@ -2244,6 +2244,8 @@
         "forget": "Desconectar este servidor",
         "forget_ask": "¿Desconectar {}?\n\nYa no se le envía nada. El acceso de esta consola se retira allí, y lo que compartía se borra; pueden quedar totales sin nombres. Las copias que ya tiene se quedan allí: para borrarlas, abre antes Copias cifradas.",
         "save_failed": "No se ha podido guardar el servidor",
+        "held": "Espera tu aceptación",
+        "away": "PlayGuard ya no lo usa",
         "what": "historial de juego, límites y ajustes"
     },
     "help": {

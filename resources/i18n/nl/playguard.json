@@ -2244,6 +2244,8 @@
         "forget": "Deze server loskoppelen",
         "forget_ask": "{} loskoppelen?\n\nEr wordt niets meer naartoe gestuurd. De toegang van deze console wordt daar ingetrokken en wat ze deelde, wordt gewist; totalen zonder namen kunnen blijven. De back-ups die de server al heeft, blijven daar: open eerst Versleutelde back-ups om ze te wissen.",
         "save_failed": "De server kon niet worden opgeslagen",
+        "held": "Wacht op je akkoord",
+        "away": "Niet meer gebruikt door PlayGuard",
         "what": "speelgeschiedenis, limieten en instellingen"
     },
     "help": {

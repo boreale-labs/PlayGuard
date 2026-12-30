@@ -41,6 +41,7 @@ enum class Answer
     SILENT,       // no answer
     MAINTENANCE,  // it says it is in one, or said that it would be: nothing is wrong
     SIGNED_OUT,   // it no longer takes this console's access
+    AWAY,         // not called: what it requires was refused or stopped. Nothing is wrong
     READ,         // `offer` says what it has
 };
 struct Seen
@@ -50,11 +51,15 @@ struct Seen
     // Whether there is something to share with it, or to stop: told without an
     // answer too.
     sharing::Offer    sharing = sharing::Offer::NONE;
+    // It requires more than was agreed to (server_sharing_flow::Standing).
+    bool              held = false;
+    bool              owes = false;
 };
 // The last answer (UI thread).
 const Seen& seen();
-// Asks the server when it was not, when it did not answer a minute ago, or once
-// its maintenance is over; `changed` once it did.
+// Asks the server when it was not, when it did not answer or held this app a
+// minute ago, once its maintenance is over, or when this app stopped or started
+// calling it; `changed` once it did.
 void look(std::function<void()> changed);
 void forget_seen();   // it is asked again at the next look()
 
