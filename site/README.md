@@ -80,7 +80,9 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   it from `raw.githubusercontent.com` when the page opens, the one address
   that page may reach besides Umami. Nothing is published again for an answer.
   Without the file, or with a newer `schema`, the block stays hidden. A
-  closed discussion does not count.
+  closed discussion does not count. The same run proposes validated firmwares
+  from these answers, as pull requests for the maintainer
+  (`docs/contributing/formats.md`, "Validated firmware").
 - **For a parent in a hurry**: *Locked out?* under the home page's
   question on a forgotten PIN; a check on the compatibility page (a firmware typed, what
   PlayGuard does on it, from `library/boreale-link/modules/playguard/core/fw_policy.h`'s limits as

@@ -2,6 +2,8 @@
 # written in one file on the branch `console-reports`, which a visitor's browser reads. No build, no
 # publication of the site: an answer shows a few minutes after it is given. A discussion only closed sends
 # no event: it leaves with the daily run.
+# The same run then proposes validated firmwares from these reports (tools/validated_firmware.py): a draft
+# pull request that only the maintainer approves and merges.
 name: console-reports
 
 on:
@@ -11,7 +13,7 @@ on:
     - cron: "17 3 * * *"
   push:
     branches: [main]
-    paths: ["tools/console_reports.py", ".github/workflows/console-reports.yml"]
+    paths: ["tools/console_reports.py", "tools/validated_firmware.py", ".github/workflows/console-reports.yml"]
   workflow_dispatch:
 
 permissions:
@@ -48,3 +50,21 @@ jobs:
           fi
           commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$tree" -m "console reports")
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$commit:refs/heads/console-reports"
+      # The pull requests of the validated firmwares. A token of the release GitHub App: what GITHUB_TOKEN
+      # opens starts no checks, and could never be merged.
+      - name: PlayGuard's newest tested firmware
+        if: github.repository == 'boreale-labs/PlayGuard' && github.ref == 'refs/heads/main'
+        run: git submodule update --init --depth 1 library/boreale-link
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app-token
+        if: github.repository == 'boreale-labs/PlayGuard' && github.ref == 'refs/heads/main'
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Validated firmwares to propose
+        if: steps.app-token.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: python3 tools/validated_firmware.py propose "$RUNNER_TEMP/console-reports.json"
