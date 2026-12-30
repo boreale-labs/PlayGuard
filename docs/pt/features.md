@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 f0e04eb8197c -->
+<!-- translated from docs/features.md, sha256 9db205786c3c -->
 # Funcionalidades
 
 O que faz cada separador, como o PlayGuard escreve em segurança e o que a consola conta como tempo de jogo. Novo no PlayGuard? Comece por [como começar](getting-started.md). Voltar ao [README](../../README.md).
@@ -263,7 +263,17 @@ Por baixo, duas linhas abrem cada uma o seu próprio ecrã: *Resumo* e *Horas de
 - Abre logo com os últimos números lidos (guardados no cartão SD entre utilizações), atualizados em segundo plano quando têm mais de um minuto; Ⓧ volta a lê-los já, com um indicador de carregamento.
 - Os tempos são aproximados se o relógio da consola foi alterado.
 
-**Consolas associadas:** com consolas associadas, *Atividade* mostra também todo o grupo, uma consola ou uma pessoa, indicando de que consola vem cada tempo e sem contar nada duas vezes. O histórico das outras consolas a guardar escolhe-se em *Ligações* (*Tempo de jogo das outras consolas*).
+### A atividade das consolas ligadas
+
+Com [consolas ligadas](#consolas-ligadas), junto às contas aparece uma etiqueta **Esta consola**. Oferece *Esta consola*, *Todas as consolas ligadas*, uma consola ou uma pessoa (as contas associadas em *Quem joga*). Uma consola sozinha não mostra nada disto.
+
+- Os números, as barras da semana, *Por consola*, *Quem jogou* e os jogos são os de todo o grupo no período escolhido. Cada número diz que parte vem de cada consola; um jogo jogado em duas consolas é uma só linha.
+- Nada é contado duas vezes: o dia de uma consola vem só dela, e o tempo importado de um ficheiro não entra nos números do grupo.
+- Uma consola ausente é assinalada a âmbar com a data das últimas notícias: conta o que jogou até aí. Os dias que uma consola nunca enviou são dados como em falta, não como não jogados.
+- Ⓐ numa consola mostra só essa; outra vez, todas. Ⓐ num jogo jogado em várias consolas diz quanto em cada uma.
+- Num dia lido do broker, os jogos não são distinguidos por pessoa: os totais estão completos e o ecrã di-lo.
+
+Quanto histórico das outras consolas é guardado escolhe-se em [Consolas ligadas](#consolas-ligadas) (*Tempo de jogo das outras consolas*).
 
 ## Tempo de jogo — a semana é o editor
 
@@ -552,7 +562,8 @@ Ligue as consolas em que a mesma criança joga, por exemplo uma Switch e uma Swi
 - **Definições do grupo**: os limites diários, a hora de dormir, o limite semanal e as pausas são os mesmos em cada consola ligada. Altere-os em qualquer uma ou no Home Assistant: a alteração vale para todas assim que o PlayGuard for fechado nelas. O tempo extra dado hoje vale para o grupo e conta uma só vez; *Terminar o jogo por hoje* fica na consola onde é escolhido. O que se joga numa é retirado às outras: com 2 h por dia, 40 minutos na Switch deixam 1 h 20 na Switch 2.
 - **Margem offline**: O que uma consola ainda pode jogar do tempo comum quando perdeu as outras (sem rede, broker parado). Entretanto, as outras consolas guardam-lhe o mesmo tempo, para que o grupo nunca jogue mais do que o tempo comum. Uma consola em modo de descanso ou desligada custa, por isso, a sua margem às outras até voltar. Com 0, nada é guardado, e uma consola sozinha deixa de jogar.
 - **Parte guardada para uma consola nunca online**: Uma parte do tempo comum guardada para uma consola que nunca está online e, por isso, não pode ser ligada: mantém o seu próprio limite fixo, e essa parte é retirada do tempo comum das outras.
-- A hora de deitar pode mudar de dia para dia, e também são partilhados o que acontece quando o tempo acaba (software suspenso ou só um aviso) e o alarme de *tempo esgotado*; *Definições do grupo*, neste ecrã, mostra os três. Fica na consola onde é dado quando esta foi parada por hoje ou está bloqueada, num dia sem limite, ou quando uma ordem remota é confirmada na consola.
+- A hora de deitar pode mudar de dia para dia, e também são partilhados o que acontece quando o tempo acaba (software suspenso ou só um aviso) e o alarme de *tempo esgotado*; *Definições do grupo*, neste ecrã, mostra os três. Fica na consola onde é dado quando esta foi parada por hoje ou está bloqueada ou num dia sem limite.
+- **As ordens do Home Assistant para todo o grupo** (tempo extra, margem offline) são executadas de imediato quando a consola que as recebe executa ordens sem perguntar. Com *Perguntar na consola*, o PlayGuard diz o que a ordem muda em todas as consolas ligadas e pede o PIN parental; se for recusada, nada muda em lado nenhum. O tempo extra enviado a uma só consola ligada e confirmado nela também é do grupo. A ordem espera que o PlayGuard esteja aberto nessa consola.
 - Uma ligação vale quando as duas consolas a confirmaram. Com três consolas, liga-se cada par: aceite os pedidos mostrados aqui.
 - Uma consola em modo de descanso, desligada ou sem rede custa às outras a sua margem offline até voltar. O PIN nunca é partilhado.
 

@@ -229,6 +229,30 @@ SyncOutcome execute(const Order& o, bool remote_timer_writes)
     return out;
 }
 
+// An order for the group of linked consoles, handed over by the agent under
+// "ask": PlayGuard only asks, behind the parental PIN, and answers. It writes
+// nothing and calls nothing on the console: the agent writes group.json, and
+// every linked console takes it from there.
+void confirm_group(const Order& o, std::function<void(const SyncOutcome&)> done)
+{
+    const auto answer = [o, done](bool accepted) {
+        SyncOutcome out;
+        sync_outcome_init(&out);
+        out.applied = accepted;
+        if (!accepted) out.reason = SyncReason_NotConfirmed;
+        aurore::Logger::info("sync: {}={} for the group -> {}", o.entity, o.payload, accepted ? "accepted" : "declined");
+        done(out);
+    };
+    ui::confirm(aurore::getStr("playguard/sync/group_ask_body", describe(o.intent)), "playguard/sync/ask_confirm"_i18n,
+                [answer]() {
+                    if (pin_lock::confirm()) return answer(true);
+                    aurore::Logger::warning("sync: order for the group not accepted, the PIN was not entered");
+                    ui::refuse(pin_lock::refusal_text());
+                    answer(false);
+                },
+                [answer]() { answer(false); });
+}
+
 // Lock now and a report change nothing a child would want: never asked.
 bool asks(SyncIntentKind k)
 {
@@ -258,6 +282,10 @@ std::string describe(const SyncIntent& in)
         case SyncIntent_ConsoleLock:
             return on_off("playguard/sync/orders/console_lock_on", "playguard/sync/orders/console_lock_off", in.on);
         case SyncIntent_BonusTime: return aurore::getStr("playguard/sync/orders/bonus", ui::fmt_played(in.minutes));
+        case SyncIntent_GroupBonusTime:
+            return aurore::getStr("playguard/sync/orders/group_bonus", ui::fmt_played(in.minutes));
+        case SyncIntent_GroupOfflineCap:
+            return aurore::getStr("playguard/sync/orders/group_offline_cap", ui::fmt_minutes(in.minutes));
         case SyncIntent_StopToday: return "playguard/sync/orders/stop_today"_i18n;
         case SyncIntent_Unlock: return "playguard/sync/orders/unlock"_i18n;
         case SyncIntent_LockNow: return "playguard/sync/orders/lock_now"_i18n;
@@ -287,6 +315,16 @@ void run(const Order& o, SyncPolicy policy, bool remote_timer_writes, std::funct
 {
     aurore::Logger::debug("sync: order {}={} received, policy {}", o.entity, o.payload,
                           policy == SyncPolicy_Auto ? "automatic" : "ask first");
+    if (o.from_agent && sync_intent_is_group(o.intent.kind)) {
+        klog::debug("group", "order for the group from the agent, confirmed here and carried out by it");
+        if (policy != SyncPolicy_Auto) return confirm_group(o, std::move(done));
+        // The agent carries these out itself under "auto": nothing to ask.
+        SyncOutcome out;
+        sync_outcome_init(&out);
+        out.applied = true;
+        done(out);
+        return;
+    }
     if (policy == SyncPolicy_Auto || !asks(o.intent.kind)) {
         // The broker authenticated the sender: Protection's "ask for the PIN
         // before a change" is for someone at the console.
@@ -299,7 +337,8 @@ void run(const Order& o, SyncPolicy policy, bool remote_timer_writes, std::funct
         return;
     }
     std::string body = aurore::getStr("playguard/sync/ask_body", describe(o.intent));
-    // Confirmed here, extra time is this console's (the agent shares it under "auto" only).
+    // Still "extra time" when it reaches here, linked: the agent gave it to this
+    // console alone (else it would be an order for the group, above).
     if (o.intent.kind == SyncIntent_BonusTime && group_store::shared()) {
         klog::debug("group", "extra time order asked on the console: it stays this console's");
         body += "\n\n" + "playguard/linked/this_console_only"_i18n;
@@ -324,7 +363,9 @@ void tell(const Order& o, const SyncOutcome& out)
         return;
     }
     if (out.applied) {
-        ui::notify(aurore::getStr("playguard/sync/done", what));
+        // For the group, PlayGuard only accepted it: the agent carries it out.
+        ui::notify(aurore::getStr(o.from_agent && sync_intent_is_group(o.intent.kind) ? "playguard/sync/group_done"
+                                                                                      : "playguard/sync/done", what));
         return;
     }
     if (out.reason == SyncReason_NotConfirmed && !out.rc) return;   // declined here: nothing to say

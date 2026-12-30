@@ -10,10 +10,13 @@
 // No broker: the simulated agent says it is online.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include <aurore.hpp>
+#include <cstdio>
 #include <cstring>
+#include <ctime>
 
 #include "core/sim_env.h"
 #include "util/agent_client.hpp"
+#include "util/group_store.hpp"
 #include "util/modules.hpp"
 #include "util/paths.hpp"
 
@@ -30,6 +33,9 @@ namespace
 AgentShared* s_agent = nullptr;
 bool         s_open = false;
 bool         s_order_sent = false;
+SyncIntent   s_group_order{};
+uint32_t     s_group_order_id = 0;
+uint32_t     s_file_order_id = 1;
 
 // What the installed exefs.nsp says: "old", "broken" or "" (a good one).
 std::string kind()
@@ -91,20 +97,75 @@ Result call(uint32_t cmd, AgentCall& c)
     return rc;
 }
 
+void confirms_group();
+
+// Hands PlayGuard the order "entity=payload".
+void forward(const char* spec, uint32_t id)
+{
+    AgentOrder o;
+    std::memset(&o, 0, sizeof(o));
+    o.id = id;
+    const char* eq = std::strchr(spec, '=');
+    if (!eq) return;
+    std::snprintf(o.entity, sizeof(o.entity), "%.*s", (int)(eq - spec), spec);
+    std::snprintf(o.payload, sizeof(o.payload), "%s", eq + 1);
+    if (sync_apply_parse(o.entity, o.payload, std::strlen(o.payload), &o.intent) != SyncReason_None) return;
+    if (sync_intent_is_group(o.intent.kind)) {
+        // As the agent under "ask": only to a PlayGuard that said it can confirm it.
+        if (!agent().app_confirms_group) return;
+        s_group_order = o.intent;
+        s_group_order_id = id;
+    }
+    agent_forward(&agent(), &o);
+}
+
 // The order of PLAYGUARD_SIM_AGENT_ORDER, once.
 void hand_order()
 {
     const char* spec = sim_env("PLAYGUARD_SIM_AGENT_ORDER");
     if (s_order_sent || !spec || !std::strchr(spec, '=')) return;
     s_order_sent = true;
-    AgentOrder o;
-    std::memset(&o, 0, sizeof(o));
-    o.id = 1;
-    const char* eq = std::strchr(spec, '=');
-    std::snprintf(o.entity, sizeof(o.entity), "%.*s", (int)(eq - spec), spec);
-    std::snprintf(o.payload, sizeof(o.payload), "%s", eq + 1);
-    if (sync_apply_parse(o.entity, o.payload, std::strlen(o.payload), &o.intent) != SyncReason_None) return;
-    agent_forward(&agent(), &o);
+    forward(spec, 1);
+}
+
+// The orders a test writes while PlayGuard runs: the file named by
+// PLAYGUARD_SIM_AGENT_ORDER_FILE, one "entity=payload", taken and removed.
+void hand_file_order()
+{
+    const char* path = sim_env("PLAYGUARD_SIM_AGENT_ORDER_FILE");
+    std::string spec;
+    if (!path || !paths::read_file(path, spec) || spec.empty()) return;
+    std::remove(path);
+    while (!spec.empty() && (spec.back() == '\n' || spec.back() == '\r')) spec.pop_back();
+    forward(spec.c_str(), ++s_file_order_id);
+}
+
+void confirms_group()
+{
+    const uint8_t on = 1;
+    AgentCall c;
+    std::memset(&c, 0, sizeof(c));
+    c.in = &on;
+    c.in_len = 1;
+    call(AgentCmd_ConfirmsGroup, c);
+}
+
+// A confirmed order for the group: what the agent then does with group.json.
+void apply_group_order()
+{
+    group_store::Loaded l = group_store::load();
+    const std::time_t now = std::time(nullptr);
+    std::tm           tm{};
+    localtime_r(&now, &tm);
+    char today[11];
+    std::strftime(today, sizeof(today), "%Y-%m-%d", &tm);
+    bool             changed = false;
+    const SyncReason reason = sync_group_order(&l.group, &s_group_order, today, &changed);
+    if (reason == SyncReason_None && changed && group_store::save(l)) {
+        aurore::Logger::info("sim agent: order for the group applied, revision {}", (unsigned)l.group.rev);
+        sim_group::turn();
+    } else
+        aurore::Logger::info("sim agent: order for the group: {}{}", sync_reason_name(reason), changed ? "" : ", nothing changed");
 }
 }   // namespace
 
@@ -137,6 +198,7 @@ bool open(AgentHelloReply* reply, Result* rc_out)
     if (rc_out) *rc_out = rc;
     s_open = rc == 0 && reply->accepted;
     aurore::Logger::info("sim agent: Hello -> {}", s_open ? "accepted" : "refused");
+    if (s_open) confirms_group();
     if (s_open) hand_order();
     if (s_open) sim_group::turn();   // the agent reads group.json at its start
     return rc == 0;
@@ -188,6 +250,7 @@ Result push_final(const std::string& date, const std::string& doc)
 
 Result pop_order(AgentOrder* out)
 {
+    hand_file_order();
     AgentCall c;
     std::memset(&c, 0, sizeof(c));
     c.buf_out = out;
@@ -203,6 +266,8 @@ Result order_result(const AgentResult& r)
     c.in_len = sizeof(r);
     const Result rc = call(AgentCmd_OrderResult, c);
     aurore::Logger::info("sim agent: order {} -> {}", r.id, r.applied ? "applied" : sync_reason_name((SyncReason)r.reason));
+    if (r.id == s_group_order_id && r.applied) apply_group_order();
+    if (r.id == s_group_order_id) s_group_order_id = 0;
     return rc;
 }
 

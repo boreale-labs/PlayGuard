@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 f0e04eb8197c -->
+<!-- translated from docs/features.md, sha256 9db205786c3c -->
 # Funktionen
 
 Was jeder Tab macht, wie PlayGuard sicher schreibt, und was die Konsole als Spielzeit zählt. Neu bei PlayGuard? Beginnen Sie mit dem [Einstieg](getting-started.md). Zurück zum [README](../../README.md).
@@ -263,7 +263,17 @@ Darunter öffnen zwei Zeilen je einen eigenen Bildschirm: *Übersicht* und *Spie
 - Öffnet sofort mit den zuletzt gelesenen Zahlen (zwischen den Starts auf der SD-Karte aufbewahrt), im Hintergrund aktualisiert, wenn sie älter als eine Minute sind; Ⓧ liest sie sofort neu, mit einer Ladeanzeige.
 - Zeiten sind ungefähr, wenn die Konsolenuhr geändert wurde.
 
-**Verknüpfte Konsolen:** Sind Konsolen verknüpft, zeigt *Aktivität* auch die ganze Gruppe, eine Konsole oder eine Person, mit der Herkunft jeder Zeit und nichts doppelt gezählt. Wie viel Verlauf der anderen Konsolen behalten wird, wird unter *Verbindungen* gewählt (*Spielzeit der anderen Konsolen*).
+### Die Aktivität verknüpfter Konsolen
+
+Mit [verknüpften Konsolen](#verknüpfte-konsolen) erscheint neben den Konten eine Auswahl **Diese Konsole**: *Diese Konsole*, *Alle verknüpften Konsolen*, eine Konsole oder eine Person (die unter *Wer spielt* zugeordneten Konten). Eine einzelne Konsole zeigt nichts davon.
+
+- Die Werte, die Wochenbalken, *Nach Konsole*, *Wer gespielt hat* und die Spiele gelten für die ganze Gruppe im gewählten Zeitraum. Jeder Wert nennt den Anteil jeder Konsole; ein auf zwei Konsolen gespieltes Spiel steht in einer Zeile.
+- Nichts wird doppelt gezählt: Der Tag einer Konsole stammt nur von ihr, und aus einer Datei importierte Zeit zählt nicht zur Gruppe.
+- Eine abwesende Konsole wird in Bernstein mit dem Datum ihrer letzten Nachricht genannt: Was sie bis dahin gespielt hat, zählt. Tage, die eine Konsole nie gesendet hat, gelten als fehlend, nicht als ungespielt.
+- Ⓐ auf einer Konsole zeigt nur sie, noch einmal wieder alle. Ⓐ auf einem Spiel, das auf mehreren Konsolen gespielt wurde, zeigt die Zeit je Konsole.
+- An einem über den Broker gelesenen Tag werden die Spiele nicht je Person aufgeschlüsselt: Die Summen sind vollständig, und der Bildschirm sagt es.
+
+Wie viel Verlauf der anderen Konsolen behalten wird, wird unter [Verknüpfte Konsolen](#verknüpfte-konsolen) gewählt (*Spielzeit der anderen Konsolen*).
 
 ## Spielzeit — die Woche ist der Editor
 
@@ -552,7 +562,8 @@ Verknüpfe die Konsolen, auf denen dasselbe Kind spielt, zum Beispiel eine Switc
 - **Einstellungen der Gruppe**: Tageslimits, Schlafenszeit, Wochenlimit und Pausen sind auf jeder verknüpften Konsole dieselben. Ändere sie auf einer beliebigen Konsole oder in Home Assistant: Die Änderung gilt für alle, sobald PlayGuard dort verlassen wird. Heute gegebene Zusatzzeit gilt für die Gruppe und zählt nur einmal; *Heute nicht mehr spielen* bleibt auf der Konsole, auf der du es wählst. Was auf einer Konsole gespielt wird, wird den anderen abgezogen: Bei 2 h pro Tag bleiben nach 40 min auf der Switch noch 1 h 20 auf der Switch 2.
 - **Offline-Puffer**: Was eine Konsole von der gemeinsamen Zeit noch spielen darf, wenn sie die anderen verloren hat (kein Netzwerk, Broker aus). Solange legen die anderen Konsolen dieselbe Zeit für sie zurück, damit die Gruppe nie mehr als die gemeinsame Zeit spielt. Eine Konsole im Standby oder ausgeschaltet kostet die anderen also ihren Puffer, bis sie zurück ist. Bei 0 wird nichts zurückgelegt, und eine Konsole allein spielt nichts mehr.
 - **Anteil für eine Konsole, die nie online ist**: Ein Teil der gemeinsamen Zeit für eine Konsole, die nie online ist und deshalb nicht verknüpft werden kann: Sie behält ihr eigenes festes Limit, und dieser Teil wird von der gemeinsamen Zeit der anderen abgezogen.
-- Die Schlafenszeit darf sich je Tag unterscheiden; auch was am Ende der Zeit passiert (Software angehalten oder nur eine Warnung) und der Alarm *„Zeit ist um“* werden geteilt. *Gruppeneinstellungen* auf diesem Bildschirm zeigt alle drei. Sie bleibt auf der Konsole, auf der sie gegeben wird, wenn diese für heute angehalten oder gesperrt ist, an einem Tag ohne Limit oder wenn ein Fernbefehl an der Konsole bestätigt wird.
+- Die Schlafenszeit darf sich je Tag unterscheiden; auch was am Ende der Zeit passiert (Software angehalten oder nur eine Warnung) und der Alarm *„Zeit ist um“* werden geteilt. *Gruppeneinstellungen* auf diesem Bildschirm zeigt alle drei. Sie bleibt auf der Konsole, auf der sie gegeben wird, wenn diese für heute angehalten oder gesperrt ist oder an einem Tag ohne Limit.
+- **Befehle aus Home Assistant für die ganze Gruppe** (Zusatzzeit, Offline-Puffer) werden sofort ausgeführt, wenn die empfangende Konsole Befehle ohne Nachfrage ausführt. Mit *Auf der Konsole fragen* zeigt PlayGuard, was der Befehl auf allen verknüpften Konsolen ändert, und verlangt die Geheimzahl; wird abgelehnt, ändert sich nirgends etwas. Zusatzzeit, die an eine einzelne verknüpfte Konsole gesendet und dort bestätigt wird, gilt ebenfalls für die Gruppe. Der Befehl wartet, bis PlayGuard auf dieser Konsole geöffnet ist.
 - Eine Verknüpfung gilt, sobald beide Konsolen sie bestätigt haben. Bei drei Konsolen wird jedes Paar verknüpft: Nimm die hier angezeigten Anfragen an.
 - Eine Konsole im Standby, ausgeschaltet oder ohne Netzwerk kostet die anderen ihren Offline-Puffer, bis sie zurück ist. Die Geheimzahl wird nie geteilt.
 

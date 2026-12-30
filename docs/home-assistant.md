@@ -203,7 +203,10 @@ online for it before the integration is installed.
 
 - **Ask on the console** (the default): the console shows the order and asks
   before carrying it out. Nobody at the console, nothing happens; the order
-  waits.
+  waits. An order for all the [linked consoles](features.md#linked-consoles)
+  (extra time, the offline buffer) is asked with the parental PIN on the console
+  that receives it; accepted, the agent applies it to every one of them, and
+  refused, nothing changes anywhere.
 - **Carry them out at once**: no question, and no PIN prompt for the order
   (the broker already checked who sent it).
 - **Refuse them**: Home Assistant only watches.

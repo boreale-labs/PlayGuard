@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 f0e04eb8197c -->
+<!-- translated from docs/features.md, sha256 9db205786c3c -->
 # Funzioni
 
 Cosa fa ogni scheda, come PlayGuard scrive senza rischi, e cosa la console conta come tempo di gioco. Nuovo su PlayGuard? Comincia da [Per iniziare](getting-started.md). Torna al [README](../../README.md).
@@ -263,7 +263,17 @@ Sotto, due righe aprono ciascuna una propria schermata: *Riepilogo* e *Orari di 
 - Si apre subito sugli ultimi dati letti (conservati sulla scheda SD tra un avvio e l'altro), aggiornati in background quando hanno più di un minuto; Ⓧ li rilegge subito, con un indicatore di caricamento.
 - I tempi sono approssimativi se l'orologio della console è stato cambiato.
 
-**Console collegate:** con console collegate, *Attività* mostra anche tutto il gruppo, una console o una persona, indicando da quale console arriva ogni tempo e senza contare nulla due volte. Quanta cronologia delle altre console conservare si sceglie in *Connessioni* (*Tempo di gioco delle altre console*).
+### L’attività delle console collegate
+
+Con le [console collegate](#console-collegate), accanto agli account compare un’etichetta **Questa console**. Offre *Questa console*, *Tutte le console collegate*, una console o una persona (gli account abbinati in *Chi gioca*). Una console da sola non mostra nulla di tutto questo.
+
+- Le cifre, le barre della settimana, *Per console*, *Chi ha giocato* e i giochi sono quelli di tutto il gruppo nel periodo scelto. Ogni cifra dice quale parte viene da ogni console; un gioco giocato su due console è una sola riga.
+- Nulla è contato due volte: la giornata di una console viene solo da essa, e il tempo importato da un file non entra nelle cifre del gruppo.
+- Una console assente è segnalata in ambra con la data delle ultime notizie: conta quello che ha giocato fino ad allora. I giorni che una console non ha mai inviato sono detti mancanti, non non giocati.
+- Ⓐ su una console mostra solo quella; di nuovo, tutte. Ⓐ su un gioco giocato su più console dice quanto su ciascuna.
+- In un giorno letto dal broker, i giochi non sono distinti per persona: i totali sono completi e la schermata lo dice.
+
+Quanta cronologia delle altre console viene conservata si sceglie in [Console collegate](#console-collegate) (*Tempo di gioco delle altre console*).
 
 ## Tempo di gioco — la settimana è l'editor
 
@@ -552,7 +562,8 @@ Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una 
 - **Impostazioni del gruppo**: limiti giornalieri, ora della nanna, limite settimanale e pause sono gli stessi su ogni console collegata. Cambiali su una qualsiasi o da Home Assistant: la modifica vale per tutte appena si esce da PlayGuard su di esse. Il tempo extra dato oggi vale per il gruppo e conta una volta sola; *Basta giocare per oggi* resta sulla console in cui lo scegli. Ciò che si gioca su una viene tolto alle altre: con 2 h al giorno, 40 minuti sulla Switch ne lasciano 1 h 20 sulla Switch 2.
 - **Margine offline**: Ciò che una console può ancora giocare del tempo comune quando ha perso le altre (niente rete, broker fermo). Nel frattempo le altre console le tengono da parte lo stesso tempo, così il gruppo non gioca mai più del tempo comune. Una console in standby o spenta costa quindi il suo margine alle altre finché non torna. A 0 non si tiene da parte nulla, e una console da sola non gioca più.
 - **Parte tenuta per una console mai online**: Una parte del tempo comune tenuta per una console che non è mai online e quindi non può essere collegata: mantiene il proprio limite fisso, e quella parte viene tolta dal tempo comune delle altre.
-- L’ora della nanna può cambiare da un giorno all’altro, e sono condivisi anche cosa succede allo scadere del tempo (software sospeso o solo un avviso) e l’allarme di *tempo scaduto*; *Impostazioni del gruppo*, in questa schermata, mostra tutte e tre le cose. Resta sulla console in cui viene dato quando questa è stata fermata per oggi o è bloccata, in un giorno senza limite, o quando un comando remoto viene confermato sulla console.
+- L’ora della nanna può cambiare da un giorno all’altro, e sono condivisi anche cosa succede allo scadere del tempo (software sospeso o solo un avviso) e l’allarme di *tempo scaduto*; *Impostazioni del gruppo*, in questa schermata, mostra tutte e tre le cose. Resta sulla console in cui viene dato quando questa è stata fermata per oggi o è bloccata o in un giorno senza limite.
+- **I comandi di Home Assistant per tutto il gruppo** (tempo extra, margine offline) vengono eseguiti subito quando la console che li riceve esegue i comandi senza chiedere. Con *Chiedi sulla console*, PlayGuard dice cosa cambia il comando su tutte le console collegate e chiede il PIN dei filtri famiglia; se rifiutato, non cambia nulla da nessuna parte. Anche il tempo extra inviato a una sola console collegata e confermato su di essa vale per il gruppo. Il comando attende che PlayGuard sia aperto su quella console.
 - Un collegamento vale quando entrambe le console l’hanno confermato. Con tre console, ogni coppia si collega: accetta le richieste mostrate qui.
 - Una console in standby, spenta o senza rete costa alle altre il suo margine offline finché non torna. Il PIN non viene mai condiviso.
 
