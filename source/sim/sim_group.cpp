@@ -14,9 +14,11 @@
 #include "core/sim_env.h"
 #include "sync/sync_common.h"
 #include "sync/sync_group.h"
+#include "sync/sync_time.h"
 #include "util/group_store.hpp"
 #include "util/paths.hpp"
 #include "util/pctl_ops_c.hpp"
+#include "util/rules_store.hpp"
 #include "util/sync_files.hpp"
 
 namespace sim_group
@@ -32,7 +34,7 @@ struct Fake
 };
 
 constexpr const char* THEIR_GROUP = "c0ffee01";   // the group of the console that asks
-constexpr uint16_t THEIR_QUOTA = 120;
+constexpr uint16_t THEIR_LIMIT = 120;   // their day limit, every day
 // The pretend clock runs an hour ahead of the uptime, so that "offline since
 // long" fits before it.
 constexpr uint64_t AHEAD_MS = 3600000ULL;
@@ -90,11 +92,39 @@ void member(SyncGroup& card, const std::string& id, SyncMemberState state)
     card.members[card.n_members++].state = state;
 }
 
+// The play-time settings this console tells: rules.json's week, as the agent's
+// reading of it; not told without one.
+SyncTime own_time()
+{
+    SyncTime t;
+    sync_time_clear(&t);
+    const rules_file::Rules r = rules_store::load();
+    if (!r.valid || !r.active) return t;
+    t.set = true;
+    t.rev = 1;
+    for (int d = 0; d < 7; d++) t.days[d] = std::min<uint16_t>(r.nominal[d], SYNC_TIME_NOLIMIT);
+    t.week_budget_min = r.week_budget_min;
+    t.week_first_day = (uint8_t)(r.week_first_day < 0 ? 1 : r.week_first_day);
+    t.bed = -1;
+    return t;
+}
+
 // The card a pretend console publishes, given what this console's list says of it.
 std::string card_of(const Fake& k, const SyncGroup& mine, const std::string& self, const std::vector<Fake>& all)
 {
     SyncGroup card;
     sync_group_clear(&card);
+    // A console that joins this one's group takes its settings; the group that
+    // asks has its own, newer ones, which this console takes once PlayGuard is left.
+    SyncTime time = own_time();
+    if (k.role == "asks" || k.role == "ingroup") {
+        sync_time_clear(&time);
+        time.set = true;
+        time.rev = 3;
+        for (auto& d : time.days) d = THEIR_LIMIT;
+        time.week_first_day = 1;
+        time.bed = -1;
+    }
     const SyncGroupMember* m = mine.valid ? sync_group_member(&mine, k.id.c_str()) : nullptr;
     const bool wanted = m && m->state != SyncMember_Left;
     if (k.role == "asks") {
@@ -102,7 +132,6 @@ std::string card_of(const Fake& k, const SyncGroup& mine, const std::string& sel
         card.valid = true;
         std::snprintf(card.id, sizeof(card.id), "%s", THEIR_GROUP);
         card.rev = 3;
-        card.quota_min = THEIR_QUOTA;
         if (!m) member(card, self, SyncMember_Asked);
         else if (m->state == SyncMember_Linked) member(card, self, SyncMember_Linked);
         for (const Fake& o : all)
@@ -111,7 +140,6 @@ std::string card_of(const Fake& k, const SyncGroup& mine, const std::string& sel
         card.valid = true;
         std::snprintf(card.id, sizeof(card.id), "%s", THEIR_GROUP);
         card.rev = 3;
-        card.quota_min = THEIR_QUOTA;
         for (const Fake& o : all)
             if (o.role == "asks") member(card, o.id, SyncMember_Linked);
         if (wanted) member(card, self, SyncMember_Linked);   // it accepts what this console asks
@@ -122,7 +150,7 @@ std::string card_of(const Fake& k, const SyncGroup& mine, const std::string& sel
         member(card, self, SyncMember_Linked);
     }
     char out[SYNC_GROUP_FILE_MAX];
-    const size_t n = sync_group_card_build(card.valid ? &card : nullptr, k.name.c_str(), k.model.c_str(), out, sizeof(out));
+    const size_t n = sync_group_card_build(card.valid ? &card : nullptr, k.name.c_str(), k.model.c_str(), &time, out, sizeof(out));
     return std::string(out, n);
 }
 
@@ -196,8 +224,9 @@ void turn()
     }
     sync_group_peers_prune(&peers, &l.group);
 
-    char         out[SYNC_GROUP_FILE_MAX];
-    const size_t n = sync_group_view_build(&l.group, self.c_str(), &peers, out, sizeof(out));
+    const SyncTime time = own_time();
+    char           out[SYNC_GROUP_FILE_MAX];
+    const size_t   n = sync_group_view_build(&l.group, self.c_str(), &peers, &time, out, sizeof(out));
     write(group_store::view_file(), std::string(out, n));
     aurore::Logger::info("sim agent: group view written ({} bytes, {} console(s))", n, sync_group_peers_count(&peers));
 
@@ -210,6 +239,22 @@ void turn()
     in.date = date.c_str();
     in.spent_ok = R_SUCCEEDED(sample.spent_rc);
     in.spent_s = in.spent_ok ? (uint32_t)(sample.spent_ns / 1000000000ULL) : 0;
+    // What the group shares today is the day's limit: the lowest told until
+    // every console holds the same settings.
+    const std::time_t now_s = std::time(nullptr);
+    std::tm           tm{};
+    localtime_r(&now_s, &tm);
+    uint16_t limit = time.set ? time.days[tm.tm_wday] : SYNC_TIME_NOLIMIT;
+    bool     differs = false;
+    for (const Fake& k : all) {
+        const SyncGroupMember* m = l.group.valid ? sync_group_member(&l.group, k.id.c_str()) : nullptr;
+        if (!m || m->state != SyncMember_Linked || (k.role != "asks" && k.role != "ingroup")) continue;
+        differs |= limit != THEIR_LIMIT;
+        limit = std::min(limit, THEIR_LIMIT);
+    }
+    in.limit_ok = limit < SYNC_TIME_NOLIMIT;
+    in.limit_min = limit;
+    in.limit_differs = differs;
     in.link = true;
     in.link_at_ms = 1;
     in.now_ms = now;

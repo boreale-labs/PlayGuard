@@ -24,6 +24,7 @@
 #include "bl_json.h"
 #include "sync_state.h"
 #include "sync_watch.h"
+#include "sync_common.h"
 
 static const char *out_dir = ".";
 
@@ -1396,6 +1397,19 @@ static void test_games_document(void)
                         "\"forwarders\":null,\"homebrew_min\":null,\"games\":{},\"complete\":true"));
 }
 
+// The linked consoles' common document, which the group's entities read
+// (tools/check_sync_json.py).
+static void test_common_document(void)
+{
+    static SyncCommonPlan plan;
+    static SyncGroup group;
+    char doc[SYNC_COMMON_DOC_MAX];
+    sync_group_clear(&group);
+    CHECK(sync_common_build(&plan, &group, "2026-12-21", doc, sizeof(doc)) > 0);
+    CHECK(contains(doc, "\"offline_cap_min\":"));
+    save("common.json", doc);
+}
+
 static void test_export_entities(void)
 {
     static char buf[32768];
@@ -1639,6 +1653,7 @@ int main(int argc, char **argv)
     test_watch();
     test_system_document();
     test_games_document();
+    test_common_document();
     test_export_entities();
     test_notices_document();
     return CHECK_DONE("sync_core: all tests passed");

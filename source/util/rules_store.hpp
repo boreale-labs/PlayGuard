@@ -7,6 +7,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <string>
 
 #include "util/rules_file.hpp"
@@ -35,5 +36,16 @@ bool record_held(const rules_file::Rules& r, const uint16_t held[7], uint8_t set
 // The days of `week` (what the console holds) that the rules lowered and
 // nothing changed since, as bits.
 uint8_t lowered(const uint16_t week[7]);
+
+// Records `value` as the limit the rules themselves wrote on weekday `wd`,
+// above the week the parent set (the group's extra time): the agent then
+// takes it back once the day is over, even with the rules off (as it does for
+// its own, sync_rules_wrote). False, with `error`, when it could not be.
+bool record_raised(const rules_file::Rules& r, int wd, uint16_t value, std::string* error = nullptr);
+
+// Called after every write of rules.json: the agent is told to read it again.
+void on_saved(std::function<void()> tell);
+// For a writer that does not go through save() (the pauses).
+void saved();
 
 }   // namespace rules_store

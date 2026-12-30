@@ -543,14 +543,14 @@ Ciò che collega questa console a qualcos'altro, una riga ciascuno con il suo st
 
 ### Console collegate
 
-Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una Switch 2, perché condividano un solo tempo di gioco al giorno. Il collegamento si chiede qui e si accetta sull’altra console, ognuna con il proprio PIN.
+Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una Switch 2: mantengono le stesse impostazioni del tempo di gioco e condividono il limite di ogni giorno. Un collegamento si richiede qui e si accetta sull'altra console, ognuna con il suo PIN.
 
 - **Chi gioca**: indica quale account di una console è la stessa persona di quale account di un'altra. PlayGuard propone gli account con lo stesso nome e non associa nulla senza la tua conferma. Se i nomi sono diversi, Ⓐ su un account offre *Stessa persona di…* o *Lasciare a sé*, e Ⓐ su una persona associata la separa. Gli account di un'altra console compaiono quando questa ha inviato il suo tempo di gioco. La tabella viene cancellata quando le console sono scollegate.
-- **Tempo di gioco comune al giorno**: Il tempo di gioco che le console collegate condividono in un giorno: ciò che si gioca su una viene tolto alle altre. Con 2 h al giorno, 40 min giocati sulla Switch lasciano 1 h 20 sulla Switch 2. L’agente Boréale di ogni console abbassa il limite del giorno a ciò che il gruppo le lascia, e non lo alza mai sopra il limite impostato per quel giorno. Le console si avvisano tramite il broker, in circa un minuto: se si gioca su due console insieme, il tempo comune può essere superato di qualche minuto. Il tempo extra dato su una console vale solo per quella console.
+- **Impostazioni del gruppo**: limiti giornalieri, ora della nanna, limite settimanale e pause sono gli stessi su ogni console collegata. Cambiali su una qualsiasi o da Home Assistant: la modifica vale per tutte appena si esce da PlayGuard su di esse. Il tempo extra dato oggi vale per il gruppo e conta una volta sola; *Basta giocare per oggi* resta sulla console in cui lo scegli. Ciò che si gioca su una viene tolto alle altre: con 2 h al giorno, 40 minuti sulla Switch ne lasciano 1 h 20 sulla Switch 2.
 - **Margine offline**: Ciò che una console può ancora giocare del tempo comune quando ha perso le altre (niente rete, broker fermo). Nel frattempo le altre console le tengono da parte lo stesso tempo, così il gruppo non gioca mai più del tempo comune. Una console in standby o spenta costa quindi il suo margine alle altre finché non torna. A 0 non si tiene da parte nulla, e una console da sola non gioca più.
 - **Parte tenuta per una console mai online**: Una parte del tempo comune tenuta per una console che non è mai online e quindi non può essere collegata: mantiene il proprio limite fisso, e quella parte viene tolta dal tempo comune delle altre.
 - Un collegamento vale quando entrambe le console l’hanno confermato. Con tre console, ogni coppia si collega: accetta le richieste mostrate qui.
-- Una console in standby, spenta o senza rete costa il suo margine offline alle altre finché non torna. Il tempo extra dato su una console vale solo per quella console. Il PIN non viene mai condiviso.
+- Una console in standby, spenta o senza rete costa alle altre il suo margine offline finché non torna. Il PIN non viene mai condiviso.
 
 ### Sul tuo server
 

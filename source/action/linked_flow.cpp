@@ -147,7 +147,6 @@ bool commit(group_store::Loaded& l, const std::string& said)
     people_store::prune(holds ? l.group : SyncGroup{});
     s_recent.reset();
     history_flow::record_event("group", "", said);
-    tell_agent();
     ui::notify(said);
     return true;
 }
@@ -189,6 +188,18 @@ std::string minutes_text(uint16_t minutes)
 }
 }   // namespace
 
+void watch()
+{
+    // rules.json as much as group.json: the week, the weekly limit and the
+    // pauses saved here are what the agent tells the linked consoles.
+    const auto tell = []() {
+        s_recent.reset();
+        tell_agent();
+    };
+    group_store::on_saved(tell);
+    rules_store::on_saved(tell);
+}
+
 Status status()
 {
     Status st;
@@ -205,11 +216,12 @@ Status status()
     st.view_ok = view.valid;
     st.self = self_id(view);
     st.consoles = linked_logic::consoles(st.group, view);
+    st.time_rev = view.time_rev;
     st.linked = linked_logic::linked_count(st.consoles);
     st.common = linked_logic::parse_common(group_store::common_text());
     st.today = linked_logic::today(st.group, st.common);
-    klog::debug("group", "status: agent {}, link {} ({}), {} console(s) of which {} linked, quota {} min, view {}", st.agent,
-                st.link ? "on" : "off", st.online ? "online" : "not online", st.consoles.size(), st.linked, st.group.quota_min,
+    klog::debug("group", "status: agent {}, link {} ({}), {} console(s) of which {} linked, settings revision {}, view {}", st.agent,
+                st.link ? "on" : "off", st.online ? "online" : "not online", st.consoles.size(), st.linked, st.time_rev,
                 st.view_ok ? "read" : "none");
     return st;
 }
@@ -227,6 +239,16 @@ const Status& recent()
 std::string name_of(const Console& c)
 {
     return c.name.empty() ? aurore::getStr("playguard/linked/name_unknown", std::string(tail(c.id))) : c.name;
+}
+
+std::string name_of_id(const std::string& id)
+{
+    if (!sync_group_console_ok(id.c_str())) return "";
+    for (const Console& c : linked_logic::parse_view(group_store::view_text()).consoles)
+        if (c.id == id) return name_of(c);
+    Console unknown;
+    unknown.id = id;
+    return name_of(unknown);
 }
 
 std::string model_of(const Console& c)
@@ -253,7 +275,8 @@ std::string summary(const Status& st, bool* todo)
     }
     std::vector<std::string> parts = { st.linked == 1 ? "playguard/linked/summary/linked_one"_i18n
                                                       : aurore::getStr("playguard/linked/summary/linked", (int)st.linked) };
-    if (st.group.quota_min > 0) parts.push_back(aurore::getStr("playguard/linked/per_day", ui::fmt_played(st.group.quota_min)));
+    if (st.today.kind != linked_logic::Today::Kind::Off)
+        parts.push_back(aurore::getStr("playguard/linked/per_day", ui::fmt_played((uint16_t)st.today.quota_min)));
     if (todo) *todo = st.common.valid && (st.common.conflict || (st.today.kind == linked_logic::Today::Kind::Known && !st.today.applied));
     return settings_lines::summary(parts);
 }
@@ -267,6 +290,13 @@ std::string today_line(const Status& st)
     if (t.kind == Kind::Unknown) return aurore::getStr("playguard/linked/today_unknown", quota);
     if (t.others_min <= 0) return aurore::getStr("playguard/linked/today_none", quota);
     return aurore::getStr("playguard/linked/today", quota, ui::fmt_played((uint16_t)t.others_min));
+}
+
+std::string group_line(const Status& st)
+{
+    const std::string consoles = aurore::getStr("playguard/linked/settings_on", (int)st.linked + 1);
+    const std::string today = today_short(st);
+    return today.empty() ? consoles : settings_lines::summary({ consoles, today });
 }
 
 std::string today_short(const Status& st)
@@ -342,12 +372,6 @@ void leave(const Console& c, std::function<void()> done)
     if (change == Change::Done) commit(l, aurore::getStr(key, name_of(c)));
     else refused(change);
     finish(done);
-}
-
-void set_quota(uint16_t minutes, std::function<void()> done)
-{
-    setting("quota", [minutes](SyncGroup& g) { return sync_group_set_quota(&g, minutes); },
-            aurore::getStr("playguard/linked/done/quota", minutes_text(minutes)), done);
 }
 
 void set_offline_cap(uint16_t minutes, std::function<void()> done)

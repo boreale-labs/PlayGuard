@@ -120,15 +120,19 @@ Lines PlayTimerTab::lines()
     budget.help    = "playguard/help/week_budget";
     // The week and the pauses are the agent's: none on a Switch 2 (no Atmosphère).
     budget.applies = when(Setting::WeekLimit);
-    // The play time shared with the consoles linked to this one: shown while a group has one.
+    // The consoles linked to this one keep the same play-time settings and share
+    // each day's limit: said above the settings, shown while one is linked.
     Line common = settings_lines::opens("pt_linked", "users", "playguard/linked/timer_title"_i18n,
-                                        []() { return linked_flow::today_short(linked_flow::recent()); }, []() {
+                                        []() { return linked_flow::group_line(linked_flow::recent()); }, []() {
         klog::debug("tab", "play timer: linked consoles opened");
         aurore::Application::pushActivity(new LinkedConsolesActivity());
     });
-    common.applies = []() { return linked_flow::recent().today.kind != linked_logic::Today::Kind::Off; };
-    common.todo    = []() { return linked_flow::recent().today.degraded || !linked_flow::recent().today.applied; };
-    common.help    = "playguard/help/linked_quota";
+    common.applies = []() { return linked_flow::recent().linked > 0; };
+    common.todo    = []() {
+        const linked_logic::Today& today = linked_flow::recent().today;
+        return today.degraded || !today.applied;
+    };
+    common.help    = "playguard/help/linked_settings";
     const auto opens_screen = [](PlayTimerScreen::Kind kind) {
         return [kind]() { aurore::Application::pushActivity(new PlayTimerScreen(kind)); };
     };

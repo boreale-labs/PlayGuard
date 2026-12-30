@@ -47,10 +47,10 @@ static void test_round_trip()
     CHECK(back.group.valid && std::string(back.group.id) == "7f3a9c21" && back.group.n_members == 1);
     CHECK(back.group.members[0].state == SyncMember_Asked);
     CHECK(group_store::holds_rules());   // asked: the rules are kept on for the answer
-    CHECK(sync_group_set_quota(&back.group, 120) && sync_group_set_offline_cap(&back.group, 30));
+    CHECK(sync_group_set_reserved(&back.group, 60) && sync_group_set_offline_cap(&back.group, 30));
     CHECK(group_store::save(back, &err));
     back = group_store::load();
-    CHECK(back.group.quota_min == 120 && sync_group_offline_cap(&back.group) == 30 && back.group.rev == 2);
+    CHECK(back.group.reserved_min == 60 && sync_group_offline_cap(&back.group) == 30 && back.group.rev == 2);
 }
 
 static void test_unknown_keys_kept()
@@ -58,13 +58,14 @@ static void test_unknown_keys_kept()
     TempDir tmp("group_store_unknown", TempDir::Enter);
     put(R"({"schema":1,"id":"7f3a9c21","rev":4,"quota_min":120,"later":{"a":1},"members":[{"id":"1a2b3c4d","state":"linked","since":"x"}]})");
     group_store::Loaded l = group_store::load();
-    CHECK(l.group.valid && l.group.quota_min == 120);
-    CHECK(sync_group_set_quota(&l.group, 90));
+    CHECK(l.group.valid && l.group.id[0]);
+    CHECK(sync_group_set_offline_cap(&l.group, 30));
     CHECK(group_store::save(l));
     std::string text;
     CHECK(paths::read_file(group_store::file(), text));
     CHECK(text.find("\"later\"") != std::string::npos && text.find("\"since\"") != std::string::npos);
-    CHECK(text.find("\"quota_min\":90") != std::string::npos);
+    CHECK(text.find("\"offline_cap_min\":30") != std::string::npos);
+    CHECK(text.find("quota_min") == std::string::npos);   // no longer a setting of the group
 }
 
 static void test_newer_left_alone()

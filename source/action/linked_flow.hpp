@@ -1,8 +1,9 @@
 // linked_flow — the consoles linked to this one, as the screens use them:
 // what group.json and the agent's two documents say now, and the changes a
 // parent makes behind the PIN (ask for a link, accept or refuse one, unlink,
-// the play time the group shares in a day, the offline buffer, the part kept
-// for a console that never comes online). The rules are boreale-link's
+// the offline buffer, the part kept for a console that never comes online).
+// The play-time settings themselves are not here: the group keeps them the
+// same (boreale-link, sync_time), and what a day shares is its limit. The rules are boreale-link's
 // (sync_group.h, sync_common.h) and action/linked_logic; the agent carries
 // them out: it publishes this console's card, reads the others', and lowers
 // the day's limit to what the group leaves. PlayGuard only writes group.json,
@@ -23,6 +24,10 @@
 namespace linked_flow
 {
 
+// At start: every write of group.json and of rules.json asks the agent to read
+// them again, so that a change reaches the linked consoles at once.
+void watch();
+
 struct Status
 {
     bool agent = false;      // the Boréale agent is installed or runs: it holds the group
@@ -36,6 +41,7 @@ struct Status
     linked_logic::Common common;
     linked_logic::Today  today;
     size_t linked = 0;
+    uint32_t time_rev = 0;   // the settings this console tells (0: not known)
 };
 Status status();
 // The same, read at most every three seconds: for a menu's line, read again
@@ -44,6 +50,8 @@ const Status& recent();
 
 // A console as a line names it: its name, else "Console ··4d".
 std::string name_of(const linked_logic::Console& c);
+// The same for a console id, from what the agent sees; "" when `id` is none.
+std::string name_of_id(const std::string& id);
 // Its model in words ("Switch 2"), "" when not known.
 std::string model_of(const linked_logic::Console& c);
 
@@ -53,6 +61,8 @@ std::string summary(const Status& st, bool* todo = nullptr);
 // The group's time today, for the play timer: "Shared limit: 2 h, 40 min of it
 // played on another console"; "" without a quota.
 std::string today_line(const Status& st);
+// For the play timer, linked: "Same settings on 2 consoles · 2 h".
+std::string group_line(const Status& st);
 // The same in a few words, for a line's value: "2 h, 40 min of it elsewhere".
 std::string today_short(const Status& st);
 
@@ -64,7 +74,6 @@ void accept(const linked_logic::Console& c, std::function<void()> done);
 // Refuses a request, takes one back, or unlinks.
 void leave(const linked_logic::Console& c, std::function<void()> done);
 // The group's settings, each a new revision the other consoles take.
-void set_quota(uint16_t minutes, std::function<void()> done);
 void set_offline_cap(uint16_t minutes, std::function<void()> done);
 void set_reserved(uint16_t minutes, std::function<void()> done);
 // Two consoles changed the settings at once (the common time says

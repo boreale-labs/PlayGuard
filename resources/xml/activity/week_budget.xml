@@ -26,6 +26,7 @@
             paddingBottom="@style/aurore/sidebar/padding_bottom"
             paddingLeft="@style/aurore/sidebar/padding_left">
 
+            <aurore:DetailCell id="lk_shared" opens="true" title="@i18n/playguard/linked/applies_to_all" visibility="gone" marginBottom="14"/>
             <aurore:DetailCell id="wb_budget" title="@i18n/playguard/week_budget/budget"/>
             <aurore:DetailCell id="wb_agent" title="@i18n/playguard/play_timer/needs_agent" visibility="gone"/>
             <aurore:Label id="wb_status" text="" fontSize="20" marginTop="16" marginBottom="6"/>

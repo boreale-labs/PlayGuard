@@ -145,7 +145,8 @@
         "bonus_done": "{} : {} prévu.",
         "bonus_cancel_body": "{} : retirer le temps prévu ({}) ? La limite revient à {}.",
         "bonus_cancel": "Le retirer",
-        "bonus_cancelled": "Temps en plus prévu retiré."
+        "bonus_cancelled": "Temps en plus prévu retiré.",
+        "extra_body_group": "Donner {} de plus aujourd’hui à toutes les consoles liées ? Leur temps commun {} passe de {} à {}, quelle que soit la console qui le joue."
     },
     "onboarding": {
         "title": "Premiers pas",
@@ -1598,7 +1599,9 @@
             "bonus": "Temps en plus prévu",
             "restore_bonus": "Temps en plus prévu remis",
             "schedule_end": "Fin d'un profil programmé",
-            "week_budget": "Limite de la semaine"
+            "week_budget": "Limite de la semaine",
+            "group": "Reçu de {} (console liée)",
+            "group_several": "Reçu des consoles liées"
         },
         "when": "Quand",
         "how": "Origine",
@@ -1792,7 +1795,9 @@
             "clock_behind": "l'horloge de la console est en retard, l'ordre est refusé",
             "pctl_error": "la console a refusé",
             "waiting_for_confirmation": "en attente d'une confirmation",
-            "busy": "PlayGuard n'a pas pu le faire maintenant"
+            "busy": "PlayGuard n'a pas pu le faire maintenant",
+            "no_group": "Cette console n’est liée à aucune autre",
+            "no_common_limit": "Le groupe ne partage aucun temps aujourd’hui"
         }
     },
     "modules": {
@@ -2431,9 +2436,9 @@
             "what": "Ce qui est dessiné sur l'icône d'un homebrew protégé par le code PIN, dans le menu HOME.",
             "practice": "« Colline » pose le bouclier sur une colline dans le coin ; « Cadre » trace un fin cadre autour de l'icône. Les forwarders déjà faits gardent le leur tant qu'ils ne sont pas refaits : la cloche le propose."
         },
-        "linked_quota": {
-            "what": "Le temps de jeu que les consoles liées partagent dans la journée : ce qui est joué sur l’une est retiré aux autres. Avec 2 h par jour, 40 min jouées sur la Switch laissent 1 h 20 sur la Switch 2.",
-            "limits": "L’agent Boréale de chaque console abaisse la limite du jour à ce que le groupe lui laisse, sans jamais la remonter au-dessus de la limite réglée pour ce jour. Les consoles se préviennent par le broker, en une minute environ : deux consoles jouées en même temps peuvent dépasser le temps commun de quelques minutes. Le temps supplémentaire donné sur une console reste propre à cette console."
+        "linked_settings": {
+            "what": "Les consoles liées gardent les mêmes réglages de temps : limites par jour, coucher, limite de la semaine et pauses. Un changement fait sur l’une vaut pour toutes. Elles partagent la limite de chaque jour : ce qui est joué sur l’une est retiré aux autres.",
+            "limits": "Les changements passent par le broker en une minute environ, et une console les reprend quand PlayGuard est quitté. Deux consoles jouées en même temps peuvent dépasser le temps commun de quelques minutes. Arrêter le jeu pour aujourd’hui reste propre à la console où il est choisi."
         },
         "linked_cap": {
             "what": "Ce qu’une console peut encore jouer du temps commun une fois qu’elle a perdu les autres (plus de réseau, broker arrêté). Pendant ce temps, les autres consoles lui gardent ce même temps de côté, pour que le groupe ne joue jamais plus que le temps commun. Une console en veille ou éteinte coûte donc son tampon aux autres jusqu’à son retour. À 0, rien n’est mis de côté, et une console seule ne joue plus rien."
@@ -2464,10 +2469,10 @@
     },
     "linked": {
         "title": "Consoles liées",
-        "timer_title": "Limite commune",
+        "timer_title": "Consoles liées",
         "name_unknown": "Console ··{}",
         "section_consoles": "Consoles sur le réseau",
-        "section_time": "Temps de jeu commun",
+        "section_time": "Réglages du groupe",
         "summary": {
             "request_one": "1 demande en attente de réponse",
             "request": "{} demandes en attente de réponse",
@@ -2484,8 +2489,7 @@
         "not_applied": "Les règles du minuteur sont éteintes sur cette console : le temps commun est compté, mais rien n’y tient cette console.",
         "isolated": "Cette console a perdu les autres : elle peut jouer {} au plus jusqu’à leur retour.",
         "degraded": "Une console liée est absente : son tampon hors ligne est mis de côté, les autres ont donc un peu moins.",
-        "no_quota": "Les consoles sont liées, sans temps de jeu commun pour l’instant : chacune garde ses propres limites.",
-        "about": "Liez les consoles sur lesquelles joue un même enfant, une Switch et une Switch 2 par exemple, pour qu’elles partagent un seul temps de jeu par jour. Un lien se demande ici et s’accepte sur l’autre console, chacune avec son code PIN.",
+        "about": "Liez les consoles sur lesquelles joue un même enfant, une Switch et une Switch 2 par exemple : elles gardent les mêmes réglages de temps et partagent la limite de chaque jour. Un lien se demande ici et s’accepte sur l’autre console, chacune avec son code PIN.",
         "blocked_agent": "C’est l’agent Boréale qui lie les consoles et tient le temps commun, et il n’est pas installé.",
         "blocked_link": "Les consoles liées se parlent par le broker MQTT, et le lien est éteint.",
         "needs_agent": "Installer l’agent",
@@ -2494,7 +2498,7 @@
         "empty_offline": "Le broker est injoignable pour l’instant : les autres consoles apparaîtront quand le lien sera rétabli.",
         "empty_blocked": "Les autres consoles du broker seront listées ici.",
         "note": "Un lien tient une fois confirmé sur les deux consoles. À trois consoles, chaque paire se lie : acceptez les demandes affichées ici.",
-        "note_time": "Une console en veille, éteinte ou sans réseau coûte son tampon hors ligne aux autres jusqu’à son retour. Le temps supplémentaire donné sur une console reste propre à cette console. Le code PIN n’est jamais partagé.",
+        "note_time": "Les limites par jour, l’heure du coucher, la limite de la semaine et les pauses sont les mêmes sur chaque console liée : changez-les sur n’importe laquelle. Le temps supplémentaire vaut pour le groupe. Une console en veille ou sans réseau coûte son tampon hors ligne aux autres. Le code PIN n’est jamais partagé.",
         "state": {
             "request": "Demande un lien",
             "waiting": "En attente de sa réponse",
@@ -2505,32 +2509,31 @@
             "played": "Liée, {} jouées aujourd’hui",
             "online": "Liée, en ligne",
             "offline": "Liée, hors ligne",
-            "linked": "Liée"
+            "linked": "Liée",
+            "settings_waiting": "Liée, nouveaux réglages en route"
         },
-        "quota": "Temps de jeu commun par jour",
         "cap": "Tampon hors ligne",
         "reserved": "Part gardée pour une console jamais en ligne",
         "conflict": "Réglages changés sur deux consoles à la fois",
         "conflict_fix": "Réenregistrer",
         "conflict_ask": "Deux consoles ont changé les réglages du groupe en même temps. En attendant, les plus stricts s’appliquent. Réenregistrer les réglages de cette console pour toutes les consoles ?",
         "ask": {
-            "body": "Demander un lien à {} ? Il doit aussi être accepté sur cette console-là, dans PlayGuard › Connexions › Consoles liées, avec son code PIN.",
+            "body": "Demander un lien à {} ? Il doit aussi être accepté sur cette console-là, dans PlayGuard › Connexions › Consoles liées, avec son code PIN. Elle reprend alors les réglages de temps de celle-ci.",
             "grouped": "Cette console fait déjà partie d’un groupe : elle devra le quitter pour accepter.",
             "yes": "Demander le lien"
         },
         "accept": {
             "about": "Elle demande à se lier à cette console.",
-            "quota": "Cette console rejoint son groupe : {} de jeu par jour, en commun",
-            "no_quota": "Cette console rejoint son groupe (pas encore de temps commun)",
             "yes": "Accepter",
-            "no": "Refuser"
+            "no": "Refuser",
+            "settings": "Cette console rejoint son groupe et reprend les réglages de temps de {}"
         },
         "waiting": {
             "body": "{} n’a pas encore répondu. La demande s’accepte sur cette console-là, dans PlayGuard › Connexions › Consoles liées.",
             "take_back": "Reprendre la demande"
         },
         "unlink": {
-            "body": "Délier {} ? Les deux consoles ne partagent plus leur temps de jeu, et celle-ci retrouve ses propres limites.",
+            "body": "Délier {} ? Les deux consoles ne partagent plus leur temps de jeu ; chacune garde ses réglages actuels.",
             "yes": "Délier"
         },
         "left_info": "{} n’a pas encore vu qu’elle a été déliée. Sa ligne partira quand ce sera fait.",
@@ -2541,10 +2544,10 @@
             "refused": "Demande de {} refusée",
             "taken_back": "Demande à {} reprise",
             "unlinked": "{} déliée",
-            "quota": "Temps de jeu commun : {}",
             "cap": "Tampon hors ligne : {}",
             "reserved": "Part gardée pour une console jamais en ligne : {}",
-            "saved_again": "Réglages du groupe réenregistrés"
+            "saved_again": "Réglages du groupe réenregistrés",
+            "extra": "{} de temps supplémentaire donnés aux consoles liées"
         },
         "err": {
             "save": "Impossible d’enregistrer les consoles liées",
@@ -2583,6 +2586,13 @@
                 "joined": "{} associé à {}",
                 "apart": "{} laissé à part"
             }
-        }
+        },
+        "settings_on": "Mêmes réglages sur {} consoles",
+        "applies_to_all": "Consoles liées : ce réglage vaut pour toutes",
+        "no_limit_today": "Les consoles sont liées et gardent les mêmes réglages de temps. Aujourd’hui n’a pas de limite : il n’y a pas de temps à partager.",
+        "not_told": "Les consoles sont liées et gardent les mêmes réglages de temps. L’agent n’a pas encore calculé le temps du jour.",
+        "extra_today": "Dont {} de temps supplémentaire pour le groupe.",
+        "settings_waiting": "Réglages changés sur {} : cette console les reprend quand vous quittez PlayGuard.",
+        "this_console_only": "Sur cette console seulement : les autres consoles liées gardent leur temps."
     }
 }
