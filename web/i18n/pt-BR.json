@@ -152,6 +152,7 @@
   "dev_builds": {"label": "Builds de desenvolvimento (API do GitHub)", "options": {"": "Inacessível", "sample": "Respostas de exemplo", "offline": "Offline"}},
   "dev_builds_delay": {"label": "Cada resposta do GitHub atrasada (ms)"},
   "atlas": {"label": "Capas dos jogos (Atlas, wsrv.nl)", "options": {"": "Inacessível", "sample": "Respostas de exemplo", "offline": "Offline"}},
+  "reports": {"label": "Relatos de outros jogadores (tela do firmware)", "options": {"": "Inacessível", "sample": "Respostas de exemplo", "offline": "Sem conexão"}},
   "lantern": {"label": "Servidor Lantern", "options": {"": "Aceita backups", "closed": "Sem novos backups", "off": "Não oferece backups", "old": "Pede para entrar de novo", "down": "Não responde"}},
   "github_login": {"label": "Login no GitHub", "options": {"": "Inacessível", "ok": "Aprovado", "denied": "Recusado", "offline": "Offline"}},
   "paste": {"label": "Resposta a \"Enviar um relatório on-line\""},
