@@ -54,6 +54,26 @@ static void test_view()
     CHECK(parse_view(R"({"consoles":[]})").valid);
 }
 
+// A console that refused the link this one asked for (the view says it while it is only seen).
+static void test_refused()
+{
+    const std::string view = R"({"schema":1,"consoles":[{"id":"1a2b3c4d","name":"Bedroom","status":"seen","refused":true},
+        {"id":"2b2b2b2b","name":"Living room","status":"seen","refused":"yes"},{"id":"3c3c3c3c","name":"Attic","status":"seen"}]})";
+    const View v = parse_view(view);
+    CHECK(v.consoles[0].refused && !v.consoles[1].refused && !v.consoles[2].refused);
+    std::vector<Console> list = consoles(none(), v);
+    CHECK(find(list, A)->refused && find(list, A)->status == Status::Seen);
+    // Asked again: group.json says so before the view does, and the old answer is over.
+    SyncGroup g = none();
+    CHECK(ask(g, SELF, A, "7f3a9c21") == Change::Done);
+    list = consoles(g, v);
+    CHECK(find(list, A)->status == Status::Waiting && !find(list, A)->refused);
+    // Only a console merely seen is said to have refused.
+    const View odd = parse_view(R"({"schema":1,"consoles":[{"id":"1a2b3c4d","status":"request","group":"7f3a9c21","refused":true}]})");
+    list = consoles(none(), odd);
+    CHECK(!find(list, A)->refused);
+}
+
 static void test_common()
 {
     CHECK(!parse_common("").valid);
@@ -232,6 +252,7 @@ static void test_newer_settings()
 int main()
 {
     test_view();
+    test_refused();
     test_common();
     test_list();
     test_ask();

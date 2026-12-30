@@ -1462,7 +1462,8 @@
         "before_err": "What is here now could not be saved first: nothing was restored",
         "restored": "Backup restored.",
         "restored_settings": "Backup restored. Some settings apply the next time PlayGuard starts.",
-        "restore_err": "Not everything was restored"
+        "restore_err": "Not everything was restored",
+        "relink": "The console that made this backup was linked to others. The link is not restored.\n\nTo link this console again, open Connections › Linked consoles on a console still in the group and ask for the link from there: the console that asks gives its time settings, so the group's are kept.\n\nIf this console replaces another one, unlink the old one there."
     },
     "update": {
         "title": "Update available"
@@ -2521,7 +2522,8 @@
             "online": "Linked, online",
             "offline": "Linked, offline",
             "linked": "Linked",
-            "settings_waiting": "Linked, new settings on their way"
+            "settings_waiting": "Linked, new settings on their way",
+            "refused": "Refused the request"
         },
         "cap": "Offline buffer",
         "reserved": "Part kept for a console never online",

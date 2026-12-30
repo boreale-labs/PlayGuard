@@ -566,6 +566,7 @@ Verknüpfe die Konsolen, auf denen dasselbe Kind spielt, zum Beispiel eine Switc
 - **Befehle aus Home Assistant für die ganze Gruppe** (Zusatzzeit, Offline-Puffer) werden sofort ausgeführt, wenn die empfangende Konsole Befehle ohne Nachfrage ausführt. Mit *Auf der Konsole fragen* zeigt PlayGuard, was der Befehl auf allen verknüpften Konsolen ändert, und verlangt die Geheimzahl; wird abgelehnt, ändert sich nirgends etwas. Zusatzzeit, die an eine einzelne verknüpfte Konsole gesendet und dort bestätigt wird, gilt ebenfalls für die Gruppe. Der Befehl wartet, bis PlayGuard auf dieser Konsole geöffnet ist.
 - Eine Verknüpfung gilt, sobald beide Konsolen sie bestätigt haben. Bei drei Konsolen wird jedes Paar verknüpft: Nimm die hier angezeigten Anfragen an.
 - Eine Konsole im Standby, ausgeschaltet oder ohne Netzwerk kostet die anderen ihren Offline-Puffer, bis sie zurück ist. Die Geheimzahl wird nie geteilt.
+- Lehnt die andere Konsole ab, steht in der Zeile dieser Konsole *Anfrage abgelehnt*; Ⓐ fragt erneut an. Eine vollständige Sicherung stellt die Verknüpfung nie wieder her: War die Konsole der Sicherung verknüpft und diese ist es nicht, sagt das die Wiederherstellung. Frage dann die Verknüpfung von einer Konsole aus an, die noch in der Gruppe ist, damit deren Einstellungen erhalten bleiben; ersetzt diese Konsole eine andere, trenne dort die alte.
 
 ### Auf Ihrem eigenen Server
 

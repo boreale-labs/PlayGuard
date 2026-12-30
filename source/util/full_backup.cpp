@@ -9,6 +9,8 @@
 #include <aurore/cadran/ui/prefs.hpp>
 #include <aurore/extern/nlohmann/json.hpp>
 
+#include "sync/sync_group.h"
+
 #include "util/activity_archive.hpp"
 #include "util/activity_log.hpp"
 #include "util/app_paths.hpp"
@@ -118,6 +120,24 @@ bool take_system(backup_pack::Pack& pack, const std::string& system, std::string
     return true;
 }
 
+std::string read(const std::string& path)
+{
+    std::string text;
+    paths::read_file(path, text);
+    return text;
+}
+
+// A confirmed link in that system's group.json; a newer version's is read as none.
+bool linked_in(const std::string& system)
+{
+    const std::string text = read(system_dir(system) + "/group.json");
+    if (text.empty()) return false;
+    SyncGroup group;
+    sync_group_clear(&group);
+    sync_group_parse(&group, text.data(), text.size());
+    return group.valid && sync_group_active(&group);
+}
+
 std::string accounts_text(const std::vector<Account>& accounts)
 {
     nlohmann::json list = nlohmann::json::array();
@@ -168,13 +188,6 @@ bool write(Part& p, const std::string& path, const std::string& text)
     }
     fail(p, "not written: " + path + " " + error);
     return false;
-}
-
-std::string read(const std::string& path)
-{
-    std::string text;
-    paths::read_file(path, text);
-    return text;
 }
 
 // --- the play history ---------------------------------------------------------------
@@ -480,6 +493,8 @@ std::string print_of(const backup_pack::Pack& pack)
             add(dump(j));
         } else add(content);
     }
+    // A link made or left changes what a restore says.
+    if (const auto it = pack.about.find("linked"); it != pack.about.end() && !it->second.empty()) add("linked");
     return sum.hex();
 }
 
@@ -504,7 +519,8 @@ std::string make(const std::tm& now, const std::string& version, const Console& 
     pack.app = APP;
     pack.version = version;
     pack.created = created;
-    pack.about = { { "system", console.system }, { "console", console.id }, { "before", before ? "restore" : "" } };
+    pack.about = { { "system", console.system }, { "console", console.id }, { "before", before ? "restore" : "" },
+                   { "linked", linked_in(console.system) ? "1" : "" } };
     if (const std::string s = settings_from(shared); !s.empty()) pack.files["settings.json"] = s;
     if (!controls.empty()) pack.files["controls.json"] = controls;
     pack.files["accounts.json"] = accounts_text(console.accounts);
@@ -604,10 +620,16 @@ backup_pack::Status open(const std::string& bytes, Contents* out)
     }
     if (const auto it = c.pack.files.find("controls.json"); it != c.pack.files.end()) c.controls = it->second;
     c.settings = document(c.pack, "settings.json").is_object();
-    klog::info("backup", "full backup of {} opened: version {}, system {}, {} account(s), {} total(s)", c.created, c.pack.version,
-               c.system, c.console.accounts.size(), c.console.totals.size());
+    c.linked = c.pack.about["linked"] == "1";
+    klog::info("backup", "full backup of {} opened: version {}, system {}, {} account(s), {} total(s), {}", c.created, c.pack.version,
+               c.system, c.console.accounts.size(), c.console.totals.size(), c.linked ? "linked consoles" : "no linked console");
     *out = std::move(c);
     return backup_pack::Status::Ok;
+}
+
+bool needs_relink(const Contents& from, const Console& here)
+{
+    return from.linked && !linked_in(here.system);
 }
 
 Origin origin(const Contents& from, const Console& here)

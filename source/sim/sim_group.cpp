@@ -148,6 +148,10 @@ std::string card_of(const Fake& k, const SyncGroup& mine, const std::string& sel
         for (const Fake& o : all)
             if (o.role == "asks") member(card, o.id, SyncMember_Linked);
         if (wanted) member(card, self, SyncMember_Linked);   // it accepts what this console asks
+    } else if (k.role == "refuses" && wanted) {
+        // Its parent said no: its card lists this console as left.
+        card.valid = true;
+        member(card, self, SyncMember_Left);
     } else if ((k.role == "accepts" || k.role == "away") && wanted) {
         // It joined this console's group and took its settings.
         card = mine;
@@ -300,9 +304,10 @@ void turn()
     const uint64_t    now = bl_now_ms() + AHEAD_MS;
     group_store::Loaded l = group_store::load();
 
+    // Kept from one turn to the next, as the agent keeps them: that a console
+    // refused is known from there only.
     static SyncGroupPeers peers;
     static BlJTok         toks[512];
-    sync_group_peers_clear(&peers);
     // Two rounds: a card follows what this console's list says, and the list what the cards say.
     for (int round = 0; round < 2; round++) {
         for (const Fake& k : all) {
@@ -311,7 +316,10 @@ void turn()
         }
         SyncGroupEvent ev[SYNC_GROUP_EVENTS_MAX];
         const size_t   n = sync_group_settle(&l.group, self.c_str(), &peers, ev);
-        for (size_t i = 0; i < n; i++) aurore::Logger::info("sim agent: group: {} ({})", sync_group_event_name(ev[i].kind), ev[i].console);
+        for (size_t i = 0; i < n; i++) {
+            aurore::Logger::info("sim agent: group: {} ({})", sync_group_event_name(ev[i].kind), ev[i].console);
+            if (ev[i].kind == SyncGroupEvent_Refused) sync_group_peers_refused(&peers, ev[i].console);
+        }
         if (n && !group_store::save(l)) aurore::Logger::warning("sim agent: group.json not saved");
         if (!n) break;
         l = group_store::load();

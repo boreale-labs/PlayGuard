@@ -43,8 +43,9 @@ std::string says(const Console& c, const linked_flow::Status& st)
         case Status::Waiting: return "playguard/linked/state/waiting"_i18n;
         case Status::Left: return "playguard/linked/state/left"_i18n;
         case Status::Seen:
-            return settings_lines::summary({ linked_flow::model_of(c), c.same_group ? "playguard/linked/state/same_group"_i18n
-                                                                                    : "playguard/linked/state/seen"_i18n });
+            return settings_lines::summary({ linked_flow::model_of(c), c.refused      ? "playguard/linked/state/refused"_i18n
+                                                                       : c.same_group ? "playguard/linked/state/same_group"_i18n
+                                                                                      : "playguard/linked/state/seen"_i18n });
         case Status::Linked: break;
     }
     // Linked and there, with other settings than this console's: on their way.
@@ -483,7 +484,7 @@ void LinkedConsolesActivity::press(size_t slot)
     if (slot >= this->st.consoles.size()) return;
     const Console     c = this->st.consoles[slot];
     const std::string name = linked_flow::name_of(c);
-    klog::debug("linked", "tap: console in slot {} ({})", slot, (int)c.status);
+    klog::debug("linked", "tap: console in slot {} ({}{})", slot, (int)c.status, c.refused ? ", it refused before" : "");
     if (ui::refuse_read_only()) return;
     const auto after = ui::guarded(this->alive, [this]() { this->refresh(); });
     switch (c.status) {

@@ -1462,7 +1462,8 @@
         "before_err": "Ce qu'il y a ici n'a pas pu être sauvegardé d'abord : rien n'a été restauré",
         "restored": "Sauvegarde restaurée.",
         "restored_settings": "Sauvegarde restaurée. Certains réglages s'appliquent au prochain démarrage de PlayGuard.",
-        "restore_err": "Tout n'a pas été restauré"
+        "restore_err": "Tout n'a pas été restauré",
+        "relink": "La console de cette sauvegarde était liée à d'autres. Le lien n'est pas restauré.\n\nPour relier cette console, ouvrez Connexions › Consoles liées sur une console restée dans le groupe et faites la demande depuis celle-là : la console qui demande donne ses réglages de temps, ceux du groupe sont donc gardés.\n\nSi cette console en remplace une autre, déliez-y l'ancienne."
     },
     "update": {
         "title": "Mise à jour disponible"
@@ -2521,7 +2522,8 @@
             "online": "Liée, en ligne",
             "offline": "Liée, hors ligne",
             "linked": "Liée",
-            "settings_waiting": "Liée, nouveaux réglages en route"
+            "settings_waiting": "Liée, nouveaux réglages en route",
+            "refused": "A refusé la demande"
         },
         "cap": "Tampon hors ligne",
         "reserved": "Part gardée pour une console jamais en ligne",

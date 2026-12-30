@@ -1462,7 +1462,8 @@
         "before_err": "Der jetzige Stand konnte nicht zuerst gesichert werden: Nichts wurde wiederhergestellt",
         "restored": "Sicherung wiederhergestellt.",
         "restored_settings": "Sicherung wiederhergestellt. Einige Einstellungen gelten ab dem nächsten Start von PlayGuard.",
-        "restore_err": "Nicht alles wurde wiederhergestellt"
+        "restore_err": "Nicht alles wurde wiederhergestellt",
+        "relink": "Die Konsole dieser Sicherung war mit anderen verknüpft. Die Verknüpfung wird nicht wiederhergestellt.\n\nUm diese Konsole erneut zu verknüpfen, öffne Verbindungen › Verknüpfte Konsolen auf einer Konsole, die noch in der Gruppe ist, und frage die Verknüpfung von dort an: Die anfragende Konsole gibt ihre Zeiteinstellungen vor, so bleiben die der Gruppe erhalten.\n\nErsetzt diese Konsole eine andere, trenne dort die alte."
     },
     "update": {
         "title": "Update verfügbar"
@@ -2521,7 +2522,8 @@
             "online": "Verknüpft, online",
             "offline": "Verknüpft, offline",
             "linked": "Verknüpft",
-            "settings_waiting": "Verknüpft, neue Einstellungen unterwegs"
+            "settings_waiting": "Verknüpft, neue Einstellungen unterwegs",
+            "refused": "Anfrage abgelehnt"
         },
         "cap": "Offline-Puffer",
         "reserved": "Anteil für eine Konsole, die nie online ist",

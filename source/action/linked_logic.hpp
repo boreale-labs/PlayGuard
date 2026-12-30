@@ -43,6 +43,9 @@ struct Console
     // Seen, and in this console's group through another member: the two are
     // still to link (each pair confirms).
     bool same_group = false;
+    // Seen, and it refused the link this console asked for: asking again is
+    // possible, and the agent drops the word then.
+    bool refused = false;
 };
 
 struct View

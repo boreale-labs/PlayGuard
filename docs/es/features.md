@@ -566,6 +566,7 @@ Vincula las consolas en las que juega un mismo niño, por ejemplo una Switch y u
 - **Las órdenes de Home Assistant para todo el grupo** (tiempo extra, margen sin conexión) se ejecutan al momento cuando la consola que las recibe ejecuta órdenes sin preguntar. Con *Preguntar en la consola*, PlayGuard dice qué cambia la orden en todas las consolas vinculadas y pide el PIN parental; si se rechaza, nada cambia en ninguna. El tiempo extra enviado a una sola consola vinculada y confirmado en ella también es del grupo. La orden espera a que PlayGuard esté abierto en esa consola.
 - Un vínculo vale cuando las dos consolas lo han confirmado. Con tres consolas, cada par se vincula: acepta las solicitudes que aparecen aquí.
 - Una consola en reposo, apagada o sin red cuesta a las otras su margen sin conexión hasta que vuelve. El PIN nunca se comparte.
+- Si la otra consola rechaza, la línea de esa consola dice *Ha rechazado la solicitud*; Ⓐ vuelve a solicitarlo. Una copia completa nunca restaura el vínculo: si la consola de la copia estaba vinculada y esta no, la restauración lo indica. Solicita entonces el vínculo desde una consola que siga en el grupo, para conservar sus ajustes; si esta consola sustituye a otra, desvincula allí la antigua.
 
 ### En tu propio servidor
 

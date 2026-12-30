@@ -1462,7 +1462,8 @@
         "before_err": "Wat er nu is, kon niet eerst worden opgeslagen: er is niets teruggezet",
         "restored": "Back-up teruggezet.",
         "restored_settings": "Back-up teruggezet. Sommige instellingen gelden pas als PlayGuard opnieuw start.",
-        "restore_err": "Niet alles is teruggezet"
+        "restore_err": "Niet alles is teruggezet",
+        "relink": "De console van deze back-up was aan andere gekoppeld. De koppeling wordt niet teruggezet.\n\nOpen om deze console opnieuw te koppelen Verbindingen › Gekoppelde consoles op een console die nog in de groep zit en vraag de koppeling daar aan: de console die vraagt geeft haar tijdsinstellingen door, zo blijven die van de groep behouden.\n\nVervangt deze console een andere, ontkoppel daar dan de oude."
     },
     "update": {
         "title": "Update beschikbaar"
@@ -2521,7 +2522,8 @@
             "online": "Gekoppeld, online",
             "offline": "Gekoppeld, offline",
             "linked": "Gekoppeld",
-            "settings_waiting": "Gekoppeld, nieuwe instellingen onderweg"
+            "settings_waiting": "Gekoppeld, nieuwe instellingen onderweg",
+            "refused": "Heeft het verzoek geweigerd"
         },
         "cap": "Offlinebuffer",
         "reserved": "Deel voor een console die nooit online is",

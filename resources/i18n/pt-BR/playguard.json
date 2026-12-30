@@ -1462,7 +1462,8 @@
         "before_err": "Não foi possível salvar primeiro o que está aqui: nada foi restaurado",
         "restored": "Backup restaurado.",
         "restored_settings": "Backup restaurado. Algumas configurações só valem na próxima vez que o PlayGuard abrir.",
-        "restore_err": "Nem tudo foi restaurado"
+        "restore_err": "Nem tudo foi restaurado",
+        "relink": "O console deste backup estava vinculado a outros. O vínculo não é restaurado.\n\nPara vincular este console de novo, abra Conexões › Consoles vinculados em um console que continue no grupo e peça o vínculo por ele: o console que pede impõe as configurações de tempo dele, assim as do grupo são mantidas.\n\nSe este console substitui outro, desvincule o antigo por lá."
     },
     "update": {
         "title": "Atualização disponível"
@@ -2521,7 +2522,8 @@
             "online": "Vinculado, online",
             "offline": "Vinculado, offline",
             "linked": "Vinculado",
-            "settings_waiting": "Vinculado, novas configurações a caminho"
+            "settings_waiting": "Vinculado, novas configurações a caminho",
+            "refused": "Recusou o pedido"
         },
         "cap": "Margem offline",
         "reserved": "Parte reservada para um console nunca online",

@@ -384,6 +384,9 @@ carried_play_SRC   := $(KIT)/util/paths.cpp source/util/carried_play.cpp tests/c
 full_backup_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(KIT)/util/sha256.cpp $(KIT)/util/zip_write.cpp $(KIT)/util/backup_pack.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp \
                      $(addprefix source/util/,app_paths.cpp file_limit.cpp look_back.cpp config.cpp profiles.cpp rules_file.cpp activity_log.cpp activity_archive.cpp activity_history.cpp carried_play.cpp \
                        play_owners.cpp game_names.cpp game_covers.cpp homebrew_view.cpp full_backup.cpp) tests/full_backup/test.cpp
+full_backup_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
+full_backup_CSRC  := $(group_store_CSRC) $(KIT)/core/calendar.c
+full_backup_CFLAGS := $(limits_flow_CFLAGS)
 full_backup_LIBS  := -lz
 profiles_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/profiles.cpp tests/profiles/test.cpp
 forwarders_SRC    := $(KIT)/util/paths.cpp source/util/nro.cpp source/util/forwarders.cpp source/util/forwarder_icon.cpp source/util/icon_name.cpp source/util/forwarder_library.cpp source/util/forwarder_gate.cpp $(KIT)/util/patches.cpp source/action/forwarders_logic.cpp tests/forwarders/test.cpp

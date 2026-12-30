@@ -1462,7 +1462,8 @@
         "before_err": "Não foi possível guardar primeiro o que está aqui: nada foi restaurado",
         "restored": "Cópia de segurança restaurada.",
         "restored_settings": "Cópia de segurança restaurada. Algumas definições só se aplicam no próximo arranque do PlayGuard.",
-        "restore_err": "Nem tudo foi restaurado"
+        "restore_err": "Nem tudo foi restaurado",
+        "relink": "A consola desta cópia estava ligada a outras. A ligação não é reposta.\n\nPara voltar a ligar esta consola, abra Ligações › Consolas ligadas numa consola que continue no grupo e peça a ligação a partir dela: a consola que pede impõe as suas definições de tempo, pelo que se mantêm as do grupo.\n\nSe esta consola substituir outra, desligue aí a antiga."
     },
     "update": {
         "title": "Atualização disponível"
@@ -2521,7 +2522,8 @@
             "online": "Ligada, online",
             "offline": "Ligada, offline",
             "linked": "Ligada",
-            "settings_waiting": "Ligada, novas definições a caminho"
+            "settings_waiting": "Ligada, novas definições a caminho",
+            "refused": "Recusou o pedido"
         },
         "cap": "Margem offline",
         "reserved": "Parte guardada para uma consola nunca online",
