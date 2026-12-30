@@ -2895,46 +2895,46 @@ if LINKED:
     go_to("Match accounts by name")
     key("Return")
     time.sleep(1)
-    shot("05_match_ask")       # Alice with Alice, the only shared name
+    shot("04b_match_ask")       # Alice with Alice, the only shared name
     key("Right")               # Match (Cancel has the focus)
     key("Return")
     wait_until("the accounts matched in people.json", lambda: len([p for p in persons() if len(p["accounts"]) == 2]) == 1)
     time.sleep(4)
     go_to("Mia")
-    shot("06_matched")         # Alice matched; Léo and Mia alone
+    shot("04c_matched")         # Alice matched; Léo and Mia alone
     key("Return")
     time.sleep(1)
-    shot("07_who")             # the same person as Léo, or on its own
+    shot("04d_who")             # the same person as Léo, or on its own
     key("Return")              # the same person as Léo: matched by hand
     wait_until("Mia matched with Léo in people.json", lambda: len([p for p in persons() if len(p["accounts"]) == 2]) == 2)
     time.sleep(4)
-    shot("08_by_hand")
+    shot("04e_by_hand")
     go_to("Offline buffer")
     key("Return")
     time.sleep(1)
-    shot("09_buffer")          # 15 min, the default, ticked
+    shot("05_buffer")          # 15 min, the default, ticked
     key("Down")                # 30 min
     key("Return")
     wait_until("the offline buffer in group.json", lambda: group().get("offline_cap_min") == 30)
     go_to("Living room Switch", "Up")
     key("Return")
     time.sleep(1)
-    shot("10_ask")             # it has to be accepted there too
+    shot("06_ask")             # it has to be accepted there too
     key("Right")               # Ask for the link (Cancel has the focus)
     key("Return")
     wait_until("the request in group.json", lambda: member("3e9a0f52") == "asked")
     time.sleep(2)
-    shot("11_asked")           # waiting for its answer
+    shot("07_asked")           # waiting for its answer
     key("Escape")
     key("Left")
     key("Up", steps("play_timer", "connections"))
     key("Right")
     time.sleep(1)
-    shot("12_play_timer")      # the same settings on the linked consoles, and today's share
+    shot("08_play_timer")      # the same settings on the linked consoles, and today's share
     go_to("Per-day limits", "Up")
     key("Return")
     time.sleep(1.2)
-    shot("12b_per_day")        # the week says it applies to every linked console
+    shot("08b_per_day")        # the week says it applies to every linked console
     key("Escape")
     time.sleep(1)
     key("Left")
@@ -2942,7 +2942,7 @@ if LINKED:
     key("Right")               # the first extra-time chip
     key("Return")
     time.sleep(1)
-    shot("12c_extra_time")     # given to the group: today's shared limit, before and after
+    shot("08c_extra_time")     # given to the group: today's shared limit, before and after
     key("Escape")              # nothing given
     time.sleep(1)
     key("Left")
@@ -2958,12 +2958,12 @@ if LINKED:
     go_to("Mia's Switch 2")
     key("Return")
     time.sleep(1)
-    shot("13_unlink")
+    shot("09_unlink")
     key("Right")               # Unlink (Cancel has the focus)
     key("Return")
     wait_until("the Switch 2 unlinked in group.json", lambda: member("7b21c9d4") in ("left", None))
     time.sleep(4)
-    shot("14_unlinked")
+    shot("10_unlinked")
 
     def checked():
         try:
