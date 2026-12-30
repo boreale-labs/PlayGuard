@@ -6,6 +6,9 @@ section. To propose something, open a
 [feature request](https://github.com/boreale-labs/PlayGuard/issues/new?template=4-feature.yml);
 to take something on, say so in an issue first.
 
+The main subjects are on the [public roadmap board](https://github.com/orgs/boreale-labs/projects/1/views/2): add a 👍
+to a subject's issue to vote for it.
+
 The goal stays the same: everything the Nintendo Switch Parental Controls
 phone app sets, on the console, offline, with nothing running in the
 background. What that means feature by feature is in
