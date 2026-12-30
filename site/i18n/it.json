@@ -257,7 +257,7 @@
  "week_text": "Due ore nei giorni di scuola, tre nel fine settimana, e un'ora della nanna. Un piccolo modulo facoltativo aggiunge, se vuoi, un limite per tutta la settimana.",
  "week_alt": "La schermata delle regole: un arco per ogni giorno della settimana con il suo limite e il tempo giocato, poi l'ora della nanna e le altre regole",
  "activity_title": "Sai a cosa giocano",
- "activity_text": "Il tempo passato su ogni gioco, per ogni utente, questa settimana accanto alla scorsa.",
+ "activity_text": "Il tempo passato su ogni gioco, per ogni utente, questa settimana accanto alla scorsa. Con console collegate, tutto il gruppo, ogni console o una persona.",
  "activity_alt": "La schermata Settimana: il tempo di gioco degli ultimi sette giorni in barre sopra l'acqua e i giochi del giorno scelto",
  "ha_title": "Di' di sì senza alzarti",
  "ha_text": "Con Home Assistant vedi sul telefono il tempo rimasto, concedi quindici minuti o fermi il gioco. Il collegamento è disattivato finché non lo attivi e resta sulla tua rete.",

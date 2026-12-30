@@ -257,7 +257,7 @@
  "week_text": "Zwei Stunden an Schultagen, drei am Wochenende, dazu eine Schlafenszeit. Ein optionales Modul ergänzt auf Wunsch ein Wochenlimit.",
  "week_alt": "Der Bildschirm mit den Regeln: ein Bogen für jeden Wochentag mit seinem Limit und der gespielten Zeit, darunter die Schlafenszeit und die anderen Regeln",
  "activity_title": "Sie wissen, was gespielt wird",
- "activity_text": "Die Zeit für jedes Spiel und jeden Benutzer, diese Woche neben der letzten.",
+ "activity_text": "Die Zeit für jedes Spiel und jeden Benutzer, diese Woche neben der letzten. Mit verknüpften Konsolen die ganze Gruppe, jede Konsole oder eine Person.",
  "activity_alt": "Der Bildschirm „Woche“: die Spielzeit der letzten sieben Tage als Balken über dem Wasser und die Spiele des gewählten Tages",
  "ha_title": "Ja sagen, ohne aufzustehen",
  "ha_text": "Mit Home Assistant sehen Sie die Restzeit auf dem Handy, geben fünfzehn Minuten dazu oder machen Schluss. Anfangs ausgeschaltet, nur in Ihrem Netzwerk.",

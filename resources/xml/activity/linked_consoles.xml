@@ -3,7 +3,8 @@
 <!-- Connections › Linked consoles: what the group's play time is today, the
      consoles seen on the same broker with what each is to this one (a line
      that links, accepts or unlinks), who plays on them (which accounts are
-     the same person), the group's settings, and what to know.
+     the same person), how far back their play time is taken, the group's
+     settings, and what to know.
      Filled by source/activity/linked_consoles_activity.cpp. -->
 
 <aurore:AppletFrame
@@ -40,6 +41,10 @@
             <aurore:Header id="lk_people_header" title="@i18n/playguard/linked/people/section" marginTop="16" marginBottom="8"/>
             <aurore:Box id="lk_people" width="auto" height="auto" axis="column" alignItems="stretch"/>
             <aurore:Label id="lk_people_note" text="" fontSize="18" marginTop="6" marginBottom="6" textColor="@theme/cadran/text3"/>
+
+            <aurore:Header id="lk_past_header" title="@i18n/playguard/linked/history/section" marginTop="16" marginBottom="8"/>
+            <aurore:Box id="lk_past" width="auto" height="auto" axis="column" alignItems="stretch"/>
+            <aurore:Label id="lk_past_note" text="@i18n/playguard/linked/history/note" fontSize="18" marginTop="6" marginBottom="6" textColor="@theme/cadran/text3"/>
 
             <aurore:Header id="lk_settings_header" title="@i18n/playguard/linked/section_time" marginTop="16" marginBottom="8"/>
             <aurore:Box id="lk_settings" width="auto" height="auto" axis="column" alignItems="stretch"/>

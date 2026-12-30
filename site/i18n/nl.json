@@ -257,7 +257,7 @@
  "week_text": "Twee uur op schooldagen, drie in het weekend, en een bedtijd. Een kleine optionele module voegt desgewenst een limiet voor de hele week toe.",
  "week_alt": "Het scherm met de regels: een boog voor elke dag van de week met zijn limiet en de gespeelde tijd, daaronder de bedtijd en de andere regels",
  "activity_title": "Je weet wat ze spelen",
- "activity_text": "De tijd per spel en per gebruiker, deze week naast de vorige.",
+ "activity_text": "De tijd per spel en per gebruiker, deze week naast de vorige. Met gekoppelde consoles de hele groep, elke console of één persoon.",
  "activity_alt": "Het scherm Week: de speeltijd van de laatste zeven dagen als balken boven het water en de spellen van de gekozen dag",
  "ha_title": "Ja zeggen zonder op te staan",
  "ha_text": "Met Home Assistant zie je op je telefoon hoeveel tijd er over is, geef je een kwartier extra of stop je het spelen. De verbinding staat uit tot je haar aanzet en blijft op je eigen netwerk.",

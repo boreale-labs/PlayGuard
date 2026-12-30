@@ -474,6 +474,28 @@
             "loading": "Lecture du journal de jeu de la console… {} %",
             "none": "Aucune session de ce jeu dans le journal de la console.",
             "note": "D'après le journal de jeu de la console, qui commence ici : {}. La console efface ses entrées les plus anciennes avec le temps : le total des sessions peut être inférieur au temps depuis toujours. Une pause de moins de 5 minutes reste dans la session."
+        },
+        "group": {
+            "here": "Cette console",
+            "all": "Toutes les consoles liées",
+            "pick": "Le temps de jeu de qui",
+            "reading": "Lecture du temps de jeu du groupe…",
+            "this_console": "Cette console",
+            "homebrews": "Homebrews",
+            "unknown_game": "Jeu inconnu",
+            "by_console": "Par console",
+            "by_person": "Qui a joué",
+            "today_is": "Aujourd'hui {}",
+            "week_is": "7 jours {}",
+            "last_news": "dernières nouvelles {}",
+            "never": "Rien reçu de {} pour l'instant.",
+            "no_news": "Pas de nouvelles de {} depuis le {} : ce qu'elle a joué jusque-là est compté.",
+            "since": "{} : historique depuis le {} seulement.",
+            "holes": "{} : des jours manquent, ils ne valent pas zéro.",
+            "none": "Rien joué sur cette période.",
+            "more": "et {} autres jeux",
+            "imports": "Le temps importé d'un fichier n'est pas compté ici.",
+            "partial": "Certains jours, les jeux ne sont pas détaillés par personne : les totaux sont complets."
         }
     },
     "library": {
@@ -2595,6 +2617,29 @@
         "not_told": "Les consoles sont liées et gardent les mêmes réglages de temps. L’agent n’a pas encore calculé le temps du jour.",
         "extra_today": "Dont {} de temps supplémentaire pour le groupe.",
         "settings_waiting": "Réglages changés sur {} : cette console les reprend quand vous quittez PlayGuard.",
-        "this_console_only": "Sur cette console seulement : les autres consoles liées gardent leur temps."
+        "this_console_only": "Sur cette console seulement : les autres consoles liées gardent leur temps.",
+        "history": {
+            "section": "Temps de jeu des autres consoles",
+            "note": "Activité montre tout le groupe. Chaque console envoie ce qui y a été joué pendant que les deux sont connectées, un jour à la fois. Cette console en garde une copie sur sa carte SD, effacée au dé-liage.",
+            "recent": "Jours récents",
+            "none": "Rien",
+            "days14": "14 derniers jours",
+            "days30": "30 derniers jours",
+            "days90": "90 derniers jours",
+            "year": "Un an",
+            "all": "Tout",
+            "from": "Depuis le {}",
+            "asking": "demandé",
+            "receiving": "{} jours sur {}",
+            "refused": "elle ne publie pas son temps de jeu",
+            "held_one": "1 jour",
+            "held": "{} jours",
+            "size": "{} Ko",
+            "pick": "Historique de {}",
+            "erase_all": "Tout ce que cette console garde du temps de jeu de {} sera effacé. Son propre historique ne change pas.",
+            "erase_older": "Les jours du temps de jeu de {} antérieurs à la date choisie seront effacés de cette console. Son propre historique ne change pas.",
+            "erase_yes": "Effacer",
+            "done": "Historique de {} : {}"
+        }
     }
 }

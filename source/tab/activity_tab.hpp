@@ -14,6 +14,9 @@
 // user account new to PlayGuard is flagged under the account filter
 // (action/outside_watch). "Who plays the homebrews" gives each homebrew to an
 // account (activity/homebrews_activity): the console tells none for them.
+// With consoles linked, the chip before the period chooses whose play time:
+// this console (all of the above), every linked console, one of them or one
+// person (tab/activity_group).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -25,6 +28,7 @@
 #include <aurore/cadran/ui/cadran_list.hpp>
 #include <aurore/cadran/view/cadran_digits.hpp>
 
+#include "tab/activity_group.hpp"
 #include "tab/tab_base.hpp"
 #include "util/activity_summary.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -105,6 +109,16 @@ class ActivityTab : public TabBase
     // The top: the chips, the three figures and the game cards.
     void show_top();
     void show_icons();
+    // With consoles linked: the chip, and what is in sight for the scope
+    // chosen (this console's figures, or the group's).
+    bool group_scope() const;
+    void apply_scope();
+    void choose_scope();
+    void set_scope(const std::string& scope);
+    // Reads the group again (and, for a person of this console, that account's
+    // figures, so that its games are told).
+    void fetch_group();
+    std::unique_ptr<ActivityGroupPanel> group;
 
     int listener = 0;                                 // play_data::listen id
     // Data arrived while another screen (a game's own screen, All games, a
@@ -130,6 +144,10 @@ class ActivityTab : public TabBase
     AURORE_BIND(aurore::Box,        period_chip,  "ac_period");
     AURORE_BIND(aurore::Label,      period_label, "ac_period_label");
     AURORE_BIND(aurore::Box,        import_chip,  "ac_import");
+    AURORE_BIND(aurore::Box,        scope_chip,   "ac_scope");
+    AURORE_BIND(aurore::Label,      scope_label,  "ac_scope_label");
+    AURORE_BIND(aurore::Box,        local_box,    "ac_local");
+    AURORE_BIND(aurore::Box,        group_box,    "ac_group");
     AURORE_BIND(aurore::Box,        export_chip,  "ac_export");
     AURORE_BIND(aurore::Label,      games_title,  "ac_games_title");
     AURORE_BIND(CadranDigits,     today_value,  "ac_today");

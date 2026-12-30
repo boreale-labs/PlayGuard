@@ -251,6 +251,18 @@ Then a line for each of what follows, on a screen of its own: *All games*, *Summ
 - A game's time that no user account holds (some games never ask for one, or the account was deleted since) shows as *No account*, from a minute up.
 - A user account PlayGuard never saw before is flagged in amber on the tab for 30 days (*New account since …*, a fresh account is a known way to start over) and recorded in the change history; the accounts there when PlayGuard first lists them are not flagged.
 
+### The linked consoles
+
+With [linked consoles](#linked-consoles), a chip **This console** appears beside the accounts. It offers *This console*, *All linked consoles*, one console, or one person (the accounts matched under *Who plays*). A console on its own sees none of this.
+
+- The figures, the week's bars, *By console*, *Who played* and the games are those of the whole group, for the period chosen. Each figure says what part comes from each console; a game played on two consoles is one line.
+- Nothing is counted twice: a console's day comes from that console alone, and time imported from a file is left out of the group's figures.
+- A console that has been away is said in amber with the date of its last news: what it played up to then is counted. Days a console never sent are said missing, not counted as no play.
+- Ⓐ on a console shows that console alone; again, all of them. Ⓐ on a game played on several consoles says how long on each.
+- On a day read from the broker, games are not told apart by person: the totals are complete, and the screen says so.
+
+How much of the other consoles' history is kept is chosen under [Linked consoles](#linked-consoles).
+
 ### Export
 
 - **Export to the SD card** (*Export*) as CSV, JSON, XLSX (Excel) or PDF, one column per day, then the last 7 days, the last 30 days and all time.
@@ -554,6 +566,7 @@ It needs the Boréale agent and the link to the broker on each console (an MQTT 
 
 - **Consoles on the network**: the other consoles of the same broker that run PlayGuard, each with what it is to this one. Ⓐ on a console *Not linked* asks for a link; on the other console the line then reads *Asks for a link*, and Ⓐ offers *Accept* (that console joins the first one's group and takes its settings) or *Refuse*. A link holds once both consoles have confirmed it, each behind its own parental PIN: a console can never put itself in a group. A request can be taken back, and Ⓐ on a linked console unlinks it: both go back to their own limits. With three consoles each pair is linked: accepting a request also asks the other consoles of that group, where it is accepted in turn. A group has eight consoles at most.
 - **Who plays**: says which account of one console is the same person as which account of another. PlayGuard proposes the accounts with the same name, and nothing is matched until you confirm. For names that differ, Ⓐ on an account offers *Same person as…* or *Keep on its own*, and Ⓐ on a matched person separates them. An account no one matched keeps its own name. The accounts of another console appear once that console has sent its play time. All linked consoles keep the same table (`people.json`); it is erased when the consoles are unlinked.
+- **Play time of the other consoles**, a line per linked console, says how much of its history this console keeps and where it stands (asked, *12 of 90 days*, days held and size). Ⓐ picks: *Recent days* (the default: what comes through the broker, and what was missed while this console was away), *Nothing*, the last 14, 30 or 90 days, the last year, or *Everything*. Older days are asked of the other console and come one a message, while both are connected; choosing less erases what is no longer wanted here, after a confirmation. The choice is behind the PIN and listed in History. It is kept in `nand/<system>/group_history.json`, the days in `nand/<system>/sync/peers/`; unlinking removes both.
 - **The group's settings** are those of *Play timer*: daily limits, bedtime, the weekly limit and its first day, and the eye-care pauses. Change them on any linked console, or from Home Assistant: the change applies to all of them, and each time screen says so. There is no second set of times to fill in. A console that joins takes the settings of the group it accepts.
 - **Extra time** given on a linked console, today, is given to the group and counted once. *No more play today* stays on the console where it is chosen; extra time planned for another day is part of the week, so it applies to all.
 - **Offline buffer** (15 min unless you change it): what a console that lost the others (no network, the broker down) may still play of the shared time. The others set the same time aside for it meanwhile, so the group never plays more than the shared time. A console asleep or switched off therefore costs the others its buffer until it is back; at 0 nothing is set aside, and a console on its own plays no more.

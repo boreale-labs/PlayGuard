@@ -474,6 +474,28 @@
             "loading": "Reading the console's play log… {} %",
             "none": "No session of this game in the console's play log.",
             "note": "From the console's play log, which starts on {}. The console drops its oldest entries with time, so the sessions can add up to less than the all-time figure. A break under 5 minutes stays in the session."
+        },
+        "group": {
+            "here": "This console",
+            "all": "All linked consoles",
+            "pick": "Whose play time",
+            "reading": "Reading the group's play time…",
+            "this_console": "This console",
+            "homebrews": "Homebrews",
+            "unknown_game": "Unknown game",
+            "by_console": "By console",
+            "by_person": "Who played",
+            "today_is": "Today {}",
+            "week_is": "7 days {}",
+            "last_news": "last news {}",
+            "never": "Nothing received from {} yet.",
+            "no_news": "No news from {} since {}: what it played up to then is counted.",
+            "since": "{}: history from {} only.",
+            "holes": "{}: some days are missing, not counted as no play.",
+            "none": "Nothing played over this period.",
+            "more": "and {} more games",
+            "imports": "Time imported from a file is not counted here.",
+            "partial": "Games are not told per person for some days: the totals are complete."
         }
     },
     "library": {
@@ -2595,6 +2617,29 @@
         "not_told": "The consoles are linked and keep the same play-time settings. The agent has not worked out today's time yet.",
         "extra_today": "Includes {} of extra time for the group.",
         "settings_waiting": "Settings changed on {}: this console takes them when you leave PlayGuard.",
-        "this_console_only": "On this console only: the other linked consoles keep their time."
+        "this_console_only": "On this console only: the other linked consoles keep their time.",
+        "history": {
+            "section": "Play time of the other consoles",
+            "note": "Activity shows the whole group. Each console sends what it played while both are connected, one day at a time. This console keeps a copy on its SD card, removed when unlinked.",
+            "recent": "Recent days",
+            "none": "Nothing",
+            "days14": "Last 14 days",
+            "days30": "Last 30 days",
+            "days90": "Last 90 days",
+            "year": "Last year",
+            "all": "Everything",
+            "from": "From {}",
+            "asking": "asking",
+            "receiving": "{} of {} days",
+            "refused": "it does not publish its play time",
+            "held_one": "1 day",
+            "held": "{} days",
+            "size": "{} KB",
+            "pick": "History of {}",
+            "erase_all": "Everything this console keeps of {}'s play time will be erased. Its own history does not change.",
+            "erase_older": "The days this console keeps of {}'s play time before the chosen date will be erased. Its own history does not change.",
+            "erase_yes": "Erase",
+            "done": "History of {}: {}"
+        }
     }
 }

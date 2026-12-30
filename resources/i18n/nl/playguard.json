@@ -474,6 +474,28 @@
             "loading": "Speellogboek van de console lezen… {} %",
             "none": "Geen sessie van deze game in het logboek van de console.",
             "note": "Uit het speellogboek van de console, dat hier begint: {}. De console wist na verloop van tijd de oudste regels, dus de sessies kunnen samen minder zijn dan de totale tijd. Een pauze van minder dan 5 minuten hoort bij de sessie."
+        },
+        "group": {
+            "here": "Deze console",
+            "all": "Alle gekoppelde consoles",
+            "pick": "Wiens speeltijd",
+            "reading": "Speeltijd van de groep lezen…",
+            "this_console": "Deze console",
+            "homebrews": "Homebrews",
+            "unknown_game": "Onbekend spel",
+            "by_console": "Per console",
+            "by_person": "Wie speelde",
+            "today_is": "Vandaag {}",
+            "week_is": "7 dagen {}",
+            "last_news": "laatste nieuws {}",
+            "never": "Nog niets ontvangen van {}.",
+            "no_news": "Geen nieuws van {} sinds {}: wat er tot dan is gespeeld, telt mee.",
+            "since": "{}: geschiedenis pas vanaf {}.",
+            "holes": "{}: er ontbreken dagen, die tellen niet als niet gespeeld.",
+            "none": "Niets gespeeld in deze periode.",
+            "more": "en nog {} spellen",
+            "imports": "Tijd die uit een bestand is geïmporteerd telt hier niet mee.",
+            "partial": "Op sommige dagen zijn de spellen niet per persoon bekend: de totalen zijn volledig."
         }
     },
     "library": {
@@ -2595,6 +2617,29 @@
         "not_told": "De consoles zijn gekoppeld en hebben dezelfde speeltijdinstellingen. De agent heeft de tijd van vandaag nog niet berekend.",
         "extra_today": "Inclusief {} extra tijd voor de groep.",
         "settings_waiting": "Instellingen gewijzigd op {}: deze console neemt ze over als je PlayGuard verlaat.",
-        "this_console_only": "Alleen op deze console: de andere gekoppelde consoles houden hun tijd."
+        "this_console_only": "Alleen op deze console: de andere gekoppelde consoles houden hun tijd.",
+        "history": {
+            "section": "Speeltijd van de andere consoles",
+            "note": "Activiteit toont de hele groep. Elke console stuurt per dag wat erop is gespeeld, zolang beide verbonden zijn. Deze console bewaart een kopie op de SD-kaart, die bij het ontkoppelen wordt verwijderd.",
+            "recent": "Recente dagen",
+            "none": "Niets",
+            "days14": "Laatste 14 dagen",
+            "days30": "Laatste 30 dagen",
+            "days90": "Laatste 90 dagen",
+            "year": "Laatste jaar",
+            "all": "Alles",
+            "from": "Vanaf {}",
+            "asking": "aangevraagd",
+            "receiving": "{} van {} dagen",
+            "refused": "deze publiceert zijn speeltijd niet",
+            "held_one": "1 dag",
+            "held": "{} dagen",
+            "size": "{} KB",
+            "pick": "Geschiedenis van {}",
+            "erase_all": "Alles wat deze console van de speeltijd van {} bewaart, wordt gewist. Zijn eigen geschiedenis verandert niet.",
+            "erase_older": "De dagen van de speeltijd van {} van vóór de gekozen datum worden van deze console gewist. Zijn eigen geschiedenis verandert niet.",
+            "erase_yes": "Wissen",
+            "done": "Geschiedenis van {}: {}"
+        }
     }
 }

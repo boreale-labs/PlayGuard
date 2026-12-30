@@ -257,7 +257,7 @@
  "week_text": "Duas horas nos dias de aula, três no fim de semana, e uma hora de dormir. Um pequeno módulo opcional acrescenta, se você quiser, um limite para a semana inteira.",
  "week_alt": "A tela das regras: um arco para cada dia da semana com seu limite e o tempo jogado, e depois a hora de dormir e as outras regras",
  "activity_title": "Você sabe o que eles jogam",
- "activity_text": "O tempo em cada jogo, por usuário, esta semana ao lado da anterior.",
+ "activity_text": "O tempo em cada jogo, por usuário, esta semana ao lado da anterior. Com consoles vinculados, o grupo todo, cada console ou uma pessoa.",
  "activity_alt": "A tela Semana: o tempo de jogo dos últimos sete dias em barras sobre a água e os jogos do dia escolhido",
  "ha_title": "Diga sim sem se levantar",
  "ha_text": "Com o Home Assistant, veja no celular o tempo restante, dê quinze minutos ou pare o jogo. A conexão fica desligada até você ativar e não sai da sua rede.",

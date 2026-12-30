@@ -86,6 +86,10 @@ void LinkedConsolesActivity::onContentAvailable()
     cadran::List(screen, consoles_box.getView()).apply(consoles->icons());
     accounts = std::make_unique<settings_rows::Rows>(people_box.getView(), this->people_lines());
     cadran::List(screen, people_box.getView()).apply(accounts->icons());
+    past = std::make_unique<settings_rows::Rows>(past_box.getView(), this->history_lines());
+    cadran::List(screen, past_box.getView()).apply(past->icons());
+    cadran::List::section(past_header.getView());
+    past_note->setSingleLine(false);
     settings = std::make_unique<settings_rows::Rows>(settings_box.getView(), this->settings_lines_());
     cadran::List(screen, settings_box.getView()).apply(settings->icons());
     cadran::List::section(consoles_header.getView());
@@ -120,6 +124,13 @@ void LinkedConsolesActivity::read()
 {
     this->st = linked_flow::status();
     this->people = linked_flow::people(this->st);
+    this->linked.clear();
+    this->histories.clear();
+    for (const Console& c : this->st.consoles)
+        if (c.status == Status::Linked && this->linked.size() < PAST_SLOTS) {
+            this->linked.push_back(c);
+            this->histories.push_back(linked_flow::history(c.id));
+        }
 }
 
 Lines LinkedConsolesActivity::needs_lines()
@@ -228,6 +239,70 @@ Lines LinkedConsolesActivity::people_lines()
         lines.push_back(std::move(line));
     }
     return lines;
+}
+
+std::string LinkedConsolesActivity::history_words(size_t slot) const
+{
+    if (slot >= this->histories.size()) return std::string();
+    const linked_flow::History& h = this->histories[slot];
+    const group_activity::Progress& p = h.progress;
+    using State = group_activity::Progress::State;
+    std::vector<std::string> parts = { linked_flow::back_words(h.choice) };
+    if (h.choice.back != group_activity::Back::None) {
+        if (p.state == State::Asking) parts.push_back("playguard/linked/history/asking"_i18n);
+        else if (p.state == State::Receiving && p.of > 0) parts.push_back(aurore::getStr("playguard/linked/history/receiving", p.got, p.of));
+        else if (p.state == State::Refused) parts.push_back("playguard/linked/history/refused"_i18n);
+        else if (p.days == 1) parts.push_back("playguard/linked/history/held_one"_i18n);
+        else if (p.days > 1) parts.push_back(aurore::getStr("playguard/linked/history/held", p.days));
+        if (p.bytes >= 1024) parts.push_back(aurore::getStr("playguard/linked/history/size", (p.bytes + 512) / 1024));
+    }
+    return settings_lines::summary(parts);
+}
+
+Lines LinkedConsolesActivity::history_lines()
+{
+    Lines lines;
+    for (size_t i = 0; i < PAST_SLOTS; i++) {
+        Line line = settings_lines::value(std::format("lk_h{}", i), "activity", " ", [this, i]() { return this->history_words(i); },
+                                          [this, i](std::function<void()>) { this->press_history(i); });
+        line.named = [this, i]() { return i < this->linked.size() ? linked_flow::name_of(this->linked[i]) : std::string(" "); };
+        line.applies = [this, i]() { return i < this->linked.size(); };
+        line.greyed = []() { return app::read_only(); };
+        lines.push_back(std::move(line));
+    }
+    return lines;
+}
+
+// How far back, then what it would erase, asked before.
+void LinkedConsolesActivity::press_history(size_t slot)
+{
+    using group_activity::Back;
+    if (slot >= this->linked.size() || ui::refuse_read_only()) return;
+    const Console              c = this->linked[slot];
+    const linked_flow::History h = this->histories[slot];
+    const std::string          name = linked_flow::name_of(c);
+    klog::debug("linked", "tap: history of the console in slot {} ({} day(s) held)", slot, h.progress.days);
+    const std::vector<Back> backs = { Back::Recent, Back::Days14, Back::Days30, Back::Days90, Back::Year, Back::All, Back::None };
+    const std::vector<std::string> labels = {
+        "playguard/linked/history/recent"_i18n, "playguard/linked/history/days14"_i18n, "playguard/linked/history/days30"_i18n,
+        "playguard/linked/history/days90"_i18n, "playguard/linked/history/year"_i18n, "playguard/linked/history/all"_i18n,
+        "playguard/linked/history/none"_i18n,
+    };
+    int selected = 0;
+    for (size_t i = 0; i < backs.size(); i++)
+        if (backs[i] == h.choice.back) selected = (int)i;
+    const auto after = ui::guarded(this->alive, [this]() { this->refresh(); });
+    ui::pick(aurore::getStr("playguard/linked/history/pick", name), labels, selected,
+             ui::guarded(this->alive, [c, h, name, backs, selected, after](int index) {
+                 if (index < 0 || index >= (int)backs.size() || index == selected) return;
+                 const Back back = backs[index];
+                 if (!group_activity::erases(back, h.progress.first, h.today)) return linked_flow::set_history(c, back, after);
+                 klog::debug("linked", "history: the choice erases days kept");
+                 ui::confirm_danger(aurore::getStr(back == Back::None ? "playguard/linked/history/erase_all"
+                                                                      : "playguard/linked/history/erase_older",
+                                                   name),
+                                    "playguard/linked/history/erase_yes"_i18n, [c, back, after]() { linked_flow::set_history(c, back, after); });
+             }));
 }
 
 // Every proposed match, said in full, then confirmed in one go.
@@ -420,7 +495,10 @@ void LinkedConsolesActivity::refresh()
     needs->refresh();
     consoles->refresh();
     accounts->refresh();
+    past->refresh();
     settings->refresh();
+    const bool some = !this->linked.empty();
+    ui::set_visible_all({ { past_header.getView(), some }, { past_box.getView(), some }, { past_note.getView(), some } });
 
     const linked_flow::People& who = this->people;
     ui::set_visible(people_header.getView(), who.shown);

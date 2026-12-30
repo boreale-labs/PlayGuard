@@ -262,6 +262,8 @@ Daaronder openen twee regels elk een eigen scherm: *Samenvatting* en *Speeltijde
 - Opent meteen met de laatst gelezen cijfers (bewaard op de SD-kaart tussen twee starts), op de achtergrond vernieuwd als ze ouder zijn dan een minuut; Ⓧ leest ze nu opnieuw, met een laadindicator.
 - De tijden zijn bij benadering als de klok van de console is gewijzigd.
 
+**Gekoppelde consoles:** met gekoppelde consoles toont *Activiteit* ook de hele groep, één console of één persoon, met bij elke tijd de console waar die vandaan komt en zonder iets dubbel te tellen. Hoeveel geschiedenis van de andere consoles bewaard wordt, kies je onder *Verbindingen* (*Speeltijd van de andere consoles*).
+
 ## Speeltijdtimer — de week is de editor
 
 *[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=play_timer&utm_source=github&utm_medium=docs)*

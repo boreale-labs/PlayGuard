@@ -262,6 +262,8 @@ Sotto, due righe aprono ciascuna una propria schermata: *Riepilogo* e *Orari di 
 - Si apre subito sugli ultimi dati letti (conservati sulla scheda SD tra un avvio e l'altro), aggiornati in background quando hanno più di un minuto; Ⓧ li rilegge subito, con un indicatore di caricamento.
 - I tempi sono approssimativi se l'orologio della console è stato cambiato.
 
+**Console collegate:** con console collegate, *Attività* mostra anche tutto il gruppo, una console o una persona, indicando da quale console arriva ogni tempo e senza contare nulla due volte. Quanta cronologia delle altre console conservare si sceglie in *Connessioni* (*Tempo di gioco delle altre console*).
+
 ## Tempo di gioco — la settimana è l'editor
 
 *[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=play_timer&utm_source=github&utm_medium=docs)*
