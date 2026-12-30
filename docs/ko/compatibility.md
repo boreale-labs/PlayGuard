@@ -47,7 +47,7 @@ PlayGuard는 Atmosphère가 실행 중인지만 확인하고 버전은 확인하
 
 ### 더 새로운 펌웨어
 
-실제 본체에서 테스트한 가장 새로운 펌웨어보다 새 펌웨어라면 PlayGuard는 **읽기 전용**으로 열리고, 그 펌웨어를 지원하는 새 버전이 있는지 확인합니다. 있으면 업데이트를 제안합니다(PlayGuard 안에서, 또는 sphaira나 Homebrew App Store로). 없으면 직접 고릅니다. 읽기 전용, 개발자 도구와 함께 읽기 전용(펌웨어 조사용), 또는 본인 책임으로 모든 기능 사용입니다. 이 선택은 해당 펌웨어와 앱 버전에 대해 기억해 둘 수 있습니다. *본체 › 호환성*에서 이 화면을 다시 열 수 있습니다.
+실제 본체에서 테스트한 가장 새로운 펌웨어보다 새 펌웨어라면 PlayGuard는 **읽기 전용**으로 열리고, 그 펌웨어를 지원하는 새 버전이 있는지 확인합니다. 있으면 업데이트를 제안합니다(PlayGuard 안에서, 또는 sphaira나 Homebrew App Store로). 없으면 직접 고릅니다. 읽기 전용, 개발자 도구와 함께 읽기 전용(펌웨어 조사용), 또는 본인 책임으로 모든 기능 사용입니다. 이 선택은 해당 펌웨어와 앱 버전에 대해 기억해 둘 수 있습니다. *본체 › 호환성*에서 이 화면을 다시 열 수 있습니다. 이 화면은 이 펌웨어와 본체 모델에 대한 다른 플레이어의 보고 수도 보여 줍니다(자녀 보호 설정을 변경했거나 변경하지 않고 작동한 수, 문제가 있었던 수). 참고용일 뿐이며 아무것도 잠금 해제하지 않습니다. 화면이 열릴 때 GitHub의 파일에서 읽으며, 오프라인이면 화면에 그렇게 표시되고 나머지는 똑같이 작동합니다.
 
 ### emuMMC와 sysMMC
 
@@ -55,7 +55,7 @@ PlayGuard는 Atmosphère가 실행 중인지만 확인하고 버전은 확인하
 
 ### 본체가 BAN될 수 있나요?
 
-PlayGuard는 닌텐도에 절대 접속하지 않습니다. 온라인에서는 공개 시간 서버, GitHub(업데이트, 그리고 사용자가 보내는 보고서), switchbrew(최신 펌웨어와 그 릴리스 노트), Homebrew App Store의 CDN인 `switch.cdn.fortheusers.org`(그곳에 올라온 PlayGuard 버전)에만 접속합니다. 본체가 BAN되는 원인은 커스텀 펌웨어나 emuMMC가 온라인으로 닌텐도에 접속하는 것입니다([switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), 영어). 자녀 보호 기능이나 시계 변경 때문에 BAN되었다는 기록은 없습니다. 다만 보장할 수는 없습니다.
+PlayGuard는 닌텐도에 절대 접속하지 않습니다. 온라인에서는 공개 시간 서버, GitHub(새 펌웨어에 대한 다른 플레이어의 보고, 업데이트, 그리고 사용자가 보내는 보고서), switchbrew(최신 펌웨어와 그 릴리스 노트), Homebrew App Store의 CDN인 `switch.cdn.fortheusers.org`(그곳에 올라온 PlayGuard 버전)에만 접속합니다. 본체가 BAN되는 원인은 커스텀 펌웨어나 emuMMC가 온라인으로 닌텐도에 접속하는 것입니다([switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), 영어). 자녀 보호 기능이나 시계 변경 때문에 BAN되었다는 기록은 없습니다. 다만 보장할 수는 없습니다.
 
 ### 인터넷이 없는 본체
 

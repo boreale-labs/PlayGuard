@@ -474,6 +474,16 @@ if SCENARIO and not GAMES:
 if GATE:
     env.setdefault("PLAYGUARD_SIM_FW", "24.0.0")
     env.setdefault("PLAYGUARD_SIM_LATEST", "1.1.0:24.0.0")
+    # Other players' reports for it (made-up accounts), shown above the choices.
+    reports = os.path.join(run_dir, "sim_reports")
+    os.makedirs(reports, exist_ok=True)
+    with open(os.path.join(reports, "console-reports.json"), "w") as f:
+        json.dump({"schema": 1, "open": True,
+                   "reports": [{"author": f"player{i}", "console": "switch", "firmware": "24.0.0", "result": result,
+                                **({"tried": "changed"} if changed else {})}
+                               for i, (result, changed) in enumerate(
+                                   [("works", True)] * 3 + [("works", False)] * 2 + [("partly", True)])]}, f)
+    env.setdefault("PLAYGUARD_SIM_REPORTS", reports)
     # Started through hbloader, with sphaira on the SD card: the update can be
     # handed over to it.
     env.setdefault("PLAYGUARD_SIM_HBLOADER", "1")

@@ -7,6 +7,7 @@
 #include "ui/play_ui.hpp"
 #include "util/update.hpp"
 #include "util/klog.hpp"
+#include "core/sys_platform.h"
 
 using namespace aurore::literals;
 
@@ -14,10 +15,21 @@ void FirmwareGateActivity::onContentAvailable()
 {
     klog::debug("firmware_gate", "FirmwareGateActivity: opened");
     const std::string fw = fw_gate::firmware();
-    for (aurore::Label* l : { headline.getView(), body.getView(), status.getView(), note.getView() })
+    for (aurore::Label* l : { headline.getView(), body.getView(), status.getView(), reports.getView(), note.getView() })
         l->setSingleLine(false);
     headline->setText(aurore::getStr("playguard/fw_gate/headline", fw));
     body->setText(aurore::getStr("playguard/fw_gate/body", app::version(), fw_gate::tested_max()));
+
+    // What others say of this firmware on this model, asked beside the update
+    // check: neither waits for the other, and the choices are there at once.
+    const std::string console = sys_platform_get_is_switch2() ? "switch2" : "switch";
+    auto shown = ui::guarded(this->alive, [this, fw](const console_reports::Answer& answer) {
+        if (!this->chosen) this->show_reports(answer, fw);
+    });
+    ui::in_background("console reports", [console, fw, shown]() {
+        const console_reports::Answer answer = console_reports::fetch(console, fw);
+        aurore::sync([shown, answer]() { shown(answer); });
+    });
 
     // Shown once the check finds a newer release.
     update->setText(update_flow::update_label());
@@ -68,6 +80,22 @@ void FirmwareGateActivity::onContentAvailable()
         if (r.verdict == update::Verdict::UpdateSupports && ui::has_focus(this))
             aurore::Application::giveFocus(this->update.getView());
     }));
+}
+
+void FirmwareGateActivity::show_reports(const console_reports::Answer& answer, const std::string& firmware)
+{
+    using console_reports::Status;
+    const console_reports::Tally& t = answer.tally;
+    switch (answer.status) {
+        case Status::Found:
+            this->reports->setText(
+                aurore::getStr("playguard/fw_gate/reports_found", firmware, t.changed, t.works, t.partly, t.fails));
+            break;
+        case Status::None: this->reports->setText(aurore::getStr("playguard/fw_gate/reports_none", firmware)); break;
+        case Status::Unreadable: this->reports->setText("playguard/fw_gate/reports_unreadable"_i18n); break;
+        case Status::Offline: this->reports->setText("playguard/fw_gate/reports_offline"_i18n); break;
+    }
+    klog::debug("firmware_gate", "reports line shown: status {}, {} report(s)", (int)answer.status, t.total());
 }
 
 void FirmwareGateActivity::choose(fw_gate::Choice choice)

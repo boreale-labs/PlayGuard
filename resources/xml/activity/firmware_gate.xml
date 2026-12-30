@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- Firmware newer than the checked range: the app is read-only until a choice
-     is made. The update cell appears once a newer release is found. B
+     is made. Other players' reports for this firmware are counted above the
+     choices; they only inform. The update cell appears once a newer release is found. B
      continues read-only. Filled by source/activity/firmware_gate_activity.cpp. -->
 
 <aurore:AppletFrame
@@ -29,6 +30,7 @@
             <aurore:Label id="fg_headline" text="" fontSize="26" marginBottom="12"/>
             <aurore:Label id="fg_body" text="" marginBottom="16"/>
             <aurore:Label id="fg_status" text="@i18n/playguard/fw_gate/status_checking" fontSize="20" marginBottom="16" textColor="@theme/cadran/text3"/>
+            <aurore:Label id="fg_reports" text="@i18n/playguard/fw_gate/reports_checking" fontSize="20" marginBottom="16" textColor="@theme/cadran/text3"/>
             <aurore:DetailCell id="fg_update"/>
             <aurore:Header title="@i18n/playguard/fw_gate/section_continue" marginTop="16" marginBottom="8"/>
             <aurore:DetailCell id="fg_read_only" title="@i18n/playguard/fw_gate/read_only"/>

@@ -47,7 +47,7 @@ PlayGuard 只檢查 Atmosphère 是否在執行，不檢查它的版本：重要
 
 ### 韌體比較新
 
-如果韌體比在主機上測試過的最新韌體還新，PlayGuard 會以**唯讀**方式開啟，並檢查是否有更新的版本支援它。如果有，它會建議更新（在 PlayGuard 內、透過 sphaira 或 Homebrew App Store）。如果沒有，由你選擇：唯讀、唯讀並開啟開發者工具（用於調查這個韌體），或使用所有功能、風險自負。這個選擇可以針對該韌體和該應用程式版本記住；*主機 › 相容性*可以再次叫出這個畫面。
+如果韌體比在主機上測試過的最新韌體還新，PlayGuard 會以**唯讀**方式開啟，並檢查是否有更新的版本支援它。如果有，它會建議更新（在 PlayGuard 內、透過 sphaira 或 Homebrew App Store）。如果沒有，由你選擇：唯讀、唯讀並開啟開發者工具（用於調查這個韌體），或使用所有功能、風險自負。這個選擇可以針對該韌體和該應用程式版本記住；*主機 › 相容性*可以再次叫出這個畫面。該畫面還會統計其他玩家對此韌體與主機型號的回報數量（改過或未改家長監護設定而可用的數量、遇到問題的數量）：僅供參考，不會因此解鎖任何功能。畫面開啟時從 GitHub 上的檔案讀取；離線時畫面會顯示提示，其他一切照常。
 
 ### emuMMC 和 sysMMC
 
@@ -55,7 +55,7 @@ PlayGuard 只檢查 Atmosphère 是否在執行，不檢查它的版本：重要
 
 ### 主機會被封鎖嗎？
 
-PlayGuard 從不連線任天堂：連網時，它只會存取公用時間伺服器、GitHub（更新，以及你傳送的報告）、switchbrew（最新韌體及其版本說明）和 Homebrew App Store 的 CDN `switch.cdn.fortheusers.org`（其中提供的 PlayGuard 版本）。導致主機被封鎖的，是自訂韌體或 emuMMC 連線到任天堂（[switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html)，英文）。目前沒有因修改家長監護或時鐘而被封鎖的記錄；但這不是保證。
+PlayGuard 從不連線任天堂：連網時，它只會存取公用時間伺服器、GitHub（其他玩家對較新韌體的回報、更新，以及你傳送的報告）、switchbrew（最新韌體及其版本說明）和 Homebrew App Store 的 CDN `switch.cdn.fortheusers.org`（其中提供的 PlayGuard 版本）。導致主機被封鎖的，是自訂韌體或 emuMMC 連線到任天堂（[switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html)，英文）。目前沒有因修改家長監護或時鐘而被封鎖的記錄；但這不是保證。
 
 ### 沒有網際網路的主機
 

@@ -46,7 +46,7 @@ Not supported: there is no Atmosphère for it. An experimental build for a Switc
 
 ### Newer firmware
 
-Above the newest firmware tested on a console, PlayGuard opens **read-only** and checks whether a newer release supports it. If one does, it offers to update (in PlayGuard itself, through sphaira or the Homebrew App Store). Otherwise you choose: read-only, read-only with the developer tools (to investigate the firmware), or every feature at your own risk. The choice can be remembered for that firmware and app version; *Console › Compatibility* brings the screen back.
+Above the newest firmware tested on a console, PlayGuard opens **read-only** and checks whether a newer release supports it. If one does, it offers to update (in PlayGuard itself, through sphaira or the Homebrew App Store). Otherwise you choose: read-only, read-only with the developer tools (to investigate the firmware), or every feature at your own risk. The choice can be remembered for that firmware and app version; *Console › Compatibility* brings the screen back. On that screen it also counts other players' reports for this firmware and console model (how many say it works, with or without a parental control setting changed, how many had problems): they only inform, and nothing is unlocked by them. They are read from a file on GitHub as the screen opens; offline, the screen says so and everything else works the same.
 
 ### emuMMC and sysMMC
 
@@ -54,7 +54,7 @@ Each has its own parental controls, and PlayGuard only sees those of the system 
 
 ### Can it get the console banned?
 
-PlayGuard never contacts Nintendo: online, it only reaches public time servers, GitHub (updates, and the reports you send), switchbrew (the latest firmware and its release notes) and the Homebrew App Store's CDN, `switch.cdn.fortheusers.org` (the version of PlayGuard it lists). What gets consoles banned is custom firmware or an emuMMC going online to Nintendo ([switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html)). No ban tied to parental-control or clock changes is documented; that is not a guarantee.
+PlayGuard never contacts Nintendo: online, it only reaches public time servers, GitHub (other players' reports on a newer firmware, updates, and the reports you send), switchbrew (the latest firmware and its release notes) and the Homebrew App Store's CDN, `switch.cdn.fortheusers.org` (the version of PlayGuard it lists). What gets consoles banned is custom firmware or an emuMMC going online to Nintendo ([switchbrew FAQ](https://switchbrewdocs.readthedocs.io/en/latest/faq.html)). No ban tied to parental-control or clock changes is documented; that is not a guarantee.
 
 ### A console without Internet
 

@@ -47,7 +47,7 @@ Niet ondersteund: er is geen Atmosphère voor. Een experimentele versie voor een
 
 ### Nieuwere firmware
 
-Boven de nieuwste firmware die op een console is getest, opent PlayGuard **alleen-lezen** en controleert het of een nieuwere release hem ondersteunt. Zo ja, dan stelt het voor om bij te werken (in PlayGuard zelf, via sphaira of de Homebrew App Store). Anders kies je: alleen-lezen, alleen-lezen met de ontwikkelaarstools (om de firmware te onderzoeken), of alle functies op eigen risico. De keuze kan worden onthouden voor die firmware en die versie van de app; *Console › Compatibiliteit* brengt het scherm terug.
+Boven de nieuwste firmware die op een console is getest, opent PlayGuard **alleen-lezen** en controleert het of een nieuwere release hem ondersteunt. Zo ja, dan stelt het voor om bij te werken (in PlayGuard zelf, via sphaira of de Homebrew App Store). Anders kies je: alleen-lezen, alleen-lezen met de ontwikkelaarstools (om de firmware te onderzoeken), of alle functies op eigen risico. De keuze kan worden onthouden voor die firmware en die versie van de app; *Console › Compatibiliteit* brengt het scherm terug. Dat scherm telt ook de meldingen van andere spelers voor deze firmware en dit consolemodel (hoeveel zeggen dat het werkt, met of zonder gewijzigde instelling van het ouderlijk toezicht, hoeveel problemen hadden): ze informeren alleen en ontgrendelen niets. Ze worden bij het openen van het scherm uit een bestand op GitHub gelezen; zonder verbinding zegt het scherm dat en werkt al het andere hetzelfde.
 
 ### emuMMC en sysMMC
 
@@ -55,7 +55,7 @@ Elk heeft zijn eigen ouderlijk toezicht, en PlayGuard ziet alleen dat van het sy
 
 ### Kan de console hierdoor een ban krijgen?
 
-PlayGuard neemt nooit contact op met Nintendo: online bereikt het alleen openbare tijdservers, GitHub (updates, en de rapporten die je verstuurt), switchbrew (de nieuwste firmware en de release notes ervan) en het CDN van de Homebrew App Store, `switch.cdn.fortheusers.org` (de versie van PlayGuard die daar staat). Consoles krijgen een ban door custom firmware of een emuMMC die online gaat naar Nintendo ([FAQ van switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), in het Engels). Er is geen ban gedocumenteerd die samenhangt met wijzigingen aan ouderlijk toezicht of de klok; dat is geen garantie.
+PlayGuard neemt nooit contact op met Nintendo: online bereikt het alleen openbare tijdservers, GitHub (meldingen van andere spelers over nieuwere firmware, updates, en de rapporten die je verstuurt), switchbrew (de nieuwste firmware en de release notes ervan) en het CDN van de Homebrew App Store, `switch.cdn.fortheusers.org` (de versie van PlayGuard die daar staat). Consoles krijgen een ban door custom firmware of een emuMMC die online gaat naar Nintendo ([FAQ van switchbrew](https://switchbrewdocs.readthedocs.io/en/latest/faq.html), in het Engels). Er is geen ban gedocumenteerd die samenhangt met wijzigingen aan ouderlijk toezicht of de klok; dat is geen garantie.
 
 ### Een console zonder internet
 

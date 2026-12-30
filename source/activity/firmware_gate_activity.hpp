@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "action/fw_gate.hpp"
+#include "util/console_reports.hpp"
 
 class FirmwareGateActivity : public aurore::Activity
 {
@@ -22,10 +23,12 @@ class FirmwareGateActivity : public aurore::Activity
     bool chosen = false;
 
     void choose(fw_gate::Choice choice);
+    void show_reports(const console_reports::Answer& answer, const std::string& firmware);
 
     AURORE_BIND(aurore::Label,       headline,   "fg_headline");
     AURORE_BIND(aurore::Label,       body,       "fg_body");
     AURORE_BIND(aurore::Label,       status,     "fg_status");
+    AURORE_BIND(aurore::Label,       reports,    "fg_reports");
     AURORE_BIND(aurore::DetailCell,  update,     "fg_update");
     AURORE_BIND(aurore::DetailCell,  read_only,  "fg_read_only");
     AURORE_BIND(aurore::DetailCell,  probe,      "fg_probe");
