@@ -15,9 +15,12 @@
 #include <lantern/lantern.hpp>
 
 #include "action/lantern_server_flow.hpp"
+#include "action/message_links.hpp"
 #include "action/pin_lock.hpp"
 #include "action/play_data.hpp"
 #include "action/play_journal_flow.hpp"
+#include "action/server_backup_flow.hpp"
+#include "action/server_messages_flow.hpp"
 #include "action/sharing_flow.hpp"
 #include "app.hpp"
 #include "core/calendar.h"
@@ -116,6 +119,23 @@ void fill(lantern::Telemetry* document)
                 std::string_view(document->play->first_week), std::string_view(document->play->last_week), document->play->partial.size());
 }
 
+// The person agreed to or refused what `server` requires, from whichever screen
+// led there: what waited for it goes on.
+void answered(const Server& server)
+{
+    klog::info("sharing", "what a server requires was answered");
+    lantern_server_flow::forget_seen();
+    lantern_server_flow::look([]() { ui::refresh_shown_tab(); });
+    // Nothing known of its messages: forgotten, so that they are read now and not
+    // a minute after the look that found it closed.
+    if (!server_messages_flow::shown(server)) {
+        klog::debug("sharing", "its messages are read again");
+        server_messages_flow::forget(server);
+    }
+    message_links::look([]() { ui::refresh_shown_tab(); });
+    server_backup_flow::start();   // the one of the day, which waited for it
+}
+
 sharing_flow::App app_of()
 {
     sharing_flow::App app;
@@ -132,6 +152,7 @@ sharing_flow::App app_of()
         return s_ready.load();
     };
     app.fill = fill;
+    app.answered = answered;
     return app;
 }
 

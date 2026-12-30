@@ -13,6 +13,7 @@
 #include "action/agent_watch.hpp"
 #include "action/backup_flow.hpp"
 #include "action/clock_flow.hpp"
+#include "action/companion_flow.hpp"
 #include "action/component_flow.hpp"
 #include "action/console_actions.hpp"
 #include "action/game_rename.hpp"
@@ -323,6 +324,7 @@ void start()
         sweep();
         sys_update_flow::refresh_entries();
         maintenance_flow::say_again();
+        companion_flow::say_again();
     };
     notices::start(std::move(setup));
 }
