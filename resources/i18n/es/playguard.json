@@ -2257,26 +2257,8 @@
         "write_err": "No se pudieron guardar las pausas en la tarjeta SD."
     },
     "server": {
-        "title": "Servidor Lantern",
-        "off_title": "Aún sin conectar",
-        "connect": "Conectar un servidor",
         "backups": "Copias cifradas",
-        "not_connected": "Sin conectar",
         "signed_out": "Vuelve a iniciar sesión",
-        "connect_why": "Conecta PlayGuard a tu propio servidor Lantern. Lo que ese servidor puede hacer por PlayGuard aparece aquí. Las demás apps Boréale de esta consola también lo usan.",
-        "note_asking": "Preguntando al servidor qué puede hacer por PlayGuard…",
-        "note_nothing": "Este servidor no ofrece nada a PlayGuard por ahora.",
-        "note_silent": "El servidor no responde por ahora.",
-        "note_signed_out": "El servidor ya no acepta el acceso de esta consola. Vuelve a iniciar sesión para continuar.",
-        "find": "Buscar en esta red",
-        "type": "Escribir su dirección",
-        "other": "Usar otro servidor",
-        "sign_in_again": "Volver a iniciar sesión",
-        "forget": "Desconectar este servidor",
-        "forget_ask": "¿Desconectar {}?\n\nYa no se le envía nada. El acceso de esta consola se retira allí, y lo que compartía se borra; pueden quedar totales sin nombres. Las copias que ya tiene se quedan allí: para borrarlas, abre antes Copias cifradas.",
-        "save_failed": "No se ha podido guardar el servidor",
-        "held": "Espera tu aceptación",
-        "away": "PlayGuard ya no lo usa",
         "what": "historial de juego, límites y ajustes"
     },
     "help": {
@@ -2416,9 +2398,6 @@
         },
         "server_messages": {
             "what": "Quienes administran este servidor pueden escribirte aquí, y tú puedes responder."
-        },
-        "server_sharing": {
-            "what": "Tú eliges lo que esta consola le cuenta al servidor. Se pide el PIN antes de un sí, nunca para parar."
         },
         "restrictions": {
             "what": "Lo que el niño puede abrir y hacer sin el PIN: un nivel ya preparado según la edad, o Personalizado, cuyos ajustes eliges uno a uno. También están el sistema de clasificación y el modo VR.",

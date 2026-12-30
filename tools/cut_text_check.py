@@ -396,7 +396,7 @@ def run(out, lang, size, look=None):
         for screen in ("link", "published", "orders", "advanced"):
             if f"Home Assistant: screen '{screen}' opened" not in journal:
                 sys.exit(f"{lang} {size}: Home Assistant's screen '{screen}' was not opened (see {data}/logs)")
-        for logged_line in ("broker's settings opened", "Lantern server: screen opened"):
+        for logged_line in ("broker's settings opened", "servers list opened"):
             if logged_line not in journal:
                 sys.exit(f"{lang} {size}: no '{logged_line}' in the journal (see {data}/logs)")
         for screen in ("summary", "hours"):

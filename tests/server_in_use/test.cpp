@@ -44,6 +44,42 @@ void test_file()
     CHECK(paths::read_file(server_in_use::file(), text) && text == newer);
 }
 
+void test_takes_over()
+{
+    const std::vector<Server> all = { server("a", "A"), server("b", "B") };
+    CHECK(server_in_use::takes_over(all, "", "B"));      // none kept yet
+    CHECK(server_in_use::takes_over(all, "B", "B"));     // the one in use
+    CHECK(server_in_use::takes_over(all, "gone", "B"));  // the kept one is off the list
+    CHECK(!server_in_use::takes_over(all, "A", "B"));    // another is in use: it stays
+}
+
+// The servers screen is the kit's from now on: what the version before kept is
+// read as it is, a change from that screen keeps the rest, and the file of the
+// accesses (the linked accounts, by uid) is left alone.
+void test_kept_over_the_new_screen()
+{
+    const std::string kept = R"({"schema":2,"device":"Living room","servers":[)"
+                             R"({"id":"a","uid":"A","name":"Home","lan_url":"https://a.example.org","later":1},)"
+                             R"({"id":"b","uid":"B","name":"Office","wan_url":"https://b.example.org"}]})";
+    const std::string accesses = R"({"schema":1,"servers":{"A":{"token":"sealed-a"},"B":{"token":"sealed-b"}}})";
+    const std::string dir = lantern_kit::servers_file().substr(0, lantern_kit::servers_file().rfind('/'));
+    const std::string lantern = dir + "/lantern.json";
+    CHECK(paths::ensure_dir(dir));
+    CHECK(paths::atomic_write(lantern_kit::servers_file(), kept) && paths::atomic_write(lantern, accesses));
+
+    std::vector<Server> all = lantern_kit::load_servers();
+    CHECK(all.size() == 2 && all[0].uid == "A" && all[1].uid == "B");
+    CHECK(server_in_use::pick(all, "B", "")->name == "Office");
+    all[0].name = "Attic";
+    std::string why, text;
+    CHECK(lantern_kit::save_servers(all, &why));
+    all = lantern_kit::load_servers();
+    CHECK(all.size() == 2 && all[0].name == "Attic" && all[0].uid == "A" && all[1].uid == "B");
+    CHECK(paths::read_file(lantern_kit::servers_file(), text) && text.find("\"later\"") != std::string::npos);
+    CHECK(text.find("Living room") != std::string::npos);
+    CHECK(paths::read_file(lantern, text) && text == accesses);
+}
+
 void test_keep_own()
 {
     std::remove(server_in_use::file().c_str());
@@ -64,6 +100,8 @@ int main()
     test_pick();
     test_file();
     test_keep_own();
+    test_takes_over();
+    test_kept_over_the_new_screen();
     CHECK(tmp.remove());
     return CHECK_DONE("server_in_use: all passed");
 }

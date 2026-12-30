@@ -21,6 +21,7 @@
 #include "action/game_notice.hpp"
 #include "action/hbmenu_lock.hpp"
 #include "action/lantern_server_flow.hpp"
+#include "action/servers_flow.hpp"
 #include "action/maintenance_flow.hpp"
 #include "action/message_links.hpp"
 #include "action/nintendo_dns.hpp"
@@ -43,7 +44,6 @@
 #include "activity/cadran_child_activity.hpp"
 #include "activity/home_shore.hpp"
 #include "activity/home_tiles.hpp"
-#include "activity/lantern_server_activity.hpp"
 #include "activity/loading_activity.hpp"
 #include "activity/look_activity.hpp"
 #include "activity/moved_activity.hpp"
@@ -557,7 +557,7 @@ void MainActivity::start_steps()
     // the same every 5 s while it is shown.
     steps->push_back({ "Start-up: bell", []() { notice_sources::sweep(); } });
     // Before what asks the server for anything: a maintenance it is in is said once, calmly.
-    steps->push_back({ "Start-up: server maintenance", []() { lantern_server_flow::watch_maintenance([]() { aurore::Application::pushActivity(new LanternServerActivity()); }); } });
+    steps->push_back({ "Start-up: server maintenance", []() { lantern_server_flow::watch_maintenance([](const lantern_kit::Server& server) { servers_flow::open_server(server.id); }); } });
     // What the server asks of this console, in its turn as "What's new".
     steps->push_back({ "Start-up: server sharing", [this]() { server_sharing_flow::start(this); } });
     // Last, so that a message comes over no screen of the ones above.

@@ -2,7 +2,7 @@
 // the changes, a backup saved now (the last one's day at the end), one
 // restored, the full backup (a short screen: saved in one file, restored from
 // it) and how many are kept. The encrypted ones a Lantern server keeps are
-// with the server (activity/lantern_server_activity).
+// with the server (action/server_screen).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 

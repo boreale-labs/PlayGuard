@@ -2,7 +2,7 @@
 
 <!-- Connections › Home Assistant, Lantern server: what to say first (not
      connected yet, or what stands in the way), then the lines. Both filled by
-     source/activity/sync_activity.cpp and lantern_server_activity.cpp. -->
+     source/activity/sync_activity.cpp. -->
 
 <aurore:AppletFrame
     iconInterpolation="linear">

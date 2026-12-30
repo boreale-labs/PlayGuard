@@ -25,6 +25,11 @@ bool        save(const std::string& uid, std::string* why);
 // first one signed in to, else the first. Nothing when the list is empty.
 std::optional<lantern_kit::Server> pick(const std::vector<lantern_kit::Server>& servers, const std::string& kept, const std::string& agreed);
 
+// Whether a server just signed in to (`signed_uid`) is the one used from now
+// on: it is the one kept, or none is kept, or the kept one is on the list no
+// more. Another server in use stays in use.
+bool takes_over(const std::vector<lantern_kit::Server>& servers, const std::string& kept, const std::string& signed_uid);
+
 // Before the lists are shared: the server of this app's own list, when none is
 // kept yet, so that another app's servers do not take its place.
 void keep_own();

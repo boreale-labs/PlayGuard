@@ -1,6 +1,6 @@
 // ConnectionsTab — what PlayGuard talks to, a line each, its state at the end:
 // Home Assistant (activity/sync_activity, over MQTT), the Lantern server
-// (activity/lantern_server_activity), the components (boreale-kit's screen: the
+// (boreale-kit's screen, action/server_screen), the components (boreale-kit's screen: the
 // Boréale agent, the recovery module) and the other Boréale homebrews on the
 // console, each with its version; Ⓐ on one closes PlayGuard and starts it
 // (hbloader's next load), or says to open it from the homebrew menu when it
