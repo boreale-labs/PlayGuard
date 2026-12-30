@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 2ea4f7bb86f2 -->
+<!-- translated from docs/features.md, sha256 ba40458b1c78 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -292,6 +292,7 @@ Chaque ligne dit ce qui est réglé et ouvre son propre écran, court ; ce qui n
 
 - **Limites par jour ›** la semaine, modifiée comme ci-dessus, avec ses remplissages rapides : *Même limite tous les jours*, *Lundi au vendredi…*, *Week-end…* (liste rapide ou durée exacte, *Saisir une durée…*), et les **profils**. Rien n'est écrit avant *Enregistrer*. Quand *Bloquer tous les jeux* est activé, la ligne le dit et ouvre *Protection*, où il se désactive.
 - **Limite de la semaine ›** un budget pour toute la semaine ([plus bas](#limite-de-la-semaine)). C'est l'agent Boréale qui l'applique, comme les pauses pour les yeux : quand il n'est pas installé, la ligne dit *Installer l’agent* et ouvre *Connexions › Composants* ; une limite ou des pauses réglées avant sont gardées et disent *non appliqué* en orange.
+- **Limite commune ›** quand cette console est liée à d'autres ([Consoles liées](#consoles-liées)) : le temps de jeu qu'elles partagent aujourd'hui et ce qui a été joué sur une autre console. Elle ouvre *Connexions › Consoles liées*.
 - **Coucher ›** l'alarme, par jour de la semaine, et l'heure où le jeu est de nouveau permis ([plus bas](#alarme-du-coucher)).
 - **Quand le temps est écoulé** : suspendre le logiciel ou seulement avertir ; affiché dès qu'une limite ou un coucher est réglé. Ce que fait chaque choix est dans son aide. Choisir *Suspendre le logiciel* alors que les pauses pour les yeux sont activées prévient qu'elles ne marcheront plus.
 - **Pauses pour les yeux ›** ([plus bas](#pauses-pour-les-yeux)) : absentes quand le minuteur suspend le logiciel, sauf si elles sont activées (en orange : elles ne font alors rien).
@@ -534,7 +535,7 @@ Une ligne en fin d'écran ouvre *Tous les jeux* (chaque jeu joué, tous les comp
 
 *[L'essayer dans le simulateur ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-Ce qui relie cette console à autre chose, une ligne chacun avec son état au bout : *Home Assistant*, un *Serveur Lantern* à vous, les *Composants* que PlayGuard installe et les *Autres homebrews Boréale*, s'il y en a.
+Ce qui relie cette console à autre chose, une ligne chacun avec son état au bout : *Home Assistant*, les *Consoles liées* qui partagent un temps de jeu, un *Serveur Lantern* à vous, les *Composants* que PlayGuard installe et les *Autres homebrews Boréale*, s'il y en a.
 
 ### Home Assistant
 
@@ -545,6 +546,25 @@ Ce qui relie cette console à autre chose, une ligne chacun avec son état au bo
 - **Ordres reçus** : demander sur la console, les exécuter ou les refuser ; et s'ils peuvent changer le temps de jeu (activé par défaut).
 - **Synchroniser maintenant** : tout est republié.
 - **Avancé** : l'état en entier, le journal (un écran à part : filtre, export), l'identifiant de la console, la version de MQTT, le préfixe des topics, la découverte Home Assistant (grisée dès que l'intégration Home Assistant est là : c'est son option qui décide, A dit laquelle) et, quand elle est active, son préfixe.
+
+### Consoles liées
+
+*Consoles liées ›*, dans l'onglet *Connexions*, lie cette console aux autres sur lesquelles joue le même enfant (une Switch et une Switch 2, par exemple) pour qu'elles partagent **un seul temps de jeu par jour** : avec 2 h par jour, 40 minutes jouées sur la Switch en laissent 1 h 20 sur la Switch 2. La ligne dit ce qui attend (*1 demande en attente de réponse*, en ambre), ou combien de consoles sont liées et le temps qu'elles partagent.
+
+Il faut l'agent Boréale et le lien avec le broker sur chaque console (un broker MQTT suffit ; Home Assistant est facultatif) : l'écran propose *Installer l’agent* ou *Configurer le lien* tant qu'il en manque un. Ensuite :
+
+- **Consoles sur le réseau** : les autres consoles du même broker qui ont PlayGuard, chacune avec ce qu'elle est pour celle-ci. Ⓐ sur une console *Non liée* demande un lien ; sur l'autre console, la ligne dit alors *Demande un lien*, et Ⓐ propose *Accepter* (cette console rejoint le groupe de la première et prend son temps commun) ou *Refuser*. Un lien vaut quand les deux consoles l'ont confirmé, chacune derrière son code PIN : une console ne peut jamais se mettre seule dans un groupe. Une demande se retire, et Ⓐ sur une console liée la délie : les deux retrouvent leurs propres limites. À trois consoles, chaque paire se lie : accepter une demande demande aussi le lien aux autres consoles de ce groupe, où il s'accepte à son tour. Un groupe compte huit consoles au plus.
+- **Temps de jeu commun par jour** : de 1 h à 4 h, ou une durée exacte. *Désactivé* garde les consoles liées, chacune avec ses limites.
+- **Tampon hors ligne** (15 min si vous n'y touchez pas) : ce qu'une console qui a perdu les autres (plus de réseau, broker arrêté) peut encore jouer du temps commun. Les autres lui mettent le même temps de côté pendant ce temps, si bien que le groupe ne joue jamais plus que le temps commun. Une console en veille ou éteinte coûte donc son tampon aux autres jusqu'à son retour ; à 0, rien n'est mis de côté, et une console seule ne joue plus.
+- **Part gardée pour une console jamais en ligne** : pour une console qui ne peut pas être liée et garde sa propre limite fixe ; cette part est retirée du temps commun des autres.
+- **Réglages changés sur deux consoles à la fois** n'apparaît que si deux consoles ont changé les réglages du groupe au même moment : les plus stricts s'appliquent jusqu'à *Réenregistrer* sur l'une d'elles.
+
+Le haut de l'écran dit où en est la journée : *Limite commune : 2 h, dont 40 min jouées sur une autre console*, ce que cette console peut encore jouer, et en ambre une console liée absente ou cette console restée seule. *Temps de jeu* le dit en une ligne, **Limite commune ›**, qui ouvre cet écran. L'écran suit ce que jouent les autres consoles, à quelques secondes près.
+
+- L'agent de chaque console abaisse la limite du jour de cette console à ce que le groupe lui laisse, et ne la remonte jamais au-dessus de la limite réglée pour ce jour. Aucune console n'écrit la limite d'une autre, et le code PIN n'est jamais partagé. Les consoles se préviennent par le broker en une minute environ : jouer sur deux consoles à la fois peut dépasser le temps commun de quelques minutes. Tant que PlayGuard est ouvert sur une console, la limite de cette console est écrite quand on quitte PlayGuard.
+- Le temps supplémentaire donné sur une console reste propre à cette console. La limite de la semaine et les pauses pour les yeux restent celles de chaque console.
+- Une console dont le minuteur ne peut pas être lu ne peut pas être liée.
+- La liste est dans `nand/<system>/group.json`, lu par l'agent ([le protocole](../sync-protocol.md#files-on-the-sd-card)) ; l'Historique note chaque changement sous *Consoles liées*. Une sauvegarde complète n'emporte pas les liens : une console restaurée se lie de nouveau depuis cet écran.
 
 ### Sur votre propre serveur
 

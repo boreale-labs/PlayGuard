@@ -238,6 +238,13 @@ activity and the names, carry out the order the agent hands it
 (PLAYGUARD_SIM_AGENT_ORDER) and answer it, show "through the agent" in
 Connections › Home Assistant, and close its session at exit.
 
+The "linked" scenario runs with the simulated agent and two other consoles
+on its broker (PLAYGUARD_SIM_GROUP): from Connections › Linked consoles, the
+request of the Switch 2 is accepted (group.json joins its group, rules.json
+goes on with the console's week), the offline buffer changed, a link asked of
+the other Switch, Play timer shows the shared limit, and the Switch 2 is
+unlinked, each change in the history.
+
 The "agent-update" and "agent-rollback" scenarios start with an old agent
 on the simulated SD card (it speaks another protocol) and a new one carried
 by PlayGuard: from Connections › Components, accepted, the
@@ -258,7 +265,7 @@ history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
 Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|switch2|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_maintenance|game_covers|
-       sync|sync-311|agent|agent-update|agent-rollback|modules]   (needs DISPLAY, xdotool, ImageMagick)
+       sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
 (PLAYGUARD_SIM_STILL_FOCUS) and the header's version badge on one development
@@ -340,6 +347,7 @@ SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
 AGENT = SCENARIO == "agent"
+LINKED = SCENARIO == "linked"
 AGENT_UPDATE = SCENARIO in ("agent-update", "agent-rollback")
 AGENT_ROLLBACK = SCENARIO == "agent-rollback"
 os.makedirs(OUT, exist_ok=True)
@@ -389,7 +397,7 @@ def with_look(config, look="boreale"):
 games_cache = os.path.join(nand_dir, "cache", "games.bin")
 if os.path.exists(games_cache):
     os.remove(games_cache)   # Installed games: the first check is this run's
-if (GATE or ERRORS or DEVBUILD or UPDATE or SYNC or AGENT or AGENT_UPDATE or MODULES) and os.path.exists(config_file):
+if (GATE or ERRORS or DEVBUILD or UPDATE or SYNC or AGENT or LINKED or AGENT_UPDATE or MODULES) and os.path.exists(config_file):
     os.remove(config_file)   # no remembered choice, developer mode off
 if GATE:
     # The way to update not chosen yet (a new install updates in PlayGuard): Update asks how.
@@ -795,6 +803,24 @@ if AGENT:
     os.makedirs(os.path.dirname(agent_events), exist_ok=True)
     open(agent_events, "w").write("1791460800\tlimit_mon\t45\t1\tnone\t1\t7\tremote\t"
                                   "60,60,60,60,60,60,60\t60,45,60,60,60,60,60\t-1\n")
+if LINKED:
+    # The simulated agent holds the link and stands for the other consoles of
+    # the broker (source/sim/sim_group.cpp): a Switch 2 that asks for a link
+    # from its group (2 h a day, 40 min played there today), and a Switch that
+    # was only seen.
+    put_agent()
+    env.setdefault("PLAYGUARD_SIM_AGENT", "running")
+    env.setdefault("PLAYGUARD_SIM_MODULES", "agent:running")
+    env.setdefault("PLAYGUARD_SIM_GROUP", "7b21c9d4|Mia's Switch 2|switch2|asks|40;3e9a0f52|Living room Switch|oled|seen")
+    os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
+    write_link_conf(f"enabled=1\nhost=127.0.0.1\nport=1\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n")
+    open(sync_conf, "w").write("policy=auto\npoll_s=10\n")
+    group_json = os.path.join(nand_dir, "group.json")
+    group_rules = os.path.join(nand_dir, "rules.json")
+    for f in (os.path.join(nand_dir, "history.json"), group_json, group_rules,
+              os.path.join(nand_dir, "sync", "group_view.json"), os.path.join(nand_dir, "sync", "common.json")):
+        if os.path.exists(f):
+            os.remove(f)
 if AGENT_UPDATE:
     import hashlib
     # An old agent runs (another protocol); PlayGuard carries a new one, or one
@@ -843,7 +869,7 @@ if MODULES:
     history = os.path.join(nand_dir, "history.json")
     if os.path.exists(history):
         os.remove(history)
-if not GATE and not ERRORS and not DEVBUILD and not UPDATE and not SYNC and not AGENT and not AGENT_UPDATE and not MODULES:
+if not GATE and not ERRORS and not DEVBUILD and not UPDATE and not SYNC and not AGENT and not LINKED and not AGENT_UPDATE and not MODULES:
     env.setdefault("PLAYGUARD_SIM_PASTE", "https://gist.github.com/smoke/ab12")   # what GitHub answers
     github_sign_out()   # Send a report online offers to sign in first
 if ALARM or CADRANSTATES:
@@ -2821,6 +2847,91 @@ if AGENT:
             fail(f"the order's limits are not the week the parent set: {rules}")
         if not logged("sim agent: session closed"):
             fail("the session on the agent was not closed at exit")
+    finish(checked)
+if LINKED:
+    wait_log("the agent's session", "sim agent: Hello -> accepted")
+    key("Down", steps("dashboard", "connections"))
+    key("Right")               # Home Assistant, the first line of Connections
+    go_to("Linked consoles")
+    shot("01_connections")     # a request waits for an answer
+    key("Return")
+    time.sleep(1.5)
+    shot("02_request")         # the Switch 2 asks, the other Switch was only seen
+    key("Return")
+    time.sleep(1)
+    shot("03_answer")          # what accepting does, Accept and Refuse
+    key("Return")              # Accept
+
+    def group():
+        try:
+            return json.load(open(group_json))
+        except (OSError, ValueError):
+            return {}
+
+    def member(console):
+        return next((m.get("state") for m in group().get("members", []) if m.get("id") == console), None)
+
+    wait_until("the link accepted in group.json", lambda: member("7b21c9d4") == "linked")
+    if group().get("id") != "c0ffee01" or group().get("quota_min") != 120:
+        fail(f"this console did not join the group of the one that asked: {group()}")
+    try:
+        rules = json.load(open(group_rules))
+    except (OSError, ValueError) as e:
+        fail(f"no rules.json for the agent to lower the day's limit: {e}")
+    if not rules.get("active") or len(rules.get("nominal", [])) != 7:
+        fail(f"rules.json is not on with the console's week: {rules}")
+    wait_log("the agent told", "sim agent: reload")
+    time.sleep(4)              # the toast gone, the agent's files read again
+    shot("04_linked")          # 2 h shared, 40 min of it played on the Switch 2
+    go_to("Offline buffer")
+    key("Return")
+    time.sleep(1)
+    shot("05_buffer")          # 15 min, the default, ticked
+    key("Down")                # 30 min
+    key("Return")
+    wait_until("the offline buffer in group.json", lambda: group().get("offline_cap_min") == 30)
+    go_to("Living room Switch", "Up")
+    key("Return")
+    time.sleep(1)
+    shot("06_ask")             # it has to be accepted there too
+    key("Right")               # Ask for the link (Cancel has the focus)
+    key("Return")
+    wait_until("the request in group.json", lambda: member("3e9a0f52") == "asked")
+    time.sleep(2)
+    shot("07_asked")           # waiting for its answer
+    key("Escape")
+    key("Left")
+    key("Up", steps("play_timer", "connections"))
+    key("Right")
+    time.sleep(1)
+    shot("08_play_timer")      # Shared limit: 2 h, 40 min of it elsewhere
+    key("Left")
+    key("Down", steps("play_timer", "connections"))
+    key("Right")
+    go_to("Linked consoles")
+    key("Return")
+    time.sleep(1.5)
+    go_to("Mia's Switch 2")
+    key("Return")
+    time.sleep(1)
+    shot("09_unlink")
+    key("Right")               # Unlink (Cancel has the focus)
+    key("Return")
+    wait_until("the Switch 2 unlinked in group.json", lambda: member("7b21c9d4") in ("left", None))
+    time.sleep(4)
+    shot("10_unlinked")
+
+    def checked():
+        try:
+            entries = json.load(open(os.path.join(nand_dir, "history.json"))).get("entries", [])
+        except (OSError, ValueError) as e:
+            fail(f"no history written: {e}")
+        kinds = [e.get("kind") for e in entries]
+        if kinds.count("group") != 4:
+            fail(f"expected 4 group entries in the history (accepted, buffer, asked, unlinked), got {kinds}")
+        # A request still waits: the rules stay on for the day it is accepted.
+        if not json.load(open(group_rules)).get("active"):
+            fail("rules.json was turned off while a request still waits")
     finish(checked)
 if MODULES:
     open_component("Recovery module")

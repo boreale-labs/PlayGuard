@@ -541,6 +541,16 @@ O que liga esta consola a outra coisa, uma linha para cada com o seu estado no f
 - **Sincronizar agora**: tudo é publicado de novo.
 - **Avançado**: o estado completo, o registo (um ecrã próprio: filtrar, exportar), o ID da consola, a versão do MQTT, o prefixo dos tópicos, a deteção pelo Home Assistant (a cinzento quando a integração do Home Assistant está presente: é a opção dela que decide, Ⓐ diz qual) e, enquanto está ativa, o seu prefixo.
 
+### Consolas ligadas
+
+Ligue as consolas em que a mesma criança joga, por exemplo uma Switch e uma Switch 2, para partilharem um só tempo de jogo por dia. A ligação pede-se aqui e aceita-se na outra consola, cada uma com o seu PIN.
+
+- **Tempo de jogo comum por dia**: O tempo de jogo que as consolas ligadas partilham num dia: o que se joga numa é retirado às outras. Com 2 h por dia, 40 min jogados na Switch deixam 1 h 20 na Switch 2. O agente Boréale de cada consola baixa o limite do dia para o que o grupo lhe deixa, e nunca o sobe acima do limite definido para esse dia. As consolas avisam-se pelo broker, em cerca de um minuto: se se jogar em duas consolas ao mesmo tempo, o tempo comum pode ser ultrapassado em alguns minutos. O tempo extra dado numa consola só vale para essa consola.
+- **Margem offline**: O que uma consola ainda pode jogar do tempo comum quando perdeu as outras (sem rede, broker parado). Entretanto, as outras consolas guardam-lhe o mesmo tempo, para que o grupo nunca jogue mais do que o tempo comum. Uma consola em modo de descanso ou desligada custa, por isso, a sua margem às outras até voltar. Com 0, nada é guardado, e uma consola sozinha deixa de jogar.
+- **Parte guardada para uma consola nunca online**: Uma parte do tempo comum guardada para uma consola que nunca está online e, por isso, não pode ser ligada: mantém o seu próprio limite fixo, e essa parte é retirada do tempo comum das outras.
+- Uma ligação vale quando as duas consolas a confirmaram. Com três consolas, liga-se cada par: aceite os pedidos mostrados aqui.
+- Uma consola em modo de descanso, desligada ou sem rede custa a sua margem offline às outras até voltar. O tempo extra dado numa consola só vale para essa consola. O PIN nunca é partilhado.
+
 ### No seu próprio servidor
 
 - **No seu próprio servidor** (*Servidor Lantern*): com um servidor Lantern seu que guarde as cópias das aplicações (o Lantern ainda é um rascunho), o PlayGuard envia-lhe esta mesma cópia completa, encriptada primeiro na consola: o servidor não a consegue ler. *Ligar um servidor*, depois *Procurar nesta rede* ou *Introduzir o endereço* (apenas `https://`); depois o início de sessão é aprovado num telemóvel ou com um código de convite. *Cópias encriptadas* só aparece se o servidor as oferecer.

@@ -541,6 +541,16 @@ Lo que une esta consola con otra cosa, una línea para cada una con su estado al
 - **Sincronizar ahora**: se vuelve a publicar todo.
 - **Avanzado**: el estado completo, el registro (una pantalla propia: filtrar, exportar), el identificador de la consola, la versión de MQTT, el prefijo de los topics, el descubrimiento de Home Assistant (en gris cuando la integración de Home Assistant está presente: decide su propia opción, Ⓐ dice cuál) y, mientras está activado, su prefijo.
 
+### Consolas vinculadas
+
+Vincula las consolas en las que juega un mismo niño, una Switch y una Switch 2 por ejemplo, para que compartan un solo tiempo de juego al día. El vínculo se solicita aquí y se acepta en la otra consola, cada una con su PIN.
+
+- **Tiempo de juego común al día**: El tiempo de juego que las consolas vinculadas comparten en un día: lo que se juega en una se descuenta a las demás. Con 2 h al día, 40 min jugados en la Switch dejan 1 h 20 en la Switch 2. El agente Boréale de cada consola baja el límite del día a lo que el grupo le deja, y nunca lo sube por encima del límite fijado para ese día. Las consolas se avisan a través del broker, en un minuto aproximadamente: si se juega en dos consolas a la vez, el tiempo común puede superarse unos minutos. El tiempo extra dado en una consola es solo de esa consola.
+- **Margen sin conexión**: Lo que una consola puede jugar todavía del tiempo común cuando ha perdido a las demás (sin red, broker parado). Mientras tanto, las demás consolas le reservan ese mismo tiempo, para que el grupo nunca juegue más que el tiempo común. Una consola en reposo o apagada cuesta por tanto su margen a las demás hasta que vuelve. Con 0 no se reserva nada, y una consola sola no juega más.
+- **Parte guardada para una consola nunca en línea**: Una parte del tiempo común guardada para una consola que nunca está en línea y por eso no puede vincularse: conserva su propio límite fijo, y esa parte se descuenta del tiempo común de las demás.
+- Un vínculo vale cuando las dos consolas lo han confirmado. Con tres consolas, cada par se vincula: acepta las solicitudes que aparecen aquí.
+- Una consola en reposo, apagada o sin red cuesta su margen sin conexión a las demás hasta que vuelve. El tiempo extra dado en una consola es solo de esa consola. El PIN nunca se comparte.
+
 ### En tu propio servidor
 
 - **En tu propio servidor** (*Servidor Lantern*): con un servidor Lantern propio que guarda los respaldos de las aplicaciones (Lantern todavía es un borrador), PlayGuard le envía este mismo respaldo completo, cifrado antes en la consola: el servidor no puede leerlo. *Conectar un servidor* y después *Buscar en esta red* o *Escribir su dirección* (solo `https://`); después el inicio de sesión se aprueba desde un teléfono o con un código de invitación. *Respaldos cifrados* solo aparece si el servidor los ofrece.

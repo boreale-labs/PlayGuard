@@ -177,7 +177,7 @@ static void test_known()
         CHECK(history_logic::known_kind(k));
     // Written by a newer version, or nothing: unknown.
     CHECK(!history_logic::known_kind("") && !history_logic::known_kind("teleport") && !history_logic::known_kind("Limits"));
-    CHECK(history_logic::known_kinds().size() == 50);
+    CHECK(history_logic::known_kinds().size() == 51);
     CHECK(history_logic::known_kind("module"));   // an optional module installed or removed
     for (const std::string_view k : history_logic::known_kinds()) CHECK(history_logic::known_kind(k));
 

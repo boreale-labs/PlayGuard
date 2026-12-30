@@ -64,7 +64,7 @@ JSON_HPP := library/aurore/library/include/aurore/extern/nlohmann/json.hpp
 SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/mqtt_packet.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_apply.c \
              $(PG)/sync/sync_records.c $(PG)/sync/sync_entities.c $(PG)/sync/sync_discovery.c $(PG)/sync/sync_state.c \
              $(PG)/sync/sync_system.c $(PG)/sync/sync_games.c $(PG)/sync/sync_watch.c $(PG)/sync/sync_icons.c $(PG)/sync/sync_titles.c \
-             $(PG)/sync/sync_notices.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_notices.c \
+             $(PG)/sync/sync_notices.c $(PG)/sync/sync_group.c $(PG)/sync/sync_common.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_notices.c \
              $(PG)/core/console_info_pure.c
 
 .PHONY: all switch2 clean dist nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
@@ -309,20 +309,30 @@ sys_notes_SRC   := $(KIT)/util/date.cpp $(C)/util/safe_text.cpp $(C)/util/markdo
 sys_notes_FLAGS := $(TEST_CXXFLAGS) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 sys_notes_CSRC  := $(CALENDAR_C) $(PG)/core/console_info_pure.c library/boreale-link/source/bl_latest.c library/boreale-link/source/bl_kv.c
 sys_notes_CFLAGS := $(CALENDAR_CFLAGS) -Ilibrary/boreale-link/source
-limits_flow_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp source/util/rules_file.cpp source/util/rules_store.cpp source/util/week_start.cpp \
+limits_flow_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp source/util/rules_file.cpp source/util/rules_store.cpp source/util/group_store.cpp source/util/week_start.cpp \
                      $(addprefix source/action/,pt_logic.cpp week_budget_logic.cpp week_budget_flow.cpp break_logic.cpp breaks_flow.cpp pt_flow_extra.cpp pt_flow_restore.cpp) tests/limits_flow/test.cpp
 limits_flow_FLAGS := -Itests/limits_flow/stub $(TEST_CXXFLAGS)
 limits_flow_CSRC  := $(CALENDAR_C) $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/stubs/sysinfo_stub.c \
-                     $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c
+                     $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c \
+                     $(PG)/sync/sync_group.c library/boreale-link/source/bl_json.c
 limits_flow_CFLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/pctl_session -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -I$(PG) -I$(PG)/sync -Ilibrary/boreale-link/source
 # Every action that changes a rule, with the PIN refused then entered; it reads source/ too.
-pin_rules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(addprefix source/util/,rules_file.cpp rules_store.cpp week_start.cpp profiles.cpp app_paths.cpp) \
+pin_rules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(addprefix source/util/,rules_file.cpp rules_store.cpp group_store.cpp week_start.cpp profiles.cpp app_paths.cpp) \
                    $(addprefix source/action/,pin_lock.cpp pin_lock_logic.cpp pt_flow.cpp pt_flow_alarm.cpp pt_flow_bedtime.cpp pt_flow_extra.cpp pt_flow_restore.cpp pt_flow_unlock.cpp \
                      pt_logic.cpp week_budget_logic.cpp week_budget_flow.cpp week_edit.cpp break_logic.cpp breaks_flow.cpp console_lock.cpp console_lock_logic.cpp \
                      profile_flow.cpp schedule_flow.cpp schedule_logic.cpp) tests/pin_rules/test.cpp
 pin_rules_FLAGS := -Itests/pin_rules/stub $(TEST_CXXFLAGS)
 pin_rules_CSRC  := $(KIT)/core/write_guard.c $(limits_flow_CSRC)
 pin_rules_CFLAGS := $(limits_flow_CFLAGS)
+# The consoles linked to this one: the agent's two documents read, the list shown, a link asked for, accepted, left.
+linked_logic_SRC   := source/action/linked_logic.cpp tests/linked_logic/test.cpp
+linked_logic_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
+linked_logic_CSRC  := $(PG)/sync/sync_group.c $(PG)/sync/sync_common.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_kv.c
+linked_logic_CFLAGS := $(limits_flow_CFLAGS)
+group_store_SRC   := $(KIT)/util/paths.cpp source/util/group_store.cpp tests/group_store/test.cpp
+group_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
+group_store_CSRC  := $(PG)/sync/sync_group.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c
+group_store_CFLAGS := $(limits_flow_CFLAGS)
 rules_store_SRC   := $(KIT)/util/paths.cpp source/util/rules_file.cpp source/util/rules_store.cpp tests/rules_store/test.cpp
 rules_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 rules_store_CSRC  := $(PG)/sync/sync_rules.c $(PG)/sync/sync_week.c $(PG)/sync/sync_breaks.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c

@@ -75,6 +75,7 @@ A console without Internet: when no server answers, PlayGuard offers to set the 
 | Block every game for now | *Protection › Block all games*. Turned off, the previous limits come back. |
 | Ask for a break after a stretch of play | *Play timer › Eye-care pauses* ([eye-care pauses](features.md#eye-care-pauses)). |
 | Cap the whole week | *Play timer › Weekly limit ›* ([details](features.md#weekly-limit)). |
+| Share one play time between a Switch and a Switch 2 | *Connections › Linked consoles ›* ([details](features.md#linked-consoles)). |
 | Set a bedtime, or one per day | *Play timer › Bedtime* (*By day* for weekdays, the weekend or one day). |
 | Protect a homebrew on the HOME menu | *Protection › Protected homebrew ›* ([details](features.md#forwarders)). |
 | Look at the journal | *Help and about › Logs and reports › Open the app's journal* (the level recorded is set below it). |

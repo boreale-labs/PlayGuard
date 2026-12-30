@@ -13,7 +13,9 @@
 #include "action/message_links.hpp"
 #include "action/switch2_agent.hpp"
 #include "action/sync_flow.hpp"
+#include "action/linked_flow.hpp"
 #include "activity/lantern_server_activity.hpp"
+#include "activity/linked_consoles_activity.hpp"
 #include "activity/settings_activity.hpp"
 #include "activity/sync_activity.hpp"
 #include "kit_text.hpp"
@@ -91,7 +93,18 @@ Lines ConnectionsTab::menu()
     // Its agent is a kaiHEN plugin instead (action/switch2_agent).
     Line plugin = settings_lines::opens("bh_agent2", "bolt", modules::get(modules::Id::Agent).title, {}, []() { switch2_agent::open(); });
     plugin.applies = []() { return app::switch2(); };
+    // The consoles of the same broker this one shares its play time with.
+    Line linked = settings_lines::opens("bh_linked", "users", "playguard/linked/title"_i18n, []() { return linked_flow::summary(linked_flow::recent()); }, []() {
+        klog::debug("tab", "connections: linked consoles opened");
+        aurore::Application::pushActivity(new LinkedConsolesActivity());
+    });
+    linked.todo = []() {
+        bool todo = false;
+        linked_flow::summary(linked_flow::recent(), &todo);
+        return todo;
+    };
     return { settings_lines::opens("bh_remote", "home", "playguard/sync/title"_i18n, {}, []() { aurore::Application::pushActivity(new SyncActivity()); }),
+             linked,
              settings_lines::opens("bh_server", "server", "playguard/server/title"_i18n, {}, []() { aurore::Application::pushActivity(new LanternServerActivity()); }),
              components,
              plugin,

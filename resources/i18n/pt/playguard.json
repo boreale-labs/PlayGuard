@@ -1569,7 +1569,8 @@
             "gate_pause_lifted": "Pausa de um forwarder levantada",
             "gate_limit": "Forwarder fechado (tempo de jogo de hoje esgotado)",
             "gate_limit_set": "Forwarder fechado depois do tempo de jogo de hoje",
-            "forwarder_options": "Opções de início de um forwarder alteradas"
+            "forwarder_options": "Opções de início de um forwarder alteradas",
+            "group": "Consolas ligadas"
         },
         "sources": {
             "uniform": "Mesmo limite todos os dias",
@@ -2429,6 +2430,16 @@
         "forwarder_badge": {
             "what": "O que é desenhado sobre o ícone de um homebrew protegido por PIN, no menu HOME.",
             "practice": "“Colina” põe o escudo numa colina no canto; “Moldura” traça uma moldura fina à volta do ícone. Os forwarders já feitos mantêm o deles até serem refeitos: o sino propõe isso."
+        },
+        "linked_quota": {
+            "what": "O tempo de jogo que as consolas ligadas partilham num dia: o que se joga numa é retirado às outras. Com 2 h por dia, 40 min jogados na Switch deixam 1 h 20 na Switch 2.",
+            "limits": "O agente Boréale de cada consola baixa o limite do dia para o que o grupo lhe deixa, e nunca o sobe acima do limite definido para esse dia. As consolas avisam-se pelo broker, em cerca de um minuto: se se jogar em duas consolas ao mesmo tempo, o tempo comum pode ser ultrapassado em alguns minutos. O tempo extra dado numa consola só vale para essa consola."
+        },
+        "linked_cap": {
+            "what": "O que uma consola ainda pode jogar do tempo comum quando perdeu as outras (sem rede, broker parado). Entretanto, as outras consolas guardam-lhe o mesmo tempo, para que o grupo nunca jogue mais do que o tempo comum. Uma consola em modo de descanso ou desligada custa, por isso, a sua margem às outras até voltar. Com 0, nada é guardado, e uma consola sozinha deixa de jogar."
+        },
+        "linked_reserved": {
+            "what": "Uma parte do tempo comum guardada para uma consola que nunca está online e, por isso, não pode ser ligada: mantém o seu próprio limite fixo, e essa parte é retirada do tempo comum das outras."
         }
     },
     "sections": {
@@ -2447,5 +2458,99 @@
     "console": {
         "versions": "Versões do sistema",
         "info": "Informações"
+    },
+    "linked": {
+        "title": "Consolas ligadas",
+        "timer_title": "Limite comum",
+        "name_unknown": "Consola ··{}",
+        "section_consoles": "Consolas na rede",
+        "section_time": "Tempo de jogo comum",
+        "summary": {
+            "request_one": "1 pedido por responder",
+            "request": "{} pedidos por responder",
+            "waiting": "À espera de resposta",
+            "linked_one": "1 consola ligada",
+            "linked": "{} consolas ligadas"
+        },
+        "per_day": "{} por dia",
+        "today": "Limite comum: {}, dos quais {} jogados noutra consola",
+        "today_none": "Limite comum: {}, hoje nada jogado noutra consola",
+        "today_unknown": "Limite comum: {}. O agente ainda não calculou a parte de hoje.",
+        "today_short": "{}, dos quais {} noutra",
+        "left_here": "Esta consola ainda pode jogar {} hoje.",
+        "not_applied": "As regras do temporizador estão desligadas nesta consola: o tempo comum é contado, mas nada obriga esta consola a cumpri-lo.",
+        "isolated": "Esta consola perdeu as outras: pode jogar no máximo {} até voltarem.",
+        "degraded": "Uma consola ligada está ausente: a sua margem offline fica guardada, por isso as outras têm um pouco menos.",
+        "no_quota": "As consolas estão ligadas, ainda sem tempo de jogo comum: cada uma mantém os seus limites.",
+        "about": "Ligue as consolas em que a mesma criança joga, por exemplo uma Switch e uma Switch 2, para partilharem um só tempo de jogo por dia. A ligação pede-se aqui e aceita-se na outra consola, cada uma com o seu PIN.",
+        "blocked_agent": "É o agente Boréale que liga as consolas e faz cumprir o tempo comum, e não está instalado.",
+        "blocked_link": "As consolas ligadas falam pelo broker MQTT, e a ligação está desligada.",
+        "needs_agent": "Instalar o agente",
+        "needs_link": "Configurar a ligação",
+        "empty": "Ainda não foi vista nenhuma outra consola no broker. Abra o PlayGuard na outra consola e ative a ligação ao mesmo broker.",
+        "empty_offline": "O broker está inacessível de momento: as outras consolas aparecem quando a ligação voltar.",
+        "empty_blocked": "As outras consolas do broker aparecerão aqui.",
+        "note": "Uma ligação vale quando as duas consolas a confirmaram. Com três consolas, liga-se cada par: aceite os pedidos mostrados aqui.",
+        "note_time": "Uma consola em modo de descanso, desligada ou sem rede custa a sua margem offline às outras até voltar. O tempo extra dado numa consola só vale para essa consola. O PIN nunca é partilhado.",
+        "state": {
+            "request": "Pede uma ligação",
+            "waiting": "À espera da resposta dela",
+            "left": "Desligada do grupo, ainda não o viu",
+            "same_group": "No grupo, por ligar aqui",
+            "seen": "Não ligada",
+            "away": "Ausente, {} guardados",
+            "played": "Ligada, {} jogados hoje",
+            "online": "Ligada, online",
+            "offline": "Ligada, offline",
+            "linked": "Ligada"
+        },
+        "quota": "Tempo de jogo comum por dia",
+        "cap": "Margem offline",
+        "reserved": "Parte guardada para uma consola nunca online",
+        "conflict": "Definições alteradas em duas consolas ao mesmo tempo",
+        "conflict_fix": "Guardar de novo",
+        "conflict_ask": "Duas consolas alteraram as definições do grupo ao mesmo tempo. Até lá, aplicam-se as mais restritivas. Guardar de novo as definições desta consola para todas as consolas?",
+        "ask": {
+            "body": "Pedir uma ligação a {}? Tem de ser aceite também nessa consola, em PlayGuard › Ligações › Consolas ligadas, com o PIN dela.",
+            "grouped": "Essa consola já faz parte de um grupo: terá de o deixar para aceitar.",
+            "yes": "Pedir a ligação"
+        },
+        "accept": {
+            "about": "Pede para se ligar a esta consola.",
+            "quota": "Esta consola junta-se ao grupo dela: {} de jogo por dia, em comum",
+            "no_quota": "Esta consola junta-se ao grupo dela (ainda sem tempo comum)",
+            "yes": "Aceitar",
+            "no": "Recusar"
+        },
+        "waiting": {
+            "body": "{} ainda não respondeu. O pedido aceita-se nessa consola, em PlayGuard › Ligações › Consolas ligadas.",
+            "take_back": "Retirar o pedido"
+        },
+        "unlink": {
+            "body": "Desligar {} do grupo? As duas consolas deixam de partilhar o tempo de jogo, e esta recupera os seus limites.",
+            "yes": "Desligar do grupo"
+        },
+        "left_info": "{} ainda não viu que foi desligada do grupo. A linha dela desaparece quando o vir.",
+        "done": {
+            "asked": "Ligação pedida a {}",
+            "accepted": "Ligada a {}",
+            "accepted_more": "Ligada a {}; a ligação também foi pedida às outras consolas do grupo",
+            "refused": "Pedido de {} recusado",
+            "taken_back": "Pedido a {} retirado",
+            "unlinked": "{} desligada do grupo",
+            "quota": "Tempo de jogo comum: {}",
+            "cap": "Margem offline: {}",
+            "reserved": "Parte guardada para uma consola nunca online: {}",
+            "saved_again": "Definições do grupo guardadas de novo"
+        },
+        "err": {
+            "save": "Não foi possível guardar as consolas ligadas",
+            "newer": "As consolas ligadas estão num ficheiro escrito por um PlayGuard mais recente: fica como está.",
+            "no_group": "Ligue primeiro uma consola.",
+            "full": "Esta ligação não é possível: um grupo tem no máximo oito consolas.",
+            "other_group": "Esta consola está ligada noutro grupo. Desligue-a primeiro desse grupo.",
+            "no_week": "Não é possível ler os limites do temporizador desta consola.",
+            "no_id": "Esta consola ainda não tem identificador no broker. Ative primeiro a ligação dela (Ligações › Home Assistant)."
+        }
     }
 }

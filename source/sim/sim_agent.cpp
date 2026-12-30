@@ -17,6 +17,8 @@
 #include "util/modules.hpp"
 #include "util/paths.hpp"
 
+#include "sim/sim_group.hpp"
+
 #include "agent_core.h"
 #include "bl_net.h"
 
@@ -136,6 +138,7 @@ bool open(AgentHelloReply* reply, Result* rc_out)
     s_open = rc == 0 && reply->accepted;
     aurore::Logger::info("sim agent: Hello -> {}", s_open ? "accepted" : "refused");
     if (s_open) hand_order();
+    if (s_open) sim_group::turn();   // the agent reads group.json at its start
     return rc == 0;
 }
 
@@ -218,7 +221,9 @@ Result sync_now()
 Result reload()
 {
     aurore::Logger::info("sim agent: reload");
-    return plain(AgentCmd_ReloadConfig);
+    const Result rc = plain(AgentCmd_ReloadConfig);
+    if (rc == 0) sim_group::turn();   // PlayGuard saved: group.json is read again
+    return rc;
 }
 
 Result status(AgentStatus* out)

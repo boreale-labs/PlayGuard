@@ -1569,7 +1569,8 @@
             "gate_pause_lifted": "Pause eines Forwarders aufgehoben",
             "gate_limit": "Forwarder gesperrt (heutige Spielzeit aufgebraucht)",
             "gate_limit_set": "Forwarder nach der heutigen Spielzeit gesperrt",
-            "forwarder_options": "Startoptionen eines Forwarders geändert"
+            "forwarder_options": "Startoptionen eines Forwarders geändert",
+            "group": "Verknüpfte Konsolen"
         },
         "sources": {
             "uniform": "Jeden Tag gleiches Limit",
@@ -2429,6 +2430,16 @@
         "forwarder_badge": {
             "what": "Was im HOME-Menü über das Symbol eines PIN-geschützten Homebrews gezeichnet wird.",
             "practice": "„Hügel“ setzt das Schild auf einen Hügel in der Ecke; „Rahmen“ zieht einen feinen Rahmen um das Symbol. Schon erstellte Forwarder behalten ihres, bis sie neu erstellt werden: Die Glocke bietet es an."
+        },
+        "linked_quota": {
+            "what": "Die Spielzeit, die sich die verknüpften Konsolen an einem Tag teilen: Was auf einer gespielt wird, wird den anderen abgezogen. Bei 2 h pro Tag bleiben nach 40 min auf der Switch noch 1 h 20 auf der Switch 2.",
+            "limits": "Der Boréale-Agent jeder Konsole senkt das Tageslimit auf das, was die Gruppe übrig lässt, und hebt es nie über das für diesen Tag eingestellte Limit. Die Konsolen informieren sich über den Broker, in etwa einer Minute: Werden zwei Konsolen gleichzeitig gespielt, kann die gemeinsame Zeit um ein paar Minuten überschritten werden. Zusatzzeit auf einer Konsole gilt nur für diese Konsole."
+        },
+        "linked_cap": {
+            "what": "Was eine Konsole von der gemeinsamen Zeit noch spielen darf, wenn sie die anderen verloren hat (kein Netzwerk, Broker aus). Solange legen die anderen Konsolen dieselbe Zeit für sie zurück, damit die Gruppe nie mehr als die gemeinsame Zeit spielt. Eine Konsole im Standby oder ausgeschaltet kostet die anderen also ihren Puffer, bis sie zurück ist. Bei 0 wird nichts zurückgelegt, und eine Konsole allein spielt nichts mehr."
+        },
+        "linked_reserved": {
+            "what": "Ein Teil der gemeinsamen Zeit für eine Konsole, die nie online ist und deshalb nicht verknüpft werden kann: Sie behält ihr eigenes festes Limit, und dieser Teil wird von der gemeinsamen Zeit der anderen abgezogen."
         }
     },
     "sections": {
@@ -2447,5 +2458,99 @@
     "console": {
         "versions": "Systemversionen",
         "info": "Informationen"
+    },
+    "linked": {
+        "title": "Verknüpfte Konsolen",
+        "timer_title": "Gemeinsames Limit",
+        "name_unknown": "Konsole ··{}",
+        "section_consoles": "Konsolen im Netzwerk",
+        "section_time": "Gemeinsame Spielzeit",
+        "summary": {
+            "request_one": "1 Anfrage zu beantworten",
+            "request": "{} Anfragen zu beantworten",
+            "waiting": "Warten auf Antwort",
+            "linked_one": "1 verknüpfte Konsole",
+            "linked": "{} verknüpfte Konsolen"
+        },
+        "per_day": "{} pro Tag",
+        "today": "Gemeinsames Limit: {}, davon {} auf einer anderen Konsole gespielt",
+        "today_none": "Gemeinsames Limit: {}, heute nichts auf einer anderen Konsole gespielt",
+        "today_unknown": "Gemeinsames Limit: {}. Der Agent hat den heutigen Anteil noch nicht berechnet.",
+        "today_short": "{}, davon {} anderswo",
+        "left_here": "Diese Konsole darf heute noch {} davon spielen.",
+        "not_applied": "Die Regeln des Timers sind auf dieser Konsole aus: Die gemeinsame Zeit wird gezählt, aber nichts hält diese Konsole daran.",
+        "isolated": "Diese Konsole hat die anderen verloren: Sie darf höchstens {} spielen, bis sie zurück sind.",
+        "degraded": "Eine verknüpfte Konsole fehlt: Ihr Offline-Puffer wird zurückgelegt, die anderen haben also etwas weniger.",
+        "no_quota": "Die Konsolen sind verknüpft, noch ohne gemeinsame Spielzeit: Jede behält ihre eigenen Limits.",
+        "about": "Verknüpfe die Konsolen, auf denen dasselbe Kind spielt, zum Beispiel eine Switch und eine Switch 2, damit sie sich eine Spielzeit pro Tag teilen. Eine Verknüpfung wird hier angefragt und auf der anderen Konsole angenommen, jeweils mit deren Geheimzahl.",
+        "blocked_agent": "Der Boréale-Agent verknüpft die Konsolen und hält die gemeinsame Zeit ein, und er ist nicht installiert.",
+        "blocked_link": "Verknüpfte Konsolen sprechen über den MQTT-Broker, und die Verbindung ist aus.",
+        "needs_agent": "Agent installieren",
+        "needs_link": "Verbindung einrichten",
+        "empty": "Noch keine andere Konsole am Broker gesehen. Öffne PlayGuard auf der anderen Konsole und schalte dort die Verbindung mit demselben Broker ein.",
+        "empty_offline": "Der Broker ist gerade nicht erreichbar: Die anderen Konsolen erscheinen, sobald die Verbindung steht.",
+        "empty_blocked": "Die anderen Konsolen des Brokers werden hier aufgelistet.",
+        "note": "Eine Verknüpfung gilt, sobald beide Konsolen sie bestätigt haben. Bei drei Konsolen wird jedes Paar verknüpft: Nimm die hier angezeigten Anfragen an.",
+        "note_time": "Eine Konsole im Standby, ausgeschaltet oder ohne Netzwerk kostet die anderen ihren Offline-Puffer, bis sie zurück ist. Zusatzzeit auf einer Konsole gilt nur für diese Konsole. Die Geheimzahl wird nie geteilt.",
+        "state": {
+            "request": "Fragt eine Verknüpfung an",
+            "waiting": "Wartet auf ihre Antwort",
+            "left": "Getrennt, von ihr noch nicht gesehen",
+            "same_group": "In der Gruppe, hier zu verknüpfen",
+            "seen": "Nicht verknüpft",
+            "away": "Abwesend, {} zurückgelegt",
+            "played": "Verknüpft, heute {} gespielt",
+            "online": "Verknüpft, online",
+            "offline": "Verknüpft, offline",
+            "linked": "Verknüpft"
+        },
+        "quota": "Gemeinsame Spielzeit pro Tag",
+        "cap": "Offline-Puffer",
+        "reserved": "Anteil für eine Konsole, die nie online ist",
+        "conflict": "Einstellungen auf zwei Konsolen zugleich geändert",
+        "conflict_fix": "Erneut speichern",
+        "conflict_ask": "Zwei Konsolen haben die Einstellungen der Gruppe gleichzeitig geändert. Bis dahin gelten die strengeren. Die Einstellungen dieser Konsole für alle Konsolen erneut speichern?",
+        "ask": {
+            "body": "Verknüpfung bei {} anfragen? Sie muss auch auf jener Konsole angenommen werden, in PlayGuard › Verbindungen › Verknüpfte Konsolen, mit deren Geheimzahl.",
+            "grouped": "Diese Konsole ist bereits in einer Gruppe: Sie muss sie verlassen, um anzunehmen.",
+            "yes": "Verknüpfung anfragen"
+        },
+        "accept": {
+            "about": "Sie möchte sich mit dieser Konsole verknüpfen.",
+            "quota": "Diese Konsole tritt ihrer Gruppe bei: {} Spielzeit pro Tag, gemeinsam",
+            "no_quota": "Diese Konsole tritt ihrer Gruppe bei (noch keine gemeinsame Zeit)",
+            "yes": "Annehmen",
+            "no": "Ablehnen"
+        },
+        "waiting": {
+            "body": "{} hat noch nicht geantwortet. Die Anfrage wird auf jener Konsole angenommen, in PlayGuard › Verbindungen › Verknüpfte Konsolen.",
+            "take_back": "Anfrage zurücknehmen"
+        },
+        "unlink": {
+            "body": "{} trennen? Die beiden Konsolen teilen ihre Spielzeit nicht mehr, und diese hat wieder ihre eigenen Limits.",
+            "yes": "Trennen"
+        },
+        "left_info": "{} hat noch nicht gesehen, dass sie getrennt wurde. Ihre Zeile verschwindet danach.",
+        "done": {
+            "asked": "Verknüpfung bei {} angefragt",
+            "accepted": "Mit {} verknüpft",
+            "accepted_more": "Mit {} verknüpft; die anderen Konsolen der Gruppe wurden ebenfalls angefragt",
+            "refused": "Anfrage von {} abgelehnt",
+            "taken_back": "Anfrage an {} zurückgenommen",
+            "unlinked": "{} getrennt",
+            "quota": "Gemeinsame Spielzeit: {}",
+            "cap": "Offline-Puffer: {}",
+            "reserved": "Anteil für eine Konsole, die nie online ist: {}",
+            "saved_again": "Einstellungen der Gruppe erneut gespeichert"
+        },
+        "err": {
+            "save": "Die verknüpften Konsolen konnten nicht gespeichert werden",
+            "newer": "Die verknüpften Konsolen stehen in einer Datei, die ein neueres PlayGuard geschrieben hat: Sie bleibt unverändert.",
+            "no_group": "Verknüpfe zuerst eine Konsole.",
+            "full": "Diese Verknüpfung ist nicht möglich: Eine Gruppe hat höchstens acht Konsolen.",
+            "other_group": "Diese Konsole ist in einer anderen Gruppe verknüpft. Trenne sie zuerst von jener.",
+            "no_week": "Die Timer-Limits dieser Konsole können nicht gelesen werden.",
+            "no_id": "Diese Konsole hat noch keine Kennung am Broker. Schalte zuerst ihre Verbindung ein (Verbindungen › Home Assistant)."
+        }
     }
 }

@@ -55,7 +55,7 @@ uint8_t undo_days(const history::Entry& e)
 Category category(const history::Entry& e)
 {
     const std::string& k = e.kind;
-    if (k == "limits" || k == "alarm" || k == "time_up" || k == "bedtime" || k == "countdown" || k == "console_lock")
+    if (k == "limits" || k == "alarm" || k == "time_up" || k == "bedtime" || k == "countdown" || k == "console_lock" || k == "group")
         return Category::PlayTime;
     if (k == "level" || k == "org" || k == "custom" || k == "vr") return Category::Restrictions;
     if (k == "pin" || k == "pin_shown" || k == "unlock" || k == "relock" || k == "unlink" || k == "delete" ||
@@ -112,7 +112,7 @@ constexpr std::string_view KINDS[] = { "limits", "level", "custom", "org", "vr",
                               "forwarder_gone", "lock_hbmenu", "unlock_hbmenu", "hbmenu_restored",
                               "hbmenu_lock_removed", "gate_open", "gate_free", "gate_refused", "gate_hours", "gate_paused", "gate_closed",
                               "gate_closed_hours", "gate_pause", "gate_pause_lifted", "gate_limit", "gate_limit_set",
-                              "forwarder_options", "module" };
+                              "forwarder_options", "module", "group" };
 constexpr std::string_view SOURCES[] = { "uniform", "day", "per_day", "week_budget", "extra", "stop", "restore_extra", "bonus", "restore_bonus", "schedule_end",
                                 "remove", "backup", "undo", "first_steps", "overview", "console_lock", "notices",
                                 "rescue", "keep_alarm", "remote", "remote_extra", "remote_stop", "remote_console_lock",

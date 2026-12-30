@@ -8,6 +8,7 @@
 
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
+#include "util/group_store.hpp"
 #include "util/paths.hpp"
 #include "util/rules_file.hpp"
 #include "util/klog.hpp"
@@ -60,7 +61,7 @@ Result set(const break_logic::Settings& s, const PtState& pt)
     if (week_ok)
         std::ranges::copy(week_budget_flow::parent_week(pt), week);
     // Read again here: the file may have changed since the screen read it.
-    const break_logic::Write w = break_logic::rules_with(read_rules(), s, week, week_ok);
+    const break_logic::Write w = break_logic::rules_with(read_rules(), s, week, week_ok, group_store::holds_rules());
     if (w.status == break_logic::Write::Status::Newer) {
         klog::warn("breaks", "rules.json written by a newer version: left as it is");
         return Result::Newer;

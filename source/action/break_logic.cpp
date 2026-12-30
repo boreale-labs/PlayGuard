@@ -112,7 +112,7 @@ OrderResult apply_pause(Settings& s, int minutes)
     return OrderResult::Applied;
 }
 
-Write rules_with(const std::string& text, const Settings& s, const uint16_t (&week)[7], bool week_ok)
+Write rules_with(const std::string& text, const Settings& s, const uint16_t (&week)[7], bool week_ok, bool group)
 {
     const bool on = s.enabled && valid(s);
     rules_file::Rules r = rules_file::parse(text);
@@ -133,7 +133,7 @@ Write rules_with(const std::string& text, const Settings& s, const uint16_t (&we
     const uint16_t pause = on ? static_cast<uint16_t>(s.pause_min) : 0;
     // On while a rule is: a week nothing applies would hold the limits down.
     const bool was_active = r.active;
-    r.active = on || (r.active && r.week_budget_min > 0);
+    r.active = on || (r.active && (r.week_budget_min > 0 || group));
     if (had && r.active == was_active && interval == r.breaks_interval_min && pause == r.breaks_pause_min) return {};
     r.breaks_interval_min = interval;
     r.breaks_pause_min = pause;

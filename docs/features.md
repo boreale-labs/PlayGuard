@@ -291,6 +291,7 @@ Each line says what is set and opens its own short screen; what has no effect no
 
 - **Per-day limits ›** the week, edited as above, with its quick fills: *Same limit every day*, *Monday to Friday…*, *Weekend…* (a quick list or an exact duration, *Enter a duration…*), and the **profiles**. Nothing is written before *Save*. While *Block all games* is on, the line says so and opens *Protection*, where it is turned off.
 - **Weekly limit ›** a budget for the whole week ([below](#weekly-limit)). It and the eye-care pauses are carried out by the Boréale agent: when it is not installed, the line says *Install the agent* and opens *Connections › Components*; a limit or pauses set before are kept, and say *not applied* in amber.
+- **Shared limit ›** when this console is linked to others ([Linked consoles](#linked-consoles)): the play time they share today and what was played on another console. It opens *Connections › Linked consoles*.
 - **Bedtime ›** the alarm, by day of the week, and when play is allowed again ([below](#bedtime-alarm)).
 - **When the time is up**: suspend the software or only warn; shown once a limit or a bedtime is set. What each does is in its help. Choosing *Suspend the software* while the eye-care pauses are on says that they will stop working.
 - **Eye-care pauses ›** ([below](#eye-care-pauses)): not shown while the timer suspends the software, unless they are on (in amber: they do nothing then).
@@ -533,7 +534,7 @@ A line at the end of the screen opens *All games* (every game played, all accoun
 
 *[Try it in the simulator ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-What links this console to something else, a line each with its state at the end: *Home Assistant*, a *Lantern server* of your own, the *Components* PlayGuard installs and the *Other Boréale homebrews*, when there are any.
+What links this console to something else, a line each with its state at the end: *Home Assistant*, the *Linked consoles* that share one play time, a *Lantern server* of your own, the *Components* PlayGuard installs and the *Other Boréale homebrews*, when there are any.
 
 ### Home Assistant
 
@@ -544,6 +545,25 @@ What links this console to something else, a line each with its state at the end
 - **Orders received**: ask on the console, carry them out, or refuse them; and whether they may change the play timer (on by default).
 - **Sync now**: everything is published again.
 - **Advanced**: the status in full, the log (a screen of its own: filter, export), the console's id, the MQTT version, the topics' prefix, Home Assistant's discovery (greyed once the Home Assistant integration is there: its own option decides, A says which) and, while it is on, its prefix.
+
+### Linked consoles
+
+*Linked consoles ›*, on the *Connections* tab, links this console to the others the same child plays on (a Switch and a Switch 2, for instance) so that they share **one play time a day**: with 2 h a day, 40 minutes played on the Switch leave 1 h 20 on the Switch 2. The line says what waits (*1 request to answer*, in amber), or how many consoles are linked and the time they share.
+
+It needs the Boréale agent and the link to the broker on each console (an MQTT broker is enough; Home Assistant is optional): the screen offers *Install the agent* or *Set up the link* until both are there. Then:
+
+- **Consoles on the network**: the other consoles of the same broker that run PlayGuard, each with what it is to this one. Ⓐ on a console *Not linked* asks for a link; on the other console the line then reads *Asks for a link*, and Ⓐ offers *Accept* (that console joins the first one's group and takes its shared time) or *Refuse*. A link holds once both consoles have confirmed it, each behind its own parental PIN: a console can never put itself in a group. A request can be taken back, and Ⓐ on a linked console unlinks it: both go back to their own limits. With three consoles each pair is linked: accepting a request also asks the other consoles of that group, where it is accepted in turn. A group has eight consoles at most.
+- **Play time shared in a day**: 1 h to 4 h, or an exact duration. *Off* keeps the consoles linked, each with its own limits.
+- **Offline buffer** (15 min unless you change it): what a console that lost the others (no network, the broker down) may still play of the shared time. The others set the same time aside for it meanwhile, so the group never plays more than the shared time. A console asleep or switched off therefore costs the others its buffer until it is back; at 0 nothing is set aside, and a console on its own plays no more.
+- **Part kept for a console never online**: for a console that cannot be linked and keeps its own fixed limit; that part is taken off the shared time of the others.
+- **Settings changed on two consoles at once** only shows when two consoles changed the group's settings at the same moment: the strictest apply until *Save again* on one of them.
+
+The top of the screen says where the day stands: *Shared limit: 2 h, 40 min of it played on another console*, what this console may still play, and in amber a linked console that is away or this console on its own. *Play timer* says the same in one line, **Shared limit ›**, which opens this screen. The screen follows the other consoles as they play, within a few seconds.
+
+- Each console's agent lowers that console's limit for the day to what the group leaves it, and never raises it above the limit set for that day. No console writes another one's limit, and the PIN is never shared. The consoles tell each other through the broker in about a minute: playing on two consoles at once can pass the shared time by a few minutes. While PlayGuard is open on a console, that console's limit is written once PlayGuard is left.
+- Extra time given on a console is that console's own. The weekly limit and the eye-care pauses stay each console's.
+- A console whose play timer cannot be read cannot be linked.
+- The list lives in `nand/<system>/group.json`, read by the agent ([the protocol](sync-protocol.md#files-on-the-sd-card)); History lists each change as *Linked consoles*. A full backup does not carry the links: a restored console is linked again from this screen.
 
 ### On your own server
 
