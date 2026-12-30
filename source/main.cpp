@@ -37,6 +37,7 @@
 #include "action/critical_section_flow.hpp"
 #include "action/frame_stats_flow.hpp"
 #include "action/led_flow.hpp"
+#include "action/linked_flow.hpp"
 #include "action/screen_name_logic.hpp"
 #include "util/keep_awake.hpp"
 #include "util/lingering.hpp"
@@ -46,6 +47,7 @@
 #include "action/log_prefs_flow.hpp"
 #include "action/log_prune_flow.hpp"
 #include "action/lantern_server_flow.hpp"
+#include "action/server_sharing_flow.hpp"
 #include "action/migration_flow.hpp"
 #include "action/notice_sources.hpp"
 #include "action/pin_lock.hpp"
@@ -686,6 +688,7 @@ int main(int argc, char* argv[])
     // The Lantern servers are every Boréale app's: after the migrations and the
     // choice of the system, before anything reads them.
     lantern_server_flow::share_servers();
+    server_sharing_flow::install();
     // Under logs/ but not logs: the block reference and its interrupted
     // write (util/pt_block.hpp), which "Delete the log files" leaves.
     data_cleanup::keep_log("play_timer/block.json");
@@ -706,6 +709,7 @@ int main(int argc, char* argv[])
         aurore::sync([]() { ui::notify(kit_text::str("toast/save_err"), ui::Toast::Refused); });
     });
     config::set_saved_hook(sync_files::export_nro_state);
+    linked_flow::watch();
     // What the agent recorded while PlayGuard was closed (extra time, the
     // console lock), before anything here writes nro_state.txt over it.
     if (sync_files::take_agent_records(config::get())) ui::save_config();

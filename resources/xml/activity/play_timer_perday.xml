@@ -29,6 +29,8 @@
 
             <PtStateHeader id="pt_state_header"/>
 
+            <aurore:DetailCell id="lk_shared" opens="true" title="@i18n/playguard/linked/applies_to_all" visibility="gone" marginBottom="14"/>
+
             <aurore:Header title="@i18n/playguard/play_timer/week_title" marginBottom="8"/>
 
             <!-- The week and its keys: view/cadran_week_card.xml, added here. -->

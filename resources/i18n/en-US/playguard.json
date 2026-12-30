@@ -145,7 +145,8 @@
         "bonus_done": "{}: {} planned.",
         "bonus_cancel_body": "{}: remove the {} planned? The limit goes back to {}.",
         "bonus_cancel": "Remove it",
-        "bonus_cancelled": "Planned extra time removed."
+        "bonus_cancelled": "Planned extra time removed.",
+        "extra_body_group": "Give {} more today to all the linked consoles? Their shared time {} goes from {} to {}, whichever console plays it."
     },
     "onboarding": {
         "title": "First steps",
@@ -1598,7 +1599,9 @@
             "bonus": "Extra time planned",
             "restore_bonus": "Planned extra time put back",
             "schedule_end": "End of a scheduled profile",
-            "week_budget": "Weekly limit"
+            "week_budget": "Weekly limit",
+            "group": "From {} (linked console)",
+            "group_several": "From the linked consoles"
         },
         "when": "When",
         "how": "From",
@@ -1792,7 +1795,9 @@
             "clock_behind": "the console clock is behind, so the order was refused",
             "pctl_error": "the console refused",
             "waiting_for_confirmation": "waiting for a confirmation",
-            "busy": "PlayGuard could not do it now"
+            "busy": "PlayGuard could not do it now",
+            "no_group": "This console is not linked to another",
+            "no_common_limit": "The group shares no time today"
         }
     },
     "modules": {
@@ -2244,6 +2249,8 @@
         "forget": "Disconnect this server",
         "forget_ask": "Disconnect {}?\n\nNothing more is sent to it. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",
         "save_failed": "The server could not be saved",
+        "held": "Waiting for your agreement",
+        "away": "No longer used by PlayGuard",
         "what": "play history, limits and settings"
     },
     "help": {
@@ -2431,9 +2438,9 @@
             "what": "What is drawn over the icon of a homebrew protected with the PIN, on the HOME menu.",
             "practice": "“Hill” puts the shield on a hill in the corner; “Frame” draws a thin frame around the icon. Forwarders already made keep theirs until they are made again: the bell offers it."
         },
-        "linked_quota": {
-            "what": "The play time the linked consoles share in a day: what is played on one is taken off the others. With 2 h a day, 40 min played on the Switch leave 1 h 20 on the Switch 2.",
-            "limits": "Each console's Boréale agent lowers its day's limit to what the group leaves, and never raises it above the limit set for that day. The consoles tell each other through the broker, within a minute or so: two consoles played at the same time can pass the shared time by a few minutes. Extra time given on a console is that console's own."
+        "linked_settings": {
+            "what": "Linked consoles keep the same play-time settings: daily limits, bedtime, weekly limit and pauses. A change made on any of them applies to all. They share each day's limit: what is played on one is taken off the others.",
+            "limits": "Changes travel through the broker in about a minute, and a console takes them once PlayGuard is left. Two consoles played at once may overrun the shared time by a few minutes. No more play today stays on the console where it is chosen."
         },
         "linked_cap": {
             "what": "What a console may still play of the shared time once it has lost the others (no network, broker down). Meanwhile the other consoles set the same time aside for it, so that the group never plays more than the shared time. A console that sleeps or is switched off costs the others its buffer until it is back. At 0 nothing is set aside, and a console alone plays nothing more."
@@ -2461,10 +2468,10 @@
     },
     "linked": {
         "title": "Linked consoles",
-        "timer_title": "Shared limit",
+        "timer_title": "Linked consoles",
         "name_unknown": "Console ··{}",
         "section_consoles": "Consoles on the network",
-        "section_time": "Shared play time",
+        "section_time": "Group settings",
         "summary": {
             "request_one": "1 request to answer",
             "request": "{} requests to answer",
@@ -2481,8 +2488,7 @@
         "not_applied": "The play timer's rules are off on this console: the shared time is counted, but nothing holds this console to it.",
         "isolated": "This console has lost the others: it may play {} at most until they are back.",
         "degraded": "A linked console is away: its offline buffer is set aside, so the others have a little less.",
-        "no_quota": "The consoles are linked, with no shared play time yet: each keeps its own limits.",
-        "about": "Link the consoles one child plays on, a Switch and a Switch 2 for instance, so that they share one play time a day. A link is asked for here and accepted on the other console, each with its parental PIN.",
+        "about": "Link the consoles one child plays on, a Switch and a Switch 2 for instance: they keep the same play-time settings and share each day's limit. A link is asked for here and accepted on the other console, each with its parental PIN.",
         "blocked_agent": "The Boréale agent links the consoles and holds the shared time, and it is not installed.",
         "blocked_link": "Linked consoles talk through the MQTT broker, and the link is off.",
         "needs_agent": "Install the agent",
@@ -2491,7 +2497,7 @@
         "empty_offline": "The broker cannot be reached for now: the other consoles will show once the link is up.",
         "empty_blocked": "The other consoles of the broker will be listed here.",
         "note": "A link holds once both consoles have confirmed it. With three consoles, each pair is linked: accept the requests shown here.",
-        "note_time": "A console that sleeps, is switched off or loses the network costs the others its offline buffer until it is back. Extra time given on a console is that console's own. The parental PIN is never shared.",
+        "note_time": "Daily limits, bedtime, the weekly limit and pauses are the same on every linked console: change them on any one. Extra time counts for the group. A console that sleeps or loses the network costs the others its offline buffer. The parental PIN is never shared.",
         "state": {
             "request": "Asks for a link",
             "waiting": "Waiting for its answer",
@@ -2502,32 +2508,31 @@
             "played": "Linked, {} played today",
             "online": "Linked, online",
             "offline": "Linked, offline",
-            "linked": "Linked"
+            "linked": "Linked",
+            "settings_waiting": "Linked, new settings on their way"
         },
-        "quota": "Play time shared in a day",
         "cap": "Offline buffer",
         "reserved": "Part kept for a console never online",
         "conflict": "Settings changed on two consoles at once",
         "conflict_fix": "Save again",
         "conflict_ask": "Two consoles changed the group's settings at the same time. Until then the stricter ones apply. Save this console's settings again for all the consoles?",
         "ask": {
-            "body": "Ask {} for a link? It has to be accepted on that console too, in PlayGuard › Connections › Linked consoles, with its parental PIN.",
+            "body": "Ask {} for a link? It has to be accepted on that console too, in PlayGuard › Connections › Linked consoles, with its parental PIN. It then takes this console's play-time settings.",
             "grouped": "That console is already in a group: it will have to leave it to accept.",
             "yes": "Ask for the link"
         },
         "accept": {
             "about": "It asks to link with this console.",
-            "quota": "This console joins its group: {} of play a day, shared",
-            "no_quota": "This console joins its group (no shared time set yet)",
             "yes": "Accept",
-            "no": "Refuse"
+            "no": "Refuse",
+            "settings": "This console joins its group and takes the play-time settings of {}"
         },
         "waiting": {
             "body": "{} has not answered yet. The request is accepted on that console, in PlayGuard › Connections › Linked consoles.",
             "take_back": "Take the request back"
         },
         "unlink": {
-            "body": "Unlink {}? The two consoles stop sharing their play time, and this one goes back to its own limits.",
+            "body": "Unlink {}? The two consoles stop sharing their play time; each keeps the settings it has now.",
             "yes": "Unlink"
         },
         "left_info": "{} has not seen yet that it was unlinked. Its line goes once it has.",
@@ -2538,10 +2543,10 @@
             "refused": "Request of {} refused",
             "taken_back": "Request to {} taken back",
             "unlinked": "{} unlinked",
-            "quota": "Shared play time: {}",
             "cap": "Offline buffer: {}",
             "reserved": "Part kept for a console never online: {}",
-            "saved_again": "Group settings saved again"
+            "saved_again": "Group settings saved again",
+            "extra": "{} of extra time given to the linked consoles"
         },
         "err": {
             "save": "Could not save the linked consoles",
@@ -2551,6 +2556,13 @@
             "other_group": "This console is linked in another group. Unlink it from that one first.",
             "no_week": "The play timer's limits of this console cannot be read.",
             "no_id": "This console has no identifier on the broker yet. Turn on its link first (Connections › Home Assistant)."
-        }
+        },
+        "settings_on": "Same settings on {} consoles",
+        "applies_to_all": "Linked consoles: this applies to all of them",
+        "no_limit_today": "The consoles are linked and keep the same play-time settings. Today has no daily limit, so there is no time to share.",
+        "not_told": "The consoles are linked and keep the same play-time settings. The agent has not worked out today's time yet.",
+        "extra_today": "Includes {} of extra time for the group.",
+        "settings_waiting": "Settings changed on {}: this console takes them when you leave PlayGuard.",
+        "this_console_only": "On this console only: the other linked consoles keep their time."
     }
 }

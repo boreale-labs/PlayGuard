@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "activity/play_timer_screens.hpp"
+#include "activity/linked_consoles_activity.hpp"
 
 #include <algorithm>
 #include <iterator>
@@ -16,6 +17,7 @@
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
 #include "util/date.hpp"
+#include "util/group_store.hpp"
 #include "util/klog.hpp"
 
 using namespace aurore::literals;
@@ -115,7 +117,12 @@ Lines PlayTimerScreen::bedtime_lines()
                                      [this](After) { pt_flow::choose_bedtime_end(this->pt, this->refresher()); });
     end.help    = "playguard/help/bedtime_end";
     end.applies = this->when(Setting::BedtimeEnd);
-    return { start, days, end };
+    // Linked: the bedtime is one of the settings the group keeps the same.
+    Line linked = settings_lines::opens("bt_linked", "users", "playguard/linked/applies_to_all"_i18n, {}, []() {
+        aurore::Application::pushActivity(new LinkedConsolesActivity());
+    });
+    linked.applies = []() { return group_store::shared(); };
+    return { start, days, end, linked };
 }
 
 Lines PlayTimerScreen::extra_lines()

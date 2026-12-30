@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "activity/week_budget_activity.hpp"
+#include "activity/linked_consoles_activity.hpp"
 
 #include <algorithm>
 #include <format>
@@ -38,6 +39,7 @@ std::string budget_text(int minutes)
 
 void WeekBudgetActivity::onContentAvailable()
 {
+    linked_screens::shared_line(*this);
     klog::debug("week_budget", "WeekBudgetActivity: opened");
     status->setSingleLine(false);
     lowered->setSingleLine(false);

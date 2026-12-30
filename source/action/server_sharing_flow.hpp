@@ -9,6 +9,9 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <functional>
+#include <string>
+
 #include "lantern_kit/servers.hpp"
 #include "util/sharing.hpp"
 
@@ -20,6 +23,9 @@ class Activity;
 namespace server_sharing_flow
 {
 
+// Once at start-up, before any server is called: says to the kit what this app
+// reads, for a server that requires choices before it gives a code.
+void install();
 // Once PlayGuard is started, over its `main` screen: the question, when the
 // server asks for something new.
 void start(aurore::Activity* main);
@@ -32,7 +38,21 @@ void ask(const lantern_kit::Server& server);
 // The setting: what is on, to change or stop.
 void open();
 
-// Whether a menu names it. Blocking, off the UI thread.
-sharing::Offer offer(const lantern_kit::Server& server);
+// Where this console stands with `server`.
+struct Standing
+{
+    sharing::Offer offer = sharing::Offer::NONE;   // whether a menu names the sharing
+    bool held = false;   // it answers this app nothing until what it requires is agreed to
+    bool owes = false;   // something it requires is not agreed to
+    bool away = false;   // this app calls it no more: what it requires was refused or stopped
+};
+// Blocking, off the UI thread.
+Standing standing(const lantern_kit::Server& server);
+
+// "This server now asks…", for one that holds this app or that it stays away
+// from: agreeing brings it back. `done` once answered or left.
+void terms(std::function<void()> done);
+// The same by itself, once a run for each server, when it is found holding.
+void terms_once(const std::string& uid, std::function<void()> done);
 
 }   // namespace server_sharing_flow
