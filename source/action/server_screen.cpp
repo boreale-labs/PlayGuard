@@ -39,13 +39,15 @@ void keep(const std::string& uid)
     if (uid != server_in_use::load() && !server_in_use::save(uid, &why)) klog::warn("lantern", "server in use not kept: {}", why);
 }
 
-// The server PlayGuard uses, signed in to, and nothing in the way of calling it.
+// The server PlayGuard uses, signed in to, and nothing in the way of its lines.
+// One that waits for an agreement, or whose terms were refused, keeps them: what
+// they open says so and leads to the agreement.
 bool usable(const std::string& id)
 {
     const auto server = lantern_server_flow::current();
     if (!server || server->id != id || server->uid.empty()) return false;
     const State state = servers_flow::state(*server);
-    return state != State::SIGNED_OUT && state != State::AWAY && !servers_flow::seen(*server).held;
+    return state != State::SIGNED_OUT;
 }
 
 // Whose server the family's data goes to is a parent's choice.

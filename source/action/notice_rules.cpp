@@ -33,6 +33,8 @@ notice_logic::Rules table()
         { .id = "backup", .tab = "backups", .kind = KIND_REMINDERS },
         { .id = "server_backup", .tab = "connections", .ignorable = true },
         { .id = "maintenance.", .tab = "connections" },
+        { .id = "companion.", .tab = "connections", .ignorable = true },
+        { .id = "companion_moved.", .tab = "connections", .ignorable = true },
         { .id = "messages.", .tab = "connections" },
         { .id = "messages_again.", .tab = "connections" },
         { .id = "update", .tab = "about" },

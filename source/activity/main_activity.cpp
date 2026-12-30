@@ -15,6 +15,7 @@
 
 #include "action/sidebar_logic.hpp"
 #include "action/clock_check.hpp"
+#include "action/companion_flow.hpp"
 #include "action/data_notice.hpp"
 #include "action/forwarder_flow.hpp"
 #include "action/fw_gate.hpp"
@@ -407,6 +408,7 @@ void MainActivity::onContentAvailable()
         maintenance_flow::tick();
         server_messages_flow::tick();
         server_sharing_flow::tick();
+        companion_flow::tick();
     });
     this->notice_timer.start();
 
@@ -560,6 +562,14 @@ void MainActivity::start_steps()
     steps->push_back({ "Start-up: server maintenance", []() { lantern_server_flow::watch_maintenance([](const lantern_kit::Server& server) { servers_flow::open_server(server.id); }); } });
     // What the server asks of this console, in its turn as "What's new".
     steps->push_back({ "Start-up: server sharing", [this]() { server_sharing_flow::start(this); } });
+    // The other servers that the person who runs one names: asked on the bell.
+    steps->push_back({ "Start-up: companion servers", []() {
+        companion_flow::start({ .changed = []() {
+            klog::info("server", "Lantern servers: the list changed");
+            lantern_server_flow::forget_if_changed();
+            ui::refresh_shown_tab();
+        } });
+    } });
     // Last, so that a message comes over no screen of the ones above.
     steps->push_back({ "Start-up: server messages", []() { message_links::start(); } });
 

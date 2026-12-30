@@ -22,7 +22,6 @@
 #include "app.hpp"
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
-#include "lantern_kit/session.hpp"
 #include "util/klog.hpp"
 #include "util/message_settings.hpp"
 #include "util/title_id.h"
@@ -124,9 +123,10 @@ void start()
     take_over_settings();
     server_messages_flow::App app;
     app.servers = []() {
+        // One that waits for an agreement, or whose terms were refused, too: the
+        // conversation says so and leads to the agreement, without calling it.
         const std::optional<Server> server = lantern_server_flow::current();
-        // One this app calls no more has no messages to look for.
-        return server && !lantern_kit::stays_away(server->uid) ? std::vector<Server>{ *server } : std::vector<Server>{};
+        return server ? std::vector<Server>{ *server } : std::vector<Server>{};
     };
     app.name_of        = name_of;
     app.can            = can;

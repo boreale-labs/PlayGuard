@@ -195,6 +195,11 @@ class Shelf final : public lantern::Transport
         }
         if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
+        // What it requires not met (nothing it keeps of this console): its messages and backups wait.
+        if (requires_some(m) && !m.ends_with("-soon") && (has("/v1/messages") || has(BACKUPS))
+            && !messages::state().value("telemetry", nlohmann::json::object()).contains("document"))
+            return answer(h, 403, nlohmann::json{ { "schema", 1 }, { "status", 403 }, { "code", "agreement_required" }, { "asks", asks(m) } }.dump(),
+                          "application/problem+json");
         if (has("/v1/account/devices/current") && r.method == lantern::Method::delete_) return sign_out(h, access);
         if (has("/v1/messages") && with_messages(m)) {
             if (!right) return refuse(h, 403, "forbidden");

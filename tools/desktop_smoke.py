@@ -5389,6 +5389,13 @@ if SERVER_TERMS:
         """The same server, this console's agreement gone, as for a requirement added since it connected."""
         global proc
         os.remove(lantern_file(data_dir, "sharing.json"))
+        # ... and what the server kept of it: a new requirement is not met by the document from before.
+        kept_there = os.path.join(shelf_dir, "state.json")
+        with open(kept_there, encoding="utf-8") as f:
+            state = json.load(f)
+        state.pop("telemetry", None)
+        with open(kept_there, "w", encoding="utf-8") as f:
+            json.dump(state, f)
         os.remove(exit_status_file)
         proc = subprocess.Popen(wrapper + RECORD + cmd[len(wrapper):], cwd=run_dir, env=env, stdout=log,
                                 stderr=subprocess.STDOUT, start_new_session=True)
@@ -5406,7 +5413,26 @@ if SERVER_TERMS:
         key("Return")          # its page
         time.sleep(3)
         shot("09_held")
-        go_to("See what it asks for", most=8)
+        # Its messages stay: they say what waits and lead to the agreement; B comes back.
+        go_to("Messages", most=8)
+        key("Return")
+        time.sleep(4)
+        shot("09b_messages_agreement")
+        key("Escape")
+        time.sleep(2)
+        shot("09c_messages_held")
+        key("Escape")
+        time.sleep(2)
+        go_to("Encrypted backups", most=8)
+        key("Return")
+        time.sleep(4)
+        shot("09d_backups_agreement")
+        key("Escape")
+        time.sleep(2)
+        shot("09e_backups_held")
+        key("Escape")
+        time.sleep(2)
+        go_to("See what it asks for", "Up", most=8)
         key("Return")
         time.sleep(2)
         key("Right")
