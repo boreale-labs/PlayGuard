@@ -498,6 +498,16 @@ static void test_group_extra()
     s_pin = false;
     pt_flow::add_extra_minutes(s_console, 15, nullptr);
     CHECK(given("2026-12-28") == 0);
+
+    // Stopped for today here: lifting it is this console's own business, the
+    // group gets nothing.
+    s_pin = true;
+    pt_flow::stop_today(s_console, nullptr);
+    CHECK(s_console.day_min[1] == 0);
+    pt_flow::add_extra_minutes(s_console, 30, nullptr);
+    CHECK(given("2026-12-28") == 0);
+    CHECK(s_console.day_min[1] == 30);
+    CHECK(s_config.extra_weekday == 1);
 }
 
 int main()

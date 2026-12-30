@@ -2500,7 +2500,7 @@
         "empty_offline": "Il broker non è raggiungibile per ora: le altre console appariranno quando il collegamento tornerà.",
         "empty_blocked": "Le altre console del broker saranno elencate qui.",
         "note": "Un collegamento vale quando entrambe le console l’hanno confermato. Con tre console, ogni coppia si collega: accetta le richieste mostrate qui.",
-        "note_time": "Limiti giornalieri, ora di dormire, limite settimanale e pause sono uguali su ogni console collegata: modificali su una qualsiasi. Il tempo extra vale per il gruppo. Una console in riposo o senza rete costa alle altre il suo margine offline. Il PIN non viene mai condiviso.",
+        "note_time": "I limiti giornalieri, l’ora della nanna (giorno per giorno), il limite settimanale, le pause, cosa succede allo scadere del tempo e l’allarme sono gli stessi su ogni console collegata: cambiali su una qualsiasi. Il tempo extra vale per il gruppo. Una console in sospensione o senza rete costa alle altre il suo margine offline. Il PIN non viene mai condiviso.",
         "state": {
             "request": "Chiede un collegamento",
             "waiting": "In attesa della sua risposta",
@@ -2595,6 +2595,7 @@
         "not_told": "Le console sono collegate e hanno le stesse impostazioni di tempo. L’agente non ha ancora calcolato il tempo di oggi.",
         "extra_today": "Comprende {} di tempo extra per il gruppo.",
         "settings_waiting": "Impostazioni cambiate su {}: questa console le prende quando esci da PlayGuard.",
-        "this_console_only": "Solo su questa console: le altre console collegate mantengono il loro tempo."
+        "this_console_only": "Solo su questa console: le altre console collegate mantengono il loro tempo.",
+        "own_stopped": "Questa console è stata fermata per oggi: questo tempo resta su questa console."
     }
 }

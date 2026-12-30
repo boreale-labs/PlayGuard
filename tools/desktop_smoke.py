@@ -2920,6 +2920,9 @@ if LINKED:
     wait_until("Mia matched with Léo in people.json", lambda: len([p for p in persons() if len(p["accounts"]) == 2]) == 2)
     time.sleep(4)
     shot("04e_by_hand")
+    go_to("When the time is up")
+    time.sleep(1)
+    shot("04f_group_settings") # bedtime, time up and alarm, shared with the group
     go_to("Offline buffer")
     key("Return")
     time.sleep(1)

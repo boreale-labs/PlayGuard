@@ -17,6 +17,7 @@
 #include <memory>
 
 #include "action/linked_flow.hpp"
+#include "util/pctl_ops_c.hpp"
 #include "view/settings_rows.hpp"
 
 class LinkedConsolesActivity : public aurore::Activity
@@ -35,6 +36,7 @@ class LinkedConsolesActivity : public aurore::Activity
 
   private:
     linked_flow::Status st;
+    PtState pt{};   // what this console holds, and so tells the group
     linked_flow::People people;
     std::unique_ptr<settings_rows::Rows> needs, consoles, accounts, settings;
     ui::Alive alive = ui::make_alive();

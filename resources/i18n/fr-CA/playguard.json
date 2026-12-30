@@ -2500,7 +2500,7 @@
         "empty_offline": "Le broker est injoignable pour l’instant : les autres consoles apparaîtront quand le lien sera rétabli.",
         "empty_blocked": "Les autres consoles du broker seront listées ici.",
         "note": "Un lien tient une fois confirmé sur les deux consoles. À trois consoles, chaque paire se lie : acceptez les demandes affichées ici.",
-        "note_time": "Les limites par jour, l’heure du coucher, la limite de la semaine et les pauses sont les mêmes sur chaque console liée : changez-les sur n’importe laquelle. Le temps supplémentaire vaut pour le groupe. Une console en veille ou sans réseau coûte son tampon hors ligne aux autres. Le NIP n’est jamais partagé.",
+        "note_time": "Les limites par jour, l’heure du coucher (jour par jour), la limite de la semaine, les pauses, ce qui se passe quand le temps est écoulé et l’alarme sont les mêmes sur chaque console liée : changez-les sur n’importe laquelle. Le temps supplémentaire vaut pour le groupe. Une console en veille ou sans réseau coûte son tampon hors ligne aux autres. Le code PIN n’est jamais partagé.",
         "state": {
             "request": "Demande un lien",
             "waiting": "En attente de sa réponse",
@@ -2595,6 +2595,7 @@
         "not_told": "Les consoles sont liées et gardent les mêmes réglages de temps. L’agent n’a pas encore calculé le temps du jour.",
         "extra_today": "Dont {} de temps supplémentaire pour le groupe.",
         "settings_waiting": "Réglages changés sur {} : cette console les reprend quand vous quittez PlayGuard.",
-        "this_console_only": "Sur cette console seulement : les autres consoles liées gardent leur temps."
+        "this_console_only": "Sur cette console seulement : les autres consoles liées gardent leur temps.",
+        "own_stopped": "Cette console a été arrêtée pour aujourd’hui : ce temps reste à cette console."
     }
 }

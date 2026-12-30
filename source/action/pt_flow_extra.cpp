@@ -201,17 +201,29 @@ static void add_group_extra(int wd, const std::string& date, uint16_t base, uint
 // confirmation (the picker below, or an amount's chip on Today).
 static void add_extra(int wd, const std::string& date, uint16_t base, uint16_t extra, std::function<void()> refresh)
 {
-    if (group_store::shared()) return add_group_extra(wd, date, base, extra, std::move(refresh));
-    // What gets put back later is the limit before any extra time today.
     const pt_logic::ExtraRecord rec = extra_record();
     const bool again = pt_logic::recorded_today(rec, wd, date);
+    // Linked: the group's, unless this console was stopped for today, which is
+    // its own to lift (the agent decides the same for an order).
+    const bool stopped = again && rec.value < rec.base;
+    const bool linked = group_store::shared();
+    if (linked) {
+        const group_store::Loaded l = group_store::load();
+        if (sync_group_takes_bonus(&l.group, base, false, stopped)) return add_group_extra(wd, date, base, extra, std::move(refresh));
+        klog::debug("group", "extra time: stays on this console (limit {} min, stopped today {})", base, stopped);
+    }
+    // What gets put back later is the limit before any extra time today.
     const pt_logic::ExtraPlan plan = pt_logic::plan_extra(base, extra, again, rec.base);
     const uint16_t value = plan.value, original = plan.original;
     // Put back by itself the next day, whatever the preference (pt_logic::restore_way).
     const std::string body = aurore::getStr("playguard/dashboard/extra_body_auto", ui::fmt_limit(extra),
                                           ui::day_name_in_text(wd), ui::fmt_limit(base), ui::fmt_limit(value),
                                           ui::fmt_limit(original));
-    confirm_write(body, "playguard/dashboard/extra_confirm"_i18n, [refresh, wd, date, base, extra, value, original](bool did_unlock) {
+    const std::string why = !linked ? std::string()
+                          : stopped ? "playguard/linked/own_stopped"_i18n
+                                    : "playguard/linked/this_console_only"_i18n;
+    confirm_write(why.empty() ? body : body + "\n\n" + why, "playguard/dashboard/extra_confirm"_i18n,
+                  [refresh, wd, date, base, extra, value, original](bool did_unlock) {
         PtState now;
         pctl_play_timer_query(&now);
         if (!now.valid || week_budget_flow::before_pause(now).day_min[wd] != base) {   // changed meanwhile: write nothing
