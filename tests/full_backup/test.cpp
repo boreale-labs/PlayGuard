@@ -160,6 +160,26 @@ void test_content()
     }
 }
 
+// What the encrypted backups' screen lists: every part, its count and size.
+void test_holds()
+{
+    Card card("full_holds");
+    const std::string bytes = old_console();
+    const std::vector<Held> held = holds(bytes);
+    std::vector<std::string> ids;
+    for (const Held& h : held) {
+        ids.push_back(h.id);
+        CHECK(h.bytes > 0);
+    }
+    CHECK((ids == std::vector<std::string>{ part::ACTIVITY, CONTROLS, part::RULES, part::PROFILES, part::SETTINGS, part::NAMES, part::COVERS, part::OWNERS }));
+    REQUIRE(held.size() == 8);
+    CHECK(held[0].count == 3);                        // days: 2020-01-02, 12-19, 12-20
+    CHECK(held[3].count == 1 && held[5].count == 1);  // a profile, a name
+    CHECK(held[6].count == 1 && held[7].count == 2);  // a picture, two owners
+    CHECK(held[1].count == 0 && held[1].bytes == std::string(R"({"schema":1})").size());
+    CHECK(holds("no backup").empty());
+}
+
 void test_files()
 {
     Card card("full_files");
@@ -577,6 +597,7 @@ int main()
 {
     paths::set_nand("emummc");
     test_content();
+    test_holds();
     test_print();
     test_files();
     test_linked_consoles();

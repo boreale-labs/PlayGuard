@@ -1,6 +1,8 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "sim/sim_lantern.hpp"
 
+#include <chrono>
+#include <thread>
 #include <sys/stat.h>
 
 #include <algorithm>
@@ -179,8 +181,11 @@ class Shelf final : public lantern::Transport
         const auto            has = [&](const char* s) { return path.find(s) != std::string::npos; };
         if (signed_in && withdrawn(access)) return refuse(h, 401, "unauthorized");
         const auto closed = maintenance();
+        // A file `suspended`: the person who runs the server suspended this access.
+        const bool frozen = signed_in && paths::exists_or_pending(dir() + "/suspended");
         if (has("/.well-known/lantern")) {
             nlohmann::json doc = handshake(signed_in, right, m);
+            if (frozen) doc["account"]["state"] = "frozen";
             if (closed && (closed->active || signed_in)) doc["maintenance"] = told(*closed, signed_in);
             return answer(h, 200, doc.dump());
         }
@@ -195,6 +200,7 @@ class Shelf final : public lantern::Transport
         }
         if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
+        if (frozen) return refuse(h, 403, "account_frozen");
         // What it requires not met (nothing it keeps of this console): its messages and backups wait.
         if (requires_some(m) && !m.ends_with("-soon") && (has("/v1/messages") || has(BACKUPS))
             && !messages::state().value("telemetry", nlohmann::json::object()).contains("document"))
@@ -336,7 +342,15 @@ class Shelf final : public lantern::Transport
             if (m == "closed") return refuse(h, 403, "forbidden");
             std::string bytes((size_t)r.source_size, '\0');
             if (!r.source) return refuse(h, 400, "bad_request");
-            if (auto read = r.source->read(0, std::as_writable_bytes(std::span(bytes))); !read) return read;
+            // In pieces, as a socket takes them: the app says how far it is.
+            // PLAYGUARD_SIM_LANTERN_SLOW: ms per piece, for that to be seen.
+            const char*  slow = std::getenv("PLAYGUARD_SIM_LANTERN_SLOW");
+            const size_t step = std::max<size_t>(bytes.size() / 20, 1);
+            for (size_t at = 0; at < bytes.size(); at += step) {
+                const std::span<char> piece = std::span(bytes).subspan(at, std::min(step, bytes.size() - at));
+                if (auto read = r.source->read(at, std::as_writable_bytes(piece)); !read) return read;
+                if (slow) std::this_thread::sleep_for(std::chrono::milliseconds(std::atoi(slow)));
+            }
             const std::string how = header_of(r, "Lantern-Save-Encryption");
             const size_t      key = how.find("key_id=");
             if (key == std::string::npos) return refuse(h, 422, "not_encrypted");

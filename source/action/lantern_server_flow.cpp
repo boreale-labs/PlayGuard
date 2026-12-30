@@ -33,6 +33,7 @@ namespace
 {
 // A server that did not answer is asked again after this long.
 constexpr auto RETRY = std::chrono::minutes(1);
+constexpr auto SUSPENDED_RETRY = std::chrono::minutes(10);
 
 Seen     s_seen;
 unsigned s_turn = 0;   // an answer asked for before a change is dropped
@@ -44,6 +45,7 @@ const char* name(Answer a)   // for the journal
     switch (a) {
         case Answer::READ:        return "read";
         case Answer::SIGNED_OUT:  return "signed out";
+        case Answer::SUSPENDED:   return "access suspended";
         case Answer::MAINTENANCE: return "in maintenance";
         case Answer::AWAY:        return "not called, what it requires was refused";
         default:                  return "no answer";
@@ -134,6 +136,8 @@ void look(std::function<void()> changed)
     }
     if (s_seen.answer == Answer::READ || s_seen.answer == Answer::AWAY || s_seen.answer == Answer::SIGNED_OUT) return;
     if (s_seen.answer == Answer::SILENT && now - s_asked_at < RETRY) return;
+    // Lifted on the server's side: looked at again, without insisting.
+    if (s_seen.answer == Answer::SUSPENDED && now - s_asked_at < SUSPENDED_RETRY) return;
     // maintenance_flow asks when the server said to; this one waits for it.
     if (s_seen.answer == Answer::MAINTENANCE && maintenance_flow::closed(*server))
         return klog::verbose("lantern", "server in maintenance: what it offers is asked afterwards");
@@ -149,6 +153,7 @@ void look(std::function<void()> changed)
                 got.offer  = lantern_kit::offer_of(*to.client);
             }
             else if (to.away) got.answer = Answer::AWAY;
+            else if (to.suspended) got.answer = Answer::SUSPENDED;
             else if (to.status != lantern_kit::Status::Failed) got.answer = Answer::SIGNED_OUT;
             else if (to.closed) got.answer = Answer::MAINTENANCE;
         } else klog::warn("lantern", "no connection to a server: {}", world.problem);
