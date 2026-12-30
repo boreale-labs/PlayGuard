@@ -262,7 +262,17 @@ Debajo, dos líneas abren cada una su propia pantalla: *Resumen* y *Horas de jue
 - Se abre de inmediato con los últimos datos leídos (guardados en la tarjeta SD entre una sesión y otra), que se actualizan en segundo plano cuando tienen más de un minuto; Ⓧ los vuelve a leer ahora, con un indicador de carga.
 - Los tiempos son aproximados si se cambió el reloj de la consola.
 
-**Consolas vinculadas:** con consolas vinculadas, *Actividad* muestra también todo el grupo, una consola o una persona, indicando de qué consola viene cada tiempo y sin contar nada dos veces. Cuánto historial de las otras consolas se conserva se elige en *Conexiones* (*Tiempo de juego de las otras consolas*).
+### La actividad de las consolas vinculadas
+
+Con [consolas vinculadas](#consolas-vinculadas), junto a las cuentas aparece una etiqueta **Esta consola**. Ofrece *Esta consola*, *Todas las consolas vinculadas*, una consola o una persona (las cuentas emparejadas en *Quién juega*). Una consola sola no muestra nada de esto.
+
+- Las cifras, las barras de la semana, *Por consola*, *Quién jugó* y los juegos son los de todo el grupo en el período elegido. Cada cifra dice qué parte viene de cada consola; un juego jugado en dos consolas es una sola línea.
+- Nada se cuenta dos veces: el día de una consola viene solo de ella, y el tiempo importado de un archivo no entra en las cifras del grupo.
+- Una consola ausente se indica en ámbar con la fecha de sus últimas noticias: cuenta lo que jugó hasta entonces. Los días que una consola nunca envió se dan por faltantes, no por no jugados.
+- Ⓐ sobre una consola muestra solo esa; otra vez, todas. Ⓐ sobre un juego jugado en varias consolas dice cuánto en cada una.
+- En un día leído del broker, los juegos no se distinguen por persona: los totales están completos y la pantalla lo dice.
+
+Cuánto historial de las otras consolas se conserva se elige en [Consolas vinculadas](#consolas-vinculadas) (*Tiempo de juego de las otras consolas*).
 
 ## Tiempo de juego — la semana es el editor
 
@@ -551,7 +561,8 @@ Vincula las consolas en las que juega un mismo niño, por ejemplo una Switch y u
 - **Ajustes del grupo**: los límites diarios, la hora de dormir, el límite semanal y las pausas son los mismos en cada consola vinculada. Cámbialos en cualquiera de ellas o desde Home Assistant: el cambio vale para todas en cuanto se sale de PlayGuard en ellas. El tiempo extra dado hoy vale para el grupo y cuenta una sola vez; *No jugar más hoy* se queda en la consola donde se elige. Lo que se juega en una se descuenta a las otras: con 2 h al día, 40 minutos en la Switch dejan 1 h 20 en la Switch 2.
 - **Margen sin conexión**: Lo que una consola puede jugar todavía del tiempo común cuando ha perdido a las demás (sin red, broker parado). Mientras tanto, las demás consolas le reservan ese mismo tiempo, para que el grupo nunca juegue más que el tiempo común. Una consola en reposo o apagada cuesta por tanto su margen a las demás hasta que vuelve. Con 0 no se reserva nada, y una consola sola no juega más.
 - **Parte guardada para una consola nunca en línea**: Una parte del tiempo común guardada para una consola que nunca está en línea y por eso no puede vincularse: conserva su propio límite fijo, y esa parte se descuenta del tiempo común de las demás.
-- La hora de dormir puede variar según el día, y lo que pasa al acabarse el tiempo (software suspendido o solo un aviso) y la alarma de *tiempo agotado* también se comparten; *Ajustes del grupo*, en esta pantalla, muestra las tres cosas. Se queda en la consola donde se da cuando esta se ha detenido por hoy o está bloqueada, en un día sin límite, o cuando una orden remota se confirma en la consola.
+- La hora de dormir puede variar según el día, y lo que pasa al acabarse el tiempo (software suspendido o solo un aviso) y la alarma de *tiempo agotado* también se comparten; *Ajustes del grupo*, en esta pantalla, muestra las tres cosas. Se queda en la consola donde se da cuando esta se ha detenido por hoy o está bloqueada o en un día sin límite.
+- **Las órdenes de Home Assistant para todo el grupo** (tiempo extra, margen sin conexión) se ejecutan al momento cuando la consola que las recibe ejecuta órdenes sin preguntar. Con *Preguntar en la consola*, PlayGuard dice qué cambia la orden en todas las consolas vinculadas y pide el PIN parental; si se rechaza, nada cambia en ninguna. El tiempo extra enviado a una sola consola vinculada y confirmado en ella también es del grupo. La orden espera a que PlayGuard esté abierto en esa consola.
 - Un vínculo vale cuando las dos consolas lo han confirmado. Con tres consolas, cada par se vincula: acepta las solicitudes que aparecen aquí.
 - Una consola en reposo, apagada o sin red cuesta a las otras su margen sin conexión hasta que vuelve. El PIN nunca se comparte.
 

@@ -243,7 +243,8 @@ on its broker (PLAYGUARD_SIM_GROUP): from Connections › Linked consoles, the
 request of the Switch 2 is accepted (group.json joins its group, rules.json
 goes on with the console's week), the accounts of the same name matched
 by name and by hand (people.json), the offline buffer changed, a link asked of
-the other Switch, Play timer shows the shared limit, and the Switch 2 is
+the other Switch, Play timer shows the shared limit, an order for the group
+is accepted and another declined (the link asks first), and the Switch 2 is
 unlinked, each change in the history.
 
 The "agent-update" and "agent-rollback" scenarios start with an old agent
@@ -814,9 +815,14 @@ if LINKED:
     env.setdefault("PLAYGUARD_SIM_AGENT", "running")
     env.setdefault("PLAYGUARD_SIM_MODULES", "agent:running")
     env.setdefault("PLAYGUARD_SIM_GROUP", "7b21c9d4|Mia's Switch 2|switch2|asks|40|Alice,Mia;3e9a0f52|Living room Switch|oled|seen")
+    # An order for the group, handed over while PlayGuard runs (the agent under "ask").
+    order_file = os.path.join(run_dir, "agent_order.txt")
+    if os.path.exists(order_file):
+        os.remove(order_file)
+    env["PLAYGUARD_SIM_AGENT_ORDER_FILE"] = order_file
     os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
     write_link_conf(f"enabled=1\nhost=127.0.0.1\nport=1\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n")
-    open(sync_conf, "w").write("policy=auto\npoll_s=10\n")
+    open(sync_conf, "w").write("policy=ask\npoll_s=10\n")
     group_json = os.path.join(nand_dir, "group.json")
     group_rules = os.path.join(nand_dir, "rules.json")
     for f in (os.path.join(nand_dir, "history.json"), group_json, group_rules,
@@ -3003,6 +3009,30 @@ if LINKED:
     time.sleep(1)
     shot("08c_extra_time")     # given to the group: today's shared limit, before and after
     key("Escape")              # nothing given
+    time.sleep(1)
+
+    def hand_order(spec):
+        with open(order_file + ".tmp", "w") as f:
+            f.write(spec)
+        os.replace(order_file + ".tmp", order_file)
+
+    hand_order("group_add_bonus_time_30=PRESS")
+    wait_until("the order taken", lambda: not os.path.exists(order_file))
+    time.sleep(1.5)
+    shot("08d_group_order")    # an order for the group, under "ask": nothing done yet
+    key("Right")               # Carry it out (Cancel has the focus)
+    key("Return")
+    wait_log("the group order accepted", "sim agent: order 2 -> applied")
+    wait_until("the extra time in group.json", lambda: group().get("extra_min") == 30)
+    time.sleep(4)
+    hand_order("group_offline_cap=45")
+    wait_until("the second order taken", lambda: not os.path.exists(order_file))
+    time.sleep(1.5)
+    shot("08e_group_buffer_order")
+    key("Return")              # Cancel
+    wait_log("the group order declined", "sim agent: order 3 -> not_confirmed")
+    if group().get("offline_cap_min") != 30:
+        fail(f"a declined order changed the offline buffer: {group()}")
     time.sleep(1)
     key("Left")
     key("Down", steps("dashboard", "play_timer"))

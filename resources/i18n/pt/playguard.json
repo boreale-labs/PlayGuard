@@ -1757,6 +1757,8 @@
         "state_agent_refused": "O agente {} precisa de uma atualização (Ligações › Componentes)",
         "ask_body": "Chegou uma ordem pela ligação remota: {}.\n\nExecutá-la nesta consola?",
         "ask_confirm": "Executar",
+        "group_ask_body": "Chegou uma ordem pela ligação remota: {}.\n\nExecutá-la?",
+        "group_done": "Ordem remota aceite: {}.",
         "done": "Ordem remota executada: {}.",
         "refused": "Ordem remota não executada: {} ({}).",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "bloquear todos os jogos",
             "console_lock_off": "desbloquear os jogos",
             "bonus": "adicionar {} de tempo extra hoje",
+            "group_bonus": "adicionar {} de tempo extra hoje em todas as consolas ligadas",
+            "group_offline_cap": "definir a margem offline de todas as consolas ligadas para {}",
             "stop_today": "terminar o jogo por hoje",
             "unlock": "desbloquear temporariamente o controlo parental",
             "lock_now": "reativar o controlo parental",

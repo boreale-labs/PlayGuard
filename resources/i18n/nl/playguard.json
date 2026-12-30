@@ -1757,6 +1757,8 @@
         "state_agent_refused": "De agent {} moet worden bijgewerkt (Verbindingen › Onderdelen)",
         "ask_body": "Er kwam een opdracht binnen via de verbinding op afstand: {}.\n\nUitvoeren op deze console?",
         "ask_confirm": "Uitvoeren",
+        "group_ask_body": "Er kwam een opdracht binnen via de verbinding op afstand: {}.\n\nUitvoeren?",
+        "group_done": "Opdracht op afstand geaccepteerd: {}.",
         "done": "Opdracht op afstand uitgevoerd: {}.",
         "refused": "Opdracht op afstand niet uitgevoerd: {} ({}).",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "alle games blokkeren",
             "console_lock_off": "games deblokkeren",
             "bonus": "vandaag {} extra tijd toevoegen",
+            "group_bonus": "vandaag {} extra tijd toevoegen op alle gekoppelde consoles",
+            "group_offline_cap": "de offlinebuffer van alle gekoppelde consoles op {} zetten",
             "stop_today": "vandaag niet meer spelen",
             "unlock": "ouderlijk toezicht tijdelijk ontgrendelen",
             "lock_now": "ouderlijk toezicht weer inschakelen",

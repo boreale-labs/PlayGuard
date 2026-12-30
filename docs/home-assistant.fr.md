@@ -218,6 +218,10 @@ l'intégration n'est pas installée.
 - **Demander sur la console** (par défaut) : la console affiche l'ordre et
   demande avant de l'exécuter. Personne devant la console, rien ne se passe ;
   l'ordre attend.
+  Un ordre pour toutes les [consoles liées](fr/features.md#consoles-liées)
+  (temps supplémentaire, tampon hors ligne) demande le code parental sur la
+  console qui le reçoit ; accepté, l’agent l’applique à chacune, et refusé,
+  rien ne change nulle part.
 - **Les exécuter aussitôt** : aucune question, et pas de code PIN demandé pour
   l'ordre (le broker a déjà vérifié qui l'envoie).
 - **Les refuser** : Home Assistant ne fait que regarder.

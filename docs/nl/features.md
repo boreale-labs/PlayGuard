@@ -262,7 +262,17 @@ Daaronder openen twee regels elk een eigen scherm: *Samenvatting* en *Speeltijde
 - Opent meteen met de laatst gelezen cijfers (bewaard op de SD-kaart tussen twee starts), op de achtergrond vernieuwd als ze ouder zijn dan een minuut; Ⓧ leest ze nu opnieuw, met een laadindicator.
 - De tijden zijn bij benadering als de klok van de console is gewijzigd.
 
-**Gekoppelde consoles:** met gekoppelde consoles toont *Activiteit* ook de hele groep, één console of één persoon, met bij elke tijd de console waar die vandaan komt en zonder iets dubbel te tellen. Hoeveel geschiedenis van de andere consoles bewaard wordt, kies je onder *Verbindingen* (*Speeltijd van de andere consoles*).
+### De activiteit van gekoppelde consoles
+
+Met [gekoppelde consoles](#gekoppelde-consoles) verschijnt naast de accounts een label **Deze console**. Het biedt *Deze console*, *Alle gekoppelde consoles*, één console of één persoon (de accounts die onder *Wie speelt* zijn gekoppeld). Een losse console toont hier niets van.
+
+- De cijfers, de weekbalken, *Per console*, *Wie speelde* en de games zijn die van de hele groep in de gekozen periode. Elk cijfer zegt welk deel van welke console komt; een game op twee consoles is één regel.
+- Niets wordt dubbel geteld: de dag van een console komt alleen van die console, en tijd uit een bestand telt niet mee voor de groep.
+- Een afwezige console staat in amber met de datum van haar laatste nieuws: wat ze tot dan speelde, telt mee. Dagen die een console nooit stuurde, gelden als ontbrekend, niet als niet gespeeld.
+- Ⓐ op een console toont alleen die; nog eens, allemaal. Ⓐ op een game die op meerdere consoles is gespeeld zegt hoeveel op elk.
+- Op een dag die van de broker is gelezen worden games niet per persoon uitgesplitst: de totalen zijn compleet en het scherm zegt dat.
+
+Hoeveel geschiedenis van de andere consoles bewaard wordt, kies je onder [Gekoppelde consoles](#gekoppelde-consoles) (*Speeltijd van de andere consoles*).
 
 ## Speeltijdtimer — de week is de editor
 
@@ -551,7 +561,8 @@ Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een 
 - **Instellingen van de groep**: daglimieten, bedtijd, weeklimiet en pauzes zijn op elke gekoppelde console hetzelfde. Wijzig ze op een willekeurige console of in Home Assistant: de wijziging geldt voor allemaal zodra PlayGuard daar is verlaten. Extra tijd die vandaag wordt gegeven geldt voor de groep en telt één keer; *Vandaag niet meer spelen* blijft op de console waar je het kiest. Wat op de ene wordt gespeeld, gaat van de andere af: met 2 u per dag laten 40 minuten op de Switch nog 1 u 20 over op de Switch 2.
 - **Offlinebuffer**: Wat een console nog van de gedeelde tijd mag spelen als ze de andere kwijt is (geen netwerk, broker uit). Intussen houden de andere consoles dezelfde tijd voor haar apart, zodat de groep nooit meer speelt dan de gedeelde tijd. Een console in slaapstand of uitgeschakeld kost de andere dus haar buffer tot ze terug is. Bij 0 wordt niets apart gehouden, en speelt een console alleen niets meer.
 - **Deel voor een console die nooit online is**: Een deel van de gedeelde tijd voor een console die nooit online is en dus niet gekoppeld kan worden: ze houdt haar eigen vaste limiet, en dat deel gaat van de gedeelde tijd van de andere af.
-- De bedtijd mag per dag verschillen, en ook wat er gebeurt als de tijd om is (software onderbroken of alleen een waarschuwing) en het alarm *‘Tijd is om’* worden gedeeld; *Groepsinstellingen* op dit scherm toont alle drie. Ze blijft op de console waar ze wordt gegeven als die voor vandaag gestopt of vergrendeld is, op een dag zonder limiet, of als een opdracht op afstand op de console wordt bevestigd.
+- De bedtijd mag per dag verschillen, en ook wat er gebeurt als de tijd om is (software onderbroken of alleen een waarschuwing) en het alarm *‘Tijd is om’* worden gedeeld; *Groepsinstellingen* op dit scherm toont alle drie. Ze blijft op de console waar ze wordt gegeven als die voor vandaag gestopt of vergrendeld is of op een dag zonder limiet.
+- **Opdrachten van Home Assistant voor de hele groep** (extra tijd, offlinebuffer) worden meteen uitgevoerd als de console die ze ontvangt opdrachten zonder vragen uitvoert. Bij *Vragen op de console* zegt PlayGuard wat de opdracht op alle gekoppelde consoles verandert en vraagt het de pincode van het ouderlijk toezicht; bij weigeren verandert er nergens iets. Extra tijd die naar één gekoppelde console is gestuurd en daar bevestigd, geldt ook voor de groep. De opdracht wacht tot PlayGuard op die console open is.
 - Een koppeling geldt zodra beide consoles ze hebben bevestigd. Met drie consoles wordt elk paar gekoppeld: aanvaard de verzoeken die hier staan.
 - Een console in slaapstand, uitgeschakeld of zonder netwerk kost de andere zijn offlinebuffer tot hij terug is. De pincode wordt nooit gedeeld.
 

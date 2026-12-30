@@ -578,6 +578,7 @@ void agent_tick()
             o.entity.assign(a.entity, strnlen(a.entity, sizeof(a.entity)));
             o.payload.assign(a.payload, strnlen(a.payload, sizeof(a.payload)));
             o.retained = a.retained;
+            o.from_agent = true;
             aurore::Logger::info("sync: order {} from the agent: {}={}", o.id, o.entity, o.payload);
             aurore::Logger::debug("sync: order {} retained {}, kind {}", o.id, o.retained ? "yes" : "no", (int)o.intent.kind);
             s_queue.push_back(o);

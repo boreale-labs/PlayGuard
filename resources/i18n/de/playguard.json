@@ -1757,6 +1757,8 @@
         "state_agent_refused": "Der Agent {} muss aktualisiert werden (Verbindungen › Komponenten)",
         "ask_body": "Ein Befehl kam über die Fernverbindung: {}.\n\nAuf dieser Konsole ausführen?",
         "ask_confirm": "Ausführen",
+        "group_ask_body": "Ein Befehl kam über die Fernverbindung: {}.\n\nAusführen?",
+        "group_done": "Fernbefehl angenommen: {}.",
         "done": "Fernbefehl ausgeführt: {}.",
         "refused": "Fernbefehl nicht ausgeführt: {} ({}).",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "alle Spiele sperren",
             "console_lock_off": "Spiele wieder freigeben",
             "bonus": "heute {} Zusatzzeit hinzufügen",
+            "group_bonus": "heute {} Zusatzzeit für alle verknüpften Konsolen hinzufügen",
+            "group_offline_cap": "den Offline-Puffer aller verknüpften Konsolen auf {} setzen",
             "stop_today": "heute nicht mehr spielen",
             "unlock": "die Altersbeschränkungen vorübergehend aufheben",
             "lock_now": "die Altersbeschränkungen wieder aktivieren",
