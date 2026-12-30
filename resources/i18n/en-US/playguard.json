@@ -1757,6 +1757,8 @@
         "state_agent_refused": "The agent {} needs an update (Connections › Components)",
         "ask_body": "An order came through the remote link: {}.\n\nCarry it out on this console?",
         "ask_confirm": "Carry it out",
+        "group_ask_body": "An order came through the remote link: {}.\n\nCarry it out?",
+        "group_done": "Remote order accepted: {}.",
         "done": "Remote order done: {}.",
         "refused": "Remote order not done: {} ({}).",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "block all games",
             "console_lock_off": "unblock games",
             "bonus": "add {} of extra time today",
+            "group_bonus": "add {} of extra time today on all linked consoles",
+            "group_offline_cap": "set the offline buffer of all linked consoles to {}",
             "stop_today": "no more play today",
             "unlock": "unlock parental controls temporarily",
             "lock_now": "turn parental controls back on",

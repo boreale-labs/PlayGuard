@@ -1757,6 +1757,8 @@
         "state_agent_refused": "L'agent {} doit être mis à jour (Connexions › Composants)",
         "ask_body": "Un ordre est arrivé par le lien à distance : {}.\n\nL'exécuter sur cette console ?",
         "ask_confirm": "Exécuter",
+        "group_ask_body": "Un ordre est arrivé par le lien à distance : {}.\n\nL'exécuter ?",
+        "group_done": "Ordre à distance accepté : {}.",
         "done": "Ordre à distance exécuté : {}.",
         "refused": "Ordre à distance non exécuté : {} ({}).",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "bloquer tous les jeux",
             "console_lock_off": "débloquer les jeux",
             "bonus": "ajouter {} de temps en plus aujourd'hui",
+            "group_bonus": "ajouter {} de temps en plus aujourd'hui, pour toutes les consoles liées",
+            "group_offline_cap": "régler le tampon hors ligne de toutes les consoles liées sur {}",
             "stop_today": "fin du jeu pour aujourd'hui",
             "unlock": "déverrouiller temporairement le contrôle parental",
             "lock_now": "réactiver le contrôle parental",

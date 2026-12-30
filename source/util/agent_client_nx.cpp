@@ -52,6 +52,18 @@ bool available()
 
 static Result send_buffer(u32 cmd, const void* data, size_t size);
 
+// After each Hello: this PlayGuard can ask the parent about an order for the
+// group of linked consoles (under "ask", the agent only hands those to one
+// that says so). An agent from before answers AGENT_RC_UNKNOWN_CMD.
+static void confirms_group()
+{
+    const u8 on = 1;
+    const Result rc = checked(serviceDispatchIn(&s_srv, AgentCmd_ConfirmsGroup, on));
+    if (R_SUCCEEDED(rc)) aurore::Logger::debug("agent: told that orders for the group can be confirmed here");
+    else if (rc == AGENT_RC_UNKNOWN_CMD) aurore::Logger::debug("agent: an earlier agent, orders for the group are not handed over");
+    else aurore::Logger::warning("agent: not told that group orders can be confirmed here: {:#x}", (unsigned)rc);
+}
+
 bool open(AgentHelloReply* reply, Result* rc_out)
 {
     std::memset(reply, 0, sizeof(*reply));
@@ -84,6 +96,7 @@ bool open(AgentHelloReply* reply, Result* rc_out)
         const Result vrc = send_buffer(AgentCmd_SetAppVersion, whole.data(), whole.size());
         aurore::Logger::debug("agent: whole version sent ({} characters): {:#x}", whole.size(), (unsigned)vrc);
     }
+    confirms_group();
     return true;
 }
 

@@ -262,7 +262,17 @@ Abaixo, duas linhas abrem cada uma a sua própria tela: *Resumo* e *Horas de jog
 - Abre na hora com os últimos números lidos (guardados no cartão SD entre uma execução e outra), atualizados em segundo plano quando têm mais de um minuto; Ⓧ os lê de novo agora, com um indicador de carregamento.
 - Os tempos são aproximados se o relógio do console foi alterado.
 
-**Consoles vinculados:** com consoles vinculados, *Atividade* mostra também o grupo todo, um console ou uma pessoa, indicando de qual console vem cada tempo e sem contar nada duas vezes. Quanto do histórico dos outros consoles guardar é escolhido em *Conexões* (*Tempo de jogo dos outros consoles*).
+### A atividade dos consoles vinculados
+
+Com [consoles vinculados](#consoles-vinculados), ao lado das contas aparece uma etiqueta **Este console**. Ela oferece *Este console*, *Todos os consoles vinculados*, um console ou uma pessoa (as contas associadas em *Quem joga*). Um console sozinho não mostra nada disso.
+
+- Os números, as barras da semana, *Por console*, *Quem jogou* e os jogos são os do grupo inteiro no período escolhido. Cada número diz que parte vem de cada console; um jogo jogado em dois consoles é uma linha só.
+- Nada é contado duas vezes: o dia de um console vem só dele, e o tempo importado de um arquivo não entra nos números do grupo.
+- Um console ausente é indicado em âmbar com a data das últimas notícias: o que ele jogou até ali conta. Os dias que um console nunca enviou são dados como faltando, não como não jogados.
+- Ⓐ em um console mostra só esse; de novo, todos. Ⓐ em um jogo jogado em vários consoles diz quanto em cada um.
+- Em um dia lido do broker, os jogos não são separados por pessoa: os totais estão completos e a tela informa isso.
+
+Quanto do histórico dos outros consoles é guardado se escolhe em [Consoles vinculados](#consoles-vinculados) (*Tempo de jogo dos outros consoles*).
 
 ## Tempo de jogo — a semana é o editor
 
@@ -551,7 +561,8 @@ Vincule os consoles em que a mesma criança joga, por exemplo um Switch e um Swi
 - **Configurações do grupo**: os limites diários, o horário de dormir, o limite semanal e as pausas são os mesmos em cada console vinculado. Mude em qualquer um deles ou pelo Home Assistant: a mudança vale para todos assim que o PlayGuard for fechado neles. O tempo extra dado hoje vale para o grupo e conta uma vez só; *Encerrar o jogo por hoje* fica no console onde for escolhido. O que é jogado em um é descontado dos outros: com 2 h por dia, 40 minutos no Switch deixam 1 h 20 no Switch 2.
 - **Margem offline**: O que um console ainda pode jogar do tempo em comum quando perdeu os outros (sem rede, broker parado). Enquanto isso, os outros consoles reservam o mesmo tempo para ele, para que o grupo nunca jogue mais do que o tempo em comum. Um console em modo de repouso ou desligado custa, portanto, a margem dele aos outros até voltar. Com 0, nada é reservado, e um console sozinho não joga mais.
 - **Parte reservada para um console nunca online**: Uma parte do tempo em comum reservada para um console que nunca fica online e, por isso, não pode ser vinculado: ele mantém o próprio limite fixo, e essa parte é descontada do tempo em comum dos outros.
-- A hora de dormir pode mudar de um dia para o outro, e também são compartilhados o que acontece quando o tempo acaba (software suspenso ou só um aviso) e o alarme de *tempo esgotado*; *Configurações do grupo*, nesta tela, mostra os três. Ele fica no console onde é dado quando este foi parado por hoje ou está bloqueado, em um dia sem limite, ou quando uma ordem remota é confirmada no console.
+- A hora de dormir pode mudar de um dia para o outro, e também são compartilhados o que acontece quando o tempo acaba (software suspenso ou só um aviso) e o alarme de *tempo esgotado*; *Configurações do grupo*, nesta tela, mostra os três. Ele fica no console onde é dado quando este foi parado por hoje ou está bloqueado ou em um dia sem limite.
+- **As ordens do Home Assistant para todo o grupo** (tempo extra, margem offline) são executadas na hora quando o console que as recebe executa ordens sem perguntar. Com *Perguntar no console*, o PlayGuard diz o que a ordem muda em todos os consoles vinculados e pede o PIN parental; se recusada, nada muda em lugar nenhum. O tempo extra enviado a um só console vinculado e confirmado nele também é do grupo. A ordem espera o PlayGuard estar aberto naquele console.
 - Um vínculo vale quando os dois consoles o confirmaram. Com três consoles, cada par é vinculado: aceite os pedidos mostrados aqui.
 - Um console em modo de repouso, desligado ou sem rede custa aos outros a sua margem offline até voltar. O PIN nunca é compartilhado.
 

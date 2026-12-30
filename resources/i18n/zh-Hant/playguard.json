@@ -1757,6 +1757,8 @@
         "state_agent_refused": "代理程式 {} 需要更新（連線 › 元件）",
         "ask_body": "透過遠端連線收到一則指令：{}。\n\n要在這台主機上執行嗎？",
         "ask_confirm": "執行",
+        "group_ask_body": "透過遠端連線收到一則指令：{}。\n\n要執行嗎？",
+        "group_done": "遠端指令已接受：{}。",
         "done": "遠端指令已執行：{}。",
         "refused": "遠端指令未執行：{}（{}）。",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "封鎖所有遊戲",
             "console_lock_off": "解除封鎖遊戲",
             "bonus": "今天延長 {}",
+            "group_bonus": "為所有已連結的主機今天延長 {}",
+            "group_offline_cap": "將所有已連結主機的離線餘裕設為 {}",
             "stop_today": "停止今天的遊玩",
             "unlock": "暫時解除家長監護",
             "lock_now": "重新啟用家長監護",

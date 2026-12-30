@@ -1757,6 +1757,8 @@
         "state_agent_refused": "代理程序 {} 需要更新（连接 › 组件）",
         "ask_body": "通过远程连接收到一条指令：{}。\n\n要在这台主机上执行吗？",
         "ask_confirm": "执行",
+        "group_ask_body": "通过远程连接收到一条指令：{}。\n\n要执行吗？",
+        "group_done": "远程指令已接受：{}。",
         "done": "远程指令已执行：{}。",
         "refused": "远程指令未执行：{}（{}）。",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "阻止所有游戏",
             "console_lock_off": "解除游戏阻止",
             "bonus": "今天加时 {}",
+            "group_bonus": "为所有已关联的主机今天加时 {}",
+            "group_offline_cap": "将所有已关联主机的离线余量设为 {}",
             "stop_today": "今天停止游玩",
             "unlock": "暂时解除家长控制",
             "lock_now": "重新启用家长控制",

@@ -27,6 +27,7 @@ struct Order
     SyncIntent  intent{};
     std::string entity, payload;
     bool        retained = false;
+    bool        from_agent = false;   // handed over by the agent sysmodule
 };
 
 // What the order asks, as a sentence ("Set Monday's limit to 2 h").

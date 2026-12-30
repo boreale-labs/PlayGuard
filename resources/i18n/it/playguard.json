@@ -1757,6 +1757,8 @@
         "state_agent_refused": "L'agente {} deve essere aggiornato (Connessioni › Componenti)",
         "ask_body": "È arrivato un comando dal collegamento remoto: {}.\n\nEseguirlo su questa console?",
         "ask_confirm": "Esegui",
+        "group_ask_body": "È arrivato un comando dal collegamento remoto: {}.\n\nEseguirlo?",
+        "group_done": "Comando remoto accettato: {}.",
         "done": "Comando remoto eseguito: {}.",
         "refused": "Comando remoto non eseguito: {} ({}).",
         "orders": {
@@ -1769,6 +1771,8 @@
             "console_lock_on": "bloccare tutti i giochi",
             "console_lock_off": "sbloccare i giochi",
             "bonus": "aggiungere {} di tempo extra oggi",
+            "group_bonus": "aggiungere {} di tempo extra oggi su tutte le console collegate",
+            "group_offline_cap": "impostare a {} il margine offline di tutte le console collegate",
             "stop_today": "basta giocare per oggi",
             "unlock": "sbloccare temporaneamente il filtro famiglia",
             "lock_now": "riattivare il filtro famiglia",
