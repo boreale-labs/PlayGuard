@@ -2440,6 +2440,9 @@
         },
         "linked_reserved": {
             "what": "A part of the shared time kept for a console that never comes online and so cannot be linked: it keeps its own fixed limit, and that part is taken off the shared time of the others."
+        },
+        "linked_people": {
+            "what": "PlayGuard proposes the accounts that carry the same name on several consoles, accents and capitals aside. Nothing is matched until you confirm it. The others are matched by hand, one line at a time."
         }
     },
     "sections": {
@@ -2551,6 +2554,35 @@
             "other_group": "This console is linked in another group. Unlink it from that one first.",
             "no_week": "The play timer's limits of this console cannot be read.",
             "no_id": "This console has no identifier on the broker yet. Turn on its link first (Connections › Home Assistant)."
+        },
+        "people": {
+            "section": "Who plays",
+            "here": "This console",
+            "unmatched": "Not matched",
+            "apart": "On its own",
+            "unnamed": "Account without a name",
+            "propose": "Match accounts by name",
+            "matches_one": "1 match to confirm",
+            "matches": "{} matches to confirm",
+            "propose_ask": "Count these accounts as the same person?",
+            "propose_line": "{}: {}",
+            "propose_yes": "Match",
+            "separate_ask": "Separate the accounts of {}? Each one is then counted on its own.",
+            "separate": "Separate",
+            "same_as": "Same person as {}",
+            "keep_apart": "Keep on its own",
+            "nothing": "No account of another console to match {} with.",
+            "pick_about": "Who plays this account?",
+            "about": "Match the accounts of one person on several consoles, so that their play time can be counted together. A renamed account stays matched.",
+            "waiting": "The accounts of {} have not arrived yet.",
+            "newer": "Who plays was written by a newer PlayGuard: it is left as it is.",
+            "not_possible": "That match is not possible.",
+            "done": {
+                "matched": "Accounts matched",
+                "separated": "Accounts of {} separated",
+                "joined": "{} matched with {}",
+                "apart": "{} kept on its own"
+            }
         }
     }
 }

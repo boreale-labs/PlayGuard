@@ -28,6 +28,7 @@ struct Fake
 {
     std::string id, name, model, role;
     int played = 0;
+    std::vector<std::string> accounts;   // nicknames, for who plays
 };
 
 constexpr const char* THEIR_GROUP = "c0ffee01";   // the group of the console that asks
@@ -56,8 +57,9 @@ std::vector<Fake> fakes()
     for (const std::string& entry : split(spec, ';')) {
         const std::vector<std::string> f = split(entry, '|');
         if (f.size() < 4 || !sync_group_console_ok(f[0].c_str())) continue;
-        Fake k{ f[0], f[1], f[2], f[3], 0 };
+        Fake k{ f[0], f[1], f[2], f[3], 0, {} };
         if (f.size() > 4) k.played = std::atoi(f[4].c_str());
+        if (f.size() > 5) k.accounts = split(f[5], ',');
         out.push_back(std::move(k));
     }
     return out;
@@ -124,6 +126,22 @@ std::string card_of(const Fake& k, const SyncGroup& mine, const std::string& sel
     return std::string(out, n);
 }
 
+// The `names` of a linked console, as the agent puts it away.
+void write_names(const Fake& k)
+{
+    std::string doc = "{\"schema\":1,\"games\":{},\"accounts\":{";
+    for (size_t i = 0; i < k.accounts.size(); i++) {
+        char uid[33];
+        std::snprintf(uid, sizeof(uid), "%.8s%024zx", k.id.c_str(), i + 1);
+        doc += std::string(i ? "," : "") + "\"" + uid + "\":\"" + k.accounts[i] + "\"";
+    }
+    doc += "}}";
+    const std::string dir = paths::nand_dir() + "/sync/peers/" + k.id;
+    std::string       why;
+    if (!paths::ensure_dir(dir) || !paths::atomic_write(dir + "/names.json", doc, &why))
+        aurore::Logger::warning("sim agent: the accounts of a console not written: {}", why);
+}
+
 void write(const std::string& path, const std::string& text)
 {
     std::string why;
@@ -167,6 +185,7 @@ void turn()
         const SyncGroupMember* m = l.group.valid ? sync_group_member(&l.group, k.id.c_str()) : nullptr;
         if (!m || m->state != SyncMember_Linked) continue;
         const bool away = k.role == "away";
+        if (!k.accounts.empty()) write_names(k);
         sync_group_peers_availability(&peers, &l.group, self.c_str(), k.id.c_str(), away ? "offline" : "online", away ? 7 : 6,
                                       away ? 1 : now);
         const std::string state = std::string("{\"schema\":1,\"ts\":") + std::to_string((long long)std::time(nullptr)) + ",\"local_date\":\"" + date +

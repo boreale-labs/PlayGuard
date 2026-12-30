@@ -64,7 +64,7 @@ JSON_HPP := library/aurore/library/include/aurore/extern/nlohmann/json.hpp
 SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/mqtt_packet.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_apply.c \
              $(PG)/sync/sync_records.c $(PG)/sync/sync_entities.c $(PG)/sync/sync_discovery.c $(PG)/sync/sync_state.c \
              $(PG)/sync/sync_system.c $(PG)/sync/sync_games.c $(PG)/sync/sync_watch.c $(PG)/sync/sync_icons.c $(PG)/sync/sync_titles.c \
-             $(PG)/sync/sync_notices.c $(PG)/sync/sync_group.c $(PG)/sync/sync_common.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_notices.c \
+             $(PG)/sync/sync_notices.c $(PG)/sync/sync_group.c $(PG)/sync/sync_people.c $(PG)/sync/sync_common.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_notices.c \
              $(PG)/core/console_info_pure.c
 
 .PHONY: all switch2 clean dist nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
@@ -329,6 +329,14 @@ linked_logic_SRC   := source/action/linked_logic.cpp tests/linked_logic/test.cpp
 linked_logic_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 linked_logic_CSRC  := $(PG)/sync/sync_group.c $(PG)/sync/sync_common.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_kv.c
 linked_logic_CFLAGS := $(limits_flow_CFLAGS)
+people_logic_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/profiles.cpp source/action/people_logic.cpp tests/people_logic/test.cpp
+people_logic_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
+people_logic_CSRC  := $(PG)/sync/sync_group.c $(PG)/sync/sync_people.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c
+people_logic_CFLAGS := $(limits_flow_CFLAGS)
+people_store_SRC   := $(KIT)/util/paths.cpp source/util/people_store.cpp tests/people_store/test.cpp
+people_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
+people_store_CSRC  := $(PG)/sync/sync_group.c $(PG)/sync/sync_people.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c
+people_store_CFLAGS := $(limits_flow_CFLAGS)
 group_store_SRC   := $(KIT)/util/paths.cpp source/util/group_store.cpp tests/group_store/test.cpp
 group_store_FLAGS := $(TEST_CXXFLAGS) -I$(PG) -Ilibrary/boreale-link/source
 group_store_CSRC  := $(PG)/sync/sync_group.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_jread.c

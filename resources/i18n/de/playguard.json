@@ -2440,6 +2440,9 @@
         },
         "linked_reserved": {
             "what": "Ein Teil der gemeinsamen Zeit für eine Konsole, die nie online ist und deshalb nicht verknüpft werden kann: Sie behält ihr eigenes festes Limit, und dieser Teil wird von der gemeinsamen Zeit der anderen abgezogen."
+        },
+        "linked_people": {
+            "what": "PlayGuard schlägt die Konten vor, die auf mehreren Konsolen gleich heißen, ohne Rücksicht auf Akzente und Großschreibung. Ohne deine Bestätigung wird nichts zugeordnet. Die übrigen ordnest du von Hand zu, Zeile für Zeile."
         }
     },
     "sections": {
@@ -2551,6 +2554,35 @@
             "other_group": "Diese Konsole ist in einer anderen Gruppe verknüpft. Trenne sie zuerst von jener.",
             "no_week": "Die Timer-Limits dieser Konsole können nicht gelesen werden.",
             "no_id": "Diese Konsole hat noch keine Kennung am Broker. Schalte zuerst ihre Verbindung ein (Verbindungen › Home Assistant)."
+        },
+        "people": {
+            "section": "Wer spielt",
+            "here": "Diese Konsole",
+            "unmatched": "Nicht zugeordnet",
+            "apart": "Für sich",
+            "unnamed": "Konto ohne Namen",
+            "propose": "Konten nach Namen zuordnen",
+            "matches_one": "1 Zuordnung zu bestätigen",
+            "matches": "{} Zuordnungen zu bestätigen",
+            "propose_ask": "Diese Konten als dieselbe Person zählen?",
+            "propose_line": "{}: {}",
+            "propose_yes": "Zuordnen",
+            "separate_ask": "Die Konten von {} trennen? Jedes wird dann für sich gezählt.",
+            "separate": "Trennen",
+            "same_as": "Dieselbe Person wie {}",
+            "keep_apart": "Für sich lassen",
+            "nothing": "Kein Konto einer anderen Konsole, das sich {} zuordnen lässt.",
+            "pick_about": "Wer spielt mit diesem Konto?",
+            "about": "Ordne die Konten einer Person auf mehreren Konsolen einander zu, damit ihre Spielzeit zusammen gezählt werden kann. Ein umbenanntes Konto bleibt zugeordnet.",
+            "waiting": "Die Konten von {} sind noch nicht angekommen.",
+            "newer": "„Wer spielt“ wurde von einem neueren PlayGuard geschrieben und bleibt unverändert.",
+            "not_possible": "Diese Zuordnung ist nicht möglich.",
+            "done": {
+                "matched": "Konten zugeordnet",
+                "separated": "Konten von {} getrennt",
+                "joined": "{} mit {} zugeordnet",
+                "apart": "{} bleibt für sich"
+            }
         }
     }
 }

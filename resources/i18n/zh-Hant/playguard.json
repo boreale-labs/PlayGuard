@@ -2440,6 +2440,9 @@
         },
         "linked_reserved": {
             "what": "為一台從不連線、因而無法連結的主機保留的一部分共用時間：它維持自己的固定上限，這部分時間會從其他主機的共用時間中扣除。"
+        },
+        "linked_people": {
+            "what": "PlayGuard 會提出在多台主機上同名的使用者（忽略大小寫和重音符號）。未經你確認不會做任何對應。其餘使用者請逐行手動對應。"
         }
     },
     "sections": {
@@ -2551,6 +2554,35 @@
             "other_group": "這台主機已在另一個群組中連結。請先在那裡解除連結。",
             "no_week": "無法讀取這台主機的計時器上限。",
             "no_id": "這台主機在 broker 上還沒有 ID。請先開啟它的連線（連線 › Home Assistant）。"
+        },
+        "people": {
+            "section": "誰在玩",
+            "here": "本機",
+            "unmatched": "未對應",
+            "apart": "單獨",
+            "unnamed": "未命名的使用者",
+            "propose": "依名稱對應使用者",
+            "matches_one": "1 項對應待確認",
+            "matches": "{} 項對應待確認",
+            "propose_ask": "將這些使用者算作同一個人？",
+            "propose_line": "{}：{}",
+            "propose_yes": "對應",
+            "separate_ask": "分開 {} 的使用者？之後每個使用者單獨計算。",
+            "separate": "分開",
+            "same_as": "與 {} 是同一個人",
+            "keep_apart": "保持單獨",
+            "nothing": "沒有可與 {} 對應的其他主機使用者。",
+            "pick_about": "誰在使用這個使用者？",
+            "about": "將同一個人在多台主機上的使用者對應起來，以便合併計算遊玩時間。使用者改名後仍保持對應。",
+            "waiting": "尚未收到 {} 的使用者。",
+            "newer": "「誰在玩」由較新版本的 PlayGuard 寫入，保持原樣。",
+            "not_possible": "無法這樣對應。",
+            "done": {
+                "matched": "已對應使用者",
+                "separated": "已分開 {} 的使用者",
+                "joined": "已將 {} 與 {} 對應",
+                "apart": "{} 保持單獨"
+            }
         }
     }
 }

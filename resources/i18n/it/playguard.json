@@ -2440,6 +2440,9 @@
         },
         "linked_reserved": {
             "what": "Una parte del tempo comune tenuta per una console che non è mai online e quindi non può essere collegata: mantiene il proprio limite fisso, e quella parte viene tolta dal tempo comune delle altre."
+        },
+        "linked_people": {
+            "what": "PlayGuard propone gli account che hanno lo stesso nome su più console, senza contare accenti e maiuscole. Nulla viene associato senza la tua conferma. Gli altri si associano a mano, una riga alla volta."
         }
     },
     "sections": {
@@ -2551,6 +2554,35 @@
             "other_group": "Questa console è collegata in un altro gruppo. Scollegala prima da quello.",
             "no_week": "I limiti del timer di questa console non possono essere letti.",
             "no_id": "Questa console non ha ancora un identificativo sul broker. Attiva prima il suo collegamento (Connessioni › Home Assistant)."
+        },
+        "people": {
+            "section": "Chi gioca",
+            "here": "Questa console",
+            "unmatched": "Non associato",
+            "apart": "A parte",
+            "unnamed": "Account senza nome",
+            "propose": "Associa gli account per nome",
+            "matches_one": "1 associazione da confermare",
+            "matches": "{} associazioni da confermare",
+            "propose_ask": "Contare questi account come la stessa persona?",
+            "propose_line": "{}: {}",
+            "propose_yes": "Associa",
+            "separate_ask": "Separare gli account di {}? Ognuno verrà contato a parte.",
+            "separate": "Separa",
+            "same_as": "Stessa persona di {}",
+            "keep_apart": "Lascia a parte",
+            "nothing": "Nessun account di un’altra console da associare a {}.",
+            "pick_about": "Chi gioca con questo account?",
+            "about": "Associa gli account di una stessa persona su più console, così il suo tempo di gioco si conta insieme. Un account rinominato resta associato.",
+            "waiting": "Gli account di {} non sono ancora arrivati.",
+            "newer": "Chi gioca è stato scritto da un PlayGuard più recente: resta com’è.",
+            "not_possible": "Questa associazione non è possibile.",
+            "done": {
+                "matched": "Account associati",
+                "separated": "Account di {} separati",
+                "joined": "{} associato a {}",
+                "apart": "{} lasciato a parte"
+            }
         }
     }
 }
