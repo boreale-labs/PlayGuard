@@ -283,5 +283,20 @@
  "step_first_text": "PlayGuard fragt nach einer Geheimzahl und einem Limit für den Tag. Für heute Abend reicht das.",
  "close_title": "Fertig noch vor heute Abend",
  "close_text": "Installieren Sie es jetzt, oder sehen Sie sich erst alle Bildschirme an.",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "Auf den Konsolen der Besucher",
+  "reports_text": "Was Besucher über ihren eigenen Versuch berichten. Jede Antwort ist die Erfahrung einer Person, kein Beweis: Sie ändert nichts an der oben genannten Unterstützung.",
+  "reports_count": "Antworten: {n}",
+  "reports_empty": "Noch hat niemand berichtet, wie es auf der eigenen Konsole läuft. Ausprobiert? Deine Antwort hilft dem Nächsten.",
+  "reports_one": "Nur eine Antwort: Sie sagt, wie es für eine Person lief, mehr nicht.",
+  "reports_works": "Funktioniert",
+  "reports_partly": "Funktioniert, mit Problemen",
+  "reports_fails": "Funktioniert nicht",
+  "reports_firmware": "Firmware {version}",
+  "reports_more": "Andere Firmware-Versionen, Antworten: {n}",
+  "reports_typed": "Antworten von Besuchern zu dieser Firmware: {n}",
+  "reports_author": "Autor",
+  "reports_write": "Sagen, wie es lief",
+  "reports_how": "Du brauchst ein GitHub-Konto. Die Antwort ist öffentlich und das Formular auf Englisch. Pro Konsole, Firmware und PlayGuard-Version zählt eine: die neueste. Sie erscheint hier wenige Minuten später.",
+  "reports_from": "Die Antworten werden beim Öffnen dieser Seite von GitHub geladen."
 }

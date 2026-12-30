@@ -84,6 +84,13 @@ DOC_FOLDERS = {"fr-CA": "fr"}
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; "
        f"font-src 'self'; connect-src 'self' {boreale.UMAMI_GATEWAY}; object-src 'none'; base-uri 'none'; "
        "form-action 'none'")
+# Visitors' console reports on the compatibility page: the file
+# .github/workflows/console-reports.yml writes, on the branch of that name, read
+# by the visitor's browser (site/assets/reports.js). That page alone may reach it.
+REPORTS_HOST = "https://raw.githubusercontent.com"
+REPORTS_URL = f"{REPORTS_HOST}/boreale-labs/PlayGuard/console-reports/console-reports.json"
+REPORTS_FORM = f"{REPO_URL}/discussions/new?category=console-reports"
+REPORTS_WORDS = ("count", "empty", "one", "works", "partly", "fails", "firmware", "more", "typed", "author")
 # The console's screens tools/site_screenshots.mjs takes in each language,
 # which the documentation shows in the page's.
 LOCALIZED_SHOTS = ["dashboard", "play_timer", "per_day", "activity", "activity_game", "restrictions", "protection", "console",
@@ -436,6 +443,13 @@ def home_title(t):
     return f"PlayGuard — {t('tagline', escape=False)}"
 
 
+def csp(body):
+    """CSP, and for the page that shows the console reports, where they are read."""
+    if 'id="console-reports"' not in body:
+        return CSP
+    return CSP.replace("connect-src 'self'", f"connect-src 'self' {REPORTS_HOST}")
+
+
 def page(t, lang, to_root, path, title, body, description=None, body_class="", full_title=None, structured=(),
          markdown_url=None, indexed=True, hero="", home=False, lost=""):
     """A whole page: `path` is its place under the language's folder ('' or 'docs/x/').
@@ -480,7 +494,7 @@ def page(t, lang, to_root, path, title, body, description=None, body_class="", f
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="{CSP}">
+  <meta http-equiv="Content-Security-Policy" content="{csp(body)}">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{description}">
@@ -601,6 +615,18 @@ def compat_check(t):
             f'<label for="compat-fw">{t("compat_field")}</label>'
             f'<input id="compat-fw" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="{high}">'
             f'<p class="compat-result" aria-live="polite"></p></div>\n')
+
+
+def console_reports(t, to_root):
+    """The compatibility page's console reports, hidden until reports.js has
+    read them: what visitors say of their own try, never what is supported."""
+    words = "".join(f'<span data-w="{key}">{t(f"reports_{key}")}</span>' for key in REPORTS_WORDS)
+    return (f'<div class="rp" id="console-reports" hidden data-answers="{REPORTS_URL}">'
+            f'<p class="rp-title"><strong>{t("reports_title")}</strong></p><p class="rp-lede">{t("reports_text")}</p>'
+            f'<template class="rp-words">{words}</template><div class="rp-found" aria-live="polite"></div>'
+            f'<p><a class="button" href="{REPORTS_FORM}">{t("reports_write")}</a></p>'
+            f'<p class="rp-how">{t("reports_how")} {t("reports_from")}</p></div>\n'
+            f'<script src="{to_root}assets/reports.js" defer></script>\n')
 
 
 def locked_out_anchor(lang):
@@ -735,6 +761,11 @@ def doc_body(t, lang, to_root, page_name, assets):
         if page_name == "compatibility":
             folded = compat_check(t) + folded
         shown = body[:end] + folded + body[end:]
+    # Before the page's second section, after what PlayGuard supports.
+    if page_name == "compatibility":
+        sections = [m.start() for m in re.finditer(r"<h2 ", shown)]
+        at = sections[1] if len(sections) > 1 else len(shown)
+        shown = shown[:at] + console_reports(t, to_root) + shown[at:]
     # main's sections the release had not: "New", in any language (a
     # translation keeps the English page's sections, in the same order).
     new = set() if DOCSET.tag else NEW_SECTIONS.get(page_name, set())

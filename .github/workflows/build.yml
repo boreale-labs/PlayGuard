@@ -374,6 +374,7 @@ jobs:
           check "boreale.dev's capture of a release (its pull request)" python3 tools/test_boreale_shot.py
           check "Recovery sysmodule's manifest" python3 tools/test_rescue_manifest.py
           check "Agent carried in the .nro" python3 tools/test_carry_agent.py
+          check "Website's console reports" python3 tools/test_console_reports.py
           check "Python tools compile" python3 -m py_compile tools/*.py
           exit $status
       # A translation of the user guide whose English page changed since it

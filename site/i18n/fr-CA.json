@@ -283,5 +283,20 @@
  "step_first_text": "PlayGuard demande un NIP et une limite pour la journée. Pour ce soir, cela suffit.",
  "close_title": "Prêt avant ce soir",
  "close_text": "Installez-le maintenant, ou parcourez d'abord tous les écrans.",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "Sur les consoles des visiteurs",
+  "reports_text": "Ce que des visiteurs disent de leur propre essai. Chaque réponse est l'expérience d'une personne, pas une preuve : elle ne change pas la compatibilité annoncée ci-dessus.",
+  "reports_count": "Réponses : {n}",
+  "reports_empty": "Personne n'a encore dit comment ça tourne sur sa console. Vous l'avez essayé ? Votre réponse aidera la prochaine personne.",
+  "reports_one": "Une seule réponse : elle dit comment ça s'est passé pour une personne, pas plus.",
+  "reports_works": "Ça marche",
+  "reports_partly": "Ça marche, avec des soucis",
+  "reports_fails": "Ça ne marche pas",
+  "reports_firmware": "Firmware {version}",
+  "reports_more": "Autres firmwares, réponses : {n}",
+  "reports_typed": "Réponses de visiteurs sur ce firmware : {n}",
+  "reports_author": "Auteur",
+  "reports_write": "Dire comment ça s'est passé",
+  "reports_how": "Il faut un compte GitHub. La réponse est publique et le formulaire est en anglais. Une réponse compte par console, firmware et version de PlayGuard : la dernière. Elle s'affiche ici quelques minutes après.",
+  "reports_from": "Les réponses sont lues sur GitHub à l'ouverture de cette page."
 }

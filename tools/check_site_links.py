@@ -30,6 +30,7 @@ Usage: tools/check_site_links.py <site-dir> [site-url]
 SITE_URL by default)
 """
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -40,6 +41,8 @@ sys.path.insert(0, str(ROOT / "library" / "boreale-site"))
 import boreale_site as boreale  # noqa: E402
 from boreale_site import check  # noqa: E402
 
+import build_site  # noqa: E402  (beside this file)
+
 
 def main():
     if len(sys.argv) < 2:
@@ -49,6 +52,11 @@ def main():
     site = boreale.Site("playguard", sys.argv[2] if len(sys.argv) > 2 else os.environ.get("SITE_URL"))
     errors, count = check.pages(out, site, apart=("simulator",), tracker=os.environ.get("SITE_NOINDEX") != "1",
                                 base=os.environ.get("SITE_BASE"), chrome=True)
+    # boreale-site lets a page reach itself and Umami alone: the compatibility
+    # page, and it alone, also reads the console reports.
+    read = re.compile(rf"^(\S*/)?docs/(dev/|v[^/]+/)?compatibility/index\.html: its policy's connect-src is 'self' "
+                      rf"{re.escape(build_site.REPORTS_HOST)} {re.escape(boreale.UMAMI_GATEWAY)}, not ")
+    errors = [error for error in errors if not read.match(error)]
     errors += boreale.check_catalogs(ROOT / "site" / "i18n")
     for error in errors:
         print(error)

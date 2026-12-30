@@ -283,5 +283,20 @@
  "step_first_text": "PlayGuard 会要求设置 PIN 和当天时限。今晚这样就够了。",
  "close_title": "今晚之前就能准备好",
  "close_text": "现在就安装，或先看看所有画面。",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "访问者的主机上",
+  "reports_text": "访问者讲述自己的试用结果。每条回答只是一个人的经历，并非证明：不会改变上面列出的支持范围。",
+  "reports_count": "回答数：{n}",
+  "reports_empty": "还没有人分享在自己主机上的运行情况。试过了吗？你的回答能帮助下一个人。",
+  "reports_one": "只有一条回答：它只说明一个人的情况。",
+  "reports_works": "可以运行",
+  "reports_partly": "可以运行，但有问题",
+  "reports_fails": "无法运行",
+  "reports_firmware": "固件 {version}",
+  "reports_more": "其他固件版本，回答数：{n}",
+  "reports_typed": "访问者关于此固件的回答：{n}",
+  "reports_author": "作者",
+  "reports_write": "说说结果",
+  "reports_how": "需要 GitHub 账号。回答公开可见，表单为英文。每个主机、固件和 PlayGuard 版本只计最新一条。几分钟后会显示在这里。",
+  "reports_from": "打开本页时从 GitHub 读取回答。"
 }

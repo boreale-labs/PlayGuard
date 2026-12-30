@@ -283,5 +283,20 @@
  "step_first_text": "PlayGuard vraagt om een pincode en een limiet voor de dag. Voor vanavond is dat genoeg.",
  "close_title": "Klaar voor vanavond",
  "close_text": "Installeer het nu, of bekijk eerst elk scherm.",
- "nav_ha": "Home Assistant"
+ "nav_ha": "Home Assistant",
+  "reports_title": "Op de consoles van bezoekers",
+  "reports_text": "Wat bezoekers vertellen over hun eigen poging. Elk antwoord is de ervaring van één persoon, geen bewijs: het verandert niets aan de ondersteuning hierboven.",
+  "reports_count": "Antwoorden: {n}",
+  "reports_empty": "Niemand heeft nog verteld hoe het op zijn console draait. Geprobeerd? Jouw antwoord helpt de volgende.",
+  "reports_one": "Slechts één antwoord: het zegt hoe het voor één persoon ging, meer niet.",
+  "reports_works": "Het werkt",
+  "reports_partly": "Het werkt, met problemen",
+  "reports_fails": "Het werkt niet",
+  "reports_firmware": "Firmware {version}",
+  "reports_more": "Andere firmwareversies, antwoorden: {n}",
+  "reports_typed": "Antwoorden van bezoekers over deze firmware: {n}",
+  "reports_author": "Auteur",
+  "reports_write": "Vertel hoe het ging",
+  "reports_how": "Je hebt een GitHub-account nodig. Het antwoord is openbaar en het formulier is in het Engels. Per console, firmware en PlayGuard-versie telt er één: het laatste. Het verschijnt hier enkele minuten later.",
+  "reports_from": "De antwoorden worden bij het openen van deze pagina van GitHub gelezen."
 }

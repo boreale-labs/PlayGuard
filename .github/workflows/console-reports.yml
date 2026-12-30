@@ -1,0 +1,50 @@
+# The website's console reports (site/README.md, "Console reports"): the answers given in the Discussions,
+# written in one file on the branch `console-reports`, which a visitor's browser reads. No build, no
+# publication of the site: an answer shows a few minutes after it is given. A discussion only closed sends
+# no event: it leaves with the daily run.
+name: console-reports
+
+on:
+  discussion:
+    types: [created, edited, deleted, transferred, category_changed]
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths: ["tools/console_reports.py", ".github/workflows/console-reports.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The latest of those that wait reads everything: none before it is missed.
+concurrency:
+  group: console-reports
+  cancel-in-progress: false
+
+jobs:
+  reports:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      discussions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/console_reports.py "$RUNNER_TEMP/console-reports.json"
+      # One commit, replaced each time, and left alone when nothing changed.
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          blob=$(git hash-object -w "$RUNNER_TEMP/console-reports.json")
+          tree=$(printf '100644 blob %s\tconsole-reports.json\n' "$blob" | git mktree)
+          if git fetch -q --depth 1 origin console-reports 2>/dev/null && [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then
+            echo "nothing changed"
+            exit 0
+          fi
+          commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$tree" -m "console reports")
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$commit:refs/heads/console-reports"
