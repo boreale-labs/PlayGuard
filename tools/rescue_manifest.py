@@ -4,7 +4,8 @@ its playguard-rescue.nsp is and which proof it writes, for the app to read
 before it downloads or installs one. Same shape (schema 1) as the agent's
 boreale-link.json (library/boreale-link/agent/README.md, "The manifests"):
 
-- "version": PlayGuard's (CMakeLists.txt); between two releases, the last one's;
+- "version": the module's own (sysmodule/rescue/version.json), which goes up only
+  when the module changes (tools/rescue_version.py);
 - "protocol": the format of the proof it writes (RESCUE_PROOF_FORMAT, core/rescue.h).
   An app believes a module of its own number only;
 - "kit", "commit": boreale-kit's and PlayGuard's commits it was built from;
@@ -27,6 +28,7 @@ SCHEMA = 1
 NAME = "playguard-rescue"
 TID = "0x4200000000505247"
 RESCUE_H = "library/boreale-link/modules/playguard/core/rescue.h"
+VERSION_JSON = "sysmodule/rescue/version.json"
 
 
 def fail(why):
@@ -39,10 +41,10 @@ def read(path):
 
 
 def version(root):
-    parts = dict(re.findall(r'^set\(VERSION_(MAJOR|MINOR|ALTER) "(\d+)"\)', read(os.path.join(root, "CMakeLists.txt")), re.M))
-    if len(parts) != 3:
-        fail("no version in CMakeLists.txt")
-    return f"{parts['MAJOR']}.{parts['MINOR']}.{parts['ALTER']}"
+    found = json.loads(read(os.path.join(root, VERSION_JSON))).get("version", "")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", found):
+        fail(f"no version in {VERSION_JSON}")
+    return found
 
 
 def proof_format(root):

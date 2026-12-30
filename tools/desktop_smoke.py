@@ -881,7 +881,8 @@ if MODULES:
     os.makedirs(os.path.join(bundle, "rescue"), exist_ok=True)
     open(os.path.join(bundle, "rescue", "exefs.nsp"), "wb").write(nsp)
     open(os.path.join(bundle, "rescue", "version.txt"), "w").write(
-        f"version=9.8.7\ncommit=smoke00\nsha256={hashlib.sha256(nsp).hexdigest()}\nsource=playguard\nchannel=release\n")
+        f"version=9.8.7\ncommit=smoke00\nsha256={hashlib.sha256(nsp).hexdigest()}\nsource=playguard-rescue\nchannel=release\n"
+        "protocol=2\ntakes_over=playguard\n")
     env.setdefault("PLAYGUARD_SIM_BUNDLED", bundle)
     # What goes with what: the latest agent speaks another protocol, for a later PlayGuard.
     compat = os.path.join(OUT, "compat.json")
@@ -1057,13 +1058,14 @@ if HBMENU:
     # to replace it.
     module = os.path.join(run_dir, "playguard_data", "sd", "atmosphere", "contents", "4200000000505247")
     import hashlib
-    def rescue_note(folder, nsp, version):
+    def rescue_note(folder, nsp, version, numbered):
         os.makedirs(folder, exist_ok=True)
         open(os.path.join(folder, "exefs.nsp"), "wb").write(nsp)
         open(os.path.join(folder, "version.txt"), "w").write(
-            f"version={version}\ncommit=smoke00\nsha256={hashlib.sha256(nsp).hexdigest()}\nsource=playguard\nchannel=release\n")
-    rescue_note(module, b"NSP0", "1.2.0")
-    rescue_note(os.path.join(OUT, "bundle", "rescue"), b"NSP1", "9.8.7")
+            f"version={version}\ncommit=smoke00\nsha256={hashlib.sha256(nsp).hexdigest()}\n{numbered}\nchannel=release\n")
+    # One installed by a PlayGuard from before the module had its own numbers.
+    rescue_note(module, b"NSP0", "1.2.0", "source=playguard")
+    rescue_note(os.path.join(OUT, "bundle", "rescue"), b"NSP1", "9.8.7", "source=playguard-rescue\ntakes_over=playguard\nprotocol=2")
     env.setdefault("PLAYGUARD_SIM_BUNDLED", os.path.join(OUT, "bundle"))
     for kind in ("fs_patches", "loader_patches"):
         d = os.path.join(run_dir, "playguard_data", "sd", "atmosphere", "kip_patches", kind)

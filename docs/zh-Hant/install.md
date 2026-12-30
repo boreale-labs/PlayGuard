@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 1b5903043a97 -->
+<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
 # 安裝
 
 如何安裝、更新和移除 PlayGuard，以及它會在 SD 卡上寫入哪些檔案。安裝之後：[開始使用](getting-started.md)。返回 [README](../../README.md)。
@@ -18,7 +18,7 @@
 ## 更新
 
 - **在 PlayGuard 中：** *說明與關於 › 更新 › 更新方式*可以選擇更新的方式——在 PlayGuard 內（它會下載版本、檢查、取代自己並重新啟動）、sphaira、Homebrew App Store 或手動。開啟*每天檢查更新*時，有新版本時 PlayGuard 會開在新版本的畫面上。
-- **復原 sysmodule** 要跟上 PlayGuard 的版本：每次更新後，都要重新解壓縮該版本的 `playguard-rescue.zip`（或在*連線 › 元件*中選*更新*），然後重新啟動主機。
+- **復原 sysmodule** 有自己的版本號，只有模組變更時才會提升：PlayGuard 大多數更新都不會動到它。當*連線 › 元件*提供*更新*時（手動安裝：當該版本 `playguard-rescue.zip` 中的 `version.txt` 版本號高於卡上的時），裝上它並重新啟動主機。
 - **遠端連線的代理程式**（若已安裝）：當 PlayGuard 附帶較新的版本時，會在下次啟動時提議更新（[Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed)，英文）。
 - 設定、紀錄、設定檔和備份都會保留：它們在 `sd:/config/playguard/`，不在應用程式旁邊。
 

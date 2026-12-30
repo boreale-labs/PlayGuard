@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # Solução de problemas
 
 Como voltar a ter acesso a um console bloqueado, os problemas comuns, relatar um bug e o modo de desenvolvedor. Volte ao [README](../../README.md).
@@ -21,7 +21,7 @@ Você sabe o PIN, mas o app do celular do dono anterior continua vinculado (a de
 
 Nesse caso, o próprio PlayGuard não consegue abrir. Instale **com antecedência** o sysmodule de recuperação opcional (*Conexões › Componentes*, ou `playguard-rescue.zip` manualmente); quando estiver bloqueado, coloque um arquivo vazio `config/playguard/RESCUE` no cartão SD e ligue o console — ele desbloqueia o console para que o PlayGuard possa abrir. Veja [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (em inglês).
 
-O módulo precisa acompanhar a versão do PlayGuard: a cada atualização do PlayGuard, extraia de novo o `playguard-rescue.zip` dessa versão (ou *Atualizar* em *Conexões › Componentes*) e depois reinicie o console. Um módulo mais antigo deixa um relatório que o PlayGuard não consegue verificar: a tela de recuperação então não oferece nada, diz que o módulo é mais antigo, e repetir o `RESCUE` dá o mesmo resultado até ele ser atualizado.
+O módulo tem sua própria versão, que só muda quando o módulo muda: quando *Conexões › Componentes* oferecer uma atualização (manualmente: quando o `version.txt` do `playguard-rescue.zip` da versão indicar um número maior que o do cartão), instale-a e reinicie o console. Um módulo mais antigo deixa um relatório que o PlayGuard não consegue verificar: a tela de recuperação então não oferece nada, diz que o módulo é mais antigo, e repetir o `RESCUE` dá o mesmo resultado até ele ser atualizado.
 
 ### Menu homebrew bloqueado
 

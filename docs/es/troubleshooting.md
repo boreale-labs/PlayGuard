@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # Solución de problemas
 
 Recuperar el acceso a una consola bloqueada, los problemas habituales, informar de un error y el modo desarrollador. Volver al [README](../../README.md).
@@ -21,7 +21,7 @@ Conoces el PIN, pero la aplicación móvil del anterior propietario sigue vincul
 
 En ese caso, PlayGuard ni siquiera puede iniciarse. Instala **de antemano** el sysmodule de recuperación opcional (*Conexiones › Componentes*, o `playguard-rescue.zip` a mano); si te quedas bloqueado, coloca un archivo vacío `config/playguard/RESCUE` en la tarjeta SD y arranca: desbloquea la consola para que PlayGuard pueda abrirse. Consulta [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (en inglés).
 
-El módulo debe seguir la versión de PlayGuard: con cada actualización de PlayGuard, vuelve a extraer el `playguard-rescue.zip` de esa versión (o *Actualizar* en *Conexiones › Componentes*) y reinicia la consola. Un módulo más antiguo deja un informe que PlayGuard no puede verificar: la pantalla de recuperación no ofrece entonces nada, indica que el módulo es más antiguo, y volver a usar `RESCUE` da el mismo resultado hasta que se actualice.
+El módulo tiene su propia versión, que solo cambia cuando cambia el módulo: cuando *Conexiones › Componentes* ofrezca una actualización (a mano: cuando el `version.txt` del `playguard-rescue.zip` de la versión indique un número mayor que el de la tarjeta), instálala y reinicia la consola. Un módulo más antiguo deja un informe que PlayGuard no puede verificar: la pantalla de recuperación no ofrece entonces nada, indica que el módulo es más antiguo, y volver a usar `RESCUE` da el mismo resultado hasta que se actualice.
 
 ### Menú homebrew bloqueado
 

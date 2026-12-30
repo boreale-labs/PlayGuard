@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # トラブルシューティング
 
 ロックされた本体を取り戻す方法、よくある問題、不具合の報告、開発者モードについて説明します。トップページは [README](../../README.md)。
@@ -21,7 +21,7 @@ PlayGuard は、自分が動いているシステムのみまもり設定しか�
 
 この場合、PlayGuard 自体が起動できません。オプションのリカバリー sysmodule を**あらかじめ**インストールしておいてください（*接続 › コンポーネント*、または手動で `playguard-rescue.zip`）。ロックされたら、SD カードに空の `config/playguard/RESCUE` ファイルを置いて本体を起動します。sysmodule が本体のロックを解除し、PlayGuard を開けるようになります。[`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)（英語）を参照してください。
 
-sysmodule は PlayGuard のバージョンに合わせる必要があります。PlayGuard をアップデートするたびに、そのリリースの `playguard-rescue.zip` を展開し直し（または *接続 › コンポーネント* で *更新*）、本体を再起動してください。古い sysmodule が残すレポートは、PlayGuard が確認できません。その場合、復旧画面は何も提案せず、sysmodule が古いことを伝えます。アップデートするまでは、もう一度 `RESCUE` を使っても同じ結果になります。
+sysmodule には独自のバージョンがあり、モジュールが変わったときだけ上がります。*接続 › コンポーネント* に更新が出たら（手動の場合: リリースの `playguard-rescue.zip` にある `version.txt` の番号がカードのものより大きいとき）、入れ替えて本体を再起動してください。古い sysmodule が残すレポートは、PlayGuard が確認できません。その場合、復旧画面は何も提案せず、sysmodule が古いことを伝えます。アップデートするまでは、もう一度 `RESCUE` を使っても同じ結果になります。
 
 ### Homebrewメニューのロック
 

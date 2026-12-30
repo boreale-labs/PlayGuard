@@ -92,8 +92,8 @@ back) and restarting undoes it.
    Components › Recovery module › Install*), or extract
    `playguard-rescue.zip` to the SD-card root. Either way it lands in
    `atmosphere/contents/4200000000505247/` (`exefs.nsp`, `flags/boot2.flag`,
-   `toolbox.json`) and runs from the next boot. Its `version.txt` says which
-   PlayGuard it comes with, its commit and its SHA-256: when the running
+   `toolbox.json`) and runs from the next boot. Its `version.txt` says its own
+   version, the commit and the SHA-256 it was built with: when the running
    PlayGuard carries a newer one (`romfs:/sysmodules/rescue/exefs.nsp`, built
    with it), or a release has one, the notification bell and *Boréale ›
    Components* offer it. Until the console has restarted, both say so:
@@ -133,7 +133,7 @@ module as `playguard-rescue.nsp` with `playguard-rescue.json` beside it
 | Key | Value |
 |---|---|
 | `schema` | 1. A key added keeps it; a reader skips what it does not know |
-| `name`, `version` | `playguard-rescue`, PlayGuard's version (between two releases, the last one's) |
+| `name`, `version` | `playguard-rescue`, the module's own version ([below](#its-version)) |
 | `protocol` | The format of the proof the module writes (`RESCUE_PROOF_FORMAT`, `core/rescue.h`) |
 | `tid`, `sha256` | The program ID, the `.nsp`'s SHA-256 |
 | `kit`, `commit` | The commits of boreale-kit and of PlayGuard it was built from |
@@ -141,9 +141,29 @@ module as `playguard-rescue.nsp` with `playguard-rescue.json` beside it
 
 `protocol` is what makes a module and a PlayGuard compatible: PlayGuard believes
 the proof of a module of its own number only, whatever their versions. It goes
-up when `rescue_mac_message` or `rescue_proof_mac` changes. No version of
-PlayGuard reads the manifest yet: it installs the module it carries, which is
-always of its own number.
+up when `rescue_mac_message` or `rescue_proof_mac` changes. PlayGuard reads the
+manifest before it installs a module from a release (*Choose another version*)
+and refuses one of another number; it also refuses to put back a kept module
+whose `version.txt` says another.
+
+## Its version
+
+The module is numbered on its own, apart from PlayGuard
+([`version.json`](version.json)): the number goes up only when the module
+changes, so a new PlayGuard with the same module asks for no update and no
+restart. Copies installed by PlayGuard 1.5.0's development builds and before
+carry PlayGuard's number; they are offered one update, to 2.0.0 or later.
+
+`version.json` also holds a fingerprint of the sources the module is built from
+(its `.c` files, the headers they include, its Makefile; comments and spacing
+aside). When one changes, `make test` fails until the number is raised:
+
+```sh
+python3 tools/rescue_version.py --bump          # 2.0.0 -> 2.0.1
+```
+
+A new libnx or compiler does not change the fingerprint: raise the number by
+hand when a rebuilt module has to reach the consoles.
 
 ## Build
 

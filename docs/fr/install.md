@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 3116a5bbd176 -->
+<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
 # Installation
 
 Comment installer, mettre à jour et supprimer PlayGuard, et ce qu'il écrit sur la carte SD. Une fois installé : [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -18,7 +18,7 @@ Ouvrez ensuite PlayGuard **par-dessus un jeu**, avec le compte d'un parent ([pou
 ## Mettre à jour
 
 - **Dans PlayGuard :** *Aide et à propos › Mises à jour › Mettre à jour avec* choisit comment — dans PlayGuard même (il télécharge la version, la vérifie, se remplace et redémarre), sphaira, le Homebrew App Store ou à la main. Avec *Rechercher les mises à jour chaque jour* activé, PlayGuard s'ouvre sur la nouvelle version quand il y en a une.
-- **Le sysmodule de récupération** suit la version de PlayGuard : après chaque mise à jour, extrayez à nouveau le `playguard-rescue.zip` de cette version (ou *Mettre à jour* dans *Connexions › Composants*), puis redémarrez la console.
+- **Le sysmodule de récupération** a sa propre version, qui ne change que si le module change : la plupart des mises à jour de PlayGuard n'y touchent pas. Quand *Connexions › Composants* propose *Mettre à jour* (à la main : quand le `version.txt` du `playguard-rescue.zip` de la release porte un numéro plus grand que celui de la carte), installez-le, puis redémarrez la console.
 - **L'agent Boréale**, s'il est installé, est proposé au démarrage suivant quand PlayGuard en contient un plus récent ([Home Assistant](../home-assistant.fr.md#garder-le-lien-quand-playguard-est-fermé)).
 - Les réglages, l'historique, les profils et les sauvegardes restent : ils sont dans `sd:/config/playguard/`, pas à côté de l'application.
 

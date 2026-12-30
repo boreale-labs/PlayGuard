@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 
+#include "action/component_logic.hpp"
 #include "util/component.hpp"
 
 extern "C" {
@@ -57,6 +58,9 @@ std::string installed_version();
 // the one before until then (*active: its version, "" when not known): from
 // changed() until the new module has run (it removes RESCUE_RESTART_PATH at boot).
 bool restart_pending(std::string* active = nullptr);
+// The file and commit of that one (both "" when not known), to tell it from
+// another of the same number.
+component_logic::Shown active_build();
 // The Components screen changed it: "installed", "updated" or "removed".
 void changed(const std::string& what);
 

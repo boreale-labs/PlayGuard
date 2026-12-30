@@ -104,7 +104,11 @@ component::Component component()
     c.format = component::Format::Nsp;
     c.max_size = 4 * 1024 * 1024;
     c.contract = RESCUE_PROOF_FORMAT;   // another format's proof is never believed (confirmed())
-    c.source = "playguard";
+    // Numbered on its own (sysmodule/rescue/version.json): a new PlayGuard with
+    // the same module asks for no update. Copies from before carry PlayGuard's
+    // numbers, which it takes over from.
+    c.source = "playguard-rescue";
+    c.takes_over = "playguard";
     c.place = component::Place::Module;
     c.module = module();
     c.at_boot = true;
@@ -133,6 +137,17 @@ bool restart_pending(std::string* active)
     if (active && paths::read_file(restart_path(), text))
         *active = component_logic::version_label(note_value(text, "version"), note_value(text, "channel"), note_value(text, "commit"));
     return true;
+}
+
+component_logic::Shown active_build()
+{
+    component_logic::Shown b;
+    std::string            text;
+    if (installed() && paths::read_file(restart_path(), text)) {
+        b.sha256 = note_value(text, "sha256");
+        b.commit = note_value(text, "commit");
+    }
+    return b;
 }
 
 void changed(const std::string& what)

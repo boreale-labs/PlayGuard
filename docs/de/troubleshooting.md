@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # Fehlerbehebung
 
 Wieder Zugang zu einer gesperrten Konsole bekommen, die häufigen Probleme, einen Fehler melden, und der Entwicklermodus. Zurück zum [README](../../README.md).
@@ -21,7 +21,7 @@ Sie kennen die Geheimzahl, aber die Smart-Geräte-App des Vorbesitzers ist noch 
 
 PlayGuard selbst kann dann nicht starten. Installieren Sie das optionale Wiederherstellungs-Sysmodul **vorher** (*Verbindungen › Komponenten* oder `playguard-rescue.zip` von Hand); sind Sie ausgesperrt, legen Sie eine leere Datei `config/playguard/RESCUE` auf die SD-Karte und starten Sie die Konsole — es hebt die Sperre der Konsole auf, damit PlayGuard öffnen kann. Siehe [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (auf Englisch).
 
-Das Sysmodul muss der Version von PlayGuard folgen: Entpacken Sie bei jedem Update von PlayGuard die `playguard-rescue.zip` dieser Version erneut (oder *Aktualisieren* in *Verbindungen › Komponenten*) und starten Sie die Konsole dann neu. Ein älteres Sysmodul hinterlässt einen Bericht, den PlayGuard nicht prüfen kann: Der Wiederherstellungsbildschirm bietet dann nichts an, sagt, dass das Sysmodul älter ist, und ein erneutes `RESCUE` ergibt dasselbe, bis es aktualisiert ist.
+Das Sysmodul hat eine eigene Version, die sich nur ändert, wenn sich das Sysmodul ändert: Wenn *Verbindungen › Komponenten* ein Update anbietet (von Hand: wenn die `version.txt` in der `playguard-rescue.zip` des Releases eine höhere Nummer nennt als die auf der Karte), installieren Sie es und starten Sie die Konsole neu. Ein älteres Sysmodul hinterlässt einen Bericht, den PlayGuard nicht prüfen kann: Der Wiederherstellungsbildschirm bietet dann nichts an, sagt, dass das Sysmodul älter ist, und ein erneutes `RESCUE` ergibt dasselbe, bis es aktualisiert ist.
 
 ### Homebrew-Menü gesperrt
 

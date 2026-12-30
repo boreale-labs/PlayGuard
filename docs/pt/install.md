@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 1b5903043a97 -->
+<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
 # Instalação
 
 Como instalar, atualizar e remover o PlayGuard, e o que ele escreve no cartão SD. Depois de instalado: [como começar](getting-started.md). Voltar ao [README](../../README.md).
@@ -18,7 +18,7 @@ Depois, abra o PlayGuard **sobre um jogo**, com o utilizador de um adulto ([porq
 ## Atualizar
 
 - **No PlayGuard:** *Ajuda e sobre › Atualizações › Atualizar com* escolhe a forma — no próprio PlayGuard (transfere a versão, verifica-a, substitui-se a si próprio e reinicia), o sphaira, a Homebrew App Store ou manualmente. Com *Procurar atualizações todos os dias* ativo, o PlayGuard abre na nova versão quando há uma.
-- **O sysmodule de recuperação** acompanha a versão do PlayGuard: depois de cada atualização, extraia de novo o `playguard-rescue.zip` dessa versão (ou *Atualizar* em *Ligações › Componentes*) e depois reinicie a consola.
+- **O sysmodule de recuperação** tem a sua própria versão, que só muda quando o módulo muda: a maioria das atualizações do PlayGuard não lhe toca. Quando *Ligações › Componentes* propuser *Atualizar* (manualmente: quando o `version.txt` do `playguard-rescue.zip` da versão indicar um número superior ao do cartão), instale-o e reinicie a consola.
 - **O agente da ligação remota**, se estiver instalado, é proposto no arranque seguinte quando o PlayGuard traz um mais recente ([Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed), em inglês).
 - As definições, o histórico, os perfis e as cópias de segurança ficam: estão em `sd:/config/playguard/`, não junto da aplicação.
 

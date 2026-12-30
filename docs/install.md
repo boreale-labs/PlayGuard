@@ -17,7 +17,7 @@ Then open PlayGuard **over a game**, with a parent's user ([why](compatibility.m
 ## Updating
 
 - **In PlayGuard:** *Help and about › Updates › Update with* picks how — in PlayGuard itself (it downloads the release, checks it, replaces itself and restarts), sphaira, the Homebrew App Store or by hand. With *Check for updates every day* on, PlayGuard opens on the new release when there is one.
-- **The recovery sysmodule** follows PlayGuard's version: after each update, extract that release's `playguard-rescue.zip` again (or *Update* in *Connections › Components*), then restart the console.
+- **The recovery sysmodule** has a version of its own, which changes only when the module does: most updates of PlayGuard leave it alone. When *Connections › Components* offers *Update* (by hand: when the `version.txt` in the release's `playguard-rescue.zip` says a higher number than the one on the card), put it in place and restart the console.
 - **The remote link's agent**, when installed, is offered at the next start when PlayGuard carries a newer one ([Home Assistant](home-assistant.md#keep-the-link-up-when-playguard-is-closed)).
 - Settings, history, profiles and backups stay: they are in `sd:/config/playguard/`, not next to the app.
 

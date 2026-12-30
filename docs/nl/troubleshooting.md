@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 4bedd211b276 -->
+<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
 # Problemen oplossen
 
 Weer toegang krijgen tot een vergrendelde console, de veelvoorkomende problemen, een bug melden, en de ontwikkelaarsmodus. Terug naar de [README](../../README.md).
@@ -21,7 +21,7 @@ Je kent de pincode, maar de app op de telefoon van de vorige eigenaar is nog gek
 
 PlayGuard zelf kan dan niet starten. Installeer de optionele herstel-sysmodule **van tevoren** (*Verbindingen › Onderdelen*, of `playguard-rescue.zip` met de hand); als je buitengesloten bent, zet je een leeg bestand `config/playguard/RESCUE` op de SD-kaart en start je op — de module ontgrendelt de console zodat PlayGuard kan openen. Zie [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md) (in het Engels).
 
-De module moet de versie van PlayGuard volgen: pak bij elke update van PlayGuard de `playguard-rescue.zip` van die release opnieuw uit (of *Bijwerken* in *Verbindingen › Onderdelen*), en start de console daarna opnieuw op. Een oudere module laat een rapport achter dat PlayGuard niet kan controleren: het herstelscherm biedt dan niets aan, zegt dat de module ouder is, en `RESCUE` opnieuw doen geeft hetzelfde tot de module is bijgewerkt.
+De module heeft een eigen versie, die alleen verandert als de module verandert: biedt *Verbindingen › Onderdelen* een update aan (met de hand: als de `version.txt` in de `playguard-rescue.zip` van de release een hoger nummer noemt dan die op de kaart), installeer die dan en start de console opnieuw op. Een oudere module laat een rapport achter dat PlayGuard niet kan controleren: het herstelscherm biedt dan niets aan, zegt dat de module ouder is, en `RESCUE` opnieuw doen geeft hetzelfde tot de module is bijgewerkt.
 
 ### Homebrewmenu vergrendeld
 

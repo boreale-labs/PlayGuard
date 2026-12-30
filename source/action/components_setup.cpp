@@ -112,6 +112,7 @@ component_flow::Entry rescue_entry()
     e.contract.reads = e.contract.value(e.component.contract);
     e.carried = []() { return modules::bundled(bundled_modules::dir(), modules::get(modules::Id::Rescue)); };
     e.restart_pending = [](std::string* active) { return rescue::restart_pending(active); };
+    e.active_build = [] { return rescue::active_build(); };
     e.allowed = allowed;
     e.record = [title = module.title](const char* what) {
         rescue::changed(what);
