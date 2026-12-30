@@ -87,6 +87,7 @@ toolchain.txt
 /out-agent
 /build-agent
 /build-agent-switch2
+/build-sw2-notify-lib
 /smoke-rescue
 /smoke-devbuild
 /smoke-sync

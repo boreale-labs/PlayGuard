@@ -2179,6 +2179,12 @@
         "done": "The sigpatch files are set aside. Restart the console, then try the forwarder again."
     },
     "agent2": {
+        "cards": "Cards on the screen",
+        "card_title": "Play time",
+        "card_warning": "{} min left today",
+        "card_added": "{} more min today",
+        "card_limit": "Today's play time is over",
+        "card_bedtime": "It is bedtime",
         "unknown_fork": "{} · unknown fork",
         "state": "State",
         "not_installed": "Not installed",
@@ -2273,6 +2279,10 @@
         "age": {
             "what": "Software rated above this age asks for the PIN before it starts.",
             "practice": "The age is the one given to each game by the organisation chosen in “Rating organisation”. Under a ready-made level, changing it makes the level “Custom”."
+        },
+        "agent_cards": {
+            "what": "The agent shows a short card over the game when 10 minutes of today's play time are left, when time is added for today, and when the limit or bedtime is reached while the console's alarm is off. Off by default.",
+            "practice": "Not tried on a console yet. While a card shows, other system screens, such as the volume or the keyboard, may be hidden. The agent must be running."
         },
         "agent_checks": {
             "what": "The agent makes these checks itself, even while PlayGuard is closed, and reads this file again when it changes. Both are on by default. The clock is only compared, never set."

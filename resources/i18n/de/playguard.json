@@ -2179,6 +2179,12 @@
         "done": "Die Sigpatch-Dateien sind beiseitegelegt. Starten Sie die Konsole neu und versuchen Sie den Forwarder dann erneut."
     },
     "agent2": {
+        "cards": "Hinweise auf dem Bildschirm",
+        "card_title": "Spielzeit",
+        "card_warning": "Heute noch {} Min.",
+        "card_added": "Heute {} Min. mehr",
+        "card_limit": "Die Spielzeit für heute ist aufgebraucht",
+        "card_bedtime": "Schlafenszeit",
         "unknown_fork": "{} · unbekannter Fork",
         "state": "Status",
         "not_installed": "Nicht installiert",
@@ -2273,6 +2279,10 @@
         "age": {
             "what": "Software mit einer Einstufung über diesem Alter fragt vor dem Start nach der Geheimzahl.",
             "practice": "Es gilt das Alter, das die unter „Alterseinstufungssystem“ gewählte Stelle dem Spiel gegeben hat. Bei einer vorgegebenen Kategorie wechselt eine Änderung zu „Nutzerdefiniert“."
+        },
+        "agent_cards": {
+            "what": "Der Agent zeigt kurz einen Hinweis über dem Spiel, wenn heute noch 10 Minuten Spielzeit bleiben, wenn für heute Zeit hinzukommt und wenn das Limit oder die Schlafenszeit erreicht ist, während der Alarm der Konsole aus ist. Standardmäßig aus.",
+            "practice": "Noch nicht auf einer Konsole getestet. Während ein Hinweis zu sehen ist, können andere Systemanzeigen wie Lautstärke oder Tastatur verdeckt sein. Der Agent muss laufen."
         },
         "agent_checks": {
             "what": "Der Agent führt diese Prüfungen selbst durch, auch wenn PlayGuard geschlossen ist, und liest diese Datei neu, sobald sie sich ändert. Beide sind standardmäßig aktiv. Die Uhr wird nur verglichen, nie gestellt."

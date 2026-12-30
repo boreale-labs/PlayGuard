@@ -3,6 +3,7 @@
 
 #include <aurore.hpp>
 #include <functional>
+#include <memory>
 #include <utility>
 
 #include "action/bundled_modules.hpp"
@@ -17,6 +18,7 @@
 #include "util/klog.hpp"
 #include "util/modules.hpp"
 #include "util/paths.hpp"
+#include "util/sync_files.hpp"
 
 using namespace aurore::literals;
 
@@ -177,6 +179,7 @@ void install(std::function<void()> after)
         ui::error("playguard/agent2/failed"_i18n + " — " + error);
         return;
     }
+    if (sync_files::load_agent().notify) write_card_words();
     record(update ? "updated" : "installed");
     ui::notify("playguard/agent2/installed_ok"_i18n);
     if (after) after();
@@ -191,6 +194,37 @@ void remove_files(const std::function<void()>& after)
         ui::notify("playguard/agent2/removed_ok"_i18n);
     }
     if (after) after();
+}
+
+// agent.conf's notify. The words are written first, so the first card already
+// has them; the agent reads agent.conf again by its date.
+void set_cards(const std::shared_ptr<sync_files::AgentSettings>& shown, bool on)
+{
+    if (sync_files::agent_written_by_newer()) return ui::info("playguard/sync/agent_newer"_i18n);
+    if (!allowed()) return;
+    klog::info("agent", "Switch 2: cards on the screen turned {}", on ? "on" : "off");
+    if (on) write_card_words();
+    sync_files::AgentSettings next = sync_files::load_agent();
+    next.notify = on;
+    *shown      = next;
+    ui::write_later("agent.conf", [next]() {
+        std::string error;
+        if (sync_files::save_agent(next, &error)) return;
+        klog::error("agent", "Switch 2: agent.conf not saved: {}", error);
+        aurore::sync([error]() { ui::error("playguard/sync/save_err"_i18n + " — " + error); });
+    }, "agent.conf");
+}
+
+Line cards_line()
+{
+    const auto shown = std::make_shared<sync_files::AgentSettings>(sync_files::load_agent());
+    Line       line  = settings_lines::toggle(
+        "s2_cards", "bell", "playguard/agent2/cards"_i18n, [shown]() { return shown->notify; },
+        [shown](bool on) { set_cards(shown, on); });
+    line.help       = "playguard/help/agent_cards";
+    line.help_title = "playguard/agent2/cards"_i18n;
+    line.applies    = []() { return on_card().installed; };
+    return line;
 }
 
 Lines lines()
@@ -228,6 +262,8 @@ Lines lines()
     stop.applies = []() { return hen::running(name()) == hen::Run::Yes; };
     out.push_back(stop);
 
+    out.push_back(cards_line());
+
     Line remove = settings_lines::value("s2_remove", "trash", "playguard/agent2/remove"_i18n, {}, [](std::function<void()> after) {
         if (!allowed()) return;
         ui::confirm_danger("playguard/agent2/remove_body"_i18n, "playguard/agent2/remove"_i18n, [after]() {
@@ -246,6 +282,25 @@ Lines lines()
     return out;
 }
 }   // namespace
+
+void write_card_words()
+{
+    // "{}" stays in the text: the agent puts the minutes there.
+    const sync_files::CardWords words {
+        "playguard/agent2/card_title"_i18n,
+        aurore::getStr("playguard/agent2/card_warning", std::string("{}")),
+        "playguard/agent2/card_title"_i18n,
+        aurore::getStr("playguard/agent2/card_added", std::string("{}")),
+        "playguard/agent2/card_title"_i18n,
+        "playguard/agent2/card_limit"_i18n,
+        "playguard/agent2/card_bedtime"_i18n,
+    };
+    ui::write_later("agent-cards.txt", [words]() {
+        std::string error;
+        if (!sync_files::save_cards_words(words, &error))
+            klog::warn("agent", "Switch 2: the cards keep their words: {}", error);
+    }, "agent-cards.txt");
+}
 
 std::string hen_release()
 {

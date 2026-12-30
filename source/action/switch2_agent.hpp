@@ -18,6 +18,8 @@ std::string summary();
 bool kaihen_todo();
 // Its screen.
 void open();
+// Writes the words of its cards on the screen, in the console's language.
+void write_card_words();
 // kaiHEN's release and whose it is ("1.0.0 · unknown fork"), "—" when unknown.
 std::string hen_release();
 

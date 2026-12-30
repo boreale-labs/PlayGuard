@@ -2179,6 +2179,12 @@
         "done": "I file sigpatch sono stati messi da parte. Riavvia la console, poi riprova il forwarder."
     },
     "agent2": {
+        "cards": "Avvisi sullo schermo",
+        "card_title": "Tempo di gioco",
+        "card_warning": "Oggi restano {} min",
+        "card_added": "{} min in più per oggi",
+        "card_limit": "Il tempo di gioco di oggi è finito",
+        "card_bedtime": "È ora di andare a letto",
         "unknown_fork": "{} · fork sconosciuto",
         "state": "Stato",
         "not_installed": "Non installato",
@@ -2273,6 +2279,10 @@
         "age": {
             "what": "Il software classificato sopra questa età chiede il PIN prima di avviarsi.",
             "practice": "L'età è quella assegnata a ogni gioco dall'ente scelto in \"Sistema di classificazione\". Con un livello predefinito, modificarla rende il livello \"Personalizzato\"."
+        },
+        "agent_cards": {
+            "what": "L'agente mostra un breve avviso sopra il gioco quando restano 10 minuti di gioco per oggi, quando viene aggiunto tempo per oggi e quando si raggiunge il limite o l'ora di andare a letto con l'allarme della console disattivato. Disattivato per impostazione predefinita.",
+            "practice": "Non ancora provato su una console. Mentre un avviso è sullo schermo, altre schermate di sistema, come il volume o la tastiera, possono risultare nascoste. L'agente deve essere in esecuzione."
         },
         "agent_checks": {
             "what": "L'agente esegue questi controlli da solo, anche con PlayGuard chiuso, e rilegge questo file quando cambia. Entrambi sono attivi per impostazione predefinita. L'orologio viene solo confrontato, mai impostato."

@@ -43,7 +43,7 @@ O PlayGuard verifica se o Atmosphère está rodando, não qual versão: o que co
 
 ### Nintendo Switch 2
 
-Não há suporte: não existe Atmosphère para ele. É possível compilar uma versão experimental para um Switch 2 com kaiHEN; ela não faz parte das versões publicadas. Ela escreve como em um Switch 1, sem modo desenvolvedor: o PIN (na tela do próprio console), o nível e as restrições dele, o tempo de jogo, o tempo extra, as ordens à distância e a exclusão do controle dos pais. O relógio do console, desvincular o app do celular e remover jogos não estão disponíveis nele. Uma sonda verificou a maior parte dessas escritas no firmware 23.0.1; as do próprio PlayGuard não foram verificadas em nenhum console, e em outro firmware ele pergunta antes de escrever.
+Não há suporte: não existe Atmosphère para ele. É possível compilar uma versão experimental para um Switch 2 com kaiHEN; ela não faz parte das versões publicadas. Ela escreve como em um Switch 1, sem modo desenvolvedor: o PIN (na tela do próprio console), o nível e as restrições dele, o tempo de jogo, o tempo extra, as ordens à distância e a exclusão do controle dos pais. O relógio do console, desvincular o app do celular e remover jogos não estão disponíveis nele. Uma sonda verificou a maior parte dessas escritas no firmware 23.0.1; as do próprio PlayGuard não foram verificadas em nenhum console, e em outro firmware ele pergunta antes de escrever. Nele, o agente também pode mostrar um aviso rápido por cima do jogo (faltam 10 minutos, tempo adicionado, limite ou hora de dormir com o alarme desligado): desativado por padrão, é ativado na tela do agente e ainda não foi testado em um console.
 
 ### Firmware mais recente
 

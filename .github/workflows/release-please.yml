@@ -3,9 +3,11 @@ name: release-please
 # On every push to main, release-please keeps a "chore(main): release X.Y.Z"
 # pull request up to date (CHANGELOG.md, version in CMakeLists.txt) from the
 # conventional commits. Merging that PR creates the vX.Y.Z tag and the GitHub
-# release, a pre-release at first; the build below then attaches the .nro /
-# .zip to it and lays out its page, and pages.yml publishes it once the site is
-# out too. build.yml does not run on tags, hence the direct call.
+# release, a draft pre-release at first (release-please-config.json: the tag
+# exists at once); the build below then attaches the .nro / .zip to it and lays
+# out its page, and pages.yml publishes it once the site is out too. Published,
+# it takes no new file (immutable releases). build.yml does not run on tags,
+# hence the direct call.
 #
 # By hand on another branch, or with "dry-run", it only writes in the run's
 # summary what it would do with that branch's configuration.
@@ -41,10 +43,10 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           target-branch: ${{ github.ref_name }}
           dry-run: ${{ inputs.dry-run || github.ref != 'refs/heads/main' }}
-          # Until its assets are attached, its page laid out and the site built
-          # with it (pages.yml publishes it then): releases/latest, which the
-          # app's update check and the site's download links read, stays on the
-          # previous release meanwhile, and on it should the assets job fail
+          # A draft until its assets are attached, its page laid out and the site
+          # built with it (pages.yml publishes it then): releases/latest, which
+          # the app's update check and the site's download links read, stays on
+          # the previous release meanwhile, and on it should the assets job fail
           # (Actions › build › Run workflow, its tag, then).
           prerelease: "true"
 

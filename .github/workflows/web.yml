@@ -312,7 +312,16 @@ jobs:
               unzip -q "$RUNNER_TEMP/release/playguard-simulator.zip" -d "$RUNNER_TEMP/release/simulator"
               simulator="$RUNNER_TEMP/release/simulator"
             else
-              echo "::warning::$RELEASE has no simulator attached: its screenshots are of the one built from main"
+              # Still a draft (this token does not see it): the one the web
+              # run of its commit built, which is the one it gets.
+              run=$(gh api -X GET "repos/$REPO/actions/workflows/web.yml/runs" -f event=push -f status=success \
+                      -f head_sha="$(git rev-parse "$RELEASE^{commit}")" --jq '.workflow_runs[0].id // empty' || true)
+              if [ -n "$run" ] && gh run download "$run" -R "$REPO" -n site -D "$RUNNER_TEMP/release" \
+                  && [ -f "$RUNNER_TEMP/release/simulator/playguard.wasm" ]; then
+                simulator="$RUNNER_TEMP/release/simulator"
+              else
+                echo "::warning::$RELEASE has no simulator to take: its screenshots are of the one built from main"
+              fi
             fi
           fi
           echo "The screenshots: $version, from $simulator" >> "$GITHUB_STEP_SUMMARY"

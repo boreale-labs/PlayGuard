@@ -43,7 +43,7 @@ Recomenda-se abrir o PlayGuard sobre um jogo (title override). A aplicação diz
 
 ### Nintendo Switch 2
 
-Não suportada: não há Atmosphère para ela. É possível compilar uma versão experimental para uma Switch 2 com kaiHEN; não faz parte das versões publicadas. Escreve como numa Switch 1, sem modo de programador: o PIN (no ecrã da própria consola), o nível e as suas restrições, o tempo de jogo, o tempo extra, as ordens à distância e a eliminação do controlo parental. O relógio da consola, desassociar a aplicação do telemóvel e remover jogos não estão disponíveis. Uma sonda verificou a maioria destas escritas com o firmware 23.0.1; as do próprio PlayGuard não foram verificadas em nenhuma consola, e com outro firmware ele pergunta antes de escrever.
+Não suportada: não há Atmosphère para ela. É possível compilar uma versão experimental para uma Switch 2 com kaiHEN; não faz parte das versões publicadas. Escreve como numa Switch 1, sem modo de programador: o PIN (no ecrã da própria consola), o nível e as suas restrições, o tempo de jogo, o tempo extra, as ordens à distância e a eliminação do controlo parental. O relógio da consola, desassociar a aplicação do telemóvel e remover jogos não estão disponíveis. Uma sonda verificou a maioria destas escritas com o firmware 23.0.1; as do próprio PlayGuard não foram verificadas em nenhuma consola, e com outro firmware ele pergunta antes de escrever. Aí, o agente também pode mostrar um pequeno aviso por cima do jogo (faltam 10 minutos, tempo adicionado, limite ou hora de dormir com o alarme desligado): desativado por predefinição, ativa-se no ecrã do agente e ainda não foi experimentado numa consola.
 
 ### Firmware mais recente
 

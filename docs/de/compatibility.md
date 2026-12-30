@@ -43,7 +43,7 @@ Das HOME-Menü prüft die Grenzen der Konsole, bevor ein Spiel startet, also mus
 
 ### Nintendo Switch 2
 
-Nicht unterstützt: Es gibt kein Atmosphère dafür. Eine experimentelle Version für eine Switch 2 mit kaiHEN lässt sich kompilieren; sie gehört nicht zu den Releases. Sie schreibt wie auf einer Switch 1, ohne Entwicklermodus: die PIN (auf dem Bildschirm der Konsole), die Stufe und ihre Beschränkungen, die Spielzeit, Zusatzzeit, Befehle aus der Ferne und das Löschen der Altersbeschränkungen. Die Uhr der Konsole, das Trennen der Handy-App und das Entfernen von Spielen gibt es dort nicht. Ein Testprogramm hat die meisten dieser Schreibvorgänge mit Firmware 23.0.1 geprüft; die von PlayGuard selbst wurden auf keiner Konsole geprüft, und bei anderer Firmware fragt es vor dem Schreiben.
+Nicht unterstützt: Es gibt kein Atmosphère dafür. Eine experimentelle Version für eine Switch 2 mit kaiHEN lässt sich kompilieren; sie gehört nicht zu den Releases. Sie schreibt wie auf einer Switch 1, ohne Entwicklermodus: die PIN (auf dem Bildschirm der Konsole), die Stufe und ihre Beschränkungen, die Spielzeit, Zusatzzeit, Befehle aus der Ferne und das Löschen der Altersbeschränkungen. Die Uhr der Konsole, das Trennen der Handy-App und das Entfernen von Spielen gibt es dort nicht. Ein Testprogramm hat die meisten dieser Schreibvorgänge mit Firmware 23.0.1 geprüft; die von PlayGuard selbst wurden auf keiner Konsole geprüft, und bei anderer Firmware fragt es vor dem Schreiben. Der Agent kann dort außerdem kurz einen Hinweis über dem Spiel zeigen (noch 10 Minuten, Zeit hinzugefügt, Limit oder Schlafenszeit bei ausgeschaltetem Alarm): standardmäßig aus, einzuschalten im Bildschirm des Agenten und noch nicht auf einer Konsole getestet.
 
 ### Neuere Firmware
 

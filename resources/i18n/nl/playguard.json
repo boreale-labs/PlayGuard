@@ -2179,6 +2179,12 @@
         "done": "De sigpatch-bestanden zijn opzijgezet. Start de console opnieuw op en probeer de forwarder daarna nog eens."
     },
     "agent2": {
+        "cards": "Meldingen op het scherm",
+        "card_title": "Speeltijd",
+        "card_warning": "Vandaag nog {} min",
+        "card_added": "Vandaag {} min extra",
+        "card_limit": "De speeltijd van vandaag is op",
+        "card_bedtime": "Het is bedtijd",
         "unknown_fork": "{} · onbekende fork",
         "state": "Status",
         "not_installed": "Niet geïnstalleerd",
@@ -2273,6 +2279,10 @@
         "age": {
             "what": "Software met een hogere leeftijdsclassificatie vraagt om de pincode voordat die start.",
             "practice": "Het is de leeftijd die de instantie onder \"Classificatie-instantie\" aan elk spel geeft. Bij een kant-en-klaar niveau maakt een wijziging het niveau \"Aangepast\"."
+        },
+        "agent_cards": {
+            "what": "De agent toont kort een melding over het spel wanneer er vandaag nog 10 minuten speeltijd over zijn, wanneer er voor vandaag tijd bij komt en wanneer de limiet of bedtijd is bereikt terwijl het alarm van de console uit staat. Standaard uit.",
+            "practice": "Nog niet op een console geprobeerd. Terwijl een melding zichtbaar is, kunnen andere systeemschermen, zoals het volume of het toetsenbord, verborgen zijn. De agent moet actief zijn."
         },
         "agent_checks": {
             "what": "De agent voert deze controles zelf uit, ook als PlayGuard gesloten is, en leest dit bestand opnieuw als het verandert. Beide staan standaard aan. De klok wordt alleen vergeleken, nooit ingesteld."

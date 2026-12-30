@@ -13,7 +13,8 @@ on:
   merge_group:
   # With a tag (vX.Y.Z), the release's assets built again from that tag and
   # attached to its release, as release-please.yml does: for a release whose
-  # assets job failed (re-running that run takes its old workflow too).
+  # assets job failed (re-running that run takes its old workflow too). Only
+  # while it is a draft: a published release takes no new file.
   workflow_dispatch:
     inputs:
       tag:
@@ -1435,7 +1436,7 @@ jobs:
           TAG: ${{ inputs.tag }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: python3 tools/ci_summary.py release --tag "$TAG" --repo-url "$REPO_URL" --dir dist >> "$GITHUB_STEP_SUMMARY"
-      # Its assets and page in place: pages.yml publishes the pre-release
+      # Its assets and page in place: pages.yml publishes the draft
       # release-please.yml made once the site has this release too (its
       # last step), whichever of the two ends last; started here for the
       # case where the site was out first.
@@ -1444,10 +1445,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh workflow run pages.yml --ref main
-      # Last, so that nothing of the release waits on it: the release is
-      # whole but for that image. Re-running this job attaches it.
+      # Last, so that the rest of the job is done: without that image the page
+      # keeps its old title and the draft is not published (published, it could
+      # not be added). Re-running this job attaches it.
       - name: The image of the screens that changed is there
         if: steps.page.outputs.screens == 'missing'
         run: |
-          echo "::error title=Release page::the image of the screens that changed is missing (see the Release page step); the rest of the release is out, re-run this job to attach it"
+          echo "::error title=Release page::the image of the screens that changed is missing (see the Release page step); the release stays a draft, re-run this job to attach it and publish"
           exit 1

@@ -17,18 +17,18 @@ Once a release exists, the build's release job lays out its page
 4. **🖼️ On screen**: the screens that look different from the previous
    release (its `playguard-screens.zip` against this one's,
    `library/boreale-kit/tools/visual_refs.py diff`), before and after on one image attached to
-   the release. When that image cannot be made, the rest of the release still
-   goes out and the job ends in error: re-run it, or run *release-page* with
-   "apply";
+   the release. When that image cannot be made, the job ends in error and the
+   release stays a draft (published, no file could be added to it): re-run the
+   job;
 5. **📦 Install**: `install.md` from this folder, its `{fields}` filled in
    (the assets and their size, the firmware checked, from `compat.json`);
 6. **🔍 Build**: the build's report (the run page: the `.nro` size, the tests
    and coverage, the smoke screenshots, the toolchain), the checksums and
    the attestation, the contributors.
 
-It also opens the release's discussion, in the category the
-`RELEASE_DISCUSSION_CATEGORY` variable names (default `Announcements`;
-`none`: no discussion), and keeps the discussion's post the same as the page:
+The release's discussion is opened when `pages.yml` publishes it (a draft has
+none), in the category the `RELEASE_DISCUSSION_CATEGORY` variable names
+(default `Announcements`; `none`: no discussion). *release-page* keeps the discussion's post the same as the page:
 GitHub copies the notes once, when it opens it, and does not follow later
 edits (a run of *release-page* updates both). Only the discussion's author
 can edit its post: the *PlayGuard Release* app, which published the release,
