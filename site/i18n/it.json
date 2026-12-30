@@ -296,7 +296,9 @@
   "reports_more": "Altre versioni del firmware, risposte: {n}",
   "reports_typed": "Risposte dei visitatori su questo firmware: {n}",
   "reports_author": "Autore",
+  "reports_changed": "Hanno cambiato un’impostazione del filtro famiglia: {n}",
+  "reports_tried": "ha cambiato un’impostazione",
   "reports_write": "Racconta com'è andata",
-  "reports_how": "Serve un account GitHub. La risposta è pubblica e il modulo è in inglese. Ne conta una per console, firmware e versione di PlayGuard: l'ultima. Compare qui pochi minuti dopo.",
-  "reports_from": "Le risposte vengono lette da GitHub all'apertura di questa pagina."
+  "reports_how": "Serve un account GitHub. La risposta è pubblica e il modulo è in inglese. Ne conta una per console e firmware: l’ultima. Appare qui pochi minuti dopo.",
+  "reports_from": "Le risposte vengono lette da GitHub all’apertura di questa pagina. Quelle lasciate sulla scheda Bivouac di PlayGuard si aggiungono una volta al giorno."
 }

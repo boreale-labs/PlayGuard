@@ -296,7 +296,9 @@
   "reports_more": "Otras versiones de firmware, respuestas: {n}",
   "reports_typed": "Respuestas de visitantes sobre este firmware: {n}",
   "reports_author": "Autor",
+  "reports_changed": "Cambiaron un ajuste del control parental: {n}",
+  "reports_tried": "cambió un ajuste",
   "reports_write": "Contar cómo fue",
-  "reports_how": "Hace falta una cuenta de GitHub. La respuesta es pública y el formulario está en inglés. Cuenta una por consola, firmware y versión de PlayGuard: la última. Aparece aquí unos minutos después.",
-  "reports_from": "Las respuestas se leen de GitHub al abrir esta página."
+  "reports_how": "Se necesita una cuenta de GitHub. La respuesta es pública y el formulario está en inglés. Cuenta una por consola y firmware: la última. Aparece aquí unos minutos después.",
+  "reports_from": "Las respuestas se leen de GitHub al abrir esta página. Las que se dejan en la ficha de PlayGuard en Bivouac se agregan una vez al día."
 }

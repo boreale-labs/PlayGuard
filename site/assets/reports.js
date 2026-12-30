@@ -43,9 +43,9 @@
     return one;
   };
   const mark = (result) => draw('svg', { class: `rp-mark rp-${result}`, viewBox: '0 0 16 16', 'aria-hidden': 'true', focusable: 'false' }, draw('path', { d: MARKS[result] }));
-  // Only our own repository is ever linked from a report.
+  // Only our own discussions are ever linked from a report: PlayGuard's, and Bivouac's "works for me".
   const way = (address, inside) => {
-    const ours = address.startsWith('https://github.com/boreale-labs/PlayGuard/discussions/');
+    const ours = /^https:\/\/github\.com\/boreale-labs\/(PlayGuard|Bivouac)\/discussions\//.test(address);
     const one = make(ours ? 'a' : 'span', 'rp-name', inside);
     if (ours) { one.href = address; one.referrerPolicy = 'strict-origin'; }
     return one;
@@ -64,7 +64,8 @@
             draw('rect', { class: 'rp-track', width: '100', height: '6' }), draw('rect', { class: `rp-${result}`, width: String(Math.round((100 * many) / group.reports.length)), height: '6' })));
       }));
       const one = make('li', 'rp-card', make('p', 'rp-head', make('b', '', NAMES[group.console]), make('span', '', filled('firmware', group.firmware))),
-        make('p', 'rp-count', filled('count', number(group.reports.length))), tally, group.reports.length === 1 ? make('p', 'rp-one', words.one) : null);
+        make('p', 'rp-count', filled('count', number(group.reports.length))), tally,
+        make('p', 'rp-changed', filled('changed', number(group.reports.filter((one) => one.tried === 'changed').length))), group.reports.length === 1 ? make('p', 'rp-one', words.one) : null);
       one.dataset.firmware = consoleReports.order(group.firmware);
       return one;
     };
@@ -75,7 +76,8 @@
       const what = [NAMES[one.console], filled('firmware', one.firmware), `PlayGuard ${one.version}`,
         one.cfw ? `${one.console === 'switch2' ? 'kaiHEN' : 'Atmosphère'} ${one.cfw}` : ''].filter(Boolean).join(' · ');
       return make('li', '', mark(one.result), make('div', '',
-        make('p', '', way(String(one.url), String(one.author)), String(one.author) === 'JigSawFr' ? make('span', 'rp-badge', words.author) : null, make('span', '', words[one.result])),
+        make('p', '', way(String(one.url), String(one.author)), String(one.author) === 'JigSawFr' ? make('span', 'rp-badge', words.author) : null, make('span', '', words[one.result]),
+          one.tried === 'changed' ? make('span', 'rp-tried', words.tried) : null),
         make('p', 'rp-what', `${what} · `, when)));
     };
     const found = [];

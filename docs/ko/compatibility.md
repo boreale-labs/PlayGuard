@@ -12,7 +12,7 @@
 - **펌웨어 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira, Homebrew App Store
 
-**작동할 것으로 보이나 테스트하지 않음** — PlayGuard에서 막는 부분은 없지만 아직 아무도 보고하지 않았습니다([보고 환영](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)). 각 펌웨어에는 그 펌웨어로 부팅할 수 있는 Atmosphère가 필요합니다. 표시된 버전이나 그보다 새로운 버전입니다.
+**작동할 것으로 보이나 테스트하지 않음** — PlayGuard에서 막는 부분은 없지만 아직 아무도 보고하지 않았습니다([보고 환영](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)). 각 펌웨어에는 그 펌웨어로 부팅할 수 있는 Atmosphère가 필요합니다. 표시된 버전이나 그보다 새로운 버전입니다. 웹사이트의 호환성 페이지에는 이 보고와 [Bivouac의 PlayGuard 페이지](https://bivouac.boreale.dev/app/playguard/)에 남긴 보고가 함께 표시됩니다.
 
 - **펌웨어 23.0.0** — Atmosphère 1.12.0. [switchbrew](https://switchbrew.org/wiki/Parental_Control_services) 표에서 23.0.1과 명령이 같습니다.
 - **펌웨어 21.0.0 → 21.2.0** — Atmosphère 1.10.x. 모든 기능.

@@ -12,7 +12,7 @@
 - **系统版本 22.0.0、22.1.0、22.5.0**——Atmosphère 1.11.x
 - hbmenu、sphaira 和 Homebrew App Store
 
-**应该可用，未测试**——PlayGuard 中没有任何东西排除这些版本，但还没有人反馈过（[欢迎反馈](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)）。每个系统版本都需要一个能启动它的 Atmosphère：列出的那个，或任何更新的版本。
+**应该可用，未测试**——PlayGuard 中没有任何东西排除这些版本，但还没有人反馈过（[欢迎反馈](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)）。每个系统版本都需要一个能启动它的 Atmosphère：列出的那个，或任何更新的版本。网站的兼容性页面会将这些报告与 [Bivouac 上 PlayGuard 页面](https://bivouac.boreale.dev/app/playguard/)中的报告一并显示。
 
 - **系统版本 23.0.0**——Atmosphère 1.12.0。在 [switchbrew](https://switchbrew.org/wiki/Parental_Control_services) 的表格中，命令与 23.0.1 相同。
 - **系统版本 21.0.0 → 21.2.0**——Atmosphère 1.10.x。所有功能可用。

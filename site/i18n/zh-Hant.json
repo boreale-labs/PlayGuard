@@ -296,7 +296,9 @@
   "reports_more": "其他韌體版本，回答數：{n}",
   "reports_typed": "訪客關於此韌體的回答：{n}",
   "reports_author": "作者",
+  "reports_changed": "更改過家長監護設定的回答：{n}",
+  "reports_tried": "更改過設定",
   "reports_write": "回報結果",
-  "reports_how": "需要 GitHub 帳號。回答會公開，表單為英文。每部主機、韌體與 PlayGuard 版本只計最新一則。幾分鐘後會顯示在這裡。",
-  "reports_from": "開啟本頁時從 GitHub 讀取回答。"
+  "reports_how": "需要 GitHub 帳號。回答會公開，表單為英文。每台主機和每個韌體版本只計一則：最新的那則。幾分鐘後顯示在這裡。",
+  "reports_from": "開啟本頁時從 GitHub 讀取回答。在 Bivouac 的 PlayGuard 頁面上留下的回答每天合併一次。"
 }

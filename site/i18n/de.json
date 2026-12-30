@@ -296,7 +296,9 @@
   "reports_more": "Andere Firmware-Versionen, Antworten: {n}",
   "reports_typed": "Antworten von Besuchern zu dieser Firmware: {n}",
   "reports_author": "Autor",
+  "reports_changed": "Haben eine Einstellung der Altersbeschränkungen geändert: {n}",
+  "reports_tried": "hat eine Einstellung geändert",
   "reports_write": "Sagen, wie es lief",
-  "reports_how": "Du brauchst ein GitHub-Konto. Die Antwort ist öffentlich und das Formular auf Englisch. Pro Konsole, Firmware und PlayGuard-Version zählt eine: die neueste. Sie erscheint hier wenige Minuten später.",
-  "reports_from": "Die Antworten werden beim Öffnen dieser Seite von GitHub geladen."
+  "reports_how": "Ein GitHub-Konto ist nötig. Die Antwort ist öffentlich und das Formular auf Englisch. Pro Konsole und Firmware zählt eine: die neueste. Sie erscheint hier wenige Minuten später.",
+  "reports_from": "Die Antworten werden beim Öffnen dieser Seite von GitHub gelesen. Die auf PlayGuards Bivouac-Seite hinterlassenen kommen einmal am Tag dazu."
 }

@@ -90,7 +90,8 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' 
 REPORTS_HOST = "https://raw.githubusercontent.com"
 REPORTS_URL = f"{REPORTS_HOST}/boreale-labs/PlayGuard/console-reports/console-reports.json"
 REPORTS_FORM = f"{REPO_URL}/discussions/new?category=console-reports"
-REPORTS_WORDS = ("count", "empty", "one", "works", "partly", "fails", "firmware", "more", "typed", "author")
+REPORTS_WORDS = ("count", "empty", "one", "works", "partly", "fails", "firmware", "more", "typed", "author",
+                 "changed", "tried")
 # The console's screens tools/site_screenshots.mjs takes in each language,
 # which the documentation shows in the page's.
 LOCALIZED_SHOTS = ["dashboard", "play_timer", "per_day", "activity", "activity_game", "restrictions", "protection", "console",

@@ -12,7 +12,7 @@
 - **Прошивка 22.0.0, 22.1.0, 22.5.0** — Atmosphère 1.11.x
 - hbmenu, sphaira и Homebrew App Store
 
-**Должно работать, не проверено** — ничто в PlayGuard этому не мешает, но отчётов пока нет ([отчёты приветствуются](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)). Каждой прошивке нужна Atmosphère, которая её загружает: указанная или любая более новая.
+**Должно работать, не проверено** — ничто в PlayGuard этому не мешает, но отчётов пока нет ([отчёты приветствуются](https://github.com/boreale-labs/PlayGuard/discussions/categories/console-reports)). Каждой прошивке нужна Atmosphère, которая её загружает: указанная или любая более новая. На странице совместимости сайта эти отчёты показаны вместе с оставленными на [странице PlayGuard на Bivouac](https://bivouac.boreale.dev/app/playguard/).
 
 - **Прошивка 23.0.0** — Atmosphère 1.12.0. Те же команды, что и в 23.0.1, по таблице [switchbrew](https://switchbrew.org/wiki/Parental_Control_services).
 - **Прошивка 21.0.0 → 21.2.0** — Atmosphère 1.10.x. Все функции.

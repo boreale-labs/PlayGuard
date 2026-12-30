@@ -70,7 +70,11 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   of the *Console reports* category, made with its form
   (`.github/DISCUSSION_TEMPLATE/console-reports.yml`, which also takes the
   roadmap's data). `.github/workflows/console-reports.yml` runs
-  `tools/console_reports.py` on each discussion event and once a day, and
+  `tools/console_reports.py` on each discussion event and once a day. It adds
+  the "works for me" answers of PlayGuard's Bivouac sheet (`works.json`, on
+  Bivouac's branch `works`), so those arrive with the daily run; one account
+  counts once per console and firmware, its latest answer from either place.
+  An answer that says a setting was changed has `tried: "changed"`. It
   writes the answers (no free text) in `console-reports.json`
   (`schema` 1) on the branch `console-reports`; `site/assets/reports.js` reads
   it from `raw.githubusercontent.com` when the page opens, the one address

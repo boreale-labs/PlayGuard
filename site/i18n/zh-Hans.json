@@ -296,7 +296,9 @@
   "reports_more": "其他固件版本，回答数：{n}",
   "reports_typed": "访问者关于此固件的回答：{n}",
   "reports_author": "作者",
+  "reports_changed": "更改过家长控制设置的回答：{n}",
+  "reports_tried": "更改过设置",
   "reports_write": "说说结果",
-  "reports_how": "需要 GitHub 账号。回答公开可见，表单为英文。每个主机、固件和 PlayGuard 版本只计最新一条。几分钟后会显示在这里。",
-  "reports_from": "打开本页时从 GitHub 读取回答。"
+  "reports_how": "需要 GitHub 账号。回答会公开，表单为英文。每台主机和每个固件版本只计一条：最新的那条。几分钟后显示在这里。",
+  "reports_from": "打开本页时从 GitHub 读取回答。在 Bivouac 的 PlayGuard 页面上留下的回答每天合并一次。"
 }
