@@ -179,7 +179,7 @@ ActivityGroupPanel::Row ActivityGroupPanel::make_row(aurore::Box* into, bool wit
     return r;
 }
 
-ActivityGroupPanel::ActivityGroupPanel(aurore::Box* into, std::function<void(const std::string&)> choose) : choose(std::move(choose))
+ActivityGroupPanel::ActivityGroupPanel(aurore::Box* into, std::function<void(const std::string&)> on_choose) : choose(std::move(on_choose))
 {
     this->reading = kit::label("playguard/activity/group/reading"_i18n, 18, "cadran/text3");
     this->reading->setMarginBottom(12);
