@@ -78,9 +78,36 @@ behind all meet files from another version. The rule:
 | `play_timer/log.csv` | `util/pt_log.cpp` | its header | rotated | — | `tests/pt_log/` |
 | Recovery reports and proof | `sysmodule/rescue` → `core/rescue.c` | label `playguard-rescue/2` | an older proof read as none | — | `tests/rescue/` |
 | `playguard-rescue.json` (the recovery sysmodule's manifest) | `tools/rescue_manifest.py` → the app's update of the module (to come) | `schema` 1; `protocol` is the proof's format | read as no manifest | skipped | `tools/test_rescue_manifest.py` |
+| `validated-firmware.json` on `main` (`{"schema":1,"validated":[{"console":"switch"\|"switch2","firmware":"X.Y.Z","min_app":"X.Y.Z"}]}`, see [below](#validated-firmware)) | `tools/validated_firmware.py`, merged by the maintainer → the app (to come) | `schema` 1 | nothing validated; never written over | kept on rewrite (the file's and each entry's) | `tools/test_validated_firmware.py` |
 | boreale.dev's `versions.json` (the site's menu of Boréale's sites) | `boreale-labs/boreale` → boreale-site's `read_versions()` (`library/boreale-site`) | `VERSIONS_SCHEMA` (1) | another schema or shape: no versions in the menu | — | boreale-site's `tests/` |
 
 A format that changes meaning: bump its constant, keep reading the previous
 schema where installed versions still write it, and update this table and the
 format's own page ([`config.md`](../config.md),
 [`sync-protocol.md`](../sync-protocol.md)).
+
+## Validated firmware
+
+`validated-firmware.json` lists the firmwares above `PCTL_FW_TESTED_MAX` that
+players' reports and the maintainer have validated, one exact version an
+entry. The app will read it from
+`https://raw.githubusercontent.com/boreale-labs/PlayGuard/main/validated-firmware.json`:
+an entry applies when the console model and the firmware match and the app is
+at least `min_app`. A file that is absent, unreadable or of a newer `schema`
+validates nothing; an entry or a key that is not understood is skipped.
+
+Reports only propose. Once a day, and at each console report,
+`.github/workflows/console-reports.yml` runs `tools/validated_firmware.py`:
+
+- five accounts that changed a parental control setting and answered "It
+  works", and no "It does not work", open a draft pull request adding the
+  entry (`min_app`: the oldest version among them; "with problems" answers are
+  listed in it);
+- a failure on a listed firmware opens one removing it;
+- closing a pull request refuses it: it is not proposed again (a removal is,
+  after a newer failure).
+
+A pull request that changes the entries, opened by the workflow or by hand,
+keeps the required status `release-ready` pending until the maintainer adds
+the `firmware-approved` label (`release-gate.yml`). It is never merged by
+auto-merge nor by anyone else.

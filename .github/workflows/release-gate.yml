@@ -5,6 +5,11 @@ name: release-gate
 # if every submodule of library/ is on a vX.Y.Z tag (tools/check_sources.py;
 # main may follow a commit). Green on any other pull request. main's ruleset
 # requires it. A workflow of its own, so a label rebuilds nothing.
+#
+# The same status holds the validated firmwares (validated-firmware.json): a
+# pull request that changes its entries stays pending, so nothing merges it,
+# auto-merge included, until the maintainer adds the `firmware-approved` label.
+# The approval is of one commit: a new one asks for the label again.
 on:
   pull_request:
     types: [ opened, reopened, synchronize, labeled, unlabeled ]
@@ -24,8 +29,39 @@ jobs:
       contents: read
       statuses: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2   # the base, to compare with
+      - name: Does it change the validated firmwares?
+        id: firmware
+        run: python3 tools/validated_firmware.py changed >> "$GITHUB_OUTPUT"
+      # The only status of such a pull request: the steps below post none, so it is
+      # never green for a moment before being held back.
+      - name: Hold it until the maintainer approves
+        if: steps.firmware.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          ADDED: ${{ github.event.action == 'labeled' && github.event.label.name == 'firmware-approved' && github.event.sender.login == 'JigSawFr' }}
+          LABELLED: ${{ contains(github.event.pull_request.labels.*.name, 'firmware-approved') }}
+        run: |
+          set -euo pipefail
+          approved="Validated firmwares: approved by JigSawFr"
+          state=pending
+          said="Validated firmwares changed: add (or re-add) the firmware-approved label"
+          before=$(gh api "repos/$REPO/commits/$SHA/statuses?per_page=100" \
+                     --jq "[.[] | select(.context == \"release-ready\" and .description == \"$approved\")] | length")
+          if [ "$ADDED" = true ] || { [ "$LABELLED" = true ] && [ "$before" -gt 0 ]; }; then
+            state=success
+            said=$approved
+          fi
+          gh api "repos/$REPO/statuses/$SHA" -f context=release-ready -f state="$state" -f description="$said" --silent
+          echo "$said" >> "$GITHUB_STEP_SUMMARY"
       - uses: boreale-labs/.github/.github/actions/release-gate@4d54434b6147c3b9073f744654766576316976db
         id: gate
+        if: steps.firmware.outputs.changed != 'true'
         with:
           own-check: "true"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
