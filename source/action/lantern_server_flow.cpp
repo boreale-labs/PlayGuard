@@ -19,6 +19,7 @@
 #include "lantern_kit/backup_choice.hpp"
 #include "lantern_kit/backup_offer.hpp"
 #include "lantern_kit/platform.hpp"
+#include "lantern_kit/session.hpp"
 #include "lantern_kit/sign_in_attempt.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
@@ -45,6 +46,7 @@ const char* name(Answer a)   // for the journal
         case Answer::READ:        return "read";
         case Answer::SIGNED_OUT:  return "signed out";
         case Answer::MAINTENANCE: return "in maintenance";
+        case Answer::AWAY:        return "not called, what it requires was refused";
         default:                  return "no answer";
     }
 }
@@ -247,15 +249,23 @@ void look(std::function<void()> changed)
 {
     tell_maintenance();
     const auto now = std::chrono::steady_clock::now();
-    if (s_seen.answer == Answer::ASKING || s_seen.answer == Answer::READ || s_seen.answer == Answer::SIGNED_OUT) return;
-    if (s_seen.answer == Answer::SILENT && now - s_asked_at < RETRY) return;
+    if (s_seen.answer == Answer::ASKING) return;
     const std::optional<Server> server = current();
     if (!server || server->uid.empty()) return;
+    // Agreed to, or refused, since the last answer: asked again at once.
+    if (s_seen.answer != Answer::NOT_ASKED && lantern_kit::stays_away(server->uid) != (s_seen.answer == Answer::AWAY)) {
+        klog::debug("lantern", "what this app may call changed: asked again");
+        forget_seen();
+    }
+    // One that holds this app may be agreed to from another of its screens.
+    const bool stale_hold = s_seen.held && now - s_asked_at >= RETRY;
+    if ((s_seen.answer == Answer::READ && !stale_hold) || s_seen.answer == Answer::AWAY || s_seen.answer == Answer::SIGNED_OUT) return;
+    if (s_seen.answer == Answer::SILENT && now - s_asked_at < RETRY) return;
     // maintenance_flow asks when the server said to; this one waits for it.
     if (s_seen.answer == Answer::MAINTENANCE && maintenance_flow::closed(*server))
         return klog::verbose("lantern", "server in maintenance: what it offers is asked afterwards");
     // What there is to stop stays named meanwhile.
-    s_seen     = { Answer::ASKING, app_backup::Offer::NONE, s_seen.sharing };
+    s_seen     = { Answer::ASKING, app_backup::Offer::NONE, s_seen.sharing, s_seen.held, s_seen.owes };
     s_asked_at = now;
     ui::in_background("Lantern server", [server = *server, turn = s_turn, changed = std::move(changed)]() {
         Seen got{ Answer::SILENT };
@@ -265,13 +275,21 @@ void look(std::function<void()> changed)
                 got.answer = Answer::READ;
                 got.offer  = lantern_kit::offer_of(*to.client);
             }
+            else if (to.away) got.answer = Answer::AWAY;
             else if (to.status != lantern_kit::Status::Failed) got.answer = Answer::SIGNED_OUT;
             else if (to.closed) got.answer = Answer::MAINTENANCE;
         } else klog::warn("lantern", "no connection to a server: {}", world.problem);
-        if (got.answer != Answer::SIGNED_OUT) got.sharing = server_sharing_flow::offer(server);
-        klog::info("lantern", "server: {}, app backups {}, sharing {}",
+        if (got.answer != Answer::SIGNED_OUT) {
+            const server_sharing_flow::Standing standing = server_sharing_flow::standing(server);
+            got.sharing = standing.offer;
+            got.held    = standing.held;
+            got.owes    = standing.owes;
+            // What was stopped elsewhere is found by this very read.
+            if (standing.away) got.answer = Answer::AWAY;
+        }
+        klog::info("lantern", "server: {}, app backups {}, sharing {}, held {}",
                    name(got.answer), app_backup::name(got.offer),
-                   sharing::name(got.sharing));
+                   sharing::name(got.sharing), got.held);
         if (ui::quitting()) return;
         aurore::sync([got, turn, changed]() {
             if (turn != s_turn) return;

@@ -2249,6 +2249,8 @@
         "forget": "Disconnect this server",
         "forget_ask": "Disconnect {}?\n\nNothing more is sent to it. Its access is withdrawn there, and what this console shared is erased; totals without names may stay. The backups it already has stay there: to erase them, open Encrypted backups first.",
         "save_failed": "The server could not be saved",
+        "held": "Waiting for your agreement",
+        "away": "No longer used by PlayGuard",
         "what": "play history, limits and settings"
     },
     "help": {

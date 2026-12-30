@@ -2249,6 +2249,8 @@
         "forget": "Diesen Server trennen",
         "forget_ask": "{} trennen?\n\nEs wird nichts mehr an ihn gesendet. Der Zugang dieser Konsole wird dort entzogen, und was sie geteilt hat, wird gelöscht; Summen ohne Namen können bleiben. Die Sicherungen, die er schon hat, bleiben dort: Um sie zu löschen, öffnen Sie zuerst Verschlüsselte Sicherungen.",
         "save_failed": "Der Server konnte nicht gespeichert werden",
+        "held": "Wartet auf deine Zustimmung",
+        "away": "Von PlayGuard nicht mehr genutzt",
         "what": "Spielverlauf, Limits und Einstellungen"
     },
     "help": {
