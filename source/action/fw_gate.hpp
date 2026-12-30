@@ -4,6 +4,8 @@
 // looks for a release that supports the firmware and lets the user choose how
 // to continue. The choice can be remembered for this firmware with this app
 // version (a newer app version asks again, unless it supports the firmware).
+// A firmware on the validated list (util/validated_fw, asked at every start)
+// is treated as a tested one, unless a remembered choice applies.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
@@ -20,12 +22,19 @@ enum class Choice
     Risk,       // everything enabled, at the user's own risk
 };
 
-bool        needed();       // the firmware is newer than the verified range
+bool        newer();        // the firmware is newer than the verified range
+bool        needed();       // newer(), and the validated list does not lift it
+
+// Asks the validated list about this console when newer(). Blocking: off the
+// main thread, once, before prepare().
+void check_validated();
+
 std::string firmware();     // "24.0.0"
 std::string tested_max();   // "23.0.1"
 
-// Before the main screen is built: read-only when needed(), then the
-// remembered choice if it matches this firmware and app version.
+// Before the main screen is built: when newer(), the remembered choice if it
+// matches this firmware and app version, else nothing to do for a validated
+// firmware, else read-only.
 void prepare();
 
 // Once the main screen is up: opens the firmware screen, or, when a choice was

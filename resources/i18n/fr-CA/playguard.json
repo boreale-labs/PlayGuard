@@ -69,7 +69,8 @@
         "risk_confirm": "Continuer à mes risques",
         "remember": "Mémoriser ce choix pour ce firmware et cette version",
         "note": "Vous pouvez revenir à cet écran depuis Console › Informations › Compatibilité.",
-        "update_toast": "PlayGuard {} prend en charge le firmware {} : Aide et à propos › Mises à jour › Rechercher une mise à jour."
+        "update_toast": "PlayGuard {} prend en charge le firmware {} : Aide et à propos › Mises à jour › Rechercher une mise à jour.",
+        "validated_toast": "Le micrologiciel {} est maintenant validé : changez votre choix dans Console › Informations › Compatibilité."
     },
     "home": {
         "clock": "Horloge",
@@ -174,7 +175,8 @@
         "untested": "Plus récent que la version vérifiée ({})",
         "too_old": "Le temps de jeu demande 21.0.0+",
         "not_ams": "Atmosphère non détecté",
-        "switch2": "Switch 2 : firmware non vérifié"
+        "switch2": "Switch 2 : firmware non vérifié",
+        "validated": "Validé par les commentaires de joueurs"
     },
     "play_timer": {
         "needs_agent": "Installer l’agent",
@@ -798,6 +800,7 @@
         "tile_behind": "{} versions de retard",
         "compat": "Compatibilité",
         "compat_ok_info": "Ce firmware a été vérifié avec PlayGuard : toutes les fonctions sont disponibles.",
+        "compat_validated_info": "L'auteur de PlayGuard a vérifié les commentaires de joueurs sur ce micrologiciel et l'a ajouté à la liste validée : toutes les fonctions sont disponibles. La liste est lue à chaque lancement; sans connexion, PlayGuard repasse en lecture seule jusqu'à votre choix.",
         "mode": "Mode de lancement",
         "mode_app": "Application (mémoire complète)",
         "mode_forwarder": "Application, par son icône HOME (mémoire complète)",

@@ -69,7 +69,8 @@
         "risk_confirm": "Auf eigenes Risiko",
         "remember": "Diese Auswahl für diese Firmware und Version merken",
         "note": "Sie können über Konsole › Informationen › Kompatibilität zu diesem Bildschirm zurückkehren.",
-        "update_toast": "PlayGuard {} unterstützt Firmware {}: Hilfe und Info › Updates › Nach Updates suchen."
+        "update_toast": "PlayGuard {} unterstützt Firmware {}: Hilfe und Info › Updates › Nach Updates suchen.",
+        "validated_toast": "Firmware {} ist jetzt bestätigt: Ändern Sie Ihre Wahl unter Konsole › Informationen › Kompatibilität."
     },
     "home": {
         "clock": "Uhr",
@@ -174,7 +175,8 @@
         "untested": "Neuer als geprüft ({})",
         "too_old": "Spielzeit erfordert 21.0.0+",
         "not_ams": "Atmosphère nicht erkannt",
-        "switch2": "Switch 2: Firmware nicht geprüft"
+        "switch2": "Switch 2: Firmware nicht geprüft",
+        "validated": "Durch Spielerberichte bestätigt"
     },
     "play_timer": {
         "needs_agent": "Agent installieren",
@@ -798,6 +800,7 @@
         "tile_behind": "{} Versionen zurück",
         "compat": "Kompatibilität",
         "compat_ok_info": "Diese Firmware wurde mit PlayGuard geprüft: Alle Funktionen sind verfügbar.",
+        "compat_validated_info": "Der Autor von PlayGuard hat die Berichte der Spieler zu dieser Firmware geprüft und sie in die Liste der bestätigten Firmwares aufgenommen: Alle Funktionen sind verfügbar. Die Liste wird bei jedem Start gelesen; ohne Verbindung ist PlayGuard wieder schreibgeschützt, bis Sie wählen.",
         "mode": "Startmodus",
         "mode_app": "Anwendung (voller Speicher)",
         "mode_forwarder": "Anwendung, über sein HOME-Symbol (voller Speicher)",

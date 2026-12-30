@@ -3,6 +3,7 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "app.hpp"
 #include "core/fw_policy.h"
+#include "util/validated_fw.hpp"
 #include "ui/play_ui.hpp"
 
 #include <aurore/cadran/ui/cadran_kit.hpp>
@@ -26,12 +27,20 @@ std::string compat_text(const SysInfo& info, const char** color)
             if (color) *color = "cadran/teal";
             return "playguard/compat/ok"_i18n;
         case SysCompat_UntestedNewer:
+            if (validated_fw::in_effect()) {
+                if (color) *color = "cadran/teal";
+                return "playguard/compat/validated"_i18n;
+            }
             if (color) *color = "cadran/amber";
             return aurore::getStr("playguard/compat/untested", std::string(tested));
         case SysCompat_PlayTimerUnsupported:
             if (color) *color = "cadran/amber";
             return "playguard/compat/too_old"_i18n;
         case SysCompat_Switch2Outside:
+            if (validated_fw::in_effect()) {
+                if (color) *color = "cadran/teal";
+                return "playguard/compat/validated"_i18n;
+            }
             if (color) *color = "cadran/amber";
             return "playguard/compat/switch2"_i18n;
         default:

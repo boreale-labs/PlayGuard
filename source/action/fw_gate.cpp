@@ -14,6 +14,8 @@
 #include "util/klog.hpp"
 #include "util/pctl_ops_c.hpp"
 #include "util/update.hpp"
+#include "util/validated_fw.hpp"
+#include "core/sys_platform.h"
 
 namespace fw_gate
 {
@@ -24,6 +26,7 @@ const char* const NAMES[] = { "read_only", "probe", "risk" };
 
 std::string s_choice;            // applied this session ("" before any choice)
 bool        s_remembered = false;
+bool        s_listed = false;   // the validated list names this firmware (this start)
 
 bool from_name(const std::string& name, Choice* out)
 {
@@ -44,12 +47,17 @@ void apply_session(Choice c)
 }
 }   // namespace
 
-bool needed()
+bool newer()
 {
     SysInfo si;
     sysinfo_get(&si);
     const SysCompat compat = sysinfo_compat(&si);
     return compat == SysCompat_UntestedNewer || compat == SysCompat_Switch2Outside;
+}
+
+bool needed()
+{
+    return newer() && !validated_fw::in_effect();
 }
 
 std::string firmware()
@@ -62,32 +70,54 @@ std::string tested_max()
     return ui::hos_text(PCTL_FW_TESTED_MAX);
 }
 
+void check_validated()
+{
+    if (!newer()) return;
+    const std::string console = sys_platform_get_is_switch2() ? "switch2" : "switch";
+    s_listed = validated_fw::fetch(console, firmware(), app::version()) == validated_fw::Status::Validated;
+}
+
 void prepare()
 {
-    if (!needed()) {
+    if (!newer()) {
         klog::verbose("fw_gate", "firmware {} is tested: no gate", firmware());
         return;
     }
-    klog::warn("fw_gate", "firmware {} is newer than the tested {}: read-only until a choice is made", firmware(), tested_max());
-    app::set_read_only(true);
     const auto& cfg = config::get();
     Choice c;
-    if (cfg.fw_gate_fw == firmware() && cfg.fw_gate_app == app::version() && from_name(cfg.fw_gate_choice, &c)) {
+    const bool remembered = cfg.fw_gate_fw == firmware() && cfg.fw_gate_app == app::version() &&
+                            from_name(cfg.fw_gate_choice, &c);
+    // A choice the user made and had remembered stands over the list.
+    validated_fw::set_in_effect(s_listed && !remembered);
+    if (remembered) {
+        app::set_read_only(true);
         apply_session(c);
         s_remembered = true;
         klog::info("fw_gate", "choice remembered for firmware {} and this version: {}", firmware(), cfg.fw_gate_choice);
+    } else if (validated_fw::in_effect()) {
+        klog::info("fw_gate", "firmware {} is validated: as a tested one, the tested range ends at {}", firmware(), tested_max());
     } else {
-        klog::debug("fw_gate", "no remembered choice for firmware {} and this version", firmware());
+        klog::warn("fw_gate", "firmware {} is newer than the tested {}: read-only until a choice is made", firmware(), tested_max());
+        app::set_read_only(true);
     }
 }
 
 void on_main_screen()
 {
-    if (!needed()) return;
+    if (!newer()) return;
+    if (!needed()) {
+        klog::debug("fw_gate", "main screen: validated firmware, no firmware screen");
+        return;
+    }
     if (!s_remembered) {
         klog::debug("fw_gate", "main screen: the firmware screen is pushed");
         ui::claim_start_screen("the firmware screen");   // first: nothing asked before it
         aurore::sync([]() { aurore::Application::pushActivity(new FirmwareGateActivity()); });
+        return;
+    }
+    if (s_listed && app::read_only()) {
+        // Kept read-only by their own choice: say the list would allow writes.
+        ui::notify(aurore::getStr("playguard/fw_gate/validated_toast", firmware()));
         return;
     }
     update_flow::check_once([](const update_flow::Offer& o) {
@@ -130,7 +160,7 @@ void forget()
 
 std::string summary()
 {
-    if (s_choice.empty()) return needed() ? "pending" : "none";
+    if (s_choice.empty()) return validated_fw::in_effect() ? "validated" : needed() ? "pending" : "none";
     return s_remembered ? s_choice + " (remembered)" : s_choice;
 }
 

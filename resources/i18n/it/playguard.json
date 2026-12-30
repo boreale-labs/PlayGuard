@@ -69,7 +69,8 @@
         "risk_confirm": "Continua a mio rischio",
         "remember": "Ricorda questa scelta per questo firmware e questa versione",
         "note": "Puoi tornare a questa schermata da Console › Informazioni › Compatibilità.",
-        "update_toast": "PlayGuard {} supporta il firmware {}: Aiuto e info › Aggiornamenti › Cerca aggiornamenti."
+        "update_toast": "PlayGuard {} supporta il firmware {}: Aiuto e info › Aggiornamenti › Cerca aggiornamenti.",
+        "validated_toast": "Il firmware {} è ora convalidato: cambia la tua scelta in Console › Informazioni › Compatibilità."
     },
     "home": {
         "clock": "Orologio",
@@ -174,7 +175,8 @@
         "untested": "Più recente della versione verificata ({})",
         "too_old": "Il tempo di gioco richiede 21.0.0+",
         "not_ams": "Atmosphère non rilevato",
-        "switch2": "Switch 2: firmware non verificato"
+        "switch2": "Switch 2: firmware non verificato",
+        "validated": "Convalidato dalle segnalazioni dei giocatori"
     },
     "play_timer": {
         "needs_agent": "Installa l’agente",
@@ -798,6 +800,7 @@
         "tile_behind": "{} versioni indietro",
         "compat": "Compatibilità",
         "compat_ok_info": "Questo firmware è stato verificato con PlayGuard: tutte le funzioni sono disponibili.",
+        "compat_validated_info": "L'autore di PlayGuard ha controllato le segnalazioni dei giocatori su questo firmware e lo ha aggiunto all'elenco convalidato: tutte le funzioni sono disponibili. L'elenco viene letto a ogni avvio; senza connessione, PlayGuard torna in sola lettura finché non scegli.",
         "mode": "Modalità di avvio",
         "mode_app": "Applicazione (memoria completa)",
         "mode_forwarder": "Applicazione, dalla sua icona HOME (memoria completa)",

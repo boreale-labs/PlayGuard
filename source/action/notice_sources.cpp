@@ -1,6 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/notice_sources.hpp"
 #include "core/fw_policy.h"
+#include "util/validated_fw.hpp"
 #include <algorithm>
 #include <aurore.hpp>
 #include <chrono>
@@ -196,7 +197,7 @@ void note_timer(const PtState& pt, Result accuracy_rc, bool accurate, bool writa
 // parental controls.
 void note_system(const SysInfo& si)
 {
-    toggle(sysinfo_compat(&si) != SysCompat_Ok, "compat", Level::Info, "playguard/notices/compat"_i18n,
+    toggle(sysinfo_compat(&si) != SysCompat_Ok && !validated_fw::in_effect(), "compat", Level::Info, "playguard/notices/compat"_i18n,
            ui::fw_text(si) + " · " + ui::compat_text(si), open_label("console"), []() { console_screens::open_info("cn_compat"); },
            std::format("{} {}", si.hos_version, (int)sysinfo_compat(&si)));
     toggle(ui::serial_warning(si), "serial", Level::Info, "playguard/notices/serial"_i18n,

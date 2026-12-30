@@ -398,6 +398,8 @@ aurore::Activity* choose_first()
     return new MainActivity();
 }
 
+void after_probe(LoadingActivity* loading);
+
 void start(LoadingActivity* loading)
 {
     mark_step(StartupStep_LoadingDrawn, "loadingdrawn");
@@ -414,20 +416,34 @@ void start(LoadingActivity* loading)
         return;
     }
     loading->show(LoadingActivity::Step::Settings);
-    aurore::sync([loading]() {
-        aurore::Activity* first = choose_first();
-        mark_step(StartupStep_Settings, "settings");
-        loading->show(LoadingActivity::Step::Screen);
-#ifndef __SWITCH__
-        // Desktop simulation, for a screenshot of the loading screen.
-        if (sim_env_flag("PLAYGUARD_SIM_HOLD_LOADING")) {
-            aurore::Logger::info("start-up: held on the loading screen (PLAYGUARD_SIM_HOLD_LOADING)");
-            delete first;
-            return;
-        }
-#endif
-        aurore::sync([loading, first]() { after_intro(loading, first); });
+    if (!fw_gate::newer()) {
+        aurore::sync([loading]() { after_probe(loading); });
+        return;
+    }
+    // Untested firmware: the validated list is asked first, off the main thread
+    // (the loading screen goes on), since it decides read-only.
+    ui::in_background("validated firmware", [loading]() {
+        fw_gate::check_validated();
+        aurore::sync([loading]() { after_probe(loading); });
     });
+}
+
+// The rest of the start-up, once the console is probed (and, on an untested
+// firmware, the validated list answered).
+void after_probe(LoadingActivity* loading)
+{
+    aurore::Activity* first = choose_first();
+    mark_step(StartupStep_Settings, "settings");
+    loading->show(LoadingActivity::Step::Screen);
+#ifndef __SWITCH__
+    // Desktop simulation, for a screenshot of the loading screen.
+    if (sim_env_flag("PLAYGUARD_SIM_HOLD_LOADING")) {
+        aurore::Logger::info("start-up: held on the loading screen (PLAYGUARD_SIM_HOLD_LOADING)");
+        delete first;
+        return;
+    }
+#endif
+    aurore::sync([loading, first]() { after_intro(loading, first); });
 }
 
 // The system this is (sysMMC or emuMMC): its own folder, nand/<key>,

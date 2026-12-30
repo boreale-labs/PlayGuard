@@ -69,7 +69,8 @@
         "risk_confirm": "Doorgaan op eigen risico",
         "remember": "Deze keuze onthouden voor deze firmware en deze versie",
         "note": "Je kunt via Console › Informatie › Compatibiliteit naar dit scherm terugkeren.",
-        "update_toast": "PlayGuard {} ondersteunt firmware {}: Hulp en info › Updates › Op updates controleren."
+        "update_toast": "PlayGuard {} ondersteunt firmware {}: Hulp en info › Updates › Op updates controleren.",
+        "validated_toast": "Firmware {} is nu bevestigd: wijzig je keuze via Console › Informatie › Compatibiliteit."
     },
     "home": {
         "clock": "Klok",
@@ -174,7 +175,8 @@
         "untested": "Nieuwer dan gecontroleerd ({})",
         "too_old": "Speeltijdtimer vereist 21.0.0+",
         "not_ams": "Atmosphère niet gedetecteerd",
-        "switch2": "Switch 2: firmware niet gecontroleerd"
+        "switch2": "Switch 2: firmware niet gecontroleerd",
+        "validated": "Bevestigd door meldingen van spelers"
     },
     "play_timer": {
         "needs_agent": "Agent installeren",
@@ -798,6 +800,7 @@
         "tile_behind": "{} versies achter",
         "compat": "Compatibiliteit",
         "compat_ok_info": "Deze firmware is gecontroleerd met PlayGuard: alle functies zijn beschikbaar.",
+        "compat_validated_info": "De maker van PlayGuard heeft de meldingen van spelers over deze firmware gecontroleerd en die aan de bevestigde lijst toegevoegd: alle functies zijn beschikbaar. De lijst wordt bij elke start gelezen; zonder verbinding is PlayGuard weer alleen-lezen tot je kiest.",
         "mode": "Startmodus",
         "mode_app": "Applicatie (volledig geheugen)",
         "mode_forwarder": "Applicatie, via zijn HOME-pictogram (volledig geheugen)",
