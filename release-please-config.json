@@ -3,6 +3,8 @@
   "bootstrap-sha": "b65406f8aa8397cbc6634a4a9704c31b2d0e6450",
   "include-v-in-tag": true,
   "include-component-in-tag": false,
+  "draft": true,
+  "force-tag-creation": true,
   "changelog-sections": [
     { "type": "feat", "section": "🚀 Features" },
     { "type": "change", "section": "🚀 Features" },
