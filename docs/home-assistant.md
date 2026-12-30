@@ -88,7 +88,7 @@ decides). It is the console as Nintendo names it, its model
 (*23.0.1 · Atmosphère 1.12.1*); PlayGuard is where it comes from. A Switch 2
 says so (*Nintendo Switch 2*, BEE-001), with kaiHEN's release in place of
 Atmosphère's and the fork it comes from when it can be told
-(*23.0.1 · kaiHEN 20261219.1 (Sean)*), and no hekate version.
+(*23.0.1 · kaiHEN 1.0.0 · unknown fork*), and no hekate version.
 
 | Kind | Entities |
 |---|---|

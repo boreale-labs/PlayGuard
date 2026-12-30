@@ -14,6 +14,16 @@
 #include "../core/console_info.h"
 #include "core/sim_env.h"
 
+// PLAYGUARD_SIM_KAIHEN: "old" (a kaiHEN before 1.0.0), "restart" (1.0.0 on the
+// card, an older one running), any other value that is on: 1.0.0.
+ConsoleKaihen console_kaihen_support_read(void)
+{
+    if (!sim_env_flag("PLAYGUARD_SIM_KAIHEN")) return ConsoleKaihen_Unknown;
+    const char *v = sim_env("PLAYGUARD_SIM_KAIHEN");
+    if (!strcmp(v, "old")) return ConsoleKaihen_Old;
+    return !strcmp(v, "restart") ? ConsoleKaihen_Restart : ConsoleKaihen_Ok;
+}
+
 void console_live_read(ConsoleLive *out)
 {
     console_live_init(out);
@@ -34,10 +44,13 @@ void console_live_read(ConsoleLive *out)
     }
     // Started five hours ago, to the minute (stable from one document to the next).
     out->uptime_s = 5 * 3600 + (uint64_t)(time(NULL) % 60);
-    if (sim_env_flag("PLAYGUARD_SIM_KAIHEN")) {   // a Switch 2 under Sean's kaiHEN
+    if (sim_env_flag("PLAYGUARD_SIM_KAIHEN")) {   // a Switch 2 under kaiHEN
+        const ConsoleKaihen support = console_kaihen_support_read();
+        const bool          dated = support == ConsoleKaihen_Old;   // Sean's last dated release
         out->model = ConsoleModel_Switch2;
-        snprintf(out->kaihen, sizeof(out->kaihen), "%s", "20261219.1");
-        snprintf(out->kaihen_fork, sizeof(out->kaihen_fork), "%s", "sean");
+        snprintf(out->kaihen, sizeof(out->kaihen), "%s", dated ? "20261219.1" : "1.0.0");
+        snprintf(out->kaihen_fork, sizeof(out->kaihen_fork), "%s", dated ? "sean" : "unknown");
+        out->kaihen_support = (uint8_t)support;
     }
 }
 

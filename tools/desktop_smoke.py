@@ -259,6 +259,11 @@ The "switch2" scenario runs as on a Switch 2 under kaiHEN
 Components line; the PIN is set on the console's screen and everything
 deleted, each read back.
 
+The "switch2hen" scenario is the same console under a kaiHEN older than 1.0.0
+(PLAYGUARD_SIM_KAIHEN=old): Connections and the agent's screen say that 1.0.0
+is needed, and the agent already on the card offers no start. Run by hand with
+PLAYGUARD_SIM_KAIHEN=restart, the same screens ask for a restart.
+
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
 the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt),
@@ -266,7 +271,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|switch2|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|switch2|switch2hen|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -326,6 +331,7 @@ HIDDENTABS = SCENARIO == "hiddentabs"
 MOSAIC = SCENARIO == "mosaic"
 HORIZON = SCENARIO == "horizon"
 SWITCH2 = SCENARIO == "switch2"
+SWITCH2HEN = SCENARIO == "switch2hen"
 FIRSTLOOK = SCENARIO == "firstlook"
 UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
@@ -968,6 +974,17 @@ if HIDDENTABS:
 if SWITCH2:
     env.setdefault("PLAYGUARD_SIM_KAIHEN", "1")
     env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")   # the firmware tried on a console
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
+if SWITCH2HEN:
+    env.setdefault("PLAYGUARD_SIM_KAIHEN", "old")
+    env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")
+    env.setdefault("PLAYGUARD_SIM_HEN", "stopped")
+    # The agent already on the card: with a kaiHEN new enough it could be started.
+    agent_dir = os.path.join(run_dir, "playguard_data", "sd", "kaihen", "plugins", "boreale-link")
+    os.makedirs(agent_dir, exist_ok=True)
+    with open(os.path.join(agent_dir, "boreale-link.nso"), "wb") as f:
+        f.write(b"NSO0 made up")
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
 if MOSAIC:
@@ -4112,6 +4129,30 @@ if SWITCH2:
     wait_until("the deletion read back", lambda: logged("write of the deletion done and read back"))
     shot("09_switch2_deleted")
     finish()
+if SWITCH2HEN:
+    shot("01_today")
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    shot("02_connections")     # the agent's line says what is needed
+    go_to("Boreale Link")
+    key("Return")
+    time.sleep(1.2)
+    shot("03_agent")
+    key("Return")              # the state line: why, and what to do
+    time.sleep(1)
+    shot("04_why")
+    key("Return")
+    time.sleep(1)
+    go_to("Remove")            # the last line: no Start above it
+    shot("05_no_start")
+    def check_not_started():
+        sessions = glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt"))
+        log = open(max(sessions), errors="replace").read() if sessions else ""
+        if "the agent is not started" not in log:
+            fail("kaiHEN too old was not noticed")
+        if "sim hen: start" in log:
+            fail("the agent was started under an old kaiHEN")
+    finish(check_not_started)
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))
     shot("01_home")            # Today in the middle has the focus

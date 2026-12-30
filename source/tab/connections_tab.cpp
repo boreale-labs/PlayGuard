@@ -157,7 +157,7 @@ void ConnectionsTab::show_link()
 // several); else those installed.
 void ConnectionsTab::show_components()
 {
-    if (app::switch2()) return this->say("bh_agent2", switch2_agent::summary(), CALM);
+    if (app::switch2()) return this->say("bh_agent2", switch2_agent::summary(), switch2_agent::kaihen_todo() ? TODO : CALM);
     std::vector<std::string> news, names, installed;
     for (const component_flow::Entry* e : component_flow::entries()) {
         const char*       color = nullptr;
