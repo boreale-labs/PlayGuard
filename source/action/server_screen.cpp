@@ -39,12 +39,6 @@ void keep(const std::string& uid)
     if (uid != server_in_use::load() && !server_in_use::save(uid, &why)) klog::warn("lantern", "server in use not kept: {}", why);
 }
 
-bool used(const std::string& id)
-{
-    const auto server = lantern_server_flow::current();
-    return server && server->id == id;
-}
-
 // The server PlayGuard uses, signed in to, and nothing in the way of calling it.
 bool usable(const std::string& id)
 {
