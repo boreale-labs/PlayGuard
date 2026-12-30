@@ -15,10 +15,11 @@ void FirmwareGateActivity::onContentAvailable()
 {
     klog::debug("firmware_gate", "FirmwareGateActivity: opened");
     const std::string fw = fw_gate::firmware();
-    for (aurore::Label* l : { headline.getView(), body.getView(), status.getView(), reports.getView(), note.getView() })
+    for (aurore::Label* l : { headline.getView(), body.getView(), status.getView(), reports_title.getView(), reports.getView(), note.getView() })
         l->setSingleLine(false);
     headline->setText(aurore::getStr("playguard/fw_gate/headline", fw));
     body->setText(aurore::getStr("playguard/fw_gate/body", app::version(), fw_gate::tested_max()));
+    reports_title->setText(aurore::getStr("playguard/fw_gate/reports_title", fw));
 
     // What others say of this firmware on this model, asked beside the update
     // check: neither waits for the other, and the choices are there at once.
@@ -86,15 +87,26 @@ void FirmwareGateActivity::show_reports(const console_reports::Answer& answer, c
 {
     using console_reports::Status;
     const console_reports::Tally& t = answer.tally;
+    const bool found = answer.status == Status::Found;
     switch (answer.status) {
-        case Status::Found:
-            this->reports->setText(
-                aurore::getStr("playguard/fw_gate/reports_found", firmware, t.changed, t.works, t.partly, t.fails));
+        case Status::Found: {
+            // A count of zero stays grey, so what was reported stands out.
+            const auto count = [](aurore::Label* label, int n, const char* tone) {
+                label->setText(std::to_string(n));
+                label->setThemeColor("textColor", n > 0 ? tone : "cadran/text3");
+            };
+            count(this->n_changed.getView(), t.changed, "cadran/teal");
+            count(this->n_works.getView(), t.works, "cadran/text");
+            count(this->n_partly.getView(), t.partly, "cadran/amber");
+            count(this->n_fails.getView(), t.fails, "cadran/coral");
             break;
+        }
         case Status::None: this->reports->setText(aurore::getStr("playguard/fw_gate/reports_none", firmware)); break;
         case Status::Unreadable: this->reports->setText("playguard/fw_gate/reports_unreadable"_i18n); break;
         case Status::Offline: this->reports->setText("playguard/fw_gate/reports_offline"_i18n); break;
     }
+    ui::set_visible(this->reports.getView(), !found);
+    ui::set_visible(this->tiles.getView(), found);
     klog::debug("firmware_gate", "reports line shown: status {}, {} report(s)", (int)answer.status, t.total());
 }
 
