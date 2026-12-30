@@ -145,7 +145,8 @@
         "bonus_done": "{}: {} gepland.",
         "bonus_cancel_body": "{}: de geplande {} verwijderen? De limiet gaat terug naar {}.",
         "bonus_cancel": "Verwijderen",
-        "bonus_cancelled": "Geplande extra tijd verwijderd."
+        "bonus_cancelled": "Geplande extra tijd verwijderd.",
+        "extra_body_group": "Vandaag {} extra geven aan alle gekoppelde consoles? Hun gedeelde tijd op {} gaat van {} naar {}, welke console die ook gebruikt."
     },
     "onboarding": {
         "title": "Eerste stappen",
@@ -1598,7 +1599,9 @@
             "bonus": "Extra tijd gepland",
             "restore_bonus": "Geplande extra tijd teruggezet",
             "schedule_end": "Einde van een gepland profiel",
-            "week_budget": "Weeklimiet"
+            "week_budget": "Weeklimiet",
+            "group": "Van {} (gekoppelde console)",
+            "group_several": "Van de gekoppelde consoles"
         },
         "when": "Wanneer",
         "how": "Bron",
@@ -1792,7 +1795,9 @@
             "clock_behind": "de klok van de console loopt achter, de opdracht is geweigerd",
             "pctl_error": "de console weigerde",
             "waiting_for_confirmation": "wacht op een bevestiging",
-            "busy": "PlayGuard kon het nu niet doen"
+            "busy": "PlayGuard kon het nu niet doen",
+            "no_group": "Deze console is niet aan een andere gekoppeld",
+            "no_common_limit": "De groep deelt vandaag geen tijd"
         }
     },
     "modules": {
@@ -2431,9 +2436,9 @@
             "what": "Wat in het HOME-menu over het pictogram van een met pincode beveiligde homebrew wordt getekend.",
             "practice": "‘Heuvel’ zet het schild op een heuvel in de hoek; ‘Kader’ trekt een dun kader om het pictogram. Bestaande forwarders houden de hunne tot ze opnieuw zijn gemaakt: de bel stelt het voor."
         },
-        "linked_quota": {
-            "what": "De speeltijd die de gekoppelde consoles op een dag delen: wat op de ene wordt gespeeld, gaat van de andere af. Met 2 u per dag laten 40 min op de Switch nog 1 u 20 over op de Switch 2.",
-            "limits": "De Boréale-agent van elke console verlaagt de daglimiet tot wat de groep overlaat, en verhoogt die nooit boven de limiet die voor die dag is ingesteld. De consoles melden het elkaar via de broker, in ongeveer een minuut: wordt er op twee consoles tegelijk gespeeld, dan kan de gedeelde tijd een paar minuten worden overschreden. Extra tijd op een console geldt alleen voor die console."
+        "linked_settings": {
+            "what": "Gekoppelde consoles hebben dezelfde speeltijdinstellingen: daglimieten, bedtijd, weeklimiet en pauzes. Een wijziging op de ene geldt voor allemaal. Ze delen de limiet van elke dag: wat op de ene wordt gespeeld, gaat van de andere af.",
+            "limits": "Wijzigingen gaan in ongeveer een minuut via de broker, en een console neemt ze over zodra PlayGuard wordt verlaten. Twee consoles tegelijk kunnen de gedeelde tijd enkele minuten overschrijden. ‘Vandaag niet meer spelen’ blijft op de console waar je het kiest."
         },
         "linked_cap": {
             "what": "Wat een console nog van de gedeelde tijd mag spelen als ze de andere kwijt is (geen netwerk, broker uit). Intussen houden de andere consoles dezelfde tijd voor haar apart, zodat de groep nooit meer speelt dan de gedeelde tijd. Een console in slaapstand of uitgeschakeld kost de andere dus haar buffer tot ze terug is. Bij 0 wordt niets apart gehouden, en speelt een console alleen niets meer."
@@ -2461,10 +2466,10 @@
     },
     "linked": {
         "title": "Gekoppelde consoles",
-        "timer_title": "Gedeelde limiet",
+        "timer_title": "Gekoppelde consoles",
         "name_unknown": "Console ··{}",
         "section_consoles": "Consoles op het netwerk",
-        "section_time": "Gedeelde speeltijd",
+        "section_time": "Groepsinstellingen",
         "summary": {
             "request_one": "1 verzoek te beantwoorden",
             "request": "{} verzoeken te beantwoorden",
@@ -2481,8 +2486,7 @@
         "not_applied": "De regels van de timer staan uit op deze console: de gedeelde tijd wordt geteld, maar niets houdt deze console eraan.",
         "isolated": "Deze console is de andere kwijt: ze mag hoogstens {} spelen tot ze terug zijn.",
         "degraded": "Een gekoppelde console is afwezig: haar offlinebuffer wordt apart gehouden, de andere hebben dus iets minder.",
-        "no_quota": "De consoles zijn gekoppeld, nog zonder gedeelde speeltijd: elke console houdt haar eigen limieten.",
-        "about": "Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een Switch 2, zodat ze één speeltijd per dag delen. Een koppeling wordt hier gevraagd en op de andere console aanvaard, elk met haar pincode.",
+        "about": "Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een Switch 2: ze hebben dezelfde speeltijdinstellingen en delen de limiet van elke dag. Een koppeling vraag je hier aan en accepteer je op de andere console, elk met de eigen pincode.",
         "blocked_agent": "De Boréale-agent koppelt de consoles en bewaakt de gedeelde tijd, en hij is niet geïnstalleerd.",
         "blocked_link": "Gekoppelde consoles praten via de MQTT-broker, en de verbinding staat uit.",
         "needs_agent": "Agent installeren",
@@ -2491,7 +2495,7 @@
         "empty_offline": "De broker is nu niet bereikbaar: de andere consoles verschijnen zodra de verbinding er weer is.",
         "empty_blocked": "De andere consoles van de broker komen hier te staan.",
         "note": "Een koppeling geldt zodra beide consoles ze hebben bevestigd. Met drie consoles wordt elk paar gekoppeld: aanvaard de verzoeken die hier staan.",
-        "note_time": "Een console in slaapstand, uitgeschakeld of zonder netwerk kost de andere haar offlinebuffer tot ze terug is. Extra tijd op een console geldt alleen voor die console. De pincode wordt nooit gedeeld.",
+        "note_time": "Daglimieten, bedtijd, weeklimiet en pauzes zijn op elke gekoppelde console gelijk: wijzig ze op een willekeurige. Extra tijd geldt voor de groep. Een console in slaapstand of zonder netwerk kost de andere zijn offlinebuffer. De ouderpincode wordt nooit gedeeld.",
         "state": {
             "request": "Vraagt een koppeling",
             "waiting": "Wacht op haar antwoord",
@@ -2502,32 +2506,31 @@
             "played": "Gekoppeld, vandaag {} gespeeld",
             "online": "Gekoppeld, online",
             "offline": "Gekoppeld, offline",
-            "linked": "Gekoppeld"
+            "linked": "Gekoppeld",
+            "settings_waiting": "Gekoppeld, nieuwe instellingen onderweg"
         },
-        "quota": "Gedeelde speeltijd per dag",
         "cap": "Offlinebuffer",
         "reserved": "Deel voor een console die nooit online is",
         "conflict": "Instellingen op twee consoles tegelijk gewijzigd",
         "conflict_fix": "Opnieuw opslaan",
         "conflict_ask": "Twee consoles hebben de instellingen van de groep tegelijk gewijzigd. Tot dan gelden de strengste. De instellingen van deze console opnieuw opslaan voor alle consoles?",
         "ask": {
-            "body": "Een koppeling vragen aan {}? Ze moet ook op die console worden aanvaard, in PlayGuard › Verbindingen › Gekoppelde consoles, met haar pincode.",
+            "body": "{} om een koppeling vragen? Die moet ook op die console worden geaccepteerd, in PlayGuard › Verbindingen › Gekoppelde consoles, met de pincode daar. Die neemt dan de speeltijdinstellingen van deze console over.",
             "grouped": "Die console zit al in een groep: ze moet die verlaten om te aanvaarden.",
             "yes": "Koppeling vragen"
         },
         "accept": {
             "about": "Ze vraagt om met deze console te koppelen.",
-            "quota": "Deze console sluit zich aan bij haar groep: {} speeltijd per dag, gedeeld",
-            "no_quota": "Deze console sluit zich aan bij haar groep (nog geen gedeelde tijd)",
             "yes": "Aanvaarden",
-            "no": "Weigeren"
+            "no": "Weigeren",
+            "settings": "Deze console komt in de groep en neemt de speeltijdinstellingen van {} over"
         },
         "waiting": {
             "body": "{} heeft nog niet geantwoord. Het verzoek wordt op die console aanvaard, in PlayGuard › Verbindingen › Gekoppelde consoles.",
             "take_back": "Verzoek intrekken"
         },
         "unlink": {
-            "body": "{} ontkoppelen? De twee consoles delen hun speeltijd niet meer, en deze krijgt haar eigen limieten terug.",
+            "body": "{} ontkoppelen? De twee consoles delen hun speeltijd niet meer; elk houdt de huidige instellingen.",
             "yes": "Ontkoppelen"
         },
         "left_info": "{} heeft nog niet gezien dat ze is ontkoppeld. Haar regel verdwijnt daarna.",
@@ -2538,10 +2541,10 @@
             "refused": "Verzoek van {} geweigerd",
             "taken_back": "Verzoek aan {} ingetrokken",
             "unlinked": "{} ontkoppeld",
-            "quota": "Gedeelde speeltijd: {}",
             "cap": "Offlinebuffer: {}",
             "reserved": "Deel voor een console die nooit online is: {}",
-            "saved_again": "Instellingen van de groep opnieuw opgeslagen"
+            "saved_again": "Instellingen van de groep opnieuw opgeslagen",
+            "extra": "{} extra tijd gegeven aan de gekoppelde consoles"
         },
         "err": {
             "save": "De gekoppelde consoles konden niet worden opgeslagen",
@@ -2551,6 +2554,13 @@
             "other_group": "Deze console is in een andere groep gekoppeld. Ontkoppel ze daar eerst.",
             "no_week": "De timerlimieten van deze console kunnen niet worden gelezen.",
             "no_id": "Deze console heeft nog geen kenmerk op de broker. Zet eerst haar verbinding aan (Verbindingen › Home Assistant)."
-        }
+        },
+        "settings_on": "Dezelfde instellingen op {} consoles",
+        "applies_to_all": "Gekoppelde consoles: dit geldt voor allemaal",
+        "no_limit_today": "De consoles zijn gekoppeld en hebben dezelfde speeltijdinstellingen. Vandaag is er geen daglimiet, dus is er geen tijd te delen.",
+        "not_told": "De consoles zijn gekoppeld en hebben dezelfde speeltijdinstellingen. De agent heeft de tijd van vandaag nog niet berekend.",
+        "extra_today": "Inclusief {} extra tijd voor de groep.",
+        "settings_waiting": "Instellingen gewijzigd op {}: deze console neemt ze over als je PlayGuard verlaat.",
+        "this_console_only": "Alleen op deze console: de andere gekoppelde consoles houden hun tijd."
     }
 }

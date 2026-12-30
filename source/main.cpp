@@ -37,6 +37,7 @@
 #include "action/critical_section_flow.hpp"
 #include "action/frame_stats_flow.hpp"
 #include "action/led_flow.hpp"
+#include "action/linked_flow.hpp"
 #include "action/screen_name_logic.hpp"
 #include "util/keep_awake.hpp"
 #include "util/lingering.hpp"
@@ -706,6 +707,7 @@ int main(int argc, char* argv[])
         aurore::sync([]() { ui::notify(kit_text::str("toast/save_err"), ui::Toast::Refused); });
     });
     config::set_saved_hook(sync_files::export_nro_state);
+    linked_flow::watch();
     // What the agent recorded while PlayGuard was closed (extra time, the
     // console lock), before anything here writes nro_state.txt over it.
     if (sync_files::take_agent_records(config::get())) ui::save_config();

@@ -39,7 +39,7 @@ struct Console
     Status      status = Status::Seen;
     int         online = -1;      // 1, 0, -1 not known (only followed once linked)
     std::string group;            // its own group's id, "" none or not known
-    int         quota_min = -1;   // its group's quota, -1 not known
+    uint32_t    time_rev = 0;     // the revision of the play-time settings it tells, 0 not told
     // Seen, and in this console's group through another member: the two are
     // still to link (each pair confirms).
     bool same_group = false;
@@ -50,6 +50,7 @@ struct View
     bool        valid = false;   // a readable document of a known schema
     bool        newer = false;
     std::string self;            // this console's id, as the agent goes by
+    uint32_t    time_rev = 0;    // the revision of the settings this console tells, 0 none
     std::vector<Console> consoles;
 };
 View parse_view(const std::string& text);
@@ -69,7 +70,9 @@ struct Common
     bool valid = false;
     bool newer = false;
     SyncCommonStatus status = SyncCommon_Off;
-    int  quota_min = 0, offline_cap_min = SYNC_GROUP_OFFLINE_CAP_DEFAULT, reserved_min = 0;
+    // quota_min: what the group shares that day, the day's limit; extra_min
+    // the extra time given to the whole group today, on top of it.
+    int  quota_min = 0, offline_cap_min = SYNC_GROUP_OFFLINE_CAP_DEFAULT, reserved_min = 0, extra_min = 0;
     bool conflict = false;
     bool applied = false;     // the agent holds this console's limit to it
     int  limit_min = -1;      // this console's ceiling today
@@ -103,8 +106,8 @@ enum class Change
 // has none yet.
 Change ask(SyncGroup& mine, const std::string& self, const std::string& console, const std::string& new_id);
 // This console accepts the request of `from` (as consoles() gave it): it joins
-// its group, with the quota its card shows (the agent then takes the group's
-// other settings from it). `also_asked` gets the consoles of that group this
+// its group (the agent then takes the group's settings from it, its play-time
+// settings included). `also_asked` gets the consoles of that group this
 // one is not linked to yet, asked in the same go: each pair confirms, so the
 // other members only have to accept.
 Change accept(SyncGroup& mine, const std::string& self, const Console& from, const std::vector<Console>& all,
@@ -112,17 +115,29 @@ Change accept(SyncGroup& mine, const std::string& self, const Console& from, con
 // Unlinks `console`, takes a request back, or refuses one.
 Change leave(SyncGroup& mine, const std::string& self, const std::string& console);
 
-// What the group's time is today, for a line: Off (no group or no quota),
-// Unknown (the agent has not said yet), or the figures.
+// A linked console that tells newer play-time settings than this one (`mine`,
+// the view's revision): this console's agent takes them once PlayGuard is no
+// longer in front. nullptr when there is none, or nothing to compare.
+const Console* newer_settings(uint32_t mine, const std::vector<Console>& list);
+
+// What the group's time is today, for a line: Off (no linked console, or a day
+// without a limit, which shares nothing), Unknown (the agent has not worked
+// this console's part out yet), or the figures.
 struct Today
 {
     enum class Kind { Off, Unknown, Known } kind = Kind::Off;
-    int  quota_min = 0;
+    int  quota_min = 0;     // shared that day, the group's extra time included
+    int  extra_min = 0;     // of which extra time
     int  others_min = 0;    // played on the other consoles (their buffers included)
     int  left_min = -1;     // what this console may still play of it, -1 not known
     bool degraded = false;  // a console is away, or this one is alone
     bool applied = true;
 };
 Today today(const SyncGroup& mine, const Common& common);
+
+// The ceiling the agent gives this console once the group has `extra_min` of
+// extra time today (sync_common_plan's sum): what is shared less what the
+// others counted, 0..1439. -1 when the agent has not told the figures.
+int extra_ceiling(const Common& common, int extra_min);
 
 }   // namespace linked_logic

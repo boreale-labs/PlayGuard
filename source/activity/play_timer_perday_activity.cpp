@@ -1,6 +1,7 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #include "ui/keys.hpp"
 #include "activity/play_timer_perday_activity.hpp"
+#include "activity/linked_consoles_activity.hpp"
 
 #include <algorithm>
 #include <utility>
@@ -75,6 +76,7 @@ void PlayTimerPerDayActivity::bind_buttons()
 
 void PlayTimerPerDayActivity::onContentAvailable()
 {
+    linked_screens::shared_line(*this, !this->profile_mode);
     klog::debug("play_timer_perday", "PlayTimerPerDayActivity: opened");
     unavailable->setSingleLine(false);
     this->bind_cells();

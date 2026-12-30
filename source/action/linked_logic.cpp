@@ -82,6 +82,7 @@ View parse_view(const std::string& text)
     if (!usable(text, &j, SYNC_GROUP_VIEW_SCHEMA, &v.newer, "group_view.json")) return v;
     v.valid = true;
     v.self = json_util::string_at(j, "console");
+    if (const auto it = j.find("time"); it != j.end() && it->is_object()) v.time_rev = (uint32_t)std::max(int_or(*it, "rev", 0), 0);
     if (const nlohmann::json* list = json_util::array_at(j, "consoles")) {
         for (const auto& e : *list) {
             if (!e.is_object()) continue;
@@ -96,11 +97,11 @@ View parse_view(const std::string& text)
             c.status = status_of(json_util::string_at(e, "status"));
             c.online = tri(e, "online");
             c.group = json_util::string_at(e, "group");
-            c.quota_min = int_or(e, "quota_min", -1);
+            c.time_rev = (uint32_t)std::max(int_or(e, "time_rev", 0), 0);
             v.consoles.push_back(std::move(c));
         }
     }
-    klog::debug("group", "view read: {} console(s) seen by the agent", v.consoles.size());
+    klog::debug("group", "view read: {} console(s) seen by the agent, settings revision {}", v.consoles.size(), v.time_rev);
     return v;
 }
 
@@ -116,6 +117,7 @@ Common parse_common(const std::string& text)
     c.quota_min = int_or(j, "quota_min", 0);
     c.offline_cap_min = int_or(j, "offline_cap_min", SYNC_GROUP_OFFLINE_CAP_DEFAULT);
     c.reserved_min = int_or(j, "reserved_min", 0);
+    c.extra_min = int_or(j, "extra_min", 0);
     c.conflict = json_util::flag_at(j, "conflict");
     c.applied = json_util::flag_at(j, "applied");
     c.limit_min = int_or(j, "limit_min", -1);
@@ -214,7 +216,6 @@ Change accept(SyncGroup& mine, const std::string& self, const Console& from, con
     sync_group_clear(&card);
     card.valid = true;
     std::snprintf(card.id, sizeof(card.id), "%s", from.group.c_str());
-    card.quota_min = (uint16_t)std::max(from.quota_min, 0);
     card.n_members = 1;
     std::snprintf(card.members[0].id, sizeof(card.members[0].id), "%s", self.c_str());
     card.members[0].state = SyncMember_Asked;
@@ -238,13 +239,24 @@ Change leave(SyncGroup& mine, const std::string& self, const std::string& consol
     return Change::Done;
 }
 
+const Console* newer_settings(uint32_t mine, const std::vector<Console>& list)
+{
+    const Console* out = nullptr;
+    if (mine == 0) return out;
+    for (const Console& c : list)
+        if (c.status == Status::Linked && c.time_rev > mine && (!out || c.time_rev > out->time_rev)) out = &c;
+    return out;
+}
+
 Today today(const SyncGroup& mine, const Common& common)
 {
     Today t;
-    if (!active(mine) || mine.quota_min == 0) return t;
-    t.quota_min = mine.quota_min;
-    // The agent's document is of this quota once it has read group.json again.
-    if (!common.valid || common.status == SyncCommon_Off || common.status == SyncCommon_Waiting || common.others_min < 0) {
+    // What the group shares is the day's limit, which the agent tells: none,
+    // or a day without a limit, and there is nothing to say.
+    if (!active(mine) || !common.valid || common.status == SyncCommon_Off || common.quota_min <= 0) return t;
+    t.extra_min = std::max(common.extra_min, 0);
+    t.quota_min = common.quota_min + t.extra_min;
+    if (common.status == SyncCommon_Waiting || common.others_min < 0) {
         t.kind = Today::Kind::Unknown;
         return t;
     }
@@ -254,6 +266,12 @@ Today today(const SyncGroup& mine, const Common& common)
     t.degraded = common.status == SyncCommon_Degraded || common.status == SyncCommon_Isolated;
     t.applied = common.applied;
     return t;
+}
+
+int extra_ceiling(const Common& common, int extra_min)
+{
+    if (!common.valid || common.quota_min <= 0 || common.others_min < 0 || extra_min < 0) return -1;
+    return std::clamp(common.quota_min + extra_min - common.others_min, 0, 1439);
 }
 
 }   // namespace linked_logic

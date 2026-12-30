@@ -72,6 +72,11 @@ std::string source_label(const history::Entry& e)
 {
     if (e.source == "profile") return aurore::getStr("playguard/history/sources/profile", e.detail);
     if (e.source == "remote_profile") return aurore::getStr("playguard/history/sources/remote_profile", e.detail);
+    // Taken from a linked console: its name in the detail, "" when it is from
+    // several (two consoles changed at once, the stricter of each).
+    if (e.source == "group")
+        return e.detail.empty() ? "playguard/history/sources/group_several"_i18n
+                                : aurore::getStr("playguard/history/sources/group", e.detail);
     if (history_logic::known_source(e.source)) return aurore::getStr("playguard/history/sources/" + e.source);
     return "";
 }

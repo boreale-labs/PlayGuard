@@ -145,7 +145,8 @@
         "bonus_done": "{}: {} previsto.",
         "bonus_cancel_body": "{}: togliere il tempo previsto ({})? Il limite torna a {}.",
         "bonus_cancel": "Toglierlo",
-        "bonus_cancelled": "Tempo extra previsto tolto."
+        "bonus_cancelled": "Tempo extra previsto tolto.",
+        "extra_body_group": "Dare {} in più oggi a tutte le console collegate? Il loro tempo comune di {} passa da {} a {}, su qualunque console venga giocato."
     },
     "onboarding": {
         "title": "Primi passi",
@@ -1598,7 +1599,9 @@
             "bonus": "Tempo extra previsto",
             "restore_bonus": "Tempo extra previsto ripristinato",
             "schedule_end": "Fine di un profilo programmato",
-            "week_budget": "Limite settimanale"
+            "week_budget": "Limite settimanale",
+            "group": "Da {} (console collegata)",
+            "group_several": "Dalle console collegate"
         },
         "when": "Quando",
         "how": "Origine",
@@ -1792,7 +1795,9 @@
             "clock_behind": "l'orologio della console è indietro, ordine rifiutato",
             "pctl_error": "la console ha rifiutato",
             "waiting_for_confirmation": "in attesa di una conferma",
-            "busy": "PlayGuard non ha potuto farlo ora"
+            "busy": "PlayGuard non ha potuto farlo ora",
+            "no_group": "Questa console non è collegata ad altre",
+            "no_common_limit": "Oggi il gruppo non condivide tempo"
         }
     },
     "modules": {
@@ -2431,9 +2436,9 @@
             "what": "Ciò che viene disegnato sull'icona di un homebrew protetto dal PIN, nel menu HOME.",
             "practice": "«Collina» mette lo scudo su una collina nell'angolo; «Cornice» traccia una cornice sottile attorno all'icona. I forwarder già creati tengono il loro finché non vengono ricreati: la campanella lo propone."
         },
-        "linked_quota": {
-            "what": "Il tempo di gioco che le console collegate condividono in un giorno: ciò che si gioca su una viene tolto alle altre. Con 2 h al giorno, 40 min giocati sulla Switch lasciano 1 h 20 sulla Switch 2.",
-            "limits": "L’agente Boréale di ogni console abbassa il limite del giorno a ciò che il gruppo le lascia, e non lo alza mai sopra il limite impostato per quel giorno. Le console si avvisano tramite il broker, in circa un minuto: se si gioca su due console insieme, il tempo comune può essere superato di qualche minuto. Il tempo extra dato su una console vale solo per quella console."
+        "linked_settings": {
+            "what": "Le console collegate hanno le stesse impostazioni di tempo: limiti giornalieri, ora di dormire, limite settimanale e pause. Una modifica fatta su una vale per tutte. Condividono il limite di ogni giorno: ciò che si gioca su una è tolto alle altre.",
+            "limits": "Le modifiche passano dal broker in circa un minuto, e una console le prende quando si esce da PlayGuard. Due console usate insieme possono superare il tempo comune di qualche minuto. «Per oggi basta» resta sulla console dove lo scegli."
         },
         "linked_cap": {
             "what": "Ciò che una console può ancora giocare del tempo comune quando ha perso le altre (niente rete, broker fermo). Nel frattempo le altre console le tengono da parte lo stesso tempo, così il gruppo non gioca mai più del tempo comune. Una console in standby o spenta costa quindi il suo margine alle altre finché non torna. A 0 non si tiene da parte nulla, e una console da sola non gioca più."
@@ -2461,10 +2466,10 @@
     },
     "linked": {
         "title": "Console collegate",
-        "timer_title": "Limite comune",
+        "timer_title": "Console collegate",
         "name_unknown": "Console ··{}",
         "section_consoles": "Console in rete",
-        "section_time": "Tempo di gioco comune",
+        "section_time": "Impostazioni del gruppo",
         "summary": {
             "request_one": "1 richiesta a cui rispondere",
             "request": "{} richieste a cui rispondere",
@@ -2481,8 +2486,7 @@
         "not_applied": "Le regole del timer sono spente su questa console: il tempo comune viene contato, ma nulla vi tiene questa console.",
         "isolated": "Questa console ha perso le altre: può giocare al massimo {} finché non tornano.",
         "degraded": "Una console collegata è assente: il suo margine offline è tenuto da parte, quindi le altre hanno un po’ meno.",
-        "no_quota": "Le console sono collegate, per ora senza tempo di gioco comune: ognuna mantiene i propri limiti.",
-        "about": "Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una Switch 2, perché condividano un solo tempo di gioco al giorno. Il collegamento si chiede qui e si accetta sull’altra console, ognuna con il proprio PIN.",
+        "about": "Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una Switch 2: hanno le stesse impostazioni di tempo e condividono il limite di ogni giorno. Il collegamento si chiede qui e si accetta sull’altra console, ciascuna con il suo PIN.",
         "blocked_agent": "È l’agente Boréale a collegare le console e a far rispettare il tempo comune, e non è installato.",
         "blocked_link": "Le console collegate si parlano tramite il broker MQTT, e il collegamento è spento.",
         "needs_agent": "Installa l’agente",
@@ -2491,7 +2495,7 @@
         "empty_offline": "Il broker non è raggiungibile per ora: le altre console appariranno quando il collegamento tornerà.",
         "empty_blocked": "Le altre console del broker saranno elencate qui.",
         "note": "Un collegamento vale quando entrambe le console l’hanno confermato. Con tre console, ogni coppia si collega: accetta le richieste mostrate qui.",
-        "note_time": "Una console in standby, spenta o senza rete costa il suo margine offline alle altre finché non torna. Il tempo extra dato su una console vale solo per quella console. Il PIN non viene mai condiviso.",
+        "note_time": "Limiti giornalieri, ora di dormire, limite settimanale e pause sono uguali su ogni console collegata: modificali su una qualsiasi. Il tempo extra vale per il gruppo. Una console in riposo o senza rete costa alle altre il suo margine offline. Il PIN non viene mai condiviso.",
         "state": {
             "request": "Chiede un collegamento",
             "waiting": "In attesa della sua risposta",
@@ -2502,32 +2506,31 @@
             "played": "Collegata, {} giocati oggi",
             "online": "Collegata, online",
             "offline": "Collegata, offline",
-            "linked": "Collegata"
+            "linked": "Collegata",
+            "settings_waiting": "Collegata, nuove impostazioni in arrivo"
         },
-        "quota": "Tempo di gioco comune al giorno",
         "cap": "Margine offline",
         "reserved": "Parte tenuta per una console mai online",
         "conflict": "Impostazioni cambiate su due console insieme",
         "conflict_fix": "Salva di nuovo",
         "conflict_ask": "Due console hanno cambiato le impostazioni del gruppo nello stesso momento. Nel frattempo valgono le più severe. Salvare di nuovo le impostazioni di questa console per tutte le console?",
         "ask": {
-            "body": "Chiedere un collegamento a {}? Va accettato anche su quella console, in PlayGuard › Connessioni › Console collegate, con il suo PIN.",
+            "body": "Chiedere un collegamento a {}? Va accettato anche su quella console, in PlayGuard › Connessioni › Console collegate, con il suo PIN. Prenderà allora le impostazioni di tempo di questa.",
             "grouped": "Quella console fa già parte di un gruppo: dovrà lasciarlo per accettare.",
             "yes": "Chiedi il collegamento"
         },
         "accept": {
             "about": "Chiede di collegarsi a questa console.",
-            "quota": "Questa console entra nel suo gruppo: {} di gioco al giorno, in comune",
-            "no_quota": "Questa console entra nel suo gruppo (ancora senza tempo comune)",
             "yes": "Accetta",
-            "no": "Rifiuta"
+            "no": "Rifiuta",
+            "settings": "Questa console entra nel suo gruppo e prende le impostazioni di tempo di {}"
         },
         "waiting": {
             "body": "{} non ha ancora risposto. La richiesta si accetta su quella console, in PlayGuard › Connessioni › Console collegate.",
             "take_back": "Ritira la richiesta"
         },
         "unlink": {
-            "body": "Scollegare {}? Le due console non condividono più il tempo di gioco, e questa ritrova i propri limiti.",
+            "body": "Scollegare {}? Le due console non condividono più il tempo di gioco; ognuna tiene le impostazioni che ha ora.",
             "yes": "Scollega"
         },
         "left_info": "{} non ha ancora visto di essere stata scollegata. La sua riga sparirà quando l’avrà visto.",
@@ -2538,10 +2541,10 @@
             "refused": "Richiesta di {} rifiutata",
             "taken_back": "Richiesta a {} ritirata",
             "unlinked": "{} scollegata",
-            "quota": "Tempo di gioco comune: {}",
             "cap": "Margine offline: {}",
             "reserved": "Parte tenuta per una console mai online: {}",
-            "saved_again": "Impostazioni del gruppo salvate di nuovo"
+            "saved_again": "Impostazioni del gruppo salvate di nuovo",
+            "extra": "{} di tempo extra dati alle console collegate"
         },
         "err": {
             "save": "Impossibile salvare le console collegate",
@@ -2551,6 +2554,13 @@
             "other_group": "Questa console è collegata in un altro gruppo. Scollegala prima da quello.",
             "no_week": "I limiti del timer di questa console non possono essere letti.",
             "no_id": "Questa console non ha ancora un identificativo sul broker. Attiva prima il suo collegamento (Connessioni › Home Assistant)."
-        }
+        },
+        "settings_on": "Stesse impostazioni su {} console",
+        "applies_to_all": "Console collegate: vale per tutte",
+        "no_limit_today": "Le console sono collegate e hanno le stesse impostazioni di tempo. Oggi non c’è un limite giornaliero, quindi non c’è tempo da dividere.",
+        "not_told": "Le console sono collegate e hanno le stesse impostazioni di tempo. L’agente non ha ancora calcolato il tempo di oggi.",
+        "extra_today": "Comprende {} di tempo extra per il gruppo.",
+        "settings_waiting": "Impostazioni cambiate su {}: questa console le prende quando esci da PlayGuard.",
+        "this_console_only": "Solo su questa console: le altre console collegate mantengono il loro tempo."
     }
 }

@@ -8,6 +8,7 @@
 
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
+#include "util/rules_store.hpp"
 #include "util/group_store.hpp"
 #include "util/paths.hpp"
 #include "util/rules_file.hpp"
@@ -85,6 +86,7 @@ Result set(const break_logic::Settings& s, const PtState& pt)
         return Result::NotWritten;
     }
     klog::info("breaks", "rules.json written ({} bytes)", w.text.size());
+    rules_store::saved();
     return Result::Written;
 }
 

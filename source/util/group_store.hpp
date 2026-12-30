@@ -13,6 +13,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <functional>
 #include <string>
 
 #include "sync/sync_group.h"
@@ -44,5 +45,11 @@ std::string common_text();
 // that the agent can lower the day's limit as soon as the group has a quota,
 // one set on another console included.
 bool holds_rules();
+
+// A link is confirmed (not only asked for): the group's play-time settings and
+// extra time hold here.
+bool shared();
+// Called after every write of group.json: the agent is told to read it again.
+void on_saved(std::function<void()> tell);
 
 }   // namespace group_store

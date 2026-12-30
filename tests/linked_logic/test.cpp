@@ -15,11 +15,11 @@ using namespace linked_logic;
 static const std::string SELF = "0a0a0a0a";
 static const std::string A = "1a2b3c4d", B = "2b2b2b2b", C = "3c3c3c3c";
 
-static const char* VIEW = R"({"schema":1,"console":"0a0a0a0a","id":null,"rev":0,"quota_min":0,"sync":[],"active":false,"later":true,
- "consoles":[{"id":"2b2b2b2b","name":"Living room","model":"oled","status":"seen","online":null,"group":null,"quota_min":null},
-             {"id":"1a2b3c4d","name":"Bedroom","model":"switch2","status":"request","online":null,"group":"7f3a9c21","quota_min":120,"more":1},
+static const char* VIEW = R"({"schema":1,"console":"0a0a0a0a","id":null,"rev":0,"time":{"rev":3,"days":[60,60,60,60,60,60,60]},"sync":[],"active":false,"later":true,
+ "consoles":[{"id":"2b2b2b2b","name":"Living room","model":"oled","status":"seen","online":null,"group":null,"time_rev":null},
+             {"id":"1a2b3c4d","name":"Bedroom","model":"switch2","status":"request","online":null,"group":"7f3a9c21","time_rev":5,"more":1},
              {"id":"nope","name":"Bad id","status":"seen"},
-             {"id":"3c3c3c3c","name":"Attic","model":"lite","status":"later_word","online":null,"group":"7f3a9c21","quota_min":120}]})";
+             {"id":"3c3c3c3c","name":"Attic","model":"lite","status":"later_word","online":null,"group":"7f3a9c21","time_rev":2}]})";
 
 static SyncGroup none()
 {
@@ -45,10 +45,10 @@ static void test_view()
     CHECK(!newer.valid && newer.newer && newer.consoles.empty());
     // Unknown keys and words are skipped, a bad entry alone.
     const View v = parse_view(VIEW);
-    CHECK(v.valid && v.self == SELF && v.consoles.size() == 3);
+    CHECK(v.valid && v.self == SELF && v.consoles.size() == 3 && v.time_rev == 3);
     CHECK(v.consoles[0].name == "Living room" && v.consoles[0].status == Status::Seen && v.consoles[0].group.empty());
-    CHECK(v.consoles[0].quota_min == -1 && v.consoles[0].online == -1);
-    CHECK(v.consoles[1].status == Status::Request && v.consoles[1].group == "7f3a9c21" && v.consoles[1].quota_min == 120);
+    CHECK(v.consoles[0].time_rev == 0 && v.consoles[0].online == -1);
+    CHECK(v.consoles[1].status == Status::Request && v.consoles[1].group == "7f3a9c21" && v.consoles[1].time_rev == 5);
     CHECK(v.consoles[2].status == Status::Seen);   // a word of a later version
     // No schema counts as 1.
     CHECK(parse_view(R"({"consoles":[]})").valid);
@@ -128,10 +128,10 @@ static void test_accept()
     // Only a request is accepted.
     SyncGroup g = none();
     CHECK(accept(g, SELF, *find(list, B), list) == Change::Refused);
-    // Accepting A joins its group with its quota, and asks C, a member of that group, in the same go.
+    // Accepting A joins its group, and asks C, a member of that group, in the same go.
     std::vector<std::string> more;
     CHECK(accept(g, SELF, *find(list, A), list, &more) == Change::Done);
-    CHECK(std::string(g.id) == "7f3a9c21" && g.quota_min == 120 && sync_group_active(&g));
+    CHECK(std::string(g.id) == "7f3a9c21" && sync_group_active(&g));
     CHECK(sync_group_member(&g, A.c_str())->state == SyncMember_Linked);
     CHECK(more.size() == 1 && more[0] == C && sync_group_member(&g, C.c_str())->state == SyncMember_Asked);
     CHECK(!sync_group_member(&g, B.c_str()));   // B is in no group: left alone
@@ -176,26 +176,57 @@ static void test_same_group()
 static void test_today()
 {
     Common c = parse_common(R"({"schema":1,"status":"ok","quota_min":120,"applied":true,"own_min":10,"others_min":40,"played_min":50,"left_min":70})");
-    // No group, a group nobody is linked in, a group without a quota: off.
+    // No group, a group nobody is linked in: off.
     CHECK(today(none(), c).kind == Today::Kind::Off);
     SyncGroup g = none();
     CHECK(ask(g, SELF, A, "7f3a9c21") == Change::Done);
-    g.quota_min = 120;
     CHECK(today(g, c).kind == Today::Kind::Off);   // only asked
     g.members[0].state = SyncMember_Linked;
-    g.quota_min = 0;
-    CHECK(today(g, c).kind == Today::Kind::Off);
-    g.quota_min = 120;
     Today t = today(g, c);
-    CHECK(t.kind == Today::Kind::Known && t.quota_min == 120 && t.others_min == 40 && t.left_min == 70 && !t.degraded && t.applied);
-    // The agent has not said yet, or waits: the quota alone.
-    CHECK(today(g, Common{}).kind == Today::Kind::Unknown);
+    CHECK(t.kind == Today::Kind::Known && t.quota_min == 120 && t.extra_min == 0 && t.others_min == 40 && t.left_min == 70 && !t.degraded &&
+          t.applied);
+    // The group's extra time is shared too.
+    c.extra_min = 30;
+    CHECK(today(g, c).quota_min == 150 && today(g, c).extra_min == 30);
+    c.extra_min = 0;
+    // Nothing told, or a day without a limit (status off): nothing to say.
+    CHECK(today(g, Common{}).kind == Today::Kind::Off);
+    c.status = SyncCommon_Off;
+    CHECK(today(g, c).kind == Today::Kind::Off);
     c.status = SyncCommon_Waiting;
     CHECK(today(g, c).kind == Today::Kind::Unknown);
     c.status = SyncCommon_Degraded;
     c.applied = false;
     t = today(g, c);
     CHECK(t.kind == Today::Kind::Known && t.degraded && !t.applied);
+}
+
+// The limit extra time for the group gives this console: what is shared, less the others' part.
+static void test_extra_ceiling()
+{
+    const Common c = parse_common(R"({"schema":1,"status":"ok","quota_min":120,"others_min":100,"extra_min":15})");
+    CHECK(c.extra_min == 15);
+    CHECK(extra_ceiling(c, 15) == 35 && extra_ceiling(c, 45) == 65);
+    CHECK(extra_ceiling(c, 0) == 20);
+    // The others past it all: nothing, never below.
+    CHECK(extra_ceiling(parse_common(R"({"schema":1,"status":"ok","quota_min":30,"others_min":100})"), 15) == 0);
+    CHECK(extra_ceiling(parse_common(R"({"schema":1,"status":"ok","quota_min":1439,"others_min":0})"), 60) == 1439);
+    // Not told: unknown.
+    CHECK(extra_ceiling(Common{}, 30) == -1);
+    CHECK(extra_ceiling(parse_common(R"({"schema":1,"status":"waiting","quota_min":120,"others_min":null})"), 30) == -1);
+}
+
+static void test_newer_settings()
+{
+    const View v = parse_view(VIEW);
+    SyncGroup g = none();
+    std::vector<Console> list = consoles(none(), v);
+    CHECK(accept(g, SELF, *find(list, A), list) == Change::Done);
+    list = consoles(g, v);
+    // A linked console tells revision 5: newer than 3, not than 5; nothing to compare without our own.
+    CHECK(newer_settings(3, list) && newer_settings(3, list)->id == A);
+    CHECK(!newer_settings(5, list));
+    CHECK(!newer_settings(0, list));
 }
 
 int main()
@@ -207,5 +238,7 @@ int main()
     test_accept();
     test_same_group();
     test_today();
+    test_extra_ceiling();
+    test_newer_settings();
     CHECK_DONE("linked_logic");
 }

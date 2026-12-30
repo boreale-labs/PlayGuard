@@ -14,6 +14,21 @@ std::string file()
     return paths::nand_dir() + "/rules.json";
 }
 
+namespace
+{
+std::function<void()> s_tell;
+}
+
+void on_saved(std::function<void()> tell)
+{
+    s_tell = std::move(tell);
+}
+
+void saved()
+{
+    if (s_tell) s_tell();
+}
+
 rules_file::Rules load()
 {
     std::string text;
@@ -32,7 +47,9 @@ bool save(const rules_file::Rules& r, std::string* error)
         if (error) *error = "cannot create " + paths::nand_dir();
         return false;
     }
-    return paths::atomic_write(file(), text, error);
+    if (!paths::atomic_write(file(), text, error)) return false;
+    saved();
+    return true;
 }
 
 namespace
@@ -76,6 +93,36 @@ bool record_held(const rules_file::Rules& r, const uint16_t held[7], uint8_t set
     const SyncRulesState was = s;
     sync_rules_held(&s, &rules, days, set);
     if (std::equal(was.written, was.written + 7, s.written)) return true;
+    char out[256];
+    const size_t n = sync_rules_state_write(&s, out, sizeof(out));
+    if (n == 0) {
+        if (error) *error = "rules_state.txt is too long";
+        return false;
+    }
+    if (!paths::ensure_dir(paths::nand_dir() + "/sync")) {
+        if (error) *error = "cannot create " + paths::nand_dir() + "/sync";
+        return false;
+    }
+    return paths::atomic_write(state_file(), std::string(out, n), error);
+}
+
+bool record_raised(const rules_file::Rules& r, int wd, uint16_t value, std::string* error)
+{
+    if (!r.valid || !r.active || wd < 0 || wd > 6) return true;
+    SyncRulesState s = load_state();
+    if (!sync_rules_state_may_write(&s)) {
+        if (error) *error = "rules_state.txt was written by a newer version";
+        return false;
+    }
+    SyncRules rules;
+    sync_rules_clear(&rules);
+    rules.valid = true;
+    rules.active = true;
+    for (int d = 0; d < 7; d++) rules.nominal[d] = as_agent(r.nominal[d]);
+    SyncRulesPlan plan = {};
+    plan.mask = (uint8_t)(1u << wd);
+    plan.days[wd] = as_agent(value);
+    sync_rules_wrote(&s, &rules, &plan);
     char out[256];
     const size_t n = sync_rules_state_write(&s, out, sizeof(out));
     if (n == 0) {

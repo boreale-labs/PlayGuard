@@ -2872,7 +2872,7 @@ if LINKED:
         return next((m.get("state") for m in group().get("members", []) if m.get("id") == console), None)
 
     wait_until("the link accepted in group.json", lambda: member("7b21c9d4") == "linked")
-    if group().get("id") != "c0ffee01" or group().get("quota_min") != 120:
+    if group().get("id") != "c0ffee01" or "quota_min" in group():
         fail(f"this console did not join the group of the one that asked: {group()}")
     try:
         rules = json.load(open(group_rules))
@@ -2882,7 +2882,7 @@ if LINKED:
         fail(f"rules.json is not on with the console's week: {rules}")
     wait_log("the agent told", "sim agent: reload")
     time.sleep(4)              # the toast gone, the agent's files read again
-    shot("04_linked")          # 2 h shared, 40 min of it played on the Switch 2
+    shot("04_linked")          # the week shared, 40 min of today played on the Switch 2
     go_to("Offline buffer")
     key("Return")
     time.sleep(1)
@@ -2904,7 +2904,25 @@ if LINKED:
     key("Up", steps("play_timer", "connections"))
     key("Right")
     time.sleep(1)
-    shot("08_play_timer")      # Shared limit: 2 h, 40 min of it elsewhere
+    shot("08_play_timer")      # the same settings on the linked consoles, and today's share
+    go_to("Per-day limits", "Up")
+    key("Return")
+    time.sleep(1.2)
+    shot("08b_per_day")        # the week says it applies to every linked console
+    key("Escape")
+    time.sleep(1)
+    key("Left")
+    key("Up", steps("dashboard", "play_timer"))
+    key("Right")               # the first extra-time chip
+    key("Return")
+    time.sleep(1)
+    shot("08c_extra_time")     # given to the group: today's shared limit, before and after
+    key("Escape")              # nothing given
+    time.sleep(1)
+    key("Left")
+    key("Down", steps("dashboard", "play_timer"))
+    key("Right")
+    time.sleep(1)
     key("Left")
     key("Down", steps("play_timer", "connections"))
     key("Right")
