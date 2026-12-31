@@ -96,24 +96,27 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | Value | In the app | What it does |
 |---|---|---|
 | `"off"` | Never | Nothing is asked, except before *Show the PIN* (the PIN opens everything else). |
-| `"changes"` | Before a change | Anyone can look; the first change asks for the PIN, then nothing is asked until PlayGuard closes. The default. |
-| `"open"` | To open PlayGuard | A lock screen first; the right PIN opens the app, B quits. Nothing is asked again until PlayGuard closes. |
+| `"changes"` | Before a change | Anyone can look; the first change asks for the PIN, then nothing is asked until PlayGuard closes. |
+| `"open"` | To open PlayGuard | A lock screen first; the right PIN opens the app, B quits. Nothing is asked again until PlayGuard closes. The default on a new installation. |
 
 - With `pin_ask_again` on, the PIN holds 5 minutes instead: *Before a change*
   asks again after them, and *To open PlayGuard*'s lock screen comes back when
   PlayGuard returns after 5 minutes or more out of focus.
 
-- With no PIN on the console, nothing is asked whatever the value.
+- With no PIN on the console, nothing is asked whatever the value, and
+  `"open"` shows no lock screen.
 - *Show the PIN* asks for it every time, whatever the value, even right after
   it was entered.
-- A missing file, a missing key or a value not in the list gives `"changes"`:
-  a damaged file never turns the prompt off. Only `"off"` written on purpose
-  does.
+- A new installation (no `config.json`) and a damaged file put aside start at
+  `"open"`. A file without the key, or with a value not in the list, gives
+  `"changes"`: an existing installation keeps what it had. Only `"off"`
+  written on purpose turns the prompt off.
 - In the app, a lower setting asks for the PIN first. The file itself is not
   protected: it keeps a child out of PlayGuard, not someone who edits the SD
   card.
 - **PIN forgotten while this is `"changes"` or `"open"`:** put the SD card in a
-  computer and set `"pin_lock": "off"`. *Show the PIN* still asks for it, and
+  computer and set `"pin_lock": "off"` (deleting the file instead brings back
+  `"open"`). *Show the PIN* still asks for it, and
   the recovery sysmodule's screen sets a new one rather than showing it.
 
 ## Network clock

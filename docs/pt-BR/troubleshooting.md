@@ -15,7 +15,7 @@ Você sabe o PIN, mas o app do celular do dono anterior continua vinculado (a de
 
 ### PIN esquecido
 
-*Mostrar o PIN* pede o próprio PIN, então não ajuda aqui. Com o sysmodule de recuperação instalado (abaixo), coloque um arquivo `RESCUE` e reinicie: a tela de recuperação então define um novo PIN (ela nunca mostra o antigo). Sem ele, *Excluir todo o controle dos pais* recomeça do zero (um backup das configurações é salvo antes; ele nunca contém o PIN): com *Proteger o PlayGuard com o PIN* ativado (o padrão, *Antes de alterar*), coloque antes o cartão SD em um computador e mude `"pin_lock"` para `"off"` em `sd:/config/playguard/config.json`.
+*Mostrar o PIN* pede o próprio PIN, então não ajuda aqui. Com o sysmodule de recuperação instalado (abaixo), coloque um arquivo `RESCUE` e reinicie: a tela de recuperação então define um novo PIN (ela nunca mostra o antigo). Sem ele, *Excluir todo o controle dos pais* recomeça do zero (um backup das configurações é salvo antes; ele nunca contém o PIN): com *Proteger o PlayGuard com o PIN* ativado, coloque antes o cartão SD em um computador e mude `"pin_lock"` para `"off"` em `sd:/config/playguard/config.json`.
 
 ### O temporizador bloqueia tudo (limite de 0 minuto) e o PIN foi esquecido
 
@@ -68,7 +68,7 @@ O console roda um firmware mais recente que o mais recente testado: o PlayGuard 
 
 ### O PlayGuard pede o PIN o tempo todo, ou nunca
 
-*Proteção › PIN › Proteger o PlayGuard com o PIN*: *Antes de alterar* (o padrão) pede uma vez, antes da primeira mudança, e o PIN vale até o PlayGuard fechar. *Pedir o PIN de novo após 5 minutos* pede de novo depois desse tempo. *Mostrar o PIN* sempre pede.
+*Proteção › PIN › Proteger o PlayGuard com o PIN*: *Antes de alterar* pede uma vez, antes da primeira mudança, e o PIN vale até o PlayGuard fechar. *Pedir o PIN de novo após 5 minutos* pede de novo depois desse tempo. *Mostrar o PIN* sempre pede.
 
 ### Um jogo não abre, ou mostra um "!" no menu HOME
 

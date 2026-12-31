@@ -15,7 +15,7 @@ Vous connaissez le code PIN, mais l'application mobile de l'ancien propriétaire
 
 ### Code PIN oublié
 
-*Afficher le code PIN* demande lui-même le code PIN : il ne peut pas aider ici. Avec le module système de récupération installé (ci-dessous), déposez un fichier `RESCUE` et redémarrez : l'écran de récupération en définit alors un nouveau (il n'affiche jamais l'ancien). Sans lui, *Supprimer le contrôle parental de la console* permet de repartir de zéro (une sauvegarde des réglages est d'abord enregistrée ; elle ne contient jamais le code PIN) : avec *Protéger PlayGuard par le code PIN* actif (par défaut, *Avant une modification*), mettez d'abord la carte SD dans un ordinateur et passez `"pin_lock"` à `"off"` dans `sd:/config/playguard/config.json`.
+*Afficher le code PIN* demande lui-même le code PIN : il ne peut pas aider ici. Avec le module système de récupération installé (ci-dessous), déposez un fichier `RESCUE` et redémarrez : l'écran de récupération en définit alors un nouveau (il n'affiche jamais l'ancien). Sans lui, *Supprimer le contrôle parental de la console* permet de repartir de zéro (une sauvegarde des réglages est d'abord enregistrée ; elle ne contient jamais le code PIN) : avec *Protéger PlayGuard par le code PIN* actif, mettez d'abord la carte SD dans un ordinateur et passez `"pin_lock"` à `"off"` dans `sd:/config/playguard/config.json`.
 
 ### Le minuteur bloque tout (limite à 0 min) et le code PIN est oublié
 
@@ -68,7 +68,7 @@ La console fait tourner un firmware plus récent que le plus récent testé : Pl
 
 ### PlayGuard demande le code PIN tout le temps, ou jamais
 
-*Protection › Code PIN › Protéger PlayGuard par le code PIN* : *Avant une modification* (par défaut) le demande une fois, avant la première modification, et le code vaut jusqu'à la fermeture de PlayGuard. *Redemander le code PIN après 5 minutes* le redemande après ce délai. *Afficher le code PIN* le demande toujours.
+*Protection › Code PIN › Protéger PlayGuard par le code PIN* : *Avant une modification* le demande une fois, avant la première modification, et le code vaut jusqu'à la fermeture de PlayGuard. *Redemander le code PIN après 5 minutes* le redemande après ce délai. *Afficher le code PIN* le demande toujours.
 
 ### Un jeu ne démarre pas, ou affiche un « ! » sur le menu HOME
 

@@ -4,9 +4,10 @@
 //
 //   off      never, except before "Show the PIN" (the PIN opens everything);
 //   changes  before the first change: anyone can look, only the parent can
-//            change (the default, also when config.json is missing, damaged
-//            or holds an unknown value);
-//   open     to open PlayGuard (a lock screen until it is entered).
+//            change (also when config.json lacks the key or holds an unknown
+//            value);
+//   open     to open PlayGuard (a lock screen until it is entered; the
+//            default on a new install, or with a damaged config.json).
 //
 // Once entered, the PIN holds until PlayGuard closes. "Ask for the PIN
 // again" (off by default) makes it hold 5 minutes instead: "changes" asks
@@ -61,7 +62,7 @@ class RemoteBypass
 // into focus and "open" wants the lock screen again (pin_lock_logic::lock_again).
 void watch_focus(std::function<void()> lock);
 
-// The setting is "open": start on the lock screen.
+// The setting is "open" and the console has a PIN: start on the lock screen.
 bool at_start();
 
 // Why the PIN is asked: the line on the backdrop the console's PIN screen

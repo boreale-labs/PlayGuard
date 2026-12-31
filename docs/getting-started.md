@@ -51,8 +51,8 @@ A console without Internet: when no server answers, PlayGuard offers to set the 
 
 *Protection › PIN › Protect PlayGuard with the PIN*:
 
-- **Before a change** (the default) — anyone can look, only the parent changes something;
-- **To open PlayGuard** — a lock screen at start;
+- **Before a change** — anyone can look, only the parent changes something;
+- **To open PlayGuard** (default on a new installation) — a lock screen at start;
 - **Never** — PlayGuard flags it on the bell while a PIN is set.
 
 ## 8. Hand the console over

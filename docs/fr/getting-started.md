@@ -52,8 +52,8 @@ Une console sans Internet : quand aucun serveur ne répond, PlayGuard propose de
 
 *Protection › Code PIN › Protéger PlayGuard par le code PIN* :
 
-- **Avant une modification** (par défaut) — tout le monde peut regarder, seul le parent modifie ;
-- **Pour ouvrir PlayGuard** — un écran verrouillé au lancement ;
+- **Avant une modification** — tout le monde peut regarder, seul le parent modifie ;
+- **Pour ouvrir PlayGuard** (par défaut sur une nouvelle installation) — un écran verrouillé au lancement ;
 - **Jamais** — PlayGuard le signale dans la cloche tant qu'un code PIN est défini.
 
 ## 8. Confier la console

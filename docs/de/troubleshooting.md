@@ -15,7 +15,7 @@ Sie kennen die Geheimzahl, aber die Smart-Geräte-App des Vorbesitzers ist noch 
 
 ### Geheimzahl vergessen
 
-*Geheimzahl anzeigen* fragt nach der Geheimzahl selbst, kann hier also nicht helfen. Mit installiertem Wiederherstellungs-Sysmodul (siehe unten) legen Sie eine Datei `RESCUE` ab und starten neu: Der Wiederherstellungsbildschirm legt dann eine neue fest (die alte zeigt er nie). Ohne das Sysmodul fängt *Alle Altersbeschränkungen löschen* von vorn an (vorher wird eine Sicherung der Einstellungen gespeichert; sie enthält nie die Geheimzahl): Ist *PlayGuard mit der Geheimzahl schützen* an (der Standard, *Vor einer Änderung*), stecken Sie die SD-Karte zuerst in einen Computer und setzen Sie `"pin_lock"` in `sd:/config/playguard/config.json` auf `"off"`.
+*Geheimzahl anzeigen* fragt nach der Geheimzahl selbst, kann hier also nicht helfen. Mit installiertem Wiederherstellungs-Sysmodul (siehe unten) legen Sie eine Datei `RESCUE` ab und starten neu: Der Wiederherstellungsbildschirm legt dann eine neue fest (die alte zeigt er nie). Ohne das Sysmodul fängt *Alle Altersbeschränkungen löschen* von vorn an (vorher wird eine Sicherung der Einstellungen gespeichert; sie enthält nie die Geheimzahl): Ist *PlayGuard mit der Geheimzahl schützen* an, stecken Sie die SD-Karte zuerst in einen Computer und setzen Sie `"pin_lock"` in `sd:/config/playguard/config.json` auf `"off"`.
 
 ### Der Timer sperrt alles (Limit von 0 Minuten) und die Geheimzahl ist vergessen
 
@@ -68,7 +68,7 @@ Auf der Konsole läuft eine Firmware, die neuer ist als die neueste getestete: P
 
 ### PlayGuard fragt ständig nach der Geheimzahl, oder nie
 
-*Schutz › Geheimzahl › PlayGuard mit der Geheimzahl schützen*: *Vor einer Änderung* (der Standard) fragt einmal, vor der ersten Änderung, und die Geheimzahl gilt, bis PlayGuard geschlossen wird. *Geheimzahl nach 5 Minuten erneut abfragen* fragt danach erneut. *Geheimzahl anzeigen* fragt immer.
+*Schutz › Geheimzahl › PlayGuard mit der Geheimzahl schützen*: *Vor einer Änderung* fragt einmal, vor der ersten Änderung, und die Geheimzahl gilt, bis PlayGuard geschlossen wird. *Geheimzahl nach 5 Minuten erneut abfragen* fragt danach erneut. *Geheimzahl anzeigen* fragt immer.
 
 ### Ein Spiel startet nicht, oder zeigt ein „!“ im HOME-Menü
 

@@ -52,8 +52,8 @@ Eine Konsole ohne Internet: Wenn kein Server antwortet, bietet PlayGuard an, die
 
 *Schutz › Geheimzahl › PlayGuard mit der Geheimzahl schützen*:
 
-- **Vor einer Änderung** (der Standard) — jeder kann schauen, nur der Elternteil ändert etwas;
-- **Beim Öffnen von PlayGuard** — ein Sperrbildschirm beim Start;
+- **Vor einer Änderung** — jeder kann schauen, nur der Elternteil ändert etwas;
+- **Beim Öffnen von PlayGuard** (Standard bei einer Neuinstallation) — ein Sperrbildschirm beim Start;
 - **Nie** — PlayGuard meldet das in der Glocke, solange eine Geheimzahl festgelegt ist.
 
 ## 8. Die Konsole übergeben

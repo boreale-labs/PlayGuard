@@ -52,8 +52,8 @@ Een console zonder internet: als geen enkele server antwoordt, biedt PlayGuard a
 
 *Bescherming › Pincode › PlayGuard beveiligen met de pincode*:
 
-- **Vóór een wijziging** (de standaard) — iedereen kan kijken, alleen de ouder wijzigt iets;
-- **Om PlayGuard te openen** — een vergrendelscherm bij het opstarten;
+- **Vóór een wijziging** — iedereen kan kijken, alleen de ouder wijzigt iets;
+- **Om PlayGuard te openen** (standaard bij een nieuwe installatie) — een vergrendelscherm bij het opstarten;
 - **Nooit** — PlayGuard meldt het bij de bel zolang er een pincode is ingesteld.
 
 ## 8. Geef de console door

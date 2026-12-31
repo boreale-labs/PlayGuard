@@ -52,8 +52,8 @@ Uma consola sem Internet: quando nenhum servidor responde, o PlayGuard propõe a
 
 *Proteção › PIN › Proteger o PlayGuard com o PIN*:
 
-- **Antes de uma alteração** (a predefinição) — qualquer pessoa pode ver, só o pai ou a mãe altera alguma coisa;
-- **Para abrir o PlayGuard** — um ecrã de bloqueio ao arrancar;
+- **Antes de uma alteração** — qualquer pessoa pode ver, só o pai ou a mãe altera alguma coisa;
+- **Para abrir o PlayGuard** (predefinição numa instalação nova) — um ecrã de bloqueio ao arrancar;
 - **Nunca** — o PlayGuard assinala-o no sino enquanto houver um PIN definido.
 
 ## 8. Entregue a consola

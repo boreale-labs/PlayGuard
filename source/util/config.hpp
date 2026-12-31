@@ -64,8 +64,9 @@ struct Config : kit_settings::Settings
     bool redraw_on_demand = true;      // the screen is drawn when something changed (and once a second), not every frame (main.cpp)
     // PIN › Protect PlayGuard with the PIN: "off", "changes" (before the first
     // change) or "open" (to open PlayGuard). See pin_lock.hpp.
-    // "changes" by default, and when the value is missing or unknown: a
-    // damaged file must not turn the prompt off.
+    // A new install, or a damaged config.json put aside, starts at "open"
+    // (config.cpp). A file without the key or with an unknown value reads as
+    // "changes": an existing install keeps what it had.
     std::string pin_lock = "changes";
     // Console › Forwarders › Badge: what is drawn over the icon of a homebrew
     // protected with the PIN, "hill" or "frame" (util/forwarder_library.hpp).

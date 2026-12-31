@@ -110,6 +110,7 @@ static void test_defaults()
     CHECK(c.screens_seen == config::SCREENS_LAYOUT);       // nothing moved for it: no "settings have moved" screen
     CHECK(look_extra::appearance(c.look) == "horizon" && c.look.theme_file.empty());   // the look of a new install, its own colours
     CHECK(look_extra::ask(c.look) == look_extra::Ask::FIRST);   // and the first start asks for one
+    CHECK(c.pin_lock == "open");                               // and asks for the PIN to open
     for (const char* bad : { "", "not json", "[1, 2]", "42", "{\"language\": " }) {
         write_config(bad);
         config::get().dev_mode = true;
@@ -117,6 +118,7 @@ static void test_defaults()
         CHECK(!config::get().dev_mode && config::get().look.language == "system");
         CHECK(config::loaded() == config::Loaded::PutAside);
         CHECK(look_extra::appearance(config::get().look) == "horizon" && look_extra::ask(config::get().look) == look_extra::Ask::FIRST);
+        CHECK(config::get().pin_lock == "open");
     }
     std::remove(paths::config_file().c_str());
     std::remove((paths::config_file() + ".bad").c_str());
@@ -392,7 +394,7 @@ static void test_preferences()
     CHECK(config::get().pin_lock == "changes");
     write_config(R"({"pin_lock": "off")");
     config::load();
-    CHECK(config::get().pin_lock == "changes");
+    CHECK(config::get().pin_lock == "open");   // put aside: as a new install
 
     // Values from the lists are kept.
     write_config(R"({"start_tab": "activity", "extra_amounts": [30, 60, 90], "activity_period": 3, "effects": "full", "rail": "icons",

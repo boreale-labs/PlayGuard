@@ -2994,7 +2994,7 @@ if LINKED:
     if not rules.get("active") or len(rules.get("nominal", [])) != 7:
         fail(f"rules.json is not on with the console's week: {rules}")
     wait_log("the agent told", "sim agent: reload")
-    time.sleep(4)              # the toast gone, the agent's files read again
+    time.sleep(6)              # the toast (4 s, at times more) gone, the agent's files read again
     shot("04_linked")          # the week shared, 40 min of today played on the Switch 2
     people_json = os.path.join(nand_dir, "people.json")
 
@@ -4484,6 +4484,8 @@ if FIRSTLOOK:
     shot("02_mosaic")
     key("Return")              # Mosaic: every screen made again, then the first steps
     wait_until("the first steps", lambda: logged("path step 2 of 2: first steps"))
+    if logged("LockActivity: opened"):
+        fail("a new install without a PIN showed the lock screen")
     time.sleep(1)
     shot("03_first_steps")
     if look_saved() != ("mosaique", LANDSCAPE, "done"):
