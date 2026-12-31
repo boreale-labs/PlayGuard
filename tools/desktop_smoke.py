@@ -258,7 +258,8 @@ one never answers, the old one back after 10 s and running again
 
 The "switch2" scenario runs as on a Switch 2 under kaiHEN
 (PLAYGUARD_SIM_KAIHEN=1, firmware 23.0.1): written as a Switch 1, no
-Components line; the PIN is set on the console's screen and everything
+Components line, nothing to set the clock, unlink the phone app or change a
+game (their screens are photographed); the PIN is set on the console's screen and everything
 deleted, each read back.
 
 The "switch2hen" scenario is the same console under a kaiHEN older than 1.0.0
@@ -4187,10 +4188,22 @@ if SWITCH2:
     key("Down", 2)             # Play timer
     key("Right")
     shot("02_play_timer")
+    go_to("Network clock")     # read and measured there, never set
+    key("Return")
+    time.sleep(1.2)
+    shot("02b_clock")
+    key("Escape")
+    time.sleep(1)
     key("Left")
     key("Down")                # Protection
     key("Right")
     shot("03_protection")
+    go_to("Parental Controls app")   # its state, no unlinking
+    key("Return")
+    time.sleep(1.2)
+    shot("03b_companion")
+    key("Escape")
+    time.sleep(1)
     key("Left")
     key("Down")                # Console
     key("Right")
@@ -4199,6 +4212,12 @@ if SWITCH2:
     key("Return")
     time.sleep(1.2)
     shot("04b_versions")
+    key("Escape")
+    time.sleep(1)
+    go_to("Installed games")   # checked, not changed
+    key("Return")
+    time.sleep(2.5)
+    shot("04c_games")
     key("Escape")
     time.sleep(1)
     key("Left")

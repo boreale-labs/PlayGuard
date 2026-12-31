@@ -86,6 +86,7 @@ Now read_now()
     Now n;
     n.at = local_tm();
     n.console.system = paths::nand_key();
+    n.console.switch2 = app::switch2();
     SyncConf conf = sync_files::load();
     // Only the id made from the console itself: one kept on the SD card says
     // nothing of the console the card is in.
@@ -189,7 +190,7 @@ bool restore_settings(const Restore& r)
     config::Snapshot files;
     if (!config::snapshot(files)) return false;
     size_t changes = 0;
-    files.shared = full_backup::settings_into(files.shared, r.from.pack.files.at("settings.json"), &changes);
+    files.shared = full_backup::settings_into(files.shared, r.from.pack.files.at("settings.json"), &changes, r.now.console.switch2);
     if (files.shared.empty() || !config::write(files)) return false;
     config::load();
     klog::info("backup", "restore: {} setting(s) put back", changes);

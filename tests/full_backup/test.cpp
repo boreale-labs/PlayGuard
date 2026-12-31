@@ -602,6 +602,21 @@ void test_chain()
     CHECK(all_time(7, "") == 11307);
 }
 
+// The controller light and the system releases are a Switch 1's: a Switch 2
+// neither keeps them in its backup nor takes them from one.
+void test_settings_of_one_model()
+{
+    const std::string shared = R"({"schema":1,"language":"fr","controller_led":true,"notices_system":false})";
+    const std::string from_switch1 = settings_from(shared);
+    const std::string from_switch2 = settings_from(shared, true);
+    CHECK(from_switch1.find("controller_led") != std::string::npos);
+    CHECK(from_switch2.find("controller_led") == std::string::npos && from_switch2.find("notices_system") == std::string::npos);
+    const std::string mine = R"({"schema":1,"language":"en"})";
+    size_t changes = 0;
+    CHECK(settings_into(mine, from_switch1, &changes, true).find("controller_led") == std::string::npos && changes == 1);
+    CHECK(settings_into(mine, from_switch1, &changes).find("controller_led") != std::string::npos && changes == 3);
+}
+
 void test_settings()
 {
     Card card("full_settings");
@@ -661,6 +676,7 @@ void test_print()
 
 int main()
 {
+    test_settings_of_one_model();
     paths::set_nand("emummc");
     test_content();
     test_holds();

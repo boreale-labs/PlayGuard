@@ -78,6 +78,7 @@ struct Console
 {
     std::string id;         // sync_id's; "" unknown
     std::string system;     // paths::nand_key()
+    bool switch2 = false;   // what only a Switch 1 has stays out, both ways
     std::vector<Account> accounts;
     std::vector<Total> totals;
     bool totals_ok = false;
@@ -205,7 +206,7 @@ Report restore(const Contents& from, const Console& here, const Choice& choice, 
 // The preferences a backup carries, of config.json's text; and `current` with
 // those of `kept` in place. `changes`: how many differ. "" when `current` or
 // `kept` cannot be read.
-std::string settings_from(const std::string& shared);
-std::string settings_into(const std::string& current, const std::string& kept, size_t* changes);
+std::string settings_from(const std::string& shared, bool switch2 = false);
+std::string settings_into(const std::string& current, const std::string& kept, size_t* changes, bool switch2 = false);
 
 }   // namespace full_backup

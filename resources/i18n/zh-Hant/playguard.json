@@ -684,6 +684,7 @@
         "delete_unknown": "無法讀取狀態",
         "delete_nothing_why": "沒有可刪除的內容：這台主機沒有密碼、限制或遊玩時間上限。",
         "delete_linked": "任天堂應用程式仍在連結中：下次同步時可能會重新設定限制。若要避免，請先解除連結（保護 › 家長監護應用程式）。",
+        "delete_linked_switch2": "Nintendo 的應用程式仍保持連結：下次同步時，它可能重新設定限制。",
         "delete_body2": "最後確認：要立即刪除所有設定嗎？",
         "delete_confirm": "刪除",
         "delete_confirm2": "永久刪除",
@@ -967,6 +968,11 @@
             "reinstall": "檔案缺失或無法使用。先儲存列表，在此移除（在此之前安裝工具會認為它們已安裝），然後依名稱搜尋重新安裝。",
             "system": "遊戲可能沒有問題：原因在主機韌體、SD 卡或遊戲卡匣。請更新韌體，從安裝這些遊戲時的儲存空間啟動，或檢查卡匣。"
         },
+        "group_note_switch2": {
+            "fix": "在 Switch 2 上，PlayGuard 無法修復這些遊戲：在遊戲上按 A 查看問題。",
+            "reinstall": "檔案缺失或無法使用。先儲存列表，在系統設定中刪除它們，然後依名稱搜尋重新安裝。"
+        },
+        "switch2_note": "在 Switch 2 上，PlayGuard 無法變更遊戲。",
         "save_list": "儲存這些遊戲的列表",
         "send_list": "線上傳送清單",
         "list_saved": "列表已儲存：{}",
@@ -1959,6 +1965,7 @@
         "over_limit": "最近 7 天中有 {} 天超過了限制",
         "over_limit_detail": "時間到時主機只會提醒：超過限制後仍可繼續遊玩（遊戲時間 › 時間到時）。",
         "clock_detail_dns": "Atmosphère 的 DNS 封鎖了任天堂的時間伺服器，主機無法自行校準：請透過時間伺服器校準。",
+        "clock_detail_switch2": "遊玩時間限制依此計算：請在系統設定中開啟「透過網際網路同步時鐘」。",
         "week_more": "比上週每天多 {}。",
         "week_less": "比上週每天少 {}。",
         "week_same": "與上週大致相當。",
@@ -2008,6 +2015,7 @@
             "next_bedtime": "就寢鬧鐘{}（還有{}）",
             "next_bedtime_now": "就寢時間：{}起可再次遊玩",
             "clock_fix_dns": "已被DNS封鎖：測量並校準",
+            "clock_switch2": "請查看系統設定",
             "next_with_extra": "增加{}後，約{}時間到",
             "next_with_extra_bed": "即使增加{}，{}的就寢鬧鐘也會先響",
             "head_unlocked": "{}的限制已暫停",
@@ -2124,7 +2132,8 @@
             "console": "主機",
             "network": "網路 · 計時器使用",
             "accurate": "準確",
-            "inaccurate": "未同步 · 請在下方設定"
+            "inaccurate": "未同步 · 請在下方設定",
+            "inaccurate_switch2": "未同步"
         },
         "about": {
             "tagline": "Nintendo Switch 家長監護 · 自由軟體（GPLv3）"
@@ -2369,6 +2378,9 @@
             "practice": "遊玩時間限制依據網路時鐘計算。若網路時鐘不準確（例如主機從未連線至任天堂伺服器），可在此透過公用時間伺服器設定。",
             "limits": "變更時鐘會讓今天的遊玩時間重新計算：每日上限將再次全部可用。"
         },
+        "clock_measure_switch2": {
+            "what": "向所選伺服器和另外兩台伺服器查詢時間，並顯示網路時鐘的偏差。不會變更任何內容。"
+        },
         "clock_start": {
             "what": "開啟 PlayGuard 時，會將網路時鐘與時間伺服器比較。它只會提醒，絕不會自行設定時鐘。",
             "practice": "相差 5 秒以上時，通知中會出現一則記錄；相差 1 分鐘以上時，啟動時也會顯示訊息。沒有連線網際網路時不會提示。"
@@ -2395,6 +2407,9 @@
         "clock": {
             "what": "遊玩時間限制依據網路時鐘計算。若網路時鐘不準確（例如主機從未連線至任天堂伺服器），可在此透過公用時間伺服器設定。",
             "limits": "變更時鐘會讓今天的遊玩時間重新計算：每日上限將再次全部可用。"
+        },
+        "clock_switch2": {
+            "what": "遊玩時間限制依據網路時鐘計算。PlayGuard 會顯示它是否準確；在 Switch 2 上無法設定它。"
         },
         "published": {
             "what": "家長監護設定一律會發布。關閉的項目會從 broker 清除，並從 Home Assistant 移除。"
@@ -2430,6 +2445,9 @@
         },
         "phone_app": {
             "what": "Nintendo「家長監護」應用程式已與此主機連結。下次同步時，它可能覆寫在PlayGuard中所做的設定。可在此解除連結，離線也可以。"
+        },
+        "phone_app_switch2": {
+            "what": "Nintendo「家長監護」應用程式已與此主機連結。下次同步時，它可能覆寫在PlayGuard中所做的設定。"
         },
         "week_tries": {
             "what": "過去七天內每個受保護的自製軟體被開啟、被拒絕或保持關閉的次數，以及PIN碼被拒絕的時間。"

@@ -1,6 +1,8 @@
 // DashboardTab — Today's cards: the changes seen outside PlayGuard, the first steps, the
 // extra time to put back and the alarm turned off, the three state cards.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "tab/clock_tab.hpp"
+#include "action/settings_facts.hpp"
 #include "tab/dashboard_tab.hpp"
 
 #include <algorithm>
@@ -131,8 +133,10 @@ void DashboardTab::build_steps_card(aurore::Box* column, int at)
     });
     steps[2].row->registerClickAction([this](aurore::View*) {
         klog::info("tab", "today: first step 3 pressed (clock inaccurate {})", this->clock_inaccurate);
-        if (this->clock_inaccurate) clock_flow::guided(this->refresher());
-        else ui::info("playguard/clock/guided_fine"_i18n);
+        if (this->clock_inaccurate) {
+            if (settings_facts::on_this_model(settings_rules::Setting::ClockWrite)) clock_flow::guided(this->refresher());
+            else ClockTab::open_screen();
+        } else ui::info("playguard/clock/guided_fine"_i18n);
         return true;
     });
     column->addView(card, at);
@@ -323,11 +327,13 @@ void DashboardTab::show_cards(bool unlocked, bool has_pin)
     clock_state->setText(bad ? "playguard/cadran/today/to_set"_i18n : "playguard/cadran/today/ok"_i18n);
     clock_state->setThemeColor("textColor", bad ? "cadran/amber" : "cadran/teal");
     // Nintendo's time server blocked by the DNS: why it went wrong.
+    const bool settable = settings_facts::on_this_model(settings_rules::Setting::ClockWrite);
     clock_sub->setText(!bad                         ? "playguard/cadran/today/clock_fine"_i18n
+                       : !settable                  ? "playguard/cadran/today/clock_switch2"_i18n
                        : nintendo_dns::time_blocked() ? "playguard/cadran/today/clock_fix_dns"_i18n
                                                     : "playguard/cadran/today/clock_fix"_i18n);
     clock_sub->setThemeColor("textColor", bad ? "cadran/text" : "cadran/text2");
-    ui::set_visible(clock_key.getView(), bad && !app::read_only());
+    ui::set_visible(clock_key.getView(), bad && !app::read_only() && settable);
     clock_card->setThemeColor("backgroundColor", bad ? "cadran/amber_surf" : "cadran/surf");
     clock_card->setThemeColor("borderColor", bad ? "cadran/amber_line" : "cadran/line");
 }

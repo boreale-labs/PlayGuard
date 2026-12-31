@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "ui/keys.hpp"
 #include "activity/game_check_activity.hpp"
 
@@ -128,7 +129,11 @@ void GameCheckActivity::build_group(GameCategory category)
     group.title->setMarginBottom(4);
     group.title->setMarginTop(category == GROUPS[0] ? 10 : 20);
     group.box->addView(group.title);
-    group.note = cadran::kit::label(aurore::getStr(std::string("playguard/games/group_note/") + category_key(category)), 18, "cadran/text3");
+    // "Repair" and "remove them here" are not said where games cannot be changed.
+    const bool only_read = !settings_facts::on_this_model(settings_rules::Setting::ChangeGames) &&
+                           (category == GC_CAT_FIX || category == GC_CAT_REINSTALL);
+    group.note = cadran::kit::label(aurore::getStr(std::string(only_read ? "playguard/games/group_note_switch2/" : "playguard/games/group_note/") +
+                                                  category_key(category)), 18, "cadran/text3");
     group.note->setMarginBottom(8);
     group.box->addView(group.note);
     cadran::List::section(group.title);
@@ -563,7 +568,8 @@ void GameCheckActivity::show()
             group.remove_all->setText(aurore::getStr("playguard/games/remove_all", (int)shown.size()));
             ui::set_visible(group.save, !shown.empty());
             ui::set_visible(group.send, !shown.empty());
-            ui::set_visible(group.remove_all, !shown.empty() && !app::read_only());
+            ui::set_visible(group.remove_all, !shown.empty() && !app::read_only() &&
+                                                  settings_facts::on_this_model(settings_rules::Setting::ChangeGames));
         }
         if (category == GC_CAT_VERIFY) {
             group.verify_all->setText(shown.size() == 1 ? "playguard/games/action/verify"_i18n

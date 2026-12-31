@@ -684,6 +684,7 @@
         "delete_unknown": "État illisible",
         "delete_nothing_why": "Il n'y a rien à supprimer : cette console n'a ni NIP, ni restriction, ni limite de temps de jeu.",
         "delete_linked": "L'application Nintendo reste liée : à sa prochaine synchronisation, elle peut remettre des limites. Pour l'éviter, dissociez-la d'abord (Protection › App Contrôle parental).",
+        "delete_linked_switch2": "L'application de Nintendo reste associée : à sa prochaine synchronisation, elle peut remettre des limites.",
         "delete_body2": "Dernière vérification : tout supprimer maintenant?",
         "delete_confirm": "Supprimer",
         "delete_confirm2": "Supprimer définitivement",
@@ -967,6 +968,11 @@
             "reinstall": "Leurs fichiers manquent ou sont inutilisables. Enregistrez leur liste, supprimez-les ici (un installeur les croit installés jusque-là), puis réinstallez-les en cherchant leur nom.",
             "system": "Les jeux peuvent être en bon état : la cause est le firmware de la console, la carte SD ou la carte de jeu. Mettez à jour le firmware, démarrez sur la mémoire où ils ont été installés, ou vérifiez la carte."
         },
+        "group_note_switch2": {
+            "fix": "PlayGuard ne peut pas les réparer sur une Switch 2 : A sur un jeu pour voir ce qui ne va pas.",
+            "reinstall": "Leurs fichiers manquent ou sont inutilisables. Enregistrez leur liste, supprimez-les dans les paramètres de la console, puis réinstallez-les en cherchant leur nom."
+        },
+        "switch2_note": "PlayGuard ne peut pas modifier les jeux sur une Switch 2.",
         "save_list": "Enregistrer la liste de ces jeux",
         "send_list": "Envoyer la liste en ligne",
         "list_saved": "Liste enregistrée : {}",
@@ -1959,6 +1965,7 @@
         "over_limit": "La limite a été dépassée {} jours sur les 7 derniers",
         "over_limit_detail": "Quand le temps est écoulé, la console se contente de prévenir : le jeu continue au-delà de la limite (Temps de jeu › Quand le temps est écoulé).",
         "clock_detail_dns": "Le DNS d'Atmosphère bloque le serveur de temps de Nintendo, la console ne peut donc pas la régler seule : réglez-la depuis un serveur de temps.",
+        "clock_detail_switch2": "La limite de temps de jeu s'appuie sur elle : activez « Synchroniser l'horloge par Internet » dans les paramètres de la console.",
         "week_more": "{} de plus par jour que la semaine d'avant.",
         "week_less": "{} de moins par jour que la semaine d'avant.",
         "week_same": "À peu près comme la semaine d'avant.",
@@ -2008,6 +2015,7 @@
             "next_bedtime": "Alarme du coucher à {}, dans {}",
             "next_bedtime_now": "Heure du coucher : jeu de nouveau permis à {}",
             "clock_fix_dns": "Bloquée par le DNS : mesurer et régler",
+            "clock_switch2": "Voir les paramètres",
             "next_with_extra": "Avec {} de plus, temps écoulé vers {}",
             "next_with_extra_bed": "Avec {} de plus, l'alarme du coucher à {} arrive d'abord",
             "head_unlocked": "Limite de {} en pause",
@@ -2124,7 +2132,8 @@
             "console": "Console",
             "network": "Réseau · pour le temps de jeu",
             "accurate": "précise",
-            "inaccurate": "non synchronisée · à régler ci-dessous"
+            "inaccurate": "non synchronisée · à régler ci-dessous",
+            "inaccurate_switch2": "non synchronisée"
         },
         "about": {
             "tagline": "Contrôle parental pour Nintendo Switch · logiciel libre (GPLv3)"
@@ -2369,6 +2378,9 @@
             "practice": "La limite de temps de jeu s'appuie sur l'horloge réseau. Quand elle est imprécise (console qui n'atteint jamais les serveurs de Nintendo), réglez-la ici depuis un serveur de temps public.",
             "limits": "Changer l'horloge remet à zéro le temps de jeu du jour : toute la limite quotidienne redevient disponible."
         },
+        "clock_measure_switch2": {
+            "what": "Demande l'heure au serveur choisi et à deux autres, puis montre l'écart de l'horloge réseau. Rien n'est changé."
+        },
         "clock_start": {
             "what": "À l'ouverture, PlayGuard compare l'horloge réseau à un serveur de temps. Il vous prévient seulement : il ne règle jamais l'horloge de lui-même.",
             "practice": "À partir de 5 secondes d'écart, une entrée dans les notifications ; à partir d'une minute, un message au lancement en plus. Sans Internet, rien n'est dit."
@@ -2395,6 +2407,9 @@
         "clock": {
             "what": "La limite de temps de jeu s'appuie sur l'horloge réseau. Quand elle est imprécise (console qui n'atteint jamais les serveurs de Nintendo), réglez-la ici depuis un serveur de temps public.",
             "limits": "Changer l'horloge remet à zéro le temps de jeu du jour : toute la limite quotidienne redevient disponible."
+        },
+        "clock_switch2": {
+            "what": "La limite de temps de jeu s'appuie sur l'horloge réseau. PlayGuard montre si elle est précise ; sur une Switch 2, il ne peut pas la régler."
         },
         "published": {
             "what": "Le contrôle parental est toujours publié. Ce qui est désactivé est effacé du broker et retiré de Home Assistant."
@@ -2430,6 +2445,9 @@
         },
         "phone_app": {
             "what": "L'application Contrôle parental de Nintendo est associée à cette console. À sa prochaine synchronisation, elle peut écraser les réglages faits dans PlayGuard. Dissociez-la ici, même hors ligne."
+        },
+        "phone_app_switch2": {
+            "what": "L'application Contrôle parental de Nintendo est associée à cette console. À sa prochaine synchronisation, elle peut écraser les réglages faits dans PlayGuard."
         },
         "week_tries": {
             "what": "Combien de fois chaque homebrew protégé a été ouvert, refusé ou gardé fermé ces sept derniers jours, et à quelles heures le NIP a été refusé."

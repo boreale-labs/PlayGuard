@@ -1,4 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
+#include "tab/clock_tab.hpp"
 #include "activity/onboarding_activity.hpp"
 
 #include <aurore/cadran/ui/cadran_kit.hpp>
@@ -83,8 +85,10 @@ void OnboardingActivity::onContentAvailable()
     });
     clock->registerClickAction([this](aurore::View*) {
         klog::debug("onboarding", "tap: clock");
-        if (this->clock_inaccurate) clock_flow::guided([this]() { this->refresh(); });
-        else ui::info("playguard/clock/guided_fine"_i18n);
+        if (this->clock_inaccurate) {
+            if (settings_facts::on_this_model(settings_rules::Setting::ClockWrite)) clock_flow::guided([this]() { this->refresh(); });
+            else ClockTab::open_screen();
+        } else ui::info("playguard/clock/guided_fine"_i18n);
         return true;
     });
     close->registerClickAction([](aurore::View*) {
@@ -138,7 +142,8 @@ void OnboardingActivity::refresh()
 
     // Step 4 only while the phone app is linked: its next sync would undo the
     // rest (none when Atmosphère's DNS blocks its server).
-    const bool paired = pairing_state::syncs(s);
+    // Not where PlayGuard cannot unlink (a Switch 2).
+    const bool paired = pairing_state::syncs(s) && settings_facts::on_this_model(settings_rules::Setting::UnlinkPhone);
     unlink->setDetailText("playguard/dashboard/pairing_on"_i18n);
     unlink->detail->setThemeColor("textColor", "cadran/amber");
     ui::set_visible(unlink.getView(), paired);

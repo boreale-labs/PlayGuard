@@ -684,6 +684,7 @@
         "delete_unknown": "Status nicht lesbar",
         "delete_nothing_why": "Es gibt nichts zu löschen: Diese Konsole hat weder PIN noch Beschränkungen noch ein Spielzeitlimit.",
         "delete_linked": "Die Nintendo-App bleibt verknüpft: Bei der nächsten Synchronisierung kann sie wieder Limits setzen. Trenne sie vorher, um das zu verhindern (Schutz › Altersbeschränkungen-App).",
+        "delete_linked_switch2": "Nintendos App bleibt verknüpft: Bei der nächsten Synchronisierung kann sie wieder Limits setzen.",
         "delete_body2": "Letzte Prüfung: Jetzt alles löschen?",
         "delete_confirm": "Löschen",
         "delete_confirm2": "Endgültig löschen",
@@ -967,6 +968,11 @@
             "reinstall": "Ihre Dateien fehlen oder sind unbrauchbar. Liste speichern, hier entfernen (ein Installer hält sie bis dahin für installiert) und dann über ihren Namen neu installieren.",
             "system": "Die Spiele können in Ordnung sein: Ursache ist die Firmware der Konsole, die SD-Karte oder die Spielkarte. Firmware aktualisieren, vom Speicher starten, auf dem sie installiert wurden, oder die Karte prüfen."
         },
+        "group_note_switch2": {
+            "fix": "PlayGuard kann diese auf einer Switch 2 nicht reparieren: A auf einem Spiel zeigt, was nicht stimmt.",
+            "reinstall": "Ihre Dateien fehlen oder sind unbrauchbar. Speichern Sie die Liste, löschen Sie sie in den Systemeinstellungen und installieren Sie sie dann erneut, indem Sie nach ihrem Namen suchen."
+        },
+        "switch2_note": "PlayGuard kann auf einer Switch 2 keine Spiele ändern.",
         "save_list": "Liste dieser Spiele speichern",
         "send_list": "Liste online senden",
         "list_saved": "Liste gespeichert: {}",
@@ -1959,6 +1965,7 @@
         "over_limit": "Das Limit wurde an {} der letzten 7 Tage überschritten",
         "over_limit_detail": "Wenn die Zeit um ist, warnt die Konsole nur: Es wird über das Limit hinaus weitergespielt (Spielzeit › Wenn die Zeit um ist).",
         "clock_detail_dns": "Das DNS von Atmosphère blockiert Nintendos Zeitserver, die Konsole kann sie also nicht selbst stellen: Stellen Sie sie über einen Zeitserver.",
+        "clock_detail_switch2": "Der Spielzeit-Timer richtet sich nach ihr: Aktivieren Sie „Uhr mithilfe des Internets synchronisieren“ in den Systemeinstellungen.",
         "week_more": "{} mehr pro Tag als in der Vorwoche.",
         "week_less": "{} weniger pro Tag als in der Vorwoche.",
         "week_same": "Etwa wie in der Vorwoche.",
@@ -2008,6 +2015,7 @@
             "next_bedtime": "Gute-Nacht-Alarm um {}, in {}",
             "next_bedtime_now": "Schlafenszeit: Spielen wieder erlaubt ab {}",
             "clock_fix_dns": "Vom DNS blockiert: messen und einstellen",
+            "clock_switch2": "Siehe Systemeinstellungen",
             "next_with_extra": "Mit {} mehr ist die Zeit gegen {} um",
             "next_with_extra_bed": "Auch mit {} mehr kommt der Gute-Nacht-Alarm um {} zuerst",
             "head_unlocked": "Limit von {} ausgesetzt",
@@ -2124,7 +2132,8 @@
             "console": "Konsole",
             "network": "Netzwerk · für die Spielzeit",
             "accurate": "genau",
-            "inaccurate": "nicht synchronisiert · unten einstellen"
+            "inaccurate": "nicht synchronisiert · unten einstellen",
+            "inaccurate_switch2": "nicht synchronisiert"
         },
         "about": {
             "tagline": "Jugendschutz für Nintendo Switch · freie Software (GPLv3)"
@@ -2369,6 +2378,9 @@
             "practice": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
             "limits": "Das Ändern der Uhrzeit setzt die heutige Spielzeit zurück: Das ganze Tageslimit steht wieder zur Verfügung."
         },
+        "clock_measure_switch2": {
+            "what": "Fragt beim gewählten Server und zwei weiteren die Zeit ab und zeigt, wie weit die Netzwerkuhr abweicht. Nichts wird geändert."
+        },
         "clock_start": {
             "what": "Beim Öffnen vergleicht PlayGuard die Netzwerkuhr mit einem Zeitserver. Es gibt nur Bescheid: Die Uhr wird nie von selbst gestellt.",
             "practice": "Ab 5 Sekunden Abweichung erscheint ein Eintrag in den Benachrichtigungen, ab einer Minute auch eine Meldung beim Start. Ohne Internet wird nichts gemeldet."
@@ -2395,6 +2407,9 @@
         "clock": {
             "what": "Die Spielzeitbegrenzung nutzt die Netzwerkuhr. Ist sie ungenau (eine Konsole, die nie Nintendos Server erreicht), stellen Sie sie hier mithilfe eines öffentlichen Zeitservers.",
             "limits": "Das Ändern der Uhrzeit setzt die heutige Spielzeit zurück: Das ganze Tageslimit steht wieder zur Verfügung."
+        },
+        "clock_switch2": {
+            "what": "Der Spielzeit-Timer richtet sich nach der Netzwerkuhr. PlayGuard zeigt, wie genau sie ist; auf einer Switch 2 kann es sie nicht stellen."
         },
         "published": {
             "what": "Die Altersbeschränkungen werden immer veröffentlicht. Was ausgeschaltet ist, wird vom Broker gelöscht und aus Home Assistant entfernt."
@@ -2430,6 +2445,9 @@
         },
         "phone_app": {
             "what": "Die Nintendo-App Altersbeschränkungen ist mit dieser Konsole verknüpft. Bei der nächsten Synchronisierung kann sie die Einstellungen aus PlayGuard überschreiben. Hier heben Sie die Verknüpfung auf, auch offline."
+        },
+        "phone_app_switch2": {
+            "what": "Nintendos App für Altersbeschränkungen ist mit dieser Konsole verknüpft. Bei der nächsten Synchronisierung kann sie die in PlayGuard vorgenommenen Einstellungen überschreiben."
         },
         "week_tries": {
             "what": "Wie oft jede geschützte Homebrew-App in den letzten sieben Tagen geöffnet, abgelehnt oder geschlossen gehalten wurde und wann die Geheimzahl abgelehnt wurde."

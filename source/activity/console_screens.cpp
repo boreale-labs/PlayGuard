@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "activity/console_screens.hpp"
 
 #include <functional>
@@ -154,8 +155,8 @@ Lines info()
         return warn;
     };
     // emuMMC and game patches are Atmosphère's.
-    storage.applies = []() { return !app::switch2(); };
-    patched.applies = []() { return !app::switch2(); };
+    storage.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::ConsoleStorage); };
+    patched.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::GamePatches); };
     return { compat, storage, serial, patched };
 }
 }   // namespace

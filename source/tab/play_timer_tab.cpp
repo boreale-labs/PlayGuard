@@ -90,8 +90,7 @@ Lines PlayTimerTab::lines()
     const auto agent_first = [this](bool set) {
         if (settings_rules::agent_state(set, this->facts) != Agent::Install) return false;
         klog::info("tab", "play timer: the agent is not installed, components opened");
-        components_setup::install();
-        component_flow::open();
+        components_setup::open_agent();
         return true;
     };
     // The days, and what fills them at once: the same limit every day, weekdays and weekend, the profiles.
@@ -161,7 +160,7 @@ Lines PlayTimerTab::lines()
         const Clock now = read_clock();
         return !now.known ? "cadran/common/unavailable"_i18n : now.ok ? "playguard/dashboard/clock_ok"_i18n : "playguard/dashboard/clock_bad"_i18n;
     }, []() { ClockTab::open_screen(); });
-    clock.help       = "playguard/help/clock";
+    clock.help       = settings_facts::on_this_model(settings_rules::Setting::ClockWrite) ? "playguard/help/clock" : "playguard/help/clock_switch2";
     Line advanced    = settings_lines::opens("pt_advanced", "settings", "playguard/play_timer/section_advanced"_i18n, {}, opens_screen(PlayTimerScreen::Kind::ADVANCED));
     advanced.applies = fw_ok;
     return { days, budget, common, bed, time_up, breaks, extra, clock, advanced };

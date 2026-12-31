@@ -417,6 +417,7 @@ DYNAMIC_KEYS = {
     # The code's lists (the days, months, languages, themes, text sizes and
     # sidebars are Aurore's Cadran's, in its own cadran.json).
     "games/group_note/": returned_by("source/action/game_check_text.cpp", "category_key"),
+    "games/group_note_switch2/": ["fix", "reinstall"],
     "games/groups/": returned_by("source/action/game_check_text.cpp", "category_key"),
     "games/issues/": issue_suffixes(),
     "help/": help_suffixes(),

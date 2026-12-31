@@ -55,6 +55,8 @@ struct Facts
     // The Custom or a preset level: set, or read as none. Neither: not read.
     bool level_set = false;
     bool no_level  = false;
+    // The model: what is only one console's is not shown on the other.
+    bool switch2 = false;
 };
 
 // What deleting the console's parental controls would find: a PIN, a level or
@@ -91,7 +93,20 @@ enum class Setting
     PublishSerial,
     DiscoveryPrefix,   // where Home Assistant looks for what introduces itself
     // Clock
-    SetClock,
+    SetClock,          // from a measurement
+    // What is only one model's. On a Switch 2, what stays refused there
+    // (action/switch2_writes) is not shown either; the refusal stays behind it.
+    ClockWrite,        // any way of writing the network clock
+    UnlinkPhone,       // unlinking the phone app
+    ChangeGames,       // removing a game, an update or an add-on; accepting a version
+    Homebrews,         // Atmosphère's forwarders and homebrew menu lock
+    Components,        // the sysmodules' screen
+    KaihenPlugin,      // the agent as a kaiHEN plugin (Switch 2 only)
+    SystemNotices,     // the Atmosphère, hekate and firmware releases
+    ConsoleStorage,    // sysMMC / emuMMC
+    GamePatches,       // sigpatches and sys-patch
+    NintendoDns,       // Atmosphère's redirection of Nintendo's servers
+    COUNT,
 };
 
 // Whether the setting has any effect, or is worth showing to be undone.
