@@ -211,6 +211,9 @@ online for it before the integration is installed.
   (the broker already checked who sent it).
 - **Refuse them**: Home Assistant only watches.
 
+With a broker on the Internet without TLS, *Carry them out at once* works as
+*Ask on the console* (above, *Security*).
+
 **Orders may change the play timer** (not shown while orders are refused) is on by default. Without it (turned off), the link
 can watch, lock the console again and change the restrictions, but not the
 limits, bedtime or extra time. With it, an order goes exactly like a change
@@ -348,6 +351,14 @@ Entity ids depend on the console's name; check them on the device's page.
   certificate authority, put its PEM file on the SD card and set
   `ca_file=/config/playguard/sync/ca.pem` in `link.conf`. TLS has not been
   tried on a console yet.
+- **Without TLS**, the broker's password goes unencrypted at each connection,
+  and whoever reads it can send orders. PlayGuard asks before saving such a
+  broker (*Refuse* or *Always*) and reminds it with *Not encrypted*; a setting
+  already in place keeps working. When the broker is **on the Internet**, every
+  order is confirmed on the console, even with *Carry them out at once*, and
+  linked consoles no longer synchronise. The console's agent must be up to date
+  to hold orders back this way
+  ([details](features.md#without-encryption)).
 
 - **sysMMC and emuMMC**: both use the same settings (set up once), but
   each has its own parental controls, so each is a device of its own in Home

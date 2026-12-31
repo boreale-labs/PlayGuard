@@ -89,6 +89,7 @@ bool host_order(void* ctx, uint32_t id, const SyncIntent* intent, const char* en
     o.entity = entity;
     o.payload = payload;
     o.retained = retained;
+    o.confirm = sync_engine_guarded(sh->engine);
     {
         std::lock_guard<std::mutex> lk(sh->m);
         sh->orders.push_back(o);
@@ -199,6 +200,7 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
 
     // About 40 KiB: on the heap, not on this thread's stack.
     std::unique_ptr<Link> link(new Link());
+    sh->engine = &link->engine;
     sync_engine_init(&link->engine, &conf, io_for(*link, conf), &host, bl_now_ms, "app", version.c_str());
 
     for (;;) {
@@ -247,6 +249,7 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
 
         std::unique_lock<std::mutex> lk(sh->m);
         sh->status = *sync_engine_status(e);
+        sh->guarded = sync_engine_guarded(e);
         sh->pending = sync_engine_pending(e);
         if (sleep > 0 && !sh->stop && !sh->wake)
             sh->cv.wait_for(lk, std::chrono::milliseconds(sleep > 1000 ? 1000 : sleep),
@@ -257,6 +260,7 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
     std::lock_guard<std::mutex> lk(sh->m);
     sh->status = *sync_engine_status(&link->engine);
     sh->status.state = SyncLink_Off;
+    sh->guarded = false;
     sh->finished = true;
     sh->cv.notify_all();
 }

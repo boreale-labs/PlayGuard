@@ -148,7 +148,9 @@ void ConnectionsTab::show_link()
     const sync_flow::Status st = sync_flow::status();
     const bool online = st.running && st.link.state == SyncLink_Online;
     const bool going  = st.running && st.link.state == SyncLink_Connecting;
-    this->say("bh_remote", sync_flow::state_text(), online ? GOOD : st.enabled && !going ? TODO : CALM);
+    std::string said = sync_flow::state_text();
+    if (st.unencrypted) said += " · " + kit_text::str("clear/pill");
+    this->say("bh_remote", said, st.unencrypted || (st.enabled && !going && !online) ? TODO : online ? GOOD : CALM);
 }
 
 // The component with something to do, in amber (their names when there are

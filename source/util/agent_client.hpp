@@ -28,6 +28,9 @@ Result set_foreground(bool on);
 Result push(AgentCmd cmd, const std::string& doc);                 // PushState, PushActivity, PushNames, PushWeek, PushGames
 Result push_final(const std::string& date, const std::string& doc); // activity/<date> ("" clears it)
 Result pop_order(AgentOrder* out);
+// Whether this agent hands over orders to have confirmed here (AgentCmd_ConfirmsOrders,
+// said after each Hello). An agent from before protects nothing sent without TLS.
+bool confirms_orders();
 Result order_result(const AgentResult& r);
 Result sync_now();
 Result reload();

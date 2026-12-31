@@ -268,9 +268,13 @@ is needed, and the agent already on the card offers no start; newer than the
 copy PlayGuard carries, it offers no update either. Run by hand with
 PLAYGUARD_SIM_KAIHEN=restart, the same screens ask for a restart.
 
+The "cleartext" scenario is a link held by the agent to a broker on the Internet
+without TLS, orders set to be carried out at once: the lines say it is not
+encrypted, linked consoles why they stopped, and an order is asked all the same.
+
 The "switch2agent" scenario is that console under kaiHEN 1.0.0 with no plugin
-yet: the agent's screen installs the carried one, starts it, stops it and
-removes it.
+yet: the agent's screen installs the carried one (which kaiHEN starts, with no
+flags/manual.flag), starts it, stops it and removes it.
 
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
@@ -279,7 +283,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -367,6 +371,7 @@ MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
 AGENT = SCENARIO == "agent"
 LINKED = SCENARIO == "linked"
+CLEARTEXT = SCENARIO == "cleartext"
 LINKED_APPS = SCENARIO == "linked_apps"
 AGENT_UPDATE = SCENARIO in ("agent-update", "agent-rollback")
 AGENT_ROLLBACK = SCENARIO == "agent-rollback"
@@ -857,6 +862,20 @@ if LINKED:
               os.path.join(nand_dir, "sync", "group_view.json"), os.path.join(nand_dir, "sync", "common.json")):
         if os.path.exists(f):
             os.remove(f)
+if CLEARTEXT:
+    # The agent holds a link to a broker on the Internet without TLS (203.0.113.10, a
+    # documentation address), with orders set to be carried out at once.
+    put_agent()
+    env.setdefault("PLAYGUARD_SIM_AGENT", "running")
+    env.setdefault("PLAYGUARD_SIM_MODULES", "agent:running")
+    env.setdefault("PLAYGUARD_SIM_GROUP", "3e9a0f52|Living room Switch|oled|seen")
+    order_file = os.path.join(run_dir, "agent_order.txt")
+    if os.path.exists(order_file):
+        os.remove(order_file)
+    env["PLAYGUARD_SIM_AGENT_ORDER_FILE"] = order_file
+    os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
+    write_link_conf(f"enabled=1\nhost=203.0.113.10\nport=1883\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n")
+    open(sync_conf, "w").write("policy=auto\npoll_s=10\n")
 if AGENT_UPDATE:
     import hashlib
     # An old agent runs (another protocol); PlayGuard carries a new one, or one
@@ -2985,6 +3004,58 @@ if AGENT:
         if not logged("sim agent: session closed"):
             fail("the session on the agent was not closed at exit")
     finish(checked)
+if CLEARTEXT:
+    wait_log("the agent's session", "sim agent: Hello -> accepted")
+    key("Down", steps("dashboard", "connections"))
+    key("Right")               # Home Assistant, the first line of Connections
+    time.sleep(3)              # the broker's address judged
+    shot("01_connections")     # "Not encrypted" on its line
+    key("Return")
+    time.sleep(2)
+    shot("02_home_assistant")  # why, above the lines
+    wait_log("the broker judged", "the broker without TLS is public")
+    open(order_file, "w").write("limit_uniform=90")
+    time.sleep(3)
+    shot("03_order_asked")     # asked although the orders are set to "at once"
+    key("Escape")
+    time.sleep(1)
+    key("Return")              # the broker's screen, the kit's
+    time.sleep(2)
+    shot("04_broker")
+    go_to("Without encryption")
+    key("Return")              # the warning: Refuse, selected, or Always
+    time.sleep(1.5)
+    shot("04b_broker_warning")
+    key("Return")              # refused
+    time.sleep(1)
+    key("Escape")
+    time.sleep(1)
+    key("Escape")
+    time.sleep(1)
+    go_to("Linked consoles")
+    key("Return")
+    time.sleep(2)
+    shot("05_linked")          # why they no longer synchronise
+    key("Escape")
+    time.sleep(1)
+    go_to("Lantern servers")
+    key("Return")
+    time.sleep(1)
+    key("Down")                # "Type its address", under "Find on this network"
+    key("Return")
+    time.sleep(1)
+    for _ in range(8):         # "https://", already there
+        key("BackSpace")
+    pause(KEY_BEFORE)          # typed: ":" and "/" need their Shift
+    subprocess.run(["xdotool", "type", "--delay", "60", "http://192.168.1.20:8080"], env=env)
+    time.sleep(1)
+    key("Return")
+    time.sleep(2)
+    shot("06_server_warning")  # Refuse, This time, Always for this server
+    wait_log("the server's warning", "asking before a server is reached without encryption")
+    key("Return")              # refused
+    time.sleep(1)
+    finish()
 if LINKED:
     wait_log("the agent's session", "sim agent: Hello -> accepted")
     key("Down", steps("dashboard", "connections"))
@@ -4284,8 +4355,8 @@ if SWITCH2HEN:
     shot("04_why")
     key("Return")
     time.sleep(1)
-    # State, kaiHEN, the cards, Remove: no "Update" over the newer plugin, no "Start".
-    for line in ("kaiHEN", "Cards on the screen", "Remove"):
+    # State, kaiHEN, its start with kaiHEN, the cards, Remove: no "Update" over the newer plugin, no "Start".
+    for line in ("kaiHEN", "Start with kaiHEN", "Cards on the screen", "Remove"):
         key("Down")
         if focused() != line:
             fail(f"expected the line {line!r}, the focus on {focused()!r}")
@@ -4307,7 +4378,7 @@ if SWITCH2AGENT:
     go_to("Install")
     key("Return")
     wait_until("plugin on the card", lambda: os.path.exists(os.path.join(plugin, "boreale-link.nso"))
-               and os.path.exists(os.path.join(plugin, "flags", "manual.flag")))
+               and not os.path.exists(os.path.join(plugin, "flags", "manual.flag")))
     time.sleep(1)
     shot("01_installed")
     go_to("Start")

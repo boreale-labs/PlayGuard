@@ -67,6 +67,9 @@ struct Status
     SyncStatus  link{};             // the worker's (or the agent's) last view
     size_t      pending  = 0;       // orders received, not answered yet
     bool        agent    = false;   // the agent sysmodule holds the link, PlayGuard pushes to it
+    bool       unencrypted = false;   // on, to a broker without TLS
+    bool       guarded  = false;      // and that broker is outside the local network
+    bool       agent_old = false;     // unencrypted, held by an agent that asks before no order
     bool        agent_refused = false;   // it runs, but speaks another protocol (an update is due)
     bool        agent_read_only = false; // it refuses changes (sync/nro_state.txt)
     std::string agent_version;

@@ -19,6 +19,7 @@
 #include "util/group_store.hpp"
 #include "util/modules.hpp"
 #include "util/paths.hpp"
+#include "util/sync_files.hpp"
 
 #include "sim/sim_group.hpp"
 
@@ -36,14 +37,17 @@ bool         s_order_sent = false;
 SyncIntent   s_group_order{};
 uint32_t     s_group_order_id = 0;
 uint32_t     s_file_order_id = 1;
+bool         s_confirms_orders = false;
 
-// What the installed exefs.nsp says: "old", "broken" or "" (a good one).
+// What the installed exefs.nsp says: "old", "broken", "unconfirmed" (an agent from
+// before AgentCmd_ConfirmsOrders) or "" (a good one).
 std::string kind()
 {
     std::string nsp;
     paths::read_file(modules::dir(paths::sd_root(), modules::get(modules::Id::Agent)) + "/exefs.nsp", nsp);
     if (nsp.contains("old agent")) return "old";
     if (nsp.contains("broken agent")) return "broken";
+    if (nsp.contains("unconfirmed agent")) return "unconfirmed";
     return "";
 }
 
@@ -98,6 +102,7 @@ Result call(uint32_t cmd, AgentCall& c)
 }
 
 void confirms_group();
+void confirms_orders_here();
 
 // Hands PlayGuard the order "entity=payload".
 void forward(const char* spec, uint32_t id)
@@ -116,6 +121,9 @@ void forward(const char* spec, uint32_t id)
         s_group_order = o.intent;
         s_group_order_id = id;
     }
+    // As the agent: an order from a public broker without TLS is confirmed on the console.
+    const SyncConf link = sync_files::load();
+    o.confirm = s_confirms_orders && !link.tls && link.host[0] && bl_net_host_local(link.host) == 0;
     agent_forward(&agent(), &o);
 }
 
@@ -148,6 +156,21 @@ void confirms_group()
     c.in = &on;
     c.in_len = 1;
     call(AgentCmd_ConfirmsGroup, c);
+}
+
+void confirms_orders_here()
+{
+    s_confirms_orders = false;
+    if (kind() == "unconfirmed") {
+        aurore::Logger::info("sim agent: an earlier agent, it does not ask before an order from a public broker");
+        return;
+    }
+    const uint8_t on = 1;
+    AgentCall c;
+    std::memset(&c, 0, sizeof(c));
+    c.in = &on;
+    c.in_len = 1;
+    s_confirms_orders = call(AgentCmd_ConfirmsOrders, c) == 0;
 }
 
 // A confirmed order for the group: what the agent then does with group.json.
@@ -199,6 +222,7 @@ bool open(AgentHelloReply* reply, Result* rc_out)
     s_open = rc == 0 && reply->accepted;
     aurore::Logger::info("sim agent: Hello -> {}", s_open ? "accepted" : "refused");
     if (s_open) confirms_group();
+    if (s_open) confirms_orders_here();
     if (s_open) hand_order();
     if (s_open) sim_group::turn();   // the agent reads group.json at its start
     return rc == 0;
@@ -208,8 +232,14 @@ void close()
 {
     if (!s_open) return;
     s_open = false;
+    s_confirms_orders = false;
     if (s_agent) agent_session_closed(s_agent);
     aurore::Logger::info("sim agent: session closed");
+}
+
+bool confirms_orders()
+{
+    return s_confirms_orders;
 }
 
 bool connected()

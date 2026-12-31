@@ -22,6 +22,7 @@ namespace
 {
 Service s_srv;
 std::atomic<bool> s_open = false;   // the diagnostic report asks from its own thread
+std::atomic<bool> s_confirms_orders = false;
 
 // Atmosphère's sm answers whether a service is registered (command 65100,
 // as libstratosphere's smAtmosphereHasService): asking sm for one that is
@@ -64,6 +65,23 @@ static void confirms_group()
     else aurore::Logger::warning("agent: not told that group orders can be confirmed here: {:#x}", (unsigned)rc);
 }
 
+// The same for any order the agent marks (AgentOrder.confirm: the broker is public and
+// without TLS).
+static void confirms_orders_here()
+{
+    const u8 on = 1;
+    const Result rc = checked(serviceDispatchIn(&s_srv, AgentCmd_ConfirmsOrders, on));
+    s_confirms_orders = R_SUCCEEDED(rc);
+    if (R_SUCCEEDED(rc)) aurore::Logger::debug("agent: told that orders can be confirmed here");
+    else if (rc == AGENT_RC_UNKNOWN_CMD) aurore::Logger::info("agent: an earlier agent, it does not ask before an order from a public broker");
+    else aurore::Logger::warning("agent: not told that orders can be confirmed here: {:#x}", (unsigned)rc);
+}
+
+bool confirms_orders()
+{
+    return s_confirms_orders;
+}
+
 bool open(AgentHelloReply* reply, Result* rc_out)
 {
     std::memset(reply, 0, sizeof(*reply));
@@ -97,6 +115,7 @@ bool open(AgentHelloReply* reply, Result* rc_out)
         aurore::Logger::debug("agent: whole version sent ({} characters): {:#x}", whole.size(), (unsigned)vrc);
     }
     confirms_group();
+    confirms_orders_here();
     return true;
 }
 
@@ -105,6 +124,7 @@ void close()
     if (!s_open) return;
     serviceClose(&s_srv);
     s_open = false;
+    s_confirms_orders = false;
 }
 
 bool connected()
