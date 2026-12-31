@@ -14,6 +14,8 @@
 #include "app.hpp"
 #include "ui/play_ui.hpp"
 #include "util/group_store.hpp"
+#include "kit_text.hpp"
+#include "action/sync_flow.hpp"
 #include "util/klog.hpp"
 
 using namespace aurore::literals;
@@ -581,6 +583,13 @@ void LinkedConsolesActivity::refresh()
     // Settings changed on another console wait for PlayGuard to be left.
     if (const Console* from = s.newer ? nullptr : linked_logic::newer_settings(s.time_rev, s.consoles))
         text += "\n" + aurore::getStr("playguard/linked/settings_waiting", linked_flow::name_of(*from));
+    // A link without TLS: why the consoles stopped, or that the agent protects nothing.
+    const sync_flow::Status remote = sync_flow::status();
+    for (const auto& [applies, key] : { std::pair { remote.guarded, "clear/sync_stopped" }, std::pair { remote.agent_old, "clear/agent_old" } }) {
+        if (!applies) continue;
+        text += "\n" + kit_text::str(key);
+        color = "cadran/amber";
+    }
     ui::set_text(status, text);
     status->setThemeColor("textColor", color);
 

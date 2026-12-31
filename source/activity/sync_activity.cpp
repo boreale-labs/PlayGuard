@@ -17,6 +17,7 @@
 #include "activity/log_activity.hpp"
 #include "bl_net.h"
 #include "core/platform.h"
+#include "kit_text.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -66,6 +67,16 @@ std::string problem_text(const SyncConf& c)
     return p;
 }
 
+// What a link without TLS means here, in sentences; "" with TLS.
+std::string clear_words(const sync_flow::Status& st)
+{
+    if (!st.unencrypted) return "";
+    std::string said = kit_text::str("clear/broker_sentence");
+    if (st.guarded) said += " " + kit_text::str("clear/sync_stopped");
+    if (st.agent_old) said += " " + kit_text::str("clear/agent_old");
+    return said;
+}
+
 // How the link stands, in a line, and its colour's theme key.
 std::string status_text(const SyncConf& conf, const char*& color)
 {
@@ -104,6 +115,10 @@ std::string status_text(const SyncConf& conf, const char*& color)
             default: text = "playguard/sync/state_off"_i18n; break;
         }
         if (st.agent) text = aurore::getStr("playguard/sync/state_agent", text);
+    }
+    if (st.unencrypted) {
+        text += " · " + kit_text::str("clear/pill");
+        color = "cadran/amber";
     }
     return text;
 }
@@ -390,6 +405,7 @@ void SyncActivity::refresh()
         ui::set_visible(text.getView(), off || newer);
         text->setText(newer ? "playguard/sync/state_newer"_i18n : "playguard/sync/off_text"_i18n);
         text->setThemeColor("textColor", newer ? "cadran/amber" : "cadran/text2");
+        this->clear_said.clear();
         this->status_line.clear();
         this->refresh_status();
     }
@@ -407,6 +423,16 @@ void SyncActivity::refresh_status()
         cell->setDetailText(newer.empty() ? std::string() : aurore::getStr("playguard/tools/available", ha_update_flow::installed(), newer));
         cell->detail->setThemeColor("textColor", "cadran/amber");
     }
+    // Above the lines while the link is on without TLS: the reminder, never blocking.
+    if (applies(Setting::Link, this->conf) && !sync_files::written_by_newer()) {
+        const std::string said = clear_words(sync_flow::status());
+        if (said != this->clear_said) {
+            this->clear_said = said;
+            text->setText(said);
+            text->setThemeColor("textColor", "cadran/amber");
+            ui::set_visible(text.getView(), !said.empty());
+        }
+    }
     if (now == this->status_line) return;
     klog::debug("sync", "Home Assistant: {}", now);
     this->status_line = now;
@@ -421,6 +447,8 @@ void SyncActivity::show_status()
     const char* color = nullptr;
     std::string all   = status_text(this->conf, color);
     const sync_flow::Status st = sync_flow::status();
+    const std::string clear = clear_words(st);
+    if (!clear.empty()) all += "\n\n" + clear;
     const SyncStatus& l = st.link;
     if (st.agent) {
         all += "\n\n" + aurore::getStr("playguard/sync/status_agent", st.agent_version);

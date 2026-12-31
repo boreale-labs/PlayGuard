@@ -28,6 +28,7 @@ struct Order
     std::string entity, payload;
     bool        retained = false;
     bool        from_agent = false;   // handed over by the agent sysmodule
+    bool        confirm = false;      // the broker is public and without TLS: "auto" is "ask"
 };
 
 // What the order asks, as a sentence ("Set Monday's limit to 2 h").

@@ -117,6 +117,10 @@ std::vector<profiles::Profile> s_profiles_sent;   // whole: the agent keeps thei
 bool s_profiles_known = false;
 int s_read_only_sent = -1;   // the discovery offers no control in read-only mode
 uint32_t s_generation = 0;   // changes with the session: an answer never reaches another one
+std::string s_judged_host;    // public_broker(): the name last resolved, and what came of it
+bool s_judged_public = false, s_judging = false;
+Clock::time_point s_judged_at{};
+constexpr auto JUDGE_EVERY = std::chrono::seconds(60);
 
 // The link runs from here: PlayGuard's own session, or the agent's.
 bool running()
@@ -140,6 +144,47 @@ bool refresh_link()
     if ((A().active || A().refused) && sync_files::follow_agent_id(s_link, A().hello.console_id))
         klog::debug("link", "the agent goes by another console id: PlayGuard uses the agent's");
     return std::strcmp(was.console_id, s_link.console_id) != 0;
+}
+
+bool unencrypted()
+{
+    return s_conf.enabled && !s_conf.tls && s_conf.host[0];
+}
+
+// Whether the broker without TLS is outside the local network. PlayGuard's own
+// session knows from the address it connected to; with the agent, the name is
+// resolved here, off the UI thread, and again now and then.
+bool public_broker()
+{
+    if (!unencrypted()) return false;
+    if (!A().active) {
+        if (!s_shared) return false;
+        std::lock_guard<std::mutex> lk(s_shared->m);
+        return s_shared->guarded;
+    }
+    if (s_judged_host != s_conf.host) {
+        s_judged_host = s_conf.host;
+        s_judged_public = false;
+        s_judged_at = {};
+    }
+    if (!s_judging && Clock::now() - s_judged_at >= JUDGE_EVERY) {
+        s_judging = true;
+        s_judged_at = Clock::now();
+        ui::in_background("Broker address", [host = s_judged_host]() {
+            const int local = bl_net_host_local(host.c_str());
+            if (ui::quitting()) return;
+            aurore::sync([host, local]() {
+                s_judging = false;
+                if (host != s_judged_host) return void(s_judged_at = {});
+                if (local < 0) return klog::debug("link", "the broker's address could not be judged");
+                if (s_judged_public != (local == 0))
+                    klog::info("link", "the broker without TLS is {}", local ? "on the local network" : "public: orders are confirmed here");
+                s_judged_public = local == 0;
+                s_dirty = true;   // the state says the policy
+            });
+        });
+    }
+    return s_judged_public;
 }
 
 // The link is up: the agent's, or PlayGuard's own session.
@@ -286,6 +331,7 @@ void build_state()
     s.local_min = dated ? today.hour * 60 + today.minute : 0;
     s.clock_accurate_ok = accurate_ok;
     s.clock_accurate = accurate;
+    s_link.guarded = public_broker();   // "auto" is said "ask" then (sync_conf_policy)
     s.conf = &s_link;
     s.sys = &si;
     char nickname[0x80];
@@ -480,17 +526,26 @@ void finish_order(const sync_orders::Order& o, const SyncOutcome& out, uint32_t 
 
 // The lock screen (Protection › Protect PlayGuard with the PIN › To open PlayGuard) is up and
 // the policy asks on the console: nobody may answer before the PIN.
-bool locked_out()
+bool locked_out(SyncPolicy policy)
 {
-    if (s_conf.policy != SyncPolicy_Ask) return false;
+    if (policy != SyncPolicy_Ask) return false;
     return ui::app_hooks::get().lock_screen_up && ui::app_hooks::get().lock_screen_up();
 }
 
 // One order at a time, only in the foreground (an order may open a dialog
 // and reads the console), never behind the lock screen.
+// What `o` is carried out under: the settings', "auto" turned into "ask" for one
+// received from a public broker without TLS.
+SyncPolicy policy_for(const sync_orders::Order& o)
+{
+    SyncConf conf = s_conf;
+    conf.guarded = o.confirm;
+    return sync_conf_policy(&conf);
+}
+
 void next_order()
 {
-    if (s_order_running || s_queue.empty() || !app::in_focus() || locked_out()) return;
+    if (s_order_running || s_queue.empty() || !app::in_focus() || locked_out(policy_for(s_queue.front()))) return;
     const sync_orders::Order o = s_queue.front();
     s_queue.pop_front();
     s_order_running = true;
@@ -499,7 +554,7 @@ void next_order()
         finish_order(o, export_report(), generation);
         return;
     }
-    sync_orders::run(o, s_conf.policy, s_conf.remote_timer_writes,
+    sync_orders::run(o, policy_for(o), s_conf.remote_timer_writes,
                      [o, generation](const SyncOutcome& out) { finish_order(o, out, generation); });
 }
 
@@ -579,6 +634,7 @@ void agent_tick()
             o.payload.assign(a.payload, strnlen(a.payload, sizeof(a.payload)));
             o.retained = a.retained;
             o.from_agent = true;
+            o.confirm = a.confirm;
             aurore::Logger::info("sync: order {} from the agent: {}={}", o.id, o.entity, o.payload);
             aurore::Logger::debug("sync: order {} retained {}, kind {}", o.id, o.retained ? "yes" : "no", (int)o.intent.kind);
             s_queue.push_back(o);
@@ -919,6 +975,9 @@ Status status()
     st.ready = wanted();
     st.running = running();
     st.agent = A().active;
+    st.unencrypted = unencrypted();
+    st.guarded = public_broker();
+    st.agent_old = st.unencrypted && A().active && !agent_client::confirms_orders();
     st.agent_refused = A().refused;
     if (A().active || A().refused) st.agent_version = A().hello.version;
     if (A().active) {
@@ -973,11 +1032,11 @@ std::string report_section()
     std::string out = "\n=== Remote link ===\n";
     if (!sync_files::exists()) return out + "not set up\n";
     out += std::format("settings    : enabled={} ready={} tls={} mqtt={} user={} anonymous={} policy={} timer_writes={} "
-                       "discovery={} report={} activity={} poll={}s\n",
+                       "discovery={} report={} activity={} poll={}s public={}\n",
                        c.enabled ? 1 : 0, st.ready ? 1 : 0, c.tls ? 1 : 0, sync_mqtt_version_name(c.mqtt_version),
                        c.username[0] ? "set" : "none",
                        c.allow_anonymous ? 1 : 0, sync_policy_name(c.policy), c.remote_timer_writes ? 1 : 0,
-                       c.ha_discovery ? 1 : 0, c.publish_report ? 1 : 0, c.publish_activity ? 1 : 0, c.poll_s);
+                       c.ha_discovery ? 1 : 0, c.publish_report ? 1 : 0, c.publish_activity ? 1 : 0, c.poll_s, st.guarded ? 1 : 0);
     if (!ha_update_flow::installed().empty())
         out += std::format("integration : {} (Home Assistant {}){}\n", ha_update_flow::installed(),
                            ha_update_flow::homeassistant().empty() ? "?" : ha_update_flow::homeassistant(),

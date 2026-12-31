@@ -55,12 +55,15 @@ struct Shared
     std::string integration;   // the Home Assistant integration's document ("" cleared)
     bool state_wanted = false;
     SyncStatus status{};
+    bool guarded = false;   // the broker is public and without TLS (sync_engine_guarded)
     size_t pending = 0;
     std::deque<std::string> log;
 
     // The UI thread's pump, queued through aurore::sync when the worker has
     // something for it (an order, a saved conf, the integration).
     void (*pump)() = nullptr;
+
+    const SyncEngine* engine = nullptr;   // the worker's own, read on its thread only
 };
 
 // Wakes the worker (the caller holds sh.m).

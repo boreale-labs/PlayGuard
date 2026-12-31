@@ -177,6 +177,7 @@ class Shelf final : public lantern::Transport
     explicit Shelf(lantern::ServerTrust& trust) : trust_(trust) {}
 
     [[nodiscard]] bool streams_bodies() const noexcept override { return true; }
+    [[nodiscard]] bool checks_addresses() const noexcept override { return true; }   // a server in http:// gets its client
 
     lantern::Result<void> send(const lantern::Request& r, lantern::ResponseHandler& h) override
     {

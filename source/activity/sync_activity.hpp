@@ -47,6 +47,7 @@ class SyncActivity : public aurore::Activity
     std::unique_ptr<settings_rows::Rows> rows;
     aurore::RepeatingTimer               status_timer;
     std::string                          status_line;
+    std::string                          clear_said;
 
     settings_lines::Lines link_lines();
     settings_lines::Lines published_lines();
