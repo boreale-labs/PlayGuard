@@ -18,6 +18,8 @@ std::string summary();
 // Whether kaiHEN has to be updated, or the console restarted, before it starts.
 bool kaihen_todo();
 // Its screen.
+// Whether the plugin is on the card.
+bool installed();
 void open();
 // Writes the words of its cards on the screen, in the console's language.
 void write_card_words();

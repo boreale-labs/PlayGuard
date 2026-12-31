@@ -9,6 +9,7 @@
 #include "action/backup_flow.hpp"
 #include "action/history_flow.hpp"
 #include "action/pairing_state.hpp"
+#include "action/settings_facts.hpp"
 #include "action/session_pause.hpp"
 #include "ui/play_ui.hpp"
 #include "util/pctl_ops_c.hpp"
@@ -72,7 +73,9 @@ void delete_all(const std::string& source, std::function<void()> after)
     std::string question = "playguard/security/delete_body"_i18n;
     PctlStatus status;
     pctl_status_fetch(&status);
-    if (pairing_state::syncs(status)) question += "\n\n" + "playguard/security/delete_linked"_i18n;
+    if (pairing_state::syncs(status))
+        question += "\n\n" + (settings_facts::on_this_model(settings_rules::Setting::UnlinkPhone) ? "playguard/security/delete_linked"_i18n
+                                                                                     : "playguard/security/delete_linked_switch2"_i18n);
     ui::confirm_danger(question, "playguard/security/delete_confirm"_i18n, [source, after]() {
         // Second, separate confirmation with a different button: this cannot be undone.
         aurore::sync([source, after]() {

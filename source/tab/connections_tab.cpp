@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "tab/connections_tab.hpp"
 
 #include <aurore/cadran/ui/cadran_frame.hpp>
@@ -72,10 +73,10 @@ Lines ConnectionsTab::menu()
     // The kit's screen, shared with the other apps; the PIN and the history are
     // PlayGuard's (action/components_setup). None on a Switch 2: no Atmosphère.
     Line components = settings_lines::opens("bh_components", "bolt", "kit/component/title"_i18n, {}, []() { component_flow::open(); });
-    components.applies = []() { return !app::switch2(); };
+    components.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::Components); };
     // Its agent is a kaiHEN plugin instead (action/switch2_agent).
     Line plugin = settings_lines::opens("bh_agent2", "bolt", modules::get(modules::Id::Agent).title, {}, []() { switch2_agent::open(); });
-    plugin.applies = []() { return app::switch2(); };
+    plugin.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::KaihenPlugin); };
     // The consoles of the same broker this one shares its play time with.
     Line linked = settings_lines::opens("bh_linked", "users", "playguard/linked/title"_i18n, []() { return linked_flow::summary(linked_flow::recent()); }, []() {
         klog::debug("tab", "connections: linked consoles opened");

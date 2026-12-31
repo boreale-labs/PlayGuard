@@ -15,4 +15,8 @@ namespace components_setup
 // the Connections tab is built (the language changed). Before any component_flow call.
 void install();
 
+// Where the agent is installed: the Components screen, or on a Switch 2 the
+// kaiHEN plugin's screen.
+void open_agent();
+
 }   // namespace components_setup

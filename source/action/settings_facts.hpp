@@ -19,4 +19,7 @@ void link(settings_rules::Facts& f, const SyncConf& conf);
 // The Boréale agent, from the SD card.
 void agent(settings_rules::Facts& f);
 
+// Whether this console's model has `s` (what depends on the model alone).
+bool on_this_model(settings_rules::Setting s);
+
 }   // namespace settings_facts

@@ -141,9 +141,7 @@ Lines LinkedConsolesActivity::needs_lines()
     // What the group cannot do without: each line opens the way to it.
     Line agent = settings_lines::opens("lk_agent", "bolt", "playguard/linked/needs_agent"_i18n, {}, []() {
         klog::debug("linked", "tap: install the agent");
-        if (app::switch2()) return switch2_agent::open();
-        components_setup::install();
-        component_flow::open();
+        components_setup::open_agent();
     });
     agent.applies = [this]() { return !this->st.agent; };
     agent.todo = []() { return true; };

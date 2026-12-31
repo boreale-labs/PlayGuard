@@ -684,6 +684,7 @@
         "delete_unknown": "Estado ilegível",
         "delete_nothing_why": "Não há nada para eliminar: esta consola não tem PIN, restrições nem limite de tempo de jogo.",
         "delete_linked": "A aplicação da Nintendo continua associada: na próxima sincronização pode voltar a impor limites. Para o evitar, desassocie-a primeiro (Proteção › App Controlo Parental).",
+        "delete_linked_switch2": "A aplicação da Nintendo continua associada: na próxima sincronização, pode voltar a definir limites.",
         "delete_body2": "Última verificação: eliminar tudo agora?",
         "delete_confirm": "Eliminar",
         "delete_confirm2": "Eliminar definitivamente",
@@ -967,6 +968,11 @@
             "reinstall": "Os ficheiros faltam ou estão inutilizáveis. Guarde a lista, remova-os aqui (até lá um instalador considera-os instalados) e reinstale-os procurando pelo nome.",
             "system": "Os jogos podem estar bem: a causa é o firmware da consola, o cartão SD ou o cartão de jogo. Atualize o firmware, arranque na memória onde foram instalados ou verifique o cartão."
         },
+        "group_note_switch2": {
+            "fix": "O PlayGuard não consegue repará-los numa Switch 2: prima A num jogo para ver o que se passa.",
+            "reinstall": "Os ficheiros em falta ou inutilizáveis. Guarde a lista, elimine-os nas Definições da consola e volte a instalá-los procurando pelo nome."
+        },
+        "switch2_note": "O PlayGuard não consegue alterar jogos numa Switch 2.",
         "save_list": "Guardar a lista destes jogos",
         "send_list": "Enviar a lista online",
         "list_saved": "Lista guardada: {}",
@@ -1959,6 +1965,7 @@
         "over_limit": "O limite foi ultrapassado em {} dos últimos 7 dias",
         "over_limit_detail": "Quando o tempo acaba, a consola apenas avisa: continua-se a jogar além do limite (Tempo de jogo › Quando o tempo acaba).",
         "clock_detail_dns": "O DNS do Atmosphère bloqueia o servidor de hora da Nintendo, por isso a consola não o consegue acertar sozinha: acerte-o a partir de um servidor de hora.",
+        "clock_detail_switch2": "O tempo de jogo depende dele: ative \"Sincronizar relógio através da Internet\" nas Definições da consola.",
         "week_more": "Mais {} por dia do que na semana anterior.",
         "week_less": "Menos {} por dia do que na semana anterior.",
         "week_same": "Mais ou menos como na semana anterior.",
@@ -2008,6 +2015,7 @@
             "next_bedtime": "Alarme de hora de dormir às {}, daqui a {}",
             "next_bedtime_now": "Hora de dormir: pode voltar a jogar às {}",
             "clock_fix_dns": "Bloqueado pelo DNS: medir e acertar",
+            "clock_switch2": "Ver Definições",
             "next_with_extra": "Com mais {}, o tempo esgota-se por volta das {}",
             "next_with_extra_bed": "Com mais {}, o alarme de hora de dormir às {} chega primeiro",
             "head_unlocked": "Limite de {} em pausa",
@@ -2124,7 +2132,8 @@
             "console": "Consola",
             "network": "Rede · usada pelo temporizador",
             "accurate": "exato",
-            "inaccurate": "não sincronizado · acerte-o abaixo"
+            "inaccurate": "não sincronizado · acerte-o abaixo",
+            "inaccurate_switch2": "não sincronizado"
         },
         "about": {
             "tagline": "Controlo parental para Nintendo Switch · software livre (GPLv3)"
@@ -2369,6 +2378,9 @@
             "practice": "O temporizador de jogo depende do relógio de rede. Quando este é impreciso (uma consola que nunca se liga aos servidores da Nintendo), acerte-o aqui a partir de um servidor de hora público.",
             "limits": "Mudar o relógio repõe a zero o tempo de jogo de hoje: todo o limite diário volta a ficar disponível."
         },
+        "clock_measure_switch2": {
+            "what": "Pede a hora ao servidor escolhido e a mais dois, e mostra o desvio do relógio de rede. Nada é alterado."
+        },
         "clock_start": {
             "what": "Ao abrir, o PlayGuard compara o relógio de rede com um servidor de hora. Apenas avisa: nunca acerta o relógio sozinho.",
             "practice": "A partir de 5 segundos de diferença, uma entrada nas notificações; a partir de um minuto, também uma mensagem ao iniciar. Sem Internet, não diz nada."
@@ -2395,6 +2407,9 @@
         "clock": {
             "what": "O temporizador de jogo depende do relógio de rede. Quando este é impreciso (uma consola que nunca se liga aos servidores da Nintendo), acerte-o aqui a partir de um servidor de hora público.",
             "limits": "Mudar o relógio repõe a zero o tempo de jogo de hoje: todo o limite diário volta a ficar disponível."
+        },
+        "clock_switch2": {
+            "what": "O limite de tempo de jogo depende do relógio de rede. O PlayGuard mostra se está certo; numa Switch 2 não o consegue acertar."
         },
         "published": {
             "what": "O controlo parental é sempre publicado. O que estiver desativado é apagado do broker e removido do Home Assistant."
@@ -2430,6 +2445,9 @@
         },
         "phone_app": {
             "what": "A aplicação Controlo Parental da Nintendo está associada a esta consola. Na próxima sincronização, pode substituir as definições feitas no PlayGuard. Desassocie-a aqui, mesmo sem ligação."
+        },
+        "phone_app_switch2": {
+            "what": "A aplicação de Controlo parental da Nintendo está associada a esta consola. Na próxima sincronização, pode substituir as definições feitas no PlayGuard."
         },
         "week_tries": {
             "what": "Quantas vezes cada homebrew protegido foi aberto, recusado ou mantido fechado nos últimos sete dias, e a que horas o PIN foi recusado."

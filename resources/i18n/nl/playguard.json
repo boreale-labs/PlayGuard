@@ -684,6 +684,7 @@
         "delete_unknown": "Status onleesbaar",
         "delete_nothing_why": "Er is niets te wissen: deze console heeft geen pincode, geen beperkingen en geen speeltijdlimiet.",
         "delete_linked": "De Nintendo-app blijft gekoppeld: bij de volgende synchronisatie kan ze weer limieten instellen. Ontkoppel ze eerst om dat te voorkomen (Bescherming › App Ouderlijk toezicht).",
+        "delete_linked_switch2": "Nintendo's app blijft gekoppeld: bij de volgende synchronisatie kan die weer limieten instellen.",
         "delete_body2": "Laatste controle: nu alles verwijderen?",
         "delete_confirm": "Verwijderen",
         "delete_confirm2": "Definitief verwijderen",
@@ -967,6 +968,11 @@
             "reinstall": "Hun bestanden ontbreken of zijn onbruikbaar. Sla hun lijst op, verwijder ze hier (tot dan ziet een installer ze als geïnstalleerd) en installeer ze opnieuw door op hun naam te zoeken.",
             "system": "De games kunnen in orde zijn: de oorzaak is de firmware van de console, de SD-kaart of de gamekaart. Werk de firmware bij, start op de opslag waarop ze zijn geïnstalleerd, of controleer de kaart."
         },
+        "group_note_switch2": {
+            "fix": "PlayGuard kan deze op een Switch 2 niet herstellen: druk op A bij een game om te zien wat er mis is.",
+            "reinstall": "Hun bestanden ontbreken of zijn onbruikbaar. Bewaar de lijst, verwijder ze in de systeeminstellingen en installeer ze opnieuw door op hun naam te zoeken."
+        },
+        "switch2_note": "PlayGuard kan op een Switch 2 geen games wijzigen.",
         "save_list": "Lijst van deze games opslaan",
         "send_list": "Lijst online versturen",
         "list_saved": "Lijst opgeslagen: {}",
@@ -1959,6 +1965,7 @@
         "over_limit": "De limiet is overschreden op {} van de afgelopen 7 dagen",
         "over_limit_detail": "Als de tijd om is, waarschuwt de console alleen: er wordt verder gespeeld na de limiet (Speeltijd › Als de tijd om is).",
         "clock_detail_dns": "De DNS van Atmosphère blokkeert de tijdserver van Nintendo, dus de console kan hem niet zelf instellen: stel hem in via een tijdserver.",
+        "clock_detail_switch2": "De speeltijdteller rekent ermee: zet \"Klok synchroniseren via internet\" aan in de systeeminstellingen.",
         "week_more": "{} per dag meer dan de week ervoor.",
         "week_less": "{} per dag minder dan de week ervoor.",
         "week_same": "Ongeveer als de week ervoor.",
@@ -2008,6 +2015,7 @@
             "next_bedtime": "Bedtijdalarm om {}, over {}",
             "next_bedtime_now": "Bedtijd: weer spelen vanaf {}",
             "clock_fix_dns": "Geblokkeerd door de DNS: meten en instellen",
+            "clock_switch2": "Zie systeeminstellingen",
             "next_with_extra": "Met {} extra is de tijd om rond {}",
             "next_with_extra_bed": "Met {} extra komt het bedtijdalarm om {} eerst",
             "head_unlocked": "Limiet van {} gepauzeerd",
@@ -2124,7 +2132,8 @@
             "console": "Console",
             "network": "Netwerk · gebruikt door de timer",
             "accurate": "nauwkeurig",
-            "inaccurate": "niet gesynchroniseerd · stel hieronder in"
+            "inaccurate": "niet gesynchroniseerd · stel hieronder in",
+            "inaccurate_switch2": "niet gesynchroniseerd"
         },
         "about": {
             "tagline": "Ouderlijk toezicht voor Nintendo Switch · vrije software (GPLv3)"
@@ -2369,6 +2378,9 @@
             "practice": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
             "limits": "De klok wijzigen zet de speeltijd van vandaag terug op nul: de hele daglimiet is weer beschikbaar."
         },
+        "clock_measure_switch2": {
+            "what": "Vraagt de tijd aan de gekozen server en twee andere, en laat zien hoeveel de netwerkklok afwijkt. Er wordt niets gewijzigd."
+        },
         "clock_start": {
             "what": "Bij het openen vergelijkt PlayGuard de netwerkklok met een tijdserver. Het meldt alleen: de klok wordt nooit vanzelf ingesteld.",
             "practice": "Vanaf 5 seconden verschil verschijnt er een melding in de lijst; vanaf een minuut ook een bericht bij het opstarten. Zonder internet wordt er niets gemeld."
@@ -2395,6 +2407,9 @@
         "clock": {
             "what": "De speeltijdtimer is afhankelijk van de netwerkklok. Als die onnauwkeurig is (bij een console die nooit verbinding maakt met de servers van Nintendo), stel je hem hier in via een openbare tijdserver.",
             "limits": "De klok wijzigen zet de speeltijd van vandaag terug op nul: de hele daglimiet is weer beschikbaar."
+        },
+        "clock_switch2": {
+            "what": "De speeltijdteller rekent met de netwerkklok. PlayGuard laat zien hoe nauwkeurig die is; op een Switch 2 kan het de klok niet instellen."
         },
         "published": {
             "what": "Het ouderlijk toezicht wordt altijd gepubliceerd. Wat is uitgeschakeld, wordt van de broker gewist en uit Home Assistant verwijderd."
@@ -2430,6 +2445,9 @@
         },
         "phone_app": {
             "what": "Nintendo's app voor ouderlijk toezicht is aan deze console gekoppeld. Bij de volgende synchronisatie kan die de instellingen uit PlayGuard overschrijven. Ontkoppel hem hier, ook offline."
+        },
+        "phone_app_switch2": {
+            "what": "Nintendo's app voor ouderlijk toezicht is aan deze console gekoppeld. Bij de volgende synchronisatie kan die de instellingen uit PlayGuard overschrijven."
         },
         "week_tries": {
             "what": "Hoe vaak elke beveiligde homebrew de afgelopen zeven dagen is geopend, geweigerd of dicht gehouden, en hoe laat de pincode is geweigerd."

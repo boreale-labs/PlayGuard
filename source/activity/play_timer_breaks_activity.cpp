@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "activity/play_timer_breaks_activity.hpp"
 #include "activity/linked_consoles_activity.hpp"
 
@@ -80,7 +81,9 @@ void PlayTimerBreaksActivity::refresh()
             case break_logic::Block::None: break;
         }
         // The agent applies them (PlayGuard does not run while the console is played).
-        if (why.empty() && !modules::state(paths::sd_root(), modules::get(modules::Id::Agent)).installed)
+        settings_rules::Facts facts;
+        settings_facts::agent(facts);
+        if (why.empty() && !facts.agent)
             why = "playguard/breaks/blocked_agent"_i18n;
     }
     ui::set_visible(state.getView(), !why.empty());

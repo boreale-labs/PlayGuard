@@ -40,7 +40,19 @@ bool applies(Setting s, const Facts& f)
         case Setting::DiscoveryPrefix: return f.link && f.discovery;
 
         // The console refuses it while it does not follow the Internet's time.
-        case Setting::SetClock: return f.internet_time;
+        case Setting::SetClock: return !f.switch2 && f.internet_time;
+
+        case Setting::ClockWrite:
+        case Setting::UnlinkPhone:
+        case Setting::ChangeGames:
+        case Setting::Homebrews:
+        case Setting::Components:
+        case Setting::SystemNotices:
+        case Setting::ConsoleStorage:
+        case Setting::GamePatches:
+        case Setting::NintendoDns: return !f.switch2;
+        case Setting::KaihenPlugin: return f.switch2;
+        case Setting::COUNT: break;
     }
     return true;
 }

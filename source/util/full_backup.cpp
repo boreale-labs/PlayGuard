@@ -56,6 +56,14 @@ constexpr const char* SETTING_KEYS[] = {
     "log_keep_files", "support_reminder", "notices_system", "notices_summary", "notices_reminders",
     "notices_ack_remind", "notices_others", "look_shared",
 };
+// Only a Switch 1's: a Switch 2 refuses the controller light and follows no
+// system release. Its backups do not carry them, and it takes none from one.
+bool switch1_only(const char* key)
+{
+    const std::string_view k = key;
+    return k == "controller_led" || k == "notices_system";
+}
+
 constexpr const char* LOOK_EXTRA = "look_extra";   // {"schema", "values"}: merged value by value
 
 std::string dump(const nlohmann::json& j)
@@ -569,7 +577,7 @@ std::string make(const std::tm& now, const std::string& version, const Console& 
     pack.about = { { "system", console.system }, { "console", console.id }, { "before", before ? "restore" : "" },
                    { "linked", linked_in(console.system) ? "1" : "" } };
     if (wanted(part::SETTINGS)) {
-        if (const std::string s = settings_from(shared); !s.empty()) pack.files["settings.json"] = s;
+        if (const std::string s = settings_from(shared, console.switch2); !s.empty()) pack.files["settings.json"] = s;
         else if (strict) return unreadable("config.json");
     }
     if (wanted(CONTROLS)) {
@@ -844,7 +852,7 @@ Report restore(const Contents& from, const Console& here, const Choice& choice, 
     if (parts.count(part::SETTINGS) && from.settings) {
         Part& p = report[part::SETTINGS];
         p.in_backup = document(from.pack, "settings.json").size() - 1;   // less its schema
-        if (settings_into(choice.shared, from.pack.files.at("settings.json"), &p.changes).empty()) fail(p, "config.json is not read");
+        if (settings_into(choice.shared, from.pack.files.at("settings.json"), &p.changes, here.switch2).empty()) fail(p, "config.json is not read");
     }
     for (const auto& [id, p] : report)
         klog::info("backup", "restore: {}: {} in the backup, {} {}, {} kept, {} left out{}", id, p.in_backup, p.changes,
@@ -852,25 +860,25 @@ Report restore(const Contents& from, const Console& here, const Choice& choice, 
     return report;
 }
 
-std::string settings_from(const std::string& shared)
+std::string settings_from(const std::string& shared, bool switch2)
 {
     nlohmann::json j;
     if (!json_util::parse(shared, &j) || !j.is_object() || json_util::newer_schema(j, config::SCHEMA)) return "";
     nlohmann::json out = { { "schema", SCHEMA } };
     for (const char* key : SETTING_KEYS)
-        if (const auto it = j.find(key); it != j.end()) out[key] = *it;
+        if (const auto it = j.find(key); it != j.end() && !(switch2 && switch1_only(key))) out[key] = *it;
     if (const nlohmann::json* extra = json_util::object_at(j, LOOK_EXTRA)) out[LOOK_EXTRA] = *extra;
     return dump(out);
 }
 
-std::string settings_into(const std::string& current, const std::string& kept, size_t* changes)
+std::string settings_into(const std::string& current, const std::string& kept, size_t* changes, bool switch2)
 {
     size_t n = 0;
     nlohmann::json j, k;
     if (!json_util::parse(current, &j) || !j.is_object() || json_util::newer_schema(j, config::SCHEMA)) return "";
     if (!json_util::parse(kept, &k) || !k.is_object() || json_util::newer_schema(k, SCHEMA)) return "";
     for (const char* key : SETTING_KEYS)
-        if (const auto it = k.find(key); it != k.end() && (!j.contains(key) || j[key] != *it)) {
+        if (const auto it = k.find(key); it != k.end() && !(switch2 && switch1_only(key)) && (!j.contains(key) || j[key] != *it)) {
             klog::verbose("backup", "setting {} differs", key);
             j[key] = *it;
             n++;

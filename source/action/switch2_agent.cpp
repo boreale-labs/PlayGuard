@@ -125,6 +125,12 @@ bool kaihen_todo()
     return agent_plugin_flow::kaihen_todo();
 }
 
+bool installed()
+{
+    set_app();
+    return agent_plugin_flow::installed();
+}
+
 void open()
 {
     // The screen's hooks (hold, PIN, history) before anything it does.

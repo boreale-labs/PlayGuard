@@ -684,6 +684,7 @@
         "delete_unknown": "State not read",
         "delete_nothing_why": "There is nothing to delete: this console has no PIN, no restriction and no play-time limit.",
         "delete_linked": "Nintendo's app stays linked: at its next synchronization it can set limits again. To prevent that, unlink it first (Protection › Parental Controls app).",
+        "delete_linked_switch2": "Nintendo's app stays linked: at its next synchronization it can set limits again.",
         "delete_body2": "Last check: delete everything now?",
         "delete_confirm": "Delete",
         "delete_confirm2": "Delete permanently",
@@ -967,6 +968,11 @@
             "reinstall": "Their files are gone or unusable. Save their list, remove them here (an installer counts them as installed until then), then install them again by searching for their name.",
             "system": "The games may be fine: the cause is the console's firmware, the SD card or the game card. Update the firmware, start from the memory they were installed on, or check the card."
         },
+        "group_note_switch2": {
+            "fix": "PlayGuard cannot repair these on a Switch 2: A on a game for what is wrong.",
+            "reinstall": "Their files are gone or unusable. Save their list, delete them in System Settings, then install them again by searching for their name."
+        },
+        "switch2_note": "PlayGuard cannot change games on a Switch 2.",
         "save_list": "Save the list of these games",
         "send_list": "Send the list online",
         "list_saved": "List saved: {}",
@@ -1959,6 +1965,7 @@
         "over_limit": "The limit was passed on {} of the last 7 days",
         "over_limit_detail": "When the time is up, the console only warns: play goes on past the limit (Play timer › When the time is up).",
         "clock_detail_dns": "Atmosphère's DNS blocks Nintendo's time server, so the console cannot set it itself: set it from a time server.",
+        "clock_detail_switch2": "The play timer counts on it: turn on \"Synchronize Clock via Internet\" in System Settings.",
         "week_more": "{} a day more than the week before.",
         "week_less": "{} a day less than the week before.",
         "week_same": "About the same as the week before.",
@@ -2008,6 +2015,7 @@
             "next_bedtime": "Bedtime alarm at {}, in {}",
             "next_bedtime_now": "Bedtime: games allowed again at {}",
             "clock_fix_dns": "Blocked by the DNS: measure and set it",
+            "clock_switch2": "See System Settings",
             "next_with_extra": "With {} more, time is up around {}",
             "next_with_extra_bed": "With {} more, the bedtime alarm at {} still comes first",
             "head_unlocked": "{} limit on hold",
@@ -2124,7 +2132,8 @@
             "console": "Console",
             "network": "Network · used by the play timer",
             "accurate": "accurate",
-            "inaccurate": "not synced · set it below"
+            "inaccurate": "not synced · set it below",
+            "inaccurate_switch2": "not synced"
         },
         "about": {
             "tagline": "Parental controls for Nintendo Switch · free software (GPLv3)"
@@ -2369,6 +2378,9 @@
             "practice": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
             "limits": "Changing the clock starts today's play time over: the whole daily limit is available again."
         },
+        "clock_measure_switch2": {
+            "what": "Asks the chosen server and two others for the time, and shows how far off the network clock is. Nothing is changed."
+        },
         "clock_start": {
             "what": "When PlayGuard opens, it compares the network clock with a time server. It only tells you: it never sets the clock by itself.",
             "practice": "From 5 seconds off, an entry in the notifications; from a minute off, a message at start-up too. Without Internet, nothing is said."
@@ -2395,6 +2407,9 @@
         "clock": {
             "what": "The play timer relies on the network clock. When it is inaccurate (a console that never reaches Nintendo's servers), set it here from a public time server.",
             "limits": "Changing the clock starts today's play time over: the whole daily limit is available again."
+        },
+        "clock_switch2": {
+            "what": "The play timer relies on the network clock. PlayGuard shows how accurate it is; on a Switch 2 it cannot set it."
         },
         "published": {
             "what": "The parental controls are always published. What is turned off is cleared from the broker and removed from Home Assistant."
@@ -2430,6 +2445,9 @@
         },
         "phone_app": {
             "what": "Nintendo's Parental Controls app is linked to this console. At its next synchronization, it can overwrite the settings made in PlayGuard. Unlink it here, even offline."
+        },
+        "phone_app_switch2": {
+            "what": "Nintendo's Parental Controls app is linked to this console. At its next synchronization, it can overwrite the settings made in PlayGuard."
         },
         "week_tries": {
             "what": "How often each protected homebrew was opened, refused or kept closed over the last seven days, and at what times the PIN was refused."

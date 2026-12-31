@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "ui/keys.hpp"
 #include "tab/clock_tab.hpp"
 
@@ -71,7 +72,7 @@ ClockTab::ClockTab()
         config::get().clock_check = on;
         ui::save_config();
     });
-    setting_help::attach(measure_cell.getView(), "playguard/help/clock_measure");
+    setting_help::attach(measure_cell.getView(), settings_facts::on_this_model(settings_rules::Setting::ClockWrite) ? "playguard/help/clock_measure" : "playguard/help/clock_measure_switch2");
     setting_help::attach(check_at_start.getView(), "playguard/help/clock_start");
 
     this->server = ntp_pick::current_server();
@@ -269,10 +270,11 @@ void ClockTab::refresh()
     // Not following the Internet's time, the console refuses it: the note above says where to turn it on.
     settings_rules::Facts facts;
     facts.internet_time = !autosync_off;
+    facts.switch2 = app::switch2();
     ui::set_visible(apply_cell.getView(), this->last.ok && settings_rules::applies(settings_rules::Setting::SetClock, facts));
     ui::show_writable(apply_cell, !app::read_only());
     // No server answered: the console clock instead (its time is at the top).
-    ui::set_visible(copy_cell.getView(), this->offline);
+    ui::set_visible(copy_cell.getView(), this->offline && settings_facts::on_this_model(settings_rules::Setting::ClockWrite));
     ui::show_writable(copy_cell, !app::read_only());
     this->list.sync();
 }
@@ -309,7 +311,8 @@ void ClockTab::show_clocks(const std::string& user_text, const std::string& netw
     const bool known = network_is != NetworkState::Unknown;
     const bool bad = network_is == NetworkState::Unsynced || network_is == NetworkState::Off;
     std::string state = !known                                ? "cadran/common/unavailable"_i18n
-                        : network_is == NetworkState::Unsynced ? "playguard/cadran/clock/inaccurate"_i18n
+                        : network_is == NetworkState::Unsynced ? (settings_facts::on_this_model(settings_rules::Setting::ClockWrite) ? "playguard/cadran/clock/inaccurate"_i18n
+                                                                   : "playguard/cadran/clock/inaccurate_switch2"_i18n)
                         : network_is == NetworkState::Off      ? "playguard/dashboard/clock_bad"_i18n
                                                               : "playguard/cadran/clock/accurate"_i18n;
     if (known && !network.first.empty() && network.first != user.first) state += " · " + kit::long_date(network.first);
@@ -448,7 +451,7 @@ void ClockTab::measure()
         }
         // The servers disagreeing, and a write that would be refused, in amber.
         std::string warn = m.warning;
-        if (m.ok && this->autosync_off) warn += (warn.empty() ? "" : "\n") + "playguard/clock/autosync_off_note"_i18n;
+        if (m.ok && this->autosync_off && settings_facts::on_this_model(settings_rules::Setting::ClockWrite)) warn += (warn.empty() ? "" : "\n") + "playguard/clock/autosync_off_note"_i18n;
         ui::set_text(warning, warn);
         ui::set_visible(warning.getView(), !warn.empty());
         this->refresh();   // shows "Set the network clock"
@@ -601,7 +604,7 @@ void ClockTab::show_measurement(const clock_flow::Measurement& m, const std::str
         body->addView(card);
     }
     // How long the result can be used to set the clock.
-    const bool can_set = m.ok && !this->autosync_off && !app::read_only();
+    const bool can_set = m.ok && !this->autosync_off && !app::read_only() && settings_facts::on_this_model(settings_rules::Setting::ClockWrite);
     if (can_set) {
         aurore::Label* note = kit::label(aurore::getStr("playguard/clock/dialog_valid", (int)(clock_flow::LIFETIME_S / 60)),
                                        kit::TEXT_META, "cadran/text3");
@@ -617,7 +620,7 @@ void ClockTab::show_measurement(const clock_flow::Measurement& m, const std::str
                           [apply = ui::guarded(this->alive, [this]() { this->apply(); })]() { aurore::sync(apply); });
         dialog->setCancelable(true);
         cadran::style_dialog(dialog, nothing_to_set ? cadran::Emphasis::NONE : cadran::Emphasis::PRIMARY);
-    } else if (!m.ok && this->offline && !app::read_only()) {
+    } else if (!m.ok && this->offline && !app::read_only() && settings_facts::on_this_model(settings_rules::Setting::ClockWrite)) {
         dialog->addButton("hints/cancel"_i18n, []() {});
         dialog->addButton("playguard/clock/guided_copy"_i18n,
                           [copy = ui::guarded(this->alive, [this]() { this->copy(); })]() { aurore::sync(copy); });
@@ -638,7 +641,7 @@ void ClockTab::show_result(const std::string& text, bool no_answer)
         // The report's last line ("No server answered…") is what matters.
         const size_t last_line = text.find_last_of('\n');
         title = last_line == std::string::npos ? text : text.substr(last_line + 1);
-        body = (last_line == std::string::npos ? "" : text.substr(0, last_line) + "\n\n") + "playguard/clock/offline_hint"_i18n;
+        body = (last_line == std::string::npos ? "" : text.substr(0, last_line) + "\n\n") + (settings_facts::on_this_model(settings_rules::Setting::ClockWrite) ? "playguard/clock/offline_hint"_i18n : std::string());
     }
     ui::set_text(result_title, title);
     ui::set_visible(result_title.getView(), !title.empty());

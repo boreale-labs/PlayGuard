@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "tab/dashboard_tab.hpp"
 
 #include <algorithm>
@@ -270,7 +271,7 @@ DashboardTab::DashboardTab()
     // Inaccurate and writable: the guided measure-and-set path; else the clock's screen.
     clock_card->registerClickAction([this](aurore::View*) {
         klog::debug("tab", "today: clock card pressed (inaccurate {}, read-only {})", this->clock_inaccurate, app::read_only());
-        if (this->clock_inaccurate && !app::read_only()) clock_flow::guided(this->refresher());
+        if (this->clock_inaccurate && !app::read_only() && settings_facts::on_this_model(settings_rules::Setting::ClockWrite)) clock_flow::guided(this->refresher());
         else ClockTab::open_screen();
         return true;
     });

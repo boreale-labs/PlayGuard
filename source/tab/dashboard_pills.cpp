@@ -1,6 +1,7 @@
 // DashboardTab — Today's pills: the console's state, each in the colour of
 // what it says.
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "tab/dashboard_tab.hpp"
 #include "core/fw_policy.h"
 #include "util/validated_fw.hpp"
@@ -160,7 +161,7 @@ void DashboardTab::show_pills()
                                                    : "playguard/cadran/today/dns_open"_i18n);
     this->dns_pill.dot->set(sync || time ? "cadran/teal_fill" : "cadran/text3");
     this->dns_pill.rank = sync || time ? 1 : 2;
-    this->dns_pill.on = true;
+    this->dns_pill.on = settings_facts::on_this_model(settings_rules::Setting::NintendoDns);
     this->counted_pill.rank = 0;
     this->home_pill.rank = 0;
     // Not while paused for the parent here (session_pause): the time spent

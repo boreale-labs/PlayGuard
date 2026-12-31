@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "activity/home_shore.hpp"
 
 #include <algorithm>
@@ -331,7 +332,7 @@ void Today::show_next()
 void Today::see_clock()
 {
     klog::info("home", "today: clock alert pressed (read-only {})", app::read_only());
-    if (this->now->clock_inaccurate() && !app::read_only()) clock_flow::guided(this->read_again);
+    if (this->now->clock_inaccurate() && !app::read_only() && settings_facts::on_this_model(settings_rules::Setting::ClockWrite)) clock_flow::guided(this->read_again);
     else ClockTab::open_screen();
 }
 

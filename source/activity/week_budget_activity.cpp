@@ -52,8 +52,7 @@ void WeekBudgetActivity::onContentAvailable()
     agent->setDetailText(ui::opens());
     agent->registerClickAction([](aurore::View*) {
         klog::debug("week_budget", "tap: install the agent");
-        components_setup::install();
-        component_flow::open();
+        components_setup::open_agent();
         return true;
     });
     setting_help::attach(budget.getView(), "playguard/help/week_budget");

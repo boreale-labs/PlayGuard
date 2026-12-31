@@ -3,6 +3,7 @@
 #include "check.h"
 
 #include <cstring>
+#include <set>
 
 #include "action/settings_rules.hpp"
 
@@ -21,7 +22,28 @@ bool with(Setting s, bool Facts::*fact, bool value)
 void test_nothing_known_hides_nothing()
 {
     const Facts f;
-    for (int s = 0; s <= (int)Setting::SetClock; s++) CHECK(applies((Setting)s, f) || (Setting)s == Setting::Alarm);
+    for (int s = 0; s < (int)Setting::COUNT; s++)
+        CHECK(applies((Setting)s, f) || (Setting)s == Setting::Alarm || (Setting)s == Setting::KaihenPlugin);
+}
+
+// The entries of one model are not shown on the other: a new Setting has to be
+// given its place here.
+void test_each_model_lists_its_own()
+{
+    using S = Setting;
+    const std::set<S> switch1_only = { S::SetClock, S::ClockWrite, S::UnlinkPhone, S::ChangeGames, S::Homebrews, S::Components,
+                                       S::SystemNotices, S::ConsoleStorage, S::GamePatches, S::NintendoDns };
+    const std::set<S> switch2_only = { S::KaihenPlugin };
+    // Alarm needs a fact of its own to show (test_pauses_and_alarm).
+    for (bool switch2 : { false, true }) {
+        Facts f;
+        f.switch2 = switch2;
+        for (int i = 0; i < (int)S::COUNT; i++) {
+            const S s = (S)i;
+            if (s == S::Alarm) continue;
+            CHECK(applies(s, f) == !(switch2 ? switch1_only : switch2_only).count(s));
+        }
+    }
 }
 
 void test_timer()
@@ -166,6 +188,7 @@ void test_fallback()
 int main()
 {
     test_nothing_known_hides_nothing();
+    test_each_model_lists_its_own();
     test_timer();
     test_pauses_and_alarm();
     test_pin();

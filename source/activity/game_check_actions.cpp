@@ -2,6 +2,7 @@
 // The actions on the games of Console › Check the installed games: a game's
 // details and its fix, removing games or their content, the selection (Ⓨ)
 // and the integrity check (activity/game_check_activity.hpp).
+#include "action/settings_facts.hpp"
 #include "activity/game_check_activity.hpp"
 #include "action/switch2_writes.hpp"
 
@@ -47,13 +48,15 @@ void GameCheckActivity::open(const GameFacts& game, GameIssue issue, u32 current
     // Every action but the check changes the console.
     u32 actions = gamecheck_actions(&game, issue);
     u32 recommended = gamecheck_recommended(&game, issue, current_hos);
-    if (app::read_only()) {
+    const bool changeable = settings_facts::on_this_model(settings_rules::Setting::ChangeGames);
+    if (app::read_only() || !changeable) {
         actions &= GA_VERIFY;
         recommended &= GA_VERIFY;
     }
     auto* box = details_view(game, issue, current_hos, icon_of(game.app_id));
-    if (app::read_only() && gamecheck_actions(&game, issue) & ~GA_VERIFY) {
-        aurore::Label* note_ro = cadran::kit::label("playguard/common/read_only_note"_i18n, 15.5f, "cadran/text3");
+    if ((app::read_only() || !changeable) && gamecheck_actions(&game, issue) & ~GA_VERIFY) {
+        aurore::Label* note_ro = cadran::kit::label(changeable ? "playguard/common/read_only_note"_i18n : "playguard/games/switch2_note"_i18n,
+                                                    15.5f, "cadran/text3");
         note_ro->setMarginTop(8);
         box->addView(note_ro);
     }
@@ -502,7 +505,7 @@ void GameCheckActivity::selection_menu()
     if (!to_verify.empty())
         choices.push_back({ aurore::getStr("playguard/games/selection/verify", (int)to_verify.size()),
                             [this, to_verify]() { this->verify(to_verify); }, "check" });
-    if (!to_remove.empty() && !app::read_only())
+    if (!to_remove.empty() && !app::read_only() && settings_facts::on_this_model(settings_rules::Setting::ChangeGames))
         choices.push_back({ aurore::getStr("playguard/games/selection/remove", (int)to_remove.size()),
                             [this, to_remove]() { this->remove_games(to_remove); }, "trash", "", "",
                             ui::Choice::Tone::DANGER });
@@ -595,7 +598,7 @@ void GameCheckActivity::report_verified(GameCheckActivity* self, const std::weak
         } else {
             std::string body = aurore::getStr("playguard/games/verify_bad", name);
             if (v.found) body += "\n\n" + aurore::getStr("playguard/games/verify_code", console_code(v.found));
-            if (app::read_only() || weak.expired()) ui::info(body);
+            if (app::read_only() || weak.expired() || !settings_facts::on_this_model(settings_rules::Setting::ChangeGames)) ui::info(body);
             // One question: what removing does is said here, in coral.
             else ui::confirm_danger(body + "\n\n" + "playguard/games/remove_body"_i18n,
                                     "playguard/games/fix_button/remove"_i18n, [self, weak, g = v.game]() {
@@ -612,7 +615,9 @@ void GameCheckActivity::report_verified(GameCheckActivity* self, const std::weak
             game_check_text::name_lines(t.corrupt, words());
     body += "\n" + aurore::getStr("playguard/games/verify_count_ok", (int)t.intact);
     if (t.failed) body += "\n" + aurore::getStr("playguard/games/verify_count_err", (int)t.failed);
-    if (t.corrupt.empty() || app::read_only() || weak.expired()) ui::info(body);
+    if (t.corrupt.empty() || app::read_only() || weak.expired() ||
+        !settings_facts::on_this_model(settings_rules::Setting::ChangeGames))
+        ui::info(body);
     else
         ui::confirm_danger(body + "\n\n" + "playguard/games/remove_body"_i18n,
                            t.corrupt.size() == 1 ? "playguard/games/remove_corrupt_one"_i18n

@@ -3,6 +3,8 @@
 
 #include <algorithm>
 
+#include "app.hpp"
+#include "action/switch2_agent.hpp"
 #include "action/breaks_flow.hpp"
 #include "action/console_lock.hpp"
 #include "action/ha_update_flow.hpp"
@@ -55,7 +57,16 @@ void link(settings_rules::Facts& f, const SyncConf& conf)
 
 void agent(settings_rules::Facts& f)
 {
-    f.agent = modules::state(paths::sd_root(), modules::get(modules::Id::Agent)).installed;
+    // A kaiHEN plugin on a Switch 2, a sysmodule elsewhere.
+    f.agent = app::switch2() ? switch2_agent::installed()
+                             : modules::state(paths::sd_root(), modules::get(modules::Id::Agent)).installed;
+}
+
+bool on_this_model(settings_rules::Setting s)
+{
+    settings_rules::Facts f;
+    f.switch2 = app::switch2();
+    return settings_rules::applies(s, f);
 }
 
 }   // namespace settings_facts

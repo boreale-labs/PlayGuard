@@ -11,6 +11,7 @@
 #include "action/agent_manage_flow.hpp"
 #include "action/bundled_modules.hpp"
 #include "action/component_flow.hpp"
+#include "action/switch2_agent.hpp"
 #include "action/history_flow.hpp"
 #include "action/pin_lock.hpp"
 #include "action/rescue.hpp"
@@ -139,8 +140,18 @@ void install()
     // The sysmodule, unlike the plugin, is nothing a Switch 2 can take.
     component_flow::Entry agent = component_flow::agent_entry();
     agent.allowed = allowed;
-    component_flow::set({ agent, rescue_entry(), component_flow::probe_entry() });
+    // The probe of this console's model only: the other one's runs nowhere here.
+    component_flow::Entry probe = component_flow::probe_entry();
+    probe.variants.clear();
+    component_flow::set({ agent, rescue_entry(), probe });
     component_flow::set_more(agent_checks::more);
+}
+
+void open_agent()
+{
+    if (app::switch2()) return switch2_agent::open();
+    install();
+    component_flow::open();
 }
 
 }   // namespace components_setup

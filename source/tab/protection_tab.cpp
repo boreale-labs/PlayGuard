@@ -95,7 +95,7 @@ Lines ProtectionTab::lines()
         aurore::Application::pushActivity(new ForwardersActivity());
     });
     homebrews.help = "playguard/help/homebrew_menu";
-    homebrews.applies = []() { return !app::switch2(); };   // Atmosphère's, none there
+    homebrews.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::Homebrews); };   // Atmosphère's, none there
 
     // While linked, the phone app's next sync overwrites what is set here.
     Line phone = settings_lines::opens("sc_companion", "phone", "playguard/pairing/tile"_i18n, [this, na]() {
@@ -107,7 +107,7 @@ Lines ProtectionTab::lines()
         klog::debug("tab", "protection: companion screen opened");
         aurore::Application::pushActivity(new CompanionActivity());
     });
-    phone.help    = "playguard/help/phone_app";
+    phone.help    = settings_facts::on_this_model(Setting::UnlinkPhone) ? "playguard/help/phone_app" : "playguard/help/phone_app_switch2";
     phone.applies = when(Setting::PhoneApp);
 
     Line unlock = settings_lines::value("sc_unlock", "unlock", "playguard/security/unlock"_i18n, {}, [this](std::function<void()>) { this->unlock_now(); });

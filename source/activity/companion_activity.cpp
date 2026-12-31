@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "activity/companion_activity.hpp"
 
 #include "action/console_actions.hpp"
@@ -54,9 +55,10 @@ void CompanionActivity::refresh()
     ui::set_detail(updated, s.last_updated_ok ? ui::when_text(s.last_updated) : "cadran/common/unavailable"_i18n);
     ui::set_text(note, paired && !syncs ? "playguard/pairing/dns_note"_i18n : "playguard/pairing/note"_i18n);
     note->setThemeColor("textColor", syncs ? "cadran/amber" : "cadran/text3");
+    const bool unlinkable = settings_facts::on_this_model(settings_rules::Setting::UnlinkPhone);
     // Nothing to unlink when the read says not linked; the block comparison
     // needs the app to sync.
-    ui::set_visible_all({ { unlink.getView(), !s.pairing_active_ok || paired }, { decode.getView(), syncs } });
+    ui::set_visible_all({ { unlink.getView(), unlinkable && (!s.pairing_active_ok || paired) }, { decode.getView(), unlinkable && syncs } });
     ui::show_writable(unlink, !app::read_only());
     if (this->list) this->list->sync();
 }

@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/settings_facts.hpp"
 #include "action/notice_sources.hpp"
 #include "core/fw_policy.h"
 #include "util/validated_fw.hpp"
@@ -173,11 +174,14 @@ void note_timer(const PtState& pt, Result accuracy_rc, bool accurate, bool writa
 
     // The network clock the play timer counts on.
     // (clock_check's measure at start-up is an entry of its own, clock_off.)
+    // Where the clock cannot be written, the entry only shows it.
+    const bool settable = settings_facts::on_this_model(settings_rules::Setting::ClockWrite);
     if (R_SUCCEEDED(accuracy_rc))
         toggle(!accurate, "clock", Level::Action, "playguard/notices/clock"_i18n,
-               nintendo_dns::time_blocked() ? "playguard/notices/clock_detail_dns"_i18n : "playguard/notices/clock_detail"_i18n,
-               writable ? "playguard/notices/clock_fix"_i18n : open_label("clock"), [writable]() {
-                   if (writable) clock_flow::guided([]() { sweep(); });
+               !settable ? "playguard/notices/clock_detail_switch2"_i18n
+               : nintendo_dns::time_blocked() ? "playguard/notices/clock_detail_dns"_i18n : "playguard/notices/clock_detail"_i18n,
+               writable && settable ? "playguard/notices/clock_fix"_i18n : open_label("clock"), [writable, settable]() {
+                   if (writable && settable) clock_flow::guided([]() { sweep(); });
                    else ClockTab::open_screen();
                });
 }
