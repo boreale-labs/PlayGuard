@@ -11,12 +11,15 @@
 #include <aurore/cadran/ui/motion.hpp>
 
 #include "action/child_words.hpp"
+#include "action/console_lock.hpp"
 #include "action/frame_stats_flow.hpp"
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_logic.hpp"
+#include "action/sync_flow.hpp"
 #include "activity/main_activity.hpp"
 #include "ui/play_ui.hpp"
+#include "util/config.hpp"
 #include "util/date.hpp"
 #include "util/klog.hpp"
 #include "view/child_shore.hpp"
@@ -25,6 +28,26 @@ using namespace aurore::literals;
 
 namespace
 {
+// Why the child cannot ask, in the child's words.
+std::string block_words(SyncAskBlock block)
+{
+    switch (block) {
+        case SyncAskBlock_Disabled: return "playguard/cadran/child/ask_off"_i18n;
+        case SyncAskBlock_Newer: return "playguard/cadran/child/ask_newer"_i18n;
+        case SyncAskBlock_LinkOff: return "playguard/cadran/child/ask_offline"_i18n;
+        case SyncAskBlock_PolicyOff:
+        case SyncAskBlock_TimerWrites: return "playguard/cadran/child/ask_refused"_i18n;
+        case SyncAskBlock_ReadOnly: return "playguard/cadran/child/ask_read_only"_i18n;
+        case SyncAskBlock_NoLimit: return "playguard/cadran/child/no_extra"_i18n;
+        case SyncAskBlock_Pending: return "playguard/cadran/child/ask_pending"_i18n;
+        case SyncAskBlock_Cooldown: return "playguard/cadran/child/ask_cooldown"_i18n;
+        case SyncAskBlock_Clock: return "playguard/cadran/child/ask_clock"_i18n;
+        case SyncAskBlock_Invalid:
+        case SyncAskBlock_None: break;
+    }
+    return "playguard/cadran/child/ask_offline"_i18n;
+}
+
 void keep_size(aurore::View* view)
 {
     if (auto* label = dynamic_cast<aurore::Label*>(view)) label->setFontScaled(false);
@@ -124,6 +147,11 @@ void CadranChildActivity::onContentAvailable()
         return true;
     };
     this->getContentView()->registerAction("playguard/cadran/child/extra"_i18n, aurore::BUTTON_Y, extra, !this->shore);
+    // The child's own: asks a parent who is away, grants nothing, no PIN.
+    this->getContentView()->registerAction("playguard/cadran/child/ask"_i18n, aurore::BUTTON_X, [this](aurore::View*) {
+        this->ask_for_time();
+        return true;
+    });
 
     // Parental controls still unlocked temporarily: offered to turn them back
     // on now (after the first frame), not as the child leaves.
@@ -134,14 +162,64 @@ void CadranChildActivity::onContentAvailable()
     this->timer.start();
 }
 
+void CadranChildActivity::ask_for_time()
+{
+    PtState pt;
+    pctl_play_timer_query(&pt);
+    const bool limited = pt.fw_supported && pt.valid && pt.day_min[ui::today_weekday()] != PT_DAY_NOLIMIT &&
+                         !ui::known_unlocked() && !console_lock::active();
+    const sync_flow::TimeRequest request = sync_flow::time_request();
+    SyncAskBlock block = request.block;
+    if (block == SyncAskBlock_None && !limited) block = SyncAskBlock_NoLimit;
+    if (request.enabled && request.agent_old) {
+        klog::warn("ask", "no time request: the agent is from before them");
+        ui::info("playguard/cadran/child/ask_update"_i18n);
+        return;
+    }
+    if (block != SyncAskBlock_None) {
+        klog::info("ask", "no time request: {}", sync_ask_block_name(block));
+        ui::info(block_words(block));
+        return;
+    }
+    // The amounts of "Extra time", those a request may carry.
+    std::vector<int> amounts;
+    std::vector<std::string> labels;
+    for (int minutes : config::get().extra_amounts)
+        if (minutes >= SYNC_ASK_MIN_MINUTES && minutes <= SYNC_ASK_MAX_MINUTES) {
+            amounts.push_back(minutes);
+            labels.push_back("+" + ui::fmt_limit((uint16_t)minutes));
+        }
+    if (amounts.empty()) return;
+    ui::pick("playguard/cadran/child/ask"_i18n, labels, 0, ui::guarded(this->alive, [this, amounts](int index) {
+        sync_flow::ask_time((uint16_t)amounts[(size_t)index], true);
+        // Published at the link's next turn: said as soon as it is.
+        for (const int ms : { 600, 1800 }) aurore::delay(ms, ui::guarded(this->alive, [this]() { this->refresh(); }));
+    }), false);
+}
+
+std::string CadranChildActivity::request_words()
+{
+    const sync_flow::TimeRequest request = sync_flow::time_request();
+    // An answer is said on the day it was asked, not after.
+    if (!request.enabled || request.status == SyncAsk_None || !ui::time_text(request.ts).starts_with(ui::today_date())) return "";
+    switch (request.status) {
+        case SyncAsk_Pending: return aurore::getStr("playguard/cadran/child/asked", "+" + ui::fmt_limit(request.minutes));
+        case SyncAsk_Granted: return aurore::getStr("playguard/cadran/child/granted", "+" + ui::fmt_limit(request.granted));
+        case SyncAsk_Declined: return "playguard/cadran/child/declined"_i18n;
+        case SyncAsk_Expired: return "playguard/cadran/child/expired"_i18n;
+        default: return "";
+    }
+}
+
 void CadranChildActivity::refresh()
 {
     klog::verbose("cadran_child", "CadranChildActivity: refresh");
     PtState pt;
     pctl_play_timer_query(&pt);
     const child_words::Says says = child_words::read(pt);
+    const std::string request = this->request_words();
     if (this->shore) {
-        this->shore->show(says, pt);
+        this->shore->show(says, pt, request);
         return;
     }
     ring->setFraction(says.ring.fraction);
@@ -165,5 +243,7 @@ void CadranChildActivity::refresh()
         bedtime->setThemeColor("textColor", says.bed_soon ? "cadran/amber" : "cadran/text");
     }
     // What the console does then (When the time is up).
-    time_up->setText(pt.valid && pt.alarm_only ? "playguard/cadran/child/warns"_i18n : "playguard/cadran/child/stops"_i18n);
+    // The child's request, when there is one, takes its place.
+    time_up->setText(!request.empty() ? request
+                     : pt.valid && pt.alarm_only ? "playguard/cadran/child/warns"_i18n : "playguard/cadran/child/stops"_i18n);
 }

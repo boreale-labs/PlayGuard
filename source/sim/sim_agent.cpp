@@ -25,6 +25,8 @@
 
 #include "agent_core.h"
 #include "bl_net.h"
+#include "core/platform.h"
+#include "sync/sync_ask.h"
 
 namespace agent_client
 {
@@ -38,6 +40,28 @@ SyncIntent   s_group_order{};
 uint32_t     s_group_order_id = 0;
 uint32_t     s_file_order_id = 1;
 bool         s_confirms_orders = false;
+SyncAsk      s_ask;                  // the child's time request, as the agent keeps it
+uint32_t     s_ask_serial = 0;
+uint8_t      s_ask_refused = 0;
+uint32_t     s_answer_id = 0;        // the order that answers it
+uint16_t     s_answer_min = 0;
+
+uint64_t now_posix()
+{
+    u64 posix = 0;
+    LocalTime t{};
+    return time_local_now(&posix, &t) ? posix : (uint64_t)std::time(nullptr);
+}
+
+std::string today()
+{
+    u64 posix = 0;
+    LocalTime t{};
+    if (!time_local_now(&posix, &t)) return "";
+    char day[24];   // room for what the compiler cannot bound
+    std::snprintf(day, sizeof(day), "%04u-%02u-%02u", (unsigned)t.year, (unsigned)t.month, (unsigned)t.day);
+    return day;
+}
 
 // What the installed exefs.nsp says: "old", "broken", "unconfirmed" (an agent from
 // before AgentCmd_ConfirmsOrders) or "" (a good one).
@@ -71,6 +95,7 @@ AgentShared& agent()
     if (!s_agent) {
         s_agent = new AgentShared;
         agent_shared_init(s_agent, "9.9.9-sim");
+        sync_ask_init(&s_ask);
         std::snprintf(s_agent->console_id, sizeof(s_agent->console_id), "5a0c3e11");
         s_agent->status.link.state = SyncLink_Online;
         s_agent->status.link.online_since_ms = bl_now_ms();
@@ -78,6 +103,40 @@ AgentShared& agent()
         agent_log(s_agent, "simulated agent started");
     }
     return *s_agent;
+}
+
+// The agent loop's share of the time request (its ask_tick).
+void ask_tick()
+{
+    AgentShared& a = agent();
+    const SyncConf conf = sync_files::load();
+    const uint64_t now = now_posix();
+    const std::string day = today();
+    sync_ask_tick(&s_ask, conf.time_requests, now, day.c_str());
+    if (a.given_min) sync_ask_grant(&s_ask, a.given_min, now);
+    a.given_min = 0;
+    if (a.want_ask) {
+        a.want_ask = false;
+        const SyncAskBlock why = sync_ask_blocker(&s_ask, &conf, true, false, a.ask.limited_today != 0, now);
+        if (why == SyncAskBlock_None) {
+            sync_ask_make(&s_ask, a.ask.minutes, now, day.c_str(), now);
+            aurore::Logger::info("sim agent: time request of {} min published", a.ask.minutes);
+        }
+        s_ask_refused = (uint8_t)why;
+        s_ask_serial++;
+    }
+    AgentTimeRequest v;
+    std::memset(&v, 0, sizeof(v));
+    v.ts = s_ask.ts;
+    v.minutes = s_ask.minutes;
+    v.granted_min = s_ask.granted_min;
+    v.status = (uint8_t)s_ask.status;
+    v.enabled = conf.time_requests;
+    v.block = (uint8_t)sync_ask_blocker(&s_ask, &conf, true, false, true, now);
+    v.refused = s_ask_refused;
+    v.serial = s_ask_serial;
+    std::memcpy(v.id, s_ask.id, sizeof(v.id));
+    a.time_request = v;
 }
 
 // What the agent's main loop does with what PlayGuard pushed: publishes it
@@ -98,6 +157,9 @@ Result call(uint32_t cmd, AgentCall& c)
     if (!present() || (!s_open && cmd != AgentCmd_Hello)) return 1;
     const Result rc = agent_dispatch(&agent(), cmd, &c);
     publish_pushed();
+    ask_tick();
+    // GetTimeRequest answers what the tick above just made of it.
+    if (rc == 0 && cmd == AgentCmd_GetTimeRequest) std::memcpy(c.out, &agent().time_request, sizeof(AgentTimeRequest));
     return rc;
 }
 
@@ -114,12 +176,27 @@ void forward(const char* spec, uint32_t id)
     if (!eq) return;
     std::snprintf(o.entity, sizeof(o.entity), "%.*s", (int)(eq - spec), spec);
     std::snprintf(o.payload, sizeof(o.payload), "%s", eq + 1);
+    // "time_request_answer=*:30": the waiting request's id, which a test cannot know.
+    if (o.payload[0] == '*') {
+        const std::string rest = o.payload + 1;
+        std::snprintf(o.payload, sizeof(o.payload), "%s%s", s_ask.id, rest.c_str());
+    }
     if (sync_apply_parse(o.entity, o.payload, std::strlen(o.payload), &o.intent) != SyncReason_None) return;
     if (sync_intent_is_group(o.intent.kind)) {
         // As the agent under "ask": only to a PlayGuard that said it can confirm it.
         if (!agent().app_confirms_group) return;
         s_group_order = o.intent;
         s_group_order_id = id;
+    }
+    if (sync_engine_order_approved(o.entity)) {
+        // The agent declines by itself; a grant goes to PlayGuard like any order.
+        if (!o.intent.minutes) {
+            sync_ask_decline(&s_ask, now_posix());
+            aurore::Logger::info("sim agent: time request declined");
+            return;
+        }
+        s_answer_id = id;
+        s_answer_min = (uint16_t)o.intent.minutes;
     }
     // As the agent: an order from a public broker without TLS is confirmed on the console.
     const SyncConf link = sync_files::load();
@@ -298,6 +375,8 @@ Result order_result(const AgentResult& r)
     aurore::Logger::info("sim agent: order {} -> {}", r.id, r.applied ? "applied" : sync_reason_name((SyncReason)r.reason));
     if (r.id == s_group_order_id && r.applied) apply_group_order();
     if (r.id == s_group_order_id) s_group_order_id = 0;
+    if (r.id == s_answer_id && r.applied) sync_ask_grant(&s_ask, s_answer_min, now_posix());
+    if (r.id == s_answer_id) s_answer_id = 0;
     return rc;
 }
 
@@ -306,6 +385,34 @@ static Result plain(uint32_t cmd)
     AgentCall c;
     std::memset(&c, 0, sizeof(c));
     return call(cmd, c);
+}
+
+Result ask_time(const AgentAskTime& ask)
+{
+    AgentCall c;
+    std::memset(&c, 0, sizeof(c));
+    c.in = &ask;
+    c.in_len = sizeof(ask);
+    return call(AgentCmd_AskTime, c);
+}
+
+Result give_time(uint16_t minutes)
+{
+    AgentCall c;
+    std::memset(&c, 0, sizeof(c));
+    c.in = &minutes;
+    c.in_len = sizeof(minutes);
+    return call(AgentCmd_GiveTime, c);
+}
+
+Result time_request(AgentTimeRequest* out)
+{
+    std::memset(out, 0, sizeof(*out));
+    AgentCall c;
+    std::memset(&c, 0, sizeof(c));
+    c.out = out;
+    c.out_cap = sizeof(*out);
+    return call(AgentCmd_GetTimeRequest, c);
 }
 
 Result sync_now()

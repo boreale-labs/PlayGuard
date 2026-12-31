@@ -261,7 +261,7 @@
  "activity_alt": "The Week screen: the play time of each of the last seven days as bars over the water, and the games of the day chosen",
  "ha_title": "Say yes without getting up",
  "ha_text": "With Home Assistant, see the time left on your phone, give fifteen minutes or stop play. The link is off until you turn it on, and stays on your own network.",
- "ha_needs": "Optional, in early preview. Needs Home Assistant, an MQTT broker and PlayGuard's optional module. For orders to apply without anyone at the console, set “{{app:sync/policy}}” to “{{app:sync/policies/auto}}”.",
+ "ha_needs": "Optional, in early preview. Needs Home Assistant, an MQTT broker and PlayGuard's optional module. For orders to apply without anyone at the console, set “{{app:sync/policy}}” to “{{app:sync/policies/auto}}”. Coming in the next version: your child can ask for more time from the console, and you answer from your phone. A parent turns “{{app:sync/time_requests}}” on in PlayGuard first.",
  "ha_link": "See the Home Assistant integration",
  "ha_alt": "A Home Assistant dashboard for the console: the time left, the play time today, the bedtime, the current game and buttons for extra time",
  "works_title": "What goes with PlayGuard",

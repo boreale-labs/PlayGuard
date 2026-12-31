@@ -178,6 +178,25 @@ Result order_result(const AgentResult& r)
     return checked(serviceDispatchIn(&s_srv, AgentCmd_OrderResult, r));
 }
 
+Result ask_time(const AgentAskTime& ask)
+{
+    if (!s_open) return MAKERESULT(Module_Libnx, LibnxError_NotInitialized);
+    return checked(serviceDispatchIn(&s_srv, AgentCmd_AskTime, ask));
+}
+
+Result give_time(uint16_t minutes)
+{
+    if (!s_open) return MAKERESULT(Module_Libnx, LibnxError_NotInitialized);
+    return checked(serviceDispatchIn(&s_srv, AgentCmd_GiveTime, minutes));
+}
+
+Result time_request(AgentTimeRequest* out)
+{
+    std::memset(out, 0, sizeof(*out));
+    if (!s_open) return MAKERESULT(Module_Libnx, LibnxError_NotInitialized);
+    return checked(serviceDispatchOut(&s_srv, AgentCmd_GetTimeRequest, *out));
+}
+
 static Result plain(u32 cmd)
 {
     if (!s_open) return MAKERESULT(Module_Libnx, LibnxError_NotInitialized);

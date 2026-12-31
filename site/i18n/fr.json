@@ -261,7 +261,7 @@
  "activity_alt": "L'écran Semaine : le temps de jeu des sept derniers jours en barres au-dessus de l'eau, et les jeux du jour choisi",
  "ha_title": "Dites oui sans vous lever",
  "ha_text": "Avec Home Assistant, voyez le temps restant sur votre téléphone, donnez quinze minutes ou arrêtez la partie. La liaison est coupée tant que vous ne l'activez pas, et reste sur votre réseau.",
- "ha_needs": "Facultatif, en préversion. Nécessite Home Assistant, un broker MQTT et le module facultatif de PlayGuard. Pour que les ordres s'appliquent sans personne devant la console, réglez « {{app:sync/policy}} » sur « {{app:sync/policies/auto}} ».",
+ "ha_needs": "Facultatif, en préversion. Nécessite Home Assistant, un broker MQTT et le module facultatif de PlayGuard. Pour que les ordres s'appliquent sans personne devant la console, réglez « {{app:sync/policy}} » sur « {{app:sync/policies/auto}} ». Dans la prochaine version : votre enfant peut demander plus de temps depuis la console, et vous répondez depuis votre téléphone. Il faut d'abord activer « {{app:sync/time_requests}} » dans PlayGuard.",
  "ha_link": "Voir l'intégration Home Assistant",
  "ha_alt": "Un tableau de bord Home Assistant pour la console : le temps restant, le temps joué, le coucher, le jeu en cours et les boutons de temps en plus",
  "works_title": "Ce qui va avec PlayGuard",

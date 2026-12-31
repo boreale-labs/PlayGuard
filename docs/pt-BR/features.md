@@ -212,6 +212,7 @@ O console mostra "Tempo esgotado" e depois suspende o jogo (sem "continuar") ou 
 - nos últimos 5 minutos (de jogo ou antes da hora de dormir), o fim fica âmbar e o anel pulsa devagar; a hora de dormir fica âmbar nos últimos 30;
 - Ⓐ e Ⓨ, os botões do responsável, aparecem em tamanho pequeno no canto superior direito, para que o rodapé mostre só o da criança;
 - Ⓐ abre o PlayGuard, nas telas do responsável, com o PIN; Ⓨ dá tempo extra dali mesmo, depois do PIN (os valores de *Tempo extra*, sem sair da tela da criança); Ⓑ sai do PlayGuard, sem perguntar nada;
+- Ⓧ *Pedir mais tempo*, o botão da criança: ela escolhe um dos valores de *Tempo extra* e o responsável recebe o pedido no Home Assistant, para aceitar ou recusar de qualquer lugar. Antes é preciso ativar *Pedidos de tempo* (desativado por padrão) com o PIN (*Home Assistant › Ordens recebidas*): até lá o botão só explica isso e não envia nada. A tela mostra como está o pedido (aguardando, aceito, recusado, sem resposta). Um pedido por vez, só em um dia com limite; ele expira após 30 minutos ou à meia-noite, e depois de uma recusa ou expiração é preciso esperar 5 minutos para pedir de novo.
 - enquanto o controle parental ainda estiver desbloqueado temporariamente (*Desbloquear temporariamente*), a tela abre oferecendo reativá-lo quando o PlayGuard fechar (*Reativar ao sair*) ou deixá-lo desbloqueado: a pergunta aparece quando a tela da criança surge, não quando a criança sai;
 - com *Preferências › Na inicialização › Iniciar na tela da criança*, o PlayGuard abre nela, no lugar da tela de bloqueio de *Para abrir o PlayGuard* (o PIN é pedido por Ⓐ e Ⓨ): as verificações da abertura e as telas delas (uma versão nova, o firmware, os primeiros passos) esperam o responsável entrar.
 
@@ -551,6 +552,7 @@ O que liga este console a outra coisa, uma linha para cada com o estado no fim: 
 - **Conexão**: como está a conexão, ao vivo. Dentro dela, o endereço, o usuário e a senha do broker e o nome do console: a tela que os outros homebrews Boréale compartilham.
 - **Dados publicados**: o que vai para o broker além do controle parental, com uma chave para cada coisa (tempo de jogo, jogos e seus ícones, o console, a rede, o hardware, o número de série, os relatórios de diagnóstico).
 - **Ordens recebidas**: perguntar no console, executar ou recusar; e se elas podem mudar o tempo de jogo (sim, por padrão).
+- **Pedidos de tempo** (desativado por padrão, ativado com o PIN): permite que a criança peça mais tempo na tela da criança. Com ele ativado, sua resposta no Home Assistant é aplicada sem pergunta no console, mesmo com *Perguntar no console*; só com um broker na Internet sem TLS ainda há confirmação ali. Se as ordens forem recusadas, os pedidos também.
 - **Sincronizar agora**: tudo é publicado de novo.
 - **Avançado**: o estado completo, o registro (uma tela própria: filtrar, exportar), o ID do console, a versão do MQTT, o prefixo dos tópicos, a descoberta pelo Home Assistant (em cinza quando a integração do Home Assistant está presente: quem decide é a opção dela, Ⓐ diz qual) e, enquanto ela estiver ativada, o prefixo dela.
 

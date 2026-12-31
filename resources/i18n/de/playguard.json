@@ -1843,8 +1843,13 @@
             "waiting_for_confirmation": "wartet auf eine Bestätigung",
             "busy": "PlayGuard konnte es gerade nicht tun",
             "no_group": "Diese Konsole ist mit keiner anderen verknüpft",
-            "no_common_limit": "Die Gruppe teilt heute keine Zeit"
-        }
+            "no_common_limit": "Die Gruppe teilt heute keine Zeit",
+            "no_request": "keine Anfrage mit dieser Kennung offen",
+            "requests_off": "Zeitanfragen sind auf der Konsole ausgeschaltet"
+        },
+        "time_requests": "Zeitanfragen",
+        "time_requests_body": "Ihr Kind kann dann auf seinem Bildschirm um mehr Zeit bitten. Ihre Antwort aus Home Assistant wird sofort angewendet, ohne Bestätigung auf der Konsole.\n\nBei einem öffentlichen Server ohne Verschlüsselung wird hier trotzdem nachgefragt.",
+        "time_requests_confirm": "Einschalten"
     },
     "modules": {
         "done": {
@@ -2158,7 +2163,21 @@
             "tomorrow": "Bis morgen!",
             "bed_now": "Zeit fürs Bett",
             "good_night": "Gute Nacht!",
-            "again": "Spiele wieder ab {}"
+            "again": "Spiele wieder ab {}",
+            "ask": "Um mehr Zeit bitten",
+            "asked": "{} angefragt: warte auf Antwort",
+            "granted": "{} bewilligt: viel Spaß!",
+            "declined": "Diesmal nicht",
+            "expired": "Keine Antwort auf deine Anfrage",
+            "ask_off": "Ein Elternteil muss zuerst „Zeitanfragen“ einschalten: Verbindungen › Home Assistant › Empfangene Befehle.",
+            "ask_newer": "Eine neuere Version von PlayGuard verwaltet die Anfragen: PlayGuard aktualisieren.",
+            "ask_offline": "Home Assistant ist gerade nicht erreichbar.",
+            "ask_refused": "Keine Anfrage möglich: Befehle aus Home Assistant sind ausgeschaltet.",
+            "ask_read_only": "PlayGuard ist schreibgeschützt: keine Anfrage möglich.",
+            "ask_pending": "Deine Anfrage wartet schon auf eine Antwort.",
+            "ask_cooldown": "Warte ein paar Minuten, bevor du wieder fragst.",
+            "ask_clock": "Die Uhr der Konsole ist nicht gestellt.",
+            "ask_update": "Der Boréale-Agent muss zuerst aktualisiert werden (Verbindungen)."
         },
         "dialog": {
             "unlock_short": "Die Altersbeschränkungen werden für die Änderung mit der gespeicherten Geheimzahl aufgehoben und danach wieder aktiviert."
@@ -2479,6 +2498,11 @@
         },
         "linked_people": {
             "what": "PlayGuard schlägt die Konten vor, die auf mehreren Konsolen gleich heißen, ohne Rücksicht auf Akzente und Großschreibung. Ohne deine Bestätigung wird nichts zugeordnet. Die übrigen ordnest du von Hand zu, Zeile für Zeile."
+        },
+        "time_requests": {
+            "what": "Ihr Kind kann auf dem Kinderbildschirm um mehr Zeit bitten, und Sie antworten aus Home Assistant, wenn Sie nicht bei der Konsole sind.",
+            "practice": "Standardmäßig aus: Schalten Sie es ein, bevor Sie es brauchen. Bis dahin erklärt die Taste des Kindes nur, dass es aus ist.",
+            "limits": "Eine Anfrage zur Zeit. Sie verfällt nach 30 Minuten oder um Mitternacht. Bei einem öffentlichen Server ohne Verschlüsselung wird Ihre Antwort auf der Konsole bestätigt. Abgelehnt, solange Befehle abgelehnt werden."
         }
     },
     "sections": {

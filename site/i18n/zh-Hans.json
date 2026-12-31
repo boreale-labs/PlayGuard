@@ -261,7 +261,7 @@
  "activity_alt": "“周”画面：水面上的柱形显示最近七天的游玩时间，旁边是所选那天的游戏",
  "ha_title": "不用起身，也能说“好”",
  "ha_text": "有了 Home Assistant，在手机上就能看到剩余时间，多给十五分钟，或结束游戏。启用之前一直关闭，并且只在您自己的网络内通信。",
- "ha_needs": "可选功能，处于早期预览。需要 Home Assistant、MQTT 代理和 PlayGuard 的可选模块。若要在主机旁没人时也执行指令，请将“{{app:sync/policy}}”设为“{{app:sync/policies/auto}}”。",
+ "ha_needs": "可选功能，处于早期预览。需要 Home Assistant、MQTT 代理和 PlayGuard 的可选模块。若要在主机旁没人时也执行指令，请将“{{app:sync/policy}}”设为“{{app:sync/policies/auto}}”。下一版本：孩子可以在主机上请求更多时间，您用手机回复。需要先在 PlayGuard 中开启“{{app:sync/time_requests}}”。",
  "ha_link": "了解 Home Assistant 集成",
  "ha_alt": "主机的 Home Assistant 仪表盘：剩余时间、已玩时间、就寝时间、正在玩的游戏和加时按钮",
  "works_title": "可搭配 PlayGuard 使用",

@@ -1843,8 +1843,13 @@
             "waiting_for_confirmation": "等待确认",
             "busy": "PlayGuard 现在无法执行",
             "no_group": "本机未与其他主机关联",
-            "no_common_limit": "小组今天没有共享时间"
-        }
+            "no_common_limit": "小组今天没有共享时间",
+            "no_request": "没有使用此标识的待处理请求",
+            "requests_off": "主机上的时间请求已关闭"
+        },
+        "time_requests": "时间请求",
+        "time_requests_body": "孩子可以在自己的画面上请求更多时间。您在 Home Assistant 中的回复会立即生效，无需在主机上确认。\n\n如果使用未加密的公共服务器，仍需在主机上确认。",
+        "time_requests_confirm": "开启"
     },
     "modules": {
         "done": {
@@ -2158,7 +2163,21 @@
             "tomorrow": "明天见！",
             "bed_now": "该睡觉了",
             "good_night": "晚安！",
-            "again": "{} 可以再玩"
+            "again": "{} 可以再玩",
+            "ask": "请求更多时间",
+            "asked": "已请求 {}：等待回复",
+            "granted": "已批准 {}：玩得开心！",
+            "declined": "这次不行",
+            "expired": "你的请求没有收到回复",
+            "ask_off": "请家长先开启“时间请求”：连接 › Home Assistant › 收到的指令。",
+            "ask_newer": "请求由更新版本的 PlayGuard 管理：请更新 PlayGuard。",
+            "ask_offline": "暂时无法连接 Home Assistant。",
+            "ask_refused": "无法请求：Home Assistant 的指令已关闭。",
+            "ask_read_only": "PlayGuard 处于只读模式，无法请求。",
+            "ask_pending": "你的请求正在等待回复。",
+            "ask_cooldown": "过几分钟再请求吧。",
+            "ask_clock": "主机时钟尚未设置。",
+            "ask_update": "请先更新 Boréale 代理（连接）。"
         },
         "dialog": {
             "unlock_short": "修改期间使用已保存的PIN码暂时解除家长控制，随后立即恢复。"
@@ -2479,6 +2498,11 @@
         },
         "linked_people": {
             "what": "PlayGuard 会提出在多台主机上同名的用户（忽略大小写和重音符号）。未经你确认不会做任何对应。其余用户请逐行手动对应。"
+        },
+        "time_requests": {
+            "what": "让孩子在儿童画面上请求更多时间，您不在主机旁时也能通过 Home Assistant 回复。",
+            "practice": "默认关闭：请在需要之前开启。开启前，孩子按下按钮只会看到该功能已关闭的说明。",
+            "limits": "一次只能有一个请求。30 分钟后或到午夜时失效。使用未加密的公共服务器时，回复需在主机上确认。指令被拒绝时无法使用。"
         }
     },
     "sections": {

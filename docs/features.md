@@ -211,6 +211,7 @@ The console shows "Time's up", then suspends the game (no "continue") or only wa
 - in the last 5 minutes (of play or before the bedtime), the end turns amber and the ring pulses slowly; the bedtime turns amber in its last 30;
 - Ⓐ and Ⓨ, the parent's keys, are said small at the top right, so the footer shows the child's alone;
 - Ⓐ opens PlayGuard, the parent's screens, with the PIN; Ⓨ gives extra time from there, after the PIN (the amounts of *Extra time*, the child screen staying); Ⓑ quits PlayGuard, asking nothing;
+- Ⓧ *Ask for more time*, the child's key: they pick one of the amounts of *Extra time* and the parent gets the request in Home Assistant, to grant or decline from anywhere. It needs *Time requests*, off by default, turned on first behind the parental PIN (*Home Assistant › Orders received*): until then the button says so and sends nothing. The screen says where the request stands (waiting, granted, declined, no answer). One request at a time, only on a day with a limit; it lapses after 30 minutes or at midnight, and a new one waits 5 minutes after a refusal or a lapse.
 - while parental controls are still unlocked temporarily (*Unlock temporarily*), the screen opens by offering to turn them back on when PlayGuard closes (*Turn back on when I quit*) or to leave them unlocked: asked as the child screen comes up, not as the child leaves;
 - with *Preferences › At start-up › Start on the child screen*, PlayGuard opens on it, in place of the lock screen of *To open PlayGuard* (its PIN is asked by Ⓐ and Ⓨ): the start-up checks and their screens (a new version, the firmware, the first steps) wait for the parent to come in.
 
@@ -556,6 +557,7 @@ What links this console to something else, a line each with its state at the end
 - **Connection**: how the link stands, live. Behind it, the broker's address, user and password, and the console's name: the screen the other Boréale homebrews share.
 - **Published data**: what goes to the broker beside the parental controls, a switch each (play time, games and their icons, the console, the network, the hardware, the serial number, the diagnostic reports).
 - **Orders received**: ask on the console, carry them out, or refuse them; and whether they may change the play timer (on by default).
+- **Time requests** (off by default, turned on with the parental PIN): lets the child ask for more time from the child screen. Once on, your answer from Home Assistant is applied with no question on the console, even with *Ask on the console*; only with a broker on the Internet without TLS is it still confirmed there. Refused orders refuse requests too.
 - **Sync now**: everything is published again.
 - **Advanced**: the status in full, the log (a screen of its own: filter, export), the console's id, the MQTT version, the topics' prefix, Home Assistant's discovery (greyed once the Home Assistant integration is there: its own option decides, A says which) and, while it is on, its prefix.
 

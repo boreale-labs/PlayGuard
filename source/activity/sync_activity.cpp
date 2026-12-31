@@ -291,7 +291,24 @@ Lines SyncActivity::orders_lines()
         else write();
     });
     timer.applies = [this]() { return applies(Setting::OrdersTimer, this->conf); };
-    return { policy, timer };
+    Line requests = settings_lines::toggle("sy_time_requests", "timer", "playguard/sync/time_requests"_i18n, [this]() { return this->conf.time_requests; }, [this](bool on) {
+        const auto write = [this, on]() {
+            SyncConf next = this->conf;
+            next.time_requests = on;
+            klog::info("ask", "time requests turned {}", on ? "on" : "off");
+            this->commit(next);
+        };
+        if (!on) return write();
+        // The answers then apply without a confirmation: the parent's PIN first.
+        if (!pin_lock::confirm()) {
+            klog::warn("ask", "time requests not turned on: the PIN was not entered");
+            ui::notify(pin_lock::refusal_text());
+            return this->refresh();
+        }
+        ui::confirm("playguard/sync/time_requests_body"_i18n, "playguard/sync/time_requests_confirm"_i18n, write, nullptr, true);
+    });
+    requests.help = "playguard/help/time_requests";
+    return { policy, timer, requests };
 }
 
 Lines SyncActivity::advanced_lines()

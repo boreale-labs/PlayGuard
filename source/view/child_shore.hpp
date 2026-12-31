@@ -17,7 +17,8 @@ class ChildShore : public horizon_scene::Screen
   public:
     ChildShore();
 
-    void show(const child_words::Says& says, const PtState& pt);
+    // `request`: what is said of the child's request for more time; "" with none.
+    void show(const child_words::Says& says, const PtState& pt, const std::string& request);
 
     aurore::View* getDefaultFocus() override { return this; }
 

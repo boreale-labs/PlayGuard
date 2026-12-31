@@ -1843,8 +1843,13 @@
             "waiting_for_confirmation": "wacht op een bevestiging",
             "busy": "PlayGuard kon het nu niet doen",
             "no_group": "Deze console is niet aan een andere gekoppeld",
-            "no_common_limit": "De groep deelt vandaag geen tijd"
-        }
+            "no_common_limit": "De groep deelt vandaag geen tijd",
+            "no_request": "er wacht geen verzoek met deze id",
+            "requests_off": "tijdverzoeken staan uit op de console"
+        },
+        "time_requests": "Tijdverzoeken",
+        "time_requests_body": "Je kind kan dan vanaf het eigen scherm om meer tijd vragen. Jouw antwoord vanuit Home Assistant wordt meteen toegepast, zonder bevestiging op de console.\n\nBij een openbare server zonder versleuteling wordt hier toch om bevestiging gevraagd.",
+        "time_requests_confirm": "Inschakelen"
     },
     "modules": {
         "done": {
@@ -2158,7 +2163,21 @@
             "tomorrow": "Tot morgen!",
             "bed_now": "Bedtijd",
             "good_night": "Welterusten!",
-            "again": "Weer spelen om {}"
+            "again": "Weer spelen om {}",
+            "ask": "Om meer tijd vragen",
+            "asked": "{} gevraagd: wachten op antwoord",
+            "granted": "{} toegekend: veel plezier!",
+            "declined": "Deze keer niet",
+            "expired": "Geen antwoord op je verzoek",
+            "ask_off": "Een ouder moet eerst ‘Tijdverzoeken’ aanzetten: Verbindingen › Home Assistant › Ontvangen opdrachten.",
+            "ask_newer": "Een nieuwere versie van PlayGuard beheert de verzoeken: werk PlayGuard bij.",
+            "ask_offline": "Home Assistant is nu niet bereikbaar.",
+            "ask_refused": "Vragen kan niet: opdrachten van Home Assistant staan uit.",
+            "ask_read_only": "PlayGuard is alleen-lezen: er kan niets gevraagd worden.",
+            "ask_pending": "Je verzoek wacht al op antwoord.",
+            "ask_cooldown": "Wacht een paar minuten voor je weer vraagt.",
+            "ask_clock": "De klok van de console is niet ingesteld.",
+            "ask_update": "De Boréale-agent moet eerst worden bijgewerkt (Verbindingen)."
         },
         "dialog": {
             "unlock_short": "Ouderlijk toezicht wordt voor de wijziging ontgrendeld met de opgeslagen pincode en daarna weer vergrendeld."
@@ -2479,6 +2498,11 @@
         },
         "linked_people": {
             "what": "PlayGuard stelt de accounts voor die op meerdere consoles dezelfde naam hebben, zonder op accenten en hoofdletters te letten. Niets wordt gekoppeld zonder je bevestiging. De andere koppel je met de hand, regel voor regel."
+        },
+        "time_requests": {
+            "what": "Laat je kind vanaf het kinderscherm om meer tijd vragen, en jou vanuit Home Assistant antwoorden als je niet bij de console bent.",
+            "practice": "Standaard uit: zet het aan voordat je het nodig hebt. Tot dan legt de knop van je kind alleen uit dat het uit staat.",
+            "limits": "Eén verzoek tegelijk. Het vervalt na 30 minuten of om middernacht. Bij een openbare server zonder versleuteling bevestig je je antwoord op de console. Geweigerd zolang opdrachten geweigerd worden."
         }
     },
     "sections": {

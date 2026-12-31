@@ -46,6 +46,7 @@ tree goes under another prefix.
 | `boreale/<id>/playguard/activity/<YYYY-MM-DD>` | yes | console → | A finished day's totals, published at the first cycle after local midnight. The console keeps the last 14 and clears older ones (empty retained publish). |
 | `boreale/<id>/playguard/names` | yes | console (app) → | Game and account names (games only), published by PlayGuard when it runs. |
 | `boreale/<id>/playguard/week` | yes | console (app) → | The 7-day table per game, for the homebrews together and per account, published by PlayGuard when it runs. |
+| `boreale/<id>/playguard/time_request` | yes | console → | A child's request for more time and where it stands: `schema` 1, `id`, `ts`, `expires_ts`, `minutes`, `status`, `granted_min` ([*Time requests*](#time-requests)). |
 | `boreale/<id>/playguard/<entity>/set` | yes (by the publisher) | → console | An order. Cleared by the console once handled. |
 | `boreale/<id>/playguard/event` | **no** | console → | One event per order handled: `command_applied`, `command_rejected`, `command_waiting` (an order waiting for PlayGuard or the parent); and what the console does on its own (the agent): `play_started`, `play_stopped`, `time_warning`, `play_blocked` |
 | `boreale/<id>/playguard/report` | yes | console → | The last diagnostic report, plain text, at most 128 KiB. Only when `publish_report` is on. |
@@ -644,6 +645,28 @@ file cannot be saved, the order is refused and nothing is written.
 There is **no** order that deletes parental controls, unlinks the companion
 app, or reads, sets or changes the PIN.
 
+### Time requests
+
+From the child screen, a child asks for more time. **Prerequisite:** the
+parent first turns *Time requests* on behind the PIN (*Connections › Home
+Assistant › Orders received*; `time_requests=1` in `sync.conf`, off by
+default). Without it nothing is published and an answer is refused
+(`requests_off`). The console publishes the request, retained, on
+`boreale/<id>/playguard/time_request`, and sends the event `time_requested`
+once (its `payload` is `<id>:<minutes>`, the order that grants what was asked).
+
+The answer is the order `time_request_answer`: `<id>:<minutes>` (5 to 180)
+grants, `<id>:0` declines. A grant is extra time applied **without a
+confirmation on the console**, under *ask* too, once, and only for the request
+that is waiting; the other checks stay (`policy_off`, `timer_writes_disabled`,
+`read_only`, `no_limit_today`, `console_locked`). With a broker on the
+Internet without TLS it is still confirmed on the console. `no_request`: none
+waits with this id; `expired`: that one expired. One request at a time; it
+expires unanswered after 30 minutes, at the change of day and when the setting
+is turned off, and 5 minutes pass after a refusal or an expiry before another.
+The whole contract is in [boreale-link's
+reference](https://github.com/boreale-labs/boreale-link/blob/main/docs/reference.md#time-requests).
+
 Rejection reasons (`event.reason`): `unknown_entity`, `invalid`,
 `out_of_range`, `policy_off` (policy is *off*), `timer_writes_disabled`,
 `read_only`, `not_confirmed` (declined on the console under *ask*, or the PIN
@@ -655,7 +678,7 @@ hold as the console reports it), `bedtime_off`,
 (the pauses or the weekly limit, while PlayGuard's `rules.json` is absent or
 unreadable; with PlayGuard open, the same order starts the file),
 `alarm_needed` (the console only warns when the time is up: its alarm is all
-that says so), `pctl_error` (with `rc`),
+that says so), `requests_off`, `no_request` (time requests), `pctl_error` (with `rc`),
 `busy`, `expired` (a retained one-shot order that waited too long; the app
 never sees it, the agent reports it).
 
@@ -668,7 +691,8 @@ never sees it, the agent reports it).
 ```
 
 `event_type`: `command_applied`, `command_rejected`, `command_waiting` (the
-agent keeps an order for PlayGuard to confirm under *ask*). `rc` is
+agent keeps an order for PlayGuard to confirm under *ask*),
+`time_requested` ([*Time requests*](#time-requests)). `rc` is
 `"0x…"` when the console answered, else `null`. `payload` is the order's text
 only when the console reads that order (a number out of range included), and
 `null` otherwise: whatever was sent under an order it does not know is not told
@@ -800,6 +824,7 @@ release's `CHANGELOG.md`) and the QR code that opens it in the Marketplace.
 | `config/playguard/nand/<system>/group_history.json` | PlayGuard (*Connections › Linked consoles › Play time of the other consoles*), behind the PIN; the agent only reads it | How much of each linked console's history is kept here (`schema` 1): `consoles`, each `{id, mode, from, days}`; `mode` `from` (with `from`, a date; `days` when PlayGuard set a length), `all` or `none`. No entry: the days that come through the broker. A console no longer linked is left out; a newer `schema` reads as no choice and is never written over; unknown keys are kept. |
 | `config/playguard/nand/<system>/sync/peers/<console>/` | the agent | What the linked console played, apart from this console's own readings: `<YYYY>.json` (`activity-daily`, `source` `console:<id>`), `names.json`, `today.json` and `index.json` (the days held, the place taken, the request in progress). PlayGuard reads it for *Activity*; erased on unlinking. |
 | `config/playguard/nand/<system>/sync/names.txt` | PlayGuard, after a read of the play log | `0100000000010000=Super Mario Odyssey`: the agent's "now playing". |
+| `config/playguard/nand/<system>/sync/time_request.txt` | whoever runs the link (the agent, or PlayGuard without it) | The child's request for more time (`schema` 1): one at a time, it outlives the app and a restart. A newer `schema` is left alone and no request is made. |
 | `config/playguard/nand/<system>/titles.txt` | PlayGuard, after each read of the play log and when it makes a forwarder | The titles that are not games (*Games and homebrews*), each with its name: `050537E2542E2000=homebrew:sphaira` (`homebrew`, `playguard` for PlayGuard's own forwarder, `system`, `game` for one the ID would misplace). Never deleted: a forwarder deleted since keeps its name. |
 | `config/playguard/nand/<system>/sync/titles.txt` | PlayGuard, with the record | The same without the names (`050537E2542E2000=homebrew`): what the agent reads before it publishes play time, `now_playing`, an event or an icon. A kind it does not know (a newer PlayGuard's) is read as `homebrew`: never published by its ID. |
 | `config/playguard/nand/<system>/sync/icons.txt` | PlayGuard, after it published or cleared game icons | `target=<8 hex>` (a hash of the broker's host, port and `<prefix>/<id>`), then `0100000000010000=40123`: each icon on the broker and its size in bytes (0: the game has none to publish). Read when PlayGuard starts. |
@@ -828,6 +853,7 @@ password.
 `console_name`, `topic_prefix` (`boreale`), `discovery_prefix`
 (`homeassistant`). `sync.conf`'s: `schema=3`, `policy` (`ask` / `auto` /
 `off`; the agent alone only applies `auto`), `remote_timer_writes`,
+`time_requests` (0: off, on by the parent behind the PIN; [*Time requests*](#time-requests)),
 `publish_report`, `publish_activity`, `publish_games`, `publish_icons`, `publish_console`,
 `publish_network`, `publish_hardware`, `publish_serial` (0: the serial number
 stays off the broker, on by default; it needs `publish_hardware` too) (see *What is
@@ -927,6 +953,9 @@ records and imports `agent_events.log`, as when its session opens.
 | 13 | `ReloadConfig` | | | Read `sync.conf` and `nro_state.txt` again (also done when their date changes). |
 | 14 | `GetLog` | | buffer: text | The agent's last 200 lines, oldest first. |
 | 16 | `PushGames` | buffer: JSON | | Publish `games`. |
+| 22 | `AskTime` | `AgentAskTime`: the minutes, whether today has a limit | | The child's request for more time. |
+| 23 | `GiveTime` | `u16` minutes | | Time given on the console: grants the waiting request. |
+| 24 | `GetTimeRequest` | | `AgentTimeRequest` | Where the request stands, and why none can be made. An agent from before answers `AGENT_RC_UNKNOWN_CMD`. |
 
 Everything but `Hello`, `GetStatus` and `GetLog` needs the session. The
 command dispatch is host-tested (`tests/agent/`); the HIPC framing runs only

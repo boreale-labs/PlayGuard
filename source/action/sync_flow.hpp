@@ -19,10 +19,12 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <vector>
 
+#include "sync/sync_ask.h"
 #include "sync/sync_engine.h"
 
 namespace sync_flow
@@ -90,5 +92,24 @@ std::vector<std::string> log_lines();
 std::string report_section();
 // After it, what the agent's watchdog wrote on the SD card. Any thread.
 std::string report_watchdog();
+
+// The child's request for more time (sync_ask.h), kept by whoever holds the
+// link: the agent, or PlayGuard's own session.
+struct TimeRequest
+{
+    bool          enabled = false;   // "Time requests" is on
+    bool          agent_old = false;   // the agent holds the link and knows no request: an update is due
+    SyncAskStatus status = SyncAsk_None;
+    uint16_t      minutes = 0;       // asked
+    uint16_t      granted = 0;       // given
+    uint64_t      ts = 0;            // made, POSIX seconds
+    SyncAskBlock  block = SyncAskBlock_None;   // why none can be made now, today taken as limited
+};
+TimeRequest time_request();
+// The child asks (the caller checked time_request().block): published at the
+// link's next turn.
+void ask_time(uint16_t minutes, bool limited_today);
+// Extra time given on the console itself: a waiting request is granted.
+void time_given(uint16_t minutes);
 
 }   // namespace sync_flow

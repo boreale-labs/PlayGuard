@@ -247,6 +247,15 @@ lien : supprimer le contrôle parental, délier l'appli mobile, et lire, défini
 ou changer le code PIN. Le mode lecture seule (un firmware que PlayGuard ne
 connaît pas encore) refuse tous les ordres.
 
+**Demandes de temps** (éteint par défaut) permet à votre enfant de demander
+plus de temps depuis l'écran enfant de PlayGuard. Activez-le d'abord, derrière
+le code PIN (*Connexions › Home Assistant › Ordres reçus*) : c'est un prérequis,
+et d'ici là le bouton de l'enfant se contente de l'expliquer. La demande
+apparaît ensuite dans Home Assistant, où vous l'accordez ou la refusez. Votre
+réponse s'applique **sans confirmation sur la console**, même avec *Demander
+sur la console* ; avec un broker sur Internet sans TLS, elle est encore
+confirmée sur la console.
+
 ## Exemples
 
 Un bouton de tableau de bord qui donne 30 minutes de plus :

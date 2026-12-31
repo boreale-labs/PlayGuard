@@ -232,6 +232,14 @@ parental controls, unlinking the phone app, and reading, setting or changing
 the PIN. Read-only mode (a firmware PlayGuard does not know yet) refuses every
 order.
 
+**Time requests** (off by default) lets your child ask for more time from
+PlayGuard's child screen. Turn it on first, behind the parental PIN
+(*Connections › Home Assistant › Orders received*): it is a prerequisite, and
+until then the child's button only says so. The request then shows in Home
+Assistant, where you grant or decline it. Your answer is applied **with no
+question on the console**, even with *Ask on the console*; with a broker on
+the Internet without TLS, it is still confirmed there.
+
 ## Examples
 
 A button on a dashboard that gives 30 minutes more:
