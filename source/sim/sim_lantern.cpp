@@ -181,11 +181,15 @@ class Shelf final : public lantern::Transport
         const auto            has = [&](const char* s) { return path.find(s) != std::string::npos; };
         if (signed_in && withdrawn(access)) return refuse(h, 401, "unauthorized");
         const auto closed = maintenance();
-        // A file `suspended`: the person who runs the server suspended this access.
-        const bool frozen = signed_in && paths::exists_or_pending(dir() + "/suspended");
+        // A file `suspended`: the person who runs the server suspended this access. A JSON object in it is what
+        // the server says of that ({"reason", "language", "until", "messages"}), else it says nothing, as before
+        // it could; the messages stay open unless "messages" is false.
+        const bool     frozen = signed_in && paths::exists_or_pending(dir() + "/suspended");
+        nlohmann::json why    = frozen ? suspension_said() : nlohmann::json();
+        const bool     talks  = why.is_object() && why.value("messages", true) && with_messages(m);
         if (has("/.well-known/lantern")) {
             nlohmann::json doc = handshake(signed_in, right, m);
-            if (frozen) doc["account"]["state"] = "frozen";
+            if (frozen) suspend(doc, std::move(why), talks);
             if (closed && (closed->active || signed_in)) doc["maintenance"] = told(*closed, signed_in);
             return answer(h, 200, doc.dump());
         }
@@ -200,7 +204,7 @@ class Shelf final : public lantern::Transport
         }
         if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
-        if (frozen) return refuse(h, 403, "account_frozen");
+        if (frozen && !(talks && has("/v1/messages"))) return refuse(h, 403, "account_frozen");
         // What it requires not met (nothing it keeps of this console): its messages and backups wait.
         if (requires_some(m) && !m.ends_with("-soon") && (has("/v1/messages") || has(BACKUPS))
             && !messages::state().value("telemetry", nlohmann::json::object()).contains("document"))
@@ -252,6 +256,28 @@ class Shelf final : public lantern::Transport
         if (all && m != "off") s.push_back("app_backups");
         if (all && with_messages(m)) s.push_back("messages");
         return s;
+    }
+
+    static nlohmann::json suspension_said()
+    {
+        std::string    text;
+        nlohmann::json said;
+        if (!paths::read_file(dir() + "/suspended", text) || !json_util::parse(text, &said) || !said.is_object()) return {};
+        return said;
+    }
+
+    // Nothing but the messages stays of a suspended access, and only when the server leaves them open.
+    static void suspend(nlohmann::json& doc, nlohmann::json why, bool talks)
+    {
+        doc["account"]["state"]  = "frozen";
+        doc["account"]["scopes"] = talks ? nlohmann::json::array({ "messages" }) : nlohmann::json::array();
+        for (const char* closed : { "library", "account", "app_backups", "telemetry" })
+            if (doc["features"].contains(closed)) doc["features"][closed] = 0;
+        if (!talks) doc["features"].erase("messages");
+        if (!why.is_object()) return;
+        why.erase("messages");
+        why["of"] = "account";
+        doc["account"]["suspension"] = std::move(why);
     }
 
     static std::string body_of(const lantern::Request& r) { return { reinterpret_cast<const char*>(r.body.data()), r.body.size() }; }

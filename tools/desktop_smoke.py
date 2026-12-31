@@ -5177,7 +5177,8 @@ if SERVER_BACKUP:
     time.sleep(1)
     suspended = os.path.join(shelf_dir, "suspended")
     with open(suspended, "w", encoding="utf-8") as f:
-        f.write("1")
+        json.dump({"reason": "The invoice of the shared shelf is still open.", "language": "en",
+                   "until": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 7 * 86400))}, f)
     key("Escape")              # the server's page, then the backups again
     time.sleep(1)
     key("Return")
@@ -5472,6 +5473,17 @@ if SERVER_MESSAGES:
         start("27_child", {"pin_lock": "open", "start_child": True}, most="poster")
         if [m for s in json.load(open(settings_file, encoding="utf-8"))["servers"].values() for m in s["told"]]:
             fail("a message came over the child screen")
+        # Suspended with a reason and an end date: the server's page says both, and the conversation stays open.
+        suspended = os.path.join(shelf_dir, "suspended")
+        with open(suspended, "w", encoding="utf-8") as f:
+            json.dump({"reason": "The invoice of the shared shelf is still open.", "language": "en",
+                       "until": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 7 * 86400))}, f)
+
+        def suspended_screens():
+            for name, keys in (("30_row", ("Right", "Down", "Down", "Return")), ("31_page", ("Return",)), ("32_talk", ("Return",))):
+                after(name, *keys)()
+        start("30_suspended", {"start_tab": "connections"}, then=suspended_screens)
+        os.remove(suspended)
         start("28_no_messages", {"start_tab": "connections"}, mode="open", then=after("29_no_row", "Right", "Down", "Return"))
     finish(next_starts)
 if SERVER_TERMS:
