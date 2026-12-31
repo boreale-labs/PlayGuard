@@ -22,6 +22,11 @@ FAQ = ["bypass", "ban", "children", "pin"]
 MORE = ["age", "forwarders", "undo", "games"]
 # Home Assistant's dashboard of PlayGuard, whole and for a phone (site/README.md says how it is taken).
 HA_SIZE, HA_PHONE = (1080, 1018), (760, 549)
+# Other people's projects that go with PlayGuard: key, name, author, address.
+# What each one needs is its text (site/i18n/); the README lists them too.
+WORKS_WITH = [("ask", "Ask for Time", "sobraghe", "https://github.com/sobraghe/ask-for-time"),
+              ("panel", "Parental Control panel", "sobraghe", "https://github.com/sobraghe/parental-control-panel"),
+              ("switchu", "SwitchU", "PoloNX", "https://github.com/PoloNX/SwitchU")]
 
 # ---- The place -----------------------------------------------------------
 
@@ -172,9 +177,14 @@ def body(t, links):
                 more=f'<p class="aside">{t("ha_needs")}</p><p><a href="{links["ha"]}">{t("ha_link")}</a></p>'),
     ])
     more = {"forwarders": f' <a href="{links["forwarders"]}">{t("fwd_link")}</a>'}
-    rows = landscape.rows([(t(f"more_{key}"), t(f"more_{key}_text") + more.get(key, "")) for key in MORE], phone="fold")
-    # Open, not folded: what a parent doubts is answered in plain sight.
+    # A sentence after another: no space between them in Japanese and Chinese.
     space = "" if t.lang.startswith(("ja", "zh")) else " "
+    rows = landscape.rows([(t(f"more_{key}"), t(f"more_{key}_text") + more.get(key, "")) for key in MORE], phone="fold")
+    works = landscape.rows(
+        (t("works_by").replace("{{name}}", name).replace("{{author}}", author),
+         f'{t(f"works_{key}_text")}{space}<a href="{url}" rel="noreferrer">{t("works_link")}</a>')
+        for key, name, author, url in WORKS_WITH)
+    # Open, not folded: what a parent doubts is answered in plain sight.
     further = {"children": f'{space}<a href="{links["replacement"]}">{t("faq_children_link")}</a>',
                "pin": f'{space}<a href="{links["locked_out"]}">{t("locked_out_link")}</a>'}
     questions = "\n".join(
@@ -207,6 +217,11 @@ def body(t, links):
     </section>
 
 {benefits}
+    <section class="section" id="works-with">
+      <div class="section-head"><h2>{t('works_title')}</h2><p>{t('works_intro')}</p></div>
+      {works}
+    </section>
+
     <section class="section" id="faq">
       <div class="section-head"><h2>{t('faq_title')}</h2><p>{t('faq_intro')}</p></div>
       <dl class="answers">

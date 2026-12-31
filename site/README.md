@@ -27,7 +27,9 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   the arc: `site.js`; without a script, one evening, still), the *Today*
   screen (with a clip of it, fifteen more minutes given; and, but on a
   phone, the tour, over the page: both fetched only when asked for), three
-  benefits with a screen each (the week, the activity, Home Assistant), the
+  benefits with a screen each (the week, the activity, Home Assistant), what
+  goes with PlayGuard (`#works-with`: other people's projects, named with
+  their authors, `WORKS_WITH`; the README lists them too), the
   hard questions, answered in plain sight (`#faq-<question>`: getting around
   it, bans, a limit per child, a forgotten PIN), what is left as rows, the
   install (with the firmware the latest release supports, read as below) and

@@ -88,12 +88,20 @@ If the console is still linked to Nintendo's [phone app](https://apps.apple.com/
 
 <sub>From left to right: rules, activity, child view. These show the Horizon look of the next version (`main`, and the simulator); 1.x releases up to now have the previous look.</sub>
 
+## Works with PlayGuard
+
+Projects made by others. Boréale neither writes nor checks them: take questions and problems to their authors.
+
+- [Ask for Time](https://github.com/sobraghe/ask-for-time), by sobraghe: the child asks for more time on the console and the parent answers from a phone. It also needs the panel below, with the same requirements.
+- [Parental Control panel](https://github.com/sobraghe/parental-control-panel), by sobraghe: a web page to manage play time from a phone or a computer. It needs PlayGuard connected to an MQTT broker; for now, its author says, the console has to connect without encryption.
+- [SwitchU](https://github.com/PoloNX/SwitchU), by PoloNX: a replacement HOME menu that keeps to the limits since its version 1.4.2.
+
 ## Known limits
 
 - The console has a single play timer, shared by every user: there is no limit per child.
 - Changing the console's clock starts the day's count again, and an emuMMC has parental controls of its own.
 - Someone with a computer and the SD card can get around it. [What to check](https://guard.boreale.dev/docs/troubleshooting/?utm_source=github&utm_medium=readme#the-child-played-past-the-limit)
-- A replacement HOME menu has to support the limits itself: [SwitchU](https://github.com/PoloNX/SwitchU) does from 1.4.2 ([details](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme#replacement-home-menus)).
+- A replacement HOME menu has to support the limits itself, as SwitchU does ([details](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme#replacement-home-menus)).
 
 ## Build
 
