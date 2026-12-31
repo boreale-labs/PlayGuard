@@ -54,6 +54,7 @@ Reading read()
         sysinfo_get(&r.sys);
     }
     ui::note_unlocked(r.status.temp_unlocked_ok, r.status.temp_unlocked);
+    ui::note_restriction(r.status.restriction_enabled_ok, r.status.restriction_enabled);
     // Paused for the parent here: the day as it is for the child.
     session_pause::shown_as_locked(&r.status, &r.pt);
     r.unlocked = r.status.temp_unlocked_ok && r.status.temp_unlocked;

@@ -294,6 +294,7 @@ void RestrictionsTab::refresh()
     perf::Timed timed("Restrictions refresh");   // the diagnostic report's timings
     pctl_status_fetch(&this->st);
     ui::note_unlocked(this->st.temp_unlocked_ok, this->st.temp_unlocked);
+    ui::note_restriction(this->st.restriction_enabled_ok, this->st.restriction_enabled);
     session_pause::shown_as_locked(&this->st, nullptr);   // the restrictions as they are for the child
     klog::verbose("tab", "restrictions: refresh (level {} ok {}, age {}, org {} ok {})", this->st.safety_level, this->st.safety_level_ok,
                   this->st.settings_ok ? (int)this->st.settings.rating_age : -1, this->st.rating_org, this->st.rating_org_ok);

@@ -16,7 +16,6 @@ notice_logic::Rules table()
     // changes seen outside and the limits to put back.
     return notice_logic::Rules({
         { .id = "pin_missing", .tab = "protection" },
-        { .id = "unlocked" },   // on no tab: the header's pill says it already
         { .id = "alarm_off", .tab = "play_timer", .ignorable = true },
         { .id = "not_counting", .tab = "play_timer" },
         { .id = "outside", .tab = "dashboard" },

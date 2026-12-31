@@ -5,6 +5,7 @@
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <optional>
 #include <cstdint>
 #include <functional>
 #include <iterator>
@@ -126,6 +127,12 @@ bool known_unlocked();
 // (action/session_pause), not one to turn back on: said calmly.
 void note_paused(bool paused);
 bool known_paused();
+// Parental controls on or off, as last read by any tab (no value yet, or
+// `valid` false: the read failed, keep the previous one).
+void note_restriction(bool valid, bool enabled);
+std::optional<bool> known_restriction();
+// Fired when what the three above say changes (view/parental_mark).
+aurore::VoidEvent* parental_changed();
 
 // PlayGuard's own theme keys (ui/palette.hpp) in both variants, with the
 // pairs they keep readable: before the window, whose theme file then

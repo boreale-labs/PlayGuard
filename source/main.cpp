@@ -112,6 +112,7 @@
 #include "view/made_in_france.hpp"
 #include "view/horizon_scene.hpp"
 #include "view/notice_bell.hpp"
+#include "view/parental_mark.hpp"
 #include "view/play_days.hpp"
 #include "view/play_hours.hpp"
 #include "view/pt_ring.hpp"
@@ -498,6 +499,7 @@ void register_views()
     aurore::Application::registerXMLView("CadranWeekView",  CadranWeekView::create);
 
     NoticeBell::install();   // the bell goes in the header's row at the right
+    ParentalMark::install();   // and the parental controls' state beside it
     horizon_scene::install_headers();
 }
 

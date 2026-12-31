@@ -1920,7 +1920,6 @@
         "data": "PlayGuard のファイルが破損していました",
         "data_toast": "PlayGuard のファイルが破損していました。お知らせ（Y）をご覧ください。",
         "unlocked": "みまもり設定が一時的に解除されています",
-        "unlocked_detail": "再びロックするまで、制限なしで遊べます。",
         "extra_restore_detail": "以前の日に追加した延長時間で、この制限がまだ上がっています。",
         "stop_restore_detail": "以前の日の「{}」で、この制限はまだいつもより低くなっています。",
         "new_account": "新しいユーザーアカウント",
@@ -2053,7 +2052,6 @@
         "pill": {
             "pc_on": "みまもり設定 有効",
             "pc_off": "無効",
-            "unlocked": "解除中",
             "paused": "みまもり設定 一時停止中",
             "timer_on": "タイマー作動中",
             "timer_off": "カウント一時停止",

@@ -105,10 +105,11 @@ bool pill(cadran::PillMode& mode)
         mode.icon = "pause";
         mode.tone = cadran::Tone::OK;
         kind = Kind::PAUSED;
-    } else if (unlocked) {
-        mode.text = "playguard/cadran/pill/unlocked"_i18n;
-        mode.icon = "unlock";
-        kind = Kind::UNLOCKED;
+    } else if (unlocked && !app::read_only()) {
+        // No words: the icon beside the bell says it (view/parental_mark),
+        // and what the tab asked to say would be wrong.
+        mode.text = "";
+        return true;
     } else if (app::read_only()) {
         mode.text = "cadran/pill/read_only"_i18n;
         mode.icon = "pencil-off";
