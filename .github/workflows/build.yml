@@ -1255,7 +1255,7 @@ jobs:
         run: git -C library/aurore submodule update --init --recursive --depth 1 library/lib/extern/nanovg
       - name: Toolchain image
         env:
-          IMAGE: ghcr.io/boreale-labs/ounce-devkit-drako3d@sha256:eca9d1c000ed4cf851531dafb0935bf0834f00162c933513ccdf7d6c75894d1b # recipe d45a3adaf5fc
+          IMAGE: ghcr.io/boreale-labs/ounce-devkit-drako3d@sha256:404169899eca214e8f85c8fabecf7868295ebe81677334760a4e3eb237dae619 # recipe 00b8ef60b3e5
         run: |
           docker pull --quiet "$IMAGE"
           docker tag "$IMAGE" playguard-switch2
