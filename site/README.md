@@ -15,8 +15,9 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   `landscape.header()`, `landscape.footer()`, `landscape.css` and
   `chrome.js`, a night in the dark theme and a dawn in the light one, the
   visitor's system deciding. `site.css` and `site.js` keep what is
-  PlayGuard's own: its scene's arc, the evening to plan, the tour and the
-  documentation. The web simulator keeps its own theme.
+  PlayGuard's own: its scene's arc, the evening to plan, the tour, the
+  compatibility page and the documentation's styles. The web simulator keeps
+  its own theme.
 - **The home page** is `tools/site_home.py`. Its place is a house on the
   shore with the day's play time as an arc over it, which the lake closes
   into the ring of the *Today* screen: 1 h 20 min of 2 h, as in the
@@ -58,7 +59,7 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   screens as the simulator shows them in that language (below), English where
   there are none (a local build), in its dark theme. A table of screenshots
   under their names becomes captioned figures (`screenshot_table()`), one per
-  row on a phone, which open larger over the page (`site.js`: swipe or the
+  row on a phone, which open larger over the page (`product.js`: swipe or the
   arrows, down or Esc to close).
 - **On a phone** (an iPhone in Safari or Edge, the same WebKit): no field
   under 16px (iOS zooms into one), 44px to touch, the page beside the notch
@@ -93,7 +94,7 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
   next version); a copy button on each block of code; a
   page that prints as its text alone (its folded parts open); an icon for an
   iPhone's home screen (`images/apple-touch-icon.png`, from Boréale's brand kit).
-- **The documentation's search**: a box above its pages (`site.js`), over
+- **The documentation's search**: a box above its pages (`product.js`), over
   `docs/search.json`, each section of the language's pages, the home page's
   questions and each release of the changelog; every word typed
   must be in the section, accents or not, and is marked in the results; `/` to search, the
@@ -101,7 +102,7 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
 - **The changelog** (`/changelog/`, `CHANGELOG.md` in each language's page,
   its notes in English) and `releases.atom`, a feed of the releases.
 - **The page not found** (`404.html`, served at any address) in every
-  language: `site.js` shows the one of the address' folder (`/fr/…`), else
+  language: `lang.js` shows the one of the address' folder (`/fr/…`), else
   the visitor's.
 - **For search engines and AI assistants**: absolute links (the canonical
   page, each language's, the preview image), `sitemap.xml`, structured data
@@ -165,7 +166,10 @@ PlayGuard's website, on GitHub Pages: <https://guard.boreale.dev/>.
 ## How it is made
 
 `tools/build_site.py <out-dir>` (Python 3 and Python-Markdown) writes the
-pages; no framework, nothing to install but that.
+pages; no framework, nothing to install but that. What the apps' sites share
+(the languages, the documentation in two versions, the changelog, the search,
+`llms.txt`) is boreale-site's `boreale_site/product.py`, which
+`build_site.py` subclasses with what is PlayGuard's alone.
 
 - `site/i18n/<language>.json` — the home page's and the header's texts, one
   catalog per language (`en-US.json` the reference: a text missing from
@@ -190,8 +194,7 @@ pages; no framework, nothing to install but that.
   site's pages, and any other file of the repository links to GitHub. A
   change to `docs/` is a change to the site.
 - `site/assets/` — `site.css` (over boreale-site's `landscape.css`),
-  `site.js` (the evening, the tour, the documentation's search and
-  screenshots), `moved.js` (what the site kept in the browser before, moved
+  `site.js` (the evening, the tour, the compatibility page's check), `moved.js` (what the site kept in the browser before, moved
   or removed once, until 2027-01-31) and `shots/` (the home page's screens).
 - **The home page's screens** are in the repository, `site/assets/shots/`, in
   each language and both themes, in Horizon: from main's simulator until
@@ -214,7 +217,9 @@ pages; no framework, nothing to install but that.
   header's two menus and their texts (its `i18n/`, which `site/i18n/` does
   not repeat: the build stops if it does), the links out and their UTM
   tags, the audience, the checks every site passes, and the assets copied
-  into `assets/` at the build (`boreale.copy_assets()`): `boreale.css`
+  into `assets/` at the build (`boreale.copy_assets()`, and `product.js`: the
+  documentation's search, larger screenshots and copy buttons, the
+  changelog): `boreale.css`
   (Boréale's colours and fonts, the two menus), `landscape.css`, its pictures and `chrome.js`
   (the look, above), `boreale.js` (where the menus open), `lang.js` (the language chosen, the header, above), the
   sites' marks, Umami's tracker and the fonts (Sora for the
