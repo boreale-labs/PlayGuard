@@ -59,6 +59,16 @@ std::string mode()
     return m ? m : "";
 #endif
 }
+// What it asks to be told of a backup (SPEC.md § 9.5), as <data folder>/sim_lantern/asks says:
+// "optional", "proposed" or "required"; nothing without the file. What an upload told is written
+// beside, in sim_lantern/told.
+std::string asked_of_backups()
+{
+    std::string text;
+    if (!paths::read_file(paths::data_dir() + "/sim_lantern/asks", text)) return "";
+    text.erase(text.find_last_not_of(" \r\n") + 1);
+    return text == "optional" || text == "proposed" || text == "required" ? text : "";
+}
 // Its maintenance, while <data folder>/sim_lantern/maintenance is there: "planned" begins ten minutes
 // after the file was written, anything else as it was; an hour and a half long.
 struct Maintenance
@@ -310,6 +320,7 @@ class Shelf final : public lantern::Transport
                                { "features", { { "library", 1 }, { "pairing", 1 }, { "account", signed_in ? 1 : 0 }, { "app_backups", may ? 1 : 0 } } },
                                { "limits", { { "page_size", 500 }, { "app_backup_size", 8388608 }, { "app_backups_kept", 10 },
                                              { "app_backups_new", m != "closed" } } } };
+        if (const std::string asked = asked_of_backups(); !asked.empty()) doc["limits"]["app_backup_parts"] = asked;
         if (!signed_in) doc["account"] = { { "state", "anonymous" }, { "scopes", nlohmann::json::array() }, { "bound", false } };
         else doc["account"] = { { "state", "active" }, { "scopes", scopes(right, m) }, { "bound", false } };
         if (signed_in && with_messages(m)) {
@@ -380,6 +391,8 @@ class Shelf final : public lantern::Transport
             const std::string how = header_of(r, "Lantern-Save-Encryption");
             const size_t      key = how.find("key_id=");
             if (key == std::string::npos) return refuse(h, 422, "not_encrypted");
+            const std::string told = header_of(r, "Lantern-App-Backup-Parts");
+            if (asked_of_backups() == "required" && told.empty()) return refuse(h, 403, "forbidden");
             int next = 1;
             for (const Kept& k : all) next = std::max(next, std::atoi(k.id.c_str() + 2) + 1);
             char name[16];
@@ -387,6 +400,7 @@ class Shelf final : public lantern::Transport
             const Kept one{ dir() + "/" + name + "." + how.substr(key + 7) + ".bak", name, how.substr(key + 7) };
             std::string why;
             if (!paths::ensure_dir(dir()) || !paths::atomic_write(one.file, bytes, &why)) return refuse(h, 500, "storage");
+            if (!told.empty()) (void)paths::atomic_write(dir() + "/told", told + " " + header_of(r, "Lantern-App-Version"));
             nlohmann::json said = entry(one);
             said["schema"] = 1;
             return answer(h, 201, said.dump());

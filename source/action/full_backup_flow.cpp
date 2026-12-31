@@ -495,7 +495,23 @@ void choose_and_restore(std::function<void()> refresh)
     ui::pick("playguard/full_backup/pick_title"_i18n, labels, 0, [names, refresh](int i) { open_file((*names)[(size_t)i], refresh); }, false, details, icons);
 }
 
-bool make(std::string* bytes, std::string* print, std::string* why)
+std::vector<Kind> kinds()
+{
+    // In full_backup::part_ids' order.
+    const std::vector<Kind> named = {
+        { part::ACTIVITY, "playguard/server/parts/activity"_i18n, "history" },
+        { full_backup::CONTROLS, "playguard/server/parts/controls"_i18n, "shield" },
+        { part::RULES, "playguard/server/parts/rules"_i18n, "timer" },
+        { part::PROFILES, "playguard/server/parts/profiles"_i18n, "list" },
+        { part::SETTINGS, "playguard/server/parts/settings"_i18n, "settings" },
+        { part::NAMES, "playguard/server/parts/names"_i18n, "tag" },
+        { part::COVERS, "playguard/server/parts/covers"_i18n, "eye" },
+        { part::OWNERS, "playguard/server/parts/owners"_i18n, "users" },
+    };
+    return named;
+}
+
+bool make(std::string* bytes, std::string* print, std::vector<std::string>* parts, std::string* why)
 {
     // No PIN here: the caller asked, or the parent agreed to one a day.
     const auto asked = ui::from_ui<std::shared_ptr<Now>>([]() { return s_busy ? nullptr : std::make_shared<Now>(read_now()); });
@@ -505,12 +521,14 @@ bool make(std::string* bytes, std::string* print, std::string* why)
         return false;
     }
     const std::shared_ptr<Now> now = *asked;
-    if (!ui::from_queue<bool>([now]() { return read_totals(*now), true; })) {
+    // The console's totals go with the play history only.
+    const bool history = !parts || std::find(parts->begin(), parts->end(), part::ACTIVITY) != parts->end();
+    if (history && !ui::from_queue<bool>([now]() { return read_totals(*now), true; })) {
         *why = "PlayGuard is closing";
         return false;
     }
     ui::settle_writes();   // what was just chosen is on the SD card
-    *bytes = full_backup::make(now->at, app::version(), now->console, now->controls, now->shared, false, why, print);
+    *bytes = full_backup::make(now->at, app::version(), now->console, now->controls, now->shared, false, why, print, parts);
     return !bytes->empty();
 }
 

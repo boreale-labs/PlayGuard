@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "Verschlüsselte Sicherungen",
         "signed_out": "Neu anmelden",
-        "what": "Spielverlauf, Limits und Einstellungen"
+        "parts": {
+            "activity": "Spielverlauf",
+            "controls": "Altersbeschränkungen",
+            "rules": "Pausen und Wochenlimit",
+            "profiles": "Profile",
+            "settings": "Einstellungen von PlayGuard",
+            "names": "gewählte Namen",
+            "covers": "gewählte Bilder",
+            "owners": "wer die Homebrews spielt"
+        }
     },
     "help": {
         "advanced": {

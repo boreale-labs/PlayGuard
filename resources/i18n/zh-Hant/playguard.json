@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "加密備份",
         "signed_out": "請重新登入",
-        "what": "活動紀錄、限制和設定"
+        "parts": {
+            "activity": "遊玩紀錄",
+            "controls": "家長監護",
+            "rules": "休息和每週上限",
+            "profiles": "設定檔",
+            "settings": "PlayGuard的設定",
+            "names": "自選的名稱",
+            "covers": "自選的圖片",
+            "owners": "誰在玩Homebrew"
+        }
     },
     "help": {
         "advanced": {

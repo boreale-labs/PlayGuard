@@ -74,8 +74,8 @@ The latest release. Fixes are not backported.
 - **The encrypted backups** (*Connections › Lantern server*) — a backup leaving without the
   parent's agreement, or in a form its server can read; the PIN, the servers' addresses, an
   access or the recovery phrase reaching a backup, a log, the diagnostic report or an upload;
-  a server whose key changed taken without asking; or a backup sent back damaged or changed
-  that PlayGuard restores.
+  a server whose key changed taken without asking; what a backup holds told to a server without
+  the box being ticked for it; or a backup sent back damaged or changed that PlayGuard restores.
 
 ## What is not
 

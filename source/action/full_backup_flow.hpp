@@ -25,9 +25,16 @@ void choose_and_restore(std::function<void()> refresh);
 
 // The same backup, for a server rather than the SD card
 // (action/server_backup_flow), which asked for the PIN.
-// The file's bytes and what tells it from another (full_backup::make): off the
-// UI thread, which it asks. False with why.
-bool make(std::string* bytes, std::string* print, std::string* why);
+// The file's bytes and what tells it from another (full_backup::make, which
+// `parts` goes to): off the UI thread, which it asks. False with why.
+bool make(std::string* bytes, std::string* print, std::vector<std::string>* parts, std::string* why);
+// The parts a backup can hold, for a choice and for what a server is told:
+// their ids, names for the middle of a sentence, and icons.
+struct Kind
+{
+    std::string id, name, icon;
+};
+std::vector<Kind> kinds();
 // What one holds, named in the person's language. Any thread.
 struct Line
 {
