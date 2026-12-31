@@ -5188,6 +5188,38 @@ if SERVER_BACKUP:
     key("Return")              # Try again
     time.sleep(2)
     shot("14d_lifted")
+    # A server that asks what the backups hold: said on the screen, chosen part by part.
+    asks = os.path.join(shelf_dir, "asks")
+    with open(asks, "w", encoding="utf-8") as f:
+        f.write("proposed")
+    key("Escape")              # the server's page, then the backups again
+    time.sleep(1)
+    key("Return")
+    time.sleep(2)
+    shot("14e_asked")          # nothing said yet: a server that only proposes it
+    key("Down")                # What my backups hold, under Back up now
+    key("Return")
+    time.sleep(1.5)
+    shot("14f_parts")          # the focus on Save
+    key("Left")                # the kinds of data
+    time.sleep(1)
+    key("Return")              # one left out: the older backups are said to go
+    time.sleep(1)
+    shot("14g_part_out")
+    key("Return")              # and back
+    time.sleep(1)
+    key("Right")               # Save
+    key("Return")
+    time.sleep(1.5)
+    shot("14h_told")
+    agreed = json.load(open(os.path.join(data_dir, "backups.json"), encoding="utf-8"))
+    if agreed.get("answered") != "proposed" or agreed.get("tell") is not True or agreed.get("left_out"):
+        fail(f"the choice of what the backups hold was not noted: {agreed}")
+    os.remove(asks)
+    key("Escape")
+    time.sleep(1)
+    key("Return")
+    time.sleep(2)
     key("Down", 3)
     key("Left")
     key("Return")
@@ -5221,7 +5253,7 @@ if SERVER_BACKUP:
     for name in ("servers.json", "lantern.json", "backups.json", "sim_lantern/state.json"):
         with open(lantern_file(data_dir, name), "rb") as f:
             signed[name] = f.read()
-    key("Down", 2)             # Stop the backups
+    key("Down", 3)             # Stop the backups
     key("Return")
     time.sleep(1)
     shot("21_stop")

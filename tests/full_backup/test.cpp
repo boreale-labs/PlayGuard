@@ -180,6 +180,72 @@ void test_holds()
     CHECK(holds("no backup").empty());
 }
 
+// The encrypted backups hold the parts chosen, and say which they are.
+void test_parts()
+{
+    Card card("full_parts");
+    old_console();
+    const std::string controls = R"({"schema":1})", shared = R"({"schema":1,"language":"fr"})";
+    Console here = console("aaaa", 10800, 7200);
+    std::string error, print, all_print;
+
+    std::vector<std::string> parts = part_ids();
+    const std::string whole = make(when(), "1.5.0", here, controls, shared, false, &error, &all_print, &parts);
+    REQUIRE(!whole.empty());
+    CHECK(parts == part_ids());
+    // Everything chosen is what a file on the SD card holds.
+    CHECK(!make(when(), "1.5.0", here, controls, shared, false, &error, &print).empty() && print == all_print);
+
+    // Only what is wanted, and what it had nothing for is taken out.
+    parts = { part::OWNERS, part::SETTINGS, "from_later" };
+    const Contents some = opened(make(when(), "1.5.0", here, "", shared, false, &error, &print, &parts));
+    CHECK((parts == std::vector<std::string>{ part::OWNERS, part::SETTINGS }));
+    CHECK(print != all_print);
+    std::vector<std::string> names;
+    for (const auto& [name, content] : some.pack.files) names.push_back(name);
+    CHECK((names == std::vector<std::string>{ "accounts.json", "settings.json", "systems/emummc/homebrew_owners.json" }));
+    std::vector<std::string> ids;
+    for (const Held& h : holds(backup_pack::write(when(), some.pack))) ids.push_back(h.id);
+    CHECK((ids == std::vector<std::string>{ part::SETTINGS, part::OWNERS }));
+    CHECK(origin(some, here) == Origin::Same);   // no history to compare
+
+    // A part wanted and not read: no backup goes short.
+    parts = { CONTROLS, part::SETTINGS };
+    CHECK(make(when(), "1.5.0", here, "", shared, false, &error, nullptr, &parts).empty() && !error.empty());
+    parts = { part::SETTINGS };
+    CHECK(make(when(), "1.5.0", here, controls, "", false, &error, nullptr, &parts).empty());
+    here.totals_ok = false;
+    parts = { part::ACTIVITY };
+    CHECK(make(when(), "1.5.0", here, controls, shared, false, &error, nullptr, &parts).empty());
+    // Left out, it does not matter.
+    parts = { part::RULES };
+    CHECK(!make(when(), "1.5.0", here, "", "", false, &error, nullptr, &parts).empty() && parts.size() == 1);
+    // Nothing in what is wanted.
+    std::remove((paths::profiles_dir() + "/School week.json").c_str());
+    parts = { part::PROFILES };
+    CHECK(make(when(), "1.5.0", here, controls, shared, false, &error, nullptr, &parts).empty());
+}
+
+// A backup that lacks parts puts back the others and leaves the rest here.
+void test_partial_restore()
+{
+    std::string bytes;
+    {
+        Card card("full_partial_from");
+        old_console();
+        std::string error;
+        std::vector<std::string> parts = { part::NAMES, part::RULES };
+        bytes = make(when(), "1.5.0", console("aaaa", 10800, 7200), "", "", false, &error, nullptr, &parts);
+    }
+    Card card("full_partial_to");
+    archive({ row("2026-12-21", RACER, "", 60) });
+    const Contents from = opened(bytes);
+    const Console here = console("aaaa", 10800, 7200);
+    const Report report = restore_both(from, here, choose(from, here, origin(from, here)));
+    CHECK(report.count(part::NAMES) == 1 && report.count(part::RULES) == 1 && report.size() == 2);
+    CHECK(archived().size() == 1 && carried_play::load(sys("")).rows.empty());
+}
+
 void test_files()
 {
     Card card("full_files");
@@ -598,6 +664,8 @@ int main()
     paths::set_nand("emummc");
     test_content();
     test_holds();
+    test_parts();
+    test_partial_restore();
     test_print();
     test_files();
     test_linked_consoles();

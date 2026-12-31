@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "Cópias encriptadas",
         "signed_out": "Inicie sessão de novo",
-        "what": "histórico de jogo, limites e definições"
+        "parts": {
+            "activity": "histórico de jogo",
+            "controls": "controlo parental",
+            "rules": "pausas e limite semanal",
+            "profiles": "perfis",
+            "settings": "definições do PlayGuard",
+            "names": "nomes escolhidos",
+            "covers": "imagens escolhidas",
+            "owners": "quem joga os homebrews"
+        }
     },
     "help": {
         "advanced": {

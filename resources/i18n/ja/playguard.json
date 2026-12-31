@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "暗号化バックアップ",
         "signed_out": "もう一度サインイン",
-        "what": "プレイ記録、制限、設定"
+        "parts": {
+            "activity": "プレイ記録",
+            "controls": "保護者による使用制限",
+            "rules": "休憩と週間の上限",
+            "profiles": "プリセット",
+            "settings": "PlayGuardの設定",
+            "names": "選んだ名前",
+            "covers": "選んだ画像",
+            "owners": "Homebrewをプレイする人"
+        }
     },
     "help": {
         "advanced": {

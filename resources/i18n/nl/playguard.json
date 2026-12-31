@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "Versleutelde back-ups",
         "signed_out": "Meld je opnieuw aan",
-        "what": "speelgeschiedenis, limieten en instellingen"
+        "parts": {
+            "activity": "speelgeschiedenis",
+            "controls": "ouderlijk toezicht",
+            "rules": "pauzes en weeklimiet",
+            "profiles": "profielen",
+            "settings": "instellingen van PlayGuard",
+            "names": "gekozen namen",
+            "covers": "gekozen afbeeldingen",
+            "owners": "wie de homebrews speelt"
+        }
     },
     "help": {
         "advanced": {

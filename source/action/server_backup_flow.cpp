@@ -39,10 +39,11 @@ app_backup_flow::App app_of(std::function<void()> refresh)
 {
     app_backup_flow::App app;
     app.homebrew = HOMEBREW;
-    app.what     = "playguard/server/what"_i18n;
+    for (full_backup_flow::Kind& kind : full_backup_flow::kinds())
+        app.parts.push_back({ std::move(kind.id), std::move(kind.name), std::move(kind.icon) });
     app.make     = [](app_backup_flow::Made* made, std::string* why) {
         keep_awake::Guard awake("server backup");
-        return full_backup_flow::make(&made->content, &made->print, why);
+        return full_backup_flow::make(&made->content, &made->print, &made->parts, why);
     };
     app.contents = [](const std::string& content) {
         std::vector<app_backup::Item> items;

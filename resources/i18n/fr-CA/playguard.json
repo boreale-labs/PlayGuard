@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "Sauvegardes chiffrées",
         "signed_out": "À reconnecter",
-        "what": "historique de jeu, limites et réglages"
+        "parts": {
+            "activity": "historique de jeu",
+            "controls": "contrôle parental",
+            "rules": "pauses et limite de la semaine",
+            "profiles": "profils",
+            "settings": "réglages de PlayGuard",
+            "names": "noms choisis",
+            "covers": "images choisies",
+            "owners": "qui joue aux homebrews"
+        }
     },
     "help": {
         "advanced": {

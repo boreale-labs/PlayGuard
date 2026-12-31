@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "Backup cifrati",
         "signed_out": "Accedi di nuovo",
-        "what": "cronologia di gioco, limiti e impostazioni"
+        "parts": {
+            "activity": "cronologia di gioco",
+            "controls": "filtro famiglia",
+            "rules": "pause e limite settimanale",
+            "profiles": "profili",
+            "settings": "impostazioni di PlayGuard",
+            "names": "nomi scelti",
+            "covers": "immagini scelte",
+            "owners": "chi gioca agli homebrew"
+        }
     },
     "help": {
         "advanced": {

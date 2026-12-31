@@ -103,21 +103,58 @@ bool take(backup_pack::Pack& pack, const std::string& path, const std::string& n
     return true;
 }
 
-bool take_system(backup_pack::Pack& pack, const std::string& system, std::string* error)
+using Wanted = std::function<bool(const char*)>;
+
+bool take_system(backup_pack::Pack& pack, const std::string& system, const Wanted& wanted, bool strict, std::string* error)
 {
     const std::string dir = system_dir(system);
-    for (const std::string& name : paths::list_files(dir + "/activity", ".json"))
-        if (year_file(name) && !take(pack, dir + "/activity/" + name, in_system(system, "activity/" + name), error)) return false;
-    for (const char* name : { OWNERS_JSON, NAMES_JSON, COVERS_JSON, CARRIED_JSON, RULES_JSON })
-        if (!take(pack, dir + "/" + name, in_system(system, name), error)) return false;
+    if (wanted(part::ACTIVITY)) {
+        for (const std::string& name : paths::list_files(dir + "/activity", ".json"))
+            if (year_file(name) && !take(pack, dir + "/activity/" + name, in_system(system, "activity/" + name), error)) return false;
+    }
+    const std::pair<const char*, const char*> files[] = { { OWNERS_JSON, part::OWNERS },     { NAMES_JSON, part::NAMES },
+                                                          { COVERS_JSON, part::COVERS },     { CARRIED_JSON, part::ACTIVITY },
+                                                          { RULES_JSON, part::RULES } };
+    for (const auto& [name, id] : files)
+        if (wanted(id) && !take(pack, dir + "/" + name, in_system(system, name), error)) return false;
     // The copies the list names; one missing or none of PlayGuard's is left out.
     const auto covers = pack.files.find(in_system(system, COVERS_JSON));
     if (covers == pack.files.end()) return true;
     for (const auto& [id, cover] : game_covers::parse(covers->second).by_title) {
-        const std::vector<uint8_t> jpeg = game_covers::read_copy(game_covers::copy_path(dir, id));
-        if (!jpeg.empty()) pack.files[in_system(system, "covers/" + title_id::text(id) + ".jpg")].assign(jpeg.begin(), jpeg.end());
+        const std::string path = game_covers::copy_path(dir, id);
+        const std::vector<uint8_t> jpeg = game_covers::read_copy(path);
+        if (!jpeg.empty()) {
+            pack.files[in_system(system, "covers/" + title_id::text(id) + ".jpg")].assign(jpeg.begin(), jpeg.end());
+            continue;
+        }
+        std::string bytes;
+        if (strict && paths::exists_or_pending(path) && !paths::read_file(path, bytes)) {
+            klog::error("backup", "full backup: {} cannot be read", path);
+            if (error) *error = "cannot read " + path;
+            return false;
+        }
     }
     return true;
+}
+
+// The part an entry of the pack belongs to, null for one of none (accounts.json,
+// which serves two).
+const char* part_of(const std::string& name)
+{
+    if (name == "settings.json") return part::SETTINGS;
+    if (name == "controls.json") return CONTROLS;
+    if (name == "totals.json") return part::ACTIVITY;
+    if (name.starts_with("profiles/")) return part::PROFILES;
+    if (!name.starts_with("systems/")) return nullptr;
+    if (name.find("/activity/") != std::string::npos) return part::ACTIVITY;
+    if (name.find("/covers/") != std::string::npos) return part::COVERS;
+    const std::string file = name.substr(name.rfind('/') + 1);
+    if (file == CARRIED_JSON) return part::ACTIVITY;
+    if (file == COVERS_JSON) return part::COVERS;
+    if (file == RULES_JSON) return part::RULES;
+    if (file == NAMES_JSON) return part::NAMES;
+    if (file == OWNERS_JSON) return part::OWNERS;
+    return nullptr;
 }
 
 std::string read(const std::string& path)
@@ -511,8 +548,18 @@ std::set<std::string> systems_of(const backup_pack::Pack& pack)
 }   // namespace
 
 std::string make(const std::tm& now, const std::string& version, const Console& console, const std::string& controls,
-                 const std::string& shared, bool before, std::string* error, std::string* print)
+                 const std::string& shared, bool before, std::string* error, std::string* print,
+                 std::vector<std::string>* parts)
 {
+    const bool strict = parts != nullptr;
+    const Wanted wanted = [parts](const char* id) {
+        return !parts || std::find(parts->begin(), parts->end(), id) != parts->end();
+    };
+    const auto unreadable = [error](const char* what) {
+        klog::error("backup", "full backup: {} cannot be read", what);
+        if (error) *error = std::string("cannot read ") + what;
+        return std::string();
+    };
     char created[32];
     std::strftime(created, sizeof created, "%Y-%m-%d %H:%M", &now);
     backup_pack::Pack pack;
@@ -521,11 +568,23 @@ std::string make(const std::tm& now, const std::string& version, const Console& 
     pack.created = created;
     pack.about = { { "system", console.system }, { "console", console.id }, { "before", before ? "restore" : "" },
                    { "linked", linked_in(console.system) ? "1" : "" } };
-    if (const std::string s = settings_from(shared); !s.empty()) pack.files["settings.json"] = s;
-    if (!controls.empty()) pack.files["controls.json"] = controls;
-    pack.files["accounts.json"] = accounts_text(console.accounts);
-    if (console.totals_ok) pack.files["totals.json"] = totals_text(console.totals);
-    for (const std::string& name : paths::list_files(paths::profiles_dir(), ".json")) {
+    if (wanted(part::SETTINGS)) {
+        if (const std::string s = settings_from(shared); !s.empty()) pack.files["settings.json"] = s;
+        else if (strict) return unreadable("config.json");
+    }
+    if (wanted(CONTROLS)) {
+        if (!controls.empty()) pack.files["controls.json"] = controls;
+        else if (strict) return unreadable("the parental controls");
+    }
+    if (wanted(part::ACTIVITY) || wanted(part::OWNERS)) pack.files["accounts.json"] = accounts_text(console.accounts);
+    if (wanted(part::ACTIVITY)) {
+        // An empty list of totals is nothing to back up, once some parts may be left out.
+        if (console.totals_ok && (!strict || !console.totals.empty())) pack.files["totals.json"] = totals_text(console.totals);
+        else if (strict && !console.totals_ok) return unreadable("the play history");
+    }
+    const std::vector<std::string> profile_files =
+        wanted(part::PROFILES) ? paths::list_files(paths::profiles_dir(), ".json") : std::vector<std::string>{};
+    for (const std::string& name : profile_files) {
         if (!backup_pack::safe_name("profiles/" + name)) {
             klog::warn("backup", "full backup: profile {} left out, not a name PlayGuard gives", name);
             continue;
@@ -533,7 +592,21 @@ std::string make(const std::tm& now, const std::string& version, const Console& 
         if (!take(pack, paths::profiles_dir() + "/" + name, "profiles/" + name, error)) return "";
     }
     for (const std::string& system : paths::list_dirs(paths::data_dir() + "/nand"))
-        if (system_ok(system) && !take_system(pack, system, error)) return "";
+        if (system_ok(system) && !take_system(pack, system, wanted, strict, error)) return "";
+    if (parts) {
+        std::set<std::string> put;
+        for (const auto& [name, content] : pack.files)
+            if (const char* id = part_of(name)) put.insert(id);
+        std::erase_if(*parts, [&put](const std::string& id) { return !put.count(id); });
+        if (parts->empty()) {
+            klog::info("backup", "full backup not made: nothing in the parts chosen");
+            if (error) *error = "nothing to back up in the parts chosen";
+            return "";
+        }
+        // No history and no owner after all: no one to match the accounts with.
+        if (!put.count(part::ACTIVITY) && !put.count(part::OWNERS)) pack.files.erase("accounts.json");
+        klog::debug("backup", "full backup: {} part(s)", parts->size());
+    }
     if (print) *print = print_of(pack);
     const std::string bytes = backup_pack::write(now, pack);
     if (bytes.empty() && error) *error = "too much to keep in one file";
@@ -637,6 +710,11 @@ Origin origin(const Contents& from, const Console& here)
     if (from.console.id.empty() || here.id.empty()) return Origin::Unknown;
     if (from.console.id != here.id) return Origin::Other;
     if (from.system != here.system) return Origin::Same;   // its totals are another system's
+    // No play history in it (left out of the backups): nothing a reset would change.
+    bool history = false;
+    for (const auto& [name, content] : from.pack.files)
+        if (const char* id = part_of(name); id && std::string(id) == part::ACTIVITY) history = true;
+    if (!history) return Origin::Same;
     if (!from.console.totals_ok || !here.totals_ok) return Origin::Unknown;
     std::map<std::string, uint64_t> now;
     for (const Total& t : here.totals)
@@ -672,42 +750,44 @@ Accounts match_accounts(const Contents& from, const Console& here, const std::ma
     return out;
 }
 
+const std::vector<std::string>& part_ids()
+{
+    static const std::vector<std::string> ids = { part::ACTIVITY, CONTROLS,    part::RULES,  part::PROFILES,
+                                                  part::SETTINGS, part::NAMES, part::COVERS, part::OWNERS };
+    return ids;
+}
+
 std::vector<Held> holds(const std::string& bytes)
 {
     backup_pack::Pack pack;
     if (backup_pack::read(bytes, APP, &pack) != backup_pack::Status::Ok) return {};
     std::map<std::string, Held> found;
     std::set<std::string> days;
+    uint64_t accounts = 0;
     for (const auto& [name, content] : pack.files) {
-        const bool in_a_system = name.starts_with("systems/");
+        if (name == "accounts.json") accounts = content.size();
+        const char* id = part_of(name);
+        if (!id) continue;
         const std::string file = name.substr(name.rfind('/') + 1);
-        const char* id = nullptr;
         size_t count = 0;
-        if (name == "settings.json") id = part::SETTINGS;
-        else if (name == "controls.json") id = CONTROLS;
-        else if (name == "accounts.json" || name == "totals.json") id = part::ACTIVITY;
-        else if (name.starts_with("profiles/")) id = part::PROFILES, count = 1;
-        else if (!in_a_system) continue;
+        if (name.starts_with("profiles/") || name.find("/covers/") != std::string::npos) count = 1;
         else if (name.find("/activity/") != std::string::npos) {
-            id = part::ACTIVITY;
             activity_log::Document doc;
             if (activity_log::parse_json(content, &doc) == activity_log::Status::Ok)
                 for (const activity_log::Row& row : doc.rows) days.insert(row.date);
-        } else if (name.find("/covers/") != std::string::npos) id = part::COVERS, count = 1;
-        else if (file == CARRIED_JSON) id = part::ACTIVITY;
-        else if (file == COVERS_JSON) id = part::COVERS;
-        else if (file == RULES_JSON) id = part::RULES;
-        else if (file == NAMES_JSON) id = part::NAMES, count = game_names::parse(content).by_title.size();
-        else if (file == OWNERS_JSON) id = part::OWNERS, count = play_owners::parse(content).by_title.size();
-        else continue;
+        } else if (file == NAMES_JSON) count = game_names::parse(content).by_title.size();
+        else if (file == OWNERS_JSON) count = play_owners::parse(content).by_title.size();
         Held& held = found[id];
         held.id = id;
         held.count += count;
         held.bytes += content.size();
     }
-    if (const auto it = found.find(part::ACTIVITY); it != found.end()) it->second.count = days.size();
+    if (const auto it = found.find(part::ACTIVITY); it != found.end()) {
+        it->second.count = days.size();
+        it->second.bytes += accounts;
+    }
     std::vector<Held> out;
-    for (const char* id : { part::ACTIVITY, CONTROLS, part::RULES, part::PROFILES, part::SETTINGS, part::NAMES, part::COVERS, part::OWNERS })
+    for (const std::string& id : part_ids())
         if (const auto it = found.find(id); it != found.end()) out.push_back(it->second);
     return out;
 }

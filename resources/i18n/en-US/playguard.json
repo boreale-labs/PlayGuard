@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "Encrypted backups",
         "signed_out": "Sign in again",
-        "what": "play history, limits and settings"
+        "parts": {
+            "activity": "play history",
+            "controls": "parental controls",
+            "rules": "breaks and weekly limit",
+            "profiles": "profiles",
+            "settings": "PlayGuard's settings",
+            "names": "chosen names",
+            "covers": "chosen pictures",
+            "owners": "who plays the homebrews"
+        }
     },
     "help": {
         "advanced": {

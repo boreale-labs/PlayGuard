@@ -2252,7 +2252,16 @@
     "server": {
         "backups": "암호화된 백업",
         "signed_out": "다시 로그인하세요",
-        "what": "플레이 기록, 제한, 설정"
+        "parts": {
+            "activity": "플레이 기록",
+            "controls": "자녀 보호 설정",
+            "rules": "휴식과 주간 제한",
+            "profiles": "프로필",
+            "settings": "PlayGuard 설정",
+            "names": "직접 정한 이름",
+            "covers": "직접 정한 이미지",
+            "owners": "Homebrew를 플레이하는 사람"
+        }
     },
     "help": {
         "advanced": {

@@ -89,8 +89,13 @@ struct Console
 // be made. `print`: a hash of what it holds, the same as long as nothing
 // changed, whenever it is made (the encrypted backup of the day is sent only
 // when it differs: action/server_backup_flow).
+// `parts`: the ones wanted in it (part_ids), those it had nothing to put for
+// taken out on the way back; a wanted part that cannot be read, or none with
+// anything in it, fails it. Null: everything, and what could not be read of
+// the console is left out (the file on the SD card).
 std::string make(const std::tm& now, const std::string& version, const Console& console, const std::string& controls,
-                 const std::string& shared, bool before, std::string* error, std::string* print = nullptr);
+                 const std::string& shared, bool before, std::string* error, std::string* print = nullptr,
+                 std::vector<std::string>* parts = nullptr);
 
 // Writes it whole in paths::full_backups_dir(), then reads it back. Its path,
 // or "" and the reason.
@@ -148,6 +153,11 @@ constexpr const char* RULES    = "rules";
 constexpr const char* SETTINGS = "settings";
 }   // namespace part
 
+constexpr const char* CONTROLS = "controls";
+// Every part, in the order they are shown. The ids are told to a server that
+// asks what a backup holds: never changed.
+const std::vector<std::string>& part_ids();
+
 // What a backup file holds, part by part, for the encrypted backups' screen.
 struct Held
 {
@@ -155,10 +165,9 @@ struct Held
     size_t count = 0;        // days played, profiles, names, pictures, owners; 0: not counted
     uint64_t bytes = 0;      // in clear
 };
-constexpr const char* CONTROLS = "controls";
 // Only the parts it has, in the order they are shown; nothing when `bytes` is
-// no PlayGuard backup. The accounts and the console's totals go with the play
-// history.
+// no PlayGuard backup. The console's totals go with the play history, and so
+// do the accounts, which also go with the homebrews' accounts.
 std::vector<Held> holds(const std::string& bytes);
 
 struct Choice
