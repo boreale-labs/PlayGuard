@@ -4,6 +4,7 @@
 // out), the agent's nro_state.txt (only once the link was set up, read back
 // by the agent's own parser, no line break smuggled into a value), and the
 // profiles and names files.
+#include "action/link_conf_logic.hpp"
 #include "check.h"
 #include "fs.hpp"
 #include <algorithm>
@@ -447,7 +448,7 @@ static void test_link()
     CHECK(paths::read_file(sync_files::conf_file(), text) && text.find("port=8884") == std::string::npos);
 
     // A newer version's link.conf: read, never written over.
-    const std::string newer = "schema=2\nenabled=1\nhost=future.lan\n";
+    const std::string newer = "schema=3\nenabled=1\nhost=future.lan\n";
     CHECK(paths::atomic_write(sync_files::link_file(), newer));
     c = sync_files::load();
     CHECK(!std::strcmp(c.host, "future.lan"));
@@ -696,6 +697,37 @@ static void test_same_id_as_agent()
     CHECK(!std::strcmp(c.console_id, "0badc0de") && !c.former_console_id[0]);
 }
 
+// link.conf with its password sealed for the console (boreale-link's
+// docs/reference.md, "The sealed password"): read in clear, kept sealed by a
+// save that does not change it, dropped by one that does.
+static void test_sealed_password()
+{
+    SyncConf c = sync_files::load();
+    std::snprintf(c.password, sizeof(c.password), "s3cret");
+    CHECK(sync_files::save(c));
+
+    std::string text;
+    REQUIRE(paths::read_file(sync_files::link_file(), text));
+    BlLinkConf l;
+    bl_link_conf_defaults(&l);
+    bl_link_conf_parse(&l, text.data(), text.size());
+    REQUIRE(bl_link_conf_seal(&l, link_conf_logic::key()));
+    std::string sealed(4096, '\0');
+    sealed.resize(bl_link_conf_write(&l, &sealed[0], sealed.size()));
+    REQUIRE(paths::atomic_write(sync_files::link_file(), sealed));
+    CHECK(sealed.find("s3cret") == std::string::npos);
+
+    SyncConf back = sync_files::load();
+    CHECK(!std::strcmp(back.password, "s3cret") && !back.password_locked);
+    CHECK(sync_files::save(back));
+    CHECK(paths::read_file(sync_files::link_file(), text) && text == sealed);   // the box as it was
+
+    std::snprintf(back.password, sizeof(back.password), "another");
+    CHECK(sync_files::save(back));
+    CHECK(paths::read_file(sync_files::link_file(), text));
+    CHECK(text.find("another") != std::string::npos && text.find("\npassword_box=") == std::string::npos);
+}
+
 int main()
 {
     char dir[] = "/tmp/playguard_sync_files_XXXXXX";
@@ -717,6 +749,7 @@ int main()
     test_profiles_change();
     test_integration();
     test_agent_events();
+    test_sealed_password();
 
     const std::string cleanup = std::string("rm -rf '") + dir + "'";
     CHECK(std::system(cleanup.c_str()) == 0);

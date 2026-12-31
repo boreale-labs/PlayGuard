@@ -542,7 +542,7 @@ Eine Zeile am Ende des Bildschirms öffnet *Alle Spiele* (jedes gespielte Spiel,
 
 *[Im Simulator ausprobieren ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-Was diese Konsole mit etwas anderem verbindet, je eine Zeile mit ihrem Zustand am Ende: *Home Assistant*, ein eigener *Lantern-Server*, die *Komponenten*, die PlayGuard installiert, und *Die Welt von Boréale*.
+Was diese Konsole mit etwas anderem verbindet, je eine Zeile mit ihrem Zustand am Ende: *Home Assistant*, ein eigener *Lantern-Server*, die *Komponenten*, die PlayGuard installiert, und *Die Welt von Boréale*. Dazu kommen die *Verbundenen Apps* anderer Autoren und die *Apps und Begleiter*, die zu PlayGuard passen.
 
 ### Home Assistant
 
@@ -571,6 +571,7 @@ Verknüpfe die Konsolen, auf denen dasselbe Kind spielt, zum Beispiel eine Switc
 ### Auf Ihrem eigenen Server
 
 - **Auf Ihrem eigenen Server** (*Lantern-Server*): Mit einem eigenen Lantern-Server, der Sicherungen von Apps aufbewahrt (Lantern ist noch ein Entwurf), sendet PlayGuard ihm dieselbe vollständige Sicherung, zuvor auf der Konsole verschlüsselt: Der Server kann sie nicht lesen. *Server verbinden*, dann *In diesem Netzwerk suchen* oder *Adresse eingeben* (nur `https://`), dann wird die Anmeldung am Smartphone oder mit einem Einladungscode bestätigt. *Verschlüsselte Sicherungen* erscheint nur, wenn der Server sie anbietet.
+- **Nur einen Teil zurücksetzen**: Enthält eine Sicherung zwei Arten von Daten oder mehr, fragt das Wiederherstellen zuerst, welche zurückkommen sollen, mit ihrer Größe. Nur diese werden heruntergeladen; danach zeigt PlayGuard, was sich ändern würde, wie bei einer Datei.
 - Beim ersten Mal bittet PlayGuard um Ihre Zustimmung und zeigt eine **Wiederherstellungsphrase**, die Sie auf Papier schreiben; drei ihrer Gruppen werden noch einmal abgefragt. Ohne sie und ohne eine Konsole, die sie noch hat, kann niemand diese Sicherungen öffnen. Danach geht höchstens eine pro Tag ab, beim Start von PlayGuard, wenn sich etwas geändert hat, oder sofort mit *Jetzt sichern*. Lehnt der Server eine ab, sagt es die Glocke. Das Wiederherstellen folgt denselben Schritten wie bei einer Datei, nach Eingabe der Phrase auch auf einer anderen Konsole. Mit installiertem Agenten (Switch 1) beendet der Agent eine Sicherung, die beim Schließen von PlayGuard noch unterwegs ist, und der Bildschirm sagt, wann Sie es schließen können. Eine, die nicht abgehen konnte, wartet unter *Meine Sicherungen* mit *Jetzt senden*; beim nächsten Start sagt PlayGuard, ob der Agent sie gesendet hat, und nach drei Tagen gibt er auf. Dafür braucht es einen Server, dessen Zertifikat eine öffentliche Stelle bestätigt, nicht einen, dessen Schlüssel angeheftet wurde.
 - Eine Konsole, die angemeldet wurde, bevor ihr Server Sicherungen von Apps aufbewahrte, meldet sich einmal neu an, um dieses Recht zu erhalten: PlayGuard sagt es. *Sicherungen beenden* behält oder löscht die auf dem Server; *Diesen Server trennen* vergisst den Server, der den Zugang dieser Konsole entzieht und löscht, was sie geteilt hat; antwortet er nicht, sagt PlayGuard, wo der Zugang zu entfernen ist.
 - **Nachrichten** der Personen, die diesen Server betreiben, wenn er welche hat: *Nachrichten* erscheint ebenfalls dort, hinter der Geheimzahl, zum Lesen, Antworten und Schreiben. PlayGuard sucht beim Start und danach alle paar Minuten nach neuen und meldet sie in der Glocke; eine Nachricht kann auch als kurzer Hinweis oder Banner auf dem Hauptbildschirm erscheinen, oder beim Start von PlayGuard im Vollbild, sobald Sie es für diesen Server erlauben. Nie über einem Spiel, dem Sperrbildschirm, dem Kinderbildschirm oder den Einstellungen der Altersbeschränkungen. *Nachrichteneinstellungen* bestimmt all das, und der Server erfährt nur mit Ihrer Zustimmung, welche Sie gesehen haben. Eine früher angemeldete Konsole meldet sich dafür erneut an: Ihr alter Zugang wird dann vom Server zurückgezogen. Die Antwort auf eine Spielanfrage bleibt in dieser Liste, ohne Hinweis.
@@ -589,6 +590,18 @@ Jede Komponente hat ihre Seite:
 - **zurück zur vorherigen Version**, nach einem Update auf der SD-Karte aufbewahrt, den Agenten starten oder anhalten, entfernen.
 
 Der Agent wird an Ort und Stelle ersetzt: Antwortet der neue nicht innerhalb von 10 Sekunden, kommt der vorherige zurück. Das Wiederherstellungsmodul wirkt erst beim Start der Konsole: *Neustart nötig* bleibt, bis sie neu gestartet wurde. Jede Änderung fragt nach der Geheimzahl, wenn *PlayGuard mit der Geheimzahl schützen* das vorsieht. Ein Agent aus einem Entwicklungs-Build zeigt seinen Commit (*main 2bef168*), nie die Nummer einer Version.
+
+### Verbundene Apps
+
+*Verbundene Apps ›* ist der Ort, an dem Sie entscheiden, welche Apps **anderer Autoren** die Verbindung der Konsole zu Ihrem Broker über den Boréale-Agenten nutzen dürfen. Die Geheimzahl wird vor dem Öffnen und vor jeder Änderung abgefragt. Die Zeile zeigt, wie viele erlaubt sind oder, orange, wie viele warten.
+
+Eine App, die zum ersten Mal fragt, wartet. Ihre Seite zeigt, wie sie sich nennt, ihre Version und wie sie gestartet wurde; Sie wählen, was sie darf (**Informationen senden** an den Broker, **Befehle empfangen** von ihm), dann *Erlauben* oder *Ablehnen*. *Zugriff entziehen* schließt ihre Verbindung und löscht, was sie auf dem Broker hinterlassen hat. Der Agent übernimmt eine Entscheidung innerhalb weniger Sekunden. Die Seite zeigt auch, was die App mit dem Agenten getan hat: ihre letzte Aktivität (oder *Keine Aktivität*), die letzte Ablehnung und ihre neuesten Zeilen im Protokoll des Agenten, mit dem Gesendeten und den empfangenen Befehlen. Eine App, die sich anders vorstellt (nach manchen Updates), fragt erneut. Der Bildschirm sagt außerdem, wenn der Agent fehlt, angehalten oder zu alt ist.
+
+Diese Zustimmung beweist nicht, wer eine App ist: Aus dem Homebrew-Menü gestartete Apps sehen alle gleich aus, und jede App kann die SD-Karte lesen und ändern. Erlauben Sie nur, was Sie selbst installiert haben. Pulka wird, wenn installiert und veröffentlichend, ohne Nachfrage zugelassen. Autoren finden die Schnittstelle in der [Dokumentation von Boréale Link](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md) (Englisch).
+
+### Apps und Begleiter
+
+*Apps und Begleiter ›* listet, was zu PlayGuard passt: Homebrews und Webseiten **anderer Autoren**, jede als *nicht von Boréale* gekennzeichnet, und die Home-Assistant-Integration. Jede hat ihre Adresse als QR-Code zum Scannen; von diesem Bildschirm aus wird nichts heruntergeladen, installiert oder erlaubt. Er sagt, wenn eine App auf der SD-Karte liegt oder schon verbunden ist; wenn er es nicht wissen kann, sagt er nichts. Die Liste kommt mit PlayGuard und wird höchstens einmal am Tag von boreale.dev aktualisiert.
 
 ### Die Welt von Boréale
 

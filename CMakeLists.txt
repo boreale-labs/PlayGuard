@@ -383,6 +383,9 @@ set(ASSEMBLE_RESOURCES
     # Boréale's sites, as the screen of the Boréale universe lists them.
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/boreale
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/simulator/sites.json ${MERGED_RESOURCES}/boreale/sites.json
+    # ... and what works with PlayGuard, as the kit's "Apps and companions"
+    # lists it until it has read the published one.
+    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-site/works-with.json ${MERGED_RESOURCES}/boreale/works-with.json
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MERGED_RESOURCES}/i18n/en-GB
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/en-GB-playguard.json ${MERGED_RESOURCES}/i18n/en-GB/playguard.json
     # About shows the latest releases from it (util/changelog.cpp).

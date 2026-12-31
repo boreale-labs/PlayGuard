@@ -334,7 +334,13 @@ Entity ids depend on the console's name; check them on the device's page.
   off unless you need it.
 - The broker's settings, password included, are in
   `sd:/config/boreale/link.conf` (shared with the other Boréale homebrews),
-  PlayGuard's own in `sd:/config/playguard/sync.conf`, in plain text. Neither
+  PlayGuard's own in `sd:/config/playguard/sync.conf`, in plain text, but for
+  the broker's password: it is **sealed for the console** once every Boréale
+  app and the agent on it can open it, so that a copy of the SD card holds no
+  password. A password you type in the file by hand is sealed at PlayGuard's
+  next start. It stays in plain text while one of them is too old, and on a
+  Switch 2. Sealing does not protect it from a program written to open it on
+  that console, and another author's app can no longer read it. Neither
   file is ever in a diagnostic report or an online upload; the report's *Remote link* section only has the switches and the
   counters.
 - **TLS**: entering port 8883 turns *Secure connection (TLS)* on. The console checks the

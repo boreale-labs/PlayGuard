@@ -26,7 +26,8 @@ void write()
         }
         std::string before;
         paths::read_file(file, before);
-        const std::string text = shared_bell_logic::app_text(version, nro, before, 1);
+        const std::string text = shared_bell_logic::app_text(version, nro, before, 1,
+                                                                     true);   // opens link.conf's sealed password
         if (text.empty()) {
             klog::verbose("registry", "{} unchanged ({} bytes)", file, before.size());
             return;

@@ -417,7 +417,21 @@ class Shelf final : public lantern::Transport
         }
         for (const Kept& k : all) {
             std::string bytes;
-            if (k.id == id && paths::read_file(k.file, bytes)) return answer(h, 200, bytes, "application/octet-stream");
+            if (k.id != id || !paths::read_file(k.file, bytes)) continue;
+            const std::string range = header_of(r, "Range");   // a restore in part (SPEC.md § 9.5)
+            if (range.empty()) return answer(h, 200, bytes, "application/octet-stream");
+            unsigned long long first = 0, last = 0;
+            if (std::sscanf(range.c_str(), "bytes=%llu-%llu", &first, &last) != 2 || first > last || first >= bytes.size())
+                return refuse(h, 416, "range_not_satisfiable");
+            last = std::min<unsigned long long>(last, bytes.size() - 1);
+            (void)paths::atomic_write(dir() + "/ranged", range);   // tools/desktop_smoke.py looks for it
+            const std::string piece = bytes.substr((size_t)first, (size_t)(last - first + 1));
+            const std::string of = "bytes " + std::to_string(first) + "-" + std::to_string(last) + "/" + std::to_string(bytes.size());
+            if (!h.on_status(206) || !h.on_header("Content-Type", "application/octet-stream") ||
+                !h.on_header("Content-Length", std::to_string(piece.size())) || !h.on_header("Content-Range", of))
+                return {};
+            (void)h.on_body(std::as_bytes(std::span(piece)));
+            return {};
         }
         return refuse(h, 404, "not_found");
     }

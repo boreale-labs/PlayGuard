@@ -665,6 +665,13 @@ size_t prune_before(size_t keep)
     return gone;
 }
 
+std::vector<std::string> parts_of(const std::string& file)
+{
+    if (file == "accounts.json") return { part::ACTIVITY, part::OWNERS };   // whom the history and the homebrews are matched to
+    if (const char* id = part_of(file)) return { id };
+    return {};
+}
+
 backup_pack::Status open(const std::string& bytes, Contents* out)
 {
     Contents c;

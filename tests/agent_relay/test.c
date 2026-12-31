@@ -10,6 +10,22 @@
 
 static AgentRelay R;
 
+// The parent allowed these made-up modules, as they say hello (no identity): who may relay is
+// boreale-link's own suite's to check (tests/agent).
+static void relay_init(void)
+{
+    agent_relay_init(&R);
+    static const char *const modules[] = { "playshelf", "other", "second", "again" };
+    for (size_t i = 0; i < sizeof(modules) / sizeof(modules[0]); i++) {
+        BlGrant *g = &R.access.grants.items[R.access.grants.count++];
+        memset(g, 0, sizeof(*g));
+        snprintf(g->module, sizeof(g->module), "%s", modules[i]);
+        snprintf(g->programs[0], BL_IDENTITY_MAX, "%s", BL_IDENTITY_UNKNOWN);
+        g->n_programs = 1;
+        g->allowed = g->publish = g->orders = true;
+    }
+}
+
 static uint32_t hello(int *slot, const char *module, uint32_t protocol, BlRelayHelloReply *reply)
 {
     BlRelayHello h;
@@ -67,7 +83,7 @@ static uint32_t simple(int *slot, uint32_t cmd, void *out, size_t cap)
 
 static void test_hello(void)
 {
-    agent_relay_init(&R);
+    relay_init();
     agent_relay_set_link(&R, "a1b2c3d4", true);
     int a = -1, b = -1, c3 = -1;
     BlRelayHelloReply rep;
@@ -110,7 +126,7 @@ static void test_hello(void)
 
 static void test_no_session(void)
 {
-    agent_relay_init(&R);
+    relay_init();
     int none = -1;
     uint8_t buf[600];
     size_t len;
@@ -126,7 +142,7 @@ static void test_no_session(void)
 
 static void test_publish(void)
 {
-    agent_relay_init(&R);
+    relay_init();
     agent_relay_set_link(&R, "a1b2c3d4", true);
     int a = -1;
     BlRelayHelloReply rep;
@@ -141,15 +157,15 @@ static void test_publish(void)
     char topic[96], payload[BL_RELAY_PAYLOAD_MAX];
     size_t n;
     bool retained;
-    CHECK(agent_relay_take_publish(&R, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));
+    CHECK(agent_relay_take_publish(&R, 0, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));
     CHECK(!strcmp(topic, "playshelf/state") && n == 7 && !memcmp(payload, "{\"n\":2}", 7) && retained);
-    CHECK(agent_relay_take_publish(&R, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));
+    CHECK(agent_relay_take_publish(&R, 0, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));
     CHECK(!strcmp(topic, "playshelf/downloads/12") && n == 1 && !retained);
-    CHECK(!agent_relay_take_publish(&R, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));
+    CHECK(!agent_relay_take_publish(&R, 0, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));
 
     // An empty retained payload clears a topic: allowed.
     CHECK(publish(&a, true, "state", "", 0) == 0);
-    CHECK(agent_relay_take_publish(&R, topic, sizeof(topic), payload, sizeof(payload), &n, &retained) && n == 0 && retained);
+    CHECK(agent_relay_take_publish(&R, 0, topic, sizeof(topic), payload, sizeof(payload), &n, &retained) && n == 0 && retained);
 
     // Topics a module may not name, and what is malformed.
     CHECK(publish(&a, false, "../playguard/state", "x", 1) == AGENT_RC_BAD_INPUT);
@@ -178,12 +194,12 @@ static void test_publish(void)
 
     // A buffer too small keeps the publication.
     char tiny[4];
-    CHECK(!agent_relay_take_publish(&R, topic, sizeof(topic), tiny, 2, &n, &retained) || n <= 2);
+    CHECK(!agent_relay_take_publish(&R, 0, topic, sizeof(topic), tiny, 2, &n, &retained) || n <= 2);
 }
 
 static void test_orders(void)
 {
-    agent_relay_init(&R);
+    relay_init();
     int a = -1, b = -1;
     BlRelayHelloReply rep;
     hello(&a, "playshelf", BL_RELAY_PROTOCOL, &rep);
@@ -217,7 +233,7 @@ static void test_orders(void)
 
 static void test_close(void)
 {
-    agent_relay_init(&R);
+    relay_init();
     int a = -1, b = -1;
     BlRelayHelloReply rep;
     hello(&a, "playshelf", BL_RELAY_PROTOCOL, &rep);
@@ -229,24 +245,24 @@ static void test_close(void)
     char topic[96], payload[16];
     size_t n;
     bool retained;
-    CHECK(!agent_relay_take_publish(&R, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));   // gone with it
+    CHECK(!agent_relay_take_publish(&R, 0, topic, sizeof(topic), payload, sizeof(payload), &n, &retained));   // gone with it
     CHECK(!agent_relay_deliver(&R, "playshelf/a/set", "1", 1, false));
 
     // The module may come back, to a clean session; a crash closes by slot.
     CHECK(hello(&b, "playshelf", BL_RELAY_PROTOCOL, &rep) == 0 && rep.accepted && b == 0);
     BlRelayStatus st;
     CHECK(simple(&b, BlRelayCmd_Status, &st, sizeof(st)) == 0 && st.orders == 0 && st.outbox == 0);
-    agent_relay_closed(&R, b);
-    agent_relay_closed(&R, b);      // twice, and an unknown slot: nothing
-    agent_relay_closed(&R, -1);
-    agent_relay_closed(&R, 99);
+    agent_relay_closed(&R, b, 0);
+    agent_relay_closed(&R, b, 0);      // twice, and an unknown slot: nothing
+    agent_relay_closed(&R, -1, 0);
+    agent_relay_closed(&R, 99, 0);
     CHECK(!agent_relay_is_open(&R, "playshelf"));
 }
 
 // The control commands: what an app that manages the agent asks, with no session of its own.
 static void test_control(void)
 {
-    agent_relay_init(&R);
+    relay_init();
     agent_relay_set_version(&R, "1.2.0");
     agent_relay_set_link(&R, "a1b2c3d4", true);
     int none = -1;

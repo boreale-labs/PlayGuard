@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "action/link_conf_logic.hpp"
 #include "util/sync_files.hpp"
 #include "util/klog.hpp"
 
@@ -117,6 +118,7 @@ BlLinkConf read_link(bool& found)
     std::string text;
     found = paths::read_file(link_file(), text);
     if (found) bl_link_conf_parse(&l, text.data(), text.size());
+    bl_link_conf_unlock(&l, link_conf_logic::key());   // the password, when it is sealed for this console
     return l;
 }
 
@@ -132,7 +134,11 @@ bool save_link(const SyncConf& c, std::string* error)
         if (error) *error = "link.conf left as it is: written by a newer version";
         return false;
     }
+    const std::string password = l.password;
     sync_conf_to_link(&c, &l);
+    // A new password, or none, takes the place of the sealed one; an unchanged
+    // one keeps its box, and so does one this console cannot open.
+    if (password != c.password) bl_link_conf_set_password(&l, c.password);
     std::string text(4096, '\0');
     const size_t n = bl_link_conf_write(&l, &text[0], text.size());
     if (n == 0) {

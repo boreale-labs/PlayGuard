@@ -119,6 +119,10 @@ struct Contents
 };
 backup_pack::Status open(const std::string& bytes, Contents* out);
 
+// The ids of the parts a file of the pack belongs to, for a restore in part
+// (only their files are downloaded); none: every restore takes it.
+std::vector<std::string> parts_of(const std::string& file);
+
 enum class Origin
 {
     Same,      // this console, its play data still there

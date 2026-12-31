@@ -219,7 +219,7 @@ static void pump(unsigned ms)
             static char payload[BL_RELAY_PAYLOAD_MAX];
             size_t len = 0;
             bool keep = false;
-            if (!agent_relay_take_publish(&g_relay, topic, sizeof(topic), payload, sizeof(payload), &len, &keep)) break;
+            if (!agent_relay_take_publish(&g_relay, 0, topic, sizeof(topic), payload, sizeof(payload), &len, &keep)) break;
             sync_engine_publish_relay(&g_engine, topic, payload, len, keep);
         }
         sync_engine_step(&g_engine, 20);
@@ -282,6 +282,14 @@ static void shelf_pop(char *out, size_t cap)
 static void test_link(void)
 {
     agent_relay_init(&g_relay);
+    {   // the parent allowed the made-up module (who may relay: boreale-link's tests/agent)
+        BlGrant *g = &g_relay.access.grants.items[g_relay.access.grants.count++];
+        memset(g, 0, sizeof(*g));
+        snprintf(g->module, sizeof(g->module), "%s", "playshelf");
+        snprintf(g->programs[0], BL_IDENTITY_MAX, "%s", BL_IDENTITY_UNKNOWN);
+        g->n_programs = 1;
+        g->allowed = g->publish = g->orders = true;
+    }
     engine_start();
     pump(1500);
     if (!CHECK(sync_engine_online(&g_engine))) {
@@ -346,7 +354,7 @@ static void test_link(void)
     CHECK(seen("\"playguard\":{\"schema\":1") && seen("\"playshelf\""));
 
     // The homebrew leaves: out of `capabilities`, its document stays retained.
-    agent_relay_closed(&g_relay, g_slot);
+    agent_relay_closed(&g_relay, g_slot, 0);
     pump(800);
     retained(BASE "/capabilities");
     CHECK(!seen("\"playshelf\""));
