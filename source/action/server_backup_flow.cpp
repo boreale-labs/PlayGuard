@@ -44,6 +44,11 @@ app_backup_flow::App app_of(std::function<void()> refresh)
         keep_awake::Guard awake("server backup");
         return full_backup_flow::make(&made->content, &made->print, why);
     };
+    app.contents = [](const std::string& content) {
+        std::vector<app_backup::Item> items;
+        for (full_backup_flow::Line& line : full_backup_flow::contents(content)) items.push_back({ std::move(line.name), line.bytes });
+        return items;
+    };
     // Only read and checked here: what comes back, and for whom, is asked next.
     auto received = std::make_shared<std::shared_ptr<const full_backup::Contents>>();
     app.restore   = [received](const std::string& content, std::string* why) {

@@ -1110,6 +1110,7 @@ if FULL_BACKUP:
 if SERVER_BACKUP:
     # A Lantern server on the network whose first sign-in gives no right to app backups, nothing of an earlier run.
     env["PLAYGUARD_SIM_LANTERN"] = "old"
+    env["PLAYGUARD_SIM_LANTERN_SLOW"] = "600"   # an upload long enough to be seen on its way
     data_dir = os.path.join(run_dir, "playguard_data")
     shelf_dir = os.path.join(data_dir, "sim_lantern")
     vault_file = os.path.join(data_dir, "sd", "config", "boreale", "backup_key.json")
@@ -5045,7 +5046,15 @@ if SERVER_BACKUP:
             fail(f"a wrong group of the phrase was not refused: {messages()[-1]!r}")
         key("Return")
         type_group(words[int(asked.group(1)) - 1])
-    time.sleep(3)
+    time.sleep(2)
+    shot("12b_sending")        # how far it is, and what it holds
+    key("Escape")              # left: it goes on
+    time.sleep(1)
+    key("Return")
+    time.sleep(1)
+    shot("12c_back_to_it")
+    wait_until("the backup sent", lambda: len(kept()) == 1)
+    time.sleep(2)
     shot("13_sent")
     if len(kept()) != 1:
         fail(f"not one backup on the server: {kept()}")
@@ -5063,6 +5072,28 @@ if SERVER_BACKUP:
     key("Return")
     time.sleep(1)
     shot("14_the_backup")
+    go_to("See what it holds")
+    key("Return")
+    time.sleep(2)
+    shot("14b_contents")
+    key("Return")              # OK
+    time.sleep(1)
+    suspended = os.path.join(shelf_dir, "suspended")
+    with open(suspended, "w", encoding="utf-8") as f:
+        f.write("1")
+    key("Escape")              # the server's page, then the backups again
+    time.sleep(1)
+    key("Return")
+    time.sleep(2)
+    shot("14c_suspended")
+    os.remove(suspended)
+    key("Return")              # Try again
+    time.sleep(2)
+    shot("14d_lifted")
+    key("Down", 3)
+    key("Left")
+    key("Return")
+    time.sleep(1)
     key("Return")              # Restore this backup
     time.sleep(1)
     shot("15_restore_ask")
