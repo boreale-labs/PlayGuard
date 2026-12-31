@@ -86,6 +86,8 @@ component_flow::More more()
         });
     });
     server.applies = [shown]() { return shown->check_clock; };
+    // What it looks up of Atmosphère, hekate and the firmware: none followed on a Switch 2.
+    versions.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::SystemNotices); };
     return { "playguard/sync/section_agent"_i18n, { versions, clock, server } };
 }
 

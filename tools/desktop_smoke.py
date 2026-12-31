@@ -276,6 +276,9 @@ The "switch2agent" scenario is that console under kaiHEN 1.0.0 with no plugin
 yet: the agent's screen installs the carried one (which kaiHEN starts, with no
 flags/manual.flag), starts it, stops it and removes it.
 
+The "switch2probe" scenario is that console in developer mode: Connections has a
+Components line, and its screen lists the probe's Switch 2 build alone.
+
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
 the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt),
@@ -283,7 +286,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|switch2probe|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -346,6 +349,7 @@ HORIZON = SCENARIO == "horizon"
 SWITCH2 = SCENARIO == "switch2"
 SWITCH2HEN = SCENARIO == "switch2hen"
 SWITCH2AGENT = SCENARIO == "switch2agent"
+SWITCH2PROBE = SCENARIO == "switch2probe"
 FIRSTLOOK = SCENARIO == "firstlook"
 UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
@@ -1018,7 +1022,12 @@ if SWITCH2:
     env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")   # the firmware tried on a console
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
-if SWITCH2 or SWITCH2HEN:
+if SWITCH2PROBE:
+    env.setdefault("PLAYGUARD_SIM_KAIHEN", "1")
+    env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "pin_lock": "open", "dev_mode": True, "log_level": "debug"}, open(config_file, "w"))
+if SWITCH2 or SWITCH2HEN or SWITCH2PROBE:
     # The agent already on the card (made up): its screen offers what goes with it.
     agent_dir = os.path.join(run_dir, "playguard_data", "sd", "kaihen", "plugins", "boreale-link")
     os.makedirs(agent_dir, exist_ok=True)
@@ -4369,6 +4378,24 @@ if SWITCH2HEN:
         if "sim kaihen: start" in log:
             fail("the agent was started under an old kaiHEN")
     finish(check_not_started)
+if SWITCH2PROBE:
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    shot("01_connections")
+    go_to("Components")
+    key("Return")
+    time.sleep(1.5)
+    shot("02_components")
+    key("Return")              # the probe's page: the one entry
+    time.sleep(1.5)
+    shot("03_probe")
+    def check_probe_alone():
+        sessions = glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt"))
+        log = open(max(sessions), errors="replace").read() if sessions else ""
+        for needle in ("1 component(s) followed", "rescue: not for this console", "agent: not for this console"):
+            if needle not in log:
+                fail("the Switch 2 components: no " + repr(needle) + " in the log")
+    finish(check_probe_alone)
 if SWITCH2AGENT:
     key("Down", steps("dashboard", "connections"))
     key("Right")
