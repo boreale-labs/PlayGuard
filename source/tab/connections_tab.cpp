@@ -19,12 +19,12 @@
 #include "activity/linked_consoles_activity.hpp"
 #include "activity/settings_activity.hpp"
 #include "activity/sync_activity.hpp"
+#include "activity/universe_activity.hpp"
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
 #include "app.hpp"
 #include "util/component_install.hpp"
 #include "util/klog.hpp"
-#include "util/launcher.hpp"
 #include "util/modules.hpp"
 #include "util/paths.hpp"
 #include "util/perf.hpp"
@@ -40,30 +40,6 @@ namespace
 constexpr const char* CALM = "cadran/text2";
 constexpr const char* TODO = "cadran/amber";
 constexpr const char* GOOD = "cadran/teal";
-
-void open_homebrew(const App& app)
-{
-    klog::debug("tab", "connections: homebrew {} pressed (nro '{}', can launch {})", app.module, app.nro, launcher::can_launch());
-    if (!app.nro.empty() && launcher::can_launch() && launcher::launch_nro(app.nro)) {
-        aurore::Logger::info("boreale: opens {} ({})", app.module, app.nro);
-        aurore::Application::quit();   // hbloader starts it as soon as PlayGuard exits
-        return;
-    }
-    klog::warn("tab", "connections: {} not launched from here, manual opening explained", app.module);
-    ui::info(aurore::getStr("playguard/boreale/open_manual", app.name));
-}
-
-// The other homebrews, each with its version: Pulka's own sign, a gamepad for the rest.
-void open_homebrews(const std::vector<App>& apps)
-{
-    klog::debug("tab", "connections: {} other homebrew(s) shown", apps.size());
-    Lines lines;
-    for (const App& app : apps)
-        lines.push_back(settings_lines::value("bo_" + app.module, app.module == "pulka" ? "shelf" : "gamepad", app.name, [version = app.version]() {
-            return version.empty() ? std::string() : aurore::getStr("playguard/cadran/about/version", version);
-        }, [app](std::function<void()>) { open_homebrew(app); }));
-    SettingsActivity::open({ .id = "homebrews", .title = "playguard/boreale/others"_i18n, .lines = std::move(lines) });
-}
 }   // namespace
 
 ConnectionsTab::ConnectionsTab()
@@ -81,12 +57,15 @@ ConnectionsTab::ConnectionsTab()
 
 Lines ConnectionsTab::menu()
 {
-    Line homebrews = settings_lines::opens("bh_homebrews", "gamepad", "playguard/boreale/others"_i18n, [this]() {
+    // The kit's screen: the other homebrews of this console and Boréale's sites.
+    Line universe = settings_lines::opens("bh_universe", "globe", kit_text::str("universe/title"), [this]() {
         std::vector<std::string> names;
         for (const App& app : this->others) names.push_back(app.name);
         return settings_lines::summary(names);
-    }, [this]() { open_homebrews(this->others); });
-    homebrews.applies = [this]() { return !this->others.empty(); };
+    }, []() {
+        klog::debug("tab", "connections: the Boréale universe opened");
+        aurore::Application::pushActivity(new UniverseActivity());
+    });
     // The kit's screen, shared with the other apps; the PIN and the history are
     // PlayGuard's (action/components_setup). None on a Switch 2: no Atmosphère.
     Line components = settings_lines::opens("bh_components", "bolt", "kit/component/title"_i18n, {}, []() { component_flow::open(); });
@@ -109,7 +88,7 @@ Lines ConnectionsTab::menu()
              server_screen::line(),
              components,
              plugin,
-             homebrews };
+             universe };
 }
 
 void ConnectionsTab::say(const char* row, const std::string& value, const char* color)

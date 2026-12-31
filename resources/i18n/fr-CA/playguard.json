@@ -2127,8 +2127,7 @@
             "inaccurate": "non synchronisée · à régler ci-dessous"
         },
         "about": {
-            "tagline": "Contrôle parental pour Nintendo Switch · logiciel libre (GPLv3)",
-            "version": "Version {}"
+            "tagline": "Contrôle parental pour Nintendo Switch · logiciel libre (GPLv3)"
         },
         "child": {
             "title": "Il te reste aujourd'hui",
@@ -2221,10 +2220,6 @@
         "removed_ok": "L'agent est retiré",
         "busy": "kaiHEN s'occupe encore de l'agent",
         "failed": "Cela n'a pas marché"
-    },
-    "boreale": {
-        "others": "Autres homebrews Boréale",
-        "open_manual": "Ouvrez {} à partir du menu des homebrews."
     },
     "kit": {
         "link": {

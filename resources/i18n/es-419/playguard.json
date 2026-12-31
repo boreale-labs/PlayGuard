@@ -2127,8 +2127,7 @@
             "inaccurate": "sin sincronizar · ajústala abajo"
         },
         "about": {
-            "tagline": "Control parental para Nintendo Switch · software libre (GPLv3)",
-            "version": "Versión {}"
+            "tagline": "Control parental para Nintendo Switch · software libre (GPLv3)"
         },
         "child": {
             "title": "Te queda hoy",
@@ -2221,10 +2220,6 @@
         "removed_ok": "El agente se quitó",
         "busy": "kaiHEN todavía está ocupado con el agente",
         "failed": "No funcionó"
-    },
-    "boreale": {
-        "others": "Otros homebrews de Boréale",
-        "open_manual": "Abre {} desde el menú de homebrew."
     },
     "kit": {
         "link": {

@@ -2127,8 +2127,7 @@
             "inaccurate": "nicht synchronisiert · unten einstellen"
         },
         "about": {
-            "tagline": "Jugendschutz für Nintendo Switch · freie Software (GPLv3)",
-            "version": "Version {}"
+            "tagline": "Jugendschutz für Nintendo Switch · freie Software (GPLv3)"
         },
         "child": {
             "title": "Heute bleibt dir noch",
@@ -2221,10 +2220,6 @@
         "removed_ok": "Der Agent ist entfernt",
         "busy": "kaiHEN ist noch mit dem Agenten beschäftigt",
         "failed": "Das hat nicht geklappt"
-    },
-    "boreale": {
-        "others": "Andere Boréale-Homebrews",
-        "open_manual": "Öffnen Sie {} über das Homebrew-Menü."
     },
     "kit": {
         "link": {

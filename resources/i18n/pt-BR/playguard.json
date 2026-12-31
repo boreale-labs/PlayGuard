@@ -2127,8 +2127,7 @@
             "inaccurate": "não sincronizado · acerte-o abaixo"
         },
         "about": {
-            "tagline": "Controle dos pais para Nintendo Switch · software livre (GPLv3)",
-            "version": "Versão {}"
+            "tagline": "Controle dos pais para Nintendo Switch · software livre (GPLv3)"
         },
         "child": {
             "title": "Hoje você ainda tem",
@@ -2221,10 +2220,6 @@
         "removed_ok": "O agente foi removido",
         "busy": "O kaiHEN ainda está ocupado com o agente",
         "failed": "Não deu certo"
-    },
-    "boreale": {
-        "others": "Outros homebrews Boréale",
-        "open_manual": "Abra {} pelo menu de homebrew."
     },
     "kit": {
         "link": {
