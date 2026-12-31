@@ -31,7 +31,7 @@ void test_nothing_known_hides_nothing()
 void test_each_model_lists_its_own()
 {
     using S = Setting;
-    const std::set<S> switch1_only = { S::SetClock, S::ClockWrite, S::UnlinkPhone, S::ChangeGames, S::Homebrews, S::Components,
+    const std::set<S> switch1_only = { S::SetClock, S::ClockWrite, S::UnlinkPhone, S::ChangeGames, S::Homebrews,
                                        S::SystemNotices, S::ConsoleStorage, S::GamePatches, S::NintendoDns };
     const std::set<S> switch2_only = { S::KaihenPlugin };
     // Alarm needs a fact of its own to show (test_pauses_and_alarm).

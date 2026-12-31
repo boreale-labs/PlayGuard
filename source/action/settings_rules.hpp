@@ -100,7 +100,6 @@ enum class Setting
     UnlinkPhone,       // unlinking the phone app
     ChangeGames,       // removing a game, an update or an add-on; accepting a version
     Homebrews,         // Atmosphère's forwarders and homebrew menu lock
-    Components,        // the sysmodules' screen
     KaihenPlugin,      // the agent as a kaiHEN plugin (Switch 2 only)
     SystemNotices,     // the Atmosphère, hekate and firmware releases
     ConsoleStorage,    // sysMMC / emuMMC

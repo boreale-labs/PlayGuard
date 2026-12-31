@@ -334,9 +334,8 @@ void install_screen_hooks()
     a.also_at_start = []() {
         sys_update_flow::at_start();
         ha_update_flow::at_start();
-        if (app::switch2()) return;     // no module to offer there
         components_setup::install();
-        component_flow::at_start();     // the agent, the recovery module: there too
+        component_flow::at_start();     // the components of this console: there too
     };
     a.report_files = []() -> std::function<ui::app_hooks::Hooks::ReportFiles()> {
         // The recorder's file only while it records: the developer is after it.

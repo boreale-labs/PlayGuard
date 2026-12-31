@@ -192,7 +192,7 @@ jobs:
         hbmenu: hbmenu outside moved full_backup
         homebrew: homebrew library rescue cadranunlocked horizonunlocked game_covers
         developer: devbuild forwarders game_names atlas_covers server_backup
-        system: switch2 switch2hen switch2agent update errors sysnotes rollback activity_import week_budget packkeep server_messages
+        system: switch2 switch2hen switch2agent switch2probe update errors sysnotes rollback activity_import week_budget packkeep server_messages
         link: sync sync-311 agent agent-update agent-rollback modules linked linked_apps cleartext +mosquitto +mosquitto-clients
       # Every Cadran tab, a few common dialogs and the child screen in the 15
       # languages, normal and larger text: no text cut short

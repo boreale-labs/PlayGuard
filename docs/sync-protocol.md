@@ -245,6 +245,11 @@ again when that set or a version changes:
 {"schema": 1, "platform": "switch", "modules": {"playguard": {"schema": 1, "version": "1.4.0"}, "pulka": {"version": "1.2.0"}}}
 ```
 
+A retained order for a homebrew that is closed waits for it: it is handed once
+when its session opens, if it says when it was sent (`ts`) and is within the
+delay of the console's own one-shot orders (rules:
+`library/boreale-link/docs/relay.md`).
+
 ## `notices`
 
 The bell the Boréale homebrews share, as their files under
@@ -664,8 +669,11 @@ never sees it, the agent reports it).
 
 `event_type`: `command_applied`, `command_rejected`, `command_waiting` (the
 agent keeps an order for PlayGuard to confirm under *ask*). `rc` is
-`"0x…"` when the console answered, else `null`. Not retained: a consumer that
-was away misses them on purpose; the state carries `link.last_result`.
+`"0x…"` when the console answered, else `null`. `payload` is the order's text
+only when the console reads that order (a number out of range included), and
+`null` otherwise: whatever was sent under an order it does not know is not told
+back. Not retained: a consumer that was away misses them on purpose; the state
+carries `link.last_result`.
 
 What the console does on its own, found by comparing each state snapshot with
 the last one (`library/boreale-link/modules/playguard/sync/sync_watch.c`), is published the same way, right

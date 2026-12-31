@@ -71,9 +71,10 @@ Lines ConnectionsTab::menu()
         aurore::Application::pushActivity(new UniverseActivity());
     });
     // The kit's screen, shared with the other apps; the PIN and the history are
-    // PlayGuard's (action/components_setup). None on a Switch 2: no Atmosphère.
+    // PlayGuard's (action/components_setup). No line with nothing to list: on a
+    // Switch 2, the probe alone, in developer mode.
     Line components = settings_lines::opens("bh_components", "bolt", "kit/component/title"_i18n, {}, []() { component_flow::open(); });
-    components.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::Components); };
+    components.applies = []() { return !component_flow::entries().empty(); };
     // Its agent is a kaiHEN plugin instead (action/switch2_agent).
     Line plugin = settings_lines::opens("bh_agent2", "bolt", modules::get(modules::Id::Agent).title, {}, []() { switch2_agent::open(); });
     plugin.applies = []() { return settings_facts::on_this_model(settings_rules::Setting::KaihenPlugin); };
@@ -157,9 +158,14 @@ void ConnectionsTab::show_link()
 // several); else those installed.
 void ConnectionsTab::show_components()
 {
-    if (app::switch2()) return this->say("bh_agent2", switch2_agent::summary(), switch2_agent::kaihen_todo() ? TODO : CALM);
+    if (app::switch2()) this->say("bh_agent2", switch2_agent::summary(), switch2_agent::kaihen_todo() ? TODO : CALM);
+    const std::vector<const component_flow::Entry*> entries = component_flow::entries();
+    if (entries.empty()) return;
+    // A developer's tool is named only when the list holds nothing else (a Switch 2).
+    bool tools_only = true;
+    for (const component_flow::Entry* e : entries) tools_only &= e->component.developer_only;
     std::vector<std::string> news, names, installed;
-    for (const component_flow::Entry* e : component_flow::entries()) {
+    for (const component_flow::Entry* e : entries) {
         const char*       color = nullptr;
         const std::string text  = component_flow::summary(*e, &color);
         const bool        warn  = color && std::string(color) == TODO;
@@ -168,7 +174,7 @@ void ConnectionsTab::show_components()
             names.push_back(e->title);
             news.push_back(e->title + ": " + text);
         }
-        if (!e->component.developer_only && component_install::state(paths::sd_root(), e->component).installed) installed.push_back(e->title);
+        if ((tools_only || !e->component.developer_only) && component_install::state(paths::sd_root(), e->component).installed) installed.push_back(e->title);
     }
     if (!news.empty()) return this->say("bh_components", news.size() == 1 ? news.front() : settings_lines::summary(names), TODO);
     this->say("bh_components", installed.empty() ? kit_text::str("component/not_installed") : settings_lines::summary(installed), CALM);
