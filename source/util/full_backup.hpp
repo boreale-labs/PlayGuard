@@ -148,6 +148,19 @@ constexpr const char* RULES    = "rules";
 constexpr const char* SETTINGS = "settings";
 }   // namespace part
 
+// What a backup file holds, part by part, for the encrypted backups' screen.
+struct Held
+{
+    std::string id;          // a part::, or CONTROLS
+    size_t count = 0;        // days played, profiles, names, pictures, owners; 0: not counted
+    uint64_t bytes = 0;      // in clear
+};
+constexpr const char* CONTROLS = "controls";
+// Only the parts it has, in the order they are shown; nothing when `bytes` is
+// no PlayGuard backup. The accounts and the console's totals go with the play
+// history.
+std::vector<Held> holds(const std::string& bytes);
+
 struct Choice
 {
     Origin origin = Origin::Other;

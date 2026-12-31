@@ -10,6 +10,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "util/full_backup.hpp"
 
@@ -27,6 +28,13 @@ void choose_and_restore(std::function<void()> refresh);
 // The file's bytes and what tells it from another (full_backup::make): off the
 // UI thread, which it asks. False with why.
 bool make(std::string* bytes, std::string* print, std::string* why);
+// What one holds, named in the person's language. Any thread.
+struct Line
+{
+    std::string name;
+    uint64_t bytes = 0;
+};
+std::vector<Line> contents(const std::string& bytes);
 // One received, checked whole: null with why, in the person's language.
 std::shared_ptr<const full_backup::Contents> read(const std::string& bytes, std::string* why);
 // Then as from the SD card: whose, its accounts, what would change, the parts.
