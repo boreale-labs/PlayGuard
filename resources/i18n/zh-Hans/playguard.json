@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "无法移动你的数据",
+        "stopped_body": "PlayGuard 需要的某个文件无法移动到 config/boreale/playguard，因此不会写入任何内容。请检查 SD 卡（空间、错误），然后重新启动 PlayGuard。",
+        "rescue_moved": "恢复模块已更新：PlayGuard 的文件夹现在是 config/boreale/playguard。请重新打印恢复页面。"
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "直接在主机上使用的家长控制"
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "已删除 PlayGuard 自己的图标文件夹",
         "migration_log_ids": "日志中的标识信息",
         "migration_log_ids_detail": "已从旧日志中删除序列号和 ID",
+        "migration_boreale": "Boréale 应用的共用文件夹",
+        "migration_boreale_detail": "config/playguard 已移至 config/boreale/playguard",
         "migrations_confirm": "运行",
         "migrations_done": "已重新运行迁移（{} 步）。移动的项目：{}。详细信息见会话日志。",
         "self_test": "主机自检",
@@ -1865,7 +1872,7 @@
         },
         "rescue": {
             "title": "恢复模块",
-            "about": "如果 0 分钟的限制让一切都无法启动，而且忘记了 PIN，只要在 SD 卡的 config/playguard 中放一个名为 RESCUE 的空文件，这个模块就会在下次开机时解除主机的锁定。它不做别的事，并会立即停止。",
+            "about": "如果 0 分钟的限制让一切都无法启动，而且忘记了 PIN，只要在 SD 卡的 config/boreale/playguard 中放一个名为 RESCUE 的空文件，这个模块就会在下次开机时解除主机的锁定。它不做别的事，并会立即停止。",
             "remove_body": "要移除恢复模块吗？没有它，在限制为 0 分钟时忘记 PIN，就需要用电脑来解决。",
             "proof": "恢复证明",
             "proof_format": "格式 {}"

@@ -1,5 +1,5 @@
 // history — what PlayGuard changed on the console, kept on the SD card
-// (sd:/config/playguard/history.json, the newest 500 changes), so a parent
+// (sd:/config/boreale/playguard/history.json, the newest 500 changes), so a parent
 // can see who-did-what from this app and put a value back. A change the
 // console refused is recorded too, with its result code. Values are stored
 // raw (minutes, levels, 0/1) and worded by the UI when shown, in the language

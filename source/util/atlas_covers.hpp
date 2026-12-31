@@ -46,7 +46,7 @@ std::vector<uint64_t> offered(const Book& book, std::vector<std::pair<uint64_t, 
 
 // How a forwarder's icon names a cover: the copy kept beside the pictures of
 // the SD card's icons folder, which clearing the cache leaves
-// ("co1abc" -> "sdmc:/config/playguard/icons/atlas/co1abc.jpg").
+// ("co1abc" -> "sdmc:/config/boreale/playguard/icons/atlas/co1abc.jpg").
 std::string ref_of(const std::string& name);
 // The cover `icon` names, "" when it is another picture.
 std::string name_of_ref(const std::string& icon);

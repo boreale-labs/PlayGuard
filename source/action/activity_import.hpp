@@ -15,7 +15,7 @@
 namespace activity_import
 {
 
-// sd:/config/playguard/import: the files the list shows (.json, .csv).
+// sd:/config/boreale/playguard/import: the files the list shows (.json, .csv).
 std::string folder();
 
 // The preview text of a read file, in the language shown (a pure function of

@@ -4,7 +4,7 @@ What the desktop and web simulators cannot show: the console's own HOME menu, it
 
 Before starting: a PIN on the console, sys-patch (or sigpatch files), sphaira in `/switch/sphaira/`, a computer with an SD card reader at hand, and preferably the recovery sysmodule installed (`playguard-rescue.zip`). Use a console you can put back as it was.
 
-First, *Help and about › Developer › Console self-test* (developer mode, [troubleshooting](troubleshooting.md#developer-mode-investigating-a-new-firmware)): it checks what PlayGuard can by itself and writes `config/playguard/self-test.md`; paste it in the pull request. The steps below are what it cannot check: they need a hand on the console.
+First, *Help and about › Developer › Console self-test* (developer mode, [troubleshooting](troubleshooting.md#developer-mode-investigating-a-new-firmware)): it checks what PlayGuard can by itself and writes `config/boreale/playguard/self-test.md`; paste it in the pull request. The steps below are what it cannot check: they need a hand on the console.
 
 Each step: what to do, then what must happen. ☐ is to tick.
 
@@ -15,7 +15,7 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ A homebrew whose `.nro` has a PNG icon, or one of another size: its icon on the HOME menu (not a “?”).
 - ☐ The console set to another language (System Settings › System › Language): the icons stay.
 - ☐ *Change the icon* on one: the grid shows the album's screenshots at once, their thumbnails filling in, each with the game it was taken in (caps:a; *Taken outside a game* for the HOME menu's). A screenshot moved with R, then A: the HOME menu shows the square *After* showed.
-- ☐ *Change the icon*, third part (*SD card pictures*): a JPEG and a PNG (one not square, one with transparency) put in `config/playguard/icons` from a PC come as a grid after the album; the empty folder says where to drop files; a WebP, a text file and a file over 8 MB are counted under the grid, not listed. One chosen with A: the HOME menu shows the square *After* showed (centre of the picture, L and R moving it along a picture that is not square). A hidden file (`._name.png` left by a Mac) is not listed nor counted.
+- ☐ *Change the icon*, third part (*SD card pictures*): a JPEG and a PNG (one not square, one with transparency) put in `config/boreale/playguard/icons` from a PC come as a grid after the album; the empty folder says where to drop files; a WebP, a text file and a file over 8 MB are counted under the grid, not listed. One chosen with A: the HOME menu shows the square *After* showed (centre of the picture, L and R moving it along a picture that is not square). A hidden file (`._name.png` left by a Mac) is not listed nor counted.
 - ☐ *Delete*, then ZR within 8 seconds: back on the HOME menu, with the same icon.
 - ☐ Ⓐ on a forwarder: the sheet over the list, its icon and state at the top, its sections; a touch on the screen outside it closes it, as B does. A long list (*Pause after refused PINs*, a day's limit in *Play timer*) scrolls with the stick and with a finger, the value set checked.
 - ☐ *Details* on a protected one: a line per rule with its icon; Ⓐ on *Hours without the PIN* opens its hours, on *Publisher* its keyboard.
@@ -36,15 +36,15 @@ Each step: what to do, then what must happen. ☐ is to tick.
 - ☐ A protected forwarder from the HOME menu: the opening screen first (centred, the dial on the right, its bar filling over 0.8 s, the mark's ring turning), then the PIN screen, then the homebrew at once; Ⓐ skips the opening. *Opening screen › 5 s* then *Off*: five seconds, then the PIN screen at once.
 - ☐ *Hours without the PIN › Monday to Friday, and the weekend apart*: on a weekday in its span, no PIN; at the weekend, the weekend's span.
 - ☐ *Closed once today's play time is used up* switched on, a play timer with no time left today: the gate says *Today's play time is used up*, even with a PIN entered; time added (PlayGuard or the parent's app), it asks for the PIN again.
-- ☐ From a computer, `config/playguard/gate_rules.txt` written with a line giving sphaira every hour: the gate still asks for the PIN (its rules are in the forwarder).
-- ☐ From a computer, `config/playguard/gate-….nro` replaced by another `.nro` (hbmenu's): sphaira's forwarder ends with error 2347-0100 and does not start it; PlayGuard's next start writes the gate back.
+- ☐ From a computer, `config/boreale/playguard/gate_rules.txt` written with a line giving sphaira every hour: the gate still asks for the PIN (its rules are in the forwarder).
+- ☐ From a computer, `config/boreale/playguard/gate-….nro` replaced by another `.nro` (hbmenu's): sphaira's forwarder ends with error 2347-0100 and does not start it; PlayGuard's next start writes the gate back.
 - ☐ A forwarder protected by the previous PlayGuard: the bell says to make it again; *Make again*, then its hours without the PIN work.
 
 ## 3. Locking the homebrew menu
 
 - ☐ *Lock the homebrew menu* before sphaira was started through its gate: the steps, the last one asking to start it from the HOME menu.
 - ☐ The steps done, *Lock*: a short press on A does nothing; A held 2 seconds fills the button and locks it; a finger held on it does the same.
-- ☐ The rescue sheet; on a computer, `config/playguard/rescue.html` opens and prints, its QR code readable by a phone.
+- ☐ The rescue sheet; on a computer, `config/boreale/playguard/rescue.html` opens and prints, its QR code readable by a phone.
 - ☐ The album: it no longer opens the homebrew menu (the album itself opens). A game started while R is held: the game, not the homebrew menu. **No restart needed.**
 - ☐ sphaira from the HOME menu, the PIN entered: sphaira opens, and starts any homebrew (PlayGuard among them).
 - ☐ While locked, *Delete* on sphaira (the only protected menu) or PlayGuard's forwarder: refused, *Unlock first*.
@@ -54,18 +54,18 @@ Each step: what to do, then what must happen. ☐ is to tick.
 
 - ☐ Locked, sphaira's forwarder deleted in System Settings › Data Management: at the next start, the bell says a way back is missing; the lock stays.
 - ☐ From a computer: `atmosphere/config/override_config.ini` deleted, the console restarted: the album opens the homebrew menu; PlayGuard's next start tells the lock was taken away (bell, history).
-- ☐ With the recovery sysmodule: locked again, an empty `config/playguard/RESCUE` file, a restart: unlocked at boot, PlayGuard telling so at its next start.
+- ☐ With the recovery sysmodule: locked again, an empty `config/boreale/playguard/RESCUE` file, a restart: unlocked at boot, PlayGuard telling so at its next start.
 - ☐ Atmosphère updated while locked (recovery sysmodule installed): unlocked at boot, PlayGuard telling so.
-- ☐ The recovery sysmodule of this PlayGuard, an empty `config/playguard/RESCUE` file, a restart: the recovery screen offers its actions (the proof checked). The same with the module of an earlier PlayGuard (one that keyed the proof with the PIN alone): no actions, the recovery screen saying to update the module.
+- ☐ The recovery sysmodule of this PlayGuard, an empty `config/boreale/playguard/RESCUE` file, a restart: the recovery screen offers its actions (the proof checked). The same with the module of an earlier PlayGuard (one that keyed the proof with the PIN alone): no actions, the recovery screen saying to update the module.
 - ☐ With an emuMMC: locking from one system warns that the lock is on the SD card; booted into the other, the album no longer opens the homebrew menu there either, and that system has none of the forwarders.
 
 ## 5. Backups
 
 - ☐ *Backups › Change history › Tries this week*: the refusals of section 2, by day.
-- ☐ *Backups › Back up the settings* with forwarders made: the file (`config/playguard/backups/`) has a `forwarders` part.
+- ☐ *Backups › Back up the settings* with forwarders made: the file (`config/boreale/playguard/backups/`) has a `forwarders` part.
 - ☐ A forwarder deleted in System Settings, the backup restored: PlayGuard offers to put it back; once put back, it is on the HOME menu, protected as it was.
-- ☐ *Backups › Full backup › Save everything in one file*: a `.zip` in `config/playguard/full_backups/`, which opens on a computer and holds neither the PIN nor a token.
-- ☐ That file restored on the same console: nothing to change. With `config/playguard/nand/` renamed first (as after a lost SD card), the homebrews' accounts, the names, the pictures and the play history come back, and *All time* matches the console's own figures.
+- ☐ *Backups › Full backup › Save everything in one file*: a `.zip` in `config/boreale/playguard/full_backups/`, which opens on a computer and holds neither the PIN nor a token.
+- ☐ That file restored on the same console: nothing to change. With `config/boreale/playguard/nand/` renamed first (as after a lost SD card), the homebrews' accounts, the names, the pictures and the play history come back, and *All time* matches the console's own figures.
 - ☐ That file restored on another console: PlayGuard asks which account is which, asks for the PIN, and *Activity › Import* takes the play history away in one go.
 - ☐ *Connections › Lantern servers*, with a server that keeps the backups of apps: found on the network (or its address entered), the sign-in approved from a phone, *Encrypted backups* appears on its page; the recovery phrase written down and checked, the backup sent, and seen on the server's page without anything readable in it.
 - ☐ While it is sent: the progress moves and what it holds is listed; leave the screen and come back, it is still going. *See what it holds* on a backup in the list. On the sign-in screen, leave and come back: the same code.

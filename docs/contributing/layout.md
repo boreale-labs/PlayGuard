@@ -21,7 +21,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `web/` | The web simulator's page and the panel's entries (`params.json`); see [`web/README.md`](../../web/README.md) |
 | `resources/` | XML layouts and `i18n/<language>/playguard.json` |
 | `forwarder/` | The program of the NRO forwarders PlayGuard installs (sphaira's hbl, after nx-hbloader), built by its own Makefile and carried in the `.nro` as `romfs:/forwarder/` (`source/core/forwarder.h`) |
-| `gate/` | The PIN's gate of a protected forwarder, a small `.nro` (`source/core/gate_nx.h`), built by its own Makefile, carried as `romfs:/gate/gate.nro` and written to `config/playguard/gate.nro` |
+| `gate/` | The PIN's gate of a protected forwarder, a small `.nro` (`source/core/gate_nx.h`), built by its own Makefile, carried as `romfs:/gate/gate.nro` and written to `config/boreale/playguard/gate.nro` |
 | `sysmodule/` | The optional sysmodules, built with `sysmodule/common.mk`: `rescue/` (recovery at boot; shares `library/boreale-link/modules/playguard/core/rescue.c` and the pctl calls of `pctl_ops_internal.h` with the app) and the agent (the remote link in the background, built from `library/boreale-link/agent/`; links `library/boreale-link/modules/playguard/`, `library/boreale-link/` and the kit's `source/core`). See [`sysmodule/README.md`](../../sysmodule/README.md) |
 | `packaging/` | Store and sphaira entries. See [`packaging/README.md`](../../packaging/README.md) |
 | `branding/` | SVG sources of the icon and banners |

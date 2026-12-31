@@ -8,7 +8,7 @@ PlayGuard のインストール、アップデート、削除の方法と、Play
 次のどれかを選んでください。
 
 - **Homebrew App Store** / **sphaira の App Store**（同じカタログ） — *PlayGuard* を検索してインストールしてください。新しいリリースは審査のあとに自動で取り込まれます（多くは GitHub の数日後です）。PlayGuard はそこからインストールされたことを認識し、ストアでのアップデートをおすすめします。
-- **手動** — [最新リリース](https://github.com/boreale-labs/PlayGuard/releases/latest)から `playguard.zip` をダウンロードし、SD カードの**ルート**に展開します。アプリは `sd:/switch/playguard/` に、アプリのファイルは `sd:/config/playguard/` に入ります。
+- **手動** — [最新リリース](https://github.com/boreale-labs/PlayGuard/releases/latest)から `playguard.zip` をダウンロードし、SD カードの**ルート**に展開します。アプリは `sd:/switch/boreale/playguard.nro` に、アプリのファイルは `sd:/config/boreale/playguard/` に入ります。
 - **sphaira › GitHub** — リリースの zip にはエントリー（`/config/sphaira/github/playguard.json`）が入っています。一度インストールしたあとは、sphaira の *GitHub* からアップデートできます。ほかの方法でインストールした場合（Homebrew App Store はこのエントリーを含めません）は、SD カードに sphaira があれば PlayGuard が起動時にエントリーを書き込むので、sphaira は GitHub に公開されしだい各リリースを提案します。*ヘルプと情報 › sphairaのGitHubメニューに登録*（初期設定はオン）をオフにすると、エントリーを削除します。
 
 オプションの**リカバリー sysmodule** は、PlayGuard からインストールするか（*接続 › コンポーネント*）、専用のダウンロード（`playguard-rescue.zip`）から手動でインストールします。手動の場合は、これも SD カードのルートに展開し、本体を再起動してください。`atmosphere/contents/4200000000505247/` に入り、`RESCUE` ファイルで求められたときにだけ動きます。[ロックされて入れない？](troubleshooting.md#ロックされて入れない)を参照してください。
@@ -20,15 +20,17 @@ PlayGuard のインストール、アップデート、削除の方法と、Play
 - **PlayGuard で：** *ヘルプと情報 › アップデート › アップデート方法* で方法を選びます。PlayGuard 内で（リリースをダウンロードして確認し、自分を置き換えて再起動します）、sphaira、Homebrew App Store、手動のどれかです。*毎日アップデートを確認* がオンなら、新しいリリースがあるとき、PlayGuard はそのリリースの画面で開きます。
 - **リカバリー sysmodule** には独自のバージョンがあり、モジュールが変わったときだけ上がります。PlayGuard のアップデートのほとんどはこれを変えません。*接続 › コンポーネント* に *更新* が出たら（手動の場合: リリースの `playguard-rescue.zip` にある `version.txt` の番号がカードのものより大きいとき）、入れ替えて本体を再起動してください。
 - **リモート接続のエージェント** は、インストールしてあれば、PlayGuard がより新しいものを含むとき、次の起動時に提案されます（[Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed)、英語）。
-- 設定、履歴、プリセット、バックアップはそのまま残ります。アプリの隣ではなく、`sd:/config/playguard/` にあるからです。
+- 設定、履歴、プリセット、バックアップはそのまま残ります。アプリの隣ではなく、`sd:/config/boreale/playguard/` にあるからです。
 
 ## 削除
 
-`sd:/switch/playguard/`（アプリ）を削除します。アプリのファイルも消すなら `sd:/config/playguard/` も、オプションの sysmodule を入れていれば `sd:/atmosphere/contents/4200000000505247/`（リカバリー）と `sd:/atmosphere/contents/4200000000504741/`（エージェント）も削除します。先に *接続 › コンポーネント* で削除することもできます。上限、暗証番号、制限は本体自身のものなので、**本体に残ります**。それらも消すには、先に *保護 › みまもり設定をすべて削除* を使ってください。
+`sd:/switch/boreale/playguard.nro`（アプリ）を削除します。アプリのファイルも消すなら `sd:/config/boreale/playguard/` も、オプションの sysmodule を入れていれば `sd:/atmosphere/contents/4200000000505247/`（リカバリー）と `sd:/atmosphere/contents/4200000000504741/`（エージェント）も削除します。先に *接続 › コンポーネント* で削除することもできます。上限、暗証番号、制限は本体自身のものなので、**本体に残ります**。それらも消すには、先に *保護 › みまもり設定をすべて削除* を使ってください。
 
 ## SD カード上のファイル
 
-すべて `sd:/config/playguard/` にあります（アプリ自体は `sd:/switch/playguard/` にあるので、アプリを削除・再インストールしてもこれらのファイルは残ります）。これらのファイルをアプリと同じ場所に置いていた以前のバージョンでは、最初の起動時にここへ移動しました。
+すべて `sd:/config/boreale/playguard/` にあります（アプリ自体は `sd:/switch/boreale/playguard.nro` にあるので、アプリを削除・再インストールしてもこれらのファイルは残ります）。これらのファイルをアプリと同じ場所に置いていた以前のバージョンでは、最初の起動時にここへ移動しました。
+
+1.4.0 までは、アプリは `sd:/switch/playguard/playguard.nro`、ファイルは `sd:/config/playguard/` にありました。それより新しいバージョンを初めて起動すると両方が移動され、何も失われません。その後、PlayGuard のショートカットと保護付きショートカットを作り直し、復旧モジュールを使う場合はそのページをもう一度印刷してください。1.4.0 に戻すと空の状態で始まります。
 
 - **`config.json`** — オプション（言語、テーマ、NTP サーバー、*PlayGuardを暗証番号で保護* …）。すべてのキーは [config.md](../config.md)（英語）にあります。読み込めないファイルは `config.json.bad` として残され（その前のものは `.bad.1`）、設定は初期値に戻ります。PlayGuard は起動時に一度そのことを知らせます
 - **`profiles/`** — 保存したプレイ時間のプリセット

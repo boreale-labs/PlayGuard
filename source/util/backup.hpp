@@ -1,5 +1,5 @@
 // backup — snapshots of the parental-control settings saved on the SD card
-// (sd:/config/playguard/backups/<YYYYMMDD_HHMMSS>.json) and restored from the
+// (sd:/config/boreale/playguard/backups/<YYYYMMDD_HHMMSS>.json) and restored from the
 // Backups tab: restriction level, custom settings, VR mode and the per-day
 // play-time limits. The PIN is never saved. Plain C++ (no libnx, no UI) so the
 // host tests can run it; reading and writing the console is backup_flow's job.

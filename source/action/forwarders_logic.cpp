@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/forwarders_logic.hpp"
+#include "util/old_places.hpp"
 
 #include <algorithm>
 #include <cerrno>
@@ -100,7 +101,8 @@ std::vector<Row> merge(const std::vector<forwarders::Made>& made, const std::vec
     }
     for (Row& r : rows) {
         if (r.name.empty()) r.name = r.nro.empty() ? forwarders::hex_id(r.id) : file_title(r.nro);
-        r.self = !self_nro.empty() && r.nro == self_nro;
+        // Made for PlayGuard's .nro at its place before: still PlayGuard's own.
+        r.self = !self_nro.empty() && (r.nro == self_nro || (self_nro == old_places::NRO_SDMC && old_places::earlier_nro(r.nro)));
     }
     std::sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) {
         const std::string la = text::lower_ascii(a.name), lb = text::lower_ascii(b.name);
@@ -241,6 +243,7 @@ Changes changes(const forwarders::Made& m, bool self, const Build& now)
 {
     Changes c;
     if (now.loader.empty()) return c;   // unknown here: none is out of date
+    c.place = now.self == old_places::NRO_SDMC && old_places::earlier_nro(m.nro);
     c.loader = stale_loader(m.loader, now.loader);
     c.gate = stale_gate(m.pin, m.gate, now.gate, now.pinned);
     c.badge = stale_badge(m.pin, m.badge, now.badge);

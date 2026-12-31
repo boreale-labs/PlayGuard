@@ -1,5 +1,5 @@
 // rescue_page — the rescue sheet of Console › Forwarders › Lock the homebrew
-// menu as a page to print (config/playguard/rescue.html): how to undo the
+// menu as a page to print (config/boreale/playguard/rescue.html): how to undo the
 // lock without the console, in the UI's language, with the help's QR code
 // drawn in SVG. One file, nothing fetched: it opens from the SD card on any
 // computer. Plain C++ (no UI) for the host tests (tests/rescue_page).

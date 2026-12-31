@@ -5,7 +5,7 @@ Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME
 
 Avant de commencer : un code PIN sur la console, sys-patch (ou des fichiers sigpatch), sphaira dans `/switch/sphaira/`, un ordinateur avec un lecteur de carte SD à portée de main, et de préférence le sysmodule de récupération installé (`playguard-rescue.zip`). Utilisez une console que vous pouvez remettre dans son état d'origine.
 
-D'abord, *Aide et à propos › Développeur › Auto-test de la console* (mode développeur, [dépannage](troubleshooting.md#mode-développeur-examiner-un-nouveau-firmware)) : il vérifie ce que PlayGuard peut vérifier seul et écrit `config/playguard/self-test.md` ; collez-le dans la pull request. Les étapes ci-dessous sont ce qu'il ne peut pas vérifier : elles demandent une main sur la console.
+D'abord, *Aide et à propos › Développeur › Auto-test de la console* (mode développeur, [dépannage](troubleshooting.md#mode-développeur-examiner-un-nouveau-firmware)) : il vérifie ce que PlayGuard peut vérifier seul et écrit `config/boreale/playguard/self-test.md` ; collez-le dans la pull request. Les étapes ci-dessous sont ce qu'il ne peut pas vérifier : elles demandent une main sur la console.
 
 Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à cocher.
 
@@ -16,7 +16,7 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ Un homebrew dont le `.nro` a une icône PNG, ou d'une autre taille : son icône sur le menu HOME (pas un « ? »).
 - ☐ La console dans une autre langue (Paramètres de la console › Console › Langue) : les icônes restent.
 - ☐ *Changer l'icône* sur l'un d'eux : la grille montre aussitôt les captures de l'album, leurs vignettes arrivant au fur et à mesure, chacune avec le jeu où elle a été prise (caps:a ; *Prise hors d'un jeu* pour celles du menu HOME). Une capture déplacée avec R, puis A : le menu HOME montre le carré qu'affichait *Après*.
-- ☐ *Changer l'icône*, troisième partie (*Images de la carte SD*) : un JPEG et un PNG (un non carré, un avec transparence) déposés dans `config/playguard/icons` depuis un PC arrivent en grille après l'album ; le dossier vide dit où déposer les fichiers ; un WebP, un fichier texte et un fichier de plus de 8 Mo sont comptés sous la grille, pas listés. L'un choisi avec A : le menu HOME montre le carré qu'affichait *Après* (le centre de l'image, L et R le déplaçant le long d'une image qui n'est pas carrée). Un fichier caché (`._nom.png` laissé par un Mac) n'est ni listé ni compté.
+- ☐ *Changer l'icône*, troisième partie (*Images de la carte SD*) : un JPEG et un PNG (un non carré, un avec transparence) déposés dans `config/boreale/playguard/icons` depuis un PC arrivent en grille après l'album ; le dossier vide dit où déposer les fichiers ; un WebP, un fichier texte et un fichier de plus de 8 Mo sont comptés sous la grille, pas listés. L'un choisi avec A : le menu HOME montre le carré qu'affichait *Après* (le centre de l'image, L et R le déplaçant le long d'une image qui n'est pas carrée). Un fichier caché (`._nom.png` laissé par un Mac) n'est ni listé ni compté.
 - ☐ *Supprimer*, puis ZR dans les 8 secondes : de retour sur le menu HOME, avec la même icône.
 - ☐ Ⓐ sur un forwarder : la fiche par-dessus la liste, son icône et son état en haut, ses sections ; un toucher sur l'écran en dehors la ferme, comme B. Une longue liste (*Pause après des codes PIN refusés*, la limite d'un jour dans *Temps de jeu*) défile au stick et au doigt, la valeur réglée cochée.
 - ☐ *Détails* sur un forwarder protégé : une ligne par règle avec son icône ; Ⓐ sur *Horaires sans code PIN* ouvre ses horaires, sur *Éditeur* son clavier.
@@ -37,15 +37,15 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ Un forwarder protégé depuis le menu HOME : l'écran d'ouverture d'abord (centré, le cadran à droite, sa barre se remplissant en 0,8 s, l'anneau de la marque tournant), puis l'écran du code PIN, puis le homebrew aussitôt ; Ⓐ passe l'ouverture. *Écran d'ouverture › 5 s* puis *Désactivé* : cinq secondes, puis l'écran du code PIN aussitôt.
 - ☐ *Horaires sans code PIN › Du lundi au vendredi, et le week-end à part* : un jour de semaine dans sa plage, pas de code PIN ; le week-end, la plage du week-end.
 - ☐ *Fermé une fois le temps de jeu du jour écoulé* activé, une minuterie sans temps restant aujourd'hui : la porte dit *Le temps de jeu du jour est écoulé*, même avec le code PIN saisi ; du temps ajouté (PlayGuard ou l'appli du parent), il redemande le code PIN.
-- ☐ Depuis un ordinateur, `config/playguard/gate_rules.txt` écrit avec une ligne donnant toutes les heures à sphaira : la porte demande toujours le code PIN (ses règles sont dans le forwarder).
-- ☐ Depuis un ordinateur, `config/playguard/gate-….nro` remplacé par un autre `.nro` (celui de hbmenu) : le forwarder de sphaira s'arrête sur l'erreur 2347-0100 et ne le lance pas ; l'ouverture suivante de PlayGuard réécrit la porte.
+- ☐ Depuis un ordinateur, `config/boreale/playguard/gate_rules.txt` écrit avec une ligne donnant toutes les heures à sphaira : la porte demande toujours le code PIN (ses règles sont dans le forwarder).
+- ☐ Depuis un ordinateur, `config/boreale/playguard/gate-….nro` remplacé par un autre `.nro` (celui de hbmenu) : le forwarder de sphaira s'arrête sur l'erreur 2347-0100 et ne le lance pas ; l'ouverture suivante de PlayGuard réécrit la porte.
 - ☐ Un forwarder protégé par le PlayGuard précédent : la cloche dit de le refaire ; *Refaire*, puis ses heures sans code PIN fonctionnent.
 
 ## 3. Verrouiller le menu homebrew
 
 - ☐ *Verrouiller le menu homebrew* avant d'avoir lancé sphaira à travers sa porte : les étapes, la dernière demandant de le lancer depuis le menu HOME.
 - ☐ Les étapes faites, *Verrouiller* : un appui bref sur A ne fait rien ; A maintenu 2 secondes remplit le bouton et verrouille ; le doigt maintenu dessus fait de même.
-- ☐ La fiche de secours ; sur un ordinateur, `config/playguard/rescue.html` s'ouvre et s'imprime, son QR code lisible par un téléphone.
+- ☐ La fiche de secours ; sur un ordinateur, `config/boreale/playguard/rescue.html` s'ouvre et s'imprime, son QR code lisible par un téléphone.
 - ☐ L'album : il n'ouvre plus le menu homebrew (l'album lui-même s'ouvre). Un jeu lancé en maintenant R : le jeu, pas le menu homebrew. **Pas de redémarrage nécessaire.**
 - ☐ sphaira depuis le menu HOME, le code PIN saisi : sphaira s'ouvre, et lance n'importe quel homebrew (PlayGuard compris).
 - ☐ Verrouillé, *Supprimer* sur sphaira (le seul menu protégé) ou sur le forwarder de PlayGuard : refusé, *Déverrouillez d'abord*.
@@ -55,18 +55,18 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 
 - ☐ Verrouillé, le forwarder de sphaira supprimé dans Paramètres › Gestion des données : à l'ouverture suivante, la cloche dit qu'un chemin de retour manque ; le verrou reste.
 - ☐ Depuis un ordinateur : `atmosphere/config/override_config.ini` supprimé, la console redémarrée : l'album ouvre le menu homebrew ; l'ouverture suivante de PlayGuard signale que le verrou a été retiré (cloche, historique).
-- ☐ Avec le sysmodule de récupération : reverrouillé, un fichier vide `config/playguard/RESCUE`, un redémarrage : déverrouillé au démarrage, PlayGuard le signalant à son ouverture suivante.
+- ☐ Avec le sysmodule de récupération : reverrouillé, un fichier vide `config/boreale/playguard/RESCUE`, un redémarrage : déverrouillé au démarrage, PlayGuard le signalant à son ouverture suivante.
 - ☐ Atmosphère mis à jour pendant le verrou (sysmodule de récupération installé) : déverrouillé au démarrage, PlayGuard le signalant.
-- ☐ Le sysmodule de récupération de ce PlayGuard, un fichier vide `config/playguard/RESCUE`, un redémarrage : l'écran de récupération propose ses actions (la preuve vérifiée). De même avec le module d'un PlayGuard précédent (dont la preuve ne dépendait que du code PIN) : aucune action, l'écran de récupération disant de mettre à jour le module.
+- ☐ Le sysmodule de récupération de ce PlayGuard, un fichier vide `config/boreale/playguard/RESCUE`, un redémarrage : l'écran de récupération propose ses actions (la preuve vérifiée). De même avec le module d'un PlayGuard précédent (dont la preuve ne dépendait que du code PIN) : aucune action, l'écran de récupération disant de mettre à jour le module.
 - ☐ Avec un emuMMC : verrouiller depuis un système prévient que le verrou est sur la carte SD ; démarré sur l'autre, l'album n'y ouvre plus non plus le menu homebrew, et ce système n'a aucun des forwarders.
 
 ## 5. Sauvegardes
 
 - ☐ *Sauvegardes › Historique des modifications › Essais de la semaine* : les refus de la section 2, par jour.
-- ☐ *Sauvegardes › Sauvegarder les réglages* avec des forwarders créés : le fichier (`config/playguard/backups/`) a une partie `forwarders`.
+- ☐ *Sauvegardes › Sauvegarder les réglages* avec des forwarders créés : le fichier (`config/boreale/playguard/backups/`) a une partie `forwarders`.
 - ☐ Un forwarder supprimé dans les Paramètres, la sauvegarde restaurée : PlayGuard propose de le remettre ; une fois remis, il est sur le menu HOME, protégé comme avant.
-- ☐ *Sauvegardes › Sauvegarde complète › Tout sauvegarder dans un fichier* : un `.zip` dans `config/playguard/full_backups/`, qui s'ouvre sur un ordinateur et ne contient ni le code PIN ni un jeton.
-- ☐ Ce fichier restauré sur la même console : rien à changer. Avec `config/playguard/nand/` renommé avant (comme après une carte SD perdue), les comptes des homebrews, les noms, les images et l'historique de jeu reviennent, et *Depuis toujours* correspond aux chiffres de la console.
+- ☐ *Sauvegardes › Sauvegarde complète › Tout sauvegarder dans un fichier* : un `.zip` dans `config/boreale/playguard/full_backups/`, qui s'ouvre sur un ordinateur et ne contient ni le code PIN ni un jeton.
+- ☐ Ce fichier restauré sur la même console : rien à changer. Avec `config/boreale/playguard/nand/` renommé avant (comme après une carte SD perdue), les comptes des homebrews, les noms, les images et l'historique de jeu reviennent, et *Depuis toujours* correspond aux chiffres de la console.
 - ☐ Ce fichier restauré sur une autre console : PlayGuard demande quel compte est lequel, demande le code PIN, et *Activité › Importer* retire l'historique de jeu d'un geste.
 - ☐ *Connexions › Serveurs Lantern*, avec un serveur qui garde les sauvegardes des applications : trouvé sur le réseau (ou son adresse saisie), la connexion approuvée depuis un téléphone, *Sauvegardes chiffrées* apparaît sur sa page ; la phrase de récupération écrite et vérifiée, la sauvegarde envoyée, et visible sur la page du serveur sans rien de lisible dedans.
 - ☐ Pendant l'envoi : la progression avance et le contenu est listé ; quitter l'écran puis y revenir, il continue. *Voir ce qu'elle contient* sur une sauvegarde de la liste. Sur l'écran de connexion, sortir puis revenir : le même code.

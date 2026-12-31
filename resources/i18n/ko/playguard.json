@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "데이터를 옮길 수 없습니다",
+        "stopped_body": "PlayGuard에 필요한 파일을 config/boreale/playguard로 옮길 수 없어 아무것도 쓰지 않습니다. SD 카드(여유 공간, 오류)를 확인한 뒤 PlayGuard를 다시 시작하세요.",
+        "rescue_moved": "복구 모듈을 업데이트했습니다. 이제 PlayGuard 폴더는 config/boreale/playguard입니다. 복구 페이지를 다시 인쇄하세요."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "본체에서 바로 쓰는 자녀 보호 기능"
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "PlayGuard 전용 아이콘 폴더 삭제",
         "migration_log_ids": "로그의 식별 정보",
         "migration_log_ids_detail": "이전 로그에서 일련번호와 ID 삭제",
+        "migration_boreale": "Boréale 앱 공용 폴더",
+        "migration_boreale_detail": "config/playguard를 config/boreale/playguard로 이동",
         "migrations_confirm": "실행",
         "migrations_done": "마이그레이션을 다시 실행했습니다({}단계). 옮긴 항목: {}. 자세한 내용은 세션 로그에 있습니다.",
         "self_test": "본체 자체 테스트",

@@ -113,7 +113,7 @@ void rebuild(const forwarders_logic::Row& row, const std::string& name, const st
 // texts as they are now, protected as it is), to keep or open in another
 // tool; nothing is installed. `done(true)` once the file is written.
 void export_nsp(const forwarders_logic::Row& row, std::function<void(bool)> done);
-// Where those files go, as "config/playguard/nsp" (shown to the user).
+// Where those files go, as "config/boreale/playguard/nsp" (shown to the user).
 std::string nsp_folder();
 
 // The forwarder `row` made again showing this version on the HOME menu (an
@@ -205,7 +205,7 @@ void put_back_all(const std::vector<forwarders::Made>& made, std::function<void(
 
 // The album's screenshots, the newest first (30 at most), as "sdmc:/…".
 std::vector<std::string> album_shots();
-// The pictures of the icons folder (sd:/config/playguard/icons: a JPEG or PNG
+// The pictures of the icons folder (sd:/config/boreale/playguard/icons: a JPEG or PNG
 // dropped there from a PC or by FTP), by name, as "sdmc:/…"; what was left out
 // (another kind, too big, empty) counted in `left_out`. The folder is made
 // when missing, so it is there to drop into. A listing and a `stat` each:
@@ -216,7 +216,7 @@ struct IconFilesFound
     forwarders_logic::IconFiles counted;
 };
 IconFilesFound icon_files(const std::vector<std::string>& first = {});
-// The folder as the person reads it ("config/playguard/icons"), for the
+// The folder as the person reads it ("config/boreale/playguard/icons"), for the
 // sheet's empty state.
 std::string icon_files_folder();
 

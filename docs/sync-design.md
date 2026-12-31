@@ -169,7 +169,7 @@ are) stays under both.
 ### Secrets and defaults
 
 - Everything about the link, broker password included, lives in one flat
-  file, `sd:/config/playguard/sync.conf`, written by PlayGuard's *Remote
+  file, `sd:/config/boreale/playguard/sync.conf`, written by PlayGuard's *Remote
   access* screen and read by both processes. Nothing goes into `config.json`.
   It is shared by every system on the SD card; a sysMMC and an emuMMC are
   still two devices, each with its own id and its own files

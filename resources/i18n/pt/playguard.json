@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Não foi possível mover os seus dados",
+        "stopped_body": "Não foi possível mover para config/boreale/playguard um ficheiro de que o PlayGuard precisa, por isso nada é escrito. Verifique o cartão SD (espaço, erros) e volte a abrir o PlayGuard.",
+        "rescue_moved": "Módulo de recuperação atualizado: a pasta do PlayGuard é agora config/boreale/playguard. Imprima de novo a página de recuperação."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "O controlo parental, diretamente na consola"
@@ -1293,7 +1298,7 @@
         "need_menu": "um forwarder do sphaira ou do hbmenu protegido com o PIN (Outro homebrew, depois Proteger com o PIN)",
         "open_doors": "Estes forwarders continuariam a iniciar homebrew sem o PIN: {}. Proteja-os ou elimine-os.",
         "ulaunch": "O uLaunch está instalado: inicia os homebrew à sua maneira, que este bloqueio não alcança.",
-        "escape": "Para anular a partir de um computador: elimine {} do cartão SD (o PlayGuard guarda o ficheiro original em config/playguard) e reinicie a consola.",
+        "escape": "Para anular a partir de um computador: elimine {} do cartão SD (o PlayGuard guarda o ficheiro original em config/boreale/playguard) e reinicie a consola.",
         "lock": "Bloquear",
         "lock_err": "Não foi possível bloquear o menu homebrew",
         "unlock_err": "Não foi possível desbloquear o menu homebrew",
@@ -1377,7 +1382,7 @@
         "rescue_pc_title": "A partir de um computador",
         "rescue_pc": "Elimine {} do cartão SD e reinicie a consola.",
         "rescue_mod_title": "Com o sysmodule de recuperação",
-        "rescue_mod": "Coloque um ficheiro vazio chamado {} em config/playguard no cartão SD e reinicie.",
+        "rescue_mod": "Coloque um ficheiro vazio chamado {} em config/boreale/playguard no cartão SD e reinicie.",
         "rescue_mod_none": "Opcional: instalado, também pode levantar o bloqueio no arranque.",
         "rescue_qr": "A ajuda, num telemóvel",
         "guard_title": "Desbloqueie primeiro",
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "Pasta de ícones própria do PlayGuard removida",
         "migration_log_ids": "Identificadores nos registos",
         "migration_log_ids_detail": "Número de série e identificadores removidos dos registos anteriores",
+        "migration_boreale": "Uma pasta para as apps Boréale",
+        "migration_boreale_detail": "config/playguard movida para config/boreale/playguard",
         "migrations_confirm": "Executar",
         "migrations_done": "Migrações executadas de novo ({} passos). Elementos movidos: {}. O detalhe está no registo de sessão.",
         "self_test": "Autoteste da consola",
@@ -1865,7 +1872,7 @@
         },
         "rescue": {
             "title": "Módulo de recuperação",
-            "about": "Se um limite de 0 minutos impedir que tudo inicie e o PIN tiver sido esquecido, um ficheiro vazio chamado RESCUE em config/playguard no cartão SD faz com que este módulo desbloqueie a consola no arranque seguinte. Não faz mais nada, e para logo a seguir.",
+            "about": "Se um limite de 0 minutos impedir que tudo inicie e o PIN tiver sido esquecido, um ficheiro vazio chamado RESCUE em config/boreale/playguard no cartão SD faz com que este módulo desbloqueie a consola no arranque seguinte. Não faz mais nada, e para logo a seguir.",
             "remove_body": "Remover o módulo de recuperação? Sem ele, um PIN esquecido com um limite de 0 minutos precisa de um computador para ser resolvido.",
             "proof": "Prova de recuperação",
             "proof_format": "Formato {}"

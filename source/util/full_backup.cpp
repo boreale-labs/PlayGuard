@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "util/old_places.hpp"
 #include "util/full_backup.hpp"
 
 #include <algorithm>
@@ -439,7 +440,7 @@ void restore_covers(const Contents& from, const std::string& system, const std::
     game_covers::Covers mine = game_covers::parse(read(path));
     if (mine.newer) return fail(p, path + " is a newer version's");
     size_t changes = 0;
-    for (const auto& [title, cover] : game_covers::parse(from.pack.files.at(in_system(system, COVERS_JSON))).by_title) {
+    for (const auto& [title, cover] : game_covers::parse(old_places::moved_icons(from.pack.files.at(in_system(system, COVERS_JSON)))).by_title) {
         p.in_backup++;
         const auto copy = from.pack.files.find(in_system(system, "covers/" + title_id::text(title) + ".jpg"));
         // A JPEG, and one the screens would read.

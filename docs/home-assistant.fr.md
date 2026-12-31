@@ -362,7 +362,7 @@ la page de l'appareil.
   changer le temps de jeu* désactivé si vous n'en avez pas besoin.
 - Les réglages du broker, mot de passe compris, sont dans
   `sd:/config/boreale/link.conf` (partagé avec les autres homebrews de
-  Boréale), ceux de PlayGuard dans `sd:/config/playguard/sync.conf`, en
+  Boréale), ceux de PlayGuard dans `sd:/config/boreale/playguard/sync.conf`, en
   clair, sauf le mot de passe du broker : il est **chiffré pour la console**
   dès que toutes les applications Boréale et l'agent qui s'y trouvent savent
   l'ouvrir, pour qu'une copie de la carte SD ne contienne aucun mot de passe.
@@ -376,7 +376,7 @@ la page de l'appareil.
 - **TLS** : saisir le port 8883 active *Connexion sécurisée (TLS)*. La console vérifie le
   certificat du broker avec son propre magasin de certificats ; pour une
   autorité de certification privée, copiez son fichier PEM sur la carte SD et
-  ajoutez `ca_file=/config/playguard/sync/ca.pem` dans `link.conf`. TLS n'a
+  ajoutez `ca_file=/config/boreale/playguard/sync/ca.pem` dans `link.conf`. TLS n'a
   pas encore été essayé sur une console.
 
 - **sysMMC et emuMMC** : les deux utilisent les mêmes réglages (réglés une
