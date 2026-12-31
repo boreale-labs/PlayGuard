@@ -263,8 +263,13 @@ deleted, each read back.
 
 The "switch2hen" scenario is the same console under a kaiHEN older than 1.0.0
 (PLAYGUARD_SIM_KAIHEN=old): Connections and the agent's screen say that 1.0.0
-is needed, and the agent already on the card offers no start. Run by hand with
+is needed, and the agent already on the card offers no start; newer than the
+copy PlayGuard carries, it offers no update either. Run by hand with
 PLAYGUARD_SIM_KAIHEN=restart, the same screens ask for a restart.
+
+The "switch2agent" scenario is that console under kaiHEN 1.0.0 with no plugin
+yet: the agent's screen installs the carried one, starts it, stops it and
+removes it.
 
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
@@ -273,7 +278,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -335,6 +340,7 @@ MOSAIC = SCENARIO == "mosaic"
 HORIZON = SCENARIO == "horizon"
 SWITCH2 = SCENARIO == "switch2"
 SWITCH2HEN = SCENARIO == "switch2hen"
+SWITCH2AGENT = SCENARIO == "switch2agent"
 FIRSTLOOK = SCENARIO == "firstlook"
 UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
@@ -1001,6 +1007,38 @@ if SWITCH2HEN:
     env.setdefault("PLAYGUARD_SIM_KAIHEN", "old")
     env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")
     env.setdefault("PLAYGUARD_SIM_HEN", "stopped")
+    # The card's plugin is newer (another app put it there) than the copy PlayGuard carries: no "Update".
+    with open(os.path.join(agent_dir, "version.txt"), "w") as f:
+        f.write("version=99.0.0\ncommit=fedcba9\nsha256=" + hashlib.sha256(b"NSO0 made up").hexdigest()
+                + "\nsource=boreale-link\nchannel=main\n")
+    carried = os.path.join(run_dir, "bundle", "agent-switch2")
+    os.makedirs(carried, exist_ok=True)
+    with open(os.path.join(carried, "boreale-link.nso"), "wb") as f:
+        f.write(b"NSO0 older")
+    with open(os.path.join(carried, "toolbox.json"), "w") as f:
+        f.write('{"name": "Boreale Link", "auto_start": false}')
+    with open(os.path.join(carried, "version.txt"), "w") as f:
+        f.write("version=1.0.0\ncommit=abcdef0\nsha256=" + hashlib.sha256(b"NSO0 older").hexdigest()
+                + "\nsource=boreale-link\nchannel=main\n")
+    env.setdefault("PLAYGUARD_SIM_BUNDLED", os.path.join(run_dir, "bundle"))
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
+if SWITCH2AGENT:
+    env.setdefault("PLAYGUARD_SIM_KAIHEN", "1")
+    env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")
+    env.setdefault("PLAYGUARD_SIM_HEN", "stopped")
+    plugin = os.path.join(run_dir, "playguard_data", "sd", "kaihen", "plugins", "boreale-link")
+    shutil.rmtree(plugin, ignore_errors=True)
+    carried = os.path.join(run_dir, "bundle", "agent-switch2")
+    os.makedirs(carried, exist_ok=True)
+    with open(os.path.join(carried, "boreale-link.nso"), "wb") as f:
+        f.write(b"NSO0 carried")
+    with open(os.path.join(carried, "toolbox.json"), "w") as f:
+        f.write('{"name": "Boreale Link", "auto_start": false}')
+    with open(os.path.join(carried, "version.txt"), "w") as f:
+        f.write("version=1.0.0\ncommit=abcdef0\nsha256=" + hashlib.sha256(b"NSO0 carried").hexdigest()
+                + "\nsource=boreale-link\nchannel=main\n")
+    env.setdefault("PLAYGUARD_SIM_BUNDLED", os.path.join(run_dir, "bundle"))
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
 if MOSAIC:
@@ -4204,16 +4242,55 @@ if SWITCH2HEN:
     shot("04_why")
     key("Return")
     time.sleep(1)
-    go_to("Remove")            # the last line: no Start above it
+    # State, kaiHEN, the cards, Remove: no "Update" over the newer plugin, no "Start".
+    for line in ("kaiHEN", "Cards on the screen", "Remove"):
+        key("Down")
+        if focused() != line:
+            fail(f"expected the line {line!r}, the focus on {focused()!r}")
     shot("05_no_start")
     def check_not_started():
         sessions = glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt"))
         log = open(max(sessions), errors="replace").read() if sessions else ""
         if "the agent is not started" not in log:
             fail("kaiHEN too old was not noticed")
-        if "sim hen: start" in log:
+        if "sim kaihen: start" in log:
             fail("the agent was started under an old kaiHEN")
     finish(check_not_started)
+if SWITCH2AGENT:
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    go_to("Boreale Link")
+    key("Return")
+    time.sleep(1.2)
+    go_to("Install")
+    key("Return")
+    wait_until("plugin on the card", lambda: os.path.exists(os.path.join(plugin, "boreale-link.nso"))
+               and os.path.exists(os.path.join(plugin, "flags", "manual.flag")))
+    time.sleep(1)
+    shot("01_installed")
+    go_to("Start")
+    key("Return")
+    time.sleep(1)
+    shot("02_start_question")
+    go_to("Start", "Right", 3)
+    key("Return")
+    wait_until("the agent started", lambda: logged("sim kaihen: start"))
+    time.sleep(1)
+    shot("03_running")
+    go_to("Stop")
+    key("Return")
+    wait_until("the agent stopped", lambda: logged("sim kaihen: stop"))
+    time.sleep(1)
+    go_to("Remove")
+    shot("04_stopped")
+    key("Return")
+    time.sleep(1)
+    go_to("Remove", "Right", 3)
+    key("Return")
+    wait_until("plugin gone", lambda: not os.path.exists(plugin))
+    time.sleep(1)
+    shot("05_removed")
+    finish()
 if MOSAIC:
     wait_until("the landscape is there", lambda: logged("pictures: 2 of 2 shown"))
     shot("01_home")            # Today in the middle has the focus

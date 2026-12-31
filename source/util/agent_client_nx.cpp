@@ -12,8 +12,8 @@
 #include <string>
 
 #include "app.hpp"
-#include "util/hen.hpp"
-#include "util/hen_plugin.hpp"
+#include "util/kaihen_plugin.hpp"
+#include "util/kaihen_session.hpp"
 
 namespace agent_client
 {
@@ -47,7 +47,7 @@ bool available()
 {
     if (s_open) return true;
     // A Switch 2 has no service to look up: kaiHEN lists what its plugins publish.
-    return app::switch2() ? hen::published(hen_plugin::AGENT) : has_service(AGENT_SERVICE_NAME);
+    return app::switch2() ? kaihen_session::published(kaihen_plugin::AGENT) : has_service(AGENT_SERVICE_NAME);
 }
 
 static Result send_buffer(u32 cmd, const void* data, size_t size);
@@ -69,7 +69,7 @@ bool open(AgentHelloReply* reply, Result* rc_out)
     std::memset(reply, 0, sizeof(*reply));
     if (!s_open) {
         if (!available()) return false;
-        const Result rc = app::switch2() ? hen::open(hen_plugin::AGENT, &s_srv) : smGetService(&s_srv, AGENT_SERVICE_NAME);
+        const Result rc = app::switch2() ? kaihen_session::open(kaihen_plugin::AGENT, &s_srv) : smGetService(&s_srv, AGENT_SERVICE_NAME);
         if (rc_out) *rc_out = rc;
         if (R_FAILED(rc)) return false;
         s_open = true;

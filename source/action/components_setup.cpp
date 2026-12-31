@@ -38,6 +38,15 @@ void record(const std::string& title, const char* what)
 
 // The PIN, as for a console change: the agent can change the console, and the
 // recovery module can unlock it.
+bool pin_given()
+{
+    if (pin_lock::allow_change()) return true;
+    aurore::Logger::info("components: change refused, the PIN was not given");
+    ui::notify(pin_lock::refusal_text());
+    return false;
+}
+
+// What the Components screen may change.
 bool allowed()
 {
     // No Atmosphère under a Switch 2: nothing to install a module into.
@@ -46,10 +55,7 @@ bool allowed()
         ui::notify("playguard/common/switch2_blocked"_i18n);
         return false;
     }
-    if (pin_lock::allow_change()) return true;
-    aurore::Logger::info("components: change refused, the PIN was not given");
-    ui::notify(pin_lock::refusal_text());
-    return false;
+    return pin_given();
 }
 
 // Whether the new agent answers: pg:agent registered and PlayGuard's Hello accepted.
@@ -81,7 +87,11 @@ void install_agent_hooks()
     h.hold = [](bool on) { sync_flow::hold(on); };
     // The agent that was asked to leave is back already (the flow resumed it);
     // PlayGuard's own session again, or its own link when the agent is gone.
-    h.link_back = []() { sync_flow::reload(); };
+    // The kit's Switch 2 screen leaves releasing the hold to it too.
+    h.link_back = []() {
+        sync_flow::hold(false);
+        sync_flow::reload();
+    };
     h.record = [](const char* what) {
         record(modules::get(modules::Id::Agent).title, what);
         // Removed on purpose: the bell does not say it is gone (action/agent_watch).
@@ -92,7 +102,8 @@ void install_agent_hooks()
     };
     h.leave = [](std::function<void()> then) { sync_flow::agent_stopping(std::move(then)); };
     h.answers = answers;
-    h.allowed = allowed;
+    // The PIN only: the kit's Switch 2 screen asks it for the kaiHEN plugin.
+    h.allowed = pin_given;
     // Its second contract with PlayGuard: without it, an agent of another
     // pg:agent would pass for a compatible one.
     h.ipc = AGENT_PROTOCOL;
@@ -125,7 +136,10 @@ component_flow::Entry rescue_entry()
 void install()
 {
     install_agent_hooks();
-    component_flow::set({ component_flow::agent_entry(), rescue_entry(), component_flow::probe_entry() });
+    // The sysmodule, unlike the plugin, is nothing a Switch 2 can take.
+    component_flow::Entry agent = component_flow::agent_entry();
+    agent.allowed = allowed;
+    component_flow::set({ agent, rescue_entry(), component_flow::probe_entry() });
     component_flow::set_more(agent_checks::more);
 }
 
