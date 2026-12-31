@@ -1920,7 +1920,6 @@
         "data": "Un file di PlayGuard era danneggiato",
         "data_toast": "PlayGuard ha trovato un suo file danneggiato: vedi le notifiche (Y).",
         "unlocked": "Il filtro famiglia è sbloccato temporaneamente",
-        "unlocked_detail": "Si può giocare senza limite finché non viene bloccato di nuovo.",
         "extra_restore_detail": "Il tempo extra aggiunto in un giorno precedente alza ancora questo limite.",
         "stop_restore_detail": "\"{}\" in un giorno precedente tiene ancora questo limite sotto quello abituale.",
         "new_account": "Un nuovo account utente",
@@ -2053,7 +2052,6 @@
         "pill": {
             "pc_on": "Filtro famiglia attivo",
             "pc_off": "Disattivato",
-            "unlocked": "Sbloccato",
             "paused": "Filtro famiglia in pausa",
             "timer_on": "Timer attivo",
             "timer_off": "Conteggio in pausa",

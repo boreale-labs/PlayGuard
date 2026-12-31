@@ -190,7 +190,7 @@ jobs:
         cadran: cadran lock startchild startchildunlocked loading startgate
         states: gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept
         hbmenu: hbmenu outside moved full_backup
-        homebrew: homebrew library rescue cadranunlocked game_covers
+        homebrew: homebrew library rescue cadranunlocked horizonunlocked game_covers
         developer: devbuild forwarders game_names atlas_covers server_backup
         system: switch2 switch2hen update errors sysnotes rollback activity_import week_budget packkeep server_messages
         link: sync sync-311 agent agent-update agent-rollback modules linked +mosquitto +mosquitto-clients

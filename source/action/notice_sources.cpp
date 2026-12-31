@@ -102,26 +102,15 @@ bool sd_free_kept(uint64_t* bytes)
     return known;
 }
 
-// What leaves the parental controls open: no PIN, a temporary unlock,
-// PlayGuard itself without its PIN, the phone app linked, the console lock
-// left on.
+// What leaves the parental controls open: no PIN, PlayGuard itself without
+// its PIN, the phone app linked, the console lock left on. A temporary unlock
+// is no entry: the header's icon shows it (view/parental_mark).
 void note_security(const PctlStatus& s, bool writable)
 {
     // Nothing set up yet: no PIN, so nothing is protected.
     toggle(s.pin_length_ok && s.pin_length == 0, "pin_missing", Level::Action, "playguard/notices/pin_missing"_i18n,
            "playguard/notices/pin_missing_detail"_i18n, "playguard/onboarding/open"_i18n,
            []() { aurore::Application::pushActivity(new OnboardingActivity()); });
-
-    // Unlocked temporarily: no limit at all until locked again. Not
-    // PlayGuard's own pause while the parent is in it (it ends as it is left).
-    const bool unlocked = s.temp_unlocked_ok && s.temp_unlocked && !session_pause::active();
-    toggle(unlocked, "unlocked", Level::Action, "playguard/notices/unlocked"_i18n, "playguard/notices/unlocked_detail"_i18n,
-           writable ? "playguard/security/banner_action"_i18n : "", []() {
-               console_actions::relock("", []() {
-                   sweep();
-                   ui::refresh_shown_tab();
-               });
-           });
 
     // A linked phone app overwrites what is set here at its next sync (not
     // when Atmosphère's DNS blocks its server).

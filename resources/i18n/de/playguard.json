@@ -1920,7 +1920,6 @@
         "data": "Eine Datei von PlayGuard war beschädigt",
         "data_toast": "PlayGuard hat eine beschädigte Datei gefunden: siehe Benachrichtigungen (Y).",
         "unlocked": "Die Jugendschutzeinstellungen sind vorübergehend entsperrt",
-        "unlocked_detail": "Bis zur erneuten Sperre kann ohne Limit gespielt werden.",
         "extra_restore_detail": "An einem früheren Tag hinzugefügte Extrazeit erhöht dieses Limit noch.",
         "stop_restore_detail": "„{}“ an einem früheren Tag senkt dieses Limit noch unter das übliche.",
         "new_account": "Ein neues Benutzerkonto",
@@ -2053,7 +2052,6 @@
         "pill": {
             "pc_on": "Jugendschutz aktiv",
             "pc_off": "Deaktiviert",
-            "unlocked": "Aufgehoben",
             "paused": "Jugendschutz pausiert",
             "timer_on": "Spielzeit aktiv",
             "timer_off": "Zählung pausiert",

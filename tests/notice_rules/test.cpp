@@ -21,7 +21,7 @@ static void test_groups()
     for (const char* id : { "games", "patches", "sd_space", "sd_config", "data_history", "compat", "sys_firmware", "serial",
                             "other_system", "went_back", "forwarder_loader", "gate_refusals", "component_agent", "agent_gone" })
         CHECK(rules.group_of(id) == Group::Console);
-    for (const char* id : { "pin_missing", "unlocked", "clock", "pin_weak", "week", "upload", "update", "crash", "new" })
+    for (const char* id : { "pin_missing", "clock", "pin_weak", "week", "upload", "update", "crash", "new" })
         CHECK(rules.group_of(id) == Group::Main);
 }
 
@@ -31,14 +31,13 @@ static void test_tabs()
     // network clock and the alarm on the Play timer, the PIN's, the
     // forwarders' and the homebrew menu's on Security, the Home Assistant
     // integration's and the components' on Boréale.
-    // Unlocked on none: the header's pill and the bell say it already.
     const notice_logic::Rules rules = table();
     for (const char* id : { "games", "sd_space", "sd_history", "data_history", "sys_hekate" }) CHECK(rules.tab_of(id) == "console");
     for (const char* id : { "pin_missing", "pin_weak", "pin_lock_off", "hbmenu_route", "forwarder_gone", "gate_remake", "gate_paused",
                             "forwarder_loader", "console_lock_long" })
         CHECK(rules.tab_of(id) == "protection");
     for (const char* id : { "ha_integration", "agent_gone", "component_rescue", "maintenance.a1", "messages.a1" }) CHECK(rules.tab_of(id) == "connections");
-    CHECK(rules.tab_of("unlocked") == "" && rules.tab_of("new") == "");
+    CHECK(rules.tab_of("new") == "");
     for (const char* id : { "alarm_off", "not_counting", "clock", "clock_off", "over_limit" })
         CHECK(rules.tab_of(id) == "play_timer");
     CHECK(rules.tab_of("outside") == "dashboard" && rules.tab_of("extra_restore") == "dashboard");
@@ -52,11 +51,11 @@ static void test_kinds_and_ignored()
     for (const char* id : { "week", "over_limit" }) CHECK(rules.kind_of(id) == KIND_SUMMARY);
     for (const char* id : { "backup", "other_system", "console_lock_long" }) CHECK(rules.kind_of(id) == KIND_REMINDERS);
     // Everything else always shows.
-    for (const char* id : { "pin_missing", "unlocked", "sd_space", "crash", "system", "weekly" }) CHECK(rules.kind_of(id).empty());
+    for (const char* id : { "pin_missing", "sd_space", "crash", "system", "weekly" }) CHECK(rules.kind_of(id).empty());
 
     // What leaves the console open or broken never is ignored.
     for (const char* id : { "pin_weak", "pin_lock_off", "alarm_off", "sd_space" }) CHECK(rules.ignorable(id));
-    for (const char* id : { "pin_missing", "unlocked", "outside", "not_counting", "clock", "extra_restore", "data_history",
+    for (const char* id : { "pin_missing", "outside", "not_counting", "clock", "extra_restore", "data_history",
                             "sd_config", "sd_history", "games", "patches", "week", "pin", "pin_weak_" })
         CHECK(!rules.ignorable(id));
 }

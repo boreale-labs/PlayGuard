@@ -105,7 +105,8 @@ StateRow::StateRow(std::shared_ptr<const overview::Reading> what, bool beside_wo
 void StateRow::show(aurore::View* after)
 {
     mosaic_home::Status state = home_tiles::status(*this->now);
-    if (this->brief && this->now->unlocked && !ui::known_paused()) state.text = aurore::getStr("playguard/cadran/pill/unlocked");
+    // Unlocked: no words, the icon beside the bell says it (view/parental_mark).
+    if (this->now->unlocked && !ui::known_paused()) state = {};
     const bool opens = ui::known_paused() || state.tone != Tone::ACCENT;
     if (state == this->said && opens == this->pressable && !this->getChildren().empty()) return;
     klog::debug("home", "parental controls now '{}'", state.text);
@@ -136,7 +137,6 @@ void StateRow::open()
 {
     klog::info("home", "the parental controls' state pressed ('{}')", this->said.text);
     if (ui::known_paused()) TitleState::open(TitleState::Kind::PAUSED);
-    else if (this->now->unlocked) TitleState::open(TitleState::Kind::UNLOCKED);
     else if (app::read_only()) TitleState::open(TitleState::Kind::READ_ONLY);
     else ui::open_tab(ui::tab::protection);
 }

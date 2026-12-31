@@ -153,6 +153,7 @@ void ProtectionTab::refresh()
     PctlStatus& s = this->st;
     pctl_status_fetch(&s);
     ui::note_unlocked(s.temp_unlocked_ok, s.temp_unlocked);
+    ui::note_restriction(s.restriction_enabled_ok, s.restriction_enabled);
     klog::verbose("tab", "protection: refresh (pin length {} ok {}, unlocked {} ok {}, paired {} ok {})", s.pin_length, s.pin_length_ok,
                   s.temp_unlocked, s.temp_unlocked_ok, s.pairing_active, s.pairing_active_ok);
     PtState timer;
@@ -177,7 +178,7 @@ void ProtectionTab::refresh()
     for (const char* row : { "sc_console_lock", "sc_unlock" }) ui::show_writable(this->rows.cell(row), writable);
     this->list.sync();
 
-    if (s.temp_unlocked_ok && s.temp_unlocked) cadran::set_pill("playguard/cadran/pill/unlocked"_i18n, "unlock", cadran::Tone::WARN);
+    if (s.temp_unlocked_ok && s.temp_unlocked) cadran::set_pill("");
     else if (this->facts.pin_known) cadran::set_pill("playguard/cadran/pill/pin_set"_i18n, "key");
     else if (s.pin_length_ok) cadran::set_pill("playguard/cadran/pill/pin_none"_i18n, "key", cadran::Tone::WARN);
     else cadran::set_pill("");

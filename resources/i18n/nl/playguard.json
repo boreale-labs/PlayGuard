@@ -1920,7 +1920,6 @@
         "data": "Een bestand van PlayGuard was beschadigd",
         "data_toast": "PlayGuard vond een beschadigd bestand: zie de meldingen (Y).",
         "unlocked": "Ouderlijk toezicht is tijdelijk ontgrendeld",
-        "unlocked_detail": "Er kan zonder limiet gespeeld worden tot het weer vergrendeld is.",
         "extra_restore_detail": "Extra tijd die op een eerdere dag is toegevoegd, verhoogt deze limiet nog.",
         "stop_restore_detail": "\"{}\" op een eerdere dag houdt deze limiet nog onder de gebruikelijke.",
         "new_account": "Een nieuw gebruikersaccount",
@@ -2053,7 +2052,6 @@
         "pill": {
             "pc_on": "Ouderlijk toezicht actief",
             "pc_off": "Uitgeschakeld",
-            "unlocked": "Ontgrendeld",
             "paused": "Ouderlijk toezicht gepauzeerd",
             "timer_on": "Timer actief",
             "timer_off": "Aftellen gepauzeerd",

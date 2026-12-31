@@ -1920,7 +1920,6 @@
         "data": "PlayGuard 的一個檔案已損毀",
         "data_toast": "PlayGuard 發現自己的一個檔案已損毀：請查看通知（Y）。",
         "unlocked": "家長監護已暫時解鎖",
-        "unlocked_detail": "重新鎖定之前，可以不受限制地遊玩。",
         "extra_restore_detail": "之前某天加入的額外時間仍在提高此限制。",
         "stop_restore_detail": "之前某天的「{}」仍使此限制低於平常。",
         "new_account": "新的使用者帳號",
@@ -2053,7 +2052,6 @@
         "pill": {
             "pc_on": "家長監護已開啟",
             "pc_off": "已關閉",
-            "unlocked": "已解除",
             "paused": "家長監護已暫停",
             "timer_on": "計時中",
             "timer_off": "計時已暫停",

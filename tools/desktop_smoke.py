@@ -85,8 +85,10 @@ network clock's screen, a game's screen from its card and the notification
 bell's list. The "cadranstates" one shows Cadran's Today and
 Play timer in the states "alarm" and "outside" set up, together: the time
 over the limit (a warning only) and the changes made outside PlayGuard. The
+"horizonunlocked" one shows the Horizon look's three places while parental
+controls are temporarily unlocked. The
 "cadranunlocked" one shows them while parental controls are temporarily
-unlocked: "Turn back on" first on Today, the header's pill saying so. The
+unlocked: "Turn back on" first on Today, the icon beside the bell saying so. The
 "hiddentabs" one starts on the settings of before the seven sections, with
 Activity, History and Boréale hidden (Start on: History, so Today opens):
 Connections and Backups are hidden for them, the arrows skip them, then
@@ -271,7 +273,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|cadranlarge|hiddentabs|switch2|switch2hen|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -326,6 +328,7 @@ GAMES = SCENARIO == "games"
 CADRAN = SCENARIO == "cadran"
 CADRANSTATES = SCENARIO == "cadranstates"
 CADRANUNLOCKED = SCENARIO == "cadranunlocked"
+HORIZONUNLOCKED = SCENARIO == "horizonunlocked"   # the shore while parental controls are unlocked temporarily
 CADRANLARGE = SCENARIO == "cadranlarge"
 HIDDENTABS = SCENARIO == "hiddentabs"
 MOSAIC = SCENARIO == "mosaic"
@@ -1006,6 +1009,11 @@ if MOSAIC:
 if HORIZON:   # as the tiles, with a tab hidden in the sidebar, which neither look has
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "hidden_tabs": ["activity"], "look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}}, open(config_file, "w"))
+if HORIZONUNLOCKED:
+    env.setdefault("PLAYGUARD_SIM_UNLOCKED", "1")
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "pin_lock": "open", "theme": "light", "look_extra": {"schema": 1, "values": {"kit/appearance": "horizon"}}},
+              open(config_file, "w"))
 if FIRSTLOOK:
     env.setdefault("PLAYGUARD_SIM_NOT_SET_UP", "1")
     if os.path.exists(config_file):
@@ -4077,7 +4085,7 @@ if CADRANSTATES:
     finish()
 if CADRANUNLOCKED:
     # Parental controls temporarily unlocked: Today offers to turn them back
-    # on first, the pill says so on every tab.
+    # on first, the icon beside the bell says so on every tab.
     key("Right")               # Today's first action: Turn back on
     shot("01_today")
     key("Left")
@@ -4236,6 +4244,17 @@ if MOSAIC:
     for needle in ("tile 'activity' opened", "tile 'dashboard' opened", "tile 'protection' opened"):
         if not logged(needle):
             fail(f"the log has no line for: {needle}")
+    finish()
+if HORIZONUNLOCKED:
+    # Unlocked temporarily: the open padlock beside the bell says so, Today
+    # offers to turn parental controls back on, no words repeat it and the
+    # bell does not count it.
+    wait_until("the landscape is there", lambda: logged("pictures: 1 of 1 shown"))
+    shot("01_today")
+    key("r")
+    shot("02_week")
+    key("r")
+    shot("03_rules")
     finish()
 if HORIZON:
     wait_until("the landscape is there", lambda: logged("pictures: 1 of 1 shown"))

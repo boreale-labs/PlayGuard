@@ -1920,7 +1920,6 @@
         "data": "Um ficheiro do PlayGuard estava danificado",
         "data_toast": "O PlayGuard encontrou um dos seus ficheiros danificado: veja as notificações (Y).",
         "unlocked": "O controlo parental está desbloqueado temporariamente",
-        "unlocked_detail": "É possível jogar sem limite até voltar a ser bloqueado.",
         "extra_restore_detail": "O tempo extra adicionado num dia anterior ainda aumenta este limite.",
         "stop_restore_detail": "\"{}\" num dia anterior ainda mantém este limite abaixo do habitual.",
         "new_account": "Uma nova conta de utilizador",
@@ -2053,7 +2052,6 @@
         "pill": {
             "pc_on": "Controlo parental ativo",
             "pc_off": "Desativado",
-            "unlocked": "Desbloqueado",
             "paused": "Controlo parental em pausa",
             "timer_on": "Temporizador ativo",
             "timer_off": "Contagem em pausa",
