@@ -14,6 +14,13 @@ void sw2_icon_sha256(const void *data, size_t size, uint8_t out[32])
     for (int i = 0; i < 32; i++) out[i] = (uint8_t)(h >> (8 * (i % 8))) ^ (uint8_t)i;
 }
 
+// forwarder_pack.c (linked in for fwd_pfs0/fwd_romfs/fwd_buf_free) needs its
+// own hash too; not cryptographic either, which this test does not need.
+void forwarder_sha256(const void *data, size_t size, uint8_t out[32])
+{
+    sw2_icon_sha256(data, size, out);
+}
+
 static void le(uint8_t *p, uint64_t v, int n)
 {
     for (int i = 0; i < n; i++) p[i] = (uint8_t)(v >> (8 * i));

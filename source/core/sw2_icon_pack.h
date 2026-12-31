@@ -18,24 +18,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define FWD_NACP_SIZE   0x4000
-#define FWD_NCA_HEADER  0xC00
+// FwdBuf, FwdFile and their builders (fwd_buf_free, fwd_pfs0, fwd_romfs) are
+// forwarder_pack.h's: one PFS0/RomFS builder in the program, shared by the
+// Switch 1 forwarders and this trial.
+#include "forwarder_pack.h"
+
 #define SW2ICON_NPDM_MAX 0x4000
-
-// A growing buffer.
-typedef struct {
-    uint8_t *data;
-    size_t size, cap;
-} FwdBuf;
-void fwd_buf_free(FwdBuf *b);
-
-typedef struct {
-    const char *name;   // in the root folder, without its "/"
-    const void *data;
-    size_t      size;
-} FwdFile;
-bool fwd_romfs(const FwdFile *files, uint32_t count, FwdBuf *out, uint64_t *data_size);
-bool fwd_pfs0(const FwdFile *files, uint32_t count, FwdBuf *out);
 
 // What the NPDM of an installed Switch 2 game says: the icon borrows its
 // signed part, so the icon's program ID stays in the range it allows.

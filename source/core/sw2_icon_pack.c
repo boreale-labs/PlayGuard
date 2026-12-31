@@ -54,13 +54,6 @@ typedef struct {
 
 // ----------------------------------------------------------------- buffers
 
-void fwd_buf_free(FwdBuf *b)
-{
-    free(b->data);
-    b->data = NULL;
-    b->size = b->cap = 0;
-}
-
 static bool buf_reserve(FwdBuf *b, size_t size)
 {
     if (size <= b->cap) return true;
@@ -141,7 +134,7 @@ static void put_text(uint8_t *dst, size_t size, const char *text)
     memcpy(dst, text, n < size - 1 ? n : size - 1);
 }
 
-static void fwd_patch_nacp(uint8_t *nacp, const char *name, const char *author, const char *version, uint64_t id)
+static void sw2_patch_nacp(uint8_t *nacp, const char *name, const char *author, const char *version, uint64_t id)
 {
     if (version && *version) put_text(nacp + NACP_DISPLAY_VERSION, NACP_DISPLAY_VERSION_SIZE, version);
     // A compressed title block (21.0.0+) is not one names can be written
@@ -183,153 +176,6 @@ static void fwd_patch_nacp(uint8_t *nacp, const char *name, const char *author, 
     for (int i = 0; i < 4; i++) put_u64(nacp + 0x3148 + 8 * i, 0);   // their maximums
     nacp[0x3210] = 0;      // play_log_query_capability
     nacp[0x3213] = 0;      // required_network_service_license_on_launch
-}
-
-// ----------------------------------------------------------------- PFS0
-
-bool fwd_pfs0(const FwdFile *files, uint32_t count, FwdBuf *out)
-{
-    size_t names = 0;
-    for (uint32_t i = 0; i < count; i++) names += strlen(files[i].name) + 1;
-    const size_t table = align_up(names, 0x20);
-    uint8_t header[0x10] = { 0 };
-    put_u32(header, PFS0_MAGIC);
-    put_u32(header + 4, count);
-    put_u32(header + 8, (uint32_t)table);
-    if (!buf_append(out, header, sizeof(header))) return false;
-    uint64_t data = 0;
-    uint32_t name = 0;
-    for (uint32_t i = 0; i < count; i++) {
-        uint8_t entry[0x18] = { 0 };
-        put_u64(entry, data);
-        put_u64(entry + 8, files[i].size);
-        put_u32(entry + 0x10, name);
-        if (!buf_append(out, entry, sizeof(entry))) return false;
-        data += files[i].size;
-        name += (uint32_t)strlen(files[i].name) + 1;
-    }
-    const size_t strings = out->size;
-    for (uint32_t i = 0; i < count; i++)
-        if (!buf_append(out, files[i].name, strlen(files[i].name) + 1)) return false;
-    if (!buf_put(out, strings + table, NULL, 0)) return false;   // the table's padding
-    out->size = strings + table;
-    for (uint32_t i = 0; i < count; i++)
-        if (!buf_append(out, files[i].data, files[i].size)) return false;
-    return true;
-}
-
-// ----------------------------------------------------------------- RomFS
-
-static uint32_t romfs_hash(uint32_t parent, const char *name, size_t len)
-{
-    uint32_t h = parent ^ 123456789u;
-    for (size_t i = 0; i < len; i++) {
-        h = (h >> 5) | (h << 27);
-        h ^= (uint8_t)name[i];
-    }
-    return h;
-}
-
-static uint32_t romfs_buckets(uint32_t entries)
-{
-    if (entries < 3) return 3;
-    if (entries < 19) return entries | 1;
-    uint32_t n = entries;
-    while (n % 2 == 0 || n % 3 == 0 || n % 5 == 0 || n % 7 == 0 || n % 11 == 0 || n % 13 == 0 || n % 17 == 0) n++;
-    return n;
-}
-
-bool fwd_romfs(const FwdFile *files, uint32_t count, FwdBuf *out, uint64_t *data_size)
-{
-    // The root folder only: one folder entry, `count` file entries, in the
-    // order given, linked as siblings.
-    const uint32_t dir_table = 0x18;
-    uint32_t file_table = 0;
-    for (uint32_t i = 0; i < count; i++) file_table += 0x20 + (uint32_t)align_up(strlen(files[i].name), 4);
-    const uint32_t dir_buckets = romfs_buckets(1), file_buckets = romfs_buckets(count);
-
-    uint64_t data = 0;
-    uint64_t *data_off = (uint64_t *)calloc(count ? count : 1, sizeof(uint64_t));
-    uint32_t *buckets = (uint32_t *)malloc((size_t)file_buckets * 4);
-    uint8_t *ftable = (uint8_t *)calloc(file_table ? file_table : 1, 1);
-    if (!data_off || !buckets || !ftable) {
-        free(data_off);
-        free(buckets);
-        free(ftable);
-        return false;
-    }
-    for (uint32_t i = 0; i < count; i++) {
-        data = align_up(data, 0x10);
-        data_off[i] = data;
-        data += files[i].size;
-    }
-    for (uint32_t i = 0; i < file_buckets; i++) buckets[i] = ROMFS_EMPTY;
-
-    uint32_t entry = 0;
-    for (uint32_t i = 0; i < count; i++) {
-        const size_t len = strlen(files[i].name);
-        const uint32_t size = 0x20 + (uint32_t)align_up(len, 4);
-        uint8_t *e = ftable + entry;
-        put_u32(e, 0);   // parent: the root
-        put_u32(e + 4, i + 1 < count ? entry + size : ROMFS_EMPTY);
-        put_u64(e + 8, data_off[i]);
-        put_u64(e + 0x10, files[i].size);
-        const uint32_t b = romfs_hash(0, files[i].name, len) % file_buckets;
-        put_u32(e + 0x18, buckets[b]);
-        buckets[b] = entry;
-        put_u32(e + 0x1C, (uint32_t)len);
-        memcpy(e + 0x20, files[i].name, len);
-        entry += size;
-    }
-
-    uint8_t root[0x18];
-    put_u32(root, 0);
-    put_u32(root + 4, ROMFS_EMPTY);
-    put_u32(root + 8, ROMFS_EMPTY);
-    put_u32(root + 0xC, count ? 0 : ROMFS_EMPTY);
-    put_u32(root + 0x10, ROMFS_EMPTY);
-    put_u32(root + 0x14, 0);
-    uint32_t dbuckets[3];
-    for (uint32_t i = 0; i < dir_buckets; i++) dbuckets[i] = ROMFS_EMPTY;
-    dbuckets[romfs_hash(0, "", 0) % dir_buckets] = 0;
-
-    const uint64_t dir_hash_off = align_up(ROMFS_FILE_DATA + data, 4);
-    const uint64_t dir_off = dir_hash_off + 4ull * dir_buckets;
-    const uint64_t file_hash_off = dir_off + dir_table;
-    const uint64_t file_off = file_hash_off + 4ull * file_buckets;
-    uint8_t header[0x50];
-    put_u64(header, 0x50);
-    put_u64(header + 0x08, dir_hash_off);
-    put_u64(header + 0x10, 4ull * dir_buckets);
-    put_u64(header + 0x18, dir_off);
-    put_u64(header + 0x20, dir_table);
-    put_u64(header + 0x28, file_hash_off);
-    put_u64(header + 0x30, 4ull * file_buckets);
-    put_u64(header + 0x38, file_off);
-    put_u64(header + 0x40, file_table);
-    put_u64(header + 0x48, ROMFS_FILE_DATA);
-
-    const size_t base = out->size;
-    bool ok = buf_put(out, base, header, sizeof(header));
-    for (uint32_t i = 0; ok && i < count; i++)
-        ok = buf_put(out, base + ROMFS_FILE_DATA + data_off[i], files[i].data, files[i].size);
-    uint8_t word[4];
-    for (uint32_t i = 0; ok && i < dir_buckets; i++) {
-        put_u32(word, dbuckets[i]);
-        ok = buf_put(out, base + dir_hash_off + 4 * i, word, 4);
-    }
-    ok = ok && buf_put(out, base + dir_off, root, sizeof(root));
-    for (uint32_t i = 0; ok && i < file_buckets; i++) {
-        put_u32(word, buckets[i]);
-        ok = buf_put(out, base + file_hash_off + 4 * i, word, 4);
-    }
-    ok = ok && buf_put(out, base + file_off, ftable, file_table);
-    free(data_off);
-    free(buckets);
-    free(ftable);
-    if (!ok) return false;
-    *data_size = out->size - base;
-    return buf_align(out, IVFC_BLOCK);
 }
 
 // ----------------------------------------------------------------- NCA
@@ -546,7 +392,7 @@ bool sw2_icon_build(const Sw2IconInput *in, FwdBuf *out, uint64_t *out_id)
     }
     // The control data: the NACP for the HOME menu, and the icon.
     if (ok) {
-        fwd_patch_nacp(nacp, in->name, in->author, "1.0.0", id);
+        sw2_patch_nacp(nacp, in->name, in->author, "1.0.0", id);
         const FwdFile control[] = { { "control.nacp", nacp, FWD_NACP_SIZE },
                                     { "icon_AmericanEnglish.dat", in->icon, in->icon_size } };
         ok = nca_begin(&n) && nca_romfs(&n, 0, control, 2) &&
