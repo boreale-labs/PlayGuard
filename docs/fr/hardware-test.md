@@ -1,4 +1,4 @@
-<!-- translated from docs/hardware-test.md, sha256 dd9a55222673 -->
+<!-- translated from docs/hardware-test.md, sha256 91f56c7afdf9 -->
 # Tester sur une console : forwarders et menu homebrew
 
 Ce que les simulateurs desktop et web ne peuvent pas montrer : le vrai menu HOME de la console, son écran du code PIN, Atmosphère qui lit `override_config.ini`, le sysmodule de récupération au démarrage. À dérouler sur une console après une modification de *Protection › Homebrews protégés* (les fichiers `source/action/forwarder*`, `hbmenu_lock*`, `source/core/gate*`, `hbl_lock*`, `gate/`, `sysmodule/`), en notant dans la pull request ce qui a été vérifié, et sur quels firmware et Atmosphère.
@@ -69,6 +69,7 @@ Chaque étape : ce qu'il faut faire, puis ce qui doit se passer. ☐ est à coch
 - ☐ Ce fichier restauré sur la même console : rien à changer. Avec `config/playguard/nand/` renommé avant (comme après une carte SD perdue), les comptes des homebrews, les noms, les images et l'historique de jeu reviennent, et *Depuis toujours* correspond aux chiffres de la console.
 - ☐ Ce fichier restauré sur une autre console : PlayGuard demande quel compte est lequel, demande le code PIN, et *Activité › Importer* retire l'historique de jeu d'un geste.
 - ☐ *Connexions › Serveurs Lantern*, avec un serveur qui garde les sauvegardes des applications : trouvé sur le réseau (ou son adresse saisie), la connexion approuvée depuis un téléphone, *Sauvegardes chiffrées* apparaît sur sa page ; la phrase de récupération écrite et vérifiée, la sauvegarde envoyée, et visible sur la page du serveur sans rien de lisible dedans.
+- ☐ Pendant l'envoi : la progression avance et le contenu est listé ; quitter l'écran puis y revenir, il continue. *Voir ce qu'elle contient* sur une sauvegarde de la liste. Sur l'écran de connexion, sortir puis revenir : le même code.
 - ☐ Cette sauvegarde chiffrée restaurée sur la même console, puis sur une autre avec la phrase saisie. Le lendemain, PlayGuard démarré après avoir joué en envoie une de plus tout seul ; si rien n'a changé, aucune.
 - ☐ Une console connectée avant que son serveur garde les sauvegardes des applications est invitée à se reconnecter ; serveur éteint, PlayGuard démarre et se ferme aussi vite qu'avant.
 - ☐ Avec un serveur qui a des messages : *Messages* apparaît sur sa page (une console connectée avant est invitée à se reconnecter, et la liste du serveur la montre alors une seule fois, avec PlayGuard et sa version). Un message envoyé depuis la page du serveur s'affiche en bandeau sur *Aujourd'hui* en moins de cinq minutes, dans la cloche, et se lit, se répond et se retire depuis son écran.

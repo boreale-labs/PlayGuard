@@ -514,6 +514,18 @@ bool make(std::string* bytes, std::string* print, std::string* why)
     return !bytes->empty();
 }
 
+std::vector<Line> contents(const std::string& bytes)
+{
+    std::vector<Line> out;
+    for (const full_backup::Held& held : full_backup::holds(bytes)) {
+        std::string name = held.id == full_backup::CONTROLS ? "playguard/full_backup/item_controls"_i18n : label_of(held.id);
+        if (held.count > 1)
+            name += " (" + (held.id == part::ACTIVITY ? aurore::getStr("playguard/clock/days", (unsigned long long)held.count) : std::to_string(held.count)) + ")";
+        out.push_back({ std::move(name), held.bytes });
+    }
+    return out;
+}
+
 std::shared_ptr<const full_backup::Contents> read(const std::string& bytes, std::string* why)
 {
     auto from = std::make_shared<full_backup::Contents>();

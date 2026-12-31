@@ -33,6 +33,7 @@ enum class Answer
     SILENT,       // no answer
     MAINTENANCE,  // it says it is in one, or said that it would be: nothing is wrong
     SIGNED_OUT,   // it no longer takes this console's access
+    SUSPENDED,    // whoever runs it suspended the access: signing in again changes nothing
     AWAY,         // not called: what it requires was refused or stopped. Nothing is wrong
     READ,         // `offer` says what it has
 };
