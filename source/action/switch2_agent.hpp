@@ -1,9 +1,10 @@
-// switch2_agent — Connections › Components on a Switch 2: the agent as a
-// kaiHEN plugin (util/hen_plugin), installed from the copy the app carries,
-// started and stopped through kaiHEN (util/hen), removed. It never starts
-// with the console, and is not started under a kaiHEN older than 1.0.0: the
-// screen says to update it, or to restart the console. It may change the console only when PlayGuard may
-// (nro_state.txt: read-only unless the developer mode turned that off).
+// switch2_agent — PlayGuard's part of the agent on a Switch 2, where it is a
+// kaiHEN plugin: the screen is the kit's (action/agent_plugin_flow), the same
+// in every app that carries the plugin. PlayGuard gives it kaiHEN's release
+// and its own lines: the cards the plugin puts on the screen. It may change
+// the console only when PlayGuard may (nro_state.txt: read-only unless the
+// developer mode turned that off), the PIN and the history being those of
+// action/components_setup.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
