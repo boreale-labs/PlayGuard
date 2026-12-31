@@ -45,6 +45,7 @@
   {"name": "agent_installed", "group": "console", "type": "bool", "default": "1", "panel": false},
   {"name": "agent_order", "group": "console", "type": "text", "panel": false},
   {"name": "agent_order_file", "group": "console", "type": "text", "panel": false},
+  {"name": "agent_outbox", "group": "console", "type": "bool", "panel": false},
   {"name": "group", "group": "console", "type": "text", "panel": false},
   {"name": "bundled", "group": "console", "type": "text", "panel": false},
   {"name": "accurate", "live": true, "group": "clock", "type": "bool"},
