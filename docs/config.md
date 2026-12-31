@@ -1,9 +1,9 @@
 # `config.json` and `state.json`
 
-PlayGuard's settings, in `sd:/config/playguard/config.json`, shared by every
+PlayGuard's settings, in `sd:/config/boreale/playguard/config.json`, shared by every
 system on the SD card; and what one system's parental controls need
 remembered (*Block all games*, the extra time, a pending relock, the firmware
-choice), in its own `sd:/config/playguard/nand/<system>/state.json`
+choice), in its own `sd:/config/boreale/playguard/nand/<system>/state.json`
 ([below](#state-kept-between-launches)). Everything here is
 set from the app; the file is only worth editing by hand to get back in (see
 [`pin_lock`](#pin_lock)) or to check what PlayGuard remembered.
@@ -52,7 +52,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `schema` | integer | `1` | `1` | written by PlayGuard; a higher one: the file is not read nor written (above) |
 | `language` | string | `"system"` (the console's language), `"en-US"`, `"fr"`, `"fr-CA"`, `"de"`, `"es"`, `"es-419"`, `"it"`, `"nl"`, `"pt"`, `"pt-BR"`, `"ru"`, `"ja"`, `"ko"`, `"zh-Hans"`, `"zh-Hant"` | `"system"` | Preferences › Language and calendar |
 | `theme` | string | `"dark"`, `"system"` (the console's), `"light"` | `"dark"` | Preferences › Appearance |
-| `theme_file` | string | the palette: `""` (PlayGuard's own colours), `"@res/themes/landscape/theme.theme"` (*Landscape*, which comes with PlayGuard), one of Aurore's presets (`"builtin:high-contrast-dark"`, `"builtin:high-contrast-light"`, `"builtin:ocean"`, `"builtin:amethyst"`, `"builtin:sand"`, a season such as `"builtin:halloween"`, or `"builtin:seasonal"`, which follows the calendar) or the path of a theme file in `config/playguard/themes/`, or of a theme folder's `theme.theme` there ([themes.md](themes.md)); a palette made for one variant only (light or dark) sets `theme` to it; a file that cannot be read: PlayGuard's own colours | `""` | Preferences › Appearance › Palette |
+| `theme_file` | string | the palette: `""` (PlayGuard's own colours), `"@res/themes/landscape/theme.theme"` (*Landscape*, which comes with PlayGuard), one of Aurore's presets (`"builtin:high-contrast-dark"`, `"builtin:high-contrast-light"`, `"builtin:ocean"`, `"builtin:amethyst"`, `"builtin:sand"`, a season such as `"builtin:halloween"`, or `"builtin:seasonal"`, which follows the calendar) or the path of a theme file in `config/boreale/playguard/themes/`, or of a theme folder's `theme.theme` there ([themes.md](themes.md)); a palette made for one variant only (light or dark) sets `theme` to it; a file that cannot be read: PlayGuard's own colours | `""` | Preferences › Appearance › Palette |
 | `effects` | string | `"auto"` (in full on the dock, lighter in hand: no background glow, no pulse of the child screen's ring, no movement at all while the console is off its dock, charging or not), `"full"` (the glow and every movement of the look, in hand too) or `"reduced"` (no decorative movement, the glow kept) | `"full"` | Preferences › Appearance › Visual effects |
 | `text_size` | string | `"auto"` (larger while the console is docked, on a TV), `"normal"`, `"large"` or `"largest"`; `"large"` draws every label 25 % bigger, the sidebar's too, and the header's and the footer's 15 to 20 %, at once (no restart) | `"auto"` | Preferences › Text size, the header's AA |
 | `rail` | string | the main screen's sidebar: `"auto"` (on its icons while a tab has the focus, open over the tab, which keeps its width, while the focus is on the sidebar), `"open"` (always open, the names beside the icons) or `"icons"` (always on its icons, the tab wider) | `"auto"` | Preferences › Sidebar |
@@ -135,7 +135,7 @@ settings are not here but in `sync.conf` and, for the broker, `sd:/config/boreal
 | `update_via` | string | how an update is installed: `""` (asked on the first update, kept from an earlier version), `"inplace"` (PlayGuard downloads the release, checks it, replaces itself and restarts), `"auto"` (Sphaira if installed, else the Homebrew App Store), `"sphaira"`, `"appstore"`, `"manual"` (only say how) | `"inplace"` |
 | `update_daily` | boolean | checks for an update at start-up, once a day | `true` |
 | `sphaira_entry` | boolean | keeps `/config/sphaira/github/playguard.json` (PlayGuard in sphaira's *GitHub* menu) at start-up when sphaira is on the SD card; `false` removes it | `true` |
-| `pack_keep` | boolean | keeps PlayGuard's lines in `/config/aio-switch-updater/preserve.txt` (its modules in `/atmosphere/contents/`, `/config/boreale`, `/config/playguard`, `/switch/playguard`), so installing a pack with OQB-updater does not erase them; written at start-up and after a module is installed or removed, when AIO-Switch-Updater or OQB-updater is on the SD card; `false` removes the lines PlayGuard added, never yours | `true` |
+| `pack_keep` | boolean | keeps PlayGuard's lines in `/config/aio-switch-updater/preserve.txt` (its modules in `/atmosphere/contents/`, `/config/boreale`, `/config/boreale/playguard`, `/switch/boreale`), so installing a pack with OQB-updater does not erase them; written at start-up and after a module is installed or removed, when AIO-Switch-Updater or OQB-updater is on the SD card; `false` removes the lines PlayGuard added, never yours | `true` |
 | `update_checked` | string | `"YYYY-MM-DD"` of the last check; anything else is cleared | `""` |
 | `update_latest` | string | the latest release the last check found; while newer than the running version, start-up checks again and opens the update screen | `""` |
 | `update_snooze_version` | string | the release whose screen *Later* postponed (cleared with `update_snooze_until` when either is malformed) | `""` |
@@ -432,7 +432,7 @@ game of that exact name; otherwise it stays apart.
 
 **The archive.** Each
 time PlayGuard reads the play data it adds the six **complete** days before
-today to its own history, `sd:/config/playguard/nand/<system>/activity/<YYYY>.json`
+today to its own history, `sd:/config/boreale/playguard/nand/<system>/activity/<YYYY>.json`
 (one file per year and per system, in this format, `source` `PlayGuard`, each
 row `console`): today is never kept, as it is not over, and a day is read again
 (and replaced) at each reading until it leaves the 7 days. A read of every
@@ -464,7 +464,7 @@ or a script reads them back unchanged; the XLSX and the PDF are tables in the
 language shown, for reading.
 
 **The import.** *Activity › Import* reads a file of this format (JSON or CSV, at
-most 2 MB and 50 000 lines) from `sd:/config/playguard/import/`, or the other
+most 2 MB and 50 000 lines) from `sd:/config/boreale/playguard/import/`, or the other
 system's `activity/` folder, shows a preview, and on confirmation adds its rows
 to the year files with a `source` of `import:<file>:<date>`. For the same date,
 game and account the console's reading replaces an import, and between two
@@ -476,7 +476,7 @@ never the limits or what is sent to Home Assistant.
 ## `watch.json`
 
 One per system, next to its `state.json`, in
-`sd:/config/playguard/nand/<system>/watch.json`: what PlayGuard
+`sd:/config/boreale/playguard/nand/<system>/watch.json`: what PlayGuard
 last saw of the console, to tell the parent what changed outside it (the
 amber card on *Today*, the `outside_*` and `new_account` entries of the
 change history, the Activity tab's new-account flag).

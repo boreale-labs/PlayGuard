@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Deine Daten konnten nicht verschoben werden",
+        "stopped_body": "Eine Datei, die PlayGuard braucht, ließ sich nicht nach config/boreale/playguard verschieben, daher wird nichts geschrieben. Prüfe die SD-Karte (Platz, Fehler) und starte PlayGuard erneut.",
+        "rescue_moved": "Rettungsmodul aktualisiert: Der Ordner von PlayGuard ist jetzt config/boreale/playguard. Drucke die Rettungsseite neu aus."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Altersbeschränkungen direkt auf der Konsole"
@@ -1293,7 +1298,7 @@
         "need_menu": "einen mit der Geheimzahl geschützten Forwarder von sphaira oder hbmenu (Andere Homebrew-App, dann Mit der Geheimzahl schützen)",
         "open_doors": "Diese Forwarder würden Homebrew weiterhin ohne Geheimzahl starten: {}. Schützen oder löschen Sie sie.",
         "ulaunch": "uLaunch ist installiert: Es startet Homebrew auf eigenem Weg, den diese Sperre nicht erreicht.",
-        "escape": "Rückgängig machen am Computer: {} auf der SD-Karte löschen (PlayGuard hebt die ursprüngliche Datei in config/playguard auf), dann die Konsole neu starten.",
+        "escape": "Rückgängig machen am Computer: {} auf der SD-Karte löschen (PlayGuard hebt die ursprüngliche Datei in config/boreale/playguard auf), dann die Konsole neu starten.",
         "lock": "Sperren",
         "lock_err": "Das Homebrew-Menü konnte nicht gesperrt werden",
         "unlock_err": "Das Homebrew-Menü konnte nicht entsperrt werden",
@@ -1377,7 +1382,7 @@
         "rescue_pc_title": "Am Computer",
         "rescue_pc": "{} auf der SD-Karte löschen, dann die Konsole neu starten.",
         "rescue_mod_title": "Mit dem Wiederherstellungs-Sysmodul",
-        "rescue_mod": "Eine leere Datei namens {} in config/playguard auf der SD-Karte ablegen, dann neu starten.",
+        "rescue_mod": "Eine leere Datei namens {} in config/boreale/playguard auf der SD-Karte ablegen, dann neu starten.",
         "rescue_mod_none": "Optional: installiert, kann es die Sperre auch beim Start aufheben.",
         "rescue_qr": "Die Hilfe, auf einem Handy",
         "guard_title": "Zuerst entsperren",
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "PlayGuards eigener Symbolordner entfernt",
         "migration_log_ids": "Kennungen in den Protokollen",
         "migration_log_ids_detail": "Seriennummer und Kennungen aus älteren Protokollen entfernt",
+        "migration_boreale": "Ein Ordner für die Boréale-Apps",
+        "migration_boreale_detail": "config/playguard nach config/boreale/playguard verschoben",
         "migrations_confirm": "Ausführen",
         "migrations_done": "Migrationen erneut ausgeführt ({} Schritte). Verschobene Einträge: {}. Die Einzelheiten stehen im Sitzungsprotokoll.",
         "self_test": "Selbsttest der Konsole",
@@ -1865,7 +1872,7 @@
         },
         "rescue": {
             "title": "Wiederherstellungsmodul",
-            "about": "Wenn ein Limit von 0 Minuten verhindert, dass irgendetwas startet, und die Geheimzahl vergessen ist, lässt eine leere Datei namens RESCUE in config/playguard auf der SD-Karte dieses Modul die Sperre der Konsole beim nächsten Systemstart aufheben. Es tut nichts anderes und beendet sich sofort.",
+            "about": "Wenn ein Limit von 0 Minuten verhindert, dass irgendetwas startet, und die Geheimzahl vergessen ist, lässt eine leere Datei namens RESCUE in config/boreale/playguard auf der SD-Karte dieses Modul die Sperre der Konsole beim nächsten Systemstart aufheben. Es tut nichts anderes und beendet sich sofort.",
             "remove_body": "Das Wiederherstellungsmodul entfernen? Ohne es lässt sich eine vergessene Geheimzahl bei einem Limit von 0 Minuten nur mit einem Computer beheben.",
             "proof": "Wiederherstellungsnachweis",
             "proof_format": "Format {}"

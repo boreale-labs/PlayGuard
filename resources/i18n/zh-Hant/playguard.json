@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "無法移動你的資料",
+        "stopped_body": "PlayGuard 需要的某個檔案無法移到 config/boreale/playguard，因此不會寫入任何內容。請檢查 SD 卡（空間、錯誤），然後重新啟動 PlayGuard。",
+        "rescue_moved": "復原模組已更新：PlayGuard 的資料夾現在是 config/boreale/playguard。請重新列印復原頁面。"
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "直接在主機上使用的家長監護"
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "已刪除 PlayGuard 自己的圖示資料夾",
         "migration_log_ids": "記錄中的識別資訊",
         "migration_log_ids_detail": "已從舊記錄中刪除序號和 ID",
+        "migration_boreale": "Boréale 應用程式的共用資料夾",
+        "migration_boreale_detail": "config/playguard 已移至 config/boreale/playguard",
         "migrations_confirm": "執行",
         "migrations_done": "已重新執行移轉（{} 個步驟）。移動的項目：{}。詳細資訊請見工作階段記錄。",
         "self_test": "主機自我檢測",
@@ -1865,7 +1872,7 @@
         },
         "rescue": {
             "title": "復原模組",
-            "about": "如果 0 分鐘的上限讓一切都無法啟動，而且忘記了 PIN碼，只要在 SD 卡的 config/playguard 中放一個名為 RESCUE 的空檔案，此模組就會在下次開機時解除主機的鎖定。它不做其他事，並會立即停止。",
+            "about": "如果 0 分鐘的上限讓一切都無法啟動，而且忘記了 PIN碼，只要在 SD 卡的 config/boreale/playguard 中放一個名為 RESCUE 的空檔案，此模組就會在下次開機時解除主機的鎖定。它不做其他事，並會立即停止。",
             "remove_body": "要移除復原模組嗎？沒有它，在上限為 0 分鐘時忘記 PIN碼，就需要用電腦來解決。",
             "proof": "復原證明",
             "proof_format": "格式 {}"

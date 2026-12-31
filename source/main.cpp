@@ -43,6 +43,7 @@
 #include "util/keep_awake.hpp"
 #include "util/lingering.hpp"
 #include "util/perf.hpp"
+#include "action/folders_flow.hpp"
 #include "action/fw_gate.hpp"
 #include "action/log_logic.hpp"
 #include "action/log_prefs_flow.hpp"
@@ -689,12 +690,24 @@ int main(int argc, char* argv[])
     app::set_self_path(argc > 0 ? argv[0] : nullptr);
     app::set_open_route(argc, argv);
 
+    // config/playguard/ to config/boreale/playguard/, the agent with it, before
+    // anything reads or writes the data folder.
+    if (!folders_flow::take_data()) {
+        folders_flow::stop_screen();
+        return EXIT_SUCCESS;
+    }
     migration_flow::at_start();
     mark_step(StartupStep_Migrations, "migrations");
     start_session();
     mark_step(StartupStep_Session, "session");
     // A way out of main() that skips the end of this function.
     std::atexit([]() { session_log::end("exit"); });
+    // What the takeover did, then the .nro to switch/boreale/.
+    folders_flow::log_data();
+    if (folders_flow::take_nro()) {
+        session_log::end("moved to switch/boreale");
+        return EXIT_SUCCESS;
+    }
     // Before anything that could crash: the last start of a build just
     // installed never reached its first screen? Then the previous build is
     // offered (action/rollback_flow.hpp).
@@ -706,6 +719,7 @@ int main(int argc, char* argv[])
     mark_step(StartupStep_Rollback, "rollback");
     select_nand_and_log_system();
     mark_step(StartupStep_System, "system");
+    folders_flow::tidy_old_places();
 
     // What ui/ and view/ ask of the screens above them, before any opens.
     install_screen_hooks();

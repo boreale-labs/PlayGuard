@@ -29,7 +29,7 @@ void set_aside(std::function<void(bool)> done, const std::string& intro)
         if (done) done(moved);
     };
     if (!offered() || ui::refuse_read_only()) return finish(false);
-    // config/playguard/sigpatches-aside/<when>/, the same paths under it.
+    // config/boreale/playguard/sigpatches-aside/<when>/, the same paths under it.
     const std::string when = date::local_time(std::time(nullptr), "%Y%m%d_%H%M%S");
     const std::string dest = paths::data_dir() + "/sigpatches-aside/" + when;
     const bool hekate = [] {
@@ -37,7 +37,7 @@ void set_aside(std::function<void(bool)> done, const std::string& intro)
             if (f == "hekate") return true;
         return false;
     }();
-    std::string body = aurore::getStr("playguard/sigpatch/confirm", "config/playguard/sigpatches-aside/" + when);
+    std::string body = aurore::getStr("playguard/sigpatch/confirm", "config/boreale/playguard/sigpatches-aside/" + when);
     if (hekate) body += "\n\n" + "playguard/sigpatch/hekate"_i18n;
     if (!intro.empty()) body = intro + "\n\n" + body;
     ui::confirm(body, "playguard/sigpatch/set_aside"_i18n,

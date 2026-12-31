@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Je gegevens konden niet worden verplaatst",
+        "stopped_body": "Een bestand dat PlayGuard nodig heeft, kon niet naar config/boreale/playguard worden verplaatst, dus er wordt niets weggeschreven. Controleer de SD-kaart (ruimte, fouten) en start PlayGuard opnieuw.",
+        "rescue_moved": "Herstelmodule bijgewerkt: de map van PlayGuard is nu config/boreale/playguard. Druk de herstelpagina opnieuw af."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Ouderlijk toezicht, rechtstreeks op de console"
@@ -1293,7 +1298,7 @@
         "need_menu": "een forwarder van sphaira of hbmenu beveiligd met de pincode (Andere homebrew, dan Beveiligen met de pincode)",
         "open_doors": "Deze forwarders zouden homebrew nog steeds zonder pincode starten: {}. Beveilig of verwijder ze.",
         "ulaunch": "uLaunch is geïnstalleerd: het start homebrew op zijn eigen manier, waar deze vergrendeling niet bij komt.",
-        "escape": "Ongedaan maken vanaf een computer: verwijder {} op de SD-kaart (PlayGuard bewaart het oorspronkelijke bestand in config/playguard) en start de console opnieuw op.",
+        "escape": "Ongedaan maken vanaf een computer: verwijder {} op de SD-kaart (PlayGuard bewaart het oorspronkelijke bestand in config/boreale/playguard) en start de console opnieuw op.",
         "lock": "Vergrendelen",
         "lock_err": "Het homebrewmenu kon niet worden vergrendeld",
         "unlock_err": "Het homebrewmenu kon niet worden ontgrendeld",
@@ -1377,7 +1382,7 @@
         "rescue_pc_title": "Vanaf een computer",
         "rescue_pc": "Verwijder {} op de SD-kaart en start de console opnieuw op.",
         "rescue_mod_title": "Met de herstel-sysmodule",
-        "rescue_mod": "Zet een leeg bestand met de naam {} in config/playguard op de SD-kaart en start opnieuw op.",
+        "rescue_mod": "Zet een leeg bestand met de naam {} in config/boreale/playguard op de SD-kaart en start opnieuw op.",
         "rescue_mod_none": "Optioneel: geïnstalleerd kan het de vergrendeling ook bij het opstarten opheffen.",
         "rescue_qr": "De hulp, op een telefoon",
         "guard_title": "Eerst ontgrendelen",
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "Eigen pictogrammenmap van PlayGuard verwijderd",
         "migration_log_ids": "Kenmerken in de logboeken",
         "migration_log_ids_detail": "Serienummer en kenmerken uit eerdere logboeken verwijderd",
+        "migration_boreale": "Eén map voor de Boréale-apps",
+        "migration_boreale_detail": "config/playguard verplaatst naar config/boreale/playguard",
         "migrations_confirm": "Uitvoeren",
         "migrations_done": "Migraties opnieuw uitgevoerd ({} stappen). Verplaatste items: {}. De details staan in het sessielog.",
         "self_test": "Zelftest van de console",
@@ -1865,7 +1872,7 @@
         },
         "rescue": {
             "title": "Herstelmodule",
-            "about": "Als een limiet van 0 minuten alles tegenhoudt en de pincode vergeten is, laat een leeg bestand met de naam RESCUE in config/playguard op de SD-kaart deze module de console ontgrendelen bij de volgende keer opstarten. Verder doet hij niets, en hij stopt meteen.",
+            "about": "Als een limiet van 0 minuten alles tegenhoudt en de pincode vergeten is, laat een leeg bestand met de naam RESCUE in config/boreale/playguard op de SD-kaart deze module de console ontgrendelen bij de volgende keer opstarten. Verder doet hij niets, en hij stopt meteen.",
             "remove_body": "De herstelmodule verwijderen? Zonder deze module is bij een vergeten pincode met een limiet van 0 minuten een computer nodig.",
             "proof": "Herstelbewijs",
             "proof_format": "Formaat {}"

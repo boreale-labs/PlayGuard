@@ -77,6 +77,7 @@ forwarders_logic::Build build_for(const std::vector<forwarders::Made>& made)
     if (b.loader.empty()) return b;
     // PlayGuard's drawings the forwarders made use: the library's, its own icon.
     const std::string own = self_nro();
+    b.self = own;
     for (const forwarders::Made& m : made) {
         const std::string key = forwarders_logic::art_key(m.icon, m.nro == own);
         if (!key.empty() && !b.art.contains(key)) b.art[key] = art_id(key);
@@ -177,7 +178,7 @@ std::string self_nro()
 #ifdef __SWITCH__
     return nro::sdmc_path(self);
 #else
-    return nro::sdmc_path(self.empty() ? std::string("/switch/playguard/playguard.nro") : self);
+    return nro::sdmc_path(self.empty() ? std::string("/switch/boreale/playguard.nro") : self);
 #endif
 }
 
@@ -596,7 +597,7 @@ void use_own_texts(const forwarders_logic::Row& row, std::function<void(bool)> d
 
 namespace
 {
-constexpr const char* NSP_DIR = "/config/playguard/nsp";
+constexpr const char* NSP_DIR = "/config/boreale/playguard/nsp";
 
 // A file name from a forwarder's name: letters and digits kept, the rest "_".
 std::string file_stem(const std::string& name)
@@ -1003,7 +1004,7 @@ std::vector<std::string> album_shots()
 
 namespace
 {
-constexpr const char* ICONS_DIR = "/config/playguard/icons";
+constexpr const char* ICONS_DIR = "/config/boreale/playguard/icons";
 }   // namespace
 
 std::string icon_files_folder()

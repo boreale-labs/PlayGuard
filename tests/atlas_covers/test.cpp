@@ -92,11 +92,11 @@ static void test_offered()
 static void test_ref()
 {
     const std::string icon = atlas_covers::ref_of("co1abc");
-    CHECK(icon == "sdmc:/config/playguard/icons/atlas/co1abc.jpg");
+    CHECK(icon == "sdmc:/config/boreale/playguard/icons/atlas/co1abc.jpg");
     CHECK(atlas_covers::name_of_ref(icon) == "co1abc");
     CHECK(atlas_covers::ref_of("../../x").empty());
-    for (const char* other : { "", "lib:files", "sdmc:/config/playguard/icons/co1abc.jpg", "sdmc:/config/playguard/icons/atlas/.jpg",
-                               "sdmc:/config/playguard/icons/atlas/../../a.jpg", "sdmc:/config/playguard/icons/atlas/co1abc.png" })
+    for (const char* other : { "", "lib:files", "sdmc:/config/boreale/playguard/icons/co1abc.jpg", "sdmc:/config/boreale/playguard/icons/atlas/.jpg",
+                               "sdmc:/config/boreale/playguard/icons/atlas/../../a.jpg", "sdmc:/config/boreale/playguard/icons/atlas/co1abc.png" })
         CHECK(atlas_covers::name_of_ref(other).empty());
 }
 

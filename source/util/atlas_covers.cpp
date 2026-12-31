@@ -18,7 +18,7 @@ namespace atlas_covers
 
 namespace
 {
-constexpr const char* REF_PREFIX = "sdmc:/config/playguard/icons/atlas/";
+constexpr const char* REF_PREFIX = "sdmc:/config/boreale/playguard/icons/atlas/";
 constexpr const char* REF_SUFFIX = ".jpg";
 }   // namespace
 

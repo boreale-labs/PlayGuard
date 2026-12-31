@@ -21,6 +21,7 @@
 #include "core/forwarder_pack.h"
 #include "core/gate.h"
 #include "ui/play_ui.hpp"
+#include "util/old_places.hpp"
 #include "util/forwarder_gate.hpp"
 #include "util/forwarder_icon.hpp"
 #include "util/forwarder_library.hpp"
@@ -302,16 +303,24 @@ bool install(const forwarders::Made& m, bool self, const char* kind, const std::
         ui::refuse(pin_lock::refusal_text());
         return false;
     }
+    // Made for PlayGuard's .nro at its place before: made again for the one
+    // it runs from. The ID comes from the path, so the earlier one goes once
+    // the new one is there.
+    forwarders::Made from = m;
+    if (nsp_to.empty() && old_places::earlier_nro(m.nro) && self_nro() == old_places::NRO_SDMC) {
+        from.nro  = old_places::NRO_SDMC;
+        from.argv = argv_of(from.nro);
+    }
     nro::Info info;
     std::string error;
-    if (!assets_of(m.nro, self, info, error)) {
+    if (!assets_of(from.nro, self, info, error)) {
         ui::error("playguard/forwarders/add_err"_i18n, error);
         return false;
     }
     // Its picture, its name on it, the badge of a protected one: as the
     // HOME menu shows it, and the list.
     info.icon = icon_of(m, info.icon).jpeg;
-    forwarders::Made made = m;
+    forwarders::Made made = from;
     made.loader = loader_id();   // the loader it is built with now
     made.badge = m.pin ? badge_id() : "";   // and the badge it carries
     made.art = art_id(forwarders_logic::art_key(m.icon, self));   // and PlayGuard's drawing, when its icon is one
@@ -364,6 +373,12 @@ bool install(const forwarders::Made& m, bool self, const char* kind, const std::
         rc = forwarder_install(&spec, &id);
     }
     if (R_SUCCEEDED(rc)) {
+        if (from.nro != m.nro && m.id && m.id != id) {
+            if (const Result gone = forwarder_remove(m.id); R_FAILED(gone))
+                aurore::Logger::warning("forwarders: the shortcut to {} stays ({})", m.nro, ui::rc_text(gone, false));
+            else if (std::string why; !forwarders::forget(m.id, &why))
+                aurore::Logger::warning("forwarders: not forgotten ({})", why);
+        }
         made.id = id;
         made.gone = false;   // on the HOME menu again
         game_icons::forget(id);   // its icon as built now in the lists, not the one read before

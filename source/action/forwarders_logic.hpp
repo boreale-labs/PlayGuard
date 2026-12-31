@@ -138,12 +138,14 @@ struct Build
     std::string loader, gate, badge;
     bool        pinned = false;   // `gate` is the build's own file
     std::map<std::string, std::string> art;   // by art_key: the drawings the forwarders made use
+    std::string self = {};   // PlayGuard's own .nro, "sdmc:/…"
 };
 // What making a forwarder again changes in it, for the screen that asks.
 struct Changes
 {
     bool loader = false, gate = false, badge = false, art = false;
-    bool any() const { return loader || gate || badge || art; }
+    bool place = false;   // it starts PlayGuard's .nro at its place before (util/old_places)
+    bool any() const { return loader || gate || badge || art || place; }
     bool icon() const { return badge || art; }   // what the HOME menu shows
 };
 Changes changes(const forwarders::Made& m, bool self, const Build& now);
@@ -246,7 +248,7 @@ std::vector<bool> same_minute(const std::vector<std::string>& paths);
 // it stays at an edge.
 int icon_x_step(int x, int step);
 
-// The pictures of the icons folder (sd:/config/playguard/icons), as the icon
+// The pictures of the icons folder (sd:/config/boreale/playguard/icons), as the icon
 // sheet's third part offers them. `files` are what the folder holds (a name
 // and its size in bytes); the usable ones are the JPEG and PNG pictures (by
 // their extension, in any case) of 1 byte to ICON_FILE_MAX_BYTES, by name

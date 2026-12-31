@@ -96,9 +96,9 @@ switch2:
 dist: all
 	@echo making dist ...
 	@rm -rf out/ $(TARGET).zip
-	@mkdir -p out/switch/$(TARGET) out/config/sphaira/github
-	@cp $(BUILD)/$(TARGET).nro out/switch/$(TARGET)/
-	@cp LICENSE out/switch/$(TARGET)/LICENSE.txt
+	@mkdir -p out/switch/boreale out/config/sphaira/github
+	@cp $(BUILD)/$(TARGET).nro out/switch/boreale/
+	@cp LICENSE out/switch/boreale/$(TARGET)-LICENSE.txt
 	@cp packaging/sphaira/$(TARGET).json out/config/sphaira/github/
 	@cd out && $(ZIP_TREE) ../$(TARGET).zip
 
@@ -478,6 +478,8 @@ sim_backend_FLAGS  := $(TEST_CXXFLAGS) -fprofile-update=atomic -isystem $(STB) -
 sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb
 sim_backend_LIBS   := -pthread -lm
 # A whole text read as a number (header only).
+folders_takeover_SRC  := $(filter-out %.c,$(SECRET_BOX)) $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp source/util/app_paths.cpp $(KIT)/util/app_rename.cpp source/util/forwarders.cpp source/util/folders_takeover.cpp tests/folders_takeover/test.cpp
+folders_takeover_CSRC := $(filter %.c,$(SECRET_BOX))
 log_files_SRC   := $(KIT)/util/paths.cpp source/util/nand.cpp $(KIT)/util/log_files.cpp source/util/data_move.cpp tests/log_files/test.cpp
 modules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp tests/modules/test.cpp
 # The remote link's files on the SD card, with its C parts (built by $(CC):

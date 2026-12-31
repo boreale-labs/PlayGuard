@@ -1,6 +1,6 @@
 // PlayGuard's gate: the .nro a forwarder protected with the PIN starts first
 // (core/gate.h, core/gate_nx.h). A few hundred kilobytes, so the PIN screen
-// shows at once; PlayGuard writes it to config/playguard/gate.nro from its
+// shows at once; PlayGuard writes it to config/boreale/playguard/gate.nro from its
 // romfs. Started any other way, it goes back to the HOME menu.
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include <switch.h>

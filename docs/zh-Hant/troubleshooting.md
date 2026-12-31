@@ -15,11 +15,11 @@ PlayGuard 只能看到它所執行的那個系統的家長監護：**emuMMC 和 
 
 ### 忘記PIN碼
 
-*顯示PIN碼*本身就需要輸入PIN碼，所以在這裡幫不上忙。如果已安裝復原 sysmodule（見下文），放入一個 `RESCUE` 檔案後重新啟動：復原畫面會讓你設定新的PIN碼（它絕不會顯示舊的）。如果沒有安裝，*刪除所有家長監護設定*可以讓你從頭開始（會先儲存一份設定備份；備份絕不包含PIN碼）：如果*用PIN碼保護PlayGuard*已開啟，請先把 SD 卡放進電腦，在 `sd:/config/playguard/config.json` 中把 `"pin_lock"` 設為 `"off"`。
+*顯示PIN碼*本身就需要輸入PIN碼，所以在這裡幫不上忙。如果已安裝復原 sysmodule（見下文），放入一個 `RESCUE` 檔案後重新啟動：復原畫面會讓你設定新的PIN碼（它絕不會顯示舊的）。如果沒有安裝，*刪除所有家長監護設定*可以讓你從頭開始（會先儲存一份設定備份；備份絕不包含PIN碼）：如果*用PIN碼保護PlayGuard*已開啟，請先把 SD 卡放進電腦，在 `sd:/config/boreale/playguard/config.json` 中把 `"pin_lock"` 設為 `"off"`。
 
 ### 遊玩時間限制封鎖了一切（0 分鐘上限），又忘了PIN碼
 
-這時 PlayGuard 本身無法啟動。請**事先**安裝選用的復原 sysmodule（*連線 › 元件*，或手動安裝 `playguard-rescue.zip`）；被鎖住時，在 SD 卡上放一個空的 `config/playguard/RESCUE` 檔案再開機——它會解除主機的鎖定，讓 PlayGuard 可以開啟。請見 [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)（英文）。
+這時 PlayGuard 本身無法啟動。請**事先**安裝選用的復原 sysmodule（*連線 › 元件*，或手動安裝 `playguard-rescue.zip`）；被鎖住時，在 SD 卡上放一個空的 `config/boreale/playguard/RESCUE` 檔案再開機——它會解除主機的鎖定，讓 PlayGuard 可以開啟。請見 [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)（英文）。
 
 這個模組有自己的版本號，只有模組變更時才會提升：當*連線 › 元件*提供更新時（手動安裝：當該版本 `playguard-rescue.zip` 中的 `version.txt` 版本號高於卡上的時），裝上它並重新啟動主機。舊版模組留下的報告 PlayGuard 無法驗證：這時復原畫面不會提供任何操作，只會說明模組版本較舊；在更新模組之前，再次使用 `RESCUE` 也會得到相同的結果。
 
@@ -27,8 +27,8 @@ PlayGuard 只能看到它所執行的那個系統的家長監護：**emuMMC 和 
 
 *保護 › 受保護的自製軟體 › 自製軟體選單 › 鎖定自製軟體選單*會讓相簿和按住 R 啟動的遊戲不再開啟 Homebrew 選單。如果 PlayGuard 的轉發器和受保護的選單都不見了（在主機的「設定」中被刪除，或是在另一個系統上：鎖定寫在 SD 卡上，sysMMC 和 emuMMC 都會讀取）：
 
-- **用電腦：** 刪除 SD 卡上的 `atmosphere/config/override_config.ini`（或放回 `config/playguard/override_config.ini.backup`，也就是原本的檔案），然後重新啟動主機。
-- **已安裝復原 sysmodule 時**（選用）：在 SD 卡上放一個空的 `config/playguard/RESCUE` 檔案後重新啟動；sysmodule 會在開機時解除鎖定，PlayGuard 下次啟動時會說明。鎖定之後更新了 Atmosphère，也會以同樣的方式解除鎖定。
+- **用電腦：** 刪除 SD 卡上的 `atmosphere/config/override_config.ini`（或放回 `config/boreale/playguard/override_config.ini.backup`，也就是原本的檔案），然後重新啟動主機。
+- **已安裝復原 sysmodule 時**（選用）：在 SD 卡上放一個空的 `config/boreale/playguard/RESCUE` 檔案後重新啟動；sysmodule 會在開機時解除鎖定，PlayGuard 下次啟動時會說明。鎖定之後更新了 Atmosphère，也會以同樣的方式解除鎖定。
 
 ### 未改機的主機
 
@@ -76,7 +76,7 @@ PlayGuard 幫不上忙：它需要 Atmosphère。官方的做法是向任天堂�
 
 ### 受保護的轉發器顯示錯誤 2347-0100
 
-它的關卡（`config/playguard/gate-….nro`）已不再是製作轉發器時的那個檔案：它在 SD 卡上被變更或取代了，所以轉發器不會啟動它。請從 PlayGuard 自己的轉發器開啟 PlayGuard：它在啟動時會把關卡寫回去；*保護 › 受保護的自製軟體 › 全部重新安裝*會用它重新製作所有轉發器。
+它的關卡（`config/boreale/playguard/gate-….nro`）已不再是製作轉發器時的那個檔案：它在 SD 卡上被變更或取代了，所以轉發器不會啟動它。請從 PlayGuard 自己的轉發器開啟 PlayGuard：它在啟動時會把關卡寫回去；*保護 › 受保護的自製軟體 › 全部重新安裝*會用它重新製作所有轉發器。
 
 ### 受保護的轉發器一開啟就關閉（「發生錯誤」）
 
@@ -90,7 +90,7 @@ PIN碼已被接受，附有 Homebrew 圖示的畫面卻一直停著，之後什�
 
 主機拒絕啟動它：仍有一項簽章檢查在作用。請依下列順序檢查：
 
-- **sys-patch 旁邊還有 sigpatch 檔案。** sys-patch 執行時，`atmosphere/kip_patches/fs_patches`、`loader_patches` 或 `atmosphere/exefs_patches/es_patches` 中還有 `.ips` 檔案：兩個工具在修補相同的檢查，這是 GBAtemp 上 sys-patch 和 sigpatch 討論串中最常提到的原因。*主機 › 資訊 › 遊戲修補*會對此發出提醒，在那裡按 Ⓐ 可以把它們移到一旁（移到 `config/playguard/sigpatches-aside/`，絕不刪除；hekate 的 `bootloader/patches.ini` 保持不動）。接著重新啟動主機。
+- **sys-patch 旁邊還有 sigpatch 檔案。** sys-patch 執行時，`atmosphere/kip_patches/fs_patches`、`loader_patches` 或 `atmosphere/exefs_patches/es_patches` 中還有 `.ips` 檔案：兩個工具在修補相同的檢查，這是 GBAtemp 上 sys-patch 和 sigpatch 討論串中最常提到的原因。*主機 › 資訊 › 遊戲修補*會對此發出提醒，在那裡按 Ⓐ 可以把它們移到一旁（移到 `config/boreale/playguard/sigpatches-aside/`，絕不刪除；hekate 的 `bootloader/patches.ini` 保持不動）。接著重新啟動主機。
 - **sys-patch 沒有套用某個特徵碼。** 轉發器需要它的 fs 和 loader 修補，也就是它針對這個韌體的所有特徵碼（`noncasigchk_17.0.0+`、`nocntchk_19.0.0+`、`noacidsigchk_10.0.0+`），而不只是每個模組一個。*說明與關於 › 說明與診斷 › 匯出診斷報告*會在它的 `game patches` 一行列出 sys-patch 的版本和每個沒有套用的特徵碼；`sd:/config/sys-patch/log.ini` 中也有相同的內容。請確認 `config/sys-patch/config.ini` 會修補這個系統（emuMMC 上為 `patch_emummc=1`），而且沒有關閉其中任何一項；sys-patch 的維護者本人表示，23.0.x 不需要比 1.6.2.3 更新的 sys-patch。
 - **修補變更後沒有重新啟動。** sys-patch 會在開機時修補。
 - **由較早版本的 PlayGuard 製作的轉發器。** 鈴鐺和*保護 › 受保護的自製軟體*會建議重新製作那些用較舊載入程式建置的轉發器。
@@ -103,7 +103,7 @@ PIN碼已被接受，附有 Homebrew 圖示的畫面卻一直停著，之後什�
 
 發生錯誤時會顯示系統代碼（例如 `0x0001088E`），以及關於它的已知資訊：對於意義已有文件記載的代碼，會說明該怎麼做；其他情況，一份報告會很有幫助。
 
-1. *說明與關於 › 說明與診斷 › 匯出診斷報告*會在 `sd:/config/playguard/logs/reports/` 儲存一個文字檔：韌體、Atmosphère 版本、啟動花了多久、較慢的畫面花了多久（變更紀錄、*所有遊戲*、已安裝遊戲的檢查、會自動重新整理的分頁）、時鐘、儲存空間、序號遮蔽與遊戲修補的狀態、Atmosphère 的 DNS 重新導向如何處理任天堂的家長監護和時間伺服器（從 SD 卡上它的 hosts 檔案讀取，而不是網路測試，並附上 Atmosphère 自己的 `atmosphere/logs/dns_mitm_startup.log` 的結尾）、每一次家長監護查詢的原始結果，以及記錄：上次執行如何結束、剩餘的記憶體和 SD 卡空間、最新的當機檔案、代理程式是否已安裝、是否設定為開機啟動以及是否正在執行、它的看門狗記錄結尾、它的登錄項目和它的當機報告，以及最後 80 行記錄。**它絕不包含PIN碼或序號。**一起傳送的當機記錄和工作階段記錄也會把它們去除，連同主機在 broker 上的 ID 和帳號的 ID；這個版本第一次啟動時，會把它們從舊版本留在 SD 卡上的記錄中清除。所有離開主機的內容（報告、分享或匯出的日誌、QR 碼）都會經過同一道過濾：序號、帳號的 ID、主機的 ID、你的 broker 位址和你網路的位址會被 `<broker>` 或 `<id>` 之類的標記取代。你為遊玩時間設定檔取的名稱會變成 `<profile-1>`、`<profile-2>`……，整份報告中同一個設定檔使用同一個編號。你手動加入的時間伺服器會變成 `<time-1>`、`<time-2>`……；內建的保持原樣，像 `nas` 這樣只有一個詞的名稱也一樣。
+1. *說明與關於 › 說明與診斷 › 匯出診斷報告*會在 `sd:/config/boreale/playguard/logs/reports/` 儲存一個文字檔：韌體、Atmosphère 版本、啟動花了多久、較慢的畫面花了多久（變更紀錄、*所有遊戲*、已安裝遊戲的檢查、會自動重新整理的分頁）、時鐘、儲存空間、序號遮蔽與遊戲修補的狀態、Atmosphère 的 DNS 重新導向如何處理任天堂的家長監護和時間伺服器（從 SD 卡上它的 hosts 檔案讀取，而不是網路測試，並附上 Atmosphère 自己的 `atmosphere/logs/dns_mitm_startup.log` 的結尾）、每一次家長監護查詢的原始結果，以及記錄：上次執行如何結束、剩餘的記憶體和 SD 卡空間、最新的當機檔案、代理程式是否已安裝、是否設定為開機啟動以及是否正在執行、它的看門狗記錄結尾、它的登錄項目和它的當機報告，以及最後 80 行記錄。**它絕不包含PIN碼或序號。**一起傳送的當機記錄和工作階段記錄也會把它們去除，連同主機在 broker 上的 ID 和帳號的 ID；這個版本第一次啟動時，會把它們從舊版本留在 SD 卡上的記錄中清除。所有離開主機的內容（報告、分享或匯出的日誌、QR 碼）都會經過同一道過濾：序號、帳號的 ID、主機的 ID、你的 broker 位址和你網路的位址會被 `<broker>` 或 `<id>` 之類的標記取代。你為遊玩時間設定檔取的名稱會變成 `<profile-1>`、`<profile-2>`……，整份報告中同一個設定檔使用同一個編號。你手動加入的時間伺服器會變成 `<time-1>`、`<time-2>`……；內建的保持原樣，像 `nas` 這樣只有一個詞的名稱也一樣。
 2. [開一個 issue](https://github.com/boreale-labs/PlayGuard/issues/new)（英文），並附上這個檔案。
 
 ### 線上傳送報告
@@ -122,7 +122,7 @@ PIN碼已被接受，附有 Homebrew 圖示的畫面卻一直停著，之後什�
 
 ### PlayGuard 在 SD 卡上保存的內容
 
-全部都在 `sd:/config/playguard/logs/`，是電腦可以開啟的純文字：
+全部都在 `sd:/config/boreale/playguard/logs/`，是電腦可以開啟的純文字：
 
 - `sessions/session_<date>.txt`——**每次執行一個檔案**：PlayGuard 記錄的所有內容（以前只能透過 nxlink 傳到電腦），每一行都有時間和等級（`E` 錯誤、`W` 警告、`I` 資訊），最後一行說明這次執行如何結束：`=== end: clean exit ===`（正常結束），或 `=== end: crash, see logs/crashes/… ===`（當機）。檔案達到 1 MiB 後就不再增加。
 - `crashes/crash_<date>.txt`——**每次當機一個檔案**，第一行說明發生了什麼：
@@ -142,7 +142,7 @@ PIN碼已被接受，附有 Homebrew 圖示的畫面卻一直停著，之後什�
 - 一個**唯讀**開關——開啟時，應用程式無法變更任何設定：這是調查新韌體的安全方式（韌體畫面會直接提供這個選項）；
 - 直接在原處**安裝其他建置**，在修正正式發布前先行測試（[見下文](#安裝其他建置)）；
 - 在畫面上顯示診斷報告（Ⓨ 儲存，Ⓧ 線上傳送），以及從遊玩時間限制分頁匯出報告的捷徑；
-- **主機自我檢測**：在手動逐項完成[主機檢查清單](../hardware-test.md)（英文）之前，PlayGuard 自己在這台主機上檢查的項目——PIN碼、簽章修補、資料夾、PlayGuard 建立的每個轉發器（是否在 HOME 選單上、是否受保護、是否已確認能透過關卡正常運作）、SD 卡上的關卡、Atmosphère 讀到的 Homebrew 選單鎖定、返回途徑、復原 sysmodule。它不會變更任何設定，並把結果以 Markdown 寫入 `config/playguard/self-test.md`，可以貼到 pull request 中；
+- **主機自我檢測**：在手動逐項完成[主機檢查清單](../hardware-test.md)（英文）之前，PlayGuard 自己在這台主機上檢查的項目——PIN碼、簽章修補、資料夾、PlayGuard 建立的每個轉發器（是否在 HOME 選單上、是否受保護、是否已確認能透過關卡正常運作）、SD 卡上的關卡、Atmosphère 讀到的 Homebrew 選單鎖定、返回途徑、復原 sysmodule。它不會變更任何設定，並把結果以 Markdown 寫入 `config/boreale/playguard/self-test.md`，可以貼到 pull request 中；
 - **比對遊玩時間限制資料區塊**（僅在手機應用程式已連動且能夠同步時——以 hosts 檔案封鎖任天堂時則不行；也會出現在*保護*中），用來解讀 PlayGuard 還沒有顯示的設定：把原始區塊儲存為參考，在手機應用程式中變更一項設定，再回來——PlayGuard 會列出有變動的數值（可依需要儲存到 `logs/reports/`）。透過手機應用程式設定的每天不同的就寢時間，可以用這個方法確認。請把該檔案附加到 issue 上，或隨報告一起傳送（*傳送報告…*）。
 - **記錄遊玩時間限制**：PlayGuard 開啟期間，每 30 秒把遊玩時間限制回報的內容（剩餘時間、已遊玩時間、原始設定區塊……）寫成一行，存到 `logs/play_timer/log.csv`，這是可以用試算表開啟的檔案；PlayGuard 每次變更後也會立即寫入一行，說明是哪一項變更（最後一欄 `event`），當已遊玩時間比時鐘少增加至少一分鐘時（休眠模式、遊戲已關閉、HOME 選單），也會加上註記。讓它開著跨過午夜，或一直開到時間用完，它就能顯示單一報告無法呈現的內容：已遊玩時間何時歸零、主機在快結束時顯示什麼。這個開關會被記住；它只在開發者模式下記錄。目前已知的內容請見 [parental-controls.md](../parental-controls.md)（英文）。
 - **清除快取**和**刪除記錄檔**，各自在確認畫面說明檔案數量和佔用空間後執行：快取（`cache/` 以及每個系統的 `nand/<system>/cache/`：遊戲名稱和圖示、活動紀錄的最近數據、建置清單）在需要時會從主機重新讀取；記錄檔包括當機檔案、工作階段記錄（但不含這次執行、仍在寫入中的記錄）、已儲存的報告和遊玩時間記錄，而 `uploads/`（線上傳送的報告的刪除連結）和區塊參考會保留。設定、紀錄、備份、設定檔和匯出檔案絕不會被動到。

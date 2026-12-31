@@ -8,7 +8,7 @@ Hoe je PlayGuard installeert, bijwerkt en verwijdert, en wat het op de SD-kaart 
 Kies er één:
 
 - **Homebrew App Store** / **App Store van sphaira** (dezelfde catalogus) — Zoek naar *PlayGuard* en installeer het. Nieuwe versies worden automatisch opgepikt, na een controle: vaak een paar dagen na GitHub. PlayGuard weet dat het daarvandaan is geïnstalleerd en raadt aan om via de store bij te werken.
-- **Handmatig** — Download `playguard.zip` van de [nieuwste release](https://github.com/boreale-labs/PlayGuard/releases/latest) en pak het uit in de **hoofdmap** van de SD-kaart. De app komt in `sd:/switch/playguard/`, zijn bestanden in `sd:/config/playguard/`.
+- **Handmatig** — Download `playguard.zip` van de [nieuwste release](https://github.com/boreale-labs/PlayGuard/releases/latest) en pak het uit in de **hoofdmap** van de SD-kaart. De app komt in `sd:/switch/boreale/playguard.nro`, zijn bestanden in `sd:/config/boreale/playguard/`.
 - **sphaira › GitHub** — De zip van de release bevat de vermelding al (`/config/sphaira/github/playguard.json`): werk na een eerste installatie bij via *GitHub* in sphaira. Op een andere manier geïnstalleerd (de Homebrew App Store laat de vermelding weg), schrijft PlayGuard haar bij het opstarten als sphaira op de SD-kaart staat, zodat sphaira elke release aanbiedt zodra die op GitHub staat; *Hulp en info › Vermelding in het GitHub-menu van sphaira* (standaard aan) zet dat uit en verwijdert haar.
 
 De optionele **herstel-sysmodule** wordt geïnstalleerd vanuit PlayGuard (*Verbindingen › Onderdelen*), of met de hand vanuit zijn eigen download (`playguard-rescue.zip`): pak die ook uit in de hoofdmap van de SD-kaart en start de console daarna opnieuw op. Hij komt in `atmosphere/contents/4200000000505247/` en doet alleen iets als een `RESCUE`-bestand daarom vraagt — zie [Buitengesloten?](troubleshooting.md#buitengesloten).
@@ -20,15 +20,17 @@ Open PlayGuard daarna **boven een game**, met de gebruiker van een ouder ([waaro
 - **In PlayGuard:** *Hulp en info › Updates › Bijwerken met* kiest hoe — in PlayGuard zelf (het downloadt de release, controleert hem, vervangt zichzelf en herstart), sphaira, de Homebrew App Store of met de hand. Met *Elke dag op updates controleren* aan opent PlayGuard op de nieuwe release als die er is.
 - **De herstel-sysmodule** heeft een eigen versie, die alleen verandert als de module verandert: de meeste updates van PlayGuard laten hem met rust. Biedt *Verbindingen › Onderdelen* *Bijwerken* aan (met de hand: als de `version.txt` in de `playguard-rescue.zip` van de release een hoger nummer noemt dan die op de kaart), installeer hem dan en start de console opnieuw op.
 - **De agent voor de verbinding op afstand** wordt, als hij is geïnstalleerd, bij de volgende start aangeboden om bij te werken als PlayGuard een nieuwere meebrengt ([Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed), in het Engels).
-- Instellingen, geschiedenis, profielen en back-ups blijven bewaard: ze staan in `sd:/config/playguard/`, niet naast de app.
+- Instellingen, geschiedenis, profielen en back-ups blijven bewaard: ze staan in `sd:/config/boreale/playguard/`, niet naast de app.
 
 ## Verwijderen
 
-Verwijder `sd:/switch/playguard/` (de app) en, om ook zijn bestanden te verwijderen, `sd:/config/playguard/`; met de optionele sysmodules ook `sd:/atmosphere/contents/4200000000505247/` (herstel) en `sd:/atmosphere/contents/4200000000504741/` (de agent), of verwijder ze eerst in *Verbindingen › Onderdelen*. De limieten, de pincode en de beperkingen zijn die van de console zelf: ze **blijven op de console**. Wil je ook die verwijderen, gebruik dan eerst *Bescherming › Ouderlijk toezicht wissen*.
+Verwijder `sd:/switch/boreale/playguard.nro` (de app) en, om ook zijn bestanden te verwijderen, `sd:/config/boreale/playguard/`; met de optionele sysmodules ook `sd:/atmosphere/contents/4200000000505247/` (herstel) en `sd:/atmosphere/contents/4200000000504741/` (de agent), of verwijder ze eerst in *Verbindingen › Onderdelen*. De limieten, de pincode en de beperkingen zijn die van de console zelf: ze **blijven op de console**. Wil je ook die verwijderen, gebruik dan eerst *Bescherming › Ouderlijk toezicht wissen*.
 
 ## Bestanden op de SD-kaart
 
-Alles staat in `sd:/config/playguard/` (de app zelf blijft in `sd:/switch/playguard/`: als je die verwijdert of opnieuw installeert, blijven ze bewaard). Versies die ze naast de app bewaarden, hebben ze bij hun eerste start hierheen verplaatst.
+Alles staat in `sd:/config/boreale/playguard/` (de app zelf blijft in `sd:/switch/boreale/playguard.nro`: als je die verwijdert of opnieuw installeert, blijven ze bewaard). Versies die ze naast de app bewaarden, hebben ze bij hun eerste start hierheen verplaatst.
+
+Tot en met 1.4.0 stond de app op `sd:/switch/playguard/playguard.nro` en stonden zijn bestanden in `sd:/config/playguard/`. Bij de eerste start van een latere versie worden beide verplaatst; er gaat niets verloren. Maak daarna de snelkoppeling van PlayGuard en de beveiligde snelkoppelingen opnieuw en druk, als je de herstelmodule gebruikt, de pagina opnieuw af. Teruggaan naar 1.4.0 zou leeg starten.
 
 - **`config.json`** — Voorkeuren (taal, thema, NTP-server, *PlayGuard beveiligen met de pincode* …); elke sleutel staat in [config.md](../config.md) (in het Engels). Een bestand dat niet te lezen is, wordt bewaard als `config.json.bad` (het vorige als `.bad.1`) en de instellingen beginnen opnieuw bij hun standaardwaarden; PlayGuard meldt dat één keer bij het opstarten
 - **`profiles/`** — Opgeslagen profielen met speeltijdlimieten

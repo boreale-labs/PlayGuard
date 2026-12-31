@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Vos données n'ont pas pu être déplacées",
+        "stopped_body": "Un fichier dont PlayGuard a besoin n'a pas pu être déplacé vers config/boreale/playguard : rien n'est écrit. Vérifiez la carte SD (espace, erreurs), puis redémarrez PlayGuard.",
+        "rescue_moved": "Module de secours mis à jour : le dossier de PlayGuard est maintenant config/boreale/playguard. Imprimez de nouveau la page de secours."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Le contrôle parental, directement sur la console"
@@ -1293,7 +1298,7 @@
         "need_menu": "un forwarder de sphaira ou de hbmenu protégé par le NIP (Un autre homebrew, puis Protéger par le NIP)",
         "open_doors": "Ces forwarders lanceraient encore des homebrews sans le NIP : {}. Protégez-les ou supprimez-les.",
         "ulaunch": "uLaunch est installé : il lance les homebrews à sa façon, que ce verrou n'atteint pas.",
-        "escape": "Pour l'annuler depuis un ordinateur : supprimez {} sur la carte SD (PlayGuard garde le fichier d'origine dans config/playguard), puis redémarrez la console.",
+        "escape": "Pour l'annuler depuis un ordinateur : supprimez {} sur la carte SD (PlayGuard garde le fichier d'origine dans config/boreale/playguard), puis redémarrez la console.",
         "lock": "Verrouiller",
         "lock_err": "Le menu homebrew n'a pas pu être verrouillé",
         "unlock_err": "Le menu homebrew n'a pas pu être déverrouillé",
@@ -1377,7 +1382,7 @@
         "rescue_pc_title": "Depuis un ordinateur",
         "rescue_pc": "Supprimez {} sur la carte SD, puis redémarrez la console.",
         "rescue_mod_title": "Avec le sysmodule de récupération",
-        "rescue_mod": "Déposez un fichier vide nommé {} dans config/playguard sur la carte SD, puis redémarrez.",
+        "rescue_mod": "Déposez un fichier vide nommé {} dans config/boreale/playguard sur la carte SD, puis redémarrez.",
         "rescue_mod_none": "Facultatif : installé, il peut aussi lever le verrou au démarrage.",
         "rescue_qr": "L'aide, sur un téléphone",
         "guard_title": "Déverrouillez d'abord",
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "Dossier d'icônes propre à PlayGuard supprimé",
         "migration_log_ids": "Identifiants dans les journaux",
         "migration_log_ids_detail": "Numéro de série et identifiants retirés des anciens journaux",
+        "migration_boreale": "Un dossier commun aux applis Boréale",
+        "migration_boreale_detail": "config/playguard déplacé vers config/boreale/playguard",
         "migrations_confirm": "Rejouer",
         "migrations_done": "Migrations rejouées ({} étapes). Éléments déplacés : {}. Le détail est dans le journal de session.",
         "self_test": "Auto-test de la console",
@@ -1865,7 +1872,7 @@
         },
         "rescue": {
             "title": "Module de secours",
-            "about": "Si une limite de 0 minute empêche tout de démarrer et que le code PIN est oublié, un fichier vide nommé RESCUE dans config/playguard sur la carte SD fait déverrouiller la console par ce module au démarrage suivant. Il ne fait rien d'autre, et s'arrête aussitôt.",
+            "about": "Si une limite de 0 minute empêche tout de démarrer et que le code PIN est oublié, un fichier vide nommé RESCUE dans config/boreale/playguard sur la carte SD fait déverrouiller la console par ce module au démarrage suivant. Il ne fait rien d'autre, et s'arrête aussitôt.",
             "remove_body": "Supprimer le module de secours ? Sans lui, un code PIN oublié avec une limite de 0 minute demande un ordinateur.",
             "proof": "Preuve de secours",
             "proof_format": "Format {}"

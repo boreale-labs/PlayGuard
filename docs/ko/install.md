@@ -8,7 +8,7 @@ PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드
 다음 중 하나를 고르세요.
 
 - **Homebrew App Store** / **sphaira의 App Store**(같은 카탈로그) — *PlayGuard*를 검색해 설치하세요. 새 버전은 검토를 거친 뒤 자동으로 반영되며, 보통 GitHub보다 며칠 늦습니다. PlayGuard는 그곳에서 설치되었다는 것을 알고 스토어를 통해 업데이트하도록 권장합니다.
-- **수동 설치** — [최신 버전](https://github.com/boreale-labs/PlayGuard/releases/latest)에서 `playguard.zip`을 내려받아 SD 카드의 **루트**에 압축을 푸세요. 앱은 `sd:/switch/playguard/`에, 앱의 파일은 `sd:/config/playguard/`에 들어갑니다.
+- **수동 설치** — [최신 버전](https://github.com/boreale-labs/PlayGuard/releases/latest)에서 `playguard.zip`을 내려받아 SD 카드의 **루트**에 압축을 푸세요. 앱은 `sd:/switch/boreale/playguard.nro`에, 앱의 파일은 `sd:/config/boreale/playguard/`에 들어갑니다.
 - **sphaira › GitHub** — 배포 zip에 항목(`/config/sphaira/github/playguard.json`)이 이미 들어 있습니다. 처음 설치한 뒤에는 sphaira의 *GitHub*에서 업데이트하세요. 다른 방법으로 설치했으면(Homebrew App Store는 이 항목을 빼고 설치함), sphaira가 SD 카드에 있을 때 PlayGuard가 시작할 때 항목을 써 주므로 sphaira가 새 버전이 GitHub에 올라오는 즉시 제안합니다. *도움말 및 정보 › sphaira GitHub 메뉴에 항목 추가*(기본값 켜짐)를 끄면 항목을 더 이상 쓰지 않고 삭제합니다.
 
 선택 사항인 **복구 sysmodule**은 PlayGuard에서 설치하거나(*연결 › 구성 요소*), 별도로 내려받은 파일(`playguard-rescue.zip`)로 직접 설치합니다. 직접 설치할 때는 이것도 SD 카드의 루트에 압축을 푼 뒤 본체를 다시 시작하세요. `atmosphere/contents/4200000000505247/`에 들어가며, `RESCUE` 파일이 요청할 때만 작동합니다. [본체가 잠겼나요?](troubleshooting.md#본체가-잠겼나요)를 참고하세요.
@@ -20,15 +20,17 @@ PlayGuard를 설치, 업데이트, 삭제하는 방법과 PlayGuard가 SD 카드
 - **PlayGuard에서:** *도움말 및 정보 › 업데이트 › 업데이트 방법*에서 방법을 고릅니다. PlayGuard 자체에서(버전을 내려받아 확인하고 자신을 교체한 뒤 다시 시작), sphaira, Homebrew App Store, 수동 중 하나입니다. *매일 업데이트 확인*을 켜 두면 새 버전이 있을 때 PlayGuard가 그 버전 화면으로 열립니다.
 - **복구 sysmodule**에는 자체 버전이 있으며 모듈이 바뀔 때만 올라갑니다. PlayGuard 업데이트 대부분은 모듈을 건드리지 않습니다. *연결 › 구성 요소*에 *업데이트*가 표시되면(직접 설치: 릴리스의 `playguard-rescue.zip`에 있는 `version.txt` 번호가 카드의 것보다 클 때) 설치하고 본체를 다시 시작하세요.
 - **원격 연결 에이전트**는 설치되어 있다면, PlayGuard에 더 새로운 에이전트가 들어 있을 때 다음 시작 시 제안됩니다([Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed), 영어).
-- 설정, 변경 기록, 프로필, 백업은 그대로 남습니다. 앱 옆이 아니라 `sd:/config/playguard/`에 있기 때문입니다.
+- 설정, 변경 기록, 프로필, 백업은 그대로 남습니다. 앱 옆이 아니라 `sd:/config/boreale/playguard/`에 있기 때문입니다.
 
 ## 삭제
 
-`sd:/switch/playguard/`(앱)를 삭제하고, 앱의 파일까지 지우려면 `sd:/config/playguard/`도 삭제하세요. 선택 사항인 sysmodule을 설치했다면 `sd:/atmosphere/contents/4200000000505247/`(복구)와 `sd:/atmosphere/contents/4200000000504741/`(에이전트)도 삭제하거나, 먼저 *연결 › 구성 요소*에서 제거하세요. 플레이 시간 제한, PIN, 제한 설정은 본체 자체의 것이므로 **본체에 그대로 남습니다**. 이것들도 없애려면 먼저 *보호 › 자녀 보호 기능 모두 삭제*를 하세요.
+`sd:/switch/boreale/playguard.nro`(앱)를 삭제하고, 앱의 파일까지 지우려면 `sd:/config/boreale/playguard/`도 삭제하세요. 선택 사항인 sysmodule을 설치했다면 `sd:/atmosphere/contents/4200000000505247/`(복구)와 `sd:/atmosphere/contents/4200000000504741/`(에이전트)도 삭제하거나, 먼저 *연결 › 구성 요소*에서 제거하세요. 플레이 시간 제한, PIN, 제한 설정은 본체 자체의 것이므로 **본체에 그대로 남습니다**. 이것들도 없애려면 먼저 *보호 › 자녀 보호 기능 모두 삭제*를 하세요.
 
 ## SD 카드의 파일
 
-모두 `sd:/config/playguard/`에 있습니다(앱 자체는 `sd:/switch/playguard/`에 있으므로 앱을 삭제하거나 다시 설치해도 이 파일들은 남습니다). 파일을 앱 옆에 두던 이전 버전에서는 처음 실행할 때 이곳으로 옮겼습니다.
+모두 `sd:/config/boreale/playguard/`에 있습니다(앱 자체는 `sd:/switch/boreale/playguard.nro`에 있으므로 앱을 삭제하거나 다시 설치해도 이 파일들은 남습니다). 파일을 앱 옆에 두던 이전 버전에서는 처음 실행할 때 이곳으로 옮겼습니다.
+
+1.4.0까지 앱은 `sd:/switch/playguard/playguard.nro`에, 파일은 `sd:/config/playguard/`에 있었습니다. 그 이후 버전을 처음 실행하면 둘 다 옮겨지며 아무것도 잃지 않습니다. 그다음 PlayGuard 바로 가기와 보호된 바로 가기를 다시 만들고, 복구 모듈을 쓴다면 복구 페이지를 다시 인쇄하세요. 1.4.0으로 되돌리면 빈 상태로 시작합니다.
 
 - **`config.json`** — 환경 설정(언어, 테마, NTP 서버, *PIN으로 PlayGuard 보호* 등). 모든 키는 [config.md](../config.md)(영어)에 있습니다. 읽을 수 없는 파일은 `config.json.bad`로(그 이전 파일은 `.bad.1`로) 보관되고 설정은 기본값으로 돌아갑니다. PlayGuard가 시작할 때 한 번 알려 줍니다
 - **`profiles/`** — 저장한 플레이 시간 제한 프로필

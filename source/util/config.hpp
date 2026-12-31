@@ -1,4 +1,4 @@
-// config — small persistent settings in sd:/config/playguard/config.json, and
+// config — small persistent settings in sd:/config/boreale/playguard/config.json, and
 // the part that belongs to one system in nand/<system>/state.json (Snapshot).
 // Every key, its values and default: docs/config.md (keep it in step).
 // Copyright (C) 2026 JigSawFr, (C) 2026 Taylor.  GPLv3-or-later (see LICENSE).

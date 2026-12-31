@@ -7,7 +7,7 @@
 // asked for: action/atlas_cover_flow), the one in use checked;
 // beside it, what the HOME menu shows now and what it will show, the game
 // the screenshot was taken in and when. The last part holds the pictures
-// dropped in the SD card's icons folder (sd:/config/playguard/icons: JPEG or
+// dropped in the SD card's icons folder (sd:/config/boreale/playguard/icons: JPEG or
 // PNG, a square cropped from their middle), or says where to drop them.
 // L / R move the icon's square along the picture, Y takes the .nro's own
 // back, A the one in focus. The

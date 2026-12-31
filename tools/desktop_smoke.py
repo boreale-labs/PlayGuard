@@ -603,7 +603,7 @@ if DEVBUILD:
         {"id": 3, "head_sha": "c" * 40, "status": "completed", "conclusion": "success"},
     ]}, open(os.path.join(sim, "runs.json"), "w"))
     env.setdefault("PLAYGUARD_SIM_DEV_BUILDS", sim)
-    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "playguard", "playguard.nro")
+    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "boreale", "playguard.nro")
     os.makedirs(os.path.dirname(installed_nro), exist_ok=True)
     open(installed_nro, "wb").write(b"the build before")
 if UPDATE:
@@ -627,7 +627,7 @@ if UPDATE:
                            "digest": "sha256:" + hashlib.sha256(release_content).hexdigest()}]},
               open(os.path.join(sim, "latest.json"), "w"))
     env.setdefault("PLAYGUARD_SIM_DEV_BUILDS", sim)
-    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "playguard", "playguard.nro")
+    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "boreale", "playguard.nro")
     os.makedirs(os.path.dirname(installed_nro), exist_ok=True)
     open(installed_nro, "wb").write(b"the version before")
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
@@ -961,9 +961,9 @@ if MODULES:
     # What goes with what: the latest agent speaks another protocol, for a later PlayGuard.
     compat = os.path.join(OUT, "compat.json")
     json.dump({"schema": 1, "agents": [
-        {"version": "2.0.0", "protocols": {"relay": 2, "ipc": 3}, "apps": {"playguard": "1.9.0"}},
-        {"version": "1.2.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}},
-        {"version": "1.1.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}}]}, open(compat, "w"))
+        {"version": "2.0.0", "protocols": {"relay": 2, "ipc": 4}, "apps": {"playguard": "1.9.0"}},
+        {"version": "1.2.0", "protocols": {"relay": 1, "ipc": 4}, "apps": {"playguard": "0.9.0"}},
+        {"version": "1.1.0", "protocols": {"relay": 1, "ipc": 4}, "apps": {"playguard": "0.9.0"}}]}, open(compat, "w"))
     env.setdefault("PLAYGUARD_SIM_AGENT_RELEASE", os.path.abspath(compat))
     shutil.rmtree(RESCUE_DIR, ignore_errors=True)
     history = os.path.join(nand_dir, "history.json")
@@ -1321,7 +1321,7 @@ if GAME_COVERS:
     if os.path.exists(covers_file):
         os.remove(covers_file)
     shutil.rmtree(copies_dir, ignore_errors=True)
-    pictures_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "icons")
+    pictures_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "playguard", "icons")
     shutil.rmtree(pictures_dir, ignore_errors=True)
     os.makedirs(pictures_dir)
     def poster(name, size, sky, sun, hill):
@@ -1337,7 +1337,7 @@ if GAME_COVERS:
     # Two games given a picture in an earlier run, the pictures deleted since: a good copy, a damaged one.
     before = {"0100A1B2C3D41000": "tent.png", "0100A1B2C3D42000": "gone.jpg"}
     os.makedirs(copies_dir)
-    json.dump({"schema": 1, "titles": {t: {"picture": "sdmc:/config/playguard/icons/" + p, "x": 50} for t, p in before.items()}},
+    json.dump({"schema": 1, "titles": {t: {"picture": "sdmc:/config/boreale/playguard/icons/" + p, "x": 50} for t, p in before.items()}},
               open(covers_file, "w"))
     subprocess.run(IM + ["convert", "-size", "256x256", "gradient:#143d2b-#9fd38a", "-fill", "#f2c14e", "-draw",
                    "polygon 40,220 128,70 216,220", os.path.join(copies_dir, "0100A1B2C3D41000.jpg")], check=True)
@@ -1348,7 +1348,7 @@ if ATLAS_COVERS:
     env["PLAYGUARD_SIM_FORWARDERS"] = "1"
     atlas_dir = os.path.join(OUT, "atlas")
     atlas_cache = os.path.join(run_dir, "playguard_data", "cache", "atlas_covers")
-    atlas_kept = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "icons", "atlas")
+    atlas_kept = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "playguard", "icons", "atlas")
     for d in (atlas_dir, atlas_cache, atlas_kept):
         shutil.rmtree(d, ignore_errors=True)
     if os.path.exists(atlas_cache + ".json"):
@@ -1554,7 +1554,7 @@ if ROLLBACK:
     # crash: nothing offered (see the end of the run).
     env.setdefault("PLAYGUARD_SIM_HBLOADER", "1")
     env["PLAYGUARD_SIM_BOOT_CHOICE"] = "a"
-    sd_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "playguard", "playguard.nro")
+    sd_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "boreale", "playguard.nro")
     os.makedirs(os.path.dirname(sd_nro), exist_ok=True)
     open(sd_nro, "w").write("the build that crashes")
     open(sd_nro + ".previous", "w").write("the build before")
@@ -1954,7 +1954,7 @@ if ROLLBACK:
     text = open(os.path.join(OUT, "app.log"), errors="replace").read()
     if "Its last start did not finish" not in text or "Go back to 1.0.0 (0abc123)" not in text:
         fail("the start-up screen did not offer the previous build")
-    if "next load: sdmc:/switch/playguard/playguard.nro" not in text:
+    if "next load: sdmc:/switch/boreale/playguard.nro" not in text:
         fail("the previous build was not set as the next homebrew")
     if open(sd_nro).read() != "the build before" or open(sd_nro + ".previous").read() != "the build that crashes":
         fail("the two builds were not swapped")
@@ -2246,18 +2246,20 @@ if GATE:
     with open(old_report, "w") as f:
         f.write("smoke test\n")
     key("Return")
-    shot("05b_migrations")     # a line per migration, all checked, then "Run the 5 chosen"
+    shot("05b_migrations")     # a line per migration, all checked, then "Run the 6 chosen"
     key("Return")              # the data folder unchecked: the list again, on it
-    shot("05c_migrations_two") # "Run the 4 chosen"
+    shot("05c_migrations_two") # "Run the 5 chosen"
     key("Down", 2)             # the system's folder unchecked too
     key("Return")
     key("Down")                # the shared icons too
     key("Return")
     key("Down")                # and the identifiers in the logs
     key("Return")
-    key("Up", 4)               # the data folder checked again
+    key("Down")                # and the Boreale folders
     key("Return")
-    key("Down", 5)             # Run the 2 chosen (the data folder and the logs' subfolders)
+    key("Up", 5)               # the data folder checked again
+    key("Return")
+    key("Down", 6)             # Run the 2 chosen (the data folder and the logs' subfolders)
     key("Return")
     shot("05d_migrations_confirm")   # the migrations chosen, Run
     key("Right")               # Run
@@ -2499,7 +2501,7 @@ if UPDATE:
     else:
         fail("still running after updating in place")
     log.flush()
-    if "next load: sdmc:/switch/playguard/playguard.nro" not in open(os.path.join(OUT, "app.log"), errors="replace").read():
+    if "next load: sdmc:/switch/boreale/playguard.nro" not in open(os.path.join(OUT, "app.log"), errors="replace").read():
         fail("the new version was not set as the next homebrew")
     if open(installed_nro, "rb").read() != release_content:
         fail("the release did not replace " + installed_nro)
@@ -2512,7 +2514,7 @@ if PACKKEEP:
             return open(PRESERVE, newline="").read()
         except OSError:
             return None
-    ours = "".join(line + "\r\n" for line in ("/config/boreale", "/config/playguard", "/switch/playguard",
+    ours = "".join(line + "\r\n" for line in ("/config/boreale", "/switch/boreale",
                                                "/atmosphere/contents/4200000000504741"))
     # At start-up: its lines after the user's, which stays as it was.
     wait_until("PlayGuard's lines in preserve.txt", lambda: kept() == PRESERVE_THEIRS + ours)
@@ -3383,7 +3385,7 @@ if FORWARDERS:
             return [e.get("detail", "") for e in json.load(open(history_file)).get("entries", []) if e.get("kind") == kind]
         except (OSError, ValueError):
             return []
-    self_id = "050537e2542e2000"   # forwarder_id() of sdmc:/switch/playguard/playguard.nro
+    self_id = "058d2b60a728e000"   # forwarder_id() of sdmc:/switch/boreale/playguard.nro
     key("Down", steps("dashboard", "protection"))
     key("Right")
     go_to("Protected homebrew")
@@ -3479,7 +3481,7 @@ if FORWARDERS:
     added_before = len(recorded("add_forwarder"))
     key("Return")
     time.sleep(3)
-    nsp_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "nsp")
+    nsp_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "playguard", "nsp")
     nsps = [f for f in (os.listdir(nsp_dir) if os.path.isdir(nsp_dir) else []) if f.startswith("Star_Atlas") and f.endswith(".nsp")]
     if len(nsps) != 1 or os.path.getsize(os.path.join(nsp_dir, nsps[0])) < 16:
         fail("Star Atlas's NSP was not written: " + repr(nsps))
@@ -3493,7 +3495,7 @@ if FORWARDERS:
     key("Right")               # Protect with the PIN
     key("Return")
     time.sleep(3)
-    if protected() != [("Star Atlas", "sdmc:/switch/playguard/playguard.nro")]:
+    if protected() != [("Star Atlas", "sdmc:/switch/boreale/playguard.nro")]:
         fail("Star Atlas was not protected with the PIN: " + repr(protected()))
     if len(recorded("protect_forwarder")) != 1 or [n for _, n in made()] != ["PlayGuard", "Star Atlas"]:
         fail("the protection is not in the change history: " + repr(recorded("protect_forwarder")))
@@ -3823,13 +3825,13 @@ if HOMEBREW:
     time.sleep(2)
     key("x", 3)                # the keyboard's X: to the covers, the album, then the SD card's pictures
     time.sleep(2)              # the pictures read and drawn
-    shot("04_icon_files")      # the third part: the two pictures of config/playguard/icons, two files left out said; the "after" cropped from the middle
+    shot("04_icon_files")      # the third part: the two pictures of config/boreale/playguard/icons, two files left out said; the "after" cropped from the middle
     key("e")                   # its square a quarter to the right
     time.sleep(1)
     key("Return")              # "Dawn over the hills", the first by name
     time.sleep(3)
     made = [e for e in json.load(open(made_file)).get("forwarders", []) if e.get("name") == "Star Atlas"]
-    if [(e.get("icon"), e.get("icon_x")) for e in made] != [("sdmc:/config/playguard/icons/Dawn over the hills.jpg", 75)]:
+    if [(e.get("icon"), e.get("icon_x")) for e in made] != [("sdmc:/config/boreale/playguard/icons/Dawn over the hills.jpg", 75)]:
         fail("Star Atlas's icon from the SD card's pictures was not kept: " + repr(made))
     key("Return")              # Star Atlas's sheet again
     go_to("Change the icon")
@@ -6415,7 +6417,7 @@ if ATLAS_COVERS:
     key("Return")
     time.sleep(3)
     chosen = files(atlas_kept)
-    if len(chosen) != 1 or icon_of("Star Atlas") != ["sdmc:/config/playguard/icons/atlas/" + chosen[0]]:
+    if len(chosen) != 1 or icon_of("Star Atlas") != ["sdmc:/config/boreale/playguard/icons/atlas/" + chosen[0]]:
         fail(f"the cover chosen was not kept: {chosen}, {icon_of('Star Atlas')}")
     shot("06_chosen")
     # The cache cleared, nothing to be had from the network: made again with the same cover.

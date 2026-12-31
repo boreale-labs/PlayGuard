@@ -72,7 +72,7 @@ void console(std::vector<Item>& out)
                     self.empty() ? "PlayGuard's own .nro: unknown" : "Started from " + self });
     const std::string hint = hbmenu_lock::write_hint(paths::data_dir());
     out.push_back({ S, hint.empty() ? Res::Pass : Res::Fail,
-                    hint.empty() ? "config/playguard/ can be written" : "config/playguard/ cannot be written: " + hint });
+                    hint.empty() ? "config/boreale/playguard/ can be written" : "config/boreale/playguard/ cannot be written: " + hint });
 }
 
 void forwarders_part(std::vector<Item>& out)
@@ -183,7 +183,7 @@ void open()
                           i.text });
     }
     const self_test_logic::Tally t = self_test_logic::tally(items);
-    const std::string note = written ? aurore::getStr("playguard/dev/self_test_written", "config/playguard/" + std::string(REPORT_NAME))
+    const std::string note = written ? aurore::getStr("playguard/dev/self_test_written", "config/boreale/playguard/" + std::string(REPORT_NAME))
                                      : aurore::getStr("playguard/dev/self_test_not_written", err);
     auto* dialog = ui::box_dialog(ui::checklist_body("playguard/dev/self_test"_i18n, lines, note,
                                                        aurore::getStr("playguard/dev/self_test_tally", t.pass, t.warn, t.fail, t.skip)));

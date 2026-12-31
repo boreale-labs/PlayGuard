@@ -1,7 +1,7 @@
 ## 📦 Install
 
 1. **New install**: download [`playguard.zip`]({dl}/playguard.zip){size:playguard.zip} and extract it to the **root of the SD card**.
-   The app lands in `sd:/switch/playguard/`, its files in `sd:/config/playguard/`.
+   The app lands in `sd:/switch/boreale/playguard.nro`, its files in `sd:/config/boreale/playguard/`.
 
 2. **Already installed?** Update from PlayGuard itself (*Help and about › Update*), sphaira or the Homebrew App Store. The app alone: [`playguard.nro`]({dl}/playguard.nro){size:playguard.nro}.
 

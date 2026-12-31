@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
+#include "util/old_places.hpp"
 #include "util/backup.hpp"
 #include "util/klog.hpp"
 
@@ -162,7 +163,7 @@ bool from_json(const std::string& text, Snapshot& out)
         if (const nlohmann::json* f = json_util::object_at(j, "forwarders")) {
             const auto made = f->find("made");
             if (made != f->end() && made->is_array()) {
-                s.forwarders = Forwarders{ forwarders::parse_list(made->dump()), json_util::flag_at(*f, "hbmenu_locked") };
+                s.forwarders = Forwarders{ forwarders::parse_list(old_places::moved_icons(made->dump())), json_util::flag_at(*f, "hbmenu_locked") };
             }
         }
         return true;

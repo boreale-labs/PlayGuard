@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "データを移動できませんでした",
+        "stopped_body": "PlayGuardに必要なファイルをconfig/boreale/playguardに移動できなかったため、何も書き込みません。SDカード（空き容量、エラー）を確認して、PlayGuardをもう一度起動してください。",
+        "rescue_moved": "復旧モジュールを更新しました。PlayGuardのフォルダーはconfig/boreale/playguardになりました。復旧ページをもう一度印刷してください。"
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "本体だけで使える、みまもり設定"
@@ -1532,6 +1537,8 @@
         "migration_icons_detail": "PlayGuard 独自のアイコンフォルダーを削除",
         "migration_log_ids": "ログ内の識別情報",
         "migration_log_ids_detail": "以前のログからシリアル番号と ID を削除",
+        "migration_boreale": "Boréaleアプリ共通のフォルダー",
+        "migration_boreale_detail": "config/playguardをconfig/boreale/playguardに移動",
         "migrations_confirm": "実行",
         "migrations_done": "移行をもう一度実行しました（{} ステップ）。移動した項目：{}。詳細はセッションログにあります。",
         "self_test": "本体のセルフテスト",
@@ -1865,7 +1872,7 @@
         },
         "rescue": {
             "title": "リカバリーモジュール",
-            "about": "上限 0 分で何も起動できず、暗証番号も忘れた場合、SD カードの config/playguard に RESCUE という名前の空のファイルを置くと、次の起動時にこのモジュールが本体のロックを解除します。それ以外は何もせず、すぐに終了します。",
+            "about": "上限 0 分で何も起動できず、暗証番号も忘れた場合、SD カードの config/boreale/playguard に RESCUE という名前の空のファイルを置くと、次の起動時にこのモジュールが本体のロックを解除します。それ以外は何もせず、すぐに終了します。",
             "remove_body": "リカバリーモジュールを削除しますか？削除すると、上限 0 分で暗証番号を忘れたとき、直すのにパソコンが必要になります。",
             "proof": "復旧の証明",
             "proof_format": "形式 {}"

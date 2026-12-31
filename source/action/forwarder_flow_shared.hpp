@@ -34,7 +34,7 @@ std::string history_label(const std::string& name, uint64_t id);
 // desktop has none).
 bool assets_of(const std::string& sdmc, bool self, nro::Info& info, std::string& error);
 
-// The gate a protected forwarder starts first: config/playguard/gate-<its
+// The gate a protected forwarder starts first: config/boreale/playguard/gate-<its
 // SHA-256's first 16 hex digits>.nro, written from the romfs when this build
 // carries it, its hash for the forwarder's loader to check (`pinned`); a
 // new PlayGuard's gate is another file, so a forwarder made before keeps
