@@ -15,7 +15,7 @@ Sabe o PIN, mas a aplicação móvel do antigo dono continua associada (a desvin
 
 ### PIN esquecido
 
-*Mostrar o PIN* pede o próprio PIN, por isso não ajuda aqui. Com o sysmodule de recuperação instalado (abaixo), coloque um ficheiro `RESCUE` e reinicie: o ecrã de recuperação define então um novo (nunca mostra o antigo). Sem ele, *Eliminar todo o controlo parental* recomeça do zero (antes é guardada uma cópia de segurança das definições; nunca contém o PIN): com *Proteger o PlayGuard com o PIN* ativo (a predefinição, *Antes de uma alteração*), ponha primeiro o cartão SD num computador e defina `"pin_lock"` como `"off"` em `sd:/config/playguard/config.json`.
+*Mostrar o PIN* pede o próprio PIN, por isso não ajuda aqui. Com o sysmodule de recuperação instalado (abaixo), coloque um ficheiro `RESCUE` e reinicie: o ecrã de recuperação define então um novo (nunca mostra o antigo). Sem ele, *Eliminar todo o controlo parental* recomeça do zero (antes é guardada uma cópia de segurança das definições; nunca contém o PIN): com *Proteger o PlayGuard com o PIN* ativo, ponha primeiro o cartão SD num computador e defina `"pin_lock"` como `"off"` em `sd:/config/playguard/config.json`.
 
 ### O temporizador de jogo bloqueia tudo (limite de 0 minutos) e o PIN foi esquecido
 
@@ -68,7 +68,7 @@ A consola tem um firmware mais recente do que o mais recente testado: o PlayGuar
 
 ### O PlayGuard pede o PIN a toda a hora, ou nunca
 
-*Proteção › PIN › Proteger o PlayGuard com o PIN*: *Antes de uma alteração* (a predefinição) pede-o uma vez, antes da primeira alteração, e o PIN vale até o PlayGuard fechar. *Pedir o PIN novamente após 5 minutos* volta a pedi-lo depois desse tempo. *Mostrar o PIN* pede-o sempre.
+*Proteção › PIN › Proteger o PlayGuard com o PIN*: *Antes de uma alteração* pede-o uma vez, antes da primeira alteração, e o PIN vale até o PlayGuard fechar. *Pedir o PIN novamente após 5 minutos* volta a pedi-lo depois desse tempo. *Mostrar o PIN* pede-o sempre.
 
 ### Um jogo não arranca, ou mostra um "!" no menu HOME
 

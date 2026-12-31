@@ -414,11 +414,11 @@ De pincode in PlayGuard zelf:
 | Instelling | Effect |
 |---|---|
 | *Nooit* | Geen pincode in PlayGuard (de bel meldt het zolang de console er een heeft) |
-| *Vóór een wijziging* (standaard) | Iedereen kan kijken, alleen de ouder wijzigt iets |
-| *Om PlayGuard te openen* | Een vergrendelscherm bij het opstarten |
+| *Vóór een wijziging* | Iedereen kan kijken, alleen de ouder wijzigt iets |
+| *Om PlayGuard te openen* (standaard bij een nieuwe installatie) | Een vergrendelscherm bij het opstarten |
 
 - Eenmaal ingevoerd, geldt de pincode tot PlayGuard wordt gesloten; *Na 5 minuten opnieuw om de pincode vragen* (standaard aan) vraagt er daarna opnieuw om, en brengt het vergrendelscherm van *Om PlayGuard te openen* terug als PlayGuard na 5 min of langer op de achtergrond weer op de voorgrond komt.
-- Gecontroleerd in de servicelaag, dus geen enkele wijziging slaat het over; opnieuw vergrendelen vraagt er nooit om. *Pincode tonen* vraagt er elke keer om, in elke modus en zelfs vlak nadat hij is ingevoerd, en een ontbrekend of beschadigd `config.json` geldt als *Vóór een wijziging*.
+- Gecontroleerd in de servicelaag, dus geen enkele wijziging slaat het over; opnieuw vergrendelen vraagt er nooit om. *Pincode tonen* vraagt er elke keer om, in elke modus en zelfs vlak nadat hij is ingevoerd, en een ontbrekend of beschadigd `config.json` geldt als *Om PlayGuard te openen*.
 - De console toont boven haar pincodescherm het laatste beeld van de app, wazig: PlayGuard tekent daarvoor een effen beeld in de kleuren van zijn thema, met de reden waarom de pincode wordt gevraagd (*Om PlayGuard te openen*, *Om een instelling te wijzigen*, *Om de pincode te tonen*), zodat het beveiligde scherm er niet achter te zien is.
 #### De pincode pauzeert ouderlijk toezicht zolang je in PlayGuard bent
 

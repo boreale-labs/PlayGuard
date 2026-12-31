@@ -15,7 +15,7 @@ Conoces el PIN, pero la app para celular del dueño anterior sigue vinculada (la
 
 ### PIN olvidado
 
-*Mostrar el PIN* pide el propio PIN, así que no sirve aquí. Con el sysmodule de recuperación instalado (más abajo), coloca un archivo `RESCUE` y reinicia: la pantalla de recuperación define entonces uno nuevo (nunca muestra el anterior). Sin él, *Eliminar todo el control parental* permite empezar de cero (antes se guarda un respaldo de la configuración, que nunca contiene el PIN): con *Proteger PlayGuard con el PIN* activado (lo predeterminado, *Antes de un cambio*), primero pon la tarjeta SD en una computadora y cambia `"pin_lock"` a `"off"` en `sd:/config/playguard/config.json`.
+*Mostrar el PIN* pide el propio PIN, así que no sirve aquí. Con el sysmodule de recuperación instalado (más abajo), coloca un archivo `RESCUE` y reinicia: la pantalla de recuperación define entonces uno nuevo (nunca muestra el anterior). Sin él, *Eliminar todo el control parental* permite empezar de cero (antes se guarda un respaldo de la configuración, que nunca contiene el PIN): con *Proteger PlayGuard con el PIN* activado, primero pon la tarjeta SD en una computadora y cambia `"pin_lock"` a `"off"` en `sd:/config/playguard/config.json`.
 
 ### El temporizador de juego lo bloquea todo (límite de 0 minutos) y se olvidó el PIN
 
@@ -68,7 +68,7 @@ La consola ejecuta un firmware más reciente que el más reciente probado: PlayG
 
 ### PlayGuard pide el PIN todo el tiempo, o nunca
 
-*Protección › PIN › Proteger PlayGuard con el PIN*: *Antes de un cambio* (lo predeterminado) lo pide una vez, antes del primer cambio, y el PIN vale hasta que se cierra PlayGuard. *Volver a pedir el PIN tras 5 minutos* lo vuelve a pedir pasado ese tiempo. *Mostrar el PIN* siempre lo pide.
+*Protección › PIN › Proteger PlayGuard con el PIN*: *Antes de un cambio* lo pide una vez, antes del primer cambio, y el PIN vale hasta que se cierra PlayGuard. *Volver a pedir el PIN tras 5 minutos* lo vuelve a pedir pasado ese tiempo. *Mostrar el PIN* siempre lo pide.
 
 ### Un juego no se inicia, o muestra un “!” en el menú HOME
 

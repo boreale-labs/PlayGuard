@@ -15,7 +15,7 @@ Je kent de pincode, maar de app op de telefoon van de vorige eigenaar is nog gek
 
 ### Pincode vergeten
 
-*Pincode tonen* vraagt zelf om de pincode, dus dat helpt hier niet. Met de herstel-sysmodule geïnstalleerd (hieronder) zet je een bestand `RESCUE` neer en herstart je: het herstelscherm stelt dan een nieuwe in (het toont nooit de oude). Zonder die module begint *Ouderlijk toezicht wissen* opnieuw (eerst wordt een back-up van de instellingen opgeslagen; die bevat nooit de pincode): staat *PlayGuard beveiligen met de pincode* aan (de standaard, *Vóór een wijziging*), stop dan eerst de SD-kaart in een computer en zet `"pin_lock"` op `"off"` in `sd:/config/playguard/config.json`.
+*Pincode tonen* vraagt zelf om de pincode, dus dat helpt hier niet. Met de herstel-sysmodule geïnstalleerd (hieronder) zet je een bestand `RESCUE` neer en herstart je: het herstelscherm stelt dan een nieuwe in (het toont nooit de oude). Zonder die module begint *Ouderlijk toezicht wissen* opnieuw (eerst wordt een back-up van de instellingen opgeslagen; die bevat nooit de pincode): staat *PlayGuard beveiligen met de pincode* aan, stop dan eerst de SD-kaart in een computer en zet `"pin_lock"` op `"off"` in `sd:/config/playguard/config.json`.
 
 ### De speeltijdtimer blokkeert alles (limiet van 0 minuten) en de pincode is vergeten
 
@@ -68,7 +68,7 @@ De console draait een firmware die nieuwer is dan de nieuwste geteste: PlayGuard
 
 ### PlayGuard vraagt steeds om de pincode, of nooit
 
-*Bescherming › Pincode › PlayGuard beveiligen met de pincode*: *Vóór een wijziging* (de standaard) vraagt er één keer om, vóór de eerste wijziging, en de pincode geldt tot PlayGuard wordt gesloten. *Na 5 minuten opnieuw om de pincode vragen* vraagt er daarna opnieuw om. *Pincode tonen* vraagt er altijd om.
+*Bescherming › Pincode › PlayGuard beveiligen met de pincode*: *Vóór een wijziging* vraagt er één keer om, vóór de eerste wijziging, en de pincode geldt tot PlayGuard wordt gesloten. *Na 5 minuten opnieuw om de pincode vragen* vraagt er daarna opnieuw om. *Pincode tonen* vraagt er altijd om.
 
 ### Een game start niet, of toont een "!" in het HOME-menu
 

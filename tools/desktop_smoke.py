@@ -4484,6 +4484,8 @@ if FIRSTLOOK:
     shot("02_mosaic")
     key("Return")              # Mosaic: every screen made again, then the first steps
     wait_until("the first steps", lambda: logged("path step 2 of 2: first steps"))
+    if logged("LockActivity: opened"):
+        fail("a new install without a PIN showed the lock screen")
     time.sleep(1)
     shot("03_first_steps")
     if look_saved() != ("mosaique", LANDSCAPE, "done"):

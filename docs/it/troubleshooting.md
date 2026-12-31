@@ -15,7 +15,7 @@ Conosci il PIN, ma l'app Filtro famiglia del proprietario precedente è ancora c
 
 ### PIN dimenticato
 
-*Mostra il PIN* chiede il PIN stesso, quindi qui non può aiutare. Con il sysmodule di ripristino installato (vedi sotto), metti un file `RESCUE` e riavvia: la schermata di recupero ne imposta allora uno nuovo (non mostra mai quello vecchio). Senza di esso, *Elimina il filtro famiglia* permette di ricominciare da zero (prima viene salvato un backup delle impostazioni; non contiene mai il PIN): con *Proteggi PlayGuard con il PIN* attivo (l'impostazione predefinita, *Prima di una modifica*), inserisci prima la scheda SD in un computer e imposta `"pin_lock"` su `"off"` in `sd:/config/playguard/config.json`.
+*Mostra il PIN* chiede il PIN stesso, quindi qui non può aiutare. Con il sysmodule di ripristino installato (vedi sotto), metti un file `RESCUE` e riavvia: la schermata di recupero ne imposta allora uno nuovo (non mostra mai quello vecchio). Senza di esso, *Elimina il filtro famiglia* permette di ricominciare da zero (prima viene salvato un backup delle impostazioni; non contiene mai il PIN): con *Proteggi PlayGuard con il PIN* attivo, inserisci prima la scheda SD in un computer e imposta `"pin_lock"` su `"off"` in `sd:/config/playguard/config.json`.
 
 ### Il tempo di gioco blocca tutto (limite di 0 minuti) e il PIN è dimenticato
 
@@ -68,7 +68,7 @@ La console usa un firmware più recente del più recente testato: PlayGuard cont
 
 ### PlayGuard chiede il PIN di continuo, o mai
 
-*Protezione › PIN › Proteggi PlayGuard con il PIN*: *Prima di una modifica* (l'impostazione predefinita) lo chiede una volta, prima della prima modifica, e il PIN vale fino alla chiusura di PlayGuard. *Richiedi di nuovo il PIN dopo 5 minuti* lo richiede trascorso quel tempo. *Mostra il PIN* lo chiede sempre.
+*Protezione › PIN › Proteggi PlayGuard con il PIN*: *Prima di una modifica* lo chiede una volta, prima della prima modifica, e il PIN vale fino alla chiusura di PlayGuard. *Richiedi di nuovo il PIN dopo 5 minuti* lo richiede trascorso quel tempo. *Mostra il PIN* lo chiede sempre.
 
 ### Un gioco non si avvia, o mostra un "!" nel menu HOME
 

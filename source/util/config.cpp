@@ -44,6 +44,16 @@ static bool s_old_look = false;
 // What a new install wears until the choice of a look is made (boreale-kit's
 // activity/look_activity); settings that hold none keep the look they had.
 constexpr const char* FIRST_LOOK = appearance::HORIZON;
+// PIN › Protect PlayGuard with the PIN, on a new install: asked to open it. A
+// config.json already there keeps what it says (config.hpp's default without the key).
+constexpr const char* FIRST_PIN_LOCK = "open";
+
+// What a start without settings to read begins with, unlike one that has them.
+static void first_run(Config& c)
+{
+    look_extra::first_run(c.look, FIRST_LOOK);
+    c.pin_lock = FIRST_PIN_LOCK;
+}
 void keep_old_look() { s_old_look = true; }
 bool state_newer() { return s_state_newer; }
 
@@ -347,7 +357,7 @@ static void damaged()
 {
     s_config = Config{};
     s_loaded = paths::put_aside(paths::config_file()) ? Loaded::PutAside : Loaded::Stuck;
-    if (s_loaded == Loaded::PutAside) look_extra::first_run(s_config.look, FIRST_LOOK);
+    first_run(s_config);   // a damaged file never asks for less than a new install
     if (s_loaded == Loaded::PutAside) klog::warn("config", "config.json is damaged: put aside as .bad, defaults used");
     else klog::error("config", "config.json is damaged and could not be put aside: defaults used, nothing will be written over it");
 }
@@ -359,8 +369,8 @@ static void load_shared()
         if (paths::exists_or_pending(paths::config_file())) damaged();   // missing: a first run, silently
         else {
             s_config.screens_seen = SCREENS_LAYOUT;                      // a first run: nothing moved for it
-            look_extra::first_run(s_config.look, FIRST_LOOK);
-            klog::info("config", "no config.json: first run, defaults used");
+            first_run(s_config);
+            klog::info("config", "no config.json: first run, defaults used (PIN asked to open PlayGuard)");
         }
         return;
     }

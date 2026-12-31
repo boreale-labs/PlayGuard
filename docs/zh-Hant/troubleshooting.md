@@ -15,7 +15,7 @@ PlayGuard 只能看到它所執行的那個系統的家長監護：**emuMMC 和 
 
 ### 忘記PIN碼
 
-*顯示PIN碼*本身就需要輸入PIN碼，所以在這裡幫不上忙。如果已安裝復原 sysmodule（見下文），放入一個 `RESCUE` 檔案後重新啟動：復原畫面會讓你設定新的PIN碼（它絕不會顯示舊的）。如果沒有安裝，*刪除所有家長監護設定*可以讓你從頭開始（會先儲存一份設定備份；備份絕不包含PIN碼）：如果*用PIN碼保護PlayGuard*已開啟（預設為*變更前*），請先把 SD 卡放進電腦，在 `sd:/config/playguard/config.json` 中把 `"pin_lock"` 設為 `"off"`。
+*顯示PIN碼*本身就需要輸入PIN碼，所以在這裡幫不上忙。如果已安裝復原 sysmodule（見下文），放入一個 `RESCUE` 檔案後重新啟動：復原畫面會讓你設定新的PIN碼（它絕不會顯示舊的）。如果沒有安裝，*刪除所有家長監護設定*可以讓你從頭開始（會先儲存一份設定備份；備份絕不包含PIN碼）：如果*用PIN碼保護PlayGuard*已開啟，請先把 SD 卡放進電腦，在 `sd:/config/playguard/config.json` 中把 `"pin_lock"` 設為 `"off"`。
 
 ### 遊玩時間限制封鎖了一切（0 分鐘上限），又忘了PIN碼
 
@@ -68,7 +68,7 @@ PlayGuard 幫不上忙：它需要 Atmosphère。官方的做法是向任天堂�
 
 ### PlayGuard 一直要求輸入PIN碼，或從不要求
 
-*保護 › PIN碼 › 用PIN碼保護PlayGuard*：*變更前*（預設）會在第一次變更前詢問一次，PIN碼在 PlayGuard 關閉前都有效。*5分鐘後再次詢問PIN碼*會在 5 分鐘後再次詢問。*顯示PIN碼*每次都會要求輸入。
+*保護 › PIN碼 › 用PIN碼保護PlayGuard*：*變更前*會在第一次變更前詢問一次，PIN碼在 PlayGuard 關閉前都有效。*5分鐘後再次詢問PIN碼*會在 5 分鐘後再次詢問。*顯示PIN碼*每次都會要求輸入。
 
 ### 遊戲無法啟動，或在 HOME 選單上顯示「!」
 

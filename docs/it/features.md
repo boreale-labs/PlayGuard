@@ -414,11 +414,11 @@ Il PIN in PlayGuard stesso:
 | Impostazione | Effetto |
 |---|---|
 | *Mai* | Nessun PIN in PlayGuard (la campanella lo segnala finché la console ne ha uno) |
-| *Prima di una modifica* (predefinita) | Tutti possono consultare, solo il genitore modifica |
-| *Per aprire PlayGuard* | Una schermata di blocco all'avvio |
+| *Prima di una modifica* | Tutti possono consultare, solo il genitore modifica |
+| *Per aprire PlayGuard* (predefinita in una nuova installazione) | Una schermata di blocco all'avvio |
 
 - Una volta inserito, il PIN vale fino alla chiusura di PlayGuard; *Richiedi di nuovo il PIN dopo 5 minuti* (attivato per impostazione predefinita) lo richiede trascorso quel tempo, e riporta la schermata di blocco di *Per aprire PlayGuard* quando PlayGuard torna in primo piano dopo 5 min o più.
-- Controllato nel livello dei servizi, quindi nessuna modifica lo salta; bloccare di nuovo non lo chiede mai. *Mostra il PIN* lo chiede ogni volta, in ogni modalità e anche subito dopo averlo inserito, e un `config.json` mancante o danneggiato vale come *Prima di una modifica*.
+- Controllato nel livello dei servizi, quindi nessuna modifica lo salta; bloccare di nuovo non lo chiede mai. *Mostra il PIN* lo chiede ogni volta, in ogni modalità e anche subito dopo averlo inserito, e un `config.json` mancante o danneggiato vale come *Per aprire PlayGuard*.
 - La console mostra l'ultima immagine dell'app, sfocata, sopra la sua schermata del PIN: PlayGuard ne disegna una semplice apposta, nei colori del suo tema, con il motivo della richiesta (*Per aprire PlayGuard*, *Per modificare un'impostazione*, *Per mostrare il PIN*), così la schermata protetta non si vede dietro.
 #### Il PIN mette in pausa il filtro famiglia mentre sei in PlayGuard
 

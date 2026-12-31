@@ -103,7 +103,7 @@ void watch_focus(std::function<void()> lock)
         const auto since = s_away_since;
         // After this frame: a PIN screen that took the focus has returned by then.
         aurore::sync([lock, since, now]() {
-            if (pin_lock_logic::lock_again(config::get().pin_lock, since, now, s_pin_at, config::get().pin_ask_again))
+            if (pin_lock_logic::lock_again(config::get().pin_lock, since, now, s_pin_at, config::get().pin_ask_again) && at_start())
                 lock();
         });
     });
@@ -125,7 +125,14 @@ bool allow_change()
 
 bool at_start()
 {
-    return config::get().pin_lock == "open";
+    if (config::get().pin_lock != "open") return false;
+    // No PIN on the console: nothing to enter, so no lock screen to flash by.
+    // Unreadable: locked (ask() then decides).
+    PctlStatus st;
+    pctl_status_fetch(&st);
+    const bool none = st.pin_length_ok && st.pin_length == 0;
+    klog::debug("pin", "lock at start: {}", none ? "no PIN on the console, skipped" : "wanted");
+    return !none;
 }
 
 bool ask(Reason why)

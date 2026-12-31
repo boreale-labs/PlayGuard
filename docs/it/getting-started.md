@@ -52,8 +52,8 @@ Una console senza Internet: quando nessun server risponde, PlayGuard propone inv
 
 *Protezione › PIN › Proteggi PlayGuard con il PIN*:
 
-- **Prima di una modifica** (l'impostazione predefinita) — tutti possono consultare, solo il genitore modifica;
-- **Per aprire PlayGuard** — una schermata di blocco all'avvio;
+- **Prima di una modifica** — tutti possono consultare, solo il genitore modifica;
+- **Per aprire PlayGuard** (predefinita in una nuova installazione) — una schermata di blocco all'avvio;
 - **Mai** — PlayGuard lo segnala nella campanella finché è impostato un PIN.
 
 ## 8. Consegna la console

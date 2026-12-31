@@ -15,7 +15,7 @@ PlayGuard 只能看到它所运行的系统的家长控制：**emuMMC 和 sysMMC
 
 ### 忘记了 PIN
 
-*显示PIN* 本身就要求输入 PIN，所以这里帮不上忙。如果安装了恢复 sysmodule（见下文），放一个 `RESCUE` 文件并重启：恢复画面会设置一个新的 PIN（它从不显示旧的）。如果没有安装，*删除所有家长控制* 可以从头开始（会先保存一份设置备份；备份从不包含 PIN）：如果开启了 *用PIN保护PlayGuard*（默认为 *更改前*），请先把 SD 卡插到电脑上，在 `sd:/config/playguard/config.json` 中把 `"pin_lock"` 设为 `"off"`。
+*显示PIN* 本身就要求输入 PIN，所以这里帮不上忙。如果安装了恢复 sysmodule（见下文），放一个 `RESCUE` 文件并重启：恢复画面会设置一个新的 PIN（它从不显示旧的）。如果没有安装，*删除所有家长控制* 可以从头开始（会先保存一份设置备份；备份从不包含 PIN）：如果开启了 *用PIN保护PlayGuard*，请先把 SD 卡插到电脑上，在 `sd:/config/playguard/config.json` 中把 `"pin_lock"` 设为 `"off"`。
 
 ### 游戏时间阻止了一切（限制为 0 分钟），而且忘记了 PIN
 
@@ -68,7 +68,7 @@ PlayGuard 帮不上忙：它需要 Atmosphère。任天堂客服的主密钥（m
 
 ### PlayGuard 总是要求输入 PIN，或者从不要求
 
-*保护 › PIN › 用PIN保护PlayGuard*：*更改前*（默认）只在第一次更改之前要求一次，PIN 在 PlayGuard 关闭之前一直有效。*5分钟后再次要求输入PIN* 会在 5 分钟后再次要求。*显示PIN* 总是要求输入。
+*保护 › PIN › 用PIN保护PlayGuard*：*更改前*只在第一次更改之前要求一次，PIN 在 PlayGuard 关闭之前一直有效。*5分钟后再次要求输入PIN* 会在 5 分钟后再次要求。*显示PIN* 总是要求输入。
 
 ### 游戏无法启动，或者在 HOME 菜单中显示“!”
 

@@ -414,11 +414,11 @@ Die Geheimzahl in PlayGuard selbst:
 | Einstellung | Wirkung |
 |---|---|
 | *Nie* | Keine Geheimzahl in PlayGuard (die Glocke meldet das, solange die Konsole eine hat) |
-| *Vor einer Änderung* (Standard) | Jeder kann schauen, nur der Elternteil ändert etwas |
-| *Beim Öffnen von PlayGuard* | Ein Sperrbildschirm beim Start |
+| *Vor einer Änderung* | Jeder kann schauen, nur der Elternteil ändert etwas |
+| *Beim Öffnen von PlayGuard* (Standard bei einer Neuinstallation) | Ein Sperrbildschirm beim Start |
 
 - Einmal eingegeben, gilt die Geheimzahl, bis PlayGuard geschlossen wird; *Geheimzahl nach 5 Minuten erneut abfragen* (standardmäßig ein) fragt danach erneut und bringt den Sperrbildschirm von *Beim Öffnen von PlayGuard* zurück, wenn PlayGuard nach 5 min oder mehr außerhalb des Fokus zurückkehrt.
-- Wird in der Dienstschicht geprüft, sodass keine Änderung sie umgeht; das Wiederaktivieren fragt nie danach. *Geheimzahl anzeigen* fragt jedes Mal danach, in jedem Modus und sogar direkt nach der Eingabe, und eine fehlende oder beschädigte `config.json` zählt als *Vor einer Änderung*.
+- Wird in der Dienstschicht geprüft, sodass keine Änderung sie umgeht; das Wiederaktivieren fragt nie danach. *Geheimzahl anzeigen* fragt jedes Mal danach, in jedem Modus und sogar direkt nach der Eingabe, und eine fehlende oder beschädigte `config.json` zählt als *Beim Öffnen von PlayGuard*.
 - Die Konsole zeigt über ihrem Geheimzahl-Bildschirm das letzte Bild der App, unscharf: PlayGuard zeichnet dafür ein schlichtes in den Farben seines Designs, mit dem Grund der Abfrage (*Zum Öffnen von PlayGuard*, *Zum Ändern einer Einstellung*, *Zum Anzeigen der Geheimzahl*), sodass der geschützte Bildschirm dahinter nicht zu sehen ist.
 #### Die Geheimzahl pausiert den Jugendschutz, solange Sie in PlayGuard sind
 
