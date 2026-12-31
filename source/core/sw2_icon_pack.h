@@ -48,8 +48,5 @@ typedef struct {
     const char *author;
 } Sw2IconInput;
 
-// SHA-256, provided by the caller (main.c on the console, the host test).
-void sw2_icon_sha256(const void *data, size_t size, uint8_t out[32]);
-
 // The NSP into `out` (freed with fwd_buf_free); *id: its program ID, when set.
 bool sw2_icon_build(const Sw2IconInput *in, FwdBuf *out, uint64_t *id);

@@ -206,7 +206,7 @@ static bool nca_section_end(Nca *n, int index, size_t start)
     put_u32(e, (uint32_t)(start / MEDIA_UNIT));
     put_u32(e + 4, (uint32_t)(n->body.size / MEDIA_UNIT));
     e[8] = 1;   // as hacbrewpack and sphaira write it
-    sw2_icon_sha256(fs_header(n, index), NCA_FS_HEADER, n->header + NCA_FS_HASHES + index * 0x20);
+    forwarder_sha256(fs_header(n, index), NCA_FS_HEADER, n->header + NCA_FS_HASHES + index * 0x20);
     return true;
 }
 
@@ -226,7 +226,7 @@ static bool nca_pfs0(Nca *n, int index, const FwdFile *files, uint32_t count, ui
     }
     for (size_t i = 0; i < blocks; i++) {
         const size_t off = i * block, left = pfs0.size - off;
-        sw2_icon_sha256(pfs0.data + off, left < block ? left : block, table + i * 32);
+        forwarder_sha256(pfs0.data + off, left < block ? left : block, table + i * 32);
     }
     const size_t start = n->body.size, table_size = blocks * 32;
     const size_t pfs0_off = align_up(table_size, MEDIA_UNIT);
@@ -237,7 +237,7 @@ static bool nca_pfs0(Nca *n, int index, const FwdFile *files, uint32_t count, ui
     h[2] = 1;         // PFS0
     h[3] = 2;         // HierarchicalSha256
     h[4] = 1;         // not encrypted
-    sw2_icon_sha256(table, table_size, h + 0x08);   // master hash
+    forwarder_sha256(table, table_size, h + 0x08);   // master hash
     put_u32(h + 0x28, block);
     put_u32(h + 0x2C, 2);                            // layers
     put_u64(h + 0x30, 0);                            // the hash table
@@ -261,7 +261,7 @@ static bool nca_romfs(Nca *n, int index, const FwdFile *files, uint32_t count)
         uint8_t hash[32];
         for (size_t off = 0; ok && off < src->size; off += IVFC_BLOCK) {
             const size_t left = src->size - off;
-            sw2_icon_sha256(src->data + off, left < IVFC_BLOCK ? left : IVFC_BLOCK, hash);
+            forwarder_sha256(src->data + off, left < IVFC_BLOCK ? left : IVFC_BLOCK, hash);
             ok = buf_append(&level[l], hash, sizeof(hash));
         }
         ok = ok && buf_align(&level[l], IVFC_BLOCK);
@@ -286,7 +286,7 @@ static bool nca_romfs(Nca *n, int index, const FwdFile *files, uint32_t count)
         logical += sizes[l];
         ok = buf_append(&n->body, level[l].data, level[l].size);
     }
-    if (ok) sw2_icon_sha256(level[0].data, level[0].size, h + 0xC8);   // master hash
+    if (ok) forwarder_sha256(level[0].data, level[0].size, h + 0xC8);   // master hash
     for (int l = 0; l < IVFC_LEVELS; l++) fwd_buf_free(&level[l]);
     return ok && nca_section_end(n, index, start);
 }
@@ -304,7 +304,7 @@ static bool nca_finish(Nca *n, uint64_t id, uint8_t nca_type, uint8_t ncm_type, 
     memcpy(n->body.data, n->header, FWD_NCA_HEADER);
     out->nca  = n->body;
     out->type = ncm_type;
-    sw2_icon_sha256(out->nca.data, out->nca.size, out->hash);
+    forwarder_sha256(out->nca.data, out->nca.size, out->hash);
     n->body = (FwdBuf){ 0 };
     return true;
 }

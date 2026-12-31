@@ -6,19 +6,14 @@
 
 #include "sw2_icon_pack.h"
 
-// Not SHA-256: enough for the layout, which only copies the hashes.
-void sw2_icon_sha256(const void *data, size_t size, uint8_t out[32])
+// Not SHA-256: enough for the layout, which only copies the hashes. Used by
+// both sw2_icon_pack.c and forwarder_pack.c (linked in for
+// fwd_pfs0/fwd_romfs/fwd_buf_free), which share this one hash symbol.
+void forwarder_sha256(const void *data, size_t size, uint8_t out[32])
 {
     uint64_t h = 1469598103934665603ull;
     for (size_t i = 0; i < size; i++) h = (h ^ ((const uint8_t *)data)[i]) * 1099511628211ull;
     for (int i = 0; i < 32; i++) out[i] = (uint8_t)(h >> (8 * (i % 8))) ^ (uint8_t)i;
-}
-
-// forwarder_pack.c (linked in for fwd_pfs0/fwd_romfs/fwd_buf_free) needs its
-// own hash too; not cryptographic either, which this test does not need.
-void forwarder_sha256(const void *data, size_t size, uint8_t out[32])
-{
-    sw2_icon_sha256(data, size, out);
 }
 
 static void le(uint8_t *p, uint64_t v, int n)
