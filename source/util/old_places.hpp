@@ -13,6 +13,9 @@ namespace old_places
 
 constexpr const char* DATA_SDMC = "sdmc:/config/playguard/";
 constexpr const char* NRO_SDMC  = "sdmc:/switch/boreale/playguard.nro";   // where it is now
+// The first recovery module (sysmodule/rescue/version.json) that looks in the
+// new folder.
+inline constexpr const char* RESCUE_SINCE = "2.0.1";
 
 // An .nro of PlayGuard's before (the usual place, or the root of /switch).
 inline bool earlier_nro(const std::string& sdmc)

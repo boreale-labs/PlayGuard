@@ -22,6 +22,8 @@
 #include "util/klog.hpp"
 #include "util/launcher.hpp"
 #include "util/modules.hpp"
+#include "util/old_places.hpp"
+#include "util/update.hpp"
 #include "util/paths.hpp"
 
 using namespace aurore::literals;
@@ -245,6 +247,10 @@ size_t finish()
     const std::string      root    = paths::sd_root();
     const modules::State   state   = modules::state(root, m);
     if (!state.installed) return changed;
+    // A module of this number or a later one looks in the new folder already.
+    if (state.source == "playguard-rescue" && !state.version.empty() &&
+        update::compare_versions(state.version, old_places::RESCUE_SINCE) >= 0)
+        return changed;
     const modules::Bundle bundle = modules::bundled(bundled_modules::dir(), m);
     if (!bundle.present || bundle.sha256 == state.sha256) return changed;
     if (const auto done = modules::install(root, m, bundle, false); !done) {

@@ -961,9 +961,9 @@ if MODULES:
     # What goes with what: the latest agent speaks another protocol, for a later PlayGuard.
     compat = os.path.join(OUT, "compat.json")
     json.dump({"schema": 1, "agents": [
-        {"version": "2.0.0", "protocols": {"relay": 2, "ipc": 3}, "apps": {"playguard": "1.9.0"}},
-        {"version": "1.2.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}},
-        {"version": "1.1.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}}]}, open(compat, "w"))
+        {"version": "2.0.0", "protocols": {"relay": 2, "ipc": 4}, "apps": {"playguard": "1.9.0"}},
+        {"version": "1.2.0", "protocols": {"relay": 1, "ipc": 4}, "apps": {"playguard": "0.9.0"}},
+        {"version": "1.1.0", "protocols": {"relay": 1, "ipc": 4}, "apps": {"playguard": "0.9.0"}}]}, open(compat, "w"))
     env.setdefault("PLAYGUARD_SIM_AGENT_RELEASE", os.path.abspath(compat))
     shutil.rmtree(RESCUE_DIR, ignore_errors=True)
     history = os.path.join(nand_dir, "history.json")
