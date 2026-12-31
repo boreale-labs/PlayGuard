@@ -1843,8 +1843,13 @@
             "waiting_for_confirmation": "waiting for a confirmation",
             "busy": "PlayGuard could not do it now",
             "no_group": "This console is not linked to another",
-            "no_common_limit": "The group shares no time today"
-        }
+            "no_common_limit": "The group shares no time today",
+            "no_request": "no request is waiting with this id",
+            "requests_off": "time requests are off on the console"
+        },
+        "time_requests": "Time requests",
+        "time_requests_body": "Your child can then ask for more time from their screen. Your answer from Home Assistant is applied at once, without a confirmation on the console.\n\nOn a public server without encryption, a confirmation is still asked here.",
+        "time_requests_confirm": "Turn on"
     },
     "modules": {
         "done": {
@@ -2158,7 +2163,21 @@
             "tomorrow": "See you tomorrow!",
             "bed_now": "Time for bed",
             "good_night": "Good night!",
-            "again": "Games again at {}"
+            "again": "Games again at {}",
+            "ask": "Ask for more time",
+            "asked": "{} asked for: waiting for an answer",
+            "granted": "{} granted: enjoy!",
+            "declined": "Not this time",
+            "expired": "No answer to your request",
+            "ask_off": "A parent has to turn on “Time requests” first: Connections › Home Assistant › Orders received.",
+            "ask_newer": "A newer version of PlayGuard keeps the requests: update PlayGuard.",
+            "ask_offline": "Home Assistant can’t be reached right now.",
+            "ask_refused": "Requests are not possible: orders from Home Assistant are turned off.",
+            "ask_read_only": "PlayGuard is read-only: no request can be made.",
+            "ask_pending": "Your request is already waiting for an answer.",
+            "ask_cooldown": "Wait a few minutes before asking again.",
+            "ask_clock": "The console’s clock is not set.",
+            "ask_update": "The Boréale agent needs an update first (Connections)."
         },
         "dialog": {
             "unlock_short": "Parental controls are unlocked with the stored PIN for the change, then locked again."
@@ -2479,6 +2498,11 @@
         },
         "linked_people": {
             "what": "PlayGuard proposes the accounts that carry the same name on several consoles, accents and capitals aside. Nothing is matched until you confirm it. The others are matched by hand, one line at a time."
+        },
+        "time_requests": {
+            "what": "Lets your child ask for more time from the child screen, and lets you answer from Home Assistant when you are not by the console.",
+            "practice": "Off by default: turn it on before you need it. Until then the child’s button only explains that it is off.",
+            "limits": "One request at a time. It lapses after 30 minutes or at midnight. On a public server without encryption, your answer is confirmed on the console. Refused while orders are refused."
         }
     },
     "sections": {

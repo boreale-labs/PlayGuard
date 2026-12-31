@@ -261,7 +261,7 @@
  "activity_alt": "Het scherm Week: de speeltijd van de laatste zeven dagen als balken boven het water en de spellen van de gekozen dag",
  "ha_title": "Ja zeggen zonder op te staan",
  "ha_text": "Met Home Assistant zie je op je telefoon hoeveel tijd er over is, geef je een kwartier extra of stop je het spelen. De verbinding staat uit tot je haar aanzet en blijft op je eigen netwerk.",
- "ha_needs": "Optioneel, in vroege preview. Vereist Home Assistant, een MQTT-broker en de optionele module van PlayGuard. Zet '{{app:sync/policy}}' op '{{app:sync/policies/auto}}' als opdrachten moeten gelden zonder iemand bij de console.",
+ "ha_needs": "Optioneel, in vroege preview. Vereist Home Assistant, een MQTT-broker en de optionele module van PlayGuard. Zet '{{app:sync/policy}}' op '{{app:sync/policies/auto}}' als opdrachten moeten gelden zonder iemand bij de console. In de volgende versie: je kind kan op de console om meer tijd vragen en jij antwoordt vanaf je telefoon. Zet daarvoor eerst “{{app:sync/time_requests}}” aan in PlayGuard.",
  "ha_link": "Bekijk de Home Assistant-integratie",
  "ha_alt": "Een Home Assistant-dashboard voor de console: de resterende en de gespeelde tijd, de bedtijd, het huidige spel en knoppen voor extra tijd",
  "works_title": "Wat bij PlayGuard past",

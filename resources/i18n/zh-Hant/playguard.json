@@ -1843,8 +1843,13 @@
             "waiting_for_confirmation": "等待確認",
             "busy": "PlayGuard 目前無法執行",
             "no_group": "本機未與其他主機連結",
-            "no_common_limit": "群組今天沒有共用時間"
-        }
+            "no_common_limit": "群組今天沒有共用時間",
+            "no_request": "沒有使用此識別碼的待處理請求",
+            "requests_off": "主機上的時間請求已關閉"
+        },
+        "time_requests": "時間請求",
+        "time_requests_body": "孩子可以在自己的畫面上請求更多時間。您在 Home Assistant 中的回覆會立即生效，無需在主機上確認。\n\n如果使用未加密的公用伺服器，仍需在主機上確認。",
+        "time_requests_confirm": "開啟"
     },
     "modules": {
         "done": {
@@ -2158,7 +2163,21 @@
             "tomorrow": "明天見！",
             "bed_now": "該睡覺了",
             "good_night": "晚安！",
-            "again": "{} 可以再玩"
+            "again": "{} 可以再玩",
+            "ask": "請求更多時間",
+            "asked": "已請求 {}：等待回覆",
+            "granted": "已核准 {}：玩得開心！",
+            "declined": "這次不行",
+            "expired": "你的請求沒有收到回覆",
+            "ask_off": "請家長先開啟「時間請求」：連線 › Home Assistant › 收到的指令。",
+            "ask_newer": "請求由更新版本的 PlayGuard 管理：請更新 PlayGuard。",
+            "ask_offline": "暫時無法連線到 Home Assistant。",
+            "ask_refused": "無法請求：Home Assistant 的指令已關閉。",
+            "ask_read_only": "PlayGuard 處於唯讀模式，無法請求。",
+            "ask_pending": "你的請求正在等待回覆。",
+            "ask_cooldown": "過幾分鐘再請求吧。",
+            "ask_clock": "主機時鐘尚未設定。",
+            "ask_update": "請先更新 Boréale 代理（連線）。"
         },
         "dialog": {
             "unlock_short": "修改期間使用已儲存的PIN碼暫時解除家長監護，隨後立即恢復。"
@@ -2479,6 +2498,11 @@
         },
         "linked_people": {
             "what": "PlayGuard 會提出在多台主機上同名的使用者（忽略大小寫和重音符號）。未經你確認不會做任何對應。其餘使用者請逐行手動對應。"
+        },
+        "time_requests": {
+            "what": "讓孩子在兒童畫面上請求更多時間，您不在主機旁時也能透過 Home Assistant 回覆。",
+            "practice": "預設關閉：請在需要之前開啟。開啟前，孩子按下按鈕只會看到此功能已關閉的說明。",
+            "limits": "一次只能有一個請求。30 分鐘後或到午夜時失效。使用未加密的公用伺服器時，回覆需在主機上確認。指令被拒絕時無法使用。"
         }
     },
     "sections": {

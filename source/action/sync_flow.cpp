@@ -413,6 +413,7 @@ void build_state()
     const std::string system = sync_docs::system_doc(si, posix, s_link, s_id_source, &device);
     std::lock_guard<std::mutex> lk(s_shared->m);
     s_shared->state = doc;
+    s_shared->today = date;
     s_shared->system = system;
     s_shared->device = device;
     s_shared->state_at = Clock::now();
@@ -538,6 +539,10 @@ bool locked_out(SyncPolicy policy)
 // received from a public broker without TLS.
 SyncPolicy policy_for(const sync_orders::Order& o)
 {
+    // The parent's answer to a time request was approved beforehand ("Time
+    // requests"): carried out without asking, unless the broker is public and
+    // without TLS.
+    if (!o.confirm && s_conf.policy != SyncPolicy_Off && sync_engine_order_approved(o.entity.c_str())) return SyncPolicy_Auto;
     SyncConf conf = s_conf;
     conf.guarded = o.confirm;
     return sync_conf_policy(&conf);
@@ -635,7 +640,7 @@ void agent_tick()
             o.retained = a.retained;
             o.from_agent = true;
             o.confirm = a.confirm;
-            aurore::Logger::info("sync: order {} from the agent: {}={}", o.id, o.entity, o.payload);
+            aurore::Logger::info("sync: order {} from the agent: {}={}", o.id, o.entity, sync_orders::logged_payload(o.entity, o.payload));
             aurore::Logger::debug("sync: order {} retained {}, kind {}", o.id, o.retained ? "yes" : "no", (int)o.intent.kind);
             s_queue.push_back(o);
         }
@@ -678,6 +683,8 @@ void launch()
     refresh_link();   // an agent that held the link is gone: its id no longer counts
     auto sh = std::make_shared<Shared>();
     sh->pump = pump;
+    sh->ask_path = sync_files::system_dir() + "/time_request.txt";
+    sh->today = ui::today_date();
     sh->conf = s_link;
     sh->read_only = app::read_only();
     // What the first discovery needs, before the worker connects.
@@ -968,6 +975,68 @@ std::string device_id()
     return id;
 }
 
+TimeRequest time_request()
+{
+    TimeRequest r;
+    r.enabled = s_conf.time_requests;
+    r.block = r.enabled ? SyncAskBlock_LinkOff : SyncAskBlock_Disabled;
+    if (A().active) {
+        AgentTimeRequest v;
+        const Result rc = agent_client::time_request(&v);
+        if (rc == AGENT_RC_UNKNOWN_CMD) {
+            klog::debug("ask", "the agent knows no time request");
+            r.agent_old = true;
+            return r;
+        }
+        if (!sync_agent::ok(rc, "time request")) return r;
+        r.status = (SyncAskStatus)v.status;
+        r.minutes = v.minutes;
+        r.granted = v.granted_min;
+        r.ts = v.ts;
+        r.block = (SyncAskBlock)v.block;
+    } else if (s_shared) {
+        std::lock_guard<std::mutex> lk(s_shared->m);
+        r.status = s_shared->ask.status;
+        r.minutes = s_shared->ask.minutes;
+        r.granted = s_shared->ask.granted_min;
+        r.ts = s_shared->ask.ts;
+        r.block = s_shared->ask_block;
+    }
+    klog::verbose("ask", "time request: {} (block '{}')", sync_ask_status_name(r.status), sync_ask_block_name(r.block));
+    return r;
+}
+
+void ask_time(uint16_t minutes, bool limited_today)
+{
+    klog::info("ask", "the child asks for {} min", minutes);
+    if (A().active) {
+        AgentAskTime ask{};
+        ask.minutes = minutes;
+        ask.limited_today = limited_today;
+        if (!sync_agent::ok(agent_client::ask_time(ask), "ask time")) klog::warn("ask", "the agent did not take the request");
+        return;
+    }
+    if (!s_shared) return klog::warn("ask", "no link: nothing asked");
+    std::lock_guard<std::mutex> lk(s_shared->m);
+    s_shared->today = ui::today_date();
+    s_shared->ask_minutes = minutes;
+    s_shared->ask_limited = limited_today;
+    wake(*s_shared);
+}
+
+void time_given(uint16_t minutes)
+{
+    if (A().active) {
+        const Result rc = agent_client::give_time(minutes);
+        if (rc != AGENT_RC_UNKNOWN_CMD) sync_agent::ok(rc, "give time");
+        return;
+    }
+    if (!s_shared) return;
+    std::lock_guard<std::mutex> lk(s_shared->m);
+    s_shared->given_minutes = minutes;
+    wake(*s_shared);
+}
+
 Status status()
 {
     Status st;
@@ -1032,11 +1101,11 @@ std::string report_section()
     std::string out = "\n=== Remote link ===\n";
     if (!sync_files::exists()) return out + "not set up\n";
     out += std::format("settings    : enabled={} ready={} tls={} mqtt={} user={} anonymous={} policy={} timer_writes={} "
-                       "discovery={} report={} activity={} poll={}s public={}\n",
+                       "discovery={} report={} activity={} poll={}s public={} time_requests={}\n",
                        c.enabled ? 1 : 0, st.ready ? 1 : 0, c.tls ? 1 : 0, sync_mqtt_version_name(c.mqtt_version),
                        c.username[0] ? "set" : "none",
                        c.allow_anonymous ? 1 : 0, sync_policy_name(c.policy), c.remote_timer_writes ? 1 : 0,
-                       c.ha_discovery ? 1 : 0, c.publish_report ? 1 : 0, c.publish_activity ? 1 : 0, c.poll_s, st.guarded ? 1 : 0);
+                       c.ha_discovery ? 1 : 0, c.publish_report ? 1 : 0, c.publish_activity ? 1 : 0, c.poll_s, st.guarded ? 1 : 0, c.time_requests ? 1 : 0);
     if (!ha_update_flow::installed().empty())
         out += std::format("integration : {} (Home Assistant {}){}\n", ha_update_flow::installed(),
                            ha_update_flow::homeassistant().empty() ? "?" : ha_update_flow::homeassistant(),

@@ -1843,8 +1843,13 @@
             "waiting_for_confirmation": "aguardando uma confirmação",
             "busy": "o PlayGuard não conseguiu fazer isso agora",
             "no_group": "Este console não está vinculado a outro",
-            "no_common_limit": "O grupo não compartilha tempo hoje"
-        }
+            "no_common_limit": "O grupo não compartilha tempo hoje",
+            "no_request": "não há pedido esperando com este identificador",
+            "requests_off": "os pedidos de tempo estão desativados no console"
+        },
+        "time_requests": "Pedidos de tempo",
+        "time_requests_body": "Seu filho poderá pedir mais tempo na tela dele. Sua resposta pelo Home Assistant é aplicada na hora, sem confirmação no console.\n\nCom um servidor público sem criptografia, a confirmação ainda é pedida aqui.",
+        "time_requests_confirm": "Ativar"
     },
     "modules": {
         "done": {
@@ -2158,7 +2163,21 @@
             "tomorrow": "Até amanhã!",
             "bed_now": "Hora de dormir",
             "good_night": "Boa noite!",
-            "again": "Jogos de novo às {}"
+            "again": "Jogos de novo às {}",
+            "ask": "Pedir mais tempo",
+            "asked": "{} pedidos: esperando resposta",
+            "granted": "{} liberados: divirta-se!",
+            "declined": "Desta vez não",
+            "expired": "Seu pedido ficou sem resposta",
+            "ask_off": "Um dos pais precisa ativar primeiro “Pedidos de tempo”: Conexões › Home Assistant › Ordens recebidas.",
+            "ask_newer": "Há uma versão mais nova do PlayGuard cuidando dos pedidos: atualize o PlayGuard.",
+            "ask_offline": "Não dá para falar com o Home Assistant agora.",
+            "ask_refused": "Não dá para pedir: as ordens do Home Assistant estão desativadas.",
+            "ask_read_only": "O PlayGuard está somente leitura: não dá para pedir.",
+            "ask_pending": "Seu pedido já está esperando resposta.",
+            "ask_cooldown": "Espere alguns minutos antes de pedir de novo.",
+            "ask_clock": "O relógio do console não está ajustado.",
+            "ask_update": "Primeiro é preciso atualizar o agente Boréale (Conexões)."
         },
         "dialog": {
             "unlock_short": "O controle parental é desbloqueado com o PIN salvo durante a alteração e depois volta a ser bloqueado."
@@ -2479,6 +2498,11 @@
         },
         "linked_people": {
             "what": "O PlayGuard propõe as contas com o mesmo nome em vários consoles, sem considerar acentos nem maiúsculas. Nada é associado sem a sua confirmação. As outras são associadas à mão, uma linha por vez."
+        },
+        "time_requests": {
+            "what": "Permite que seu filho peça mais tempo na tela infantil e que você responda pelo Home Assistant quando não estiver perto do console.",
+            "practice": "Desativado por padrão: ative antes de precisar. Até lá, o botão da criança só explica que está desativado.",
+            "limits": "Um pedido por vez. Expira depois de 30 minutos ou à meia-noite. Com um servidor público sem criptografia, sua resposta é confirmada no console. Recusado se as ordens forem recusadas."
         }
     },
     "sections": {

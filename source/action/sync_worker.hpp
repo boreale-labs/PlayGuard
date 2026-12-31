@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "action/sync_orders.hpp"
+#include "sync/sync_ask.h"
 #include "sync/sync_engine.h"
 
 namespace sync_worker
@@ -46,6 +47,11 @@ struct Shared
     std::atomic<bool> read_only{ false };
     uint64_t posix_base = 0;
     Clock::time_point posix_at{};
+    std::string ask_path;            // sync/time_request.txt, set before the worker starts
+    std::string today;               // "YYYY-MM-DD": a time request does not outlive it
+    uint16_t ask_minutes = 0;        // the child asks (0: nothing)
+    bool ask_limited = false;        // today has a limit
+    uint16_t given_minutes = 0;      // extra time given on the console itself (0: none)
 
     // worker -> UI
     std::deque<sync_orders::Order> orders;
@@ -58,6 +64,8 @@ struct Shared
     bool guarded = false;   // the broker is public and without TLS (sync_engine_guarded)
     size_t pending = 0;
     std::deque<std::string> log;
+    SyncAsk ask{};                          // the time request as the engine has it (for its values alone)
+    SyncAskBlock ask_block = SyncAskBlock_None;   // why none can be made now, today taken as limited
 
     // The UI thread's pump, queued through aurore::sync when the worker has
     // something for it (an order, a saved conf, the integration).

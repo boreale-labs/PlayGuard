@@ -14,6 +14,7 @@
 #include "action/pin_lock.hpp"
 #include "action/pt_flow_internal.hpp"
 #include "action/pt_logic.hpp"
+#include "action/sync_flow.hpp"
 #include "action/week_budget_flow.hpp"
 #include "app.hpp"
 #include "ui/play_ui.hpp"
@@ -192,6 +193,7 @@ static void add_group_extra(int wd, const std::string& date, uint16_t base, uint
             klog::warn("group", "extra time: the raised limit is not recorded for the agent: {}", error);
         klog::info("group", "extra time: {} min given to the group, today's limit here {} -> {}", extra, now.day_min[wd], days[wd]);
         history_flow::record_event("group", "", aurore::getStr("playguard/linked/done/extra", ui::fmt_limit(extra)));
+        sync_flow::time_given(extra);   // answers a child's waiting request
         finish_write(0, did_unlock, aurore::getStr("playguard/linked/done/extra", ui::fmt_limit(extra)),
                      "playguard/play_timer/write_err"_i18n, refresh);
     });
@@ -253,6 +255,7 @@ static void add_extra(int wd, const std::string& date, uint16_t base, uint16_t e
         }
         Result rc = write_days(days, "extra");
         if (R_FAILED(rc)) set_extra_record(prev);
+        else sync_flow::time_given(extra);   // answers a child's waiting request
         finish_write(rc, did_unlock, aurore::getStr("playguard/dashboard/extra_done", ui::fmt_limit(value)),
                      "playguard/play_timer/write_err"_i18n, refresh);
     });

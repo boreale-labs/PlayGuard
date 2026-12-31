@@ -100,6 +100,10 @@ void time_up_screen::settle(std::function<void()>) {}
 void time_up_screen::forget() {}
 void session_pause::pin_entered() {}
 void session_pause::setting_changed() {}
+namespace sync_flow
+{
+void time_given(uint16_t) {}
+}
 void history_flow::offer_undo(std::function<void()>) {}
 std::vector<int> history_flow::days_values(const uint16_t days[7]) { return { days, days + 7 }; }
 void history_flow::record_values(const char*, std::vector<int>, std::vector<int>, const std::string&, const std::string&, const std::string&) {}

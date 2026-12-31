@@ -11,6 +11,7 @@
 #include "bl_tls.h"
 #include "sync/sync_notices.h"
 #include "ui/play_ui.hpp"
+#include "util/klog.hpp"
 #include "util/paths.hpp"
 
 namespace sync_worker
@@ -162,6 +163,13 @@ void host_log(void* ctx, const char* line)
     while (sh->log.size() > LOG_LINES) sh->log.pop_front();
 }
 
+void host_today(void* ctx, char out[11])
+{
+    auto* sh = (Shared*)ctx;
+    std::lock_guard<std::mutex> lk(sh->m);
+    std::snprintf(out, 11, "%s", sh->today.c_str());
+}
+
 struct Link
 {
     SyncEngine engine;
@@ -196,6 +204,7 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
     host.system = host_system;
     host.device = host_device;
     host.notices = host_notices;
+    host.today = host_today;
     s_sd_root = paths::sd_root();
 
     // About 40 KiB: on the heap, not on this thread's stack.
@@ -203,9 +212,19 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
     sh->engine = &link->engine;
     sync_engine_init(&link->engine, &conf, io_for(*link, conf), &host, bl_now_ms, "app", version.c_str());
 
+    // The child's time request: read once, written back when it moves.
+    SyncAsk ask;
+    std::string ask_text;
+    if (!paths::read_file(sh->ask_path, ask_text)) ask_text.clear();
+    sync_ask_parse(&ask, ask_text.data(), ask_text.size());
+    uint32_t ask_saved = ask.changes;
+    sync_engine_set_ask(&link->engine, &ask);
+
     for (;;) {
         bool reconf = false, now = false, state = false, activity = false, discovery = false;
         SyncConf next{};
+        uint16_t ask_min = 0, given_min = 0;
+        bool ask_limited = false;
         std::deque<std::pair<uint32_t, SyncOutcome>> done;
         std::map<std::string, std::pair<std::string, bool>> pubs;
         {
@@ -219,6 +238,10 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
             discovery = sh->discovery_changed;
             sh->reconf = sh->sync_now = sh->state_changed = sh->activity_changed = sh->discovery_changed = false;
             done.swap(sh->done);
+            ask_min = sh->ask_minutes;
+            given_min = sh->given_minutes;
+            ask_limited = sh->ask_limited;
+            sh->ask_minutes = sh->given_minutes = 0;
             if (sync_engine_online(&link->engine)) pubs.swap(sh->pubs);
         }
         SyncEngine* e = &link->engine;
@@ -232,6 +255,7 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
                 conf = next;
                 sync_engine_init(e, &conf, io_for(*link, conf), &host, bl_now_ms, "app", version.c_str());
                 e->next_id = next_id;
+                sync_engine_set_ask(e, &ask);
             } else {
                 conf = next;
                 sync_engine_reconfigure(e, &conf);
@@ -244,13 +268,31 @@ void run(std::shared_ptr<Shared> sh, SyncConf conf, std::string version)
         if (state) sync_engine_state_changed(e);
         if (activity) sync_engine_activity_changed(e);
         if (discovery) sync_engine_discovery_changed(e);
+        if (given_min) sync_engine_time_given(e, given_min);
+        if (ask_min) {
+            const SyncAskBlock why = sync_engine_ask(e, ask_min, ask_limited);
+            if (why != SyncAskBlock_None) klog::info("ask", "no time request made: {}", sync_ask_block_name(why));
+        }
 
         const int sleep = sync_engine_step(e, 250);
+        const SyncAskBlock block = sync_engine_ask_blocker(e, true);
+        if (ask.changes != ask_saved) {
+            ask_saved = ask.changes;
+            char out[SYNC_ASK_TEXT_MAX];
+            const size_t n = sync_ask_write(&ask, out, sizeof(out));
+            std::string error;
+            if (n && !paths::atomic_write(sh->ask_path, std::string(out, n), &error))
+                klog::error("ask", "the time request is not saved: {}", error);
+            else if (n)
+                klog::verbose("ask", "time request saved ({})", sync_ask_status_name(ask.status));
+        }
 
         std::unique_lock<std::mutex> lk(sh->m);
         sh->status = *sync_engine_status(e);
         sh->guarded = sync_engine_guarded(e);
         sh->pending = sync_engine_pending(e);
+        sh->ask = ask;
+        sh->ask_block = block;
         if (sleep > 0 && !sh->stop && !sh->wake)
             sh->cv.wait_for(lk, std::chrono::milliseconds(sleep > 1000 ? 1000 : sleep),
                             [&]() { return sh->stop || sh->wake; });

@@ -268,6 +268,10 @@ is needed, and the agent already on the card offers no start; newer than the
 copy PlayGuard carries, it offers no update either. Run by hand with
 PLAYGUARD_SIM_KAIHEN=restart, the same screens ask for a restart.
 
+The "timerequest" scenario is the child's request for more time against the
+simulated agent; "timerequest-link" the same with PlayGuard's own link and a
+real local mosquitto (no agent).
+
 The "cleartext" scenario is a link held by the agent to a broker on the Internet
 without TLS, orders set to be carried out at once: the lines say it is not
 encrypted, linked consoles why they stopped, and an order is asked all the same.
@@ -286,7 +290,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|switch2probe|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|switch2probe|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|timerequest|timerequest-link|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -320,6 +324,8 @@ RESCUE = SCENARIO == "rescue"
 FORGED = SCENARIO == "forged"
 LOCK = SCENARIO == "lock"
 STARTCHILD = SCENARIO in ("startchild", "startchildunlocked")
+TIMEREQUEST = SCENARIO in ("timerequest", "timerequest-link")   # the child asks for more time, the parent answers
+TIMELINK = SCENARIO == "timerequest-link"   # without the agent: PlayGuard's own link and a real broker
 STARTCHILD_UNLOCKED = SCENARIO == "startchildunlocked"   # parental controls unlocked temporarily at start
 DEVBUILD = SCENARIO == "devbuild"
 UPDATE = SCENARIO == "update"
@@ -426,7 +432,7 @@ def with_look(config, look="boreale"):
 games_cache = os.path.join(nand_dir, "cache", "games.bin")
 if os.path.exists(games_cache):
     os.remove(games_cache)   # Installed games: the first check is this run's
-if (GATE or ERRORS or DEVBUILD or UPDATE or SYNC or AGENT or LINKED or AGENT_UPDATE or MODULES) and os.path.exists(config_file):
+if (GATE or ERRORS or DEVBUILD or UPDATE or SYNC or AGENT or LINKED or AGENT_UPDATE or MODULES or TIMEREQUEST) and os.path.exists(config_file):
     os.remove(config_file)   # no remembered choice, developer mode off
 if GATE:
     # The way to update not chosen yet (a new install updates in PlayGuard): Update asks how.
@@ -818,6 +824,40 @@ if PACKKEEP:
     open(PRESERVE, "w", newline="").write(PRESERVE_THEIRS)
 if AGENT or AGENT_UPDATE:
     shutil.rmtree(AGENT_DIR, ignore_errors=True)
+if TIMEREQUEST:
+    # Orders "ask": the parent's answer must apply all the same, without a
+    # question. The child screen is the first screen. With the simulated agent,
+    # which keeps the request (the requests off at first), or ("timerequest-link")
+    # PlayGuard's own link to a local Mosquitto (the requests on).
+    os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
+    if TIMELINK:
+        import atexit
+        import socket
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            mqtt_port = s.getsockname()[1]
+        broker_bin = os.path.join(OUT, "bin", "mosquitto")   # a copy, as for "sync"
+        os.makedirs(os.path.dirname(broker_bin), exist_ok=True)
+        shutil.copy2(shutil.which("mosquitto") or "/usr/sbin/mosquitto", broker_bin)
+        mqtt_broker = subprocess.Popen([broker_bin, "-p", str(mqtt_port)], stdout=open(os.path.join(OUT, "mosquitto.log"), "w"),
+                                       stderr=subprocess.STDOUT)
+        atexit.register(mqtt_broker.terminate)
+        time.sleep(1)
+    else:
+        put_agent()
+        env.setdefault("PLAYGUARD_SIM_AGENT", "running")
+        env.setdefault("PLAYGUARD_SIM_MODULES", "agent:running")
+        order_file = os.path.join(run_dir, "agent_order.txt")
+        if os.path.exists(order_file):
+            os.remove(order_file)
+        env["PLAYGUARD_SIM_AGENT_ORDER_FILE"] = order_file
+    request_file = os.path.join(nand_dir, "sync", "time_request.txt")
+    if os.path.exists(request_file):
+        os.remove(request_file)
+    write_link_conf(f"enabled=1\nhost=127.0.0.1\nport={mqtt_port if TIMELINK else 1}\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n")
+    open(sync_conf, "w").write("policy=ask\nremote_timer_writes=1\npoll_s=10\n" + ("time_requests=1\n" if TIMELINK else ""))
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump(with_look({"schema": 1, "start_child": True, "intro": False}), open(config_file, "w"))
 if AGENT:
     # The simulated agent holds the link (it says it is online, no broker),
     # and hands PlayGuard one order once it said Hello.
@@ -2041,11 +2081,11 @@ def intro_ms():
 
 
 intro = intro_ms()
-if (LOCK or STARTCHILD) and intro is not None:
+if (LOCK or STARTCHILD or TIMEREQUEST) and intro is not None:
     fail("the intro was shown with \"intro\": false in config.json")
-if not (LOCK or STARTCHILD) and intro is None:
+if not (LOCK or STARTCHILD or TIMEREQUEST) and intro is None:
     fail("no intro at start-up")
-if not LOADING and not LOCK and not STARTCHILD:
+if not LOADING and not LOCK and not STARTCHILD and not TIMEREQUEST:
     ready = [l for l in log_lines() if "start-up: first screen ready after" in l]
     m = re.search(r"after (\d+) ms", ready[0]) if ready else None
     if not m or int(m.group(1)) < intro:
@@ -6539,6 +6579,123 @@ if STARTCHILD:
     shot("02_parent_in")       # Today
     if not logged("pctl_ask_pin returned"):
         fail("the child screen did not ask for the PIN to open PlayGuard")
+    finish()
+if TIMELINK:
+    topic = f"boreale/{SYNC_ID}/playguard"
+
+    def retained():
+        r = subprocess.run(["mosquitto_sub", "-h", "127.0.0.1", "-p", str(mqtt_port), "-t", topic + "/time_request",
+                            "-C", "1", "-W", "3"], capture_output=True, text=True)
+        return json.loads(r.stdout) if r.stdout.strip() else None
+
+    def wait_status(status):
+        end = time.time() + 30
+        while time.time() < end:
+            doc = retained()
+            if doc and doc["status"] == status:
+                return doc
+            time.sleep(0.5)
+        fail(f"no {status} request on the broker: {retained()}")
+
+    def ask_first_amount():
+        button_x()
+        key("Up")              # out of the pointer mode Ⓧ (a mouse button) starts
+        time.sleep(1)
+        key("Return")
+
+    def answer(payload):
+        subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-p", str(mqtt_port), "-t", topic + "/time_request_answer/set",
+                        "-m", payload], check=True)
+
+    wait_log("the link up", "sync: remote link started", 30)
+    time.sleep(3)
+    ask_first_amount()
+    doc = wait_status("pending")
+    time.sleep(3)
+    shot("01_asked")
+    answer(f"{doc['id']}:15")
+    doc = wait_status("granted")
+    if doc["granted_min"] != 15:
+        fail(f"not the time given: {doc}")
+    time.sleep(6)
+    shot("02_granted")
+    ask_first_amount()
+    doc = wait_status("pending")
+    answer(f"{doc['id']}:0")
+    wait_status("declined")
+    time.sleep(6)
+    shot("03_declined")
+    if "status=declined" not in open(request_file).read():
+        fail("the request is not kept on the SD card")
+    finish()
+if TIMEREQUEST:
+    def ask():
+        button_x()
+        key("Up")              # out of the pointer mode Ⓧ (a mouse button) starts
+        time.sleep(1)
+
+    def answer(payload):
+        open(order_file, "w").write("time_request_answer=" + payload)
+
+    time.sleep(2)
+    shot("01_child")
+    ask()                      # off: it says what a parent has to do
+    shot("02_ask_off")
+    if not logged("no time request: requests_off"):
+        fail("the button did not say that time requests are off")
+    key("Return")              # OK: the dialog closes
+    time.sleep(2)
+    key("Return")              # A: open PlayGuard, the PIN first
+    wait_log("the parent in", "pctl_ask_pin returned")
+    time.sleep(3)              # Today built under the child screen's way out
+    key("Down", steps("dashboard", "connections"))
+    key("Right")               # Home Assistant, the first line of Connections
+    key("Return")
+    go_to("Orders received")
+    key("Return")
+    go_to("Time requests")
+    key("Return")
+    shot("03_confirm")
+    go_to("Turn on", "Right", 3)
+    key("Return")
+    time.sleep(1.5)
+    shot("04_orders_on")
+    if not logged("time requests turned on"):
+        fail("time requests were not turned on")
+    key("Escape", 2)
+    key("Left")
+    key("Up", steps("dashboard", "connections"))
+    key("Right")               # Extra time, the hero's first action
+    key("Down")                # Stop for today
+    key("Right")               # Show the child
+    key("Return")
+    time.sleep(1.5)
+    ask()
+    shot("05_pick")
+    key("Return")              # the first amount
+    wait_log("the request published", "sim agent: time request of")
+    time.sleep(3)
+    shot("06_asked")
+    answer("*:15")             # accepted by the parent: applied with no question here
+    wait_log("the answer applied", "-> applied", )
+    time.sleep(6)              # the screen's own refresh
+    shot("07_granted")
+    ask()
+    key("Down")
+    key("Return")
+    time.sleep(3)
+    answer("*:0")
+    wait_log("the refusal", "sim agent: time request declined")
+    time.sleep(6)
+    shot("08_declined")
+    ask()
+    shot("09_cooldown")
+    if not logged("no time request: cooldown"):
+        fail("a refused request could be asked again at once")
+    key("Return")
+    if not any(e.get("kind") == "limits" and e.get("source") == "remote_extra"
+               for e in json.load(open(os.path.join(nand_dir, "history.json")))["entries"]):
+        fail("the granted time is not in the history")
     finish()
 if FORGED:
     shot("01_recovery_unconfirmed")   # what the file says, no action offered

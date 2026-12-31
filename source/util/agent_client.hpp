@@ -37,5 +37,10 @@ Result reload();
 Result status(AgentStatus* out);
 Result records(AgentRecords* out);
 Result log(std::string* out);
+// The child's time request, which the agent keeps (sync_ask.h). An agent from
+// before answers AGENT_RC_UNKNOWN_CMD.
+Result ask_time(const AgentAskTime& ask);
+Result give_time(uint16_t minutes);   // extra time given on the console itself
+Result time_request(AgentTimeRequest* out);
 
 }   // namespace agent_client

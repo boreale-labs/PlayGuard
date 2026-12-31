@@ -261,7 +261,7 @@
  "activity_alt": "Der Bildschirm „Woche“: die Spielzeit der letzten sieben Tage als Balken über dem Wasser und die Spiele des gewählten Tages",
  "ha_title": "Ja sagen, ohne aufzustehen",
  "ha_text": "Mit Home Assistant sehen Sie die Restzeit auf dem Handy, geben fünfzehn Minuten dazu oder machen Schluss. Anfangs ausgeschaltet, nur in Ihrem Netzwerk.",
- "ha_needs": "Optional, als frühe Vorschau. Benötigt Home Assistant, einen MQTT-Broker und das optionale Modul von PlayGuard. Damit Befehle sofort gelten, stellen Sie „{{app:sync/policy}}“ auf „{{app:sync/policies/auto}}“.",
+ "ha_needs": "Optional, als frühe Vorschau. Benötigt Home Assistant, einen MQTT-Broker und das optionale Modul von PlayGuard. Damit Befehle sofort gelten, stellen Sie „{{app:sync/policy}}“ auf „{{app:sync/policies/auto}}“. In der nächsten Version: Ihr Kind kann an der Konsole um mehr Zeit bitten, und Sie antworten vom Handy. Dafür muss zuerst „{{app:sync/time_requests}}“ in PlayGuard eingeschaltet werden.",
  "ha_link": "Zur Home-Assistant-Integration",
  "ha_alt": "Ein Home-Assistant-Dashboard für die Konsole: verbleibende und gespielte Zeit, Schlafenszeit, laufendes Spiel und Tasten für Zusatzzeit",
  "works_title": "Was zu PlayGuard passt",
