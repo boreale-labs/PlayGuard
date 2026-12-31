@@ -43,6 +43,7 @@
   {"name": "modules", "group": "console", "type": "text", "panel": false},
   {"name": "agent", "group": "console", "type": "select", "options": ["", "running"], "panel": false},
   {"name": "agent_installed", "group": "console", "type": "bool", "default": "1", "panel": false},
+  {"name": "agent_old", "group": "console", "type": "bool", "panel": false},
   {"name": "agent_order", "group": "console", "type": "text", "panel": false},
   {"name": "agent_order_file", "group": "console", "type": "text", "panel": false},
   {"name": "agent_outbox", "group": "console", "type": "bool", "panel": false},
