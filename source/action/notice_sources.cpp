@@ -105,7 +105,7 @@ bool sd_free_kept(uint64_t* bytes)
 // What leaves the parental controls open: no PIN, PlayGuard itself without
 // its PIN, the phone app linked, the console lock left on. A temporary unlock
 // is no entry: the header's icon shows it (view/parental_mark).
-void note_security(const PctlStatus& s, bool writable)
+void note_security(const PctlStatus& s)
 {
     // Nothing set up yet: no PIN, so nothing is protected.
     toggle(s.pin_length_ok && s.pin_length == 0, "pin_missing", Level::Action, "playguard/notices/pin_missing"_i18n,
@@ -334,7 +334,7 @@ void refresh_status(const PctlStatus& s, const PtState& pt, const SysInfo& si, R
     ui::SameTime same;   // the date and the weekday of every entry below, read once
 
     // By topic; the bell lists them in its own order (notice_rules' table).
-    note_security(s, writable);
+    note_security(s);
     note_timer(pt, accuracy_rc, accurate, writable);
     note_system(si);
     note_agent();
