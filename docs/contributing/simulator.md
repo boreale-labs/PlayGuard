@@ -98,6 +98,7 @@ Part of the [contributor's guide](../../CONTRIBUTING.md).
 | `PLAYGUARD_SIM_AGENT_ORDER=limit_uniform=90` | An order the simulated agent hands PlayGuard once, after `Hello` |
 | `PLAYGUARD_SIM_AGENT_ORDER_FILE=/tmp/order.txt` | Orders written while PlayGuard runs: a file holding one `entity=payload`, taken and removed; an order for the linked consoles is handed over only once PlayGuard said it can confirm it |
 | `PLAYGUARD_SIM_AGENT_OUTBOX=1` | An agent that takes over the outbox of encrypted backups and sends nothing: a backup stays *waiting*, *Send now* is offered, and the sending says PlayGuard can be closed (read by the kit) |
+| `PLAYGUARD_SIM_AGENT_OLD=1` | *Connections › Linked apps* with an agent from before the parent's agreement: it says the agent is too old. The apps shown come from `config/boreale/relay-requests.json` and `relay-grants.json` on the simulated SD card (read by the kit) |
 | `PLAYGUARD_SIM_BUNDLED=<folder>` | The optional modules PlayGuard carries (`<name>/exefs.nsp` and `version.txt`, as `cmake/bundle_sysmodules.cmake` writes them in the romfs) |
 | `PLAYGUARD_SIM_NATIVE_PROFILE=switch` | The profile of Aurore that *Preferences › Appearance* offers as *Native*, in place of the computer's: `switch` for the console's |
 

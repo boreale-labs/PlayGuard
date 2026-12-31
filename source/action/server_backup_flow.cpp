@@ -41,6 +41,7 @@ app_backup_flow::App app_of(std::function<void()> refresh)
     app.homebrew = HOMEBREW;
     for (full_backup_flow::Kind& kind : full_backup_flow::kinds())
         app.parts.push_back({ std::move(kind.id), std::move(kind.name), std::move(kind.icon) });
+    app.parts_of = full_backup::parts_of;   // only what is chosen is downloaded
     app.make     = [](app_backup_flow::Made* made, std::string* why) {
         keep_awake::Guard awake("server backup");
         return full_backup_flow::make(&made->content, &made->print, &made->parts, why);

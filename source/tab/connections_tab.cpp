@@ -8,6 +8,8 @@
 #include <utility>
 
 #include "action/component_flow.hpp"
+#include "action/pin_lock.hpp"
+#include "action/works_with_flow.hpp"
 #include "action/components_setup.hpp"
 #include "action/lantern_server_flow.hpp"
 #include "action/message_links.hpp"
@@ -16,6 +18,7 @@
 #include "action/switch2_agent.hpp"
 #include "action/sync_flow.hpp"
 #include "action/linked_flow.hpp"
+#include "activity/linked_apps_activity.hpp"
 #include "activity/linked_consoles_activity.hpp"
 #include "activity/settings_activity.hpp"
 #include "activity/sync_activity.hpp"
@@ -83,11 +86,29 @@ Lines ConnectionsTab::menu()
         linked_flow::summary(linked_flow::recent(), &todo);
         return todo;
     };
+    // The apps of other authors that use the console's link: the kit's screen,
+    // behind the parent's code, as every change it makes (screen_hooks).
+    Line apps = settings_lines::opens("bh_linked_apps", "shield", kit_text::str("linked/title"), []() { return LinkedAppsActivity::summary(); }, []() {
+        if (!pin_lock::confirm()) {
+            klog::info("tab", "connections: linked apps refused: no PIN");
+            return ui::refuse(pin_lock::refusal_text());
+        }
+        klog::debug("tab", "connections: linked apps opened");
+        aurore::Application::pushActivity(new LinkedAppsActivity());
+    });
+    apps.todo = []() {   // an app waits for the parent's answer
+        const char* color = nullptr;
+        LinkedAppsActivity::summary(&color);
+        return color && std::string(color) == TODO;
+    };
     return { settings_lines::opens("bh_remote", "home", "playguard/sync/title"_i18n, {}, []() { aurore::Application::pushActivity(new SyncActivity()); }),
              linked,
              server_screen::line(),
              components,
              plugin,
+             apps,
+             // What goes with PlayGuard, ours and other authors' (the kit's screen).
+             works_with_flow::line(),
              universe };
 }
 

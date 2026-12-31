@@ -542,7 +542,7 @@ Een regel onderaan het scherm opent *Alle games* (elke gespeelde game, alle acco
 
 *[Probeer het in de simulator ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-Wat deze console met iets anders verbindt, elk op een eigen regel met de status aan het eind: *Home Assistant*, een eigen *Lantern-server*, de *Onderdelen* die PlayGuard installeert en *Het Boréale-universum*.
+Wat deze console met iets anders verbindt, elk op een eigen regel met de status aan het eind: *Home Assistant*, een eigen *Lantern-server*, de *Onderdelen* die PlayGuard installeert en *Het Boréale-universum*. Ook de *Gekoppelde apps* van andere makers en de *Apps en hulpjes* die bij PlayGuard horen staan hier.
 
 ### Home Assistant
 
@@ -571,6 +571,7 @@ Koppel de consoles waarop hetzelfde kind speelt, bijvoorbeeld een Switch en een 
 ### Op je eigen server
 
 - **Op je eigen server** (*Lantern-server*): met een eigen Lantern-server die back-ups van apps bewaart (Lantern is nog een concept), stuurt PlayGuard er diezelfde volledige back-up naartoe, eerst op de console versleuteld: de server kan hem niet lezen. *Een server verbinden*, dan *Zoeken op dit netwerk* of *Zijn adres invoeren* (alleen `https://`), daarna keur je de aanmelding goed op een telefoon of met een uitnodigingscode. *Versleutelde back-ups* verschijnt alleen als de server ze aanbiedt.
+- **Maar een deel terugzetten**: bevat een back-up twee soorten gegevens of meer, dan vraagt herstellen eerst welke terug moeten, met hun grootte. Alleen die worden gedownload; daarna laat PlayGuard zien wat er zou veranderen, zoals bij een bestand.
 - De eerste keer vraagt PlayGuard je akkoord en toont het een **herstelzin** om op papier te schrijven; drie groepen ervan worden opnieuw gevraagd. Zonder die zin, en zonder een console die hem nog heeft, kan niemand deze back-ups openen. Daarna vertrekt er hooguit één per dag, als PlayGuard start en er iets veranderd is, of meteen met *Nu een back-up maken*. Weigert de server er een, dan zegt de bel het. Terugzetten gaat in dezelfde stappen als bij een bestand, ook op een andere console zodra de zin is ingevoerd. Met de agent geïnstalleerd (Switch 1) maakt de agent een back-up af die nog onderweg is wanneer PlayGuard wordt afgesloten, en het scherm zegt wanneer je het mag sluiten. Een die niet weg kon, wacht in *Mijn back-ups*, met *Nu versturen*; bij de volgende start zegt PlayGuard of de agent hem heeft verstuurd, en na drie dagen geeft die het op. Dit vraagt een server met een certificaat waar een openbare instantie voor instaat, niet een server waarvan de sleutel is vastgepind.
 - Een console die zich aanmeldde voordat zijn server back-ups van apps bewaarde, meldt zich één keer opnieuw aan om dat recht te krijgen: PlayGuard zegt het. *De back-ups stoppen* bewaart of wist die op de server; *Deze server loskoppelen* vergeet de server, die de toegang van deze console intrekt en wist wat ze deelde; antwoordt hij niet, dan zegt PlayGuard waar je de toegang verwijdert.
 - **Berichten** van wie die server beheert, als hij ze heeft: *Berichten* verschijnt daar ook, achter de pincode, om ze te lezen, te antwoorden en te schrijven. PlayGuard zoekt nieuwe berichten bij het starten en daarna om de paar minuten, en meldt ze in de bel; een bericht kan ook als korte melding of banner op het hoofdscherm verschijnen, of op het hele scherm bij het starten van PlayGuard als je dat voor die server toestaat. Nooit over een spel, het vergrendelscherm, het kinderscherm of de instellingen van het ouderlijk toezicht. *Berichtinstellingen* bepaalt dit allemaal, en de server hoort alleen welke je hebt gezien als je daarmee instemt. Een console die eerder was aangemeld, meldt zich opnieuw aan om ze te krijgen: de oude toegang wordt dan van de server ingetrokken. Het antwoord op een spelverzoek blijft in die lijst, zonder melding.
@@ -589,6 +590,18 @@ Elk onderdeel heeft zijn pagina:
 - **teruggaan naar de vorige versie**, na een update op de SD-kaart bewaard, de agent starten of stoppen, verwijderen.
 
 De agent wordt ter plekke vervangen: antwoordt de nieuwe niet binnen 10 seconden, dan wordt de vorige teruggezet. De herstelmodule werkt pas bij het opstarten van de console: *Herstart nodig* blijft staan tot die opnieuw is opgestart. Elke wijziging vraagt om de pincode als *PlayGuard beveiligen met de pincode* dat doet. Een agent uit een ontwikkelbuild toont zijn commit (*main 2bef168*), nooit het nummer van een release.
+
+### Gekoppelde apps
+
+*Gekoppelde apps ›* is waar je beslist welke apps van **andere makers** de verbinding van de console met je broker mogen gebruiken, via de Boréale-agent. De oudercode wordt gevraagd voordat het scherm opent en voor elke wijziging. De regel toont hoeveel er zijn toegestaan of, in oranje, hoeveel er wachten.
+
+Een app die voor het eerst vraagt, wacht. Haar pagina toont hoe ze zichzelf noemt, haar versie en hoe ze is gestart; je kiest wat ze mag (**Informatie versturen** naar de broker, **Opdrachten ontvangen** ervan), daarna *Toestaan* of *Weigeren*. *Toegang intrekken* sluit haar verbinding en wist wat ze op de broker achterliet. De agent past een besluit binnen enkele seconden toe. De pagina zegt ook wat de app met de agent deed: haar laatste activiteit (of *Geen activiteit*), de laatste weigering en haar nieuwste regels in het logboek van de agent, met wat ze verstuurde en de opdrachten die ze kreeg. Een app die zich anders voorstelt (na sommige updates) vraagt opnieuw. Het scherm zegt ook wanneer de agent ontbreekt, stilstaat of te oud is.
+
+Deze toestemming bewijst niet wie een app is: apps die uit het homebrewmenu starten zien er allemaal hetzelfde uit, en elke app kan de SD-kaart lezen en wijzigen. Sta alleen toe wat je zelf hebt geïnstalleerd. Pulka wordt, als ze geïnstalleerd is en publiceert, zonder vragen toegelaten. Makers vinden de interface in de [documentatie van Boréale Link](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md) (in het Engels).
+
+### Apps en hulpjes
+
+*Apps en hulpjes ›* toont wat bij PlayGuard hoort: homebrews en webpagina's **van anderen**, elk gemerkt als *niet van Boréale*, en de Home Assistant-integratie. Elk heeft zijn adres als QR-code om te scannen; vanaf dit scherm wordt niets gedownload, geïnstalleerd of toegestaan. Het zegt of een app op de SD-kaart staat of al gekoppeld is; kan het dat niet weten, dan zegt het niets. De lijst komt met PlayGuard mee en wordt hoogstens eens per dag van boreale.dev vernieuwd.
 
 ### Het Boréale-universum
 

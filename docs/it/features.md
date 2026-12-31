@@ -542,7 +542,7 @@ Una riga in fondo alla schermata apre *Tutti i giochi* (ogni gioco giocato, tutt
 
 *[Provalo nel simulatore ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-Ciò che collega questa console a qualcos'altro, una riga ciascuno con il suo stato alla fine: *Home Assistant*, un tuo *Server Lantern*, i *Componenti* che PlayGuard installa e *L'universo Boréale*.
+Ciò che collega questa console a qualcos'altro, una riga ciascuno con il suo stato alla fine: *Home Assistant*, un tuo *Server Lantern*, i *Componenti* che PlayGuard installa e *L'universo Boréale*. Ci sono anche le *App collegate* di altri autori e le *App e accessori* che accompagnano PlayGuard.
 
 ### Home Assistant
 
@@ -571,6 +571,7 @@ Collega le console su cui gioca lo stesso bambino, per esempio una Switch e una 
 ### Sul tuo server
 
 - **Sul tuo server** (*Server Lantern*): con un tuo server Lantern che conserva i backup delle app (Lantern è ancora una bozza), PlayGuard gli invia questo stesso backup completo, cifrato prima sulla console: il server non può leggerlo. *Collega un server*, poi *Cerca su questa rete* o *Inserisci il suo indirizzo* (solo `https://`), poi l'accesso si approva da un telefono o con un codice di invito. *Backup cifrati* appare solo se il server li offre.
+- **Ripristinare solo una parte**: quando un backup contiene due tipi di dati o più, il ripristino chiede prima quali rimettere, con la loro dimensione. Vengono scaricati solo quelli; poi PlayGuard mostra cosa cambierebbe, come per un file.
 - La prima volta PlayGuard chiede il tuo consenso e mostra una **frase di recupero** da scrivere su carta; tre dei suoi gruppi vengono richiesti di nuovo. Senza di essa, e senza una console che la conserva ancora, nessuno può aprire questi backup. Poi ne parte al massimo uno al giorno, all'avvio di PlayGuard se qualcosa è cambiato, o subito con *Esegui il backup ora*. La campana segnala quello che il server rifiuta. Il ripristino segue gli stessi passaggi di un file, anche su un'altra console una volta inserita la frase. Con l'agente installato (Switch 1), un backup ancora in partenza quando PlayGuard viene chiuso lo termina l'agente, e la schermata dice quando puoi chiuderlo. Quello che non è partito resta in attesa in *I miei backup*, con *Invia ora*; all'avvio successivo PlayGuard dice se l'agente l'ha inviato, e dopo tre giorni l'agente rinuncia. Serve un server il cui certificato sia garantito da un'autorità pubblica, non uno la cui chiave è stata fissata.
 - Una console che ha fatto l'accesso prima che il suo server conservasse i backup delle app lo rifà una volta per ottenere questo diritto: PlayGuard lo dice. *Interrompi i backup* conserva o cancella quelli sul server; *Scollega questo server* dimentica il server, che revoca l'accesso di questa console e cancella ciò che condivideva; se non risponde, PlayGuard dice dove rimuovere l'accesso.
 - **Messaggi** di chi gestisce quel server, quando li ha: *Messaggi* appare anche lì, dietro il PIN, per leggerli, rispondere e scrivere. PlayGuard cerca i nuovi all'avvio e poi ogni pochi minuti, e li segnala nella campanella; un messaggio può anche apparire come avviso breve o banner nella schermata principale, o a schermo intero all'avvio di PlayGuard se lo permetti per quel server. Mai sopra un gioco, la schermata di blocco, la schermata del bambino o le impostazioni del filtro famiglia. *Impostazioni dei messaggi* decide tutto questo, e il server sa quali hai visto solo se sei d'accordo. Una console collegata prima accede di nuovo per averli: il suo vecchio accesso viene allora revocato dal server. La risposta a una richiesta di gioco resta in quell'elenco, senza avviso.
@@ -589,6 +590,18 @@ Ogni componente ha la sua pagina:
 - **tornare alla versione precedente**, conservata sulla scheda SD dopo un aggiornamento, avviare o fermare l'agente, rimuovere.
 
 L'agente viene sostituito sul posto: quando il nuovo non risponde entro 10 secondi, torna quello di prima. Il modulo di ripristino agisce solo quando la console si avvia: *Riavvio necessario* resta finché non è stata riavviata. Ogni modifica chiede il PIN quando lo prevede *Proteggi PlayGuard con il PIN*. Un agente che viene da una build di sviluppo mostra il suo commit (*main 2bef168*), mai il numero di una versione pubblicata.
+
+### App collegate
+
+*App collegate ›* è dove decidi quali app di **altri autori** possono usare il collegamento della console con il tuo broker, tramite l'agente Boréale. Il PIN parentale viene chiesto prima di aprire la schermata e prima di ogni modifica. La riga dice quante sono autorizzate o, in arancione, quante aspettano.
+
+Un'app che chiede per la prima volta aspetta. La sua pagina mostra come si chiama, la versione e come è stata avviata; scegli cosa può fare (**Inviare informazioni** al broker, **Ricevere comandi** da esso), poi *Autorizza* o *Rifiuta*. *Togli l'accesso* chiude la sua connessione e cancella ciò che ha lasciato sul broker. L'agente applica la decisione in pochi secondi. La pagina dice anche cosa ha fatto l'app con l'agente: l'ultima attività (o *Nessuna attività*), l'ultimo rifiuto e le ultime righe nel registro dell'agente, con ciò che ha inviato e i comandi ricevuti. Un'app che si presenta diversamente (dopo alcuni aggiornamenti) chiede di nuovo. La schermata dice anche se l'agente manca, è fermo o è troppo vecchio.
+
+Questo consenso non prova chi sia un'app: quelle avviate dal menu homebrew sembrano tutte uguali, e qualsiasi app può leggere e modificare la scheda SD. Autorizza solo ciò che hai installato tu. Pulka, se installata e in pubblicazione, entra senza chiedere. Gli autori trovano l'interfaccia nella [documentazione di Boréale Link](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md) (in inglese).
+
+### App e accessori
+
+*App e accessori ›* elenca ciò che accompagna PlayGuard: homebrew e pagine web **fatti da altri**, ciascuno indicato come *non di Boréale*, e l'integrazione Home Assistant. Ognuno ha il suo indirizzo in un codice QR da scansionare; da questa schermata non si scarica, installa né autorizza nulla. Dice se un'app è sulla scheda SD o già collegata; quando non può saperlo, non dice niente. L'elenco arriva con PlayGuard ed è aggiornato da boreale.dev al massimo una volta al giorno.
 
 ### L'universo Boréale
 

@@ -547,7 +547,7 @@ A line at the end of the screen opens *All games* (every game played, all accoun
 
 *[Try it in the simulator ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-What links this console to something else, a line each with its state at the end: *Home Assistant*, the *Linked consoles* that share one play time, your own *Lantern servers*, the *Components* PlayGuard installs and *The Boréale universe*.
+What links this console to something else, a line each with its state at the end: *Home Assistant*, the *Linked consoles* that share one play time, your own *Lantern servers*, the *Components* PlayGuard installs, the *Linked apps* of other authors, the *Apps and companions* that go with PlayGuard and *The Boréale universe*.
 
 ### Home Assistant
 
@@ -586,6 +586,7 @@ The top of the screen says where the day stands: today's limit, what was played 
 
 - **On your own server** (*Lantern servers ›*): with a Lantern server of your own that keeps the backups of apps (Lantern is still a draft), PlayGuard sends it this same full backup, encrypted on the console first: the server cannot read it. *Find on this network* or *Type its address* (`https://` only); the sign-in is approved from a phone, or with an invitation code. Each server then has a card with its state, and a page of its own: *Encrypted backups* shows there once the server offers them, with its messages, what is shared with it, its name, its addresses, its place in the list and *Remove this server*.
   - **What they hold**: *What my backups hold*, on the *Encrypted backups* screen, lets you choose the parts that go: play history, parental controls, breaks and weekly limit, profiles, PlayGuard's settings, chosen names, chosen pictures, who plays the homebrews. All are ticked at first, and the backup is still one file. A ticked part that cannot be read stops the backup, which says so, so that no backup goes short without your knowing. A server keeps only so many backups per console: after that many new ones, the older, fuller ones are gone. Restoring one that lacks a part leaves what the console has of it.
+  - **Putting back only part**: restoring a backup that holds two kinds of data or more asks first which to put back, with their sizes. Only those are downloaded; then PlayGuard shows what would change, as for a file.
   - **What the server is told**: nothing by default. A server may ask to be told the kinds of data in each backup and PlayGuard's version (never a name, a count or a size): a box says so, unticked when the server offers it, ticked when it proposes it. A server that requires it takes no new backup without it; those it has can still be restored or removed. The backups stay encrypted either way. Where it is required, PlayGuard sends by itself and leaves nothing for the console's agent to finish.
 - **A suspended access:** the server's card and page say so, with the reason and the end date its owner gave, and the conversation with them stays open unless they closed it: you can read and answer, while backups and sharing wait. Pairing the console again does not lift it: this console is recognised. A server that gives no reason shows the suspension alone.
 - **While a backup is sent**: how far it is, its steps, the bytes and the server's limits, and what it holds, part by part with its size. Leaving the screen does not stop it, and no second one starts; PlayGuard has to stay open, as the background agent sends no backup. *See what it holds* on a backup in the list shows the same. A code to approve on a phone stays the same when you leave its screen and come back, while it lasts, and an access the person who runs the server suspended says so.
@@ -609,6 +610,18 @@ Each component has its page:
 - **going back to the previous version**, kept on the SD card after an update, starting or stopping the agent, removing.
 
 The agent is replaced on the spot: when the new one does not answer within 10 seconds, the one before is put back. The recovery module only acts when the console starts: *Restart needed* stays until it has been restarted. Every change asks for the PIN when *Protect PlayGuard with the PIN* does. An agent that comes from a development build shows its commit (*main 2bef168*), never a release's number.
+
+### Linked apps
+
+*Linked apps ›* is where you decide which apps of **other authors** may use the console's link to your broker, through the Boréale agent. The parental PIN is asked before the screen opens and before every change. The line says *None*, how many are allowed, or in amber how many are waiting.
+
+An app that asks for the first time waits. Its page shows what it calls itself, its version and how it was started; you choose what it may do (**Send information** to the broker, **Receive commands** from it), then *Allow* or *Refuse*. *Remove access* closes its connection and erases what it left on the broker. The agent applies a decision within a few seconds. The page also says what the app did with the agent: its last activity (or *No activity*), the last refusal, and its latest lines in the agent's journal with what it sent and the commands it got. An app that introduces itself differently (after some updates) asks again. The screen also shows when the agent is missing, stopped or too old to ask.
+
+This agreement does not prove who an app is: apps started from the homebrew menu all look the same, and any app can read and change the SD card. Allow only what you installed yourself. Pulka, when installed and publishing, is let in without asking. Authors find the interface in [Boréale Link's documentation](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md).
+
+### Apps and companions
+
+*Apps and companions ›* lists what goes with PlayGuard: homebrews and web pages **made by others**, each marked *not by Boréale*, and the Home Assistant integration. Each has its address as a QR code to scan; nothing is downloaded, installed or allowed from this screen. It says when an app is on the SD card or already linked; when it cannot tell, it says nothing. The list comes with PlayGuard and is refreshed from boreale.dev once a day at most.
 
 ### The Boréale universe
 

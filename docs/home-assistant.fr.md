@@ -354,7 +354,14 @@ la page de l'appareil.
 - Les réglages du broker, mot de passe compris, sont dans
   `sd:/config/boreale/link.conf` (partagé avec les autres homebrews de
   Boréale), ceux de PlayGuard dans `sd:/config/playguard/sync.conf`, en
-  clair. Aucun de ces fichiers n'est jamais dans un rapport de diagnostic ni
+  clair, sauf le mot de passe du broker : il est **chiffré pour la console**
+  dès que toutes les applications Boréale et l'agent qui s'y trouvent savent
+  l'ouvrir, pour qu'une copie de la carte SD ne contienne aucun mot de passe.
+  Un mot de passe écrit à la main dans le fichier est chiffré au lancement
+  suivant de PlayGuard. Il reste en clair tant que l'un d'eux est trop ancien,
+  et sur une Switch 2. Ce chiffrement ne le protège pas d'un programme écrit
+  pour l'ouvrir sur cette console, et l'application d'un autre auteur ne peut
+  plus le lire. Aucun de ces fichiers n'est jamais dans un rapport de diagnostic ni
   dans un envoi en ligne ; la section *Remote link* du
   rapport ne contient que les interrupteurs et les compteurs.
 - **TLS** : saisir le port 8883 active *Connexion sécurisée (TLS)*. La console vérifie le

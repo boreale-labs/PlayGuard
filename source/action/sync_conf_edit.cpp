@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/sync_conf_edit.hpp"
+#include "action/link_seal_flow.hpp"
 
 #include <optional>
 #include <string>
@@ -48,6 +49,7 @@ bool commit(const SyncConf& current, const SyncConf& next, const ui::Weak& scree
                 return;
             }
             reread();
+            link_seal_flow::settle();   // a password just typed, sealed
             sync_files::export_nro_state();
             sync_flow::reload();
         });

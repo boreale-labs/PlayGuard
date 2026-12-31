@@ -542,7 +542,7 @@ Uma linha no fim da tela abre *Todos os jogos* (todos os jogos jogados, todas as
 
 *[Experimente no simulador ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-O que liga este console a outra coisa, uma linha para cada com o estado no fim: *Home Assistant*, um *Servidor Lantern* seu, os *Componentes* que o PlayGuard instala e *O universo Boréale*.
+O que liga este console a outra coisa, uma linha para cada com o estado no fim: *Home Assistant*, um *Servidor Lantern* seu, os *Componentes* que o PlayGuard instala e *O universo Boréale*. Há também os *Apps vinculados* de outros autores e os *Apps e companheiros* que acompanham o PlayGuard.
 
 ### Home Assistant
 
@@ -571,6 +571,7 @@ Vincule os consoles em que a mesma criança joga, por exemplo um Switch e um Swi
 ### No seu próprio servidor
 
 - **No seu próprio servidor** (*Servidor Lantern*): com um servidor Lantern seu que guarde os backups dos aplicativos (o Lantern ainda é um rascunho), o PlayGuard envia a ele este mesmo backup completo, criptografado antes no console: o servidor não consegue ler. *Conectar um servidor*, depois *Procurar nesta rede* ou *Digitar o endereço* (apenas `https://`); depois a entrada é aprovada em um celular ou com um código de convite. *Backups criptografados* só aparece se o servidor os oferecer.
+- **Recuperar só uma parte**: ao restaurar um backup com dois tipos de dados ou mais, primeiro pergunta quais recuperar, com o tamanho de cada um. Só esses são baixados; depois o PlayGuard mostra o que mudaria, como em um arquivo.
 - Na primeira vez, o PlayGuard pede sua concordância e mostra uma **frase de recuperação** para escrever em papel; três dos grupos dela são pedidos de novo. Sem ela, e sem um console que ainda a guarde, ninguém consegue abrir estes backups. Depois sai no máximo um por dia, ao iniciar o PlayGuard se algo mudou, ou na hora com *Fazer backup agora*. O sino avisa quando o servidor recusa um. Restaurar segue os mesmos passos de um arquivo, também em outro console depois de digitar a frase. Com o agente instalado (Switch 1), o agente termina um backup que ainda está saindo quando o PlayGuard é fechado, e a tela diz quando você pode fechá-lo. O que não conseguiu sair espera em *Meus backups*, com *Enviar agora*; na próxima abertura, o PlayGuard diz se o agente o enviou, e ele desiste depois de três dias. É preciso um servidor cujo certificado seja garantido por uma autoridade pública, não um cuja chave tenha sido fixada.
 - Um console que entrou antes de o servidor guardar backups de aplicativos entra mais uma vez para obter esse direito: o PlayGuard avisa. *Parar os backups* mantém ou apaga os do servidor; *Desconectar este servidor* esquece o servidor, que retira o acesso deste console e apaga o que ele compartilhava; se não responder, o PlayGuard diz onde remover o acesso.
 - **Mensagens** de quem administra esse servidor, quando ele as tem: *Mensagens* também aparece ali, atrás do PIN, para lê-las, responder e escrever. O PlayGuard procura as novas ao iniciar e depois a cada poucos minutos, e as indica no sino; uma mensagem também pode aparecer como aviso breve ou faixa na tela principal, ou em tela cheia ao iniciar o PlayGuard, se você permitir para esse servidor. Nunca por cima de um jogo, da tela de bloqueio, da tela da criança ou das configurações do controle dos pais. *Configurações das mensagens* decide tudo isso, e o servidor só fica sabendo quais você viu se você concordar. Um console conectado antes entra de novo para tê-las: o acesso antigo é então retirado do servidor. A resposta a um pedido de jogo fica nessa lista, sem alerta.
@@ -589,6 +590,18 @@ Cada componente tem sua página:
 - **voltar à versão anterior**, guardada no cartão SD depois de uma atualização, iniciar ou parar o agente, remover.
 
 O agente é substituído na hora: quando o novo não responde em 10 segundos, o anterior é colocado de volta. O módulo de recuperação só age quando o console inicia: *Reinício necessário* fica até ele ser reiniciado. Cada mudança pede o PIN quando *Proteger o PlayGuard com o PIN* o faz. Um agente que vem de uma compilação de desenvolvimento mostra o commit dela (*main 2bef168*), nunca o número de uma versão.
+
+### Apps vinculados
+
+*Apps vinculados ›* é onde você decide quais apps de **outros autores** podem usar a conexão do console com o seu broker, por meio do agente Boréale. O PIN parental é pedido antes de abrir a tela e antes de cada alteração. A linha diz quantos estão permitidos ou, em âmbar, quantos esperam.
+
+Um app que pede pela primeira vez fica esperando. A página dele mostra como se chama, a versão e como foi iniciado; você escolhe o que ele pode fazer (**Enviar informações** ao broker, **Receber comandos** dele) e depois *Permitir* ou *Recusar*. *Remover o acesso* fecha a conexão e apaga o que ele deixou no broker. O agente aplica a decisão em poucos segundos. A página também diz o que o app fez com o agente: a última atividade (ou *Nenhuma atividade*), a última recusa e as linhas mais recentes no registro do agente, com o que enviou e os comandos recebidos. Um app que se apresenta de outro jeito (depois de algumas atualizações) pergunta de novo. A tela também avisa quando o agente falta, está parado ou é antigo demais.
+
+Essa permissão não prova quem é um app: os iniciados pelo menu homebrew parecem todos iguais, e qualquer app pode ler e alterar o cartão SD. Permita só o que você mesmo instalou. O Pulka, quando instalado e publicando, entra sem perguntar. Os autores encontram a interface na [documentação do Boréale Link](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md) (em inglês).
+
+### Apps e companheiros
+
+*Apps e companheiros ›* reúne o que acompanha o PlayGuard: homebrews e páginas web **feitos por outros**, cada um marcado como *não é da Boréale*, e a integração do Home Assistant. Cada um tem o endereço em um QR code para escanear; nesta tela nada é baixado, instalado ou permitido. Ela diz se um app está no cartão SD ou já vinculado; quando não tem como saber, não diz nada. A lista vem com o PlayGuard e é atualizada a partir de boreale.dev no máximo uma vez por dia.
 
 ### O universo Boréale
 

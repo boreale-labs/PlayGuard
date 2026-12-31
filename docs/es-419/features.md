@@ -542,7 +542,7 @@ Una línea al final de la pantalla abre *Todos los juegos* (todos los juegos jug
 
 *[Probarlo en el simulador ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-Lo que une esta consola con otra cosa, una línea para cada una con su estado al final: *Home Assistant*, un *Servidor Lantern* propio, los *Componentes* que instala PlayGuard y *El universo Boréale*.
+Lo que une esta consola con otra cosa, una línea para cada una con su estado al final: *Home Assistant*, un *Servidor Lantern* propio, los *Componentes* que instala PlayGuard y *El universo Boréale*. También están las *Aplicaciones vinculadas* de otros autores y las *Apps y complementos* que acompañan a PlayGuard.
 
 ### Home Assistant
 
@@ -571,6 +571,7 @@ Vincula las consolas en las que juega un mismo niño, por ejemplo una Switch y u
 ### En tu propio servidor
 
 - **En tu propio servidor** (*Servidor Lantern*): con un servidor Lantern propio que guarda los respaldos de las aplicaciones (Lantern todavía es un borrador), PlayGuard le envía este mismo respaldo completo, cifrado antes en la consola: el servidor no puede leerlo. *Conectar un servidor* y después *Buscar en esta red* o *Escribir su dirección* (solo `https://`); después el inicio de sesión se aprueba desde un teléfono o con un código de invitación. *Respaldos cifrados* solo aparece si el servidor los ofrece.
+- **Recuperar solo una parte**: al restaurar una copia que contiene dos tipos de datos o más, primero se pregunta cuáles recuperar, con su tamaño. Solo se descargan esos; después PlayGuard muestra lo que cambiaría, como con un archivo.
 - La primera vez, PlayGuard pide tu consentimiento y muestra una **frase de recuperación** para escribir en papel; vuelve a pedir tres de sus grupos. Sin ella, y sin una consola que aún la tenga, nadie puede abrir estos respaldos. Después sale uno al día como máximo, al iniciar PlayGuard si algo cambió, o al momento con *Hacer una copia ahora*. La campana avisa si el servidor rechaza uno. Restaurarlo sigue los mismos pasos que un archivo, también en otra consola una vez escrita la frase. Con el agente instalado (Switch 1), el agente termina un respaldo que todavía se está enviando cuando se cierra PlayGuard, y la pantalla dice cuándo puedes cerrarlo. El que no pudo salir espera en *Mis copias de seguridad*, con *Enviar ahora*; en el siguiente inicio, PlayGuard dice si el agente lo envió, y este desiste a los tres días. Se necesita un servidor cuyo certificado avale una autoridad pública, no uno cuya clave se haya fijado.
 - Una consola que inició sesión antes de que su servidor guardara respaldos de aplicaciones vuelve a hacerlo una vez para obtener ese derecho: PlayGuard lo dice. *Detener las copias* conserva o borra los del servidor; *Desconectar este servidor* olvida el servidor, que retira el acceso de esta consola y borra lo que compartía; si no responde, PlayGuard dice dónde retirar el acceso.
 - **Mensajes** de quienes administran ese servidor, cuando los tiene: *Mensajes* aparece también ahí, detrás del PIN, para leerlos, responder y escribir. PlayGuard busca los nuevos al iniciarse y luego cada pocos minutos, y los indica en la campana; un mensaje también puede mostrarse como aviso breve o banner en la pantalla principal, o a pantalla completa al iniciarse PlayGuard si lo permites para ese servidor. Nunca sobre un juego, la pantalla de bloqueo, la pantalla del niño o la configuración del control parental. *Configuración de los mensajes* lo decide todo, y el servidor solo sabe cuáles viste si estás de acuerdo. Una consola conectada antes vuelve a iniciar sesión para tenerlos: su acceso anterior se retira entonces del servidor. La respuesta a un pedido de juego se queda en esa lista, sin aviso.
@@ -589,6 +590,18 @@ Cada componente tiene su página:
 - **volver a la versión anterior**, que se conserva en la tarjeta SD tras una actualización, iniciar o detener el agente, eliminar.
 
 El agente se reemplaza en el momento: cuando el nuevo no responde en 10 segundos, se vuelve a poner el anterior. El módulo de recuperación solo actúa al arrancar la consola: *Reinicio necesario* se queda hasta que se reinicie. Cada cambio pide el PIN cuando *Proteger PlayGuard con el PIN* lo indica. Un agente que viene de una compilación de desarrollo muestra su commit (*main 2bef168*), nunca el número de una versión publicada.
+
+### Aplicaciones vinculadas
+
+*Aplicaciones vinculadas ›* es donde decides qué aplicaciones de **otros autores** pueden usar la conexión de la consola con tu broker, a través del agente Boréale. Se pide el PIN parental antes de abrir la pantalla y antes de cada cambio. La línea dice cuántas están permitidas o, en ámbar, cuántas esperan.
+
+Una aplicación que pide acceso por primera vez espera. Su página muestra cómo se llama, su versión y cómo se inició; eliges qué puede hacer (**Enviar información** al broker, **Recibir órdenes** de él) y después *Permitir* o *Rechazar*. *Quitar acceso* cierra su conexión y borra lo que dejó en el broker. El agente aplica la decisión en unos segundos. La página también dice qué ha hecho la aplicación con el agente: su última actividad (o *Sin actividad*), el último rechazo y sus últimas líneas en el registro del agente, con lo que envió y las órdenes que recibió. Una aplicación que se presenta de otra forma (tras algunas actualizaciones) vuelve a preguntar. La pantalla avisa además si el agente falta, está detenido o es demasiado antiguo.
+
+Este permiso no demuestra quién es una aplicación: las que se inician desde el menú homebrew parecen todas iguales, y cualquier aplicación puede leer y modificar la tarjeta SD. Permite solo lo que hayas instalado tú. Pulka, si está instalada y publica, entra sin preguntar. Los autores encuentran la interfaz en la [documentación de Boréale Link](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md) (en inglés).
+
+### Apps y complementos
+
+*Apps y complementos ›* reúne lo que acompaña a PlayGuard: homebrews y páginas web **hechos por otros**, cada uno marcado como *no es de Boréale*, y la integración de Home Assistant. Cada uno tiene su dirección en un código QR para escanear; desde esta pantalla no se descarga, instala ni permite nada. Indica si una aplicación está en la tarjeta SD o ya vinculada; cuando no puede saberlo, no dice nada. La lista viene con PlayGuard y se actualiza desde boreale.dev una vez al día como máximo.
 
 ### El universo Boréale
 

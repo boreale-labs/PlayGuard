@@ -15,6 +15,8 @@
 #include <aurore/cadran/ui/prefs.hpp>
 
 #include "action/component_flow.hpp"
+#include "action/switch2_agent.hpp"
+#include "action/works_with_flow.hpp"
 #include "action/components_setup.hpp"
 #include "action/fw_gate.hpp"
 #include "action/ha_update_flow.hpp"
@@ -30,6 +32,7 @@
 #include "action/sync_flow.hpp"
 #include "action/upload_flow.hpp"
 #include "activity/firmware_gate_activity.hpp"
+#include "activity/linked_apps_activity.hpp"
 #include "activity/lock_activity.hpp"
 #include "activity/main_activity.hpp"
 #include "tab/dev_tab.hpp"
@@ -41,6 +44,7 @@
 #include "ui/app_hooks.hpp"
 #include "ui/play_ui.hpp"
 #include "util/config.hpp"
+#include "util/klog.hpp"
 #include "bl_cache.h"
 #include "util/paths.hpp"
 #include "util/pt_upload.hpp"
@@ -190,6 +194,21 @@ const std::pair<const char*, int> TABS[] = {
 
 void install_screen_hooks()
 {
+    // The kit's linked apps: every agreement given or taken back asks the
+    // parent's code; its agent is a sysmodule, a kaiHEN plugin on a Switch 2.
+    LinkedAppsActivity::Hooks& apps = LinkedAppsActivity::hooks();
+    apps.allowed = []() {
+        if (pin_lock::confirm()) return true;
+        klog::info("link", "linked apps: change refused: no PIN");
+        ui::refuse(pin_lock::refusal_text());
+        return false;
+    };
+    apps.open_agent = []() {
+        if (app::switch2()) return switch2_agent::open();
+        component_flow::open(component_flow::agent_entry().component.id);
+    };
+    works_with_flow::set_app({ .integration = []() { return !ha_update_flow::installed().empty(); } });
+
     ui::hooks::Hooks& h = ui::hooks::get();
 
     h.is_main = [](aurore::Activity* a) { return dynamic_cast<MainActivity*>(a) != nullptr; };

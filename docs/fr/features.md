@@ -548,7 +548,7 @@ Une ligne en fin d'écran ouvre *Tous les jeux* (chaque jeu joué, tous les comp
 
 *[L'essayer dans le simulateur ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-Ce qui relie cette console à autre chose, une ligne chacun avec son état au bout : *Home Assistant*, les *Consoles liées* qui partagent un temps de jeu, vos *Serveurs Lantern*, les *Composants* que PlayGuard installe et *L'univers Boréale*.
+Ce qui relie cette console à autre chose, une ligne chacun avec son état au bout : *Home Assistant*, les *Consoles liées* qui partagent un temps de jeu, vos *Serveurs Lantern*, les *Composants* que PlayGuard installe, les *Applications reliées* d'autres auteurs, les *Apps et compagnons* qui vont avec PlayGuard et *L'univers Boréale*.
 
 ### Home Assistant
 
@@ -587,6 +587,7 @@ Le haut de l'écran dit où en est la journée : la limite du jour, ce qui a ét
 
 - **Sur votre propre serveur** (*Serveurs Lantern ›*) : avec un serveur Lantern à vous qui garde les sauvegardes des applications (Lantern est encore un brouillon), PlayGuard lui envoie cette même sauvegarde complète, chiffrée d'abord sur la console : le serveur ne peut pas la lire. *Chercher sur ce réseau* ou *Saisir son adresse* (`https://` seulement) ; la connexion s'approuve depuis un téléphone, ou avec un code d'invitation. Chaque serveur a ensuite sa carte avec son état, et sa page : les *Sauvegardes chiffrées* s'y affichent quand le serveur les propose, avec ses messages, ce qui est partagé avec lui, son nom, ses adresses, sa place dans la liste et *Retirer ce serveur*.
   - **Ce qu'elles contiennent** : *Ce que mes sauvegardes contiennent*, sur l'écran des *Sauvegardes chiffrées*, permet de choisir les éléments qui partent : historique de jeu, contrôle parental, pauses et limite de la semaine, profils, réglages de PlayGuard, noms choisis, images choisies, qui joue aux homebrews. Tout est coché au départ, et la sauvegarde reste un seul fichier. Un élément coché qui ne peut pas être lu arrête la sauvegarde, qui le dit : aucune ne part incomplète à votre insu. Un serveur ne garde qu'un certain nombre de sauvegardes par console : après autant de nouvelles, les anciennes, plus complètes, ont disparu. Restaurer une sauvegarde à laquelle il manque un élément laisse ce que la console en a.
+  - **Ne remettre qu'une partie** : restaurer une sauvegarde qui contient deux types de données ou plus demande d'abord lesquels remettre, avec leur taille. Seuls ceux-là sont téléchargés ; PlayGuard montre ensuite ce qui changerait, comme pour un fichier.
   - **Ce qui est dit au serveur** : rien par défaut. Un serveur peut demander à savoir quels types de données contient chaque sauvegarde, avec la version de PlayGuard (jamais un nom, un compte ni une taille) : une case le dit, décochée quand le serveur le permet, cochée quand il le propose. Un serveur qui l'exige ne prend plus de nouvelle sauvegarde sans cela ; celles qu'il a peuvent encore être restaurées ou effacées. Les sauvegardes restent chiffrées dans tous les cas. Là où c'est exigé, PlayGuard envoie lui-même et ne laisse rien à finir à l'agent de la console.
 - **Un accès suspendu** : la carte et la page du serveur le disent, avec le motif et la date de fin donnés par la personne qui le gère, et la conversation avec elle reste ouverte sauf si elle l'a fermée : vous pouvez lire et répondre, les sauvegardes et le partage attendent. Appairer de nouveau la console ne lève pas la suspension : cette console est reconnue. Un serveur qui ne donne pas de motif affiche la suspension seule.
 - **Pendant l'envoi d'une sauvegarde** : où il en est, ses étapes, les octets et les limites du serveur, et ce qu'elle contient, partie par partie avec sa taille. Quitter l'écran ne l'arrête pas, et aucun second envoi ne commence ; PlayGuard doit rester ouvert, l'agent en arrière-plan n'envoie pas de sauvegarde. *Voir ce qu'elle contient*, sur une sauvegarde de la liste, montre la même chose. Un code à approuver sur un téléphone reste le même quand on quitte son écran puis qu'on y revient, tant qu'il est valable, et un accès suspendu par la personne qui gère le serveur est dit comme tel.
@@ -610,6 +611,18 @@ Chaque composant a sa page :
 - **revenir à la version précédente**, gardée sur la carte SD après une mise à jour, démarrer ou arrêter l'agent, supprimer.
 
 L'agent est remplacé sur place : si le nouveau ne répond pas en 10 secondes, l'ancien est remis. Le module de secours n'agit qu'au démarrage : *Redémarrage nécessaire* reste affiché jusqu'à ce que la console ait redémarré. Chaque changement demande le code PIN quand *Protéger PlayGuard par le code PIN* le fait. Un agent venu d'un build de développement s'affiche avec son commit (*main 2bef168*), jamais comme une version publiée.
+
+### Applications reliées
+
+*Applications reliées ›* est l'endroit où vous décidez quelles applications d'**autres auteurs** peuvent utiliser la liaison de la console avec votre broker, à travers l'agent Boréale. Le code parental est demandé avant d'ouvrir l'écran et avant chaque changement. La ligne dit *Aucune*, combien sont autorisées, ou en orange combien attendent.
+
+Une application qui demande pour la première fois attend. Sa page montre comment elle se nomme, sa version et depuis où elle a été lancée ; vous choisissez ce qu'elle peut faire (**Envoyer des informations** au broker, **Recevoir des commandes** de lui), puis *Autoriser* ou *Refuser*. *Retirer l'accès* ferme sa connexion et efface ce qu'elle a laissé sur le broker. L'agent applique la décision en quelques secondes. La page dit aussi ce que l'application a fait avec l'agent : sa dernière activité (ou *Aucune activité*), le dernier refus, et ses dernières lignes dans le journal de l'agent avec ce qu'elle a envoyé et les commandes reçues. Une application qui se présente autrement (après certaines mises à jour) redemande. L'écran dit aussi quand l'agent manque, est arrêté ou est trop ancien pour demander.
+
+Cet accord ne prouve pas qui est une application : toutes celles lancées depuis le menu homebrew se ressemblent, et toute application peut lire et modifier la carte SD. N'autorisez que ce que vous avez installé vous-même. Pulka, quand elle est installée et publie, passe sans demander. Les auteurs trouvent l'interface dans [la documentation de Boréale Link](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md) (en anglais).
+
+### Apps et compagnons
+
+*Apps et compagnons ›* liste ce qui va avec PlayGuard : des homebrews et des pages web **faits par d'autres**, chacun marqué *pas par Boréale*, et l'intégration Home Assistant. Chacun a son adresse en QR code à scanner ; rien n'est téléchargé, installé ni autorisé depuis cet écran. Il dit quand une application est sur la carte SD ou déjà reliée ; quand il ne peut pas le savoir, il ne dit rien. La liste vient avec PlayGuard et se rafraîchit depuis boreale.dev une fois par jour au plus.
 
 ### L'univers Boréale
 

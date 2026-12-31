@@ -278,7 +278,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -366,6 +366,7 @@ MQTT311 = SCENARIO == "sync-311"
 MODULES = SCENARIO == "modules"
 AGENT = SCENARIO == "agent"
 LINKED = SCENARIO == "linked"
+LINKED_APPS = SCENARIO == "linked_apps"
 AGENT_UPDATE = SCENARIO in ("agent-update", "agent-rollback")
 AGENT_ROLLBACK = SCENARIO == "agent-rollback"
 os.makedirs(OUT, exist_ok=True)
@@ -1168,6 +1169,28 @@ if SERVER_BACKUP:
     os.makedirs(nand_dir, exist_ok=True)
     with open(names_file, "w", encoding="utf-8") as f:
         json.dump({"schema": 1, "titles": {"0100A1B2C3D41000": {"name": "Karts", "original": "Star Kart Racers"}}}, f)
+if LINKED_APPS:
+    # The agent running, two made-up apps of another author: one waiting, one allowed; and Ask for Time's
+    # .nro on the SD card, for "Apps and companions" to say it is there.
+    env["PLAYGUARD_SIM_MODULES"] = "agent:running"
+    env["PLAYGUARD_SIM_AGENT"] = "running"
+    sd = os.path.join(run_dir, "playguard_data", "sd")
+    boreale = os.path.join(sd, "config", "boreale")
+    os.makedirs(boreale, exist_ok=True)
+    with open(os.path.join(boreale, "relay-requests.json"), "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "requests": [{"module": "chores", "name": "Chore Chart", "version": "0.3.0", "identity": "hbl",
+                                              "program_id": "010000000000100D", "first": 1798000000, "last": 1798000000}]}, f)
+    with open(os.path.join(boreale, "relay-grants.json"), "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "apps": {"bedlamp": {"name": "Bedside Lamp", "allowed": True, "publish": True, "orders": False,
+                                                     "programs": ["hbl"], "granted_at": 1798000000}}}, f)
+    # What the agent wrote about the allowed one: its last activity and two lines of the journal.
+    with open(os.path.join(boreale, "relay-activity.json"), "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "since": 1798000000, "apps": [{"module": "bedlamp", "last": 1798000100}]}, f)
+    with open(os.path.join(boreale, "agent.log"), "w", encoding="utf-8") as f:
+        f.write("18:42:03.120 I relay app=bedlamp opened: version 1.2.0, identity hbl, protocol 1\n"
+                "18:42:04.006 I relay app=bedlamp publish state, retained, 34 B: {\"light\":\"off\",\"schedule\":\"20:30\"}\n")
+    os.makedirs(os.path.join(sd, "switch", "Ask-for-Time"), exist_ok=True)
+    open(os.path.join(sd, "switch", "Ask-for-Time", "Ask-for-Time.nro"), "wb").close()
 if SERVER_MESSAGES:
     # A Lantern server with messages, whose first sign-in gives no right to them; nothing of an earlier run.
     env["PLAYGUARD_SIM_LANTERN"] = "messages-old"
@@ -5072,6 +5095,44 @@ if FULL_BACKUP:
     time.sleep(1)
     shot("14_activity")
     finish()
+if LINKED_APPS:
+    # Connections › Linked apps: the request allowed, then Apps and companions.
+    time.sleep(3)
+    grants = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "relay-grants.json")
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    go_to("Linked apps")
+    shot("01_connections")
+    key("Return")
+    time.sleep(2)
+    shot("02_linked_apps")
+    key("Return")              # the request waiting
+    time.sleep(1)
+    shot("03_request")
+    go_to("Allow")
+    key("Return")
+    time.sleep(1)
+    shot("04_allow_ask")
+    key("Right")
+    key("Return")
+    time.sleep(2)
+    shot("05_allowed")
+    with open(grants, encoding="utf-8") as f:
+        if not json.load(f)["apps"].get("chores", {}).get("allowed"):
+            fail("the request was not allowed in relay-grants.json")
+    key("Escape")
+    time.sleep(1)
+    go_to("Bedside Lamp")      # the allowed one: its activity and the agent's lines
+    key("Return")
+    time.sleep(2)
+    shot("05b_activity")
+    key("Escape")
+    key("Escape")
+    go_to("Apps and companions")
+    key("Return")
+    time.sleep(2)
+    shot("06_works_with")
+    finish()
 if SERVER_BACKUP:
     # Connections › Lantern server: found, signed in to twice (the first access is without the right to
     # app backups), the phrase written down and checked, a backup sent, restored, then everything stopped.
@@ -5229,9 +5290,15 @@ if SERVER_BACKUP:
     key("Return")              # Restore this backup
     time.sleep(1)
     shot("15_restore_ask")
+    key("Down", 3)
+    key("Return")              # the chosen names left where they are: only the rest is downloaded
+    time.sleep(1)
+    shot("15b_names_out")
     key("Right")
     key("Return")
     time.sleep(4)
+    if not os.path.exists(os.path.join(shelf_dir, "ranged")):
+        fail("a restore in part did not download by ranges")
     shot("16_whose")           # PlayGuard's own restore from here (the full_backup scenario's)
     key("Return")              # this console's
     time.sleep(2)

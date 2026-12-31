@@ -480,8 +480,8 @@ log_files_SRC   := $(KIT)/util/paths.cpp source/util/nand.cpp $(KIT)/util/log_fi
 modules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp tests/modules/test.cpp
 # The remote link's files on the SD card, with its C parts (built by $(CC):
 # g++ would build a .c as C++).
-sync_files_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp source/util/look_back.cpp source/util/config.cpp source/util/profiles.cpp source/util/sync_files.cpp tests/sync_files/test.cpp
-sync_files_CSRC  := $(CALENDAR_C) library/boreale-link/source/bl_log.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c library/boreale-link/source/bl_agent_conf.c library/boreale-link/source/bl_console_id.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c $(PG)/sync/sync_cards.c
+sync_files_SRC   := $(KIT)/util/date.cpp $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp source/util/look_back.cpp source/util/config.cpp source/util/profiles.cpp source/util/sync_files.cpp $(KIT)/action/link_conf_logic.cpp $(KIT)/util/sha256.cpp $(filter-out %.c,$(SECRET_BOX)) tests/sync_files/test.cpp
+sync_files_CSRC  := $(CALENDAR_C) library/boreale-link/source/bl_log.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c library/boreale-link/source/bl_agent_conf.c library/boreale-link/source/bl_console_id.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c $(PG)/sync/sync_cards.c $(filter %.c,$(SECRET_BOX))
 sync_files_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 
 # C: the remote link ($(PG)/sync/) and the agent sysmodule's core. sync_core
@@ -495,10 +495,10 @@ sync_engine_SRC   := $(SYNC_PURE) library/boreale-link/source/mqtt_client.c libr
 sync_engine_FLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 agent_SRC   := library/boreale-link/agent/source/agent_core.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c tests/agent/test.c
 agent_FLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/agent/source
-agent_relay_SRC   := library/boreale-link/agent/source/agent_relay.c library/boreale-link/source/bl_relay.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_kv.c tests/agent_relay/test.c
+agent_relay_SRC   := library/boreale-link/agent/source/agent_relay.c library/boreale-link/source/bl_relay.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_kv.c library/boreale-link/agent/source/agent_access.c library/boreale-link/source/bl_grants.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_log.c library/boreale-link/source/bl_trace.c tests/agent_relay/test.c
 agent_relay_FLAGS := $(agent_FLAGS)
 # The agent's link against a real broker (mosquitto; skipped without it, REQUIRE_MOSQUITTO makes that a failure).
-agent_e2e_SRC   := $(SYNC_PURE) library/boreale-link/source/mqtt_client.c library/boreale-link/source/bl_session.c library/boreale-link/source/bl_net.c library/boreale-link/source/bl_relay.c library/boreale-link/source/bl_trace.c library/boreale-link/source/bl_log.c $(PG)/sync/sync_engine.c library/boreale-link/agent/source/agent_relay.c tests/agent_e2e/test.c
+agent_e2e_SRC   := $(SYNC_PURE) library/boreale-link/source/mqtt_client.c library/boreale-link/source/bl_session.c library/boreale-link/source/bl_net.c library/boreale-link/source/bl_relay.c library/boreale-link/source/bl_trace.c library/boreale-link/source/bl_log.c $(PG)/sync/sync_engine.c library/boreale-link/agent/source/agent_relay.c library/boreale-link/agent/source/agent_access.c library/boreale-link/source/bl_grants.c tests/agent_e2e/test.c
 agent_e2e_FLAGS := $(agent_FLAGS) -D_GNU_SOURCE
 
 TESTS := $(sort $(patsubst %_SRC,%,$(filter %_SRC,$(.VARIABLES))))

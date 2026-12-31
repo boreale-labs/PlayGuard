@@ -542,7 +542,7 @@ Uma linha no fim do ecrã abre *Todos os jogos* (todos os jogos jogados, todas a
 
 *[Experimentar no simulador ›](https://guard.boreale.dev/simulator/?tab=connections&utm_source=github&utm_medium=docs)*
 
-O que liga esta consola a outra coisa, uma linha para cada com o seu estado no fim: *Home Assistant*, um *Servidor Lantern* seu, os *Componentes* que o PlayGuard instala e *O universo Boréale*.
+O que liga esta consola a outra coisa, uma linha para cada com o seu estado no fim: *Home Assistant*, um *Servidor Lantern* seu, os *Componentes* que o PlayGuard instala e *O universo Boréale*. Há também as *Aplicações ligadas* de outros autores e as *Apps e companheiros* que acompanham o PlayGuard.
 
 ### Home Assistant
 
@@ -571,6 +571,7 @@ Ligue as consolas em que a mesma criança joga, por exemplo uma Switch e uma Swi
 ### No seu próprio servidor
 
 - **No seu próprio servidor** (*Servidor Lantern*): com um servidor Lantern seu que guarde as cópias das aplicações (o Lantern ainda é um rascunho), o PlayGuard envia-lhe esta mesma cópia completa, encriptada primeiro na consola: o servidor não a consegue ler. *Ligar um servidor*, depois *Procurar nesta rede* ou *Introduzir o endereço* (apenas `https://`); depois o início de sessão é aprovado num telemóvel ou com um código de convite. *Cópias encriptadas* só aparece se o servidor as oferecer.
+- **Repor só uma parte**: ao restaurar uma cópia com dois tipos de dados ou mais, primeiro pergunta quais repor, com o tamanho de cada um. Só esses são descarregados; depois o PlayGuard mostra o que mudaria, como num ficheiro.
 - Da primeira vez, o PlayGuard pede o seu acordo e mostra uma **frase de recuperação** para escrever em papel; três dos seus grupos são pedidos de novo. Sem ela, e sem uma consola que ainda a guarde, ninguém pode abrir estas cópias. Depois sai no máximo uma por dia, ao iniciar o PlayGuard se algo mudou, ou de imediato com *Fazer uma cópia agora*. O sino avisa quando o servidor recusa uma. Restaurar segue os mesmos passos de um ficheiro, também noutra consola depois de introduzir a frase. Com o agente instalado (Switch 1), o agente termina uma cópia que ainda está a sair quando o PlayGuard é fechado, e o ecrã diz quando o pode fechar. A que não pôde sair espera em *As minhas cópias*, com *Enviar agora*; no arranque seguinte, o PlayGuard diz se o agente a enviou, e este desiste ao fim de três dias. É preciso um servidor cujo certificado seja garantido por uma autoridade pública, não um cuja chave tenha sido fixada.
 - Uma consola que iniciou sessão antes de o servidor guardar cópias de aplicações volta a fazê-lo uma vez para obter esse direito: o PlayGuard di-lo. *Parar as cópias* mantém ou apaga as do servidor; *Desligar este servidor* esquece o servidor, que retira o acesso desta consola e apaga o que ela partilhava; se não responder, o PlayGuard diz onde retirar o acesso.
 - **Mensagens** de quem gere esse servidor, quando as tem: *Mensagens* também aparece aí, atrás do PIN, para as ler, responder e escrever. O PlayGuard procura as novas ao iniciar e depois a cada poucos minutos, e assinala-as no sino; uma mensagem também pode aparecer como aviso breve ou faixa no ecrã principal, ou em ecrã inteiro ao iniciar o PlayGuard, se o permitir para esse servidor. Nunca por cima de um jogo, do ecrã de bloqueio, do ecrã da criança ou das definições do controlo parental. *Definições das mensagens* decide tudo isto, e o servidor só fica a saber quais viu se concordar. Uma consola ligada antes inicia sessão de novo para as ter: o acesso antigo é então retirado do servidor. A resposta a um pedido de jogo fica nessa lista, sem alerta.
@@ -589,6 +590,18 @@ Cada componente tem a sua página:
 - **voltar à versão anterior**, guardada no cartão SD depois de uma atualização, iniciar ou parar o agente, remover.
 
 O agente é substituído de imediato: quando o novo não responde em 10 segundos, o anterior é reposto. O módulo de recuperação só atua quando a consola arranca: *Reinício necessário* mantém-se até ser reiniciada. Cada alteração pede o PIN quando *Proteger o PlayGuard com o PIN* o pede. Um agente vindo de uma compilação de desenvolvimento mostra o seu commit (*main 2bef168*), nunca o número de uma versão publicada.
+
+### Aplicações ligadas
+
+*Aplicações ligadas ›* é onde decide que aplicações de **outros autores** podem usar a ligação da consola ao seu broker, através do agente Boréale. O PIN parental é pedido antes de abrir o ecrã e antes de cada alteração. A linha diz quantas estão permitidas ou, a âmbar, quantas esperam.
+
+Uma aplicação que pede pela primeira vez fica à espera. A sua página mostra como se chama, a versão e como foi iniciada; escolhe o que pode fazer (**Enviar informações** ao broker, **Receber comandos** dele) e depois *Permitir* ou *Recusar*. *Retirar o acesso* fecha a ligação e apaga o que deixou no broker. O agente aplica a decisão em poucos segundos. A página diz também o que a aplicação fez com o agente: a última atividade (ou *Sem atividade*), a última recusa e as linhas mais recentes no registo do agente, com o que enviou e os comandos que recebeu. Uma aplicação que se apresenta de outra forma (depois de algumas atualizações) volta a perguntar. O ecrã avisa também quando o agente falta, está parado ou é demasiado antigo.
+
+Este acordo não prova quem é uma aplicação: as iniciadas pelo menu homebrew parecem todas iguais, e qualquer aplicação pode ler e alterar o cartão SD. Permita apenas o que instalou. A Pulka, quando instalada e a publicar, entra sem perguntar. Os autores encontram a interface na [documentação do Boréale Link](https://github.com/boreale-labs/boreale-link/blob/main/docs/relay.md) (em inglês).
+
+### Apps e companheiros
+
+*Apps e companheiros ›* reúne o que acompanha o PlayGuard: homebrews e páginas web **feitos por outros**, cada um marcado como *não é da Boréale*, e a integração do Home Assistant. Cada um tem o endereço num código QR para digitalizar; neste ecrã nada é descarregado, instalado ou permitido. Diz se uma aplicação está no cartão SD ou já ligada; quando não o pode saber, não diz nada. A lista vem com o PlayGuard e é atualizada a partir de boreale.dev no máximo uma vez por dia.
 
 ### O universo Boréale
 

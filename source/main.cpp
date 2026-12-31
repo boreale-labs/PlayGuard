@@ -31,6 +31,7 @@
 #include <aurore/cadran/view/loading_bar.hpp>
 #include <aurore/cadran/view/scroll_view.hpp>
 
+#include "action/link_seal_flow.hpp"
 #include "action/crypto_flow.hpp"
 #include "action/appearance_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
@@ -785,6 +786,10 @@ int main(int argc, char* argv[])
     // In the Boréale homebrews' registry, for the others to know it is there
     // (written only when its version or place changed).
     registry::write();
+    // Then link.conf's password, sealed for this console once every homebrew
+    // and the agent can open it, in clear otherwise (the kit's rule).
+    ui::settle_writes();
+    link_seal_flow::settle();
 
     // PlayGuard's own colours, before the window reads the theme file that
     // may change them.
