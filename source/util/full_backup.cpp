@@ -672,6 +672,46 @@ Accounts match_accounts(const Contents& from, const Console& here, const std::ma
     return out;
 }
 
+std::vector<Held> holds(const std::string& bytes)
+{
+    backup_pack::Pack pack;
+    if (backup_pack::read(bytes, APP, &pack) != backup_pack::Status::Ok) return {};
+    std::map<std::string, Held> found;
+    std::set<std::string> days;
+    for (const auto& [name, content] : pack.files) {
+        const bool in_a_system = name.starts_with("systems/");
+        const std::string file = name.substr(name.rfind('/') + 1);
+        const char* id = nullptr;
+        size_t count = 0;
+        if (name == "settings.json") id = part::SETTINGS;
+        else if (name == "controls.json") id = CONTROLS;
+        else if (name == "accounts.json" || name == "totals.json") id = part::ACTIVITY;
+        else if (name.starts_with("profiles/")) id = part::PROFILES, count = 1;
+        else if (!in_a_system) continue;
+        else if (name.find("/activity/") != std::string::npos) {
+            id = part::ACTIVITY;
+            activity_log::Document doc;
+            if (activity_log::parse_json(content, &doc) == activity_log::Status::Ok)
+                for (const activity_log::Row& row : doc.rows) days.insert(row.date);
+        } else if (name.find("/covers/") != std::string::npos) id = part::COVERS, count = 1;
+        else if (file == CARRIED_JSON) id = part::ACTIVITY;
+        else if (file == COVERS_JSON) id = part::COVERS;
+        else if (file == RULES_JSON) id = part::RULES;
+        else if (file == NAMES_JSON) id = part::NAMES, count = game_names::parse(content).by_title.size();
+        else if (file == OWNERS_JSON) id = part::OWNERS, count = play_owners::parse(content).by_title.size();
+        else continue;
+        Held& held = found[id];
+        held.id = id;
+        held.count += count;
+        held.bytes += content.size();
+    }
+    if (const auto it = found.find(part::ACTIVITY); it != found.end()) it->second.count = days.size();
+    std::vector<Held> out;
+    for (const char* id : { part::ACTIVITY, CONTROLS, part::RULES, part::PROFILES, part::SETTINGS, part::NAMES, part::COVERS, part::OWNERS })
+        if (const auto it = found.find(id); it != found.end()) out.push_back(it->second);
+    return out;
+}
+
 Report restore(const Contents& from, const Console& here, const Choice& choice, const std::set<std::string>& parts, bool apply)
 {
     Report report;
