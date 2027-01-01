@@ -428,6 +428,7 @@
         "last": "Ultima partita",
         "note": "Letto dal registro attività della console, per tutti gli utenti. I tempi sono approssimativi se l'orologio della console è stato modificato. PlayGuard aperto sopra un gioco conta come quel gioco per l'utente scelto all'avvio: aprilo con l'utente di un genitore.",
         "show_all": "Mostra tutti i giochi",
+        "show_all_short": "Mostra tutti",
         "section_summary": "Riepilogo",
         "summary": {
             "per_day": "Media al giorno",
@@ -963,6 +964,7 @@
         "verify_code": "Codice della console: {}",
         "groups": {
             "fix": "Riparabili qui ({})",
+            "fix_switch2": "Non riparabili qui ({})",
             "verify": "Da verificare ({})",
             "reinstall": "Da reinstallare ({})",
             "system": "Firmware o scheda SD ({})"

@@ -428,6 +428,7 @@
         "last": "最近游玩",
         "note": "数据读取自主机的游玩记录，涵盖所有用户。如果更改过主机时钟，时长可能不准确。在游戏上打开的PlayGuard会记为启动时所选用户玩该游戏的时间：请用家长的用户打开。",
         "show_all": "显示所有游戏",
+        "show_all_short": "显示全部",
         "section_summary": "概览",
         "summary": {
             "per_day": "日均",
@@ -963,6 +964,7 @@
         "verify_code": "主机代码：{}",
         "groups": {
             "fix": "可在此修复 ({})",
+            "fix_switch2": "此处无法修复（{}）",
             "verify": "待检查 ({})",
             "reinstall": "需重新安装 ({})",
             "system": "固件或 SD 卡 ({})"

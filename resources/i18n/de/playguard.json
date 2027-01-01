@@ -428,6 +428,7 @@
         "last": "Zuletzt gespielt",
         "note": "Aus dem Aktivitätsprotokoll der Konsole gelesen, für alle Nutzer. Die Zeiten sind ungefähr, wenn die Konsolenuhr geändert wurde. PlayGuard über einem Spiel geöffnet zählt als dieses Spiel für den beim Start gewählten Nutzer: Öffnen Sie es mit dem Nutzer eines Elternteils.",
         "show_all": "Alle Spiele anzeigen",
+        "show_all_short": "Alle zeigen",
         "section_summary": "Übersicht",
         "summary": {
             "per_day": "Durchschnitt pro Tag",
@@ -963,6 +964,7 @@
         "verify_code": "Code der Konsole: {}",
         "groups": {
             "fix": "Hier reparierbar ({})",
+            "fix_switch2": "Hier nicht reparierbar ({})",
             "verify": "Zu prüfen ({})",
             "reinstall": "Neu installieren ({})",
             "system": "Firmware oder SD-Karte ({})"

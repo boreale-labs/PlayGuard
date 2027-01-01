@@ -29,7 +29,7 @@
             <aurore:DetailCell id="lk_shared" opens="true" title="@i18n/playguard/linked/applies_to_all" visibility="gone" marginBottom="14"/>
             <aurore:DetailCell id="wb_budget" title="@i18n/playguard/week_budget/budget"/>
             <aurore:DetailCell id="wb_agent" title="@i18n/playguard/play_timer/needs_agent" visibility="gone"/>
-            <aurore:Label id="wb_status" text="" fontSize="20" marginTop="16" marginBottom="6"/>
+            <aurore:Label id="wb_status" text="" fontSize="20" marginTop="24" marginBottom="6"/>
             <aurore:Label id="wb_lowered" text="" fontSize="20" marginTop="6" marginBottom="6" textColor="@theme/cadran/amber"/>
 
         </aurore:Box>

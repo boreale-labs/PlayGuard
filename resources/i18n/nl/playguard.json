@@ -428,6 +428,7 @@
         "last": "Laatst gespeeld",
         "note": "Gelezen uit het activiteitenlogboek van de console, voor alle gebruikers. De tijden zijn bij benadering als de klok van de console is gewijzigd. PlayGuard geopend over een spel telt als dat spel voor de gebruiker die bij het starten is gekozen: open het met de gebruiker van een ouder.",
         "show_all": "Alle games tonen",
+        "show_all_short": "Toon alles",
         "section_summary": "Samenvatting",
         "summary": {
             "per_day": "Gemiddeld per dag",
@@ -963,6 +964,7 @@
         "verify_code": "Code van de console: {}",
         "groups": {
             "fix": "Hier te repareren ({})",
+            "fix_switch2": "Hier niet te herstellen ({})",
             "verify": "Te controleren ({})",
             "reinstall": "Opnieuw installeren ({})",
             "system": "Firmware of SD-kaart ({})"

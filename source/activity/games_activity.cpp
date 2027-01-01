@@ -450,7 +450,7 @@ void GamesActivity::add_more()
     };
     if (this->grid) {
         auto* tile = new GameTile();
-        tile->set_name("playguard/activity/show_all"_i18n);
+        tile->set_name("playguard/activity/show_all_short"_i18n);   // a tile's name is one line
         tile->set_detail(std::to_string(this->rows.size()));
         tile->registerClickAction(on_click);
         this->next_row()->addView(tile);
