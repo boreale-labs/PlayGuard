@@ -2285,7 +2285,6 @@
         "write_err": "The pauses could not be saved to the SD card."
     },
     "server": {
-        "backups": "Encrypted backups",
         "signed_out": "Sign in again",
         "parts": {
             "activity": "play history",
@@ -2439,9 +2438,6 @@
         },
         "published": {
             "what": "The parental controls are always published. What is turned off is cleared from the broker and removed from Home Assistant."
-        },
-        "server_backups": {
-            "what": "Encrypted on this console before it leaves: the server cannot read it. Once you agree, PlayGuard sends one a day at most, when something changed. Never in it: the PIN, your servers and their accesses."
         },
         "server_messages": {
             "what": "The people who run this server can write to you here, and you can answer."

@@ -2285,7 +2285,6 @@
         "write_err": "Não foi possível salvar as pausas no cartão SD."
     },
     "server": {
-        "backups": "Backups criptografados",
         "signed_out": "Entre de novo",
         "parts": {
             "activity": "histórico de jogo",
@@ -2439,9 +2438,6 @@
         },
         "published": {
             "what": "O controle dos pais é sempre publicado. O que estiver desativado é apagado do broker e removido do Home Assistant."
-        },
-        "server_backups": {
-            "what": "Criptografado neste console antes de sair: o servidor não consegue ler. Depois que você aceita, o PlayGuard envia no máximo um por dia, quando algo mudou. Nunca inclui o PIN, os seus servidores nem os acessos deles."
         },
         "server_messages": {
             "what": "Quem administra este servidor pode escrever para você aqui, e você pode responder."

@@ -6,25 +6,22 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
-#include <cstdint>
-#include <functional>
+#include "action/app_backup_flow.hpp"
 
 namespace server_backup_flow
 {
 
-// Once at start-up, before any screen: the rights PlayGuard asks a server for.
+// Once at start-up, before any screen: the rights PlayGuard asks a server for,
+// and that it has the backups as a service (SPEC.md § 5.12).
 void install();
 // Once the first screen is there: the backup of the day, in the background,
-// when the parent agreed to it. Without a network nothing is said and the next
-// start tries again; what a retry would not mend goes to the bell.
+// when the parent agreed to it, to the server agreed to. Without a network
+// nothing is said and the next start tries again; what a retry would not mend
+// goes to the bell.
 void start();
 
-// Whether a menu names them: the server offers them, or did when the parent
-// agreed and does not answer now.
-bool shown();
-int64_t last();   // the last one sent (POSIX), 0: none
-
-// Behind the PIN. `refresh`: after a restore.
-void open(std::function<void()> refresh);
+// What the kit's screen needs, as it is opened from a server's page (the kit
+// asked for the PIN): the bell's entry goes, the screen says how they stand.
+app_backup_flow::App app();
 
 }   // namespace server_backup_flow

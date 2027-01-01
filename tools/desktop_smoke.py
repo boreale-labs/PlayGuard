@@ -290,7 +290,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|switch2probe|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|timerequest|timerequest-link|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|switch2probe|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|timerequest|timerequest-link|server_backup|server_messages|server_sharing|server_terms|server_services|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -375,6 +375,7 @@ SERVER_BACKUP = SCENARIO == "server_backup"
 SERVER_MESSAGES = SCENARIO == "server_messages"
 SERVER_SHARING = SCENARIO == "server_sharing"
 SERVER_TERMS = SCENARIO == "server_terms"
+SERVER_SERVICES = SCENARIO == "server_services"
 SERVER_MAINTENANCE = SCENARIO == "server_maintenance"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
@@ -1288,6 +1289,19 @@ if SERVER_TERMS:
     shutil.rmtree(shelf_dir, ignore_errors=True)
     for path in [config_file, os.path.join(data_dir, "sd", "config", "boreale", "console_ids.json"), os.path.join(nand_dir, "play_journal.json")] + [
             lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
+        if os.path.exists(path):
+            os.remove(path)
+if SERVER_SERVICES:
+    # A Lantern server that requires the encrypted backups; nothing of an earlier run.
+    env["PLAYGUARD_SIM_LANTERN"] = ""
+    data_dir = os.path.join(run_dir, "playguard_data")
+    shelf_dir = os.path.join(data_dir, "sim_lantern")
+    shutil.rmtree(shelf_dir, ignore_errors=True)
+    os.makedirs(shelf_dir, exist_ok=True)
+    with open(os.path.join(shelf_dir, "services"), "w", encoding="utf-8") as f:
+        f.write("required")
+    for path in [os.path.join(data_dir, "sd", "config", "boreale", "backup_key.json")] + [
+            lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "services.json")]:
         if os.path.exists(path):
             os.remove(path)
 if SERVER_MAINTENANCE:
@@ -5887,6 +5901,49 @@ if SERVER_TERMS:
         check_exit()
 
     finish(next_start)
+if SERVER_SERVICES:
+    # A required service (SPEC.md § 5.12): said before the code; accepted, it is on; turning it off
+    # warns, and past the warning PlayGuard no longer uses the server.
+    time.sleep(3)
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    go_to("Lantern servers")
+    add_server()
+    time.sleep(4)
+    shot("01_required_first")
+    key("Return")
+    time.sleep(2)
+    shot("02_before_the_code")
+    if os.path.exists(os.path.join(shelf_dir, "signed_in")):
+        fail("signed in before the required service was agreed to")
+    key("Right")               # Agree and connect
+    key("Return")
+    wait_until("the sign-in", lambda: "signed in, uid kept" in journal_text())
+    time.sleep(3)
+    shot("03_connected")
+    server_page()
+    go_to("Encrypted backups")
+    shot("04_service_on")
+    agreed = json.load(open(lantern_file(data_dir, "backups.json"), encoding="utf-8"))
+    if not agreed.get("server"):
+        fail(f"the required backups are not on after the pairing: {agreed}")
+    key("Return")
+    time.sleep(3)
+    shot("05_backups")
+    key("Down", 2)             # Stop the backups
+    key("Return")
+    time.sleep(1.5)
+    shot("06_warned")
+    key("Right")               # Turn off and stop using it
+    key("Return")
+    time.sleep(1.5)
+    key("Return")              # those on the server are kept
+    wait_until("the server left", lambda: "a server is called no more" in journal_text())
+    time.sleep(2)
+    key("Escape")              # the server's page
+    time.sleep(3)
+    shot("07_left")
+    finish()
 if SERVER_SHARING:
     # What a server asks of the console: asked once after the sign-in, nothing sent before; all of it accepted,
     # what then leaves; the setting, one thing stopped, then everything; and the server disconnected, there too.

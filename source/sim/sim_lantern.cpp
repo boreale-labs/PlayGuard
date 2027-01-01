@@ -69,6 +69,21 @@ std::string asked_of_backups()
     text.erase(text.find_last_not_of(" \r\n") + 1);
     return text == "optional" || text == "proposed" || text == "required" ? text : "";
 }
+// What it asks of the services it offers (SPEC.md § 5.12), as <data folder>/sim_lantern/services
+// says: "proposed" or "required" for the encrypted backups; nothing without the file.
+std::string asked_of_services()
+{
+    std::string text;
+    if (!paths::read_file(paths::data_dir() + "/sim_lantern/services", text)) return "";
+    text.erase(text.find_last_not_of(" \r\n") + 1);
+    return text == "proposed" || text == "required" ? text : "";
+}
+nlohmann::json services_asked()
+{
+    nlohmann::json s = { { "required", nlohmann::json::array() }, { "proposed", nlohmann::json::array() } };
+    s[asked_of_services()].push_back("app_backups");
+    return s;
+}
 // Its maintenance, while <data folder>/sim_lantern/maintenance is there: "planned" begins ten minutes
 // after the file was written, anything else as it was; an hour and a half long.
 struct Maintenance
@@ -213,6 +228,12 @@ class Shelf final : public lantern::Transport
                 return answer(h, 403, nlohmann::json{ { "schema", 1 }, { "status", 403 }, { "code", "agreement_required" }, { "asks", asks(m) } }.dump(),
                               "application/problem+json");
         }
+        if (has("/v1/pairing") && r.method == lantern::Method::post && asked_of_services() == "required") {
+            nlohmann::json said;
+            if (!json_util::parse(body_of(r), &said) || !said.contains("agreed_services"))
+                return answer(h, 403, nlohmann::json{ { "schema", 1 }, { "status", 403 }, { "code", "agreement_required" },
+                                                      { "asks", { { "services", services_asked() } } } }.dump(), "application/problem+json");
+        }
         if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
         if (frozen && !(talks && has("/v1/messages"))) return refuse(h, 403, "account_frozen");
@@ -329,6 +350,7 @@ class Shelf final : public lantern::Transport
             doc["limits"].update(messages::limits());
         }
         if (requires_some(m)) doc["asks"] = asks(m);
+        if (!asked_of_services().empty()) doc["asks"]["services"] = services_asked();
         if (signed_in && with_sharing(m)) {
             doc["features"]["telemetry"] = 1;
             doc["telemetry"] = telemetry::offer();

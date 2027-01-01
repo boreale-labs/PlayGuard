@@ -2285,7 +2285,6 @@
         "write_err": "De pauzes konden niet op de SD-kaart worden opgeslagen."
     },
     "server": {
-        "backups": "Versleutelde back-ups",
         "signed_out": "Meld je opnieuw aan",
         "parts": {
             "activity": "speelgeschiedenis",
@@ -2439,9 +2438,6 @@
         },
         "published": {
             "what": "Het ouderlijk toezicht wordt altijd gepubliceerd. Wat is uitgeschakeld, wordt van de broker gewist en uit Home Assistant verwijderd."
-        },
-        "server_backups": {
-            "what": "Versleuteld op deze console voordat hij vertrekt: de server kan hem niet lezen. Als je akkoord gaat, verstuurt PlayGuard er hooguit één per dag, als er iets veranderd is. Nooit erin: de pincode, je servers en hun toegang."
         },
         "server_messages": {
             "what": "Wie deze server beheert, kan je hier schrijven, en je kunt antwoorden."

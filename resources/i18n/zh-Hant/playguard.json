@@ -2285,7 +2285,6 @@
         "write_err": "無法將休息設定儲存到 SD 卡。"
     },
     "server": {
-        "backups": "加密備份",
         "signed_out": "請重新登入",
         "parts": {
             "activity": "遊玩紀錄",
@@ -2439,9 +2438,6 @@
         },
         "published": {
             "what": "家長監護設定一律會發布。關閉的項目會從 broker 清除，並從 Home Assistant 移除。"
-        },
-        "server_backups": {
-            "what": "傳送前先在此主機上加密：伺服器無法讀取。你同意後，PlayGuard 每天最多傳送一份，且僅在內容有變更時傳送。其中絕不包含 PIN 碼、你的伺服器及其存取權限。"
         },
         "server_messages": {
             "what": "管理此伺服器的人可以在這裡傳訊息給你，你也可以回覆。"

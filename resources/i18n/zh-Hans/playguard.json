@@ -2285,7 +2285,6 @@
         "write_err": "无法将休息设置保存到 SD 卡。"
     },
     "server": {
-        "backups": "加密备份",
         "signed_out": "请重新登录",
         "parts": {
             "activity": "游玩记录",
@@ -2439,9 +2438,6 @@
         },
         "published": {
             "what": "家长控制始终会发布。关闭的项目会从 broker 清除，并从 Home Assistant 移除。"
-        },
-        "server_backups": {
-            "what": "发送前先在此主机上加密：服务器无法读取。你同意后，PlayGuard 每天最多发送一份，且仅在内容有变化时发送。其中绝不包含 PIN 码、你的服务器及其访问权限。"
         },
         "server_messages": {
             "what": "管理此服务器的人可以在这里给你留言，你也可以回复。"
