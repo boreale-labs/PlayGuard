@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
+<!-- translated from docs/troubleshooting.md, sha256 8dd4724c5a10 -->
 # Resolução de problemas
 
 Voltar a entrar numa consola bloqueada, os problemas comuns, comunicar um erro e o modo de programador. Voltar ao [README](../../README.md).

@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
+<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
 # インストール
 
 PlayGuard のインストール、アップデート、削除の方法と、PlayGuard が SD カードに書き込むファイルについて説明します。インストールしたら、[はじめに](getting-started.md)へ。トップページは [README](../../README.md)。
@@ -35,10 +35,11 @@ PlayGuard のインストール、アップデート、削除の方法と、Play
 - **`config.json`** — オプション（言語、テーマ、NTP サーバー、*PlayGuardを暗証番号で保護* …）。すべてのキーは [config.md](../config.md)（英語）にあります。読み込めないファイルは `config.json.bad` として残され（その前のものは `.bad.1`）、設定は初期値に戻ります。PlayGuard は起動時に一度そのことを知らせます
 - **`profiles/`** — 保存したプレイ時間のプリセット
 - **`full_backups/`** — 完全バックアップ（*バックアップ › 完全バックアップ*）。それぞれ1つの `.zip` です。復元前に保存した最新の3つの状態（`before_restore_…`）もここにあります
-- **`servers.json`**、**`lantern.json`**、**`lantern-leaving.json`**、**`backups.json`**、**`seen_messages.json`** — *接続 › Lanternサーバー* に接続したときだけ：サーバーのアドレスと名前、この本体のアクセス権、最後に暗号化バックアップを送った日時、そしてサーバーに伝えることに同意した場合のみ、サーバーが応答しない間に見たメッセージ。共有に同意した内容は **`sharing.json`** に、そのサーバーでこの本体を表すランダムな番号は `sd:/config/boreale/console_ids.json` にあります。バックアップの鍵は `sd:/config/boreale/backup_key.json` にあり、この本体用に封印され、ほかのBoréaleのhomebrewと共有します。どれもレポートやバックアップには決して入りません
+- **`backups.json`**、**`seen_messages.json`**、**`server_in_use.json`**、**`accesses.json`** — *接続 › Lantern サーバー* に接続したあとだけ：最後に暗号化バックアップを送った日時、サーバーに伝えることに同意した場合のみ、サーバーが応答しない間に見たメッセージ、PlayGuard がどのサーバーと通信するか、そして最後に確認したアクセス権。共有に同意した内容は **`sharing.json`** に、そのサーバーでこの本体を表すランダムな番号は `sd:/config/boreale/console_ids.json` にあります。バックアップの鍵は `sd:/config/boreale/backup_key.json` にあり、この本体用に封印され、ほかの Boréale の homebrew と共有します。どれもレポートやバックアップには決して入りません
 - **`exports/`** — プレイ記録のエクスポート
 - **`nand/<system>/`** — システムごとのデータです。システムはそれぞれ独自のみまもり設定を持っています。sysMMC は `sysmmc/`、emuMMC は `emummc/` です。中身は次のとおりです。`history.json`：変更履歴（新しいものから 500 件。本体が拒否した変更も含みます。読み込めないファイルは上書きせずに `history.json.bad`、その前のものは `.bad.1` として残し、PlayGuard が一度知らせます。ロールバックのあとに残る、より新しい PlayGuard が書いたファイルはそのままにして、PlayGuard がお知らせで伝えます）。`state.json`：*すべてのソフトをブロック*、延長、保留中の再ロック、ファームウェアの選択のために覚えておく内容（[config.md](../config.md#state-kept-between-launches)、英語）。`forwarders.json`：PlayGuard が作成したフォワーダー（読み込めないものは `forwarders.json.bad` として残し、上書きしません。`link.conf`、`sync.conf`、`agent.conf`、Homebrewメニューの設定を含め、あるのに読めないファイルはそのままにして、初期値に置き換えず変更を拒否します）。`watch.json`：PlayGuard が最後に見た本体の状態で、PlayGuard の外で変わったことを知らせるために使います（[config.md](../config.md#watchjson)、英語。削除しても問題ありません）。`backups/`：設定のバックアップ（暗証番号は含みません）。`cache/`：最後に読み込んだプレイ記録（すべてのユーザーと、表示した各ユーザー）。次の起動時、記録を読み直している間にすぐ表示されます。これらのフォルダーができる前のバージョンのファイルは、PlayGuard が最初に起動したシステムに移されます
 - **`cache/`** — ゲームのアイコン（`icons/`、最大 16 MB、本体の言語が変わると空になります）。すべてのシステムで共有し、起動のたびに各ゲームから名前とアイコンを読み直さずに済むようにします。Atmosphère、hekate、sys-patch、ファームウェアのリリースノート（`sys_notes.json`、*本体* 用）と、PlayGuard 自身のリリースノート（*ヘルプと情報* 用）。開発者モードでは、*別のビルドをインストール* の一覧（`dev_builds.json`）
+- **`sd:/config/boreale/servers.json`**、**`lantern.json`**、**`lantern-leaving.json`**、**`companions.json`** — Lantern サーバーの情報で、本体のすべての Boréale アプリで共通の 1 つのリストです。サーバーのアドレスと名前、各サーバーへのこの本体のアクセス権（この本体用に封印）、まだ返却していないアクセス権、サーバーが案内する内容が入ります。1 つのアプリで追加または削除したサーバーは、すべてのアプリに反映されます。これらを `sd:/config/boreale/playguard/` に置いていたバージョンのファイルは、最初の起動時に移されます
 - **`sd:/config/boreale/github.json`** — *レポートを送信…* と、開発者モードでは *別のビルドをインストール* で使う GitHub のログイン情報です。この本体用に封をして保存します（SD カードをコピーしても、別の本体では何も開けません）。ログアウトすると削除されます（*ヘルプと情報 › ヘルプと診断 › GitHub アカウント*、ログイン中に表示されます）。サインインは本体のすべてのBoréaleアプリで共通で、どれか1つでログアウトするとすべてでログアウトします
 - **`gate.nro`**、**`gate-<hash>.nro`**、**`gate_*.txt`** — 保護されたフォワーダーのゲート（*保護 › 保護したHomebrew*）です。そのプログラム、暗証番号なしの時間帯、利用不可の時間、拒否後の一時停止、PlayGuard が読み込むまでの試行の記録、起動画面の表示時間（`gate_wait.txt`。起動のたびに読み込まれます）
 - **`previous_build.json`**、**`boot_check.json`** — ビルドをその場でインストールしたあとに使います。置き換えたビルドの名前（そのビルドは `.nro` の隣に `playguard.nro.previous` として残ります）と、次回の起動のチェック（最初の画面が表示されると削除されます）

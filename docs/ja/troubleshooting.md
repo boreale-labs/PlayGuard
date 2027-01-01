@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
+<!-- translated from docs/troubleshooting.md, sha256 8dd4724c5a10 -->
 # トラブルシューティング
 
 ロックされた本体を取り戻す方法、よくある問題、不具合の報告、開発者モードについて説明します。トップページは [README](../../README.md)。

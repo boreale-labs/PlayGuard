@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 8a14178364c0 -->
+<!-- translated from docs/getting-started.md, sha256 6203a8f9b0c7 -->
 # Primeros pasos
 
 De la tarjeta SD a una consola configurada para tu hijo, en unos diez minutos, y luego las tareas de todos los días. Volver al [README](../../README.md).
@@ -76,6 +76,7 @@ Una consola sin Internet: cuando ningún servidor responde, PlayGuard ofrece aju
 | Bloquear todos los juegos por ahora | *Protección › Bloquear todos los juegos*. Al desactivarlo, vuelven los límites anteriores. |
 | Pedir un descanso tras un rato de juego | *Tiempo de juego › Pausas para los ojos* ([pausas para los ojos](features.md#pausas-para-los-ojos)). |
 | Poner un tope a toda la semana | *Tiempo de juego › Límite semanal ›* ([detalles](features.md#límite-semanal)). |
+| Compartir un tiempo de juego entre una Switch y una Switch 2 | *Conexiones › Consolas vinculadas ›* ([detalles](features.md#consolas-vinculadas)). |
 | Poner una hora de dormir, o una por día | *Tiempo de juego › Hora de dormir* (*Por día* para entre semana, el fin de semana o un solo día). |
 | Proteger un homebrew en el menú HOME | *Protección › Homebrews protegidos ›* ([detalles](features.md#forwarders)). |
 | Mirar el registro | *Ayuda e info › Registros y reportes › Abrir el registro de la app* (el nivel registrado se define abajo). |

@@ -57,7 +57,7 @@ The latest release. Fixes are not backported.
   clock, and a pause also runs on the steady clock).
 - **The forwarder rules** — the rules of a forwarder made by this PlayGuard changed from the
   SD card: they are in its RomFS on the console's storage, and the gate it starts is pinned
-  by its SHA-256 (`config/playguard/gate-<hash>.nro`), so free hours added in a file, or
+  by its SHA-256 (`config/boreale/playguard/gate-<hash>.nro`), so free hours added in a file, or
   another `.nro` put in place of the gate, must not take effect.
 - **The homebrew menu's lock** — while it is locked, the homebrew menu opened from the
   console itself (the album, a game started with R held) without going through a forwarder
@@ -83,8 +83,8 @@ The latest release. Fixes are not backported.
   the card can already turn off PlayGuard's own PIN prompt in `config.json`, install the
   recovery sysmodule, or remove parental controls with any pctl tool; and, for the
   forwarders, delete the homebrew menu's lock (`atmosphere/config/override_config.ini`, by
-  design a way back, or its `config/playguard/hbmenu_lock.txt`), edit the pause after
-  refusals and the log of tries (`config/playguard/gate_pause.txt`, `gate_log.txt`) or the
+  design a way back, or its `config/boreale/playguard/hbmenu_lock.txt`), edit the pause after
+  refusals and the log of tries (`config/boreale/playguard/gate_pause.txt`, `gate_log.txt`) or the
   files a forwarder made by an earlier PlayGuard reads its hours from, or replace the
   homebrew a forwarder starts. On a console running custom firmware, any homebrew can also
   read the stored PIN from the system (`pctl:a` command 1208): PlayGuard keeps a child out

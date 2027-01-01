@@ -1,4 +1,4 @@
-<!-- translated from docs/themes.md, sha256 3026d40980e0 -->
+<!-- translated from docs/themes.md, sha256 04afb31f8219 -->
 # Thèmes et palettes
 
 PlayGuard dessine chaque écran selon deux choix des *Préférences* :
