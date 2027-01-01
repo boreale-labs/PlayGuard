@@ -238,6 +238,11 @@ bool undoable(int from, int to)
     return true;
 }
 
+bool moved_since(int level)
+{
+    return level >= 0 && level < Boreale && !folders_flow::waiting();
+}
+
 void verify_all()
 {
     ui::write_later("migrations", []() {

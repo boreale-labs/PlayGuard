@@ -44,6 +44,11 @@ int release_level(const std::string& label);
 // layout it cannot read.
 bool undoable(int from, int to);
 
+// Whether the data and the .nro moved to where a build that knows up to
+// `level` does not look (switch/boreale, config/boreale/playguard): it would
+// start empty, even before migrations.json records the step.
+bool moved_since(int level);
+
 // Every step again, whatever migrations.json records, to check that the
 // migration was complete (what is left to move is logged as a warning). Run
 // by the first build that starts well after a crash that followed a version
