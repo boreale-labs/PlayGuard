@@ -110,7 +110,7 @@ elseif (PLAYGUARD_WEB)
     # (the sources are compiled just below).
     FetchContent_Declare(zstd
         URL https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
-        URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+        URL_HASH SHA256=2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
         DOWNLOAD_EXTRACT_TIMESTAMP FALSE
         SOURCE_SUBDIR sources-only)
     FetchContent_MakeAvailable(zstd)
