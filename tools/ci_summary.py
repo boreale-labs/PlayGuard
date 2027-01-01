@@ -182,7 +182,7 @@ def cmd_header(a):
         out += [f"**{a.title.strip()}**" + (f" ({about})" if about else ""), ""]
     runner = code(a.runner)
     if a.image:
-        runner += " · " + code(a.image[:len("devkitpro/devkita64@sha256:") + 12] + "…" if "@sha256:" in a.image else a.image)
+        runner += " · " + code(a.image[:a.image.index("@sha256:") + len("@sha256:") + 12] + "…" if "@sha256:" in a.image else a.image)
     out.append(bullets([f"{branch} · {commit_link(a.repo_url, a.sha)} · {code(a.event)}",
                         f"Artifacts: `playguard-{a.label}-<component>` (`-nro` is what *Install another build* downloads"
                         + (", `-sdcard` the store zip" if a.tag else "") + ")"]))
