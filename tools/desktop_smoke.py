@@ -314,6 +314,9 @@ import sys
 import time
 import zipfile
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library", "boreale-kit", "tools"))
+import linked_apps_fixture  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "build-desktop", "playguard")
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "smoke")
@@ -1246,19 +1249,7 @@ if LINKED_APPS:
     env["PLAYGUARD_SIM_AGENT"] = "running"
     sd = os.path.join(run_dir, "playguard_data", "sd")
     boreale = os.path.join(sd, "config", "boreale")
-    os.makedirs(boreale, exist_ok=True)
-    with open(os.path.join(boreale, "relay-requests.json"), "w", encoding="utf-8") as f:
-        json.dump({"schema": 1, "requests": [{"module": "chores", "name": "Chore Chart", "version": "0.3.0", "identity": "hbl",
-                                              "program_id": "010000000000100D", "first": 1798000000, "last": 1798000000}]}, f)
-    with open(os.path.join(boreale, "relay-grants.json"), "w", encoding="utf-8") as f:
-        json.dump({"schema": 1, "apps": {"bedlamp": {"name": "Bedside Lamp", "allowed": True, "publish": True, "orders": False,
-                                                     "programs": ["hbl"], "granted_at": 1798000000}}}, f)
-    # What the agent wrote about the allowed one: its last activity and two lines of the journal.
-    with open(os.path.join(boreale, "relay-activity.json"), "w", encoding="utf-8") as f:
-        json.dump({"schema": 1, "since": 1798000000, "apps": [{"module": "bedlamp", "last": 1798000100}]}, f)
-    with open(os.path.join(boreale, "agent.log"), "w", encoding="utf-8") as f:
-        f.write("18:42:03.120 I relay app=bedlamp opened: version 1.2.0, identity hbl, protocol 1\n"
-                "18:42:04.006 I relay app=bedlamp publish state, retained, 34 B: {\"light\":\"off\",\"schedule\":\"20:30\"}\n")
+    linked_apps_fixture.write(boreale)
     os.makedirs(os.path.join(sd, "switch", "Ask-for-Time"), exist_ok=True)
     open(os.path.join(sd, "switch", "Ask-for-Time", "Ask-for-Time.nro"), "wb").close()
 if SERVER_MESSAGES:
@@ -5866,7 +5857,7 @@ if SERVER_TERMS:
         shot("09c_messages_held")
         key("Escape")
         time.sleep(2)
-        go_to("Encrypted backups", most=8)
+        go_to("Encrypted backups", direction="Up", most=8)
         key("Return")
         time.sleep(4)
         shot("09d_backups_agreement")
@@ -5990,7 +5981,7 @@ if SERVER_SHARING:
     if not document["play"]["titles"] or any(set(t) != {"title_id", "weeks"} for t in document["play"]["titles"]):
         fail("the minutes by week are not there, or say more than the game and the week: " + repr(document["play"]))
     server_page()
-    go_to("Sharing with the server")
+    go_to("Sharing with the server", direction="Up")   # the Messages line, focused first, is under it
     shot("03_history")
     key("Return")
     time.sleep(2)

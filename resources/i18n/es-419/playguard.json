@@ -2439,9 +2439,6 @@
         "published": {
             "what": "El control parental siempre se publica. Lo que se desactiva se borra del broker y se quita de Home Assistant."
         },
-        "server_messages": {
-            "what": "Quienes administran este servidor pueden escribirte aquí, y tú puedes responder."
-        },
         "restrictions": {
             "what": "Lo que el niño puede abrir y hacer sin el PIN: un nivel ya preparado según la edad, o Personalizado, cuyos ajustes eliges uno a uno. También están el sistema de clasificación y el modo VR.",
             "limits": "Es la misma configuración que en Configuración de la consola › Control parental."

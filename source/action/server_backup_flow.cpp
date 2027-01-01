@@ -67,7 +67,9 @@ app_backup_flow::App app_of(std::function<void()> refresh)
 void install()
 {
     lantern_kit::set_up({ .scopes   = { "messages" },   // the kit adds those of its other screens
-                          .services = { services::Service::BACKUPS } });
+                          .services = { services::Service::BACKUPS },
+                          // The one family PlayGuard has: the kit calls those itself, and follows the switch.
+                          .extras   = { services::Extra::COMPANIONS } });
 #ifndef __SWITCH__
     sim_lantern::install();
 #endif

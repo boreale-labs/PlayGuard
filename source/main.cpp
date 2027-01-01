@@ -31,7 +31,6 @@
 #include <aurore/cadran/view/loading_bar.hpp>
 #include <aurore/cadran/view/scroll_view.hpp>
 
-#include "action/link_seal_flow.hpp"
 #include "action/crypto_flow.hpp"
 #include "action/appearance_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
@@ -55,7 +54,7 @@
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_log_flow.hpp"
-#include "action/registry.hpp"
+#include "action/registry_flow.hpp"
 #include "action/report_sections.hpp"
 #include "action/rescue.hpp"
 #include "action/rollback_flow.hpp"
@@ -74,6 +73,7 @@
 #include "activity/rescue_activity.hpp"
 #include "activity/screen_hooks.hpp"
 #include "app.hpp"
+#include "bl_app.h"
 #include "bl_hosver.h"
 #include "kit_text.hpp"
 #include "core/gate.h"
@@ -798,12 +798,9 @@ int main(int argc, char* argv[])
     // A close request (HOME menu, quit) that arrives during a critical write is held back until it ends.
     critical_section_flow::install();
     // In the Boréale homebrews' registry, for the others to know it is there
-    // (written only when its version or place changed).
-    registry::write();
-    // Then link.conf's password, sealed for this console once every homebrew
-    // and the agent can open it, in clear otherwise (the kit's rule).
-    ui::settle_writes();
-    link_seal_flow::settle();
+    // (written only when its version or place changed), then link.conf's
+    // password sealed for this console, or in clear (the kit's rule).
+    registry_flow::start(app::build(BL_APP_VERSION_MAX), 1);   // 1: the agent carries PlayGuard's module
 
     // PlayGuard's own colours, before the window reads the theme file that
     // may change them.

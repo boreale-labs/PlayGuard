@@ -217,7 +217,11 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   `/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc` (Debian and
   Ubuntu's `fonts-noto-cjk`), or `-DPLAYGUARD_WEB_CJK_FONT=<file>`; without
   one, the build goes on with a warning and those languages show boxes.
-- The page: `index.html`, `simulator.js`; `sim_logic.js`,
+- The page: `index.html`, `theme.js` and `app.js` (what is PlayGuard's:
+  its names, its data folder, its tour and its hooks) here; the rest is
+  every Boréale app's, in
+  [`library/boreale-kit/web/`](../library/boreale-kit/web/README.md):
+  `simulator.js`; `sim_logic.js`,
   what of it touches neither the page nor PlayGuard (the languages, the URL,
   the variables, the steps' format), tested with Node (`node --test
   tests/web_page/*.test.js`, CI); `params.json`, the panel's entries;
@@ -267,7 +271,8 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   its title) for the page's header, and the page asks for PlayGuard's files
   with the commit in their URL: GitHub Pages lets browsers keep them 10
   minutes, and an old `.wasm` with a new `.js` would not start.
-- **The smoke test** (`tools/web_smoke.py`, CI's *The simulator in a
+- **The smoke test** (`library/boreale-kit/tools/web_smoke.py`, with
+  PlayGuard's scenarios in `tools/web_smoke_app.py`; CI's *The simulator in a
   browser*): the build in headless Chromium (Playwright, WebGL 2 from
   SwiftShader) must reach its first screen in each kind of start (Today,
   a tab of its own, limit reached, start-up error, Japanese);
@@ -291,7 +296,7 @@ builds `build-web/simulator/`; `make web-serve` serves it at <http://localhost:8
   (the footer clock masked); `shots/compare.json` lists the ones that
   changed and `shots/visual_diff/` shows them side by side. The pull
   request's comment says which: a report, not a gate.
-- Locally, after `make web`: `python3 tools/web_smoke.py build-web/simulator
+- Locally, after `make web`: `python3 library/boreale-kit/tools/web_smoke.py build-web/simulator
   build-web/shots` (with `pip install playwright` and `playwright install
   chromium`).
 

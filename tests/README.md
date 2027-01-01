@@ -17,7 +17,7 @@ CXX=clang++` builds them with clang (its sanitizer runtime: `libclang-rt-dev`);
 `make test SAN= COV=--coverage` with gcc leaves the `.gcda` files for `gcovr`
 in `build/host-tests/`. CI runs all three.
 
-The web simulator's page logic (`web/sim_logic.js`) is tested with Node
+The web simulator's page logic (`library/boreale-kit/web/sim_logic.js`, with `web/app.js`) is tested with Node
 instead, in `web_page/`: `node --test tests/web_page/*.test.js` (CI runs it
 with the resource checks).
 

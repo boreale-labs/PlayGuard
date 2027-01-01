@@ -80,7 +80,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      pull-requests: read   # tools/next_version.py reads the open release pull request
+      pull-requests: read   # the kit's next_version.py reads the open release pull request
     outputs:
       next_version: ${{ steps.next.outputs.next_version }}
       label: ${{ steps.label.outputs.label }}
@@ -95,9 +95,11 @@ jobs:
           sparse-checkout: |
             CMakeLists.txt
             tools/ci_summary.py
-            tools/next_version.py
+            .gitmodules
             .github/workflows/build.yml
           sparse-checkout-cone-mode: false
+      - name: The kit (its next_version.py)
+        run: git submodule update --init --depth 1 library/boreale-kit
       - name: Build label
         id: label
         env:
@@ -123,7 +125,7 @@ jobs:
         if: ${{ !inputs.tag }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: echo "next_version=$(python3 tools/next_version.py)" | tee -a "$GITHUB_OUTPUT"
+        run: echo "next_version=$(python3 library/boreale-kit/tools/next_version.py)" | tee -a "$GITHUB_OUTPUT"
       - name: Run summary
         env:
           TITLE: ${{ github.event.pull_request.title || github.event.head_commit.message || inputs.tag }}
@@ -369,12 +371,10 @@ jobs:
           check "Sources (include layers, the desktop's and the host tests' core files)" python3 tools/check_sources.py --allow-unreleased-pins .
           check "Smoke shards (every scenario in one)" python3 tools/check_smoke_shards.py .
           check "Web simulator's settings (every PLAYGUARD_SIM_* variable)" python3 library/boreale-kit/tools/check_web_params.py .
-          check "Web simulator's page logic (web/sim_logic.js)" node --test tests/web_page/*.test.js
+          check "Web simulator's page logic (web/app.js, the kit's sim_logic.js)" node --test tests/web_page/*.test.js
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
-          check "boreale.dev's capture of a release (its pull request)" python3 tools/test_boreale_shot.py
           check "Recovery sysmodule's manifest" python3 tools/test_rescue_manifest.py
           check "Recovery sysmodule's version" python3 tools/test_rescue_version.py
-          check "Agent carried in the .nro" python3 tools/test_carry_agent.py
           check "Website's console reports" python3 tools/test_console_reports.py
           check "Validated firmwares (the file, what is proposed)" python3 tools/test_validated_firmware.py
           check "Python tools compile" python3 -m py_compile tools/*.py
@@ -1007,7 +1007,7 @@ jobs:
           # A release (a vX.Y.Z tag, from release-please.yml): the header's
           # version badge shows it as stable; every other build as a development one.
           PLAYGUARD_RELEASE: ${{ inputs.tag && '1' || '0' }}
-          # The release it leads to (tools/next_version.py), shown as its version.
+          # The release it leads to (the kit's next_version.py), shown as its version.
           PLAYGUARD_NEXT_VERSION: ${{ needs.meta.outputs.next_version }}
           # The reproducibility check (below) on main, a release, a schedule
           # or a run by hand; not on a pull request nor in the merge queue,
@@ -1098,7 +1098,7 @@ jobs:
           # .nro files after --romfs with their RomFS in their assets (the PIN
           # gate's font, and something after its code for the forwarders' loader).
           # The agent's ELF only when it was compiled here: on a tag of
-          # boreale-link, its release's file is carried (tools/carry_agent.py).
+          # boreale-link, its release's file is carried (library/boreale-kit/tools/carry_agent.py).
           agent_elf=library/boreale-link/agent/out/boreale-link.elf
           [ -f "$agent_elf" ] || agent_elf=
           python3 library/boreale-kit/tools/check_nro.py sysmodule/rescue/out/playguard-rescue.elf $agent_elf --romfs playguard.nro gate/out/gate.nro

@@ -2439,9 +2439,6 @@
         "published": {
             "what": "Le contrôle parental est toujours publié. Ce qui est désactivé est effacé du broker et retiré de Home Assistant."
         },
-        "server_messages": {
-            "what": "Ceux qui gèrent ce serveur peuvent vous écrire ici, et vous pouvez leur répondre."
-        },
         "restrictions": {
             "what": "Ce que l'enfant peut ouvrir et faire sans le NIP : un niveau tout prêt selon l'âge, ou Personnalisé, dont vous choisissez chaque réglage. L'organisme de classification et le mode VR y sont aussi.",
             "limits": "Ce sont les mêmes réglages que Paramètres de la console › Contrôle parental."
