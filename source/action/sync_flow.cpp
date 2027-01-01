@@ -200,9 +200,7 @@ void post_publish(const std::string& sub, const std::string& payload, bool retai
 {
     klog::debug("link", "publish {} ({} bytes{}), {}", sub, payload.size(), retained ? ", retained" : "", A().active ? "through the agent" : "own session");
     if (A().active) {
-        if (sub == "names") sync_agent::ok(agent_client::push(AgentCmd_PushNames, payload), "names");
-        else if (sub == "week") sync_agent::ok(agent_client::push(AgentCmd_PushWeek, payload), "week");
-        else if (sub == "games") sync_agent::ok(agent_client::push(AgentCmd_PushGames, payload), "games");
+        if (sub == "names" || sub == "week" || sub == "games") sync_agent::add_doc(sub, payload);
         else if (sub.starts_with("activity/")) sync_agent::add_final(sub.substr(9), payload);
         // A report: the agent writes and publishes its own.
         return;
@@ -622,6 +620,8 @@ void agent_tick()
     if (!sync_agent::ok(agent_client::status(&st), "status")) return;
     A().status = st;
     klog::verbose("ipc", "agent status read, {} order(s) of ours waiting", s_queue.size());
+    sync_agent::flush_docs();
+    if (!A().active) return;
     sync_agent::flush_finals();
     // The integration's document, as the agent keeps it (sync/integration.json).
     if (Clock::now() - A().integration_read >= INTEGRATION_EVERY) {
@@ -710,6 +710,7 @@ void launch()
     s_old_cleared = false;
     s_names_sent.clear();
     s_week_sent.clear();
+    s_games_sent.clear();
     s_state_body.clear();
     s_read_only_sent = app::read_only() ? 1 : 0;
     aurore::Logger::info("sync: remote link started (port {}{})", s_conf.port, s_conf.tls ? ", TLS" : "");
@@ -780,11 +781,13 @@ bool agent_join()
     A().state_at = {};
     A().activity.clear();
     A().finals.clear();
+    A().docs.clear();
     s_dirty = true;
     s_finals_sent.clear();
     s_old_cleared = false;
     s_names_sent.clear();
     s_week_sent.clear();
+    s_games_sent.clear();
     s_state_body.clear();
     s_read_only_sent = app::read_only() ? 1 : 0;
     s_profiles_known = false;
