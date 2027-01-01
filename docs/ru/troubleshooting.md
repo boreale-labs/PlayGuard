@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
+<!-- translated from docs/troubleshooting.md, sha256 8dd4724c5a10 -->
 # Решение проблем
 
 Как вернуть доступ к заблокированной консоли, частые проблемы, как сообщить об ошибке и включить режим разработчика. Назад к [README](../../README.md).

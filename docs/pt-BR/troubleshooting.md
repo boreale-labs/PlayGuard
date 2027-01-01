@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
+<!-- translated from docs/troubleshooting.md, sha256 8dd4724c5a10 -->
 # Solução de problemas
 
 Como voltar a ter acesso a um console bloqueado, os problemas comuns, relatar um bug e o modo de desenvolvedor. Volte ao [README](../../README.md).

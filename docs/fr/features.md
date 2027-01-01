@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 12c9af16d9f4 -->
+<!-- translated from docs/features.md, sha256 f518afffe442 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).

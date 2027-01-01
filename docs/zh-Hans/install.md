@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
+<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
 # 安装
 
 如何安装、更新和删除 PlayGuard，以及它会在 SD 卡上写入哪些文件。安装之后：[快速上手](getting-started.md)。返回 [README](../../README.md)。

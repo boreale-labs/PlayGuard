@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
+<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
 # Instalación
 
 Cómo instalar, actualizar y quitar PlayGuard, y qué escribe en la tarjeta SD. Una vez instalado: [primeros pasos](getting-started.md). Volver al [README](../../README.md).

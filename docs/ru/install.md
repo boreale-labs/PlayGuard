@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
+<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
 # Установка
 
 Как установить, обновить и удалить PlayGuard и что он записывает на SD-карту. После установки: [начало работы](getting-started.md). Назад к [README](../../README.md).

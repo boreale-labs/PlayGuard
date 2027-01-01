@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 8a14178364c0 -->
+<!-- translated from docs/getting-started.md, sha256 6203a8f9b0c7 -->
 # Einstieg
 
 Von der SD-Karte zu einer Konsole, die für Ihr Kind eingerichtet ist, in etwa zehn Minuten, dann die alltäglichen Aufgaben. Zurück zum [README](../../README.md).
@@ -76,6 +76,7 @@ Eine Konsole ohne Internet: Wenn kein Server antwortet, bietet PlayGuard an, die
 | Vorerst alle Spiele zu sperren | *Schutz › Alle Spiele sperren*. Ausgeschaltet kommen die vorherigen Limits zurück. |
 | Nach einer längeren Spielzeit eine Pause zu verlangen | *Spielzeit › Augenpausen* ([Pausen für die Augen](features.md#pausen-für-die-augen)). |
 | Die ganze Woche zu begrenzen | *Spielzeit › Wochenlimit ›* ([Details](features.md#wochenlimit)). |
+| Eine Spielzeit zwischen einer Switch und einer Switch 2 zu teilen | *Verbindungen › Verknüpfte Konsolen ›* ([Details](features.md#verknüpfte-konsolen)). |
 | Eine Schlafenszeit festzulegen, auch pro Tag | *Spielzeit › Gute-Nacht-Alarm* (*Pro Tag* für die Wochentage, das Wochenende oder einen einzelnen Tag). |
 | Ein Homebrew im HOME-Menü zu schützen | *Schutz › Geschützte Homebrews ›* ([Details](features.md#forwarder)). |
 | Das Protokoll anzusehen | *Hilfe und Info › Protokolle und Berichte › Protokoll der App öffnen* (die aufgezeichnete Stufe wird darunter festgelegt). |

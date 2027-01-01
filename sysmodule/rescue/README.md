@@ -14,7 +14,7 @@ the module leaves a report.
 ## What it does
 
 At boot the module looks for a file named `RESCUE` (or `RESCUE.txt`) in
-`sd:/config/playguard/` (where PlayGuard keeps its files):
+`sd:/config/boreale/playguard/` (where PlayGuard keeps its files):
 
 - **present, empty or any text** → it unlocks parental controls temporarily,
   using the PIN the console already stores, exactly as the system PIN screen
@@ -42,7 +42,7 @@ The report is a plain file, so PlayGuard does not take its word for it. It
 opens the recovery actions (set a new PIN, delete everything) only when the
 console's state agrees with the report and, after an unlock, when the report
 carries the module's **proof**: PlayGuard keeps a random challenge in
-`config/playguard/rescue_nonce` (a new one at every start, so a report is
+`config/boreale/playguard/rescue_nonce` (a new one at every start, so a report is
 believed only at the first start after the boot that wrote it), and the
 module adds to its report that challenge and an HMAC-SHA256 of the report,
 which PlayGuard computes again. Its key is made of the PIN the console
@@ -70,20 +70,20 @@ when:
 - **a `RESCUE` request is there** (either mode): the request that unlocks
   parental controls opens the homebrew menu too;
 - **Atmosphère was updated since it was locked** (the version PlayGuard wrote
-  in `config/playguard/hbmenu_lock.txt` is not the one running, read from
+  in `config/boreale/playguard/hbmenu_lock.txt` is not the one running, read from
   exosphère): its signature patches may lag behind, and no forwarder starts
   without them, PlayGuard's own included.
 
 Neither is something a child can do from the console. Deleting a forwarder,
 which anyone can do in System Settings, lifts nothing. The outcome goes to
-`config/playguard/hbmenu_lock_report.txt`; PlayGuard tells it at its next
+`config/boreale/playguard/hbmenu_lock_report.txt`; PlayGuard tells it at its next
 start, records it in the change history, offers to lock again and removes
 the report. A file without PlayGuard's block is never written. At the boot
 after an unlock, the module also takes away the block of Atmosphère's
 defaults the unlock wrote back (needed only until the console restarts).
 
 The lock does not need the module: without it, deleting the file from a
-computer (or putting PlayGuard's backup, `config/playguard/override_config.ini.backup`,
+computer (or putting PlayGuard's backup, `config/boreale/playguard/override_config.ini.backup`,
 back) and restarting undoes it.
 
 ## How to use it
@@ -100,7 +100,7 @@ back) and restarting undoes it.
    PlayGuard leaves `restart_pending` next to the module, with the version
    that still runs, and the module removes it at boot.
 2. When you are locked out: put the SD card in a computer, create an empty file
-   `config/playguard/RESCUE` (or `RESCUE.txt`; to delete everything instead,
+   `config/boreale/playguard/RESCUE` (or `RESCUE.txt`; to delete everything instead,
    write `delete` on a line of its own), put the card back, turn the
    console on. Open PlayGuard and finish from the recovery screen. (PlayGuard
    must have been opened once since the module was installed: that leaves the

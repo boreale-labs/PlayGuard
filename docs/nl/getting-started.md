@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 8a14178364c0 -->
+<!-- translated from docs/getting-started.md, sha256 6203a8f9b0c7 -->
 # Aan de slag
 
 Van de SD-kaart tot een console die voor je kind is ingesteld, in ongeveer tien minuten, en daarna de dagelijkse taken. Terug naar de [README](../../README.md).
@@ -76,6 +76,7 @@ Een console zonder internet: als geen enkele server antwoordt, biedt PlayGuard a
 | Voorlopig alle games te blokkeren | *Bescherming › Alle games blokkeren*. Zet je het uit, dan komen de vorige limieten terug. |
 | Een pauze te vragen na een tijd spelen | *Speeltijdtimer › Oogpauzes* ([pauzes voor de ogen](features.md#pauzes-voor-de-ogen)). |
 | De hele week te begrenzen | *Speeltijdtimer › Weeklimiet ›* ([details](features.md#weeklimiet)). |
+| Eén speeltijd te delen tussen een Switch en een Switch 2 | *Verbindingen › Gekoppelde consoles ›* ([details](features.md#gekoppelde-consoles)). |
 | Een bedtijd in te stellen, of één per dag | *Speeltijdtimer › Bedtijd* (*Per dag* voor doordeweeks, het weekend of één dag). |
 | Een homebrew in het HOME-menu te beveiligen | *Bescherming › Beveiligde homebrews ›* ([details](features.md#forwarders)). |
 | Het logboek te bekijken | *Hulp en info › Logboeken en rapporten › Logboek van de app openen* (het opgenomen niveau stel je eronder in). |
