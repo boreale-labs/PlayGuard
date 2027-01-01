@@ -54,14 +54,13 @@ SCREENS = {
     "extra_time": ("en-US", "", ["Right", "Right", "Right", "Right", "Return"]),
     "child_view": ("en-US", "", ["Right", "Down", "Right", "Return"]),
     "notifications": ("en-US", "", ["y"]),
-    # The tour's "new" scenes. Play timer's Weekly limit set to 10 h (the last
-    # keys only wait for its toast to go), its Eye-care pauses every 45 min (a
-    # timer that only warns, the agent installed: breaks), and Activity's Whole history.
-    "week_budget": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 2 + ["Return", "Return"] + ["Down"] * 4
-                    + ["Return", "Right", "Return", "Up", "Up", "Up"]),
-    "breaks": ("en-US", "play_timer", ["Right"] + ["Up"] * 12 + ["Down"] * 5 + ["Return", "Return", "Down", "Down", "Return", "Up", "Up"],
-               "breaks"),
-    "activity_history": ("en-US", "activity", ["Right"] * 7 + ["Left", "Left", "Return"] + ["Up"] * 6 + ["Down"] * 5 + ["Return"]),
+    # The tour's "new" scene, 1.5.0's three: Connections' Linked consoles, the
+    # Switch 2's request accepted (the last keys only wait for its toast to go);
+    # the child view once Ⓧ asked for more time ("x": the middle click); and
+    # Backups' Full backup (everything saved in one file).
+    "linked_consoles": ("en-US", "connections", ["Right", "Down", "Return", "Return", "Return"] + ["Up"] * 5, "linked"),
+    "time_request": ("en-US", "", ["x", "Up", "Return", "Up", "Up"], "asking"),
+    "full_backup": ("en-US", "backups", ["Right", "Down", "Down", "Down", "Return"]),
     # Console behind on everything (UPDATES, below), its System versions: the release notes of the
     # firmware (its next version), Atmosphère, hekate and sys-patch.
     "notes_firmware": ("en-US", "console", ["Right", "Up", "Up", "Return", "Return"], "updates"),
@@ -141,7 +140,8 @@ def take(name, lang, tab, keys, sim=None, setup=None, clip=None):
             return any(text in l for l in open(log_path, errors="replace"))
 
         entrance = clip and clip.get("entrance")
-        for wanted in ("start-up: first screen ready",) + (() if entrance else ("games: start-up check done",)):
+        checked = () if entrance or config.get("start_child") else ("games: start-up check done",)   # no check on the child view
+        for wanted in ("start-up: first screen ready",) + checked:
             for _ in range(240):
                 if logged(wanted):
                     break
@@ -151,7 +151,10 @@ def take(name, lang, tab, keys, sim=None, setup=None, clip=None):
             else:
                 sys.exit(f"{name}: no {wanted!r} in 60 s ({log_path})")
         def press(k, pause=1.2):
-            subprocess.run(["xdotool", "keydown", k, "sleep", "0.02", "keyup", k])
+            if k == "x":   # Ⓧ: the desktop build reads it from the middle mouse button
+                subprocess.run(["xdotool", "mousemove", "640", "40", "mousedown", "2", "sleep", "0.05", "mouseup", "2"])
+            else:
+                subprocess.run(["xdotool", "keydown", k, "sleep", "0.02", "keyup", k])
             time.sleep(pause)
 
         if not entrance:
@@ -214,14 +217,33 @@ def gate():
 
 
 def agent(data, config):
-    """The Boréale agent on the SD card (tools/desktop_smoke.py's breaks scenario): it applies the pauses."""
+    """The Boréale agent on the SD card (tools/desktop_smoke.py's put_agent): it applies the pauses."""
     contents = os.path.join(data, "sd", "atmosphere", "contents", "4200000000504741")
     os.makedirs(os.path.join(contents, "flags"))
     open(os.path.join(contents, "exefs.nsp"), "wb").write(b"PFS0" + b"made-up agent" * 64)
     open(os.path.join(contents, "version.txt"), "w").write("version=9.9.9\n")
 
 
-CONSOLES = {"updates": (UPDATES, behind), "breaks": ({"ALARM_ONLY": "1"}, agent), "forwarders": ({"FORWARDERS": "1"}, None)}
+def broker(data, config):
+    """The agent holding the link to a broker (desktop_smoke.py's linked and timerequest scenarios)."""
+    agent(data, config)
+    os.makedirs(os.path.join(data, "sd", "config", "boreale"))
+    open(os.path.join(data, "sd", "config", "boreale", "link.conf"), "w").write(
+        "schema=1\nenabled=1\nhost=127.0.0.1\nport=1\nallow_anonymous=1\nconsole_id=5a0c3e11\nconsole_name=Family Switch\n")
+
+
+def asking(data, config):
+    """Time requests on, and PlayGuard starting on the child view."""
+    broker(data, config)
+    open(os.path.join(data, "sync.conf"), "w").write("policy=ask\nremote_timer_writes=1\npoll_s=10\ntime_requests=1\n")
+    config.update(start_child=True, intro=False)
+
+
+AGENT = {"AGENT": "running", "MODULES": "agent:running"}
+# A made-up Switch 2 that asks for a link (source/sim/sim_group.cpp).
+LINKED = {**AGENT, "GROUP": "7b21c9d4|Mia's Switch 2|switch2|asks|10|Alice,Mia"}
+CONSOLES = {"updates": (UPDATES, behind), "linked": (LINKED, broker), "asking": (AGENT, asking),
+            "forwarders": ({"FORWARDERS": "1"}, None)}
 
 # The tour's clips (images/screenshots/clips/<name>.webm, branding/tour.html):
 # the screen as it moves, recorded while its keys are pressed. name: (language,
