@@ -59,6 +59,14 @@ Old still_used(const std::string& data_dir);
 // Returns how many files were copied or removed.
 size_t keep_gates(const std::string& from, const std::string& to, const Old& old);
 
+// What a shortcut made before starts must be this build: the earlier .nro of
+// an install by hand (the zip extracted beside it) is still the release
+// before, which would start on an emptied folder. Writes `self` (the running
+// .nro, at its new place) over every earlier one of ours that is not newer,
+// or at the usual earlier place when none is left: started there, it hands
+// over to the new one (util/app_nro take()). Returns the files written.
+size_t hand_over(const std::string& sd_root, const std::string& self, const std::string& version);
+
 // The full paths of the icons folder kept by every system (forwarders.json,
 // game_covers.json and the settings backups) named where the folder is now.
 // Returns the files rewritten.

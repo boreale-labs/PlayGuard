@@ -236,13 +236,16 @@ void tidy_old_places()
     if (waiting()) return;
     const folders_takeover::Old old = folders_takeover::still_used(paths::data_dir());
     folders_takeover::keep_gates(from_dir(), paths::data_dir(), old);
-    if (!old.nro && !old.unknown)
+    if (old.nro)
+        folders_takeover::hand_over(paths::sd_root(), app::self_path(), app::version());
+    else if (!old.unknown)
         app_nro::log(app_nro::remove_earlier(paths::sd_root(), app::self_path(), app::version()));
 }
 
 size_t finish()
 {
     size_t                 changed = folders_takeover::rewrite_icons(paths::data_dir());
+    if (app::switch2()) return changed;   // no recovery module there, even with a Switch 1's on the card
     const modules::Module& m       = modules::get(modules::Id::Rescue);
     const std::string      root    = paths::sd_root();
     const modules::State   state   = modules::state(root, m);
