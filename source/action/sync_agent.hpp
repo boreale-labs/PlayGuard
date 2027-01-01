@@ -1,7 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 // sync_agent — what PlayGuard keeps of its session on the agent sysmodule
-// (util/agent_client, pg:agent): the link's state, the finished days waiting
-// for room, the calls' results, the session's end. UI thread only.
+// (util/agent_client, pg:agent): the link's state, the documents and
+// finished days waiting for it, the calls' results, the session's end. UI thread only.
 // sync_flow decides when the agent is joined and what is pushed.
 #pragma once
 
@@ -10,6 +10,7 @@
 #include <string>
 #include <utility>
 
+#include "action/agent_docs_logic.hpp"
 #include "sync/agent_ipc.h"
 
 namespace sync_agent
@@ -28,6 +29,7 @@ struct State
     bool hold = false;      // an update of the agent runs
     std::string activity;   // today's activity as the agent holds it
     std::deque<std::pair<std::string, std::string>> finals;   // date, document: waiting for room
+    agent_docs_logic::Waiting docs;   // names, week, games: not taken yet
 };
 
 State& state();
@@ -42,6 +44,9 @@ bool ok(Result rc, const char* what);
 // A finished day, kept until the agent has room (the oldest are dropped).
 void add_final(const std::string& date, const std::string& doc);
 void flush_finals();
+// A play document (names, week, games), kept until the agent takes it.
+void add_doc(const std::string& name, const std::string& doc);
+void flush_docs();
 // PlayGuard's session on the agent ends.
 void leave();
 void lost();

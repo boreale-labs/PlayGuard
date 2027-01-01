@@ -83,6 +83,23 @@ void add_final(const std::string& date, const std::string& doc)
     flush_finals();
 }
 
+void flush_docs()
+{
+    if (!S.active) return;
+    S.docs.flush([](const std::string& name, const std::string& doc) -> uint32_t {
+        const AgentCmd cmd = name == "names" ? AgentCmd_PushNames : name == "week" ? AgentCmd_PushWeek : AgentCmd_PushGames;
+        const Result rc = agent_client::push(cmd, doc);
+        ok(rc, name.c_str());   // may end the session: the list goes with it
+        return rc;
+    });
+}
+
+void add_doc(const std::string& name, const std::string& doc)
+{
+    S.docs.put(name, doc);
+    flush_docs();
+}
+
 // PlayGuard's session on the agent ends: it reads the console by itself
 // again, and answers the orders it handed out "waiting" (they stay on the
 // broker).
@@ -93,6 +110,7 @@ void leave()
     S.active = false;
     if (s_on_leave) s_on_leave();
     S.finals.clear();
+    S.docs.clear();
 }
 
 void lost()
