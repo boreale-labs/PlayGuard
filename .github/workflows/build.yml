@@ -529,7 +529,9 @@ jobs:
     needs: [ changes ]
     if: needs.changes.outputs.desktop == 'true'
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    # Cold (an Aurore bump or a new toolchain rebuilds everything) it passes 20
+    # minutes, and a build cut short saves no cache for the next one.
+    timeout-minutes: 40
     env:
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
