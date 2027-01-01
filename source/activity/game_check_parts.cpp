@@ -8,6 +8,7 @@
 #include "action/game_cover.hpp"
 #include "action/game_icons.hpp"
 #include "action/play_data.hpp"
+#include "action/settings_facts.hpp"
 #include "app.hpp"
 #include "util/title_id.hpp"
 
@@ -211,4 +212,12 @@ void round_button(aurore::Button* button)
     button->setCornerRadius(24);
     button->setHighlightCornerRadius(24);
 }
+std::string group_heading(GameCategory category, size_t count)
+{
+    const int n = (int)count;
+    if (category == GC_CAT_FIX && !settings_facts::on_this_model(settings_rules::Setting::ChangeGames))
+        return aurore::getStr("playguard/games/groups/fix_switch2", n);
+    return aurore::getStr(std::string("playguard/games/groups/") + category_key(category), n);
+}
+
 }   // namespace game_check_parts
