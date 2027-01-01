@@ -20,6 +20,7 @@ void install()
     rollback_flow::Hooks& h = rollback_flow::hooks();
     h.release_level = [](const std::string& label) { return migration_flow::release_level(label); };
     h.undoable = [](int level, int previous) { return migration_flow::undoable(level, previous); };
+    h.moved = [](int previous_level) { return migration_flow::moved_since(previous_level); };
     h.going_back = [](int previous_level, const migrations::Log& log) { migration_flow::going_back(previous_level, log); };
     h.verify_all = []() { migration_flow::verify_all(); };
     // The system's PIN screen, not PlayGuard's (which may be what crashed);
