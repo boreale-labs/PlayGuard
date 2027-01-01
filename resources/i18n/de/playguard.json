@@ -2285,7 +2285,6 @@
         "write_err": "Die Pausen konnten nicht auf der SD-Karte gespeichert werden."
     },
     "server": {
-        "backups": "Verschlüsselte Sicherungen",
         "signed_out": "Neu anmelden",
         "parts": {
             "activity": "Spielverlauf",
@@ -2439,9 +2438,6 @@
         },
         "published": {
             "what": "Die Altersbeschränkungen werden immer veröffentlicht. Was ausgeschaltet ist, wird vom Broker gelöscht und aus Home Assistant entfernt."
-        },
-        "server_backups": {
-            "what": "Wird auf dieser Konsole verschlüsselt, bevor sie gesendet wird: Der Server kann sie nicht lesen. Nach Ihrer Zustimmung sendet PlayGuard höchstens eine pro Tag, wenn sich etwas geändert hat. Nie enthalten: die PIN, Ihre Server und deren Zugänge."
         },
         "server_messages": {
             "what": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten."

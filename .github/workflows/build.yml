@@ -191,7 +191,7 @@ jobs:
         states: gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept
         hbmenu: hbmenu outside moved full_backup
         homebrew: homebrew library rescue cadranunlocked horizonunlocked game_covers
-        developer: devbuild forwarders game_names atlas_covers server_backup
+        developer: devbuild forwarders game_names atlas_covers server_backup server_services
         system: switch2 switch2hen switch2agent switch2probe update errors sysnotes rollback activity_import week_budget packkeep server_messages
         link: sync sync-311 agent timerequest timerequest-link agent-update agent-rollback modules linked linked_apps cleartext +mosquitto +mosquitto-clients
       # Every Cadran tab, a few common dialogs and the child screen in the 15

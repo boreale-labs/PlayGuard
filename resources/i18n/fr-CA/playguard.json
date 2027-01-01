@@ -2285,7 +2285,6 @@
         "write_err": "Les pauses n’ont pas pu être enregistrées sur la carte SD."
     },
     "server": {
-        "backups": "Sauvegardes chiffrées",
         "signed_out": "À reconnecter",
         "parts": {
             "activity": "historique de jeu",
@@ -2439,9 +2438,6 @@
         },
         "published": {
             "what": "Le contrôle parental est toujours publié. Ce qui est désactivé est effacé du broker et retiré de Home Assistant."
-        },
-        "server_backups": {
-            "what": "Chiffrée sur cette console avant de partir : le serveur ne peut pas la lire. Une fois votre accord donné, PlayGuard en envoie une par jour au plus, quand quelque chose a changé. Jamais dedans : le NIP, vos serveurs et leurs accès."
         },
         "server_messages": {
             "what": "Ceux qui gèrent ce serveur peuvent vous écrire ici, et vous pouvez leur répondre."
