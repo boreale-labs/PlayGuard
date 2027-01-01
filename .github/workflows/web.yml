@@ -238,7 +238,7 @@ jobs:
         with:
           path: ~/.cache/ccache
           key: ccache-web-${{ env.EMSDK_VERSION }}-${{ github.sha }}
-      # The simulator in headless Chromium (tools/web_smoke.py): it must reach
+      # The simulator in headless Chromium (the kit's web_smoke.py): it must reach
       # its first screen in each kind of start, move the time on and take a
       # live setting without a restart, add the CJK font, keep its state with
       # keep=1. Its screens go with the site, for the pull request's comment
@@ -254,7 +254,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/playwright"
           "$RUNNER_TEMP/playwright/bin/pip" install -q "playwright==$PLAYWRIGHT_VERSION"
           "$RUNNER_TEMP/playwright/bin/python" -m playwright install chromium
-          "$RUNNER_TEMP/playwright/bin/python" -u tools/web_smoke.py build-web/simulator build-web/shots
+          "$RUNNER_TEMP/playwright/bin/python" -u library/boreale-kit/tools/web_smoke.py build-web/simulator build-web/shots
       # Main's simulator and its smoke test's screens, when this build does
       # not make its own.
       - name: Main's simulator
@@ -454,7 +454,7 @@ jobs:
               echo "| \`$(basename "$f")\` | $(( $(stat -c %s "$f") / 1024 )) KiB | $(( $(gzip -9c "$f" | wc -c) / 1024 )) KiB |"
             done
             echo
-            echo "Starts in headless Chromium (s, page load to first screen, tools/web_smoke.py):"
+            echo "Starts in headless Chromium (s, page load to first screen, library/boreale-kit/tools/web_smoke.py):"
             echo
             echo '```'
             cat build-web/shots/timings.json

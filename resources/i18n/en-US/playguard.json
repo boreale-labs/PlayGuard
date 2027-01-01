@@ -2439,9 +2439,6 @@
         "published": {
             "what": "The parental controls are always published. What is turned off is cleared from the broker and removed from Home Assistant."
         },
-        "server_messages": {
-            "what": "The people who run this server can write to you here, and you can answer."
-        },
         "restrictions": {
             "what": "What the child may open and do without the PIN: a ready-made level by age, or Custom, whose settings you choose one by one. The rating organisation and VR mode are there too.",
             "limits": "These are the same settings as System Settings › Parental Controls."

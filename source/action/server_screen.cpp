@@ -21,7 +21,6 @@
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 
-using namespace aurore::literals;
 using lantern_kit::Server;
 using server_list::State;
 using settings_lines::Line;
@@ -110,18 +109,7 @@ Lines offers(const Server& server)
         return now && !now->uid.empty() && maintenance_flow::closed(*now);
     };
 
-    Line messages = settings_lines::opens("pg_messages", "bell", "kit/messages/title"_i18n, message_links::detail, []() {
-        klog::info("server", "Lantern server: messages asked");
-        message_links::open([]() {});
-    });
-    messages.applies = [id]() {
-        if (!usable(id)) return false;
-        message_links::look([]() {});
-        return message_links::shown();
-    };
-    messages.help = "playguard/help/server_messages";
-
-    return { again, messages };
+    return { again };
 }
 }   // namespace
 
@@ -129,9 +117,11 @@ void install()
 {
     servers_flow::App app;
     app.offers    = offers;
-    // The backups are a service of each server's page (SPEC.md § 5.12). Its
-    // messages keep the line above: PlayGuard reads those of the server in use only.
-    app.services.backups = [](const Server&) { return server_backup_flow::app(); };
+    // The backups and the messages are services of each server's page (SPEC.md § 5.12).
+    // PlayGuard reads the messages of the server in use only: that page's line opens
+    // the conversation, another's the settings.
+    app.services.backups  = [](const Server&) { return server_backup_flow::app(); };
+    app.services.messages = true;
     app.note      = [](const Server& server) {
         if (!usable(server.id)) return std::string();
         // Asked from the list already: a page then opens with its lines.

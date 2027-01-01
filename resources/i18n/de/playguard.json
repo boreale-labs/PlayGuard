@@ -2439,9 +2439,6 @@
         "published": {
             "what": "Die Altersbeschränkungen werden immer veröffentlicht. Was ausgeschaltet ist, wird vom Broker gelöscht und aus Home Assistant entfernt."
         },
-        "server_messages": {
-            "what": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten."
-        },
         "restrictions": {
             "what": "Was das Kind ohne Geheimzahl öffnen und tun darf: eine fertige Stufe nach Alter oder „Nutzerdefiniert“, deren Einstellungen Sie einzeln wählen. Auch das Alterseinstufungssystem und der VR-Modus stehen dort.",
             "limits": "Dies sind dieselben Einstellungen wie unter Systemeinstellungen › Altersbeschränkungen."

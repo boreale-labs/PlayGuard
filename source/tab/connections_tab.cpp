@@ -90,19 +90,14 @@ Lines ConnectionsTab::menu()
     };
     // The apps of other authors that use the console's link: the kit's screen,
     // behind the parent's code, as every change it makes (screen_hooks).
-    Line apps = settings_lines::opens("bh_linked_apps", "shield", kit_text::str("linked/title"), []() { return LinkedAppsActivity::summary(); }, []() {
+    Line apps = LinkedAppsActivity::line("bh_linked_apps", []() {
         if (!pin_lock::confirm()) {
             klog::info("tab", "connections: linked apps refused: no PIN");
-            return ui::refuse(pin_lock::refusal_text());
+            ui::refuse(pin_lock::refusal_text());
+            return false;
         }
-        klog::debug("tab", "connections: linked apps opened");
-        aurore::Application::pushActivity(new LinkedAppsActivity());
+        return true;
     });
-    apps.todo = []() {   // an app waits for the parent's answer
-        const char* color = nullptr;
-        LinkedAppsActivity::summary(&color);
-        return color && std::string(color) == TODO;
-    };
     return { settings_lines::opens("bh_remote", "home", "playguard/sync/title"_i18n, {}, []() { aurore::Application::pushActivity(new SyncActivity()); }),
              linked,
              server_screen::line(),

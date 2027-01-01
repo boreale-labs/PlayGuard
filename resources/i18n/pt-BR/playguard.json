@@ -2439,9 +2439,6 @@
         "published": {
             "what": "O controle dos pais é sempre publicado. O que estiver desativado é apagado do broker e removido do Home Assistant."
         },
-        "server_messages": {
-            "what": "Quem administra este servidor pode escrever para você aqui, e você pode responder."
-        },
         "restrictions": {
             "what": "O que a criança pode abrir e fazer sem o PIN: um nível pronto por idade, ou Personalizado, cujas configurações você escolhe uma a uma. O sistema de classificação e o modo VR também estão lá.",
             "limits": "São as mesmas opções de Configurações do console › Controle dos pais."

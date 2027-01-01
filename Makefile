@@ -85,7 +85,7 @@ all: rescue agent
 # The build has never run on a console. The result is playguard-switch2.nro.
 SWITCH2_BUILD := build-switch2
 switch2:
-	@MAKE="$(MAKE)" python3 tools/carry_agent.py --switch2 $(AGENT_CARRIED)-switch2
+	@MAKE="$(MAKE)" python3 library/boreale-kit/tools/carry_agent.py --switch2 $(AGENT_CARRIED)-switch2
 	@. "$$DEVKITPRO/switch2vars.sh" && aarch64-none-elf-cmake -B $(SWITCH2_BUILD) -S . -DAURORE_PLATFORM=SWITCH2 \
 	    -DAURORE_GRAPHICS=DEKO3D $(CMAKE_ARGS) && cmake --build $(SWITCH2_BUILD) --target $(TARGET).nro -j $(JOBS)
 	@cp $(SWITCH2_BUILD)/$(TARGET).nro $(TARGET)-switch2.nro
@@ -143,13 +143,13 @@ dist-rescue: rescue
 # other Boréale homebrews): its own asset too. It starts at boot (boot2.flag) and
 # can be started or stopped without a reboot. It goes by boreale-link's version,
 # never PlayGuard's: the release's own file when the submodule is on a tag, else
-# compiled from its commit, and saying so (tools/carry_agent.py). A release of
+# compiled from its commit, and saying so (library/boreale-kit/tools/carry_agent.py). A release of
 # PlayGuard (PLAYGUARD_RELEASE, CI's) carries a release of the agent, or fails.
 AGENT_TID := 4200000000504741
 AGENT_DIR := library/boreale-link/agent
 AGENT_CARRIED := build-agent
 agent:
-	@MAKE="$(MAKE)" CARRY_RELEASE_ONLY="$(PLAYGUARD_RELEASE)" python3 tools/carry_agent.py $(AGENT_CARRIED)
+	@MAKE="$(MAKE)" CARRY_RELEASE_ONLY="$(PLAYGUARD_RELEASE)" python3 library/boreale-kit/tools/carry_agent.py $(AGENT_CARRIED)
 
 dist-agent: agent
 	@echo making agent dist ...
@@ -631,11 +631,8 @@ check: test
 	python3 tools/check_sources.py --allow-unreleased-pins .
 	python3 tools/check_smoke_shards.py .
 	python3 tools/test_pins_repin.py
-	python3 tools/test_boreale_shot.py
-	python3 tools/test_pack_catalogs.py
 	python3 tools/test_rescue_manifest.py
 	python3 tools/test_rescue_version.py
-	python3 tools/test_carry_agent.py
 	python3 tools/test_validated_firmware.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync
 	python3 tools/gen_compat.py . $(BUILD)/compat.json

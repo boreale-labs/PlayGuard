@@ -2439,9 +2439,6 @@
         "published": {
             "what": "Het ouderlijk toezicht wordt altijd gepubliceerd. Wat is uitgeschakeld, wordt van de broker gewist en uit Home Assistant verwijderd."
         },
-        "server_messages": {
-            "what": "Wie deze server beheert, kan je hier schrijven, en je kunt antwoorden."
-        },
         "restrictions": {
             "what": "Wat het kind zonder de pincode mag openen en doen: een kant-en-klaar niveau op leeftijd, of Aangepast, waarvan je elke instelling zelf kiest. Ook de classificatie-instantie en de VR-modus staan er.",
             "limits": "Dit zijn dezelfde instellingen als in Systeeminstellingen › Ouderlijk toezicht."

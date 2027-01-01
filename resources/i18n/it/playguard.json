@@ -2439,9 +2439,6 @@
         "published": {
             "what": "Il filtro famiglia viene sempre pubblicato. Ciò che è disattivato viene cancellato dal broker e rimosso da Home Assistant."
         },
-        "server_messages": {
-            "what": "Chi gestisce questo server può scriverti qui, e tu puoi rispondere."
-        },
         "restrictions": {
             "what": "Ciò che il bambino può aprire e fare senza il PIN: un livello già pronto in base all'età, oppure Personalizzato, di cui scegli ogni impostazione. Ci sono anche il sistema di classificazione e la modalità VR.",
             "limits": "Sono le stesse impostazioni di Impostazioni di sistema › Filtro famiglia."
