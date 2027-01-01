@@ -106,6 +106,7 @@ class DashboardTab : public TabBase
     // The extra-time amounts' chips, the first one standing out when little
     // time is left (show_low).
     std::vector<aurore::Box*> amount_chips;
+    aurore::Label* extra_words = nullptr;   // "Extra time", before the amounts
 
     // refresh()'s sections.
     void show_headline(bool unlocked, const overview::TodayLog& log);

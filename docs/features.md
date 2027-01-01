@@ -143,7 +143,7 @@ Under it, what stops play first:
 - **Stop for today**, **Child view**.
 - **Today's limit…**: today's limit picked there and then, written after one confirmation.
 - **The profile in force**, by its name, once a profile is saved (*Profiles…* when none matches): Ⓐ lists them, the one in force ticked, to put another in force after one confirmation (the days that change), or *Manage the profiles…*.
-- While parental controls are unlocked, **Turn back on** comes first, the row's whole width, and *Extra time* steps aside.
+- While parental controls are unlocked, **Turn back on** comes first and *Extra time* stays beside it: give time first, then turn parental controls back on, and the game goes on. Giving time does not lock the console again. Without a limit today, **Turn back on** takes the row's whole width.
 - With no limit on any day, **Set the week's limits** opens the week on *Play timer*.
 
 ### The cards and pills

@@ -90,7 +90,9 @@ int suspend_warning_min(const PtState& pt, int weekday, const uint16_t new_days[
 bool can_add_extra_time(const PtState& pt, int weekday, bool read_only)
 {
     if (read_only || weekday < 0 || weekday > 6) return false;
-    return pt.fw_supported && pt.valid && pt.enabled_valid && pt.enabled &&
+    // Unlocked for now, the console says its timer is off; the limits still stand.
+    const bool applies = (pt.enabled_valid && pt.enabled) || (pt.temporary_unlocked_valid && pt.temporary_unlocked);
+    return pt.fw_supported && pt.valid && applies &&
            pt.day_min[weekday] != PT_DAY_NOLIMIT && pt.day_min[weekday] < 1440;
 }
 

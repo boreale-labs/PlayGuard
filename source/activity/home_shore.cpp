@@ -89,7 +89,7 @@ class Today : public std::enable_shared_from_this<Today>
     struct Offer
     {
         enum Kind { NONE, EXTRA, RELOCK, SETUP, LIMIT } kind = NONE;
-        bool             stop = false, read_only = false;
+        bool             extra = false, stop = false, read_only = false;
         std::vector<int> amounts;
 
         bool operator==(const Offer&) const = default;
@@ -346,7 +346,9 @@ Today::Offer Today::offer() const
     if (r.unlocked && !o.read_only) o.kind = Offer::RELOCK;
     else if (pt_logic::can_add_extra_time(r.pt, today, false)) o.kind = Offer::EXTRA;
     else if (r.pt.fw_supported && r.pt.valid && !o.read_only) o.kind = pt_configured(r.pt.block) ? Offer::LIMIT : Offer::SETUP;
-    if (o.kind == Offer::EXTRA) o.amounts = config::get().extra_amounts;
+    // Unlocked: time can be given before locking again, so that the game goes on.
+    o.extra = o.kind == Offer::EXTRA || (o.kind == Offer::RELOCK && pt_logic::can_add_extra_time(r.pt, today, false));
+    if (o.extra) o.amounts = config::get().extra_amounts;
     return o;
 }
 
@@ -392,14 +394,21 @@ void Today::show_actions()
     if (!this->actions->getChildren().empty()) klog::debug("home", "today: other actions to offer (kind {})", (int)this->offered.kind);
     this->actions->reset();
     aurore::Label* name = nullptr;
+    const auto add_extra = [this, &name]() {
+        name = scene::words("playguard/cadran/today/extra"_i18n, 21, "cadran/text", true);
+        name->setMarginRight(aurore::dp(6));   // clear of the first amount's light
+        this->actions->add(name);
+        this->add_amounts(this->offered.read_only);
+    };
     switch (this->offered.kind) {
-        case Offer::EXTRA:
-            name = scene::words("playguard/cadran/today/extra"_i18n, 21, "cadran/text", true);
-            name->setMarginRight(aurore::dp(6));   // clear of the first amount's light
-            this->actions->add(name);
-            this->add_amounts(this->offered.read_only);
+        case Offer::EXTRA: add_extra(); break;
+        case Offer::RELOCK:
+            this->actions->add(this->action("relock", "lock", "playguard/security/banner_action"_i18n, &Today::relock));
+            if (this->offered.extra) {
+                add_extra();
+                name->setMarginLeft(aurore::dp(14));   // clear of the first button's light
+            }
             break;
-        case Offer::RELOCK: this->actions->add(this->action("relock", "lock", "playguard/security/banner_action"_i18n, &Today::relock)); break;
         case Offer::SETUP: this->actions->add(this->action("setup", "timer", "playguard/cadran/today/setup"_i18n, &Today::set_up)); break;
         case Offer::LIMIT: this->actions->add(this->action("limit", "timer", "playguard/cadran/today/limit"_i18n, &Today::limit)); break;
         case Offer::NONE: break;

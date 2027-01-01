@@ -88,7 +88,8 @@ over the limit (a warning only) and the changes made outside PlayGuard. The
 "horizonunlocked" one shows the Horizon look's three places while parental
 controls are temporarily unlocked. The
 "cadranunlocked" one shows them while parental controls are temporarily
-unlocked: "Turn back on" first on Today, the icon beside the bell saying so. The
+unlocked: "Turn back on" first on Today, the icon beside the bell saying so,
+then extra time given and parental controls turned back on. The
 "hiddentabs" one starts on the settings of before the seven sections, with
 Activity, History and Boréale hidden (Start on: History, so Today opens):
 Connections and Backups are hidden for them, the arrows skip them, then
@@ -4278,6 +4279,25 @@ if CADRANUNLOCKED:
     # on first, the icon beside the bell says so on every tab.
     key("Right")               # Today's first action: Turn back on
     shot("01_today")
+    # Time given first: the limit is raised and the console stays unlocked,
+    # then it is locked again with that time.
+    key("Right")               # +15 min
+    key("Return")
+    shot("01b_extra_asked")
+    key("Right")
+    key("Return")
+    if not logged("daily limits written by extra -> 0x00000000", wait=8):
+        fail("extra time was not written while parental controls are unlocked")
+    if logged("entry recorded: relock"):
+        fail("giving time locked parental controls again")
+    time.sleep(1.5)
+    shot("01c_extra_given")
+    key("Left")                # Turn back on
+    key("Return")
+    if not logged("entry recorded: relock", wait=8):
+        fail("parental controls were not turned back on after the extra time")
+    time.sleep(1.5)
+    shot("01d_locked_again")
     key("Left")
     key("Down")
     key("Right")
