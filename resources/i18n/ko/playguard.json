@@ -1298,7 +1298,7 @@
         "need_menu": "PIN으로 보호한 sphaira 또는 hbmenu 포워더 (다른 Homebrew → PIN으로 보호)",
         "open_doors": "이 포워더들은 여전히 PIN 없이 Homebrew를 시작할 수 있습니다: {}. 보호하거나 삭제하세요.",
         "ulaunch": "uLaunch가 설치되어 있습니다. uLaunch는 자체 방식으로 Homebrew를 시작하므로 이 잠금이 미치지 않습니다.",
-        "escape": "컴퓨터에서 되돌리려면: SD 카드의 {}을(를) 삭제하고(원래 파일은 PlayGuard가 config/playguard에 보관합니다) 본체를 다시 시작하세요.",
+        "escape": "컴퓨터에서 되돌리려면: SD 카드의 {}을(를) 삭제하고(원래 파일은 PlayGuard가 config/boreale/playguard에 보관합니다) 본체를 다시 시작하세요.",
         "lock": "잠그기",
         "lock_err": "Homebrew 메뉴를 잠글 수 없었습니다",
         "unlock_err": "Homebrew 메뉴의 잠금을 해제할 수 없었습니다",
@@ -1382,7 +1382,7 @@
         "rescue_pc_title": "컴퓨터에서",
         "rescue_pc": "SD 카드의 {}을(를) 삭제하고 본체를 다시 시작하세요.",
         "rescue_mod_title": "복구 sysmodule로",
-        "rescue_mod": "SD 카드의 config/playguard에 {}라는 빈 파일을 넣고 다시 시작하세요.",
+        "rescue_mod": "SD 카드의 config/boreale/playguard에 {}라는 빈 파일을 넣고 다시 시작하세요.",
         "rescue_mod_none": "선택: 설치하면 시작 시 잠금을 해제할 수도 있습니다.",
         "rescue_qr": "도움말(휴대폰에서)",
         "guard_title": "먼저 잠금 해제",
@@ -1872,7 +1872,7 @@
         },
         "rescue": {
             "title": "복구 모듈",
-            "about": "0분 제한 때문에 아무것도 시작할 수 없고 PIN도 잊어버렸다면, SD 카드의 config/playguard에 RESCUE라는 빈 파일을 넣으세요. 다음 부팅 때 이 모듈이 본체의 잠금을 해제합니다. 그 밖에는 아무것도 하지 않으며 바로 종료됩니다.",
+            "about": "0분 제한 때문에 아무것도 시작할 수 없고 PIN도 잊어버렸다면, SD 카드의 config/boreale/playguard에 RESCUE라는 빈 파일을 넣으세요. 다음 부팅 때 이 모듈이 본체의 잠금을 해제합니다. 그 밖에는 아무것도 하지 않으며 바로 종료됩니다.",
             "remove_body": "복구 모듈을 제거할까요? 모듈이 없으면 0분 제한에서 PIN을 잊어버렸을 때 컴퓨터가 있어야 해결할 수 있습니다.",
             "proof": "복구 증명",
             "proof_format": "형식 {}"

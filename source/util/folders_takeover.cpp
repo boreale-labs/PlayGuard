@@ -9,11 +9,14 @@
 
 #include <aurore/extern/nlohmann/json.hpp>
 
+#include "app_id.h"
+#include "util/app_nro.hpp"
 #include "util/forwarders.hpp"
 #include "util/json_util.hpp"
 #include "util/klog.hpp"
 #include "util/old_places.hpp"
 #include "util/paths.hpp"
+#include "util/update.hpp"
 
 namespace folders_takeover
 {
@@ -47,7 +50,78 @@ bool copy(const std::string& from, const std::string& to)
     klog::warn("takeover", "{} not written: {}", to, why);
     return false;
 }
+
+std::string lower(std::string s)
+{
+    for (char& c : s) c = (char)std::tolower((unsigned char)c);
+    return s;
+}
+
+// Whether both files are there with the same bytes; read in pieces (a .nro
+// is some 20 MB).
+bool same_bytes(const std::string& a, const std::string& b)
+{
+    FILE* fa = std::fopen(a.c_str(), "rb");
+    FILE* fb = std::fopen(b.c_str(), "rb");
+    bool  ok = fa && fb;
+    std::vector<char> one(64 * 1024), two(64 * 1024);
+    while (ok) {
+        const size_t n = std::fread(one.data(), 1, one.size(), fa);
+        ok = std::fread(two.data(), 1, two.size(), fb) == n && !std::ferror(fa) && !std::ferror(fb) &&
+             std::equal(one.begin(), one.begin() + n, two.begin());
+        if (n < one.size()) break;
+    }
+    if (fa) std::fclose(fa);
+    if (fb) std::fclose(fb);
+    return ok;
+}
+
+// `from` copied over `to` through a part file read back first.
+bool put(const std::string& from, const std::string& to, std::string* why)
+{
+    const std::string part = to + ".new.part";   // remove_earlier() drops one a cut left
+    FILE*             in   = std::fopen(from.c_str(), "rb");
+    FILE*             out  = in ? std::fopen(part.c_str(), "wb") : nullptr;
+    bool              ok   = out != nullptr;
+    std::vector<char> buf(64 * 1024);
+    for (size_t n; ok && (n = std::fread(buf.data(), 1, buf.size(), in)) > 0;) ok = std::fwrite(buf.data(), 1, n, out) == n;
+    ok = ok && !std::ferror(in) && std::fflush(out) == 0 && fsync(fileno(out)) == 0;
+    if (in) std::fclose(in);
+    if (out && std::fclose(out) != 0) ok = false;
+    if (ok && same_bytes(from, part) && paths::replace_file(to, part, "", why)) return true;
+    std::remove(part.c_str());
+    return false;
+}
 }   // namespace
+
+size_t hand_over(const std::string& sd_root, const std::string& self, const std::string& version)
+{
+    const std::string place = app_nro::place_of(APP_ID);
+    if (lower(self) != lower(place)) return 0;   // only from the new place
+    const std::string root = !sd_root.empty() && sd_root.back() == '/' ? sd_root.substr(0, sd_root.size() - 1) : sd_root;
+    const std::vector<std::string> before = app_nro::earlier_places(APP_ID);
+    const bool none = std::ranges::none_of(before, [&](const std::string& p) { return paths::file_exists(root + p); });
+    size_t written = 0;
+    for (size_t n = 0; n < before.size(); n++) {
+        const std::string file = root + before[n];
+        if (none) {
+            if (n > 0 || !paths::ensure_dir(file.substr(0, file.find_last_of('/')))) continue;
+        } else {
+            if (!paths::file_exists(file)) continue;
+            const auto info = app_nro::info(file);
+            if (!info || info->name != APP_NAME || info->author != "JigSawFr") continue;
+            if (update::compare_versions(info->version, version) > 0 || same_bytes(root + place, file)) continue;
+        }
+        std::string why;
+        if (!put(root + place, file, &why)) {
+            klog::warn("takeover", "{} not replaced, its shortcut starts the build before: {}", before[n], why);
+            continue;
+        }
+        written++;
+        klog::info("takeover", "{}: this build put there for the shortcuts made before", before[n]);
+    }
+    return written;
+}
 
 bool pending(const std::string& from, const std::string& to)
 {
@@ -81,7 +155,10 @@ app_rename::Report carry(const std::string& from, const std::string& to, const A
         // move them away from the shortcuts that start them.
         report = app_rename::relocate();
     }
-    const bool moved = report.state != app_rename::State::Waiting && report.state != app_rename::State::Stopped;
+    // A merge that stopped once what the agent reads had followed keeps the
+    // new agent: the one before would run on a folder without its files.
+    const bool moved = report.state != app_rename::State::Waiting &&
+                       (report.state != app_rename::State::Stopped || !pending(from, to));
     // Only when it was replaced for a move: at any other start, a copy of the
     // agent before is one an update keeps until the new one has proven itself
     // (action/agent_watch).
