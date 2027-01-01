@@ -106,13 +106,14 @@ if (PLATFORM_SWITCH)
 elseif (PLAYGUARD_WEB)
     # No libcurl in a browser: source/sim/web_http.cpp answers offline.
     include(FetchContent)
+    # SOURCE_SUBDIR names no folder: fetched only, its own CMake not added
+    # (the sources are compiled just below).
     FetchContent_Declare(zstd
         URL https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-        URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3)
-    FetchContent_GetProperties(zstd)
-    if (NOT zstd_POPULATED)
-        FetchContent_Populate(zstd)
-    endif ()
+        URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+        DOWNLOAD_EXTRACT_TIMESTAMP FALSE
+        SOURCE_SUBDIR sources-only)
+    FetchContent_MakeAvailable(zstd)
     file(GLOB PLAYGUARD_ZSTD_SRC ${zstd_SOURCE_DIR}/lib/common/*.c ${zstd_SOURCE_DIR}/lib/decompress/*.c
                                ${zstd_SOURCE_DIR}/lib/compress/*.c)
     add_library(playguard_zstd STATIC ${PLAYGUARD_ZSTD_SRC})
