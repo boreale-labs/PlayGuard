@@ -60,7 +60,7 @@ TOUR = "images/video/playguard-tour-60.mp4"   # the tour's minute-long cut, in E
 class PlayGuard(product.Product):
     key, name, repo_url = "playguard", "PlayGuard", REPO_URL
     # The documentation, in the sidebar's order.
-    docs = [("getting-started", "guide"), ("features", "guide"), ("install", "guide"), ("compatibility", "guide"),
+    docs = [("getting-started", "guide"), ("nintendo-app", "guide"), ("features", "guide"), ("install", "guide"), ("compatibility", "guide"),
             ("troubleshooting", "guide"),
             ("companion-app", "reference"), ("config", "reference"), ("themes", "reference"),
             ("parental-controls", "reference")]
@@ -73,6 +73,27 @@ class PlayGuard(product.Product):
     localized_shots = ("dashboard", "play_timer", "per_day", "activity", "activity_game", "restrictions", "protection",
                        "console", "clock", "preferences")
     application_subcategory = "Parental controls"
+
+    def doc_versions(self, t, lang, to_root, page_name):
+        """No version switch on that page either (compare_release()): it would call it the development version's."""
+        switch, release, main = super().doc_versions(t, lang, to_root, page_name)
+        return "" if self.for_release(page_name) else switch, release, main
+
+    def for_release(self, page_name):
+        return page_name == "nintendo-app" and (self.latest_tag_name or "").startswith("v1.4.")
+
+    def compare_release(self):
+        super().compare_release()
+        # Written after 1.4.0, about 1.4.0: no "describes the development version" above it while that is the latest
+        # release (a page new since a release has that note otherwise).
+        self.changed -= {page for page, _ in self.docs if self.for_release(page)}
+
+    def doc_body(self, t, lang, to_root, page_name, assets):
+        """A translated section answers to its English anchor without a script too: the other pages' links name it
+        (the release's among them, which were written before the translation and do not change)."""
+        *head, out = super().doc_body(t, lang, to_root, page_name, assets)
+        out = re.sub(r'<(h[23]) id="[^"]+" data-en="([^"]+)">', lambda m: f'<span id="{m.group(2)}"></span>{m.group(0)}', out)
+        return (*head, out)
 
     # ---- The home page.
 
@@ -115,6 +136,7 @@ class PlayGuard(product.Product):
             "ha": f"https://ha.boreale.dev/{lang_dir(lang)}",
             "forwarders": f"{top}docs/features/{self.section_anchor('features', lang, 'forwarders')}",
             "compatibility": f"{top}docs/compatibility/",
+            "nintendo_app": f"{top}docs/nintendo-app/",
             "replacement": f"{top}docs/compatibility/{self.section_anchor('compatibility', lang, 'playguard-or-a-replacement-sysmodule')}",
             "locked_out": f"{top}docs/troubleshooting/#{self.locked_out_anchor(lang)}",
             "firmware": (self.firmware("PCTL_FW_MIN_PLAYTIMER", self.latest_tag_name),

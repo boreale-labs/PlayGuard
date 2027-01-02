@@ -1,5 +1,5 @@
 {
- "meta_description": "Control parental de Nintendo Switch en la propia consola: límite diario de tiempo de juego, PIN, restricciones, actividad y reloj de red. Sin aplicación móvil, sin cuenta Nintendo, sin Internet.",
+ "meta_description": "Control parental para una Nintendo Switch modificada (Atmosphère), en la consola: límite diario de juego y PIN. Sin móvil, cuenta Nintendo ni internet.",
  "nav_features": "Funciones",
  "nav_install": "Instalación",
  "nav_docs": "Documentación",
@@ -173,6 +173,7 @@
  "docs_guide": "Guía",
  "docs_reference": "Referencia",
  "doc_getting-started": "Guía de inicio",
+ "doc_nintendo-app": "Si vienes de la app de Nintendo",
  "doc_features": "Funciones",
  "doc_install": "Instalación",
  "doc_compatibility": "Compatibilidad",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "Ni móvil ni cuenta",
  "fact_console_text": "Todo se ajusta con el mando, en la consola.",
+ "nintendo_app_link": "¿Vienes de la app de Nintendo?",
  "fact_quiet": "Nada se queda abierto",
  "fact_quiet_text": "PlayGuard ajusta el control parental de la propia consola, que sigue funcionando cuando PlayGuard se cierra.",
  "fact_nintendo": "PlayGuard nunca contacta con Nintendo",

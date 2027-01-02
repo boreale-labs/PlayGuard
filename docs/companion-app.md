@@ -1,5 +1,7 @@
 # PlayGuard and the companion app
 
+PlayGuard brings these settings to a modded Nintendo Switch (Atmosphère), with no phone and no Nintendo account: a daily play-time limit and a PIN, set on the console. Coming from Nintendo's app? Start with [the short guide](nintendo-app.md).
+
 PlayGuard brings the settings of Nintendo's companion app,
 **Nintendo Switch Parental Controls**
 ([App Store](https://apps.apple.com/app/id1190074407),
