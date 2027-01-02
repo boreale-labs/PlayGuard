@@ -76,6 +76,11 @@ class PlayGuard(product.Product):
 
     # ---- The home page.
 
+    def home_title(self, t):
+        """The home page's title names the console, for the searches that do not
+        name PlayGuard. The link previews say the same."""
+        return f"{self.name} · Nintendo Switch — {t('tagline', escape=False)}"
+
     def home_page(self, t, lang, to_root, assets):
         links = self.home_links(lang, to_root)
         return site_home.body(t, links), site_home.opening(t, links)
