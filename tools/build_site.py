@@ -33,6 +33,7 @@ PlayGuard's alone has.
 
 Usage: tools/build_site.py <out-dir> [repo-root]          (needs Python-Markdown)
 """
+import html
 import os
 import re
 import sys
@@ -76,10 +77,15 @@ class PlayGuard(product.Product):
 
     # ---- The home page.
 
-    def home_title(self, t):
-        """The home page's title names the console, for the searches that do not
-        name PlayGuard. The link previews say the same."""
-        return f"{self.name} · Nintendo Switch — {t('tagline', escape=False)}"
+    def page(self, t, lang, to_root, path, title, body, *args, **kwargs):
+        """The home page's <title> names the console, for the searches that do
+        not name PlayGuard. The link previews keep the name alone."""
+        out = super().page(t, lang, to_root, path, title, body, *args, **kwargs)
+        if not kwargs.get("home"):
+            return out
+        shown = html.escape(self.home_title(t))
+        named = html.escape(f"{self.name} · Nintendo Switch — {t('tagline', escape=False)}")
+        return out.replace(f"<title>{shown}</title>", f"<title>{named}</title>", 1)
 
     def home_page(self, t, lang, to_root, assets):
         links = self.home_links(lang, to_root)
