@@ -8,6 +8,11 @@ switch/boreale/playguard-LICENSE.txt   the GPLv3 text
 config/sphaira/github/playguard.json   sphaira "GitHub" updater entry
 ```
 
+`playguard-switch2.zip` is the same for a Switch 2 under kaiHEN: on its card the app is also
+`switch/boreale/playguard.nro`, and its sphaira entry downloads `playguard-switch2.nro`. Neither console's build ever
+downloads the other's file: in-place updates and *Install another build* take the file of the console the build is for,
+and a Switch 2 offers no update through the stores, whose listings download `playguard.zip`.
+
 At runtime the app writes its files in `config/boreale/playguard/` (not next to itself: removing or reinstalling
 the app keeps them). Up to 1.4.0 it lived in `switch/playguard/` and kept its files in `config/playguard/`; the
 first start of a later version moves both (`source/util/folders_takeover.hpp`):
@@ -63,8 +68,8 @@ Installed from PlayGuard, each folder also has a `version.txt` (the build it is)
 
 | Channel | How it finds updates |
 |---|---|
-| Homebrew App Store (4TU) and sphaira's App Store | The listing follows the GitHub releases of this repository and picks up the `.zip` asset (see [hb-appstore/README.md](hb-appstore/README.md)). |
+| Homebrew App Store (4TU) and sphaira's App Store | Switch only. The listing follows the GitHub releases of this repository and picks up `playguard.zip` (see [hb-appstore/README.md](hb-appstore/README.md)). |
 | sphaira › GitHub | Reads [`sphaira/playguard.json`](sphaira/playguard.json): downloads the `playguard.nro` asset of the latest release into `/switch/boreale/`. |
-| Manual | Extract the zip at the SD card root. |
+| Manual | Extract the console's zip at the SD card root. |
 
-Release assets are produced by `.github/workflows/build.yml`, called by `release-please.yml` when a release PR is merged: `playguard.nro`, `playguard.zip`, `playguard-rescue.zip` and `boreale-link.zip` (the optional sysmodules, which the `.nro` also carries and installs from *Connections › Components*), `playguard-rescue.nsp` and `playguard-rescue.json` (the recovery sysmodule on its own and its manifest, see [`sysmodule/rescue/README.md`](../sysmodule/rescue/README.md#the-manifest)), `compat.json` and `compat-1.json` (the version and the newest checked firmware, read by the app's update check from `releases/latest/download/compat-1.json`, or `compat.json` (schema 1 forever, for the versions before) when it is missing), `build-info.txt` (the commit, the submodules and the devkitPro image and packages used), `SHA256SUMS.txt`. The Switch job runs in Aurore's GCC 16 devkitPro image pinned by digest in `build.yml` (`run.sh` reads it there for local builds, and `toolchain-watch.yml` opens an issue once a month when devkitPro's image on Docker Hub moved past the one it is made from), so a release can be rebuilt with the same toolchain; it fails on a libnx older than 4.12.0 or an `.nro` without libnx's `LNY2` marker (`library/boreale-kit/tools/check_nro.py`). The job refuses to publish when the tag differs from the version in `CMakeLists.txt` (which is also the NACP version the stores display).
+Release assets are produced by `.github/workflows/build.yml`, called by `release-please.yml` when a release PR is merged: `playguard.nro`, `playguard.zip`, `playguard-switch2.nro`, `playguard-switch2.zip` and `build-info-switch2.txt` (the Switch 2's; its agent is inside the `.nro`, as a kaiHEN plugin, and has no file of its own), `playguard-rescue.zip` and `boreale-link.zip` (the optional sysmodules, which the `.nro` also carries and installs from *Connections › Components*), `playguard-rescue.nsp` and `playguard-rescue.json` (the recovery sysmodule on its own and its manifest, see [`sysmodule/rescue/README.md`](../sysmodule/rescue/README.md#the-manifest)), `compat.json` and `compat-1.json` (the version and the newest checked firmware, read by the app's update check from `releases/latest/download/compat-1.json`, or `compat.json` (schema 1 forever, for the versions before) when it is missing), `build-info.txt` (the commit, the submodules and the devkitPro image and packages used), `SHA256SUMS.txt`. The Switch job runs in Aurore's GCC 16 devkitPro image pinned by digest in `build.yml` (`run.sh` reads it there for local builds, and `toolchain-watch.yml` opens an issue once a month when devkitPro's image on Docker Hub moved past the one it is made from), so a release can be rebuilt with the same toolchain; it fails on a libnx older than 4.12.0 or an `.nro` without libnx's `LNY2` marker (`library/boreale-kit/tools/check_nro.py`). The job refuses to publish when the tag differs from the version in `CMakeLists.txt` (which is also the NACP version the stores display).

@@ -3,6 +3,7 @@
 #   make              -> ./playguard.nro            (needs devkitPro, DEVKITPRO set)
 #   make switch2      -> ./playguard-switch2.nro  (Switch 2, needs ounce-devkit)
 #   make dist         -> ./playguard.zip            (unzip onto the SD card root)
+#   make dist-switch2 -> ./playguard-switch2.zip    (the same for a Switch 2)
 #   make rescue       -> sysmodule/out/playguard-rescue.nsp (the recovery sysmodule; needs devkitPro)
 #   make dist-rescue  -> ./playguard-rescue.zip     (the recovery sysmodule, SD card layout; its manifest, playguard-rescue.json)
 #   make desktop      -> ./build-desktop/playguard  (UI with a simulated backend; SDL3, built with it)
@@ -67,7 +68,7 @@ SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/m
              $(PG)/sync/sync_notices.c $(PG)/sync/sync_group.c $(PG)/sync/sync_time.c $(PG)/sync/sync_common.c $(PG)/sync/sync_people.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_notices.c \
              $(PG)/core/console_info_pure.c
 
-.PHONY: all switch2 clean dist nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
+.PHONY: all switch2 clean dist dist-switch2 pack-switch2 nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
 
 RENDERER := $(if $(GL),-DAURORE_GRAPHICS=GL3,-DAURORE_GRAPHICS=DEKO3D)
 
@@ -101,6 +102,21 @@ dist: all
 	@cp LICENSE out/switch/boreale/$(TARGET)-LICENSE.txt
 	@cp packaging/sphaira/$(TARGET).json out/config/sphaira/github/
 	@cd out && $(ZIP_TREE) ../$(TARGET).zip
+
+# The Switch 2's, laid out as the Switch's: on its SD card the .nro has the same
+# name, and sphaira's entry names the Switch 2 file of a release. pack-switch2
+# alone zips a playguard-switch2.nro already built (CI: on the runner, whose
+# image has zip).
+dist-switch2: switch2
+	@$(MAKE) --no-print-directory pack-switch2
+pack-switch2:
+	@echo making Switch 2 dist ...
+	@rm -rf out-switch2/ $(TARGET)-switch2.zip
+	@mkdir -p out-switch2/switch/boreale out-switch2/config/sphaira/github
+	@cp $(TARGET)-switch2.nro out-switch2/switch/boreale/$(TARGET).nro
+	@cp LICENSE out-switch2/switch/boreale/$(TARGET)-LICENSE.txt
+	@cp packaging/sphaira/$(TARGET)-switch2.json out-switch2/config/sphaira/github/$(TARGET).json
+	@cd out-switch2 && $(ZIP_TREE) ../$(TARGET)-switch2.zip
 
 # The optional recovery sysmodule (sysmodule/rescue/), as its own asset so it
 # is a deliberate install, never part of the default one. The zip drops into
@@ -640,7 +656,7 @@ check: test
 
 clean:
 	@echo clean ...
-	@rm -rf $(BUILD) $(DESKTOP) $(WEB) $(SWITCH2_BUILD) $(TARGET)-switch2.nro out out-rescue out-agent $(AGENT_CARRIED) $(AGENT_CARRIED)-switch2 $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
+	@rm -rf $(BUILD) $(DESKTOP) $(WEB) $(SWITCH2_BUILD) $(TARGET)-switch2.nro $(TARGET)-switch2.zip out-switch2 out out-rescue out-agent $(AGENT_CARRIED) $(AGENT_CARRIED)-switch2 $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
 	@$(MAKE) --no-print-directory -C sysmodule/rescue clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) -f switch2.mk clean 2>/dev/null || true
