@@ -1243,6 +1243,7 @@
         "remake": "Opnieuw maken",
         "remake_confirm": "Deze beveiligde forwarders opnieuw maken? {}: hun regels (de uren, de pauze) gaan in de forwarder zelf, waar de SD-kaart ze niet kan wijzigen, en het bestand van de poort wordt vóór de start gecontroleerd.",
         "remade_n": "Opnieuw gemaakt: {}",
+        "making": "Forwarder {} wordt gemaakt…",
         "batch_title": "Forwarder {} van {}",
         "batch_made": "Gemaakt: {}",
         "batch_failed": "Niet gemaakt: {}",

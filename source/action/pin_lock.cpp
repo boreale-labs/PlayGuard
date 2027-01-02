@@ -34,6 +34,7 @@ bool s_away = false;
 bool s_remote_bypass = false;   // an order PlayGuard carries out for the remote link
 Result s_last_rc = 0;   // what the last ask() got
 int s_tightening = 0;   // Tightening scopes alive
+thread_local bool s_cleared = false;   // a Cleared scope on this thread
 Reason s_reason = Reason::Change;   // of the ask() in progress
 
 // The console's PIN screen is about to open (pctl_pin_screen_watch): the frame
@@ -50,6 +51,7 @@ void pin_screen_opens()
 // with no pctl session open.
 bool check()
 {
+    if (s_cleared) return true;         // asked on the UI thread already (Cleared)
     if (s_remote_bypass) return true;   // checked by the link's policy (sync_flow)
     // Putting back a limit that extra time raised: asked of no one, like
     // locking again. It grants no grace to the changes after it.
@@ -79,6 +81,8 @@ bool reveal_check()
 }
 }   // namespace
 
+Cleared::Cleared()  { s_cleared = true; }
+Cleared::~Cleared() { s_cleared = false; }
 Tightening::Tightening()  { s_tightening++; }
 Tightening::~Tightening() { s_tightening--; }
 

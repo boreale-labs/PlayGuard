@@ -1243,6 +1243,7 @@
         "remake": "Refazer",
         "remake_confirm": "Refazer estes forwarders protegidos? {}: as regras (as horas, a pausa) passam para o próprio forwarder, onde o cartão SD não as pode alterar, e o ficheiro da porta é verificado antes de arrancar.",
         "remade_n": "Refeitos: {}",
+        "making": "A criar o forwarder {}…",
         "batch_title": "Forwarder {} de {}",
         "batch_made": "Feitos: {}",
         "batch_failed": "Não feitos: {}",

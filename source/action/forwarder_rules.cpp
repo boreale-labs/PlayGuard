@@ -137,13 +137,13 @@ void change_rule(const forwarders_logic::Row& row, const std::function<void(forw
     }
     change(m);
     // Made again: the gate reads its rules from the forwarder itself.
-    if (!install(m, false, nullptr, "", true)) {
-        if (done) done(false);
-        return;
-    }
-    history_flow::record_event(kind, "", detail(m));
-    ui::notify(toast(m), ui::Toast::Done);
-    if (done) done(true);
+    install(m, false, { .kind = nullptr, .quiet = true }, [m, kind, detail, toast, done](bool ok) {
+        if (ok) {
+            history_flow::record_event(kind, "", detail(m));
+            ui::notify(toast(m), ui::Toast::Done);
+        }
+        if (done) done(ok);
+    });
 }
 }   // namespace
 

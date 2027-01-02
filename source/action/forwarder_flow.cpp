@@ -444,11 +444,14 @@ void create_checked(const std::string& sd_path, std::function<void(bool)> done, 
                                 m.author = author;
                                 m.pin = pin;
                                 m.ask_user = at_launch;
-                                const bool ok = pin ? install(m, false, "protect_forwarder",
-                                                              aurore::getStr("playguard/forwarders/pin_added", name))
-                                                    : install(m, false);
-                                if (ok && !account.empty()) homebrews::give(forwarder_id(m.nro.c_str(), m.argv.c_str()), account, name);
-                                if (done) done(ok);
+                                How how;
+                                if (pin) how = { .kind = "protect_forwarder",
+                                                 .done_text = aurore::getStr("playguard/forwarders/pin_added", name) };
+                                install(m, false, how, [m, account, name, done](bool ok) {
+                                    if (ok && !account.empty())
+                                        homebrews::give(forwarder_id(m.nro.c_str(), m.argv.c_str()), account, name);
+                                    if (done) done(ok);
+                                });
                             },
                             [done]() {
                                 if (done) done(false);
@@ -492,17 +495,16 @@ void protect_a_menu(std::function<void(bool)> done)
 
 void put_back(const forwarders::Made& m, bool reinstall, std::function<void(bool)> done)
 {
-    bool ok;
-    if (reinstall) {
-        ok = install(m, m.nro == self_nro(), m.pin ? "protect_forwarder" : "add_forwarder",
-                     aurore::getStr("playguard/forwarders/put_back", m.name));
-    } else {
-        std::string err;
-        ok = forwarders::save(m, &err);
-        write_rules();
-        if (ok) ui::notify(aurore::getStr("playguard/forwarders/put_back", m.name), ui::Toast::Done);
-        else ui::error("playguard/forwarders/delete_err"_i18n, err);
-    }
+    if (reinstall)
+        return install(m, m.nro == self_nro(),
+                       { .kind = m.pin ? "protect_forwarder" : "add_forwarder",
+                         .done_text = aurore::getStr("playguard/forwarders/put_back", m.name) },
+                       done);
+    std::string err;
+    const bool ok = forwarders::save(m, &err);
+    write_rules();
+    if (ok) ui::notify(aurore::getStr("playguard/forwarders/put_back", m.name), ui::Toast::Done);
+    else ui::error("playguard/forwarders/delete_err"_i18n, err);
     if (done) done(ok);
 }
 
@@ -526,8 +528,7 @@ void create_self_checked(std::function<void(bool)> done)
                     m.argv = argv_of(sdmc);
                     m.name = "PlayGuard";
                     m.author = "JigSawFr";
-                    const bool ok = install(m, true);
-                    if (done) done(ok);
+                    install(m, true, {}, done);
                 },
                 [done]() {
                     if (done) done(false);
@@ -540,8 +541,11 @@ void rebuild(const forwarders_logic::Row& row, const std::string& name, const st
     forwarders::Made m = made_of(row);
     m.name = name.empty() ? row.name : name;
     m.author = author.empty() ? row.author : author;
-    const bool ok = !m.nro.empty() && install(m, row.self || m.nro == self_nro());
-    if (done) done(ok);
+    if (m.nro.empty()) {
+        if (done) done(false);
+        return;
+    }
+    install(m, row.self || m.nro == self_nro(), {}, std::move(done));
 }
 
 void set_version(const forwarders_logic::Row& row, const std::string& version, std::function<void(bool)> done)
@@ -561,8 +565,7 @@ void set_version(const forwarders_logic::Row& row, const std::string& version, s
                               forwarders::MAX_VERSION);
     aurore::Logger::info("forwarders: {} shows version '{}' (the .nro's own when empty)", m.nro, m.version);
     aurore::Logger::debug("forwarders: {} version on the HOME menu was '{}'", m.nro, row.version);
-    const bool ok = install(m, row.self || m.nro == self_nro());
-    if (done) done(ok);
+    install(m, row.self || m.nro == self_nro(), {}, std::move(done));
 }
 
 void use_own_texts(const forwarders_logic::Row& row, std::function<void(bool)> done)
@@ -591,8 +594,7 @@ void use_own_texts(const forwarders_logic::Row& row, std::function<void(bool)> d
     if (!author.empty()) m.author = author;
     m.version.clear();
     aurore::Logger::info("forwarders: {} back to its .nro's own name, publisher and version", m.nro);
-    const bool ok = install(m, row.self || m.nro == self_nro());
-    if (done) done(ok);
+    install(m, row.self || m.nro == self_nro(), {}, std::move(done));
 }
 
 namespace
@@ -631,9 +633,10 @@ void export_nsp(const forwarders_logic::Row& row, std::function<void(bool)> done
     }
     const std::string file = std::string(NSP_DIR) + "/" + file_stem(m.name) + " [" + forwarders::hex_id(row.id) + "].nsp";
     aurore::Logger::verbose("forwarders: NSP of {} goes to {}", m.nro, file);
-    const bool ok = install(m, row.self || m.nro == self_nro(), nullptr,
-                            aurore::getStr("playguard/forwarders/nsp_done", m.name, file.substr(1)), false, file);
-    if (done) done(ok);
+    install(m, row.self || m.nro == self_nro(),
+            { .kind = nullptr, .done_text = aurore::getStr("playguard/forwarders/nsp_done", m.name, file.substr(1)),
+              .nsp_to = file },
+            std::move(done));
 }
 
 std::string options_label(const Options& o)
@@ -657,8 +660,8 @@ void set_options(const forwarders_logic::Row& row, const Options& o, std::functi
     m.ask_user = o.ask_user;
     m.screenshots = o.screenshots;
     m.video = o.video;
-    const bool ok = install(m, row.self || m.nro == self_nro(), nullptr,
-                            aurore::getStr("playguard/forwarders/options_set", m.name));
+    const How how{ .kind = nullptr, .done_text = aurore::getStr("playguard/forwarders/options_set", m.name) };
+    install(m, row.self || m.nro == self_nro(), how, [row, o, m, done](bool ok) {
     if (ok) {
         const std::string what = options_label(o);
         // The console logs the user picked from now on: given to nobody, or
@@ -669,6 +672,7 @@ void set_options(const forwarders_logic::Row& row, const Options& o, std::functi
                                        (what.empty() ? "playguard/forwarders/options_default"_i18n : what));
     }
     if (done) done(ok);
+    });
 }
 
 void set_pin(const forwarders_logic::Row& row, bool on, std::function<void(bool)> done)
@@ -688,9 +692,9 @@ void set_pin(const forwarders_logic::Row& row, bool on, std::function<void(bool)
                 return;
             }
             m.pin = false;
-            const bool ok =
-                install(m, false, "unprotect_forwarder", aurore::getStr("playguard/forwarders/pin_removed", name));
-            if (done) done(ok);
+            install(m, false,
+                    { .kind = "unprotect_forwarder", .done_text = aurore::getStr("playguard/forwarders/pin_removed", name) },
+                    done);
         }, [done]() {
             if (done) done(false);
         });
@@ -707,9 +711,9 @@ void set_pin(const forwarders_logic::Row& row, bool on, std::function<void(bool)
     ui::confirm(aurore::getStr("playguard/forwarders/pin_confirm", name), "playguard/forwarders/action_pin_on"_i18n,
                 [m, name, done]() mutable {
                     m.pin = true;
-                    const bool ok =
-                        install(m, false, "protect_forwarder", aurore::getStr("playguard/forwarders/pin_added", name));
-                    if (done) done(ok);
+                    install(m, false,
+                            { .kind = "protect_forwarder", .done_text = aurore::getStr("playguard/forwarders/pin_added", name) },
+                            done);
                 },
                 [done]() {
                     if (done) done(false);
@@ -917,9 +921,9 @@ void set_label(const forwarders_logic::Row& row, bool on, std::function<void(boo
     if (m.name.empty()) m.name = row.name;
     aurore::Logger::info("forwarders: name on the icon of {} {}", m.nro, on ? "on" : "off");
     m.label = on;
-    const bool ok = install(m, false, "add_forwarder",
-                            aurore::getStr(on ? "playguard/forwarders/label_on" : "playguard/forwarders/label_off", row.name));
-    if (done) done(ok);
+    install(m, false,
+            { .done_text = aurore::getStr(on ? "playguard/forwarders/label_on" : "playguard/forwarders/label_off", row.name) },
+            std::move(done));
 }
 
 void reinstall_all(std::function<void(bool)> done)
@@ -949,9 +953,8 @@ void set_icon(const forwarders_logic::Row& row, const std::string& shot, int x, 
     aurore::Logger::info("forwarders: icon of {} set to '{}' (square at {})", m.nro, shot.empty() ? "the .nro's own" : shot, x);
     m.icon = shot;
     m.icon_x = shot.empty() ? forwarders::ICON_X_MIDDLE : std::clamp(x, 0, 100);
-    const bool ok = install(m, row.self || m.nro == self_nro(), "add_forwarder",
-                            aurore::getStr("playguard/forwarders/icon_set", row.name));
-    if (done) done(ok);
+    install(m, row.self || m.nro == self_nro(), { .done_text = aurore::getStr("playguard/forwarders/icon_set", row.name) },
+            std::move(done));
 }
 
 std::vector<forwarders::Made> missing_from(const std::vector<forwarders::Made>& made)
