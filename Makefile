@@ -3,6 +3,7 @@
 #   make              -> ./playguard.nro            (needs devkitPro, DEVKITPRO set)
 #   make switch2      -> ./playguard-switch2.nro  (Switch 2, needs ounce-devkit)
 #   make dist         -> ./playguard.zip            (unzip onto the SD card root)
+#   make dist-switch2 -> ./playguard-switch2.zip    (the same for a Switch 2)
 #   make rescue       -> sysmodule/out/playguard-rescue.nsp (the recovery sysmodule; needs devkitPro)
 #   make dist-rescue  -> ./playguard-rescue.zip     (the recovery sysmodule, SD card layout; its manifest, playguard-rescue.json)
 #   make desktop      -> ./build-desktop/playguard  (UI with a simulated backend; SDL3, built with it)
@@ -61,13 +62,13 @@ JSON_HPP := library/aurore/library/include/aurore/extern/nlohmann/json.hpp
 # The remote link's console-free C (library/boreale-link/source/: the
 # transport; $(PG)/sync/: PlayGuard's documents and orders), shared by its
 # host tests.
-SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/mqtt_packet.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_apply.c \
+SYNC_PURE := library/boreale-link/source/bl_json.c library/boreale-link/source/mqtt_packet.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_apply.c $(PG)/sync/sync_ask.c \
              $(PG)/sync/sync_records.c $(PG)/sync/sync_entities.c $(PG)/sync/sync_discovery.c $(PG)/sync/sync_state.c \
              $(PG)/sync/sync_system.c $(PG)/sync/sync_games.c $(PG)/sync/sync_watch.c $(PG)/sync/sync_icons.c $(PG)/sync/sync_titles.c \
              $(PG)/sync/sync_notices.c $(PG)/sync/sync_group.c $(PG)/sync/sync_time.c $(PG)/sync/sync_common.c $(PG)/sync/sync_people.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_notices.c \
              $(PG)/core/console_info_pure.c
 
-.PHONY: all switch2 clean dist nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
+.PHONY: all switch2 clean dist dist-switch2 pack-switch2 nxlink desktop web web-serve test fuzz check rescue dist-rescue agent dist-agent gate-preview FORCE
 
 RENDERER := $(if $(GL),-DAURORE_GRAPHICS=GL3,-DAURORE_GRAPHICS=DEKO3D)
 
@@ -85,7 +86,7 @@ all: rescue agent
 # The build has never run on a console. The result is playguard-switch2.nro.
 SWITCH2_BUILD := build-switch2
 switch2:
-	@MAKE="$(MAKE)" python3 tools/carry_agent.py --switch2 $(AGENT_CARRIED)-switch2
+	@MAKE="$(MAKE)" python3 library/boreale-kit/tools/carry_agent.py --switch2 $(AGENT_CARRIED)-switch2
 	@. "$$DEVKITPRO/switch2vars.sh" && aarch64-none-elf-cmake -B $(SWITCH2_BUILD) -S . -DAURORE_PLATFORM=SWITCH2 \
 	    -DAURORE_GRAPHICS=DEKO3D $(CMAKE_ARGS) && cmake --build $(SWITCH2_BUILD) --target $(TARGET).nro -j $(JOBS)
 	@cp $(SWITCH2_BUILD)/$(TARGET).nro $(TARGET)-switch2.nro
@@ -96,11 +97,26 @@ switch2:
 dist: all
 	@echo making dist ...
 	@rm -rf out/ $(TARGET).zip
-	@mkdir -p out/switch/$(TARGET) out/config/sphaira/github
-	@cp $(BUILD)/$(TARGET).nro out/switch/$(TARGET)/
-	@cp LICENSE out/switch/$(TARGET)/LICENSE.txt
+	@mkdir -p out/switch/boreale out/config/sphaira/github
+	@cp $(BUILD)/$(TARGET).nro out/switch/boreale/
+	@cp LICENSE out/switch/boreale/$(TARGET)-LICENSE.txt
 	@cp packaging/sphaira/$(TARGET).json out/config/sphaira/github/
 	@cd out && $(ZIP_TREE) ../$(TARGET).zip
+
+# The Switch 2's, laid out as the Switch's: on its SD card the .nro has the same
+# name, and sphaira's entry names the Switch 2 file of a release. pack-switch2
+# alone zips a playguard-switch2.nro already built (CI: on the runner, whose
+# image has zip).
+dist-switch2: switch2
+	@$(MAKE) --no-print-directory pack-switch2
+pack-switch2:
+	@echo making Switch 2 dist ...
+	@rm -rf out-switch2/ $(TARGET)-switch2.zip
+	@mkdir -p out-switch2/switch/boreale out-switch2/config/sphaira/github
+	@cp $(TARGET)-switch2.nro out-switch2/switch/boreale/$(TARGET).nro
+	@cp LICENSE out-switch2/switch/boreale/$(TARGET)-LICENSE.txt
+	@cp packaging/sphaira/$(TARGET)-switch2.json out-switch2/config/sphaira/github/$(TARGET).json
+	@cd out-switch2 && $(ZIP_TREE) ../$(TARGET)-switch2.zip
 
 # The optional recovery sysmodule (sysmodule/rescue/), as its own asset so it
 # is a deliberate install, never part of the default one. The zip drops into
@@ -143,13 +159,13 @@ dist-rescue: rescue
 # other Boréale homebrews): its own asset too. It starts at boot (boot2.flag) and
 # can be started or stopped without a reboot. It goes by boreale-link's version,
 # never PlayGuard's: the release's own file when the submodule is on a tag, else
-# compiled from its commit, and saying so (tools/carry_agent.py). A release of
+# compiled from its commit, and saying so (library/boreale-kit/tools/carry_agent.py). A release of
 # PlayGuard (PLAYGUARD_RELEASE, CI's) carries a release of the agent, or fails.
 AGENT_TID := 4200000000504741
 AGENT_DIR := library/boreale-link/agent
 AGENT_CARRIED := build-agent
 agent:
-	@MAKE="$(MAKE)" CARRY_RELEASE_ONLY="$(PLAYGUARD_RELEASE)" python3 tools/carry_agent.py $(AGENT_CARRIED)
+	@MAKE="$(MAKE)" CARRY_RELEASE_ONLY="$(PLAYGUARD_RELEASE)" python3 library/boreale-kit/tools/carry_agent.py $(AGENT_CARRIED)
 
 dist-agent: agent
 	@echo making agent dist ...
@@ -222,9 +238,9 @@ sw2_icon_pack_FLAGS := -std=c11 -Isource/core
 playlog_SRC   := $(PG)/util/playlog.c tests/playlog/test.c
 playlog_FLAGS := -std=c11 -I$(PG)/util -I$(KIT)/util -I$(KIT)
 owned_log_SRC   := $(PG)/util/playlog.c source/core/owned_log.c tests/owned_log/test.c
-owned_log_FLAGS := -std=gnu11 -Isource -Isource/core -I$(PG) -I$(PG)/core -I$(KIT)/core -I$(KIT)
+owned_log_FLAGS := -std=gnu11 -Isource -Isource/core -I$(PG) -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
 playstats_SRC   := $(PG)/core/playstats_logic.c $(KIT)/core/nacp.c tests/playstats/test.c
-playstats_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/playstats -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
+playstats_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/playstats -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
 playstats_LIBS  := -lz
 
 # C++: the UI-free helpers and flow logic (source/util, source/action), by
@@ -384,6 +400,7 @@ outside_change_logic_SRC   := $(KIT)/util/date.cpp source/action/outside_change_
 backup_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/backup.cpp source/util/forwarders.cpp tests/backup/test.cpp
 backup_logic_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/backup.cpp source/util/forwarders.cpp source/util/pt_block.cpp source/action/backup_logic.cpp tests/backup_logic/test.cpp
 config_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp $(KIT)/util/date.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp source/util/look_back.cpp source/util/config.cpp tests/config/test.cpp
+account_totals_SRC   := $(KIT)/util/paths.cpp source/util/account_totals.cpp tests/account_totals/test.cpp
 carried_play_SRC   := $(KIT)/util/paths.cpp source/util/carried_play.cpp tests/carried_play/test.cpp
 full_backup_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/date.cpp $(KIT)/util/sha256.cpp $(KIT)/util/zip_write.cpp $(KIT)/util/backup_pack.cpp $(KIT)/util/look_extra.cpp $(KIT)/action/notice_logic.cpp \
                      $(addprefix source/util/,app_paths.cpp file_limit.cpp look_back.cpp config.cpp profiles.cpp rules_file.cpp activity_log.cpp activity_archive.cpp activity_history.cpp carried_play.cpp \
@@ -464,6 +481,7 @@ game_check_text_CFLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I
 rating_logic_SRC   := source/action/rating_logic.cpp tests/rating_logic/test.cpp
 schedule_logic_SRC   := source/action/schedule_logic.cpp $(KIT)/util/date.cpp tests/schedule_logic/test.cpp
 agent_finals_logic_SRC   := source/action/agent_finals_logic.cpp tests/agent_finals_logic/test.cpp
+agent_docs_logic_SRC   := source/action/agent_docs_logic.cpp source/action/agent_finals_logic.cpp tests/agent_docs_logic/test.cpp
 pt_log_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/pt_log.cpp tests/pt_log/test.cpp
 # A C source a C++ suite links (clang++ refuses to build a .c as C++).
 # The desktop and web simulators' console (source/sim/*.c, sim_state.h) and
@@ -477,9 +495,11 @@ sim_backend_CSRC   := $(KIT)/sim/sim_sysinfo.c $(KIT)/sim/sim_local_time.c $(add
 # at once, and gcov's plain counters then come out wrong (negative ones, that
 # gcovr refuses).
 sim_backend_FLAGS  := $(TEST_CXXFLAGS) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb
-sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb
+sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb -Ilibrary/boreale-link/source
 sim_backend_LIBS   := -pthread -lm
 # A whole text read as a number (header only).
+folders_takeover_SRC  := $(filter-out %.c,$(SECRET_BOX)) $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp source/util/app_paths.cpp $(KIT)/util/app_rename.cpp source/util/forwarders.cpp source/util/folders_takeover.cpp $(KIT)/util/app_nro.cpp $(KIT)/util/update.cpp $(KIT)/util/date.cpp tests/folders_takeover/test.cpp
+folders_takeover_CSRC := $(CALENDAR_C) $(filter %.c,$(SECRET_BOX))
 log_files_SRC   := $(KIT)/util/paths.cpp source/util/nand.cpp $(KIT)/util/log_files.cpp source/util/data_move.cpp tests/log_files/test.cpp
 modules_SRC   := $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp $(KIT)/util/date.cpp $(KIT)/util/update.cpp $(KIT)/util/sysmodule.cpp source/util/modules.cpp tests/modules/test.cpp
 # The remote link's files on the SD card, with its C parts (built by $(CC):
@@ -490,7 +510,7 @@ sync_files_CFLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/sour
 
 # C: the remote link ($(PG)/sync/) and the agent sysmodule's core. sync_core
 # writes the documents it builds (_ARGS: where) for tools/check_sync_json.py.
-sync_core_SRC   := $(SYNC_PURE) tests/sync_core/test.c
+sync_core_SRC   := $(SYNC_PURE) library/boreale-link/source/bl_trace.c tests/sync_core/test.c
 sync_core_FLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 sync_core_ARGS  := $(TESTOUT)/sync
 sync_exec_SRC   := $(PG)/core/pctl_ops.c $(PG)/core/pure.c $(KIT)/core/sys_platform.c  tests/stubs/sysinfo_stub.c $(PG)/core/fw_compat.c $(PG)/core/rescue.c $(KIT)/core/write_guard.c $(PG)/sync/sync_exec.c $(PG)/sync/sync_records.c $(PG)/sync/sync_apply.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_state.c $(PG)/sync/sync_titles.c library/boreale-link/source/bl_json.c tests/sync_exec/test.c library/boreale-link/source/bl_trace.c
@@ -499,7 +519,7 @@ sync_engine_SRC   := $(SYNC_PURE) library/boreale-link/source/mqtt_client.c libr
 sync_engine_FLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 agent_SRC   := library/boreale-link/agent/source/agent_core.c library/boreale-link/source/bl_kv.c library/boreale-link/source/bl_link_conf.c $(PG)/sync/sync_conf.c $(PG)/sync/sync_records.c tests/agent/test.c
 agent_FLAGS := -std=gnu11 -I$(PG)/sync -I$(PG) -Ilibrary/boreale-link/source -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/agent/source
-agent_relay_SRC   := library/boreale-link/agent/source/agent_relay.c library/boreale-link/source/bl_relay.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_kv.c library/boreale-link/agent/source/agent_access.c library/boreale-link/source/bl_grants.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_log.c library/boreale-link/source/bl_trace.c tests/agent_relay/test.c
+agent_relay_SRC   := $(PG)/sync/sync_apply.c library/boreale-link/agent/source/agent_relay.c library/boreale-link/source/bl_relay.c library/boreale-link/source/bl_app.c library/boreale-link/source/bl_kv.c library/boreale-link/agent/source/agent_access.c library/boreale-link/source/bl_grants.c library/boreale-link/source/bl_jread.c library/boreale-link/source/bl_json.c library/boreale-link/source/bl_log.c library/boreale-link/source/bl_trace.c tests/agent_relay/test.c
 agent_relay_FLAGS := $(agent_FLAGS)
 # The agent's link against a real broker (mosquitto; skipped without it, REQUIRE_MOSQUITTO makes that a failure).
 agent_e2e_SRC   := $(SYNC_PURE) library/boreale-link/source/mqtt_client.c library/boreale-link/source/bl_session.c library/boreale-link/source/bl_net.c library/boreale-link/source/bl_address.c library/boreale-link/source/bl_relay.c library/boreale-link/source/bl_trace.c library/boreale-link/source/bl_log.c $(PG)/sync/sync_engine.c library/boreale-link/agent/source/agent_relay.c library/boreale-link/agent/source/agent_access.c library/boreale-link/source/bl_grants.c tests/agent_e2e/test.c
@@ -577,7 +597,7 @@ FUZZ_SECONDS ?= 30
 FUZZ_CC      ?= clang
 FUZZ_CXX     ?= clang++
 FUZZ_SAN     := -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1
-FUZZ_CFLAGS  := -Wall -Wextra -Wshadow -Werror -D_GLIBCXX_ASSERTIONS $(FUZZ_SAN) -Itests/fuzz -Isource -I$(PG) -I$(PG)/core -I$(KIT) -isystem library/aurore/library/include
+FUZZ_CFLAGS  := -Wall -Wextra -Wshadow -Werror -D_GLIBCXX_ASSERTIONS $(FUZZ_SAN) -Itests/fuzz -Isource -I$(PG) -I$(PG)/core -I$(KIT) -Ilibrary/boreale-link/source -isystem library/aurore/library/include
 zip_read_FUZZ      := $(KIT)/util/zip_read.cpp tests/fuzz/zip_read/fuzz.cpp
 zip_read_FUZZ_LIBS := -lz
 changelog_FUZZ     := $(KIT)/util/date.cpp $(KIT)/util/changelog.cpp $(KIT)/util/update.cpp tests/fuzz/changelog/fuzz.cpp
@@ -631,18 +651,15 @@ check: test
 	python3 tools/check_sources.py --allow-unreleased-pins .
 	python3 tools/check_smoke_shards.py .
 	python3 tools/test_pins_repin.py
-	python3 tools/test_boreale_shot.py
-	python3 tools/test_pack_catalogs.py
 	python3 tools/test_rescue_manifest.py
 	python3 tools/test_rescue_version.py
-	python3 tools/test_carry_agent.py
 	python3 tools/test_validated_firmware.py
 	python3 tools/check_sync_json.py $(TESTOUT)/sync
 	python3 tools/gen_compat.py . $(BUILD)/compat.json
 
 clean:
 	@echo clean ...
-	@rm -rf $(BUILD) $(DESKTOP) $(WEB) $(SWITCH2_BUILD) $(TARGET)-switch2.nro out out-rescue out-agent $(AGENT_CARRIED) $(AGENT_CARRIED)-switch2 $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
+	@rm -rf $(BUILD) $(DESKTOP) $(WEB) $(SWITCH2_BUILD) $(TARGET)-switch2.nro $(TARGET)-switch2.zip out-switch2 out out-rescue out-agent $(AGENT_CARRIED) $(AGENT_CARRIED)-switch2 $(TARGET).zip playguard-rescue.zip playguard-rescue.json boreale-link.zip $(TARGET).nro $(TARGET).nacp $(TARGET).elf
 	@$(MAKE) --no-print-directory -C sysmodule/rescue clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) clean 2>/dev/null || true
 	@$(MAKE) --no-print-directory -C $(AGENT_DIR) -f switch2.mk clean 2>/dev/null || true

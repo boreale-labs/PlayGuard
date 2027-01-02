@@ -17,7 +17,7 @@
 #include "core/nx_types.h"
 #include "pctl_ops_internal.h"
 
-#define GATE_DIR "sdmc:/config/playguard/"
+#define GATE_DIR "sdmc:/config/boreale/playguard/"
 
 // libnx's own exit: 1 ends the application (back to the HOME menu) instead
 // of going back to the forwarder's loader.

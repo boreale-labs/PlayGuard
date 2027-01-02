@@ -3,8 +3,7 @@ name: boreale-shot
 # PlayGuard's capture on boreale.dev's home page, made again at each release:
 # the English dashboard of the release's own screenshots (web.yml's `all` run,
 # which starts this workflow once they are taken), offered as a pull request
-# on boreale-labs/boreale (tools/boreale_shot.py; its tests:
-# tools/test_boreale_shot.py). It merges nothing and changes no release.
+# on boreale-labs/boreale (the kit's boreale_shot.py). It merges nothing and changes no release.
 #
 # By hand (Actions › boreale-shot › Run workflow) for a release whose run
 # failed, or to see what it would do: a dry run unless told otherwise, the
@@ -46,6 +45,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: tools
+      - name: The kit (its boreale_shot.py)
+        run: git submodule update --init --depth 1 library/boreale-kit
       - name: The release's dashboard, from its web run
         env:
           GH_TOKEN: ${{ github.token }}
@@ -89,7 +90,7 @@ jobs:
           set -euo pipefail
           args=(--name PlayGuard --tag "$RELEASE")
           [ "$DRY_RUN" = false ] || args+=(--dry-run)
-          python3 tools/boreale_shot.py "$RUNNER_TEMP/dashboard.webp" "$RUNNER_TEMP/shot" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 library/boreale-kit/tools/boreale_shot.py "$RUNNER_TEMP/dashboard.webp" "$RUNNER_TEMP/shot" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: boreale-shot

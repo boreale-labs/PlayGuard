@@ -882,6 +882,24 @@ static void test_to_make_again()
     drawn[2].icon = "sdmc:/Nintendo/Album/2026/10/20/x.jpg";
     drawn[3].icon = "lib:saves";
     drawn[3].art = "saves-now";
+    // A shortcut of PlayGuard itself that starts an earlier .nro is made
+    // again, once PlayGuard runs from its place; no other homebrew is.
+    {
+        forwarders::Made mine = made(9, "now", false, "", "", false);
+        mine.nro = "sdmc:/switch/playguard/playguard.nro";
+        forwarders_logic::Build moved{ "now", "gate", "badge", true, {}, "sdmc:/switch/boreale/playguard.nro" };
+        CHECK(forwarders_logic::changes(mine, false, moved).place);
+        mine.nro = "sdmc:/switch/playguard.nro";
+        CHECK(forwarders_logic::changes(mine, false, moved).place);
+        mine.nro = "sdmc:/switch/boreale/playguard.nro";
+        CHECK(!forwarders_logic::changes(mine, false, moved).place);
+        mine.nro = "sdmc:/switch/other/other.nro";
+        CHECK(!forwarders_logic::changes(mine, false, moved).place);
+        mine.nro = "sdmc:/switch/playguard/playguard.nro";
+        moved.self = mine.nro;   // still started from there: nothing to move to
+        CHECK(!forwarders_logic::changes(mine, false, moved).place);
+    }
+
     now = { "now", "gate", "badge", true, { { "lib:files", "files-now" }, { "lib:saves", "saves-now" }, { "self", "icon-now" } } };
     CHECK(ids(forwarders_logic::to_refresh(rows, drawn, now)) == (std::vector<uint64_t>{ 1, 2 }));
     forwarders_logic::Changes what = forwarders_logic::changes(drawn[1], false, now);

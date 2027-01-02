@@ -7,7 +7,7 @@ body:
       value: |
         The quickest way to a fix is the **diagnostic report**: *Preferences › Help &
         diagnostics › Export a diagnostic report* saves a text file in
-        `sd:/config/playguard/logs/reports/`, and *Send a report online* sends it with the latest crash reports and the
+        `sd:/config/boreale/playguard/logs/reports/`, and *Send a report online* sends it with the latest crash reports and the
         debug files and gives a link (its QR code opens this form with the link and
         what the console knows filled in). It never contains the PIN or the serial
         number.
@@ -80,6 +80,6 @@ body:
     id: report
     attributes:
       label: Diagnostic report
-      description: Drag the file from `sd:/config/playguard/logs/reports/` here, or paste the link from *Send a report online*.
+      description: Drag the file from `sd:/config/boreale/playguard/logs/reports/` here, or paste the link from *Send a report online*.
     validations:
       required: true

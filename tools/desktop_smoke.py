@@ -88,7 +88,8 @@ over the limit (a warning only) and the changes made outside PlayGuard. The
 "horizonunlocked" one shows the Horizon look's three places while parental
 controls are temporarily unlocked. The
 "cadranunlocked" one shows them while parental controls are temporarily
-unlocked: "Turn back on" first on Today, the icon beside the bell saying so. The
+unlocked: "Turn back on" first on Today, the icon beside the bell saying so,
+then extra time given and parental controls turned back on. The
 "hiddentabs" one starts on the settings of before the seven sections, with
 Activity, History and Boréale hidden (Start on: History, so Today opens):
 Connections and Backups are hidden for them, the arrows skip them, then
@@ -268,6 +269,10 @@ is needed, and the agent already on the card offers no start; newer than the
 copy PlayGuard carries, it offers no update either. Run by hand with
 PLAYGUARD_SIM_KAIHEN=restart, the same screens ask for a restart.
 
+The "timerequest" scenario is the child's request for more time against the
+simulated agent; "timerequest-link" the same with PlayGuard's own link and a
+real local mosquitto (no agent).
+
 The "cleartext" scenario is a link held by the agent to a broker on the Internet
 without TLS, orders set to be carried out at once: the lines say it is not
 encrypted, linked consoles why they stopped, and an order is asked all the same.
@@ -276,6 +281,9 @@ The "switch2agent" scenario is that console under kaiHEN 1.0.0 with no plugin
 yet: the agent's screen installs the carried one (which kaiHEN starts, with no
 flags/manual.flag), starts it, stops it and removes it.
 
+The "switch2probe" scenario is that console in developer mode: Connections has a
+Components line, and its screen lists the probe's Switch 2 build alone.
+
 The "modules" scenario carries a made-up recovery module
 (PLAYGUARD_SIM_BUNDLED): from Connections › Components, it must be installed on
 the simulated SD card (exefs.nsp, boot2.flag, toolbox.json, version.txt),
@@ -283,7 +291,7 @@ wait for a restart of the console, then be removed, each change in the
 history; then the agent's screen, whose latest release asks for a newer
 PlayGuard (PLAYGUARD_SIM_AGENT_RELEASE): the one before it is offered.
 
-Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|server_backup|server_messages|server_sharing|server_terms|server_maintenance|game_covers|
+Usage: tools/desktop_smoke.py <out-dir> [games|atlas_covers|gate|errors|rescue|forged|lock|devbuild|update|library|rollback|outside|loading|startgate|alarm|sysnotes|agentlatest|latestkept|week_budget|cadran|cadranstates|cadranunlocked|horizonunlocked|cadranlarge|hiddentabs|switch2|switch2hen|switch2agent|switch2probe|mosaic|horizon|firstlook|upgrade140|bedtime|quit_check|forwarders|hbmenu|homebrew|homebrew_owner|game_names|game_sessions|full_backup|linked_apps|cleartext|timerequest|timerequest-link|server_backup|server_messages|server_sharing|server_terms|server_services|server_maintenance|game_covers|
        sync|sync-311|agent|agent-update|agent-rollback|modules|linked]   (needs DISPLAY, xdotool, ImageMagick)
 Environment knobs of the simulated backend (PLAYGUARD_SIM_*) are passed through;
 the console time is fixed (PLAYGUARD_SIM_NOW, TZ), the focus glow still
@@ -307,6 +315,9 @@ import sys
 import time
 import zipfile
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library", "boreale-kit", "tools"))
+import linked_apps_fixture  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "build-desktop", "playguard")
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "smoke")
@@ -317,6 +328,8 @@ RESCUE = SCENARIO == "rescue"
 FORGED = SCENARIO == "forged"
 LOCK = SCENARIO == "lock"
 STARTCHILD = SCENARIO in ("startchild", "startchildunlocked")
+TIMEREQUEST = SCENARIO in ("timerequest", "timerequest-link")   # the child asks for more time, the parent answers
+TIMELINK = SCENARIO == "timerequest-link"   # without the agent: PlayGuard's own link and a real broker
 STARTCHILD_UNLOCKED = SCENARIO == "startchildunlocked"   # parental controls unlocked temporarily at start
 DEVBUILD = SCENARIO == "devbuild"
 UPDATE = SCENARIO == "update"
@@ -346,6 +359,7 @@ HORIZON = SCENARIO == "horizon"
 SWITCH2 = SCENARIO == "switch2"
 SWITCH2HEN = SCENARIO == "switch2hen"
 SWITCH2AGENT = SCENARIO == "switch2agent"
+SWITCH2PROBE = SCENARIO == "switch2probe"
 FIRSTLOOK = SCENARIO == "firstlook"
 UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
@@ -365,6 +379,7 @@ SERVER_BACKUP = SCENARIO == "server_backup"
 SERVER_MESSAGES = SCENARIO == "server_messages"
 SERVER_SHARING = SCENARIO == "server_sharing"
 SERVER_TERMS = SCENARIO == "server_terms"
+SERVER_SERVICES = SCENARIO == "server_services"
 SERVER_MAINTENANCE = SCENARIO == "server_maintenance"
 SYNC = SCENARIO in ("sync", "sync-311")
 MQTT311 = SCENARIO == "sync-311"
@@ -422,7 +437,7 @@ def with_look(config, look="boreale"):
 games_cache = os.path.join(nand_dir, "cache", "games.bin")
 if os.path.exists(games_cache):
     os.remove(games_cache)   # Installed games: the first check is this run's
-if (GATE or ERRORS or DEVBUILD or UPDATE or SYNC or AGENT or LINKED or AGENT_UPDATE or MODULES) and os.path.exists(config_file):
+if (GATE or ERRORS or DEVBUILD or UPDATE or SYNC or AGENT or LINKED or AGENT_UPDATE or MODULES or TIMEREQUEST) and os.path.exists(config_file):
     os.remove(config_file)   # no remembered choice, developer mode off
 if GATE:
     # The way to update not chosen yet (a new install updates in PlayGuard): Update asks how.
@@ -593,7 +608,7 @@ if DEVBUILD:
         {"id": 3, "head_sha": "c" * 40, "status": "completed", "conclusion": "success"},
     ]}, open(os.path.join(sim, "runs.json"), "w"))
     env.setdefault("PLAYGUARD_SIM_DEV_BUILDS", sim)
-    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "playguard", "playguard.nro")
+    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "boreale", "playguard.nro")
     os.makedirs(os.path.dirname(installed_nro), exist_ok=True)
     open(installed_nro, "wb").write(b"the build before")
 if UPDATE:
@@ -617,7 +632,7 @@ if UPDATE:
                            "digest": "sha256:" + hashlib.sha256(release_content).hexdigest()}]},
               open(os.path.join(sim, "latest.json"), "w"))
     env.setdefault("PLAYGUARD_SIM_DEV_BUILDS", sim)
-    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "playguard", "playguard.nro")
+    installed_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "boreale", "playguard.nro")
     os.makedirs(os.path.dirname(installed_nro), exist_ok=True)
     open(installed_nro, "wb").write(b"the version before")
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
@@ -814,6 +829,40 @@ if PACKKEEP:
     open(PRESERVE, "w", newline="").write(PRESERVE_THEIRS)
 if AGENT or AGENT_UPDATE:
     shutil.rmtree(AGENT_DIR, ignore_errors=True)
+if TIMEREQUEST:
+    # Orders "ask": the parent's answer must apply all the same, without a
+    # question. The child screen is the first screen. With the simulated agent,
+    # which keeps the request (the requests off at first), or ("timerequest-link")
+    # PlayGuard's own link to a local Mosquitto (the requests on).
+    os.makedirs(os.path.dirname(sync_conf), exist_ok=True)
+    if TIMELINK:
+        import atexit
+        import socket
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            mqtt_port = s.getsockname()[1]
+        broker_bin = os.path.join(OUT, "bin", "mosquitto")   # a copy, as for "sync"
+        os.makedirs(os.path.dirname(broker_bin), exist_ok=True)
+        shutil.copy2(shutil.which("mosquitto") or "/usr/sbin/mosquitto", broker_bin)
+        mqtt_broker = subprocess.Popen([broker_bin, "-p", str(mqtt_port)], stdout=open(os.path.join(OUT, "mosquitto.log"), "w"),
+                                       stderr=subprocess.STDOUT)
+        atexit.register(mqtt_broker.terminate)
+        time.sleep(1)
+    else:
+        put_agent()
+        env.setdefault("PLAYGUARD_SIM_AGENT", "running")
+        env.setdefault("PLAYGUARD_SIM_MODULES", "agent:running")
+        order_file = os.path.join(run_dir, "agent_order.txt")
+        if os.path.exists(order_file):
+            os.remove(order_file)
+        env["PLAYGUARD_SIM_AGENT_ORDER_FILE"] = order_file
+    request_file = os.path.join(nand_dir, "sync", "time_request.txt")
+    if os.path.exists(request_file):
+        os.remove(request_file)
+    write_link_conf(f"enabled=1\nhost=127.0.0.1\nport={mqtt_port if TIMELINK else 1}\nallow_anonymous=1\nconsole_id={SYNC_ID}\nconsole_name=Smoke\n")
+    open(sync_conf, "w").write("policy=ask\nremote_timer_writes=1\npoll_s=10\n" + ("time_requests=1\n" if TIMELINK else ""))
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump(with_look({"schema": 1, "start_child": True, "intro": False}), open(config_file, "w"))
 if AGENT:
     # The simulated agent holds the link (it says it is online, no broker),
     # and hands PlayGuard one order once it said Hello.
@@ -917,9 +966,9 @@ if MODULES:
     # What goes with what: the latest agent speaks another protocol, for a later PlayGuard.
     compat = os.path.join(OUT, "compat.json")
     json.dump({"schema": 1, "agents": [
-        {"version": "2.0.0", "protocols": {"relay": 2, "ipc": 3}, "apps": {"playguard": "1.9.0"}},
-        {"version": "1.2.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}},
-        {"version": "1.1.0", "protocols": {"relay": 1, "ipc": 3}, "apps": {"playguard": "0.9.0"}}]}, open(compat, "w"))
+        {"version": "2.0.0", "protocols": {"relay": 2, "ipc": 4}, "apps": {"playguard": "1.9.0"}},
+        {"version": "1.2.0", "protocols": {"relay": 1, "ipc": 4}, "apps": {"playguard": "0.9.0"}},
+        {"version": "1.1.0", "protocols": {"relay": 1, "ipc": 4}, "apps": {"playguard": "0.9.0"}}]}, open(compat, "w"))
     env.setdefault("PLAYGUARD_SIM_AGENT_RELEASE", os.path.abspath(compat))
     shutil.rmtree(RESCUE_DIR, ignore_errors=True)
     history = os.path.join(nand_dir, "history.json")
@@ -1018,7 +1067,12 @@ if SWITCH2:
     env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")   # the firmware tried on a console
     os.makedirs(os.path.dirname(config_file), exist_ok=True)
     json.dump({"schema": 1, "pin_lock": "open"}, open(config_file, "w"))
-if SWITCH2 or SWITCH2HEN:
+if SWITCH2PROBE:
+    env.setdefault("PLAYGUARD_SIM_KAIHEN", "1")
+    env.setdefault("PLAYGUARD_SIM_FW", "23.0.1")
+    os.makedirs(os.path.dirname(config_file), exist_ok=True)
+    json.dump({"schema": 1, "pin_lock": "open", "dev_mode": True, "log_level": "debug"}, open(config_file, "w"))
+if SWITCH2 or SWITCH2HEN or SWITCH2PROBE:
     # The agent already on the card (made up): its screen offers what goes with it.
     agent_dir = os.path.join(run_dir, "playguard_data", "sd", "kaihen", "plugins", "boreale-link")
     os.makedirs(agent_dir, exist_ok=True)
@@ -1196,19 +1250,7 @@ if LINKED_APPS:
     env["PLAYGUARD_SIM_AGENT"] = "running"
     sd = os.path.join(run_dir, "playguard_data", "sd")
     boreale = os.path.join(sd, "config", "boreale")
-    os.makedirs(boreale, exist_ok=True)
-    with open(os.path.join(boreale, "relay-requests.json"), "w", encoding="utf-8") as f:
-        json.dump({"schema": 1, "requests": [{"module": "chores", "name": "Chore Chart", "version": "0.3.0", "identity": "hbl",
-                                              "program_id": "010000000000100D", "first": 1798000000, "last": 1798000000}]}, f)
-    with open(os.path.join(boreale, "relay-grants.json"), "w", encoding="utf-8") as f:
-        json.dump({"schema": 1, "apps": {"bedlamp": {"name": "Bedside Lamp", "allowed": True, "publish": True, "orders": False,
-                                                     "programs": ["hbl"], "granted_at": 1798000000}}}, f)
-    # What the agent wrote about the allowed one: its last activity and two lines of the journal.
-    with open(os.path.join(boreale, "relay-activity.json"), "w", encoding="utf-8") as f:
-        json.dump({"schema": 1, "since": 1798000000, "apps": [{"module": "bedlamp", "last": 1798000100}]}, f)
-    with open(os.path.join(boreale, "agent.log"), "w", encoding="utf-8") as f:
-        f.write("18:42:03.120 I relay app=bedlamp opened: version 1.2.0, identity hbl, protocol 1\n"
-                "18:42:04.006 I relay app=bedlamp publish state, retained, 34 B: {\"light\":\"off\",\"schedule\":\"20:30\"}\n")
+    linked_apps_fixture.write(boreale)
     os.makedirs(os.path.join(sd, "switch", "Ask-for-Time"), exist_ok=True)
     open(os.path.join(sd, "switch", "Ask-for-Time", "Ask-for-Time.nro"), "wb").close()
 if SERVER_MESSAGES:
@@ -1239,6 +1281,19 @@ if SERVER_TERMS:
     shutil.rmtree(shelf_dir, ignore_errors=True)
     for path in [config_file, os.path.join(data_dir, "sd", "config", "boreale", "console_ids.json"), os.path.join(nand_dir, "play_journal.json")] + [
             lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "seen_messages.json", "sharing.json")]:
+        if os.path.exists(path):
+            os.remove(path)
+if SERVER_SERVICES:
+    # A Lantern server that requires the encrypted backups; nothing of an earlier run.
+    env["PLAYGUARD_SIM_LANTERN"] = ""
+    data_dir = os.path.join(run_dir, "playguard_data")
+    shelf_dir = os.path.join(data_dir, "sim_lantern")
+    shutil.rmtree(shelf_dir, ignore_errors=True)
+    os.makedirs(shelf_dir, exist_ok=True)
+    with open(os.path.join(shelf_dir, "services"), "w", encoding="utf-8") as f:
+        f.write("required")
+    for path in [os.path.join(data_dir, "sd", "config", "boreale", "backup_key.json")] + [
+            lantern_file(data_dir, name) for name in ("servers.json", "lantern.json", "backups.json", "services.json")]:
         if os.path.exists(path):
             os.remove(path)
 if SERVER_MAINTENANCE:
@@ -1272,7 +1327,7 @@ if GAME_COVERS:
     if os.path.exists(covers_file):
         os.remove(covers_file)
     shutil.rmtree(copies_dir, ignore_errors=True)
-    pictures_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "icons")
+    pictures_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "playguard", "icons")
     shutil.rmtree(pictures_dir, ignore_errors=True)
     os.makedirs(pictures_dir)
     def poster(name, size, sky, sun, hill):
@@ -1288,7 +1343,7 @@ if GAME_COVERS:
     # Two games given a picture in an earlier run, the pictures deleted since: a good copy, a damaged one.
     before = {"0100A1B2C3D41000": "tent.png", "0100A1B2C3D42000": "gone.jpg"}
     os.makedirs(copies_dir)
-    json.dump({"schema": 1, "titles": {t: {"picture": "sdmc:/config/playguard/icons/" + p, "x": 50} for t, p in before.items()}},
+    json.dump({"schema": 1, "titles": {t: {"picture": "sdmc:/config/boreale/playguard/icons/" + p, "x": 50} for t, p in before.items()}},
               open(covers_file, "w"))
     subprocess.run(IM + ["convert", "-size", "256x256", "gradient:#143d2b-#9fd38a", "-fill", "#f2c14e", "-draw",
                    "polygon 40,220 128,70 216,220", os.path.join(copies_dir, "0100A1B2C3D41000.jpg")], check=True)
@@ -1299,7 +1354,7 @@ if ATLAS_COVERS:
     env["PLAYGUARD_SIM_FORWARDERS"] = "1"
     atlas_dir = os.path.join(OUT, "atlas")
     atlas_cache = os.path.join(run_dir, "playguard_data", "cache", "atlas_covers")
-    atlas_kept = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "icons", "atlas")
+    atlas_kept = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "playguard", "icons", "atlas")
     for d in (atlas_dir, atlas_cache, atlas_kept):
         shutil.rmtree(d, ignore_errors=True)
     if os.path.exists(atlas_cache + ".json"):
@@ -1505,7 +1560,7 @@ if ROLLBACK:
     # crash: nothing offered (see the end of the run).
     env.setdefault("PLAYGUARD_SIM_HBLOADER", "1")
     env["PLAYGUARD_SIM_BOOT_CHOICE"] = "a"
-    sd_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "playguard", "playguard.nro")
+    sd_nro = os.path.join(run_dir, "playguard_data", "sd", "switch", "boreale", "playguard.nro")
     os.makedirs(os.path.dirname(sd_nro), exist_ok=True)
     open(sd_nro, "w").write("the build that crashes")
     open(sd_nro + ".previous", "w").write("the build before")
@@ -1905,7 +1960,7 @@ if ROLLBACK:
     text = open(os.path.join(OUT, "app.log"), errors="replace").read()
     if "Its last start did not finish" not in text or "Go back to 1.0.0 (0abc123)" not in text:
         fail("the start-up screen did not offer the previous build")
-    if "next load: sdmc:/switch/playguard/playguard.nro" not in text:
+    if "next load: sdmc:/switch/boreale/playguard.nro" not in text:
         fail("the previous build was not set as the next homebrew")
     if open(sd_nro).read() != "the build before" or open(sd_nro + ".previous").read() != "the build that crashes":
         fail("the two builds were not swapped")
@@ -2032,11 +2087,11 @@ def intro_ms():
 
 
 intro = intro_ms()
-if (LOCK or STARTCHILD) and intro is not None:
+if (LOCK or STARTCHILD or TIMEREQUEST) and intro is not None:
     fail("the intro was shown with \"intro\": false in config.json")
-if not (LOCK or STARTCHILD) and intro is None:
+if not (LOCK or STARTCHILD or TIMEREQUEST) and intro is None:
     fail("no intro at start-up")
-if not LOADING and not LOCK and not STARTCHILD:
+if not LOADING and not LOCK and not STARTCHILD and not TIMEREQUEST:
     ready = [l for l in log_lines() if "start-up: first screen ready after" in l]
     m = re.search(r"after (\d+) ms", ready[0]) if ready else None
     if not m or int(m.group(1)) < intro:
@@ -2197,18 +2252,20 @@ if GATE:
     with open(old_report, "w") as f:
         f.write("smoke test\n")
     key("Return")
-    shot("05b_migrations")     # a line per migration, all checked, then "Run the 5 chosen"
+    shot("05b_migrations")     # a line per migration, all checked, then "Run the 6 chosen"
     key("Return")              # the data folder unchecked: the list again, on it
-    shot("05c_migrations_two") # "Run the 4 chosen"
+    shot("05c_migrations_two") # "Run the 5 chosen"
     key("Down", 2)             # the system's folder unchecked too
     key("Return")
     key("Down")                # the shared icons too
     key("Return")
     key("Down")                # and the identifiers in the logs
     key("Return")
-    key("Up", 4)               # the data folder checked again
+    key("Down")                # and the Boreale folders
     key("Return")
-    key("Down", 5)             # Run the 2 chosen (the data folder and the logs' subfolders)
+    key("Up", 5)               # the data folder checked again
+    key("Return")
+    key("Down", 6)             # Run the 2 chosen (the data folder and the logs' subfolders)
     key("Return")
     shot("05d_migrations_confirm")   # the migrations chosen, Run
     key("Right")               # Run
@@ -2450,7 +2507,7 @@ if UPDATE:
     else:
         fail("still running after updating in place")
     log.flush()
-    if "next load: sdmc:/switch/playguard/playguard.nro" not in open(os.path.join(OUT, "app.log"), errors="replace").read():
+    if "next load: sdmc:/switch/boreale/playguard.nro" not in open(os.path.join(OUT, "app.log"), errors="replace").read():
         fail("the new version was not set as the next homebrew")
     if open(installed_nro, "rb").read() != release_content:
         fail("the release did not replace " + installed_nro)
@@ -2463,7 +2520,7 @@ if PACKKEEP:
             return open(PRESERVE, newline="").read()
         except OSError:
             return None
-    ours = "".join(line + "\r\n" for line in ("/config/boreale", "/config/playguard", "/switch/playguard",
+    ours = "".join(line + "\r\n" for line in ("/config/boreale", "/switch/boreale",
                                                "/atmosphere/contents/4200000000504741"))
     # At start-up: its lines after the user's, which stays as it was.
     wait_until("PlayGuard's lines in preserve.txt", lambda: kept() == PRESERVE_THEIRS + ours)
@@ -3334,7 +3391,7 @@ if FORWARDERS:
             return [e.get("detail", "") for e in json.load(open(history_file)).get("entries", []) if e.get("kind") == kind]
         except (OSError, ValueError):
             return []
-    self_id = "050537e2542e2000"   # forwarder_id() of sdmc:/switch/playguard/playguard.nro
+    self_id = "058d2b60a728e000"   # forwarder_id() of sdmc:/switch/boreale/playguard.nro
     key("Down", steps("dashboard", "protection"))
     key("Right")
     go_to("Protected homebrew")
@@ -3399,7 +3456,7 @@ if FORWARDERS:
     key("period")
     key("9")
     key("Return")
-    time.sleep(3)
+    time.sleep(4)              # made again on its own thread, then the toast gone
     if version_of_made("Star Atlas") != ["9.9"]:
         fail("Star Atlas's own version was not remembered: " + repr(version_of_made("Star Atlas")))
     key("Return")
@@ -3430,7 +3487,7 @@ if FORWARDERS:
     added_before = len(recorded("add_forwarder"))
     key("Return")
     time.sleep(3)
-    nsp_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "playguard", "nsp")
+    nsp_dir = os.path.join(run_dir, "playguard_data", "sd", "config", "boreale", "playguard", "nsp")
     nsps = [f for f in (os.listdir(nsp_dir) if os.path.isdir(nsp_dir) else []) if f.startswith("Star_Atlas") and f.endswith(".nsp")]
     if len(nsps) != 1 or os.path.getsize(os.path.join(nsp_dir, nsps[0])) < 16:
         fail("Star Atlas's NSP was not written: " + repr(nsps))
@@ -3444,7 +3501,7 @@ if FORWARDERS:
     key("Right")               # Protect with the PIN
     key("Return")
     time.sleep(3)
-    if protected() != [("Star Atlas", "sdmc:/switch/playguard/playguard.nro")]:
+    if protected() != [("Star Atlas", "sdmc:/switch/boreale/playguard.nro")]:
         fail("Star Atlas was not protected with the PIN: " + repr(protected()))
     if len(recorded("protect_forwarder")) != 1 or [n for _, n in made()] != ["PlayGuard", "Star Atlas"]:
         fail("the protection is not in the change history: " + repr(recorded("protect_forwarder")))
@@ -3774,13 +3831,13 @@ if HOMEBREW:
     time.sleep(2)
     key("x", 3)                # the keyboard's X: to the covers, the album, then the SD card's pictures
     time.sleep(2)              # the pictures read and drawn
-    shot("04_icon_files")      # the third part: the two pictures of config/playguard/icons, two files left out said; the "after" cropped from the middle
+    shot("04_icon_files")      # the third part: the two pictures of config/boreale/playguard/icons, two files left out said; the "after" cropped from the middle
     key("e")                   # its square a quarter to the right
     time.sleep(1)
     key("Return")              # "Dawn over the hills", the first by name
     time.sleep(3)
     made = [e for e in json.load(open(made_file)).get("forwarders", []) if e.get("name") == "Star Atlas"]
-    if [(e.get("icon"), e.get("icon_x")) for e in made] != [("sdmc:/config/playguard/icons/Dawn over the hills.jpg", 75)]:
+    if [(e.get("icon"), e.get("icon_x")) for e in made] != [("sdmc:/config/boreale/playguard/icons/Dawn over the hills.jpg", 75)]:
         fail("Star Atlas's icon from the SD card's pictures was not kept: " + repr(made))
     key("Return")              # Star Atlas's sheet again
     go_to("Change the icon")
@@ -4222,6 +4279,25 @@ if CADRANUNLOCKED:
     # on first, the icon beside the bell says so on every tab.
     key("Right")               # Today's first action: Turn back on
     shot("01_today")
+    # Time given first: the limit is raised and the console stays unlocked,
+    # then it is locked again with that time.
+    key("Right")               # +15 min
+    key("Return")
+    shot("01b_extra_asked")
+    key("Right")
+    key("Return")
+    if not logged("daily limits written by extra -> 0x00000000", wait=8):
+        fail("extra time was not written while parental controls are unlocked")
+    if logged("entry recorded: relock"):
+        fail("giving time locked parental controls again")
+    time.sleep(1.5)
+    shot("01c_extra_given")
+    key("Left")                # Turn back on
+    key("Return")
+    if not logged("entry recorded: relock", wait=8):
+        fail("parental controls were not turned back on after the extra time")
+    time.sleep(1.5)
+    shot("01d_locked_again")
     key("Left")
     key("Down")
     key("Right")
@@ -4369,6 +4445,24 @@ if SWITCH2HEN:
         if "sim kaihen: start" in log:
             fail("the agent was started under an old kaiHEN")
     finish(check_not_started)
+if SWITCH2PROBE:
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    shot("01_connections")
+    go_to("Components")
+    key("Return")
+    time.sleep(1.5)
+    shot("02_components")
+    key("Return")              # the probe's page: the one entry
+    time.sleep(1.5)
+    shot("03_probe")
+    def check_probe_alone():
+        sessions = glob.glob(os.path.join(logs_dir, "sessions", "session_*.txt"))
+        log = open(max(sessions), errors="replace").read() if sessions else ""
+        for needle in ("1 component(s) followed", "rescue: not for this console", "agent: not for this console"):
+            if needle not in log:
+                fail("the Switch 2 components: no " + repr(needle) + " in the log")
+    finish(check_probe_alone)
 if SWITCH2AGENT:
     key("Down", steps("dashboard", "connections"))
     key("Right")
@@ -5305,7 +5399,7 @@ if SERVER_BACKUP:
     shot("12c_back_to_it")
     wait_until("the backup sent", lambda: len(kept()) == 1)
     time.sleep(2)
-    shot("13_sent")
+    shot("13_sent")            # the outcome stays on the screen until Back
     if len(kept()) != 1:
         fail(f"not one backup on the server: {kept()}")
     with open(os.path.join(shelf_dir, kept()[0]), "rb") as f:
@@ -5317,6 +5411,11 @@ if SERVER_BACKUP:
     agreed = json.load(open(os.path.join(data_dir, "backups.json"), encoding="utf-8"))
     if not agreed.get("server") or not agreed.get("sent") or not agreed.get("print"):
         fail(f"the backup sent was not noted: {agreed}")
+    key("Return")              # Back: the server's page, then the backups again
+    time.sleep(1)
+    key("Return")
+    time.sleep(2)
+    shot("13b_backups")
     key("Down", 3)
     key("Left")                # the backup
     key("Return")
@@ -5783,7 +5882,7 @@ if SERVER_TERMS:
         shot("09c_messages_held")
         key("Escape")
         time.sleep(2)
-        go_to("Encrypted backups", most=8)
+        go_to("Encrypted backups", direction="Up", most=8)
         key("Return")
         time.sleep(4)
         shot("09d_backups_agreement")
@@ -5814,10 +5913,66 @@ if SERVER_TERMS:
         shot("12_back")
         if any(e.get("away") for e in json.load(open(lantern_file(data_dir, "sharing.json"), encoding="utf-8"))["servers"].values()):
             fail("agreed again, and the server is still not called")
+        # The setting: what the server requires is on, greyed, and A says what turning it off does.
+        go_to("Sharing with the server", most=8)
+        key("Return")
+        time.sleep(4)
+        shot("13_setting_required_greyed")
+        key("Return")          # the system, required: not switched by itself
+        time.sleep(2)
+        shot("14_setting_required_warned")
+        key("Escape")          # left as it was
+        time.sleep(2)
+        shot("15_setting_kept")
+        key("Escape")
+        time.sleep(2)
         os.killpg(proc.pid, signal.SIGTERM)
         check_exit()
 
     finish(next_start)
+if SERVER_SERVICES:
+    # A required service (SPEC.md § 5.12): said before the code; accepted, it is on; turning it off
+    # warns, and past the warning PlayGuard no longer uses the server.
+    time.sleep(3)
+    key("Down", steps("dashboard", "connections"))
+    key("Right")
+    go_to("Lantern servers")
+    add_server()
+    time.sleep(4)
+    shot("01_required_first")
+    key("Return")
+    time.sleep(2)
+    shot("02_before_the_code")
+    if os.path.exists(os.path.join(shelf_dir, "signed_in")):
+        fail("signed in before the required service was agreed to")
+    key("Right")               # Agree and connect
+    key("Return")
+    wait_until("the sign-in", lambda: "signed in, uid kept" in journal_text())
+    time.sleep(3)
+    shot("03_connected")
+    server_page()
+    go_to("Encrypted backups")
+    shot("04_service_on")
+    agreed = json.load(open(lantern_file(data_dir, "backups.json"), encoding="utf-8"))
+    if not agreed.get("server"):
+        fail(f"the required backups are not on after the pairing: {agreed}")
+    key("Return")
+    time.sleep(3)
+    shot("05_backups")
+    key("Down", 2)             # Stop the backups
+    key("Return")
+    time.sleep(1.5)
+    shot("06_warned")
+    key("Right")               # Turn off and stop using it
+    key("Return")
+    time.sleep(1.5)
+    key("Return")              # those on the server are kept
+    wait_until("the server left", lambda: "a server is called no more" in journal_text())
+    time.sleep(2)
+    key("Escape")              # the server's page
+    time.sleep(3)
+    shot("07_left")
+    finish()
 if SERVER_SHARING:
     # What a server asks of the console: asked once after the sign-in, nothing sent before; all of it accepted,
     # what then leaves; the setting, one thing stopped, then everything; and the server disconnected, there too.
@@ -5864,7 +6019,7 @@ if SERVER_SHARING:
     if not document["play"]["titles"] or any(set(t) != {"title_id", "weeks"} for t in document["play"]["titles"]):
         fail("the minutes by week are not there, or say more than the game and the week: " + repr(document["play"]))
     server_page()
-    go_to("Sharing with the server")
+    go_to("Sharing with the server", direction="Up")   # the Messages line, focused first, is under it
     shot("03_history")
     key("Return")
     time.sleep(2)
@@ -6348,7 +6503,7 @@ if ATLAS_COVERS:
     key("Return")
     time.sleep(3)
     chosen = files(atlas_kept)
-    if len(chosen) != 1 or icon_of("Star Atlas") != ["sdmc:/config/playguard/icons/atlas/" + chosen[0]]:
+    if len(chosen) != 1 or icon_of("Star Atlas") != ["sdmc:/config/boreale/playguard/icons/atlas/" + chosen[0]]:
         fail(f"the cover chosen was not kept: {chosen}, {icon_of('Star Atlas')}")
     shot("06_chosen")
     # The cache cleared, nothing to be had from the network: made again with the same cover.
@@ -6512,6 +6667,123 @@ if STARTCHILD:
     shot("02_parent_in")       # Today
     if not logged("pctl_ask_pin returned"):
         fail("the child screen did not ask for the PIN to open PlayGuard")
+    finish()
+if TIMELINK:
+    topic = f"boreale/{SYNC_ID}/playguard"
+
+    def retained():
+        r = subprocess.run(["mosquitto_sub", "-h", "127.0.0.1", "-p", str(mqtt_port), "-t", topic + "/time_request",
+                            "-C", "1", "-W", "3"], capture_output=True, text=True)
+        return json.loads(r.stdout) if r.stdout.strip() else None
+
+    def wait_status(status):
+        end = time.time() + 30
+        while time.time() < end:
+            doc = retained()
+            if doc and doc["status"] == status:
+                return doc
+            time.sleep(0.5)
+        fail(f"no {status} request on the broker: {retained()}")
+
+    def ask_first_amount():
+        button_x()
+        key("Up")              # out of the pointer mode Ⓧ (a mouse button) starts
+        time.sleep(1)
+        key("Return")
+
+    def answer(payload):
+        subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-p", str(mqtt_port), "-t", topic + "/time_request_answer/set",
+                        "-m", payload], check=True)
+
+    wait_log("the link up", "sync: remote link started", 30)
+    time.sleep(3)
+    ask_first_amount()
+    doc = wait_status("pending")
+    time.sleep(3)
+    shot("01_asked")
+    answer(f"{doc['id']}:15")
+    doc = wait_status("granted")
+    if doc["granted_min"] != 15:
+        fail(f"not the time given: {doc}")
+    time.sleep(6)
+    shot("02_granted")
+    ask_first_amount()
+    doc = wait_status("pending")
+    answer(f"{doc['id']}:0")
+    wait_status("declined")
+    time.sleep(6)
+    shot("03_declined")
+    if "status=declined" not in open(request_file).read():
+        fail("the request is not kept on the SD card")
+    finish()
+if TIMEREQUEST:
+    def ask():
+        button_x()
+        key("Up")              # out of the pointer mode Ⓧ (a mouse button) starts
+        time.sleep(1)
+
+    def answer(payload):
+        open(order_file, "w").write("time_request_answer=" + payload)
+
+    time.sleep(2)
+    shot("01_child")
+    ask()                      # off: it says what a parent has to do
+    shot("02_ask_off")
+    if not logged("no time request: requests_off"):
+        fail("the button did not say that time requests are off")
+    key("Return")              # OK: the dialog closes
+    time.sleep(2)
+    key("Return")              # A: open PlayGuard, the PIN first
+    wait_log("the parent in", "pctl_ask_pin returned")
+    time.sleep(3)              # Today built under the child screen's way out
+    key("Down", steps("dashboard", "connections"))
+    key("Right")               # Home Assistant, the first line of Connections
+    key("Return")
+    go_to("Orders received")
+    key("Return")
+    go_to("Time requests")
+    key("Return")
+    shot("03_confirm")
+    go_to("Turn on", "Right", 3)
+    key("Return")
+    time.sleep(1.5)
+    shot("04_orders_on")
+    if not logged("time requests turned on"):
+        fail("time requests were not turned on")
+    key("Escape", 2)
+    key("Left")
+    key("Up", steps("dashboard", "connections"))
+    key("Right")               # Extra time, the hero's first action
+    key("Down")                # Stop for today
+    key("Right")               # Show the child
+    key("Return")
+    time.sleep(1.5)
+    ask()
+    shot("05_pick")
+    key("Return")              # the first amount
+    wait_log("the request published", "sim agent: time request of")
+    time.sleep(3)
+    shot("06_asked")
+    answer("*:15")             # accepted by the parent: applied with no question here
+    wait_log("the answer applied", "-> applied", )
+    time.sleep(6)              # the screen's own refresh
+    shot("07_granted")
+    ask()
+    key("Down")
+    key("Return")
+    time.sleep(3)
+    answer("*:0")
+    wait_log("the refusal", "sim agent: time request declined")
+    time.sleep(6)
+    shot("08_declined")
+    ask()
+    shot("09_cooldown")
+    if not logged("no time request: cooldown"):
+        fail("a refused request could be asked again at once")
+    key("Return")
+    if not any(e.get("kind") == "limits" and e.get("source") == "remote_extra"
+               for e in json.load(open(os.path.join(nand_dir, "history.json")))["entries"]):
+        fail("the granted time is not in the history")
     finish()
 if FORGED:
     shot("01_recovery_unconfirmed")   # what the file says, no action offered

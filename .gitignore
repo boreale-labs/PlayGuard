@@ -73,6 +73,7 @@ HB_APPSTORE_SUBMISSION.md
 /build-desktop
 /build-*
 /.ccache
+/.ccache-switch2
 /playguard_data
 /smoke
 /smoke-gate
@@ -83,6 +84,7 @@ HB_APPSTORE_SUBMISSION.md
 toolchain.txt
 /node_modules
 /out-rescue
+/out-switch2
 /playguard-rescue.json
 /out-agent
 /build-agent

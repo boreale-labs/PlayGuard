@@ -31,7 +31,6 @@
 #include <aurore/cadran/view/loading_bar.hpp>
 #include <aurore/cadran/view/scroll_view.hpp>
 
-#include "action/link_seal_flow.hpp"
 #include "action/crypto_flow.hpp"
 #include "action/appearance_flow.hpp"
 #include "action/aurore_hooks_flow.hpp"
@@ -43,6 +42,7 @@
 #include "util/keep_awake.hpp"
 #include "util/lingering.hpp"
 #include "util/perf.hpp"
+#include "action/folders_flow.hpp"
 #include "action/fw_gate.hpp"
 #include "action/log_logic.hpp"
 #include "action/log_prefs_flow.hpp"
@@ -54,7 +54,7 @@
 #include "action/pin_lock.hpp"
 #include "action/pt_flow.hpp"
 #include "action/pt_log_flow.hpp"
-#include "action/registry.hpp"
+#include "action/registry_flow.hpp"
 #include "action/report_sections.hpp"
 #include "action/rescue.hpp"
 #include "action/rollback_flow.hpp"
@@ -73,6 +73,7 @@
 #include "activity/rescue_activity.hpp"
 #include "activity/screen_hooks.hpp"
 #include "app.hpp"
+#include "bl_app.h"
 #include "bl_hosver.h"
 #include "kit_text.hpp"
 #include "core/gate.h"
@@ -689,12 +690,24 @@ int main(int argc, char* argv[])
     app::set_self_path(argc > 0 ? argv[0] : nullptr);
     app::set_open_route(argc, argv);
 
+    // config/playguard/ to config/boreale/playguard/, the agent with it, before
+    // anything reads or writes the data folder.
+    if (!folders_flow::take_data()) {
+        folders_flow::stop_screen();
+        return EXIT_SUCCESS;
+    }
     migration_flow::at_start();
     mark_step(StartupStep_Migrations, "migrations");
     start_session();
     mark_step(StartupStep_Session, "session");
     // A way out of main() that skips the end of this function.
     std::atexit([]() { session_log::end("exit"); });
+    // What the takeover did, then the .nro to switch/boreale/.
+    folders_flow::log_data();
+    if (folders_flow::take_nro()) {
+        session_log::end("moved to switch/boreale");
+        return EXIT_SUCCESS;
+    }
     // Before anything that could crash: the last start of a build just
     // installed never reached its first screen? Then the previous build is
     // offered (action/rollback_flow.hpp).
@@ -706,6 +719,7 @@ int main(int argc, char* argv[])
     mark_step(StartupStep_Rollback, "rollback");
     select_nand_and_log_system();
     mark_step(StartupStep_System, "system");
+    folders_flow::tidy_old_places();
 
     // What ui/ and view/ ask of the screens above them, before any opens.
     install_screen_hooks();
@@ -784,12 +798,9 @@ int main(int argc, char* argv[])
     // A close request (HOME menu, quit) that arrives during a critical write is held back until it ends.
     critical_section_flow::install();
     // In the Boréale homebrews' registry, for the others to know it is there
-    // (written only when its version or place changed).
-    registry::write();
-    // Then link.conf's password, sealed for this console once every homebrew
-    // and the agent can open it, in clear otherwise (the kit's rule).
-    ui::settle_writes();
-    link_seal_flow::settle();
+    // (written only when its version or place changed), then link.conf's
+    // password sealed for this console, or in clear (the kit's rule).
+    registry_flow::start(app::build(BL_APP_VERSION_MAX), 1);   // 1: the agent carries PlayGuard's module
 
     // PlayGuard's own colours, before the window reads the theme file that
     // may change them.
@@ -828,6 +839,9 @@ int main(int argc, char* argv[])
 
     // Game icons kept between runs, shared with the other Boréale homebrews.
     playstats_set_cache_root(paths::sd_root().c_str());
+    // And each game's play time: the console is asked only about those
+    // played since (every account together; one account's is always asked).
+    playstats_share_totals(paths::sd_root().c_str());
     // Aurore joins its task thread before mainLoop() returns: a play-data
     // or icon read running there stops now, not after every game is read.
     aurore::Application::getExitEvent()->subscribe([]() {

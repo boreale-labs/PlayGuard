@@ -25,7 +25,7 @@ CI runs both for every build (the Switch job, spinarak pinned to the commit swit
 
 - **Short description** (`info.description`): `Offline parental controls & play activity`.
 - **Details**: what PlayGuard does, that it carries on Pctl Manager (which is in the store too), the recovery sysmodule as a separate download, and the firmware it needs.
-- **Package**: the release's `playguard.zip`, `switch/playguard/*` installed to `/switch/playguard` as `update` (replaced by each update). PlayGuard's own files are in `config/playguard/`, outside the manifest: removing it from the store keeps them, and the limits stay.
+- **Package**: the release's `playguard.zip`, `switch/boreale/*` installed to `/switch/boreale` as `update` (replaced by each update). PlayGuard's own files are in `config/boreale/playguard/`, outside the manifest: removing it from the store keeps them, and the limits stay.
 - **The recovery sysmodule** (`playguard-rescue.zip`) is not in the listing: the store cannot make a file optional, and it would install a sysmodule started at every boot on every console.
 
 ## Submitting or updating
@@ -33,7 +33,7 @@ CI runs both for every build (the Switch job, spinarak pinned to the commit swit
 1. Take the `playguard-<version>-hbas` artifact of the release's build (or run the tool on the release's `playguard.zip`).
 2. Copy its `PlayGuard/` to `packages/PlayGuard/` of a fork of switch-hbas-repo and open a pull request titled `[new] PlayGuard` (an update: `PlayGuard: update to X.Y.Z`); or use <https://submit.fortheusers.org/>, giving the release's `playguard.zip` as the package.
 
-Once listed, new GitHub releases are detected automatically and published after a manual review. That bot follows the zip by its name and layout: keep `playguard.zip` and its `switch/playguard/` folder, which the CI check above holds to. Releases are automated with [release-please](https://github.com/googleapis/release-please):
+Once listed, new GitHub releases are detected automatically and published after a manual review. That bot follows the zip by its name and layout: keep `playguard.zip` and its `switch/boreale/` folder, which the CI check above holds to. Releases are automated with [release-please](https://github.com/googleapis/release-please):
 
 1. Merge pull requests with a conventional-commit title (`feat: …`, `fix: …`; checked by `.github/workflows/pr-title.yml`).
 2. release-please keeps a `chore(main): release X.Y.Z` PR open with the next version, the `CHANGELOG.md` entry and the bumped `VERSION_*` lines of `CMakeLists.txt`.

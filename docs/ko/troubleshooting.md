@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
+<!-- translated from docs/troubleshooting.md, sha256 8dd4724c5a10 -->
 # 문제 해결
 
 잠긴 본체를 다시 쓰는 방법, 자주 있는 문제, 버그 신고, 개발자 모드를 설명합니다. 처음으로 돌아가기: [README](../../README.md).
@@ -15,11 +15,11 @@ PIN은 알지만 이전 소유자의 스마트폰 앱이 아직 연동되어 있
 
 ### PIN을 잊어버렸을 때
 
-*PIN 표시*는 PIN 자체를 요구하므로 여기서는 도움이 되지 않습니다. 복구 sysmodule을 설치해 두었다면(아래 참고) `RESCUE` 파일을 넣고 다시 시작하세요. 복구 화면에서 새 PIN을 정할 수 있습니다(이전 PIN은 절대 보여 주지 않습니다). 복구 sysmodule이 없다면 *자녀 보호 기능 모두 삭제*로 처음부터 다시 시작합니다(먼저 설정 백업이 저장되며, 백업에는 PIN이 절대 들어가지 않습니다). *PIN으로 PlayGuard 보호*가 켜져 있다면 먼저 SD 카드를 컴퓨터에 넣고 `sd:/config/playguard/config.json`에서 `"pin_lock"`을 `"off"`로 바꾸세요.
+*PIN 표시*는 PIN 자체를 요구하므로 여기서는 도움이 되지 않습니다. 복구 sysmodule을 설치해 두었다면(아래 참고) `RESCUE` 파일을 넣고 다시 시작하세요. 복구 화면에서 새 PIN을 정할 수 있습니다(이전 PIN은 절대 보여 주지 않습니다). 복구 sysmodule이 없다면 *자녀 보호 기능 모두 삭제*로 처음부터 다시 시작합니다(먼저 설정 백업이 저장되며, 백업에는 PIN이 절대 들어가지 않습니다). *PIN으로 PlayGuard 보호*가 켜져 있다면 먼저 SD 카드를 컴퓨터에 넣고 `sd:/config/boreale/playguard/config.json`에서 `"pin_lock"`을 `"off"`로 바꾸세요.
 
 ### 플레이 타이머가 모든 것을 막고(0분 제한) PIN도 잊어버렸을 때
 
-이때는 PlayGuard 자체가 시작되지 않습니다. 선택 사항인 복구 sysmodule을 **미리** 설치해 두세요(*연결 › 구성 요소* 또는 `playguard-rescue.zip`으로 직접). 잠겼을 때 SD 카드에 빈 `config/playguard/RESCUE` 파일을 넣고 부팅하면 본체의 잠금이 풀려 PlayGuard를 열 수 있습니다. [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)(영어)를 참고하세요.
+이때는 PlayGuard 자체가 시작되지 않습니다. 선택 사항인 복구 sysmodule을 **미리** 설치해 두세요(*연결 › 구성 요소* 또는 `playguard-rescue.zip`으로 직접). 잠겼을 때 SD 카드에 빈 `config/boreale/playguard/RESCUE` 파일을 넣고 부팅하면 본체의 잠금이 풀려 PlayGuard를 열 수 있습니다. [`sysmodule/rescue/README.md`](../../sysmodule/rescue/README.md)(영어)를 참고하세요.
 
 이 모듈에는 자체 버전이 있으며 모듈이 바뀔 때만 올라갑니다. *연결 › 구성 요소*에 업데이트가 표시되면(직접 설치: 릴리스의 `playguard-rescue.zip`에 있는 `version.txt` 번호가 카드의 것보다 클 때) 설치하고 본체를 다시 시작하세요. 오래된 모듈이 남긴 보고서는 PlayGuard가 확인할 수 없습니다. 이때 복구 화면은 아무것도 제안하지 않고 모듈이 오래되었다고 알려 주며, 모듈을 업데이트할 때까지는 `RESCUE`를 다시 해도 결과가 같습니다.
 
@@ -27,8 +27,8 @@ PIN은 알지만 이전 소유자의 스마트폰 앱이 아직 연동되어 있
 
 *보호 › 보호된 Homebrew › Homebrew 메뉴 › Homebrew 메뉴 잠그기*를 하면 앨범이나 R을 누른 채 시작한 게임에서 Homebrew 메뉴가 열리지 않습니다. PlayGuard의 포워더와 보호된 메뉴가 둘 다 없어졌다면(본체 설정에서 삭제했거나, 다른 시스템에 있는 경우. 잠금은 SD 카드에 있어 sysMMC와 emuMMC 모두 읽습니다):
 
-- **컴퓨터에서:** SD 카드의 `atmosphere/config/override_config.ini`를 삭제하고(또는 원래 파일인 `config/playguard/override_config.ini.backup`을 되돌려 놓고) 본체를 다시 시작하세요.
-- **복구 sysmodule을 설치해 두었다면**(선택 사항): SD 카드에 빈 `config/playguard/RESCUE` 파일을 넣고 다시 시작하세요. sysmodule이 부팅할 때 잠금을 풀고, PlayGuard가 다음에 시작할 때 그렇다고 알려 줍니다. 잠근 뒤 Atmosphère를 업데이트해도 같은 방식으로 잠금이 풀립니다.
+- **컴퓨터에서:** SD 카드의 `atmosphere/config/override_config.ini`를 삭제하고(또는 원래 파일인 `config/boreale/playguard/override_config.ini.backup`을 되돌려 놓고) 본체를 다시 시작하세요.
+- **복구 sysmodule을 설치해 두었다면**(선택 사항): SD 카드에 빈 `config/boreale/playguard/RESCUE` 파일을 넣고 다시 시작하세요. sysmodule이 부팅할 때 잠금을 풀고, PlayGuard가 다음에 시작할 때 그렇다고 알려 줍니다. 잠근 뒤 Atmosphère를 업데이트해도 같은 방식으로 잠금이 풀립니다.
 
 ### 개조하지 않은 본체
 
@@ -76,7 +76,7 @@ PlayGuard로는 도울 수 없습니다. Atmosphère가 필요합니다. 공식�
 
 ### 보호된 포워더에 오류 2347-0100이 표시됨
 
-게이트(`config/playguard/gate-….nro`)가 더 이상 포워더를 만들 때의 파일이 아닙니다. SD 카드에서 바뀌었거나 교체되었으므로 포워더가 게이트를 시작하지 않습니다. PlayGuard 자체의 포워더로 PlayGuard를 여세요. 시작할 때 게이트를 다시 씁니다. *보호 › 보호된 Homebrew › 모두 다시 설치*를 하면 모든 포워더를 그 게이트로 다시 만듭니다.
+게이트(`config/boreale/playguard/gate-….nro`)가 더 이상 포워더를 만들 때의 파일이 아닙니다. SD 카드에서 바뀌었거나 교체되었으므로 포워더가 게이트를 시작하지 않습니다. PlayGuard 자체의 포워더로 PlayGuard를 여세요. 시작할 때 게이트를 다시 씁니다. *보호 › 보호된 Homebrew › 모두 다시 설치*를 하면 모든 포워더를 그 게이트로 다시 만듭니다.
 
 ### 보호된 포워더가 바로 닫힘("오류가 발생했습니다")
 
@@ -90,7 +90,7 @@ PIN이 받아들여졌는데도 Homebrew 아이콘이 있는 화면이 그대로
 
 본체가 시작을 거부했습니다. 서명 검사가 아직 남아 있습니다. 확인할 순서는 다음과 같습니다.
 
-- **sys-patch 옆의 sigpatch 파일.** sys-patch가 작동하는 동안 `atmosphere/kip_patches/fs_patches`, `loader_patches` 또는 `atmosphere/exefs_patches/es_patches`에 `.ips` 파일이 있는 경우입니다. 두 도구가 같은 검사를 패치하는 것으로, GBAtemp의 sys-patch와 sigpatch 스레드에서 가장 많이 꼽히는 원인입니다. *본체 › 정보 › 게임 패치*가 이를 경고하며, 거기서 Ⓐ를 누르면 따로 옮겨 둡니다(`config/playguard/sigpatches-aside/`로 옮기기만 하고 삭제하지 않음. hekate의 `bootloader/patches.ini`는 그대로). 본체를 다시 시작하세요.
+- **sys-patch 옆의 sigpatch 파일.** sys-patch가 작동하는 동안 `atmosphere/kip_patches/fs_patches`, `loader_patches` 또는 `atmosphere/exefs_patches/es_patches`에 `.ips` 파일이 있는 경우입니다. 두 도구가 같은 검사를 패치하는 것으로, GBAtemp의 sys-patch와 sigpatch 스레드에서 가장 많이 꼽히는 원인입니다. *본체 › 정보 › 게임 패치*가 이를 경고하며, 거기서 Ⓐ를 누르면 따로 옮겨 둡니다(`config/boreale/playguard/sigpatches-aside/`로 옮기기만 하고 삭제하지 않음. hekate의 `bootloader/patches.ini`는 그대로). 본체를 다시 시작하세요.
 - **sys-patch가 적용하지 않은 패턴.** 포워더에는 모듈마다 하나가 아니라, sys-patch가 이 펌웨어용으로 가진 fs와 loader의 모든 패턴(`noncasigchk_17.0.0+`, `nocntchk_19.0.0+`, `noacidsigchk_10.0.0+`)이 필요합니다. *도움말 및 정보 › 도움말 및 진단 › 진단 보고서 내보내기*의 `game patches` 줄에 sys-patch 버전과 빠진 각 패턴이 나옵니다. `sd:/config/sys-patch/log.ini`에도 같은 내용이 있습니다. `config/sys-patch/config.ini`가 이 시스템을 패치하도록(emuMMC에서는 `patch_emummc=1`) 되어 있고 어느 것도 끄지 않았는지 확인하세요. sys-patch 관리자 본인에 따르면 23.0.x에는 1.6.2.3보다 새로운 sys-patch가 필요하지 않습니다.
 - **패치가 바뀐 뒤 다시 시작하지 않음.** sys-patch는 부팅할 때 패치합니다.
 - **이전 PlayGuard로 만든 포워더.** 벨과 *보호 › 보호된 Homebrew*에서 이전 로더로 만든 포워더를 다시 만들도록 제안합니다.
@@ -103,7 +103,7 @@ PIN이 받아들여졌는데도 Homebrew 아이콘이 있는 화면이 그대로
 
 오류가 나면 시스템 코드(예: `0x0001088E`)와 그 코드에 대해 알려진 내용이 표시됩니다. 의미가 문서화된 코드는 해야 할 일을 알려 주고, 그렇지 않은 코드는 보고서가 도움이 됩니다.
 
-1. *도움말 및 정보 › 도움말 및 진단 › 진단 보고서 내보내기*로 `sd:/config/playguard/logs/reports/`에 텍스트 파일을 저장합니다. 펌웨어, Atmosphère 버전, 시작에 걸린 시간과 느린 화면에 걸린 시간(변경 기록, *모든 게임*, 설치된 게임 확인, 스스로 새로 고치는 탭), 시계, 저장소, 시리얼 번호 숨김과 게임 패치 상태, Atmosphère의 DNS 리디렉션이 닌텐도의 자녀 보호 기능 서버와 시간 서버를 어떻게 처리하는지(네트워크 테스트가 아니라 SD 카드의 hosts 파일에서 읽으며, Atmosphère 자체의 `atmosphere/logs/dns_mitm_startup.log` 끝부분도 함께), 자녀 보호 기능 조회 결과 원본 전체, 그리고 로그가 들어 있습니다. 로그에는 마지막 실행이 어떻게 끝났는지, 남은 메모리와 SD 카드 공간, 최근 충돌 파일, 에이전트의 설치 여부·부팅 시 시작 설정·실행 여부, 워치독 로그의 끝부분, 레지스트리 항목과 충돌 보고서, 마지막 80줄의 기록이 있습니다. **PIN이나 시리얼 번호는 절대 들어가지 않습니다.** 함께 보내는 충돌 로그와 세션 로그에서도 빠지며, 브로커에서의 본체 ID와 사용자 ID도 빠집니다. 이 버전을 처음 시작할 때 이전 버전들이 SD 카드에 남긴 로그에서도 지웁니다. 본체 밖으로 나가는 모든 것(보고서, 공유하거나 내보낸 로그, QR 코드)은 필터 하나를 거칩니다. 시리얼 번호, 사용자 ID, 본체 ID, 브로커 주소, 사용 중인 네트워크의 주소는 `<broker>`나 `<id>` 같은 표시로 바뀝니다. 플레이 타이머 프로필에 붙인 이름은 `<profile-1>`, `<profile-2>`…가 되며, 보고서 전체에서 같은 프로필은 같은 번호입니다. 직접 추가한 시간 서버는 `<time-1>`, `<time-2>`…가 되고, 기본 내장 서버와 `nas`처럼 한 단어인 이름은 그대로 남습니다.
+1. *도움말 및 정보 › 도움말 및 진단 › 진단 보고서 내보내기*로 `sd:/config/boreale/playguard/logs/reports/`에 텍스트 파일을 저장합니다. 펌웨어, Atmosphère 버전, 시작에 걸린 시간과 느린 화면에 걸린 시간(변경 기록, *모든 게임*, 설치된 게임 확인, 스스로 새로 고치는 탭), 시계, 저장소, 시리얼 번호 숨김과 게임 패치 상태, Atmosphère의 DNS 리디렉션이 닌텐도의 자녀 보호 기능 서버와 시간 서버를 어떻게 처리하는지(네트워크 테스트가 아니라 SD 카드의 hosts 파일에서 읽으며, Atmosphère 자체의 `atmosphere/logs/dns_mitm_startup.log` 끝부분도 함께), 자녀 보호 기능 조회 결과 원본 전체, 그리고 로그가 들어 있습니다. 로그에는 마지막 실행이 어떻게 끝났는지, 남은 메모리와 SD 카드 공간, 최근 충돌 파일, 에이전트의 설치 여부·부팅 시 시작 설정·실행 여부, 워치독 로그의 끝부분, 레지스트리 항목과 충돌 보고서, 마지막 80줄의 기록이 있습니다. **PIN이나 시리얼 번호는 절대 들어가지 않습니다.** 함께 보내는 충돌 로그와 세션 로그에서도 빠지며, 브로커에서의 본체 ID와 사용자 ID도 빠집니다. 이 버전을 처음 시작할 때 이전 버전들이 SD 카드에 남긴 로그에서도 지웁니다. 본체 밖으로 나가는 모든 것(보고서, 공유하거나 내보낸 로그, QR 코드)은 필터 하나를 거칩니다. 시리얼 번호, 사용자 ID, 본체 ID, 브로커 주소, 사용 중인 네트워크의 주소는 `<broker>`나 `<id>` 같은 표시로 바뀝니다. 플레이 타이머 프로필에 붙인 이름은 `<profile-1>`, `<profile-2>`…가 되며, 보고서 전체에서 같은 프로필은 같은 번호입니다. 직접 추가한 시간 서버는 `<time-1>`, `<time-2>`…가 되고, 기본 내장 서버와 `nas`처럼 한 단어인 이름은 그대로 남습니다.
 2. [이슈를 열고](https://github.com/boreale-labs/PlayGuard/issues/new) 보고서를 첨부하세요.
 
 ### 보고서 온라인으로 보내기
@@ -122,7 +122,7 @@ PIN이 받아들여졌는데도 Homebrew 아이콘이 있는 화면이 그대로
 
 ### PlayGuard가 SD 카드에 남기는 것
 
-모두 `sd:/config/playguard/logs/`에 있으며, 컴퓨터에서 열 수 있는 일반 텍스트입니다.
+모두 `sd:/config/boreale/playguard/logs/`에 있으며, 컴퓨터에서 열 수 있는 일반 텍스트입니다.
 
 - `sessions/session_<date>.txt` — **실행할 때마다 파일 하나**입니다. PlayGuard가 기록한 모든 내용(예전에는 nxlink로 PC에만 전달되던 내용)이 줄마다 시각과 수준(`E` 오류, `W` 경고, `I` 정보)과 함께 들어 있고, 마지막 줄에는 실행이 어떻게 끝났는지가 적힙니다. `=== end: clean exit ===`(정상 종료) 또는 `=== end: crash, see logs/crashes/… ===`(충돌)입니다. 파일은 1 MiB에서 더 커지지 않습니다.
 - `crashes/crash_<date>.txt` — **충돌할 때마다 파일 하나**이며, 첫 줄에 무슨 일이 있었는지 적힙니다.
@@ -142,7 +142,7 @@ PIN이 받아들여졌는데도 Homebrew 아이콘이 있는 화면이 그대로
 - **읽기 전용** 스위치 — 켜면 앱이 아무것도 바꿀 수 없습니다. 새 펌웨어를 안전하게 조사하는 방법입니다(펌웨어 화면에서 바로 제안합니다).
 - 출시 전에 수정 사항을 시험해 보기 위해 그 자리에서 **다른 빌드 설치**([아래](#다른-빌드-설치)).
 - 화면에서 보는 진단 보고서(Ⓨ로 저장, Ⓧ로 온라인 전송)와, 플레이 타이머 탭에서 보고서를 내보내는 바로 가기.
-- **본체 자체 테스트**: [본체 체크리스트](../hardware-test.md)(영어)를 직접 하나씩 확인하기 전에 PlayGuard가 이 본체에서 스스로 확인하는 것입니다. PIN, 서명 패치, 데이터 폴더, PlayGuard로 만든 각 포워더(HOME 메뉴에 있는지, 보호되었는지, 게이트를 거쳐 작동하는 것이 확인되었는지), SD 카드의 게이트, Atmosphère가 읽는 Homebrew 메뉴 잠금, 돌아오는 길, 복구 sysmodule. 아무것도 바꾸지 않으며, 결과를 Markdown으로 `config/playguard/self-test.md`에 써 두므로 풀 리퀘스트에 붙여 넣을 수 있습니다.
+- **본체 자체 테스트**: [본체 체크리스트](../hardware-test.md)(영어)를 직접 하나씩 확인하기 전에 PlayGuard가 이 본체에서 스스로 확인하는 것입니다. PIN, 서명 패치, 데이터 폴더, PlayGuard로 만든 각 포워더(HOME 메뉴에 있는지, 보호되었는지, 게이트를 거쳐 작동하는 것이 확인되었는지), SD 카드의 게이트, Atmosphère가 읽는 Homebrew 메뉴 잠금, 돌아오는 길, 복구 sysmodule. 아무것도 바꾸지 않으며, 결과를 Markdown으로 `config/boreale/playguard/self-test.md`에 써 두므로 풀 리퀘스트에 붙여 넣을 수 있습니다.
 - **플레이 타이머 블록 비교**(스마트폰 앱이 연동되어 있고 동기화할 수 있는 동안만 사용 가능. 닌텐도를 차단하는 hosts 파일이 있으면 사용할 수 없음. *보호*에도 있음)로 PlayGuard가 아직 표시하지 않는 설정을 해독합니다. 원본 블록을 기준으로 저장하고, 스마트폰 앱에서 설정 하나를 바꾼 뒤 돌아오면 PlayGuard가 바뀐 값을 보여 줍니다(요청하면 `logs/reports/`에 저장). 스마트폰 앱에서 설정하는 요일별 취침 시간도 이렇게 확인할 수 있습니다. 그 파일을 이슈에 첨부하거나 보고서와 함께 보내세요(*보고서 보내기…*).
 - **플레이 타이머 기록**: PlayGuard가 열려 있는 동안 30초마다 플레이 타이머가 보고하는 내용(남은 시간, 사용한 시간, 원본 설정 블록 등)을 한 줄씩 `logs/play_timer/log.csv`에 기록합니다. 스프레드시트에서 바로 열 수 있는 파일입니다. PlayGuard가 변경을 할 때마다 바로 뒤에 무엇을 바꿨는지 한 줄을 더하고(마지막 열 `event`), 사용한 시간이 시계보다 1분 이상 적게 움직였으면(슬립 모드, 게임 종료, HOME 메뉴) 메모를 남깁니다. 자정을 넘기거나 시간이 다 될 때까지 열어 두면, 보고서 하나로는 알 수 없는 것을 보여 줍니다. 사용한 시간이 언제 초기화되는지, 끝날 무렵 본체가 무엇을 표시하는지입니다. 스위치 상태는 기억되며, 개발자 모드에서만 기록합니다. 지금까지 알려진 내용은 [parental-controls.md](../parental-controls.md)(영어)에 있습니다.
 - **캐시 비우기**와 **로그 파일 삭제**는 각각 파일 수와 용량을 알려 주는 확인 뒤에 진행됩니다. 캐시(`cache/`와 각 시스템의 `nand/<system>/cache/`: 게임 이름과 아이콘, 플레이 기록의 마지막 수치, 빌드 목록)는 필요할 때 본체에서 다시 읽습니다. 로그 파일은 충돌 파일, 세션 로그(아직 기록 중인 이번 실행의 로그는 제외), 저장한 보고서, 플레이 타이머 기록이며, `uploads/`(온라인으로 보낸 보고서의 삭제 링크)와 블록 기준은 남습니다. 설정, 변경 기록, 백업, 프로필, 내보내기 파일은 절대 건드리지 않습니다.

@@ -106,13 +106,14 @@ if (PLATFORM_SWITCH)
 elseif (PLAYGUARD_WEB)
     # No libcurl in a browser: source/sim/web_http.cpp answers offline.
     include(FetchContent)
+    # SOURCE_SUBDIR names no folder: fetched only, its own CMake not added
+    # (the sources are compiled just below).
     FetchContent_Declare(zstd
-        URL https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-        URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3)
-    FetchContent_GetProperties(zstd)
-    if (NOT zstd_POPULATED)
-        FetchContent_Populate(zstd)
-    endif ()
+        URL https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
+        URL_HASH SHA256=2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
+        DOWNLOAD_EXTRACT_TIMESTAMP FALSE
+        SOURCE_SUBDIR sources-only)
+    FetchContent_MakeAvailable(zstd)
     file(GLOB PLAYGUARD_ZSTD_SRC ${zstd_SOURCE_DIR}/lib/common/*.c ${zstd_SOURCE_DIR}/lib/decompress/*.c
                                ${zstd_SOURCE_DIR}/lib/compress/*.c)
     add_library(playguard_zstd STATIC ${PLAYGUARD_ZSTD_SRC})
@@ -278,7 +279,7 @@ if ("$ENV{PLAYGUARD_RELEASE}" STREQUAL "1")
     set(APP_RELEASE 1)
 endif ()
 message(STATUS "PlayGuard release build: ${APP_RELEASE}")
-# The release a development build leads to (CI: tools/next_version.py, from
+# The release a development build leads to (CI: the kit's next_version.py, from
 # the open release pull request), shown instead of APP_VERSION, which is the
 # last release's: display only (app::display_version()), never the NACP's nor
 # the update check's. Empty when unset or not X.Y.Z.
@@ -327,7 +328,7 @@ endif ()
 # or the CJK font), IDBFS to keep the data folder in the browser (exported:
 # Emscripten 6.0.13 dropped FS.filesystems), and ccall
 # for what the page calls while PlayGuard runs (source/sim/web_page.cpp,
-# web/simulator.js).
+# the kit's web/simulator.js).
 if (PLAYGUARD_WEB)
     target_link_options(${PROJECT_NAME} PRIVATE
         -pthread -fexceptions -sUSE_SDL=3 -sUSE_ZLIB=1
@@ -475,11 +476,11 @@ if (PLATFORM_SWITCH)
     endif ()
     # The .nro is not compressed: the catalogs (indented in the sources) go
     # into its RomFS as <name>.json.z, which Aurore inflates
-    # (tools/pack_catalogs.py, on the assembled copy). Without Python the
+    # (the kit's pack_catalogs.py, on the assembled copy). Without Python the
     # build goes on with the readable ones.
     find_program(PLAYGUARD_PYTHON NAMES python3 python)
     if (PLAYGUARD_PYTHON)
-        set(PACK_CATALOGS COMMAND ${PLAYGUARD_PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/tools/pack_catalogs.py ${MERGED_RESOURCES})
+        set(PACK_CATALOGS COMMAND ${PLAYGUARD_PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-kit/tools/pack_catalogs.py ${MERGED_RESOURCES})
     else ()
         message(WARNING "No Python: the catalogs go into the .nro's RomFS as they are (about 2.3 MB larger)")
         set(PACK_CATALOGS)
@@ -512,10 +513,11 @@ if (PLAYGUARD_WEB)
         COMMAND ${CMAKE_COMMAND} -E remove_directory ${PLAYGUARD_SITE}
         COMMAND ${CMAKE_COMMAND} -E make_directory ${PLAYGUARD_SITE}
         COMMAND ${CMAKE_COMMAND} -E copy
-                ${CMAKE_CURRENT_SOURCE_DIR}/web/index.html ${CMAKE_CURRENT_SOURCE_DIR}/web/theme.js ${CMAKE_CURRENT_SOURCE_DIR}/web/sim_logic.js
-                ${CMAKE_CURRENT_SOURCE_DIR}/web/simulator.js
+                ${CMAKE_CURRENT_SOURCE_DIR}/web/index.html ${CMAKE_CURRENT_SOURCE_DIR}/web/theme.js ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-kit/web/sim_logic.js
+                ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-kit/web/simulator.js
+                ${CMAKE_CURRENT_SOURCE_DIR}/web/app.js
                 ${CMAKE_CURRENT_SOURCE_DIR}/web/params.json
-                ${CMAKE_CURRENT_SOURCE_DIR}/web/sw.js ${CMAKE_CURRENT_SOURCE_DIR}/web/manifest.webmanifest ${PROJECT_ICON}
+                ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-kit/web/sw.js ${CMAKE_CURRENT_SOURCE_DIR}/web/manifest.webmanifest ${PROJECT_ICON}
                 ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.js ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.wasm
                 ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.data
                 ${PLAYGUARD_SITE}

@@ -1,5 +1,5 @@
 // forwarder_gate — a forwarder protected with the PIN (Console › Forwarders):
-// its loader starts the gate first (config/playguard/gate.nro, or PlayGuard
+// its loader starts the gate first (config/boreale/playguard/gate.nro, or PlayGuard
 // itself for one made before), with "--pin-gate" and the homebrew's own
 // argv (core/gate.h). The loader returns to the homebrew, not to the gate,
 // once it exits (core/forwarder_pack.h's gate). Plain C++ for the host

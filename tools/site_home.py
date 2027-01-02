@@ -176,6 +176,7 @@ def body(t, links):
         benefit("ha", "ha_title", "ha_text", ha, anchor="home-assistant",
                 more=f'<p class="aside">{t("ha_needs")}</p><p><a href="{links["ha"]}">{t("ha_link")}</a></p>'),
     ])
+    about = {"console": f' <a href="{links["nintendo_app"]}">{t("nintendo_app_link")}</a>'}
     more = {"forwarders": f' <a href="{links["forwarders"]}">{t("fwd_link")}</a>'}
     # A sentence after another: no space between them in Japanese and Chinese.
     space = "" if t.lang.startswith(("ja", "zh")) else " "
@@ -198,7 +199,7 @@ def body(t, links):
         (t("step_open"), t("step_open_text")),
         (t("step_first"), t("step_first_text"))])
     return f"""    <section class="section" id="features">
-{landscape.facts([(t(f"fact_{key}"), t(f"fact_{key}_text")) for key in ("console", "quiet", "nintendo")])}
+{landscape.facts([(t(f"fact_{key}"), t(f"fact_{key}_text") + about.get(key, "")) for key in ("console", "quiet", "nintendo")])}
     </section>
 
     <section class="section" id="evening">

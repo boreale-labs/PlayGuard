@@ -46,7 +46,6 @@ bool applies(Setting s, const Facts& f)
         case Setting::UnlinkPhone:
         case Setting::ChangeGames:
         case Setting::Homebrews:
-        case Setting::Components:
         case Setting::SystemNotices:
         case Setting::ConsoleStorage:
         case Setting::GamePatches:

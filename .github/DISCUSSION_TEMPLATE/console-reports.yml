@@ -96,4 +96,4 @@ body:
       label: The comparison
       description: |
         Only for roadmap data. The values PlayGuard lists as changed: attach the file it saves in
-        `sd:/config/playguard/logs/reports/`, or paste its content.
+        `sd:/config/boreale/playguard/logs/reports/`, or paste its content.

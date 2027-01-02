@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 5cdaa6d80096 -->
+<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
 # 安裝
 
 如何安裝、更新和移除 PlayGuard，以及它會在 SD 卡上寫入哪些檔案。安裝之後：[開始使用](getting-started.md)。返回 [README](../../README.md)。
@@ -8,7 +8,7 @@
 任選一種：
 
 - **Homebrew App Store** / **sphaira 的 App Store**（同一個目錄）——搜尋 *PlayGuard* 並安裝即可。新版本會在審核後自動提供：通常比 GitHub 晚幾天。PlayGuard 知道自己是從那裡安裝的，會建議透過商店更新。
-- **手動**——從[最新版本](https://github.com/boreale-labs/PlayGuard/releases/latest)下載 `playguard.zip`，解壓縮到 SD 卡的**根目錄**。應用程式會放在 `sd:/switch/playguard/`，它的檔案則在 `sd:/config/playguard/`。
+- **手動**——從[最新版本](https://github.com/boreale-labs/PlayGuard/releases/latest)下載 `playguard.zip`，解壓縮到 SD 卡的**根目錄**。應用程式會放在 `sd:/switch/boreale/playguard.nro`，它的檔案則在 `sd:/config/boreale/playguard/`。
 - **sphaira › GitHub**——版本的 zip 檔已包含對應的項目（`/config/sphaira/github/playguard.json`）：第一次安裝之後，在 sphaira 中從 *GitHub* 更新即可。以其他方式安裝時（Homebrew App Store 不含這個項目），只要 SD 卡上有 sphaira，PlayGuard 就會在啟動時寫入它，這樣每個版本一上到 GitHub，sphaira 就會提供；*說明與關於 › 在 sphaira 的 GitHub 選單中顯示*（預設開啟）可以關閉它並移除該項目。
 
 選用的**復原 sysmodule** 可以從 PlayGuard 安裝（*連線 › 元件*），也可以從它另外的下載檔（`playguard-rescue.zip`）手動安裝：同樣解壓縮到 SD 卡的根目錄，然後重新啟動主機。它會放在 `atmosphere/contents/4200000000505247/`，只有在 `RESCUE` 檔案要求時才會動作——請見[被鎖在外面？](troubleshooting.md#被鎖在外面)。
@@ -20,15 +20,17 @@
 - **在 PlayGuard 中：** *說明與關於 › 更新 › 更新方式*可以選擇更新的方式——在 PlayGuard 內（它會下載版本、檢查、取代自己並重新啟動）、sphaira、Homebrew App Store 或手動。開啟*每天檢查更新*時，有新版本時 PlayGuard 會開在新版本的畫面上。
 - **復原 sysmodule** 有自己的版本號，只有模組變更時才會提升：PlayGuard 大多數更新都不會動到它。當*連線 › 元件*提供*更新*時（手動安裝：當該版本 `playguard-rescue.zip` 中的 `version.txt` 版本號高於卡上的時），裝上它並重新啟動主機。
 - **遠端連線的代理程式**（若已安裝）：當 PlayGuard 附帶較新的版本時，會在下次啟動時提議更新（[Home Assistant](../home-assistant.md#keep-the-link-up-when-playguard-is-closed)，英文）。
-- 設定、紀錄、設定檔和備份都會保留：它們在 `sd:/config/playguard/`，不在應用程式旁邊。
+- 設定、紀錄、設定檔和備份都會保留：它們在 `sd:/config/boreale/playguard/`，不在應用程式旁邊。
 
 ## 移除
 
-刪除 `sd:/switch/playguard/`（應用程式），如果也要移除它的檔案，再刪除 `sd:/config/playguard/`；裝了選用的 sysmodule 的話，也要刪除 `sd:/atmosphere/contents/4200000000505247/`（復原）和 `sd:/atmosphere/contents/4200000000504741/`（代理程式），或先在*連線 › 元件*中移除它們。上限、PIN碼和限制都是主機本身的：它們**會留在主機上**。如果也要移除這些，請先使用*保護 › 刪除所有家長監護設定*。
+刪除 `sd:/switch/boreale/playguard.nro`（應用程式），如果也要移除它的檔案，再刪除 `sd:/config/boreale/playguard/`；裝了選用的 sysmodule 的話，也要刪除 `sd:/atmosphere/contents/4200000000505247/`（復原）和 `sd:/atmosphere/contents/4200000000504741/`（代理程式），或先在*連線 › 元件*中移除它們。上限、PIN碼和限制都是主機本身的：它們**會留在主機上**。如果也要移除這些，請先使用*保護 › 刪除所有家長監護設定*。
 
 ## SD 卡上的檔案
 
-全部都在 `sd:/config/playguard/`（應用程式本身留在 `sd:/switch/playguard/`：刪除或重新安裝應用程式都不會影響這些檔案）。舊版本把這些檔案放在應用程式旁邊，第一次啟動時已將它們移到這裡。
+全部都在 `sd:/config/boreale/playguard/`（應用程式本身留在 `sd:/switch/boreale/playguard.nro`：刪除或重新安裝應用程式都不會影響這些檔案）。舊版本把這些檔案放在應用程式旁邊，第一次啟動時已將它們移到這裡。
+
+1.4.0 及更早版本中，應用程式位於 `sd:/switch/playguard/playguard.nro`，檔案位於 `sd:/config/playguard/`。首次啟動之後的版本時兩者都會被移動，不會遺失任何內容。接著請重新建立 PlayGuard 的捷徑和受保護的捷徑；如果使用復原模組，請重新列印復原頁面。退回 1.4.0 會從空白狀態開始。
 
 - **`config.json`**——偏好設定（語言、主題、NTP 伺服器、*用PIN碼保護PlayGuard*……）；每個鍵的說明見 [config.md](../config.md)（英文）。無法讀取時，它會被保留為 `config.json.bad`（前一份保留為 `.bad.1`），設定會恢復為預設值；PlayGuard 會在啟動時提示一次
 - **`profiles/`**——已儲存的遊玩時間上限設定檔

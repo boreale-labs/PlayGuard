@@ -2,7 +2,7 @@
 // loader starts the gate first, "<gate> --pin-gate <the homebrew's argv>";
 // the gate asks for the PIN (the system's PIN screen), then hands over to
 // the homebrew or ends the forwarder. The gate is a tiny .nro of its own
-// (gate/, written to config/playguard/gate.nro), or PlayGuard itself for a
+// (gate/, written to config/boreale/playguard/gate.nro), or PlayGuard itself for a
 // forwarder made before it (main.cpp); both run gate_nx.c.
 //
 // This part is plain C, no libnx (host-tested, tests/gate): the argv, the
@@ -20,7 +20,7 @@ extern "C" {
 #endif
 
 #define GATE_FLAG "--pin-gate"
-// In the data directory (sd:/config/playguard/):
+// In the data directory (sd:/config/boreale/playguard/):
 #define GATE_NRO_NAME   "gate.nro"         // the gate, as PlayGuard writes it from its romfs
 #define GATE_RULES_NAME "gate_rules.txt"   // the free hours, one forwarder a line
 #define GATE_LOG_NAME   "gate_log.txt"     // each try, until PlayGuard reads them

@@ -10,6 +10,8 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #pragma once
 
+#include <string>
+
 #include <aurore.hpp>
 
 #include <aurore/cadran/view/cadran_digits.hpp>
@@ -40,6 +42,9 @@ class CadranChildActivity : public aurore::Activity
     ChildShore* shore = nullptr;   // null with the ring
     void dress_ring();
     void refresh();
+    void ask_for_time();
+    // What the screen says of the child's request today; "" with nothing to say.
+    std::string request_words();
 
     AURORE_BIND(PtRing,       ring,     "child_ring");
     AURORE_BIND(CadranDigits, bedtime,  "child_bedtime");

@@ -21,6 +21,7 @@
 #include "core/forwarder_pack.h"
 #include "core/gate.h"
 #include "ui/play_ui.hpp"
+#include "util/old_places.hpp"
 #include "util/forwarder_gate.hpp"
 #include "util/forwarder_icon.hpp"
 #include "util/forwarder_library.hpp"
@@ -217,6 +218,8 @@ const icon_name::Fonts& icon_fonts()
     static std::vector<std::string> kept;   // the files read, for the run
     static icon_name::Fonts         fonts;
     static bool                     read = false;
+    static std::mutex               lock;   // the UI thread's previews and install()'s thread
+    std::lock_guard<std::mutex>     guard(lock);
     if (read) return fonts;
     read = true;
     std::vector<const char*> files = { AURORE_ASSET("font/sora_bold_latin.ttf") };
@@ -284,49 +287,56 @@ Icon icon_of(const forwarders::Made& m, const std::vector<uint8_t>& own)
     return out;
 }
 
-// Builds and installs `m` from its .nro; says how it went (`done_text`, the
-// change history's `kind`), only when it fails with `quiet`. Protected with
-// the PIN, it goes through the gate as it is now (gate_nro).
-bool install(const forwarders::Made& m, bool self, const char* kind, const std::string& done_text, bool quiet,
-             const std::string& nsp_to)
+namespace
+{
+// One install() under way: what its thread reads and what it leaves.
+struct Building
+{
+    forwarders::Made m, from, made;
+    bool             self = false;
+    How              how;
+    GatePauseRule    pause{};
+    std::function<void(bool)> done;
+    aurore::Dialog*  dialog = nullptr;
+    std::string      error;   // nothing was built: why
+    u64              id = 0;
+    Result           rc = 0;
+};
+
+// On install()'s thread: the .nro read, the icon drawn, the package written.
+void build(Building& b)
 {
     // In the diagnostic report's timings: the whole of it (the .nro read,
     // its icon, the gate), and the package built and written (below).
     perf::Timed timed("forwarder install");
-    // Made again without the PIN in place of one protected with it (the
-    // same .nro and argv: the same ID): the PIN first, whatever "Protect
-    // PlayGuard with the PIN" says, as set_pin's turning it off asks.
-    forwarders::Made before;
-    if (nsp_to.empty() && !m.pin && forwarders::find(forwarder_id(m.nro.c_str(), m.argv.c_str()), &before) && before.pin &&
-        !pin_lock::confirm()) {
-        ui::refuse(pin_lock::refusal_text());
-        return false;
-    }
+    // The change was allowed on the UI thread: never asked again from here.
+    pin_lock::Cleared cleared;
+    // One at a time: a batch stopped by Cancel still finishes its last one.
+    static std::mutex one;
+    std::lock_guard<std::mutex> guard(one);
+
     nro::Info info;
-    std::string error;
-    if (!assets_of(m.nro, self, info, error)) {
-        ui::error("playguard/forwarders/add_err"_i18n, error);
-        return false;
-    }
+    if (!assets_of(b.from.nro, b.self, info, b.error)) return;
+    forwarders::Made& made = b.made;
     // Its picture, its name on it, the badge of a protected one: as the
     // HOME menu shows it, and the list.
-    info.icon = icon_of(m, info.icon).jpeg;
-    forwarders::Made made = m;
+    info.icon = icon_of(b.m, info.icon).jpeg;
+    made = b.from;
     made.loader = loader_id();   // the loader it is built with now
-    made.badge = m.pin ? badge_id() : "";   // and the badge it carries
-    made.art = art_id(forwarders_logic::art_key(m.icon, self));   // and PlayGuard's drawing, when its icon is one
+    made.badge = b.m.pin ? badge_id() : "";   // and the badge it carries
+    made.art = art_id(forwarders_logic::art_key(b.m.icon, b.self));   // and PlayGuard's drawing, when its icon is one
     std::string gate_argv;
     Gate gate;
     if (made.pin) {
         gate = gate_nro();
         made.gate = gate.path;
         if (made.gate.empty() || !nro_exists(made.gate)) {
-            ui::error("playguard/forwarders/add_err"_i18n, "playguard/forwarders/self_unknown"_i18n);
-            return false;
+            b.error = "playguard/forwarders/self_unknown"_i18n;
+            return;
         }
         // Its rules in the gate's argv, in the forwarder (core/gate.h's
         // GateRules): the SD card's files no longer say them.
-        gate_argv = forwarder_gate::argv_for(made.gate, forwarder_gate::rules_of(made, pause_rule()), made.argv);
+        gate_argv = forwarder_gate::argv_for(made.gate, forwarder_gate::rules_of(made, b.pause), made.argv);
         made.carried = true;
     } else {
         made.gate.clear();
@@ -345,45 +355,116 @@ bool install(const forwarders::Made& m, bool self, const char* kind, const std::
     if (info.xenosphere != nro::XEN_NONE)
         aurore::Logger::debug("forwarders: {} asks for the Xenosphere layout {}{}", made.nro, info.xenosphere,
                               spec.wide_space ? ": 39-bit space, four cores" : "");
-    u64 id = 0;
-    Result rc;
-    if (!nsp_to.empty()) {
+    if (!b.how.nsp_to.empty()) {
         // Kept as a file: no change to the console, nothing remembered.
-        aurore::Logger::info("forwarders: {} written as an NSP to {}", made.nro, nsp_to);
-        {
-            perf::Timed built("forwarder build and NSP write");
-            rc = forwarder_export_nsp(&spec, on_sd(nsp_to).c_str(), &id);
-        }
-        if (R_FAILED(rc)) aurore::Logger::warning("forwarders: {} not exported ({})", made.nro, ui::rc_text(rc, false));
-        else aurore::Logger::debug("forwarders: NSP of {} ({}) written", made.name, history_label(made.name, id));
-        ui::notify_result(rc, done_text, "playguard/forwarders/nsp_err"_i18n);
-        return R_SUCCEEDED(rc);
+        aurore::Logger::info("forwarders: {} written as an NSP to {}", made.nro, b.how.nsp_to);
+        perf::Timed built("forwarder build and NSP write");
+        b.rc = forwarder_export_nsp(&spec, on_sd(b.how.nsp_to).c_str(), &b.id);
+        return;
     }
-    {
-        perf::Timed built("forwarder build and write");
-        rc = forwarder_install(&spec, &id);
-    }
-    if (R_SUCCEEDED(rc)) {
-        made.id = id;
-        made.gone = false;   // on the HOME menu again
-        game_icons::forget(id);   // its icon as built now in the lists, not the one read before
-        std::string werr;
-        if (!forwarders::save(made, &werr)) aurore::Logger::warning("forwarders: not remembered ({})", werr);
-        // A homebrew from now on, by this name, even once deleted.
-        const u64 made_id = id;
-        const std::string made_name = made.name;
-        const bool own = self;
-        aurore::sync([made_id, made_name, own]() { title_names::learn_forwarder(made_id, made_name, own); });
-        if (kind) history_flow::record_event(kind, "", history_label(made.name, id));
-        write_rules();
-        hbmenu_lock::forwarder_notices();   // made again: off the bell
+    perf::Timed built("forwarder build and write");
+    b.rc = forwarder_install(&spec, &b.id);
+}
+
+// On the UI thread, its dialog gone: remembered, and how it went said.
+void built(Building& b)
+{
+    bool ok = false;
+    forwarders::Made& made = b.made;
+    const std::string& done_text = b.how.done_text;
+    if (!b.error.empty()) {
+        ui::error("playguard/forwarders/add_err"_i18n, b.error);
+    } else if (!b.how.nsp_to.empty()) {
+        if (R_FAILED(b.rc)) aurore::Logger::warning("forwarders: {} not exported ({})", made.nro, ui::rc_text(b.rc, false));
+        else aurore::Logger::debug("forwarders: NSP of {} ({}) written", made.name, history_label(made.name, b.id));
+        ui::notify_result(b.rc, done_text, "playguard/forwarders/nsp_err"_i18n);
+        ok = R_SUCCEEDED(b.rc);
     } else {
-        aurore::Logger::warning("forwarders: {} not installed ({})", made.nro, ui::rc_text(rc, false));
+        ok = R_SUCCEEDED(b.rc);
+        if (ok) {
+            if (b.from.nro != b.m.nro && b.m.id && b.m.id != b.id) {
+                if (const Result gone = forwarder_remove(b.m.id); R_FAILED(gone))
+                    aurore::Logger::warning("forwarders: the shortcut to {} stays ({})", b.m.nro, ui::rc_text(gone, false));
+                else if (std::string why; !forwarders::forget(b.m.id, &why))
+                    aurore::Logger::warning("forwarders: not forgotten ({})", why);
+            }
+            made.id = b.id;
+            made.gone = false;   // on the HOME menu again
+            game_icons::forget(b.id);   // its icon as built now in the lists, not the one read before
+            std::string werr;
+            if (!forwarders::save(made, &werr)) aurore::Logger::warning("forwarders: not remembered ({})", werr);
+            // A homebrew from now on, by this name, even once deleted.
+            title_names::learn_forwarder(b.id, made.name, b.self);
+            if (b.how.kind) history_flow::record_event(b.how.kind, "", history_label(made.name, b.id));
+            write_rules();
+            hbmenu_lock::forwarder_notices();   // made again: off the bell
+        } else {
+            aurore::Logger::warning("forwarders: {} not installed ({})", made.nro, ui::rc_text(b.rc, false));
+        }
+        if (!b.how.quiet || !ok)
+            ui::notify_result(b.rc, done_text.empty() ? aurore::getStr("playguard/forwarders/added", made.name) : done_text,
+                              "playguard/forwarders/add_err"_i18n);
     }
-    if (!quiet || R_FAILED(rc))
-        ui::notify_result(rc, done_text.empty() ? aurore::getStr("playguard/forwarders/added", made.name) : done_text,
-                          "playguard/forwarders/add_err"_i18n);
-    return R_SUCCEEDED(rc);
+    if (b.done) b.done(ok);
+}
+
+constexpr int WAIT_OPEN_MS = 300;   // its dialog opening, before the work and before it may close
+
+void run(std::shared_ptr<Building> b)
+{
+    ui::in_background("forwarder", [b]() {
+        build(*b);
+        aurore::sync([b]() {
+            if (b->dialog) b->dialog->close([b]() { built(*b); });
+            else built(*b);
+        });
+    });
+}
+}   // namespace
+
+void install(const forwarders::Made& m, bool self, How how, std::function<void(bool)> done)
+{
+    const auto refuse = [&done]() {
+        if (done) done(false);
+    };
+    // Made again without the PIN in place of one protected with it (the
+    // same .nro and argv: the same ID): the PIN first, whatever "Protect
+    // PlayGuard with the PIN" says, as set_pin's turning it off asks.
+    forwarders::Made before;
+    if (how.nsp_to.empty() && !m.pin && forwarders::find(forwarder_id(m.nro.c_str(), m.argv.c_str()), &before) && before.pin &&
+        !pin_lock::confirm()) {
+        ui::refuse(pin_lock::refusal_text());
+        return refuse();
+    }
+    // Read-only mode and the PIN, here on the UI thread (the PIN screen is
+    // the console's own applet).
+    if (how.nsp_to.empty()) {
+        if (const Result rc = core_change_allowed(); R_FAILED(rc)) {
+            ui::notify_result(rc, "", "playguard/forwarders/add_err"_i18n);
+            return refuse();
+        }
+    }
+    auto b = std::make_shared<Building>();
+    b->m = m;
+    b->self = self;
+    b->how = std::move(how);
+    b->done = std::move(done);
+    b->pause = pause_rule();
+    // Made for PlayGuard's .nro at its place before: made again for the one
+    // it runs from. The ID comes from the path, so the earlier one goes once
+    // the new one is there.
+    b->from = m;
+    if (b->how.nsp_to.empty() && old_places::earlier_nro(m.nro) && self_nro() == old_places::NRO_SDMC) {
+        b->from.nro  = old_places::NRO_SDMC;
+        b->from.argv = argv_of(b->from.nro);
+    }
+    b->made = b->from;
+    if (!b->how.wait) return run(b);
+    b->dialog = new aurore::Dialog(cadran::wait_body(aurore::getStr("playguard/forwarders/making", m.name)));
+    b->dialog->setCancelable(false);   // nothing stops a write half-way
+    b->dialog->getAppletFrame()->registerAction("", aurore::BUTTON_B, [](aurore::View*) { return true; }, true);
+    b->dialog->open();
+    aurore::delay(WAIT_OPEN_MS, [b]() { run(b); });
 }
 
 namespace
@@ -397,6 +478,7 @@ struct Batch
     int made = 0, failed = 0;
     bool cancel = false;
     bool open = false;   // its dialog on screen
+    bool blocked = false;   // cancelled: the keys wait for the one under way
     aurore::Dialog* dialog = nullptr;
     cadran::Progress body;
 };
@@ -408,6 +490,7 @@ void batch_next(std::shared_ptr<Batch> batch, size_t at)
         const auto finish = [batch, total]() {
             if (batch->finished) batch->finished(batch->made, (int)total);
         };
+        if (batch->blocked) aurore::Application::unblockInputs();
         if (batch->open) {
             batch->open = false;
             batch->dialog->close(finish);
@@ -425,15 +508,16 @@ void batch_next(std::shared_ptr<Batch> batch, size_t at)
         batch->body.show((float)at / (float)total, detail);
         if (batch->failed) batch->body.detail->setThemeColor("textColor", "cadran/coral");
     }
-    // On the UI thread, as the PIN install() may ask for; a frame between
-    // two, so the dialog shows each one.
+    // Each one once the one before is over; the batch's dialog stays up, or
+    // install()'s own for a single one.
     auto step = [batch, at]() {
-        if (!batch->cancel) {
-            const Job& j = batch->jobs[at];
-            if (install(j.made, j.self, j.kind, "", true)) batch->made++;
+        if (batch->cancel) return batch_next(batch, at + 1);
+        const Job& j = batch->jobs[at];
+        install(j.made, j.self, { .kind = j.kind, .quiet = true, .wait = !batch->dialog }, [batch, at](bool ok) {
+            if (ok) batch->made++;
             else batch->failed++;
-        }
-        batch_next(batch, at + 1);
+            batch_next(batch, at + 1);
+        });
     };
     if (at || !batch->dialog) aurore::sync(step);
     else aurore::delay(OPEN_MS, step);
@@ -464,6 +548,8 @@ void install_batch(std::vector<Job> jobs, std::function<void(int made, int total
         ui::add_cancel(batch->dialog, [batch]() {
             batch->cancel = true;
             batch->open = false;   // the dialog closes itself
+            batch->blocked = true;
+            aurore::Application::blockInputs(true);
         });
         batch->dialog->open();
         batch->open = true;

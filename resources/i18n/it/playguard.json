@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Impossibile spostare i tuoi dati",
+        "stopped_body": "Non è stato possibile spostare in config/boreale/playguard un file necessario a PlayGuard, quindi non viene scritto nulla. Controlla la scheda SD (spazio, errori) e riavvia PlayGuard.",
+        "rescue_moved": "Modulo di soccorso aggiornato: la cartella di PlayGuard è ora config/boreale/playguard. Stampa di nuovo la pagina di soccorso."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Il filtro famiglia, direttamente sulla console"
@@ -423,6 +428,7 @@
         "last": "Ultima partita",
         "note": "Letto dal registro attività della console, per tutti gli utenti. I tempi sono approssimativi se l'orologio della console è stato modificato. PlayGuard aperto sopra un gioco conta come quel gioco per l'utente scelto all'avvio: aprilo con l'utente di un genitore.",
         "show_all": "Mostra tutti i giochi",
+        "show_all_short": "Mostra tutti",
         "section_summary": "Riepilogo",
         "summary": {
             "per_day": "Media al giorno",
@@ -958,6 +964,7 @@
         "verify_code": "Codice della console: {}",
         "groups": {
             "fix": "Riparabili qui ({})",
+            "fix_switch2": "Non riparabili qui ({})",
             "verify": "Da verificare ({})",
             "reinstall": "Da reinstallare ({})",
             "system": "Firmware o scheda SD ({})"
@@ -1236,6 +1243,7 @@
         "remake": "Rifai",
         "remake_confirm": "Rifare questi forwarder protetti? {}: le loro regole (gli orari, la pausa) passano nel forwarder stesso, dove la scheda SD non può cambiarle, e il file del cancello viene verificato prima dell'avvio.",
         "remade_n": "Rifatti: {}",
+        "making": "Creazione del forwarder {}…",
         "batch_title": "Forwarder {} di {}",
         "batch_made": "Fatti: {}",
         "batch_failed": "Non fatti: {}",
@@ -1293,7 +1301,7 @@
         "need_menu": "un forwarder di sphaira o di hbmenu protetto con il PIN (Un altro homebrew, poi Proteggi con il PIN)",
         "open_doors": "Questi forwarder avvierebbero ancora homebrew senza PIN: {}. Proteggili o eliminali.",
         "ulaunch": "uLaunch è installato: avvia gli homebrew a modo suo, e questo blocco non lo raggiunge.",
-        "escape": "Per annullarlo da un computer: elimina {} dalla scheda SD (PlayGuard conserva il file originale in config/playguard), poi riavvia la console.",
+        "escape": "Per annullarlo da un computer: elimina {} dalla scheda SD (PlayGuard conserva il file originale in config/boreale/playguard), poi riavvia la console.",
         "lock": "Blocca",
         "lock_err": "Impossibile bloccare il menu homebrew",
         "unlock_err": "Impossibile sbloccare il menu homebrew",
@@ -1377,7 +1385,7 @@
         "rescue_pc_title": "Da un computer",
         "rescue_pc": "Elimina {} dalla scheda SD, poi riavvia la console.",
         "rescue_mod_title": "Con il sysmodule di ripristino",
-        "rescue_mod": "Metti un file vuoto chiamato {} in config/playguard sulla scheda SD, poi riavvia.",
+        "rescue_mod": "Metti un file vuoto chiamato {} in config/boreale/playguard sulla scheda SD, poi riavvia.",
         "rescue_mod_none": "Facoltativo: se installato, può anche togliere il blocco all'avvio.",
         "rescue_qr": "La guida, su un telefono",
         "guard_title": "Prima sblocca",
@@ -1532,6 +1540,8 @@
         "migration_icons_detail": "Cartella di icone propria di PlayGuard rimossa",
         "migration_log_ids": "Identificativi nei log",
         "migration_log_ids_detail": "Numero di serie e identificativi rimossi dai log precedenti",
+        "migration_boreale": "Una cartella per le app Boréale",
+        "migration_boreale_detail": "config/playguard spostata in config/boreale/playguard",
         "migrations_confirm": "Riesegui",
         "migrations_done": "Migrazioni rieseguite ({} passaggi). Elementi spostati: {}. I dettagli sono nel log di sessione.",
         "self_test": "Autotest della console",
@@ -1843,8 +1853,13 @@
             "waiting_for_confirmation": "in attesa di una conferma",
             "busy": "PlayGuard non ha potuto farlo ora",
             "no_group": "Questa console non è collegata ad altre",
-            "no_common_limit": "Oggi il gruppo non condivide tempo"
-        }
+            "no_common_limit": "Oggi il gruppo non condivide tempo",
+            "no_request": "nessuna richiesta in attesa con questo identificativo",
+            "requests_off": "le richieste di tempo sono disattivate sulla console"
+        },
+        "time_requests": "Richieste di tempo",
+        "time_requests_body": "Tuo figlio potrà chiedere altro tempo dalla sua schermata. La tua risposta da Home Assistant viene applicata subito, senza conferma sulla console.\n\nCon un server pubblico senza cifratura, qui viene comunque chiesta conferma.",
+        "time_requests_confirm": "Attiva"
     },
     "modules": {
         "done": {
@@ -1860,7 +1875,7 @@
         },
         "rescue": {
             "title": "Modulo di ripristino",
-            "about": "Se un limite di 0 minuti impedisce di avviare qualsiasi cosa e il PIN è dimenticato, un file vuoto chiamato RESCUE in config/playguard sulla scheda SD fa sbloccare la console da questo modulo all'avvio successivo. Non fa nient'altro, e si ferma subito.",
+            "about": "Se un limite di 0 minuti impedisce di avviare qualsiasi cosa e il PIN è dimenticato, un file vuoto chiamato RESCUE in config/boreale/playguard sulla scheda SD fa sbloccare la console da questo modulo all'avvio successivo. Non fa nient'altro, e si ferma subito.",
             "remove_body": "Rimuovere il modulo di ripristino? Senza di esso, per risolvere un PIN dimenticato con un limite di 0 minuti serve un computer.",
             "proof": "Prova di recupero",
             "proof_format": "Formato {}"
@@ -2158,7 +2173,21 @@
             "tomorrow": "A domani!",
             "bed_now": "È ora di dormire",
             "good_night": "Buonanotte!",
-            "again": "Giochi di nuovo alle {}"
+            "again": "Giochi di nuovo alle {}",
+            "ask": "Chiedi altro tempo",
+            "asked": "{} richiesti: in attesa di risposta",
+            "granted": "{} concessi: buon divertimento!",
+            "declined": "Stavolta no",
+            "expired": "Nessuna risposta alla tua richiesta",
+            "ask_off": "Un genitore deve prima attivare «Richieste di tempo»: Connessioni › Home Assistant › Comandi ricevuti.",
+            "ask_newer": "Le richieste sono gestite da una versione più recente di PlayGuard: aggiorna PlayGuard.",
+            "ask_offline": "Home Assistant non è raggiungibile al momento.",
+            "ask_refused": "Richiesta impossibile: i comandi di Home Assistant sono disattivati.",
+            "ask_read_only": "PlayGuard è in sola lettura: nessuna richiesta possibile.",
+            "ask_pending": "La tua richiesta è già in attesa di risposta.",
+            "ask_cooldown": "Aspetta qualche minuto prima di richiederlo.",
+            "ask_clock": "L’orologio della console non è impostato.",
+            "ask_update": "Prima va aggiornato l’agente Boréale (Connessioni)."
         },
         "dialog": {
             "unlock_short": "Il filtro famiglia viene sbloccato con il PIN salvato per la modifica, poi bloccato di nuovo."
@@ -2259,7 +2288,6 @@
         "write_err": "Non è stato possibile salvare le pause sulla scheda SD."
     },
     "server": {
-        "backups": "Backup cifrati",
         "signed_out": "Accedi di nuovo",
         "parts": {
             "activity": "cronologia di gioco",
@@ -2414,12 +2442,6 @@
         "published": {
             "what": "Il filtro famiglia viene sempre pubblicato. Ciò che è disattivato viene cancellato dal broker e rimosso da Home Assistant."
         },
-        "server_backups": {
-            "what": "Cifrato su questa console prima di partire: il server non può leggerlo. Con il tuo consenso, PlayGuard ne invia al massimo uno al giorno, se qualcosa è cambiato. Mai inclusi: il PIN, i tuoi server e i loro accessi."
-        },
-        "server_messages": {
-            "what": "Chi gestisce questo server può scriverti qui, e tu puoi rispondere."
-        },
         "restrictions": {
             "what": "Ciò che il bambino può aprire e fare senza il PIN: un livello già pronto in base all'età, oppure Personalizzato, di cui scegli ogni impostazione. Ci sono anche il sistema di classificazione e la modalità VR.",
             "limits": "Sono le stesse impostazioni di Impostazioni di sistema › Filtro famiglia."
@@ -2479,6 +2501,11 @@
         },
         "linked_people": {
             "what": "PlayGuard propone gli account che hanno lo stesso nome su più console, senza contare accenti e maiuscole. Nulla viene associato senza la tua conferma. Gli altri si associano a mano, una riga alla volta."
+        },
+        "time_requests": {
+            "what": "Permette a tuo figlio di chiedere più tempo dalla schermata per bambini, e a te di rispondere da Home Assistant quando non sei vicino alla console.",
+            "practice": "Disattivato di default: attivalo prima di averne bisogno. Fino ad allora il pulsante del bambino spiega solo che è disattivato.",
+            "limits": "Una richiesta alla volta. Scade dopo 30 minuti o a mezzanotte. Con un server pubblico senza cifratura, la risposta si conferma sulla console. Rifiutata se i comandi sono rifiutati."
         }
     },
     "sections": {

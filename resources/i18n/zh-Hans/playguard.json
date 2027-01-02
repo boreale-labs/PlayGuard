@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "无法移动你的数据",
+        "stopped_body": "PlayGuard 需要的某个文件无法移动到 config/boreale/playguard，因此不会写入任何内容。请检查 SD 卡（空间、错误），然后重新启动 PlayGuard。",
+        "rescue_moved": "恢复模块已更新：PlayGuard 的文件夹现在是 config/boreale/playguard。请重新打印恢复页面。"
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "直接在主机上使用的家长控制"
@@ -423,6 +428,7 @@
         "last": "最近游玩",
         "note": "数据读取自主机的游玩记录，涵盖所有用户。如果更改过主机时钟，时长可能不准确。在游戏上打开的PlayGuard会记为启动时所选用户玩该游戏的时间：请用家长的用户打开。",
         "show_all": "显示所有游戏",
+        "show_all_short": "显示全部",
         "section_summary": "概览",
         "summary": {
             "per_day": "日均",
@@ -958,6 +964,7 @@
         "verify_code": "主机代码：{}",
         "groups": {
             "fix": "可在此修复 ({})",
+            "fix_switch2": "此处无法修复（{}）",
             "verify": "待检查 ({})",
             "reinstall": "需重新安装 ({})",
             "system": "固件或 SD 卡 ({})"
@@ -1236,6 +1243,7 @@
         "remake": "重新制作",
         "remake_confirm": "重新制作这些受保护的转发器？{}：它们的规则（时段、暂停）将写入转发器本身，SD卡无法更改；启动前也会检查门禁文件。",
         "remade_n": "已重新制作：{}",
+        "making": "正在创建转发器 {}…",
         "batch_title": "转发器 {}/{}",
         "batch_made": "已制作：{}",
         "batch_failed": "未制作：{}",
@@ -1293,7 +1301,7 @@
         "need_menu": "一个用PIN保护的sphaira或hbmenu转发器（其他Homebrew，然后 用PIN保护）",
         "open_doors": "这些转发器仍可不经PIN启动自制软件：{}。请保护或删除它们。",
         "ulaunch": "已安装uLaunch：它以自己的方式启动自制软件，此锁定无法覆盖。",
-        "escape": "从电脑撤销：删除SD卡上的{}（PlayGuard在config/playguard中保存了原文件），然后重新启动主机。",
+        "escape": "从电脑撤销：删除SD卡上的{}（PlayGuard在config/boreale/playguard中保存了原文件），然后重新启动主机。",
         "lock": "锁定",
         "lock_err": "无法锁定自制软件菜单",
         "unlock_err": "无法解锁自制软件菜单",
@@ -1377,7 +1385,7 @@
         "rescue_pc_title": "用电脑",
         "rescue_pc": "删除SD卡上的{}，然后重新启动主机。",
         "rescue_mod_title": "用恢复 sysmodule",
-        "rescue_mod": "在SD卡的config/playguard中放一个名为{}的空文件，然后重启。",
+        "rescue_mod": "在SD卡的config/boreale/playguard中放一个名为{}的空文件，然后重启。",
         "rescue_mod_none": "可选：安装后也可在启动时解除锁定。",
         "rescue_qr": "帮助（在手机上）",
         "guard_title": "请先解锁",
@@ -1532,6 +1540,8 @@
         "migration_icons_detail": "已删除 PlayGuard 自己的图标文件夹",
         "migration_log_ids": "日志中的标识信息",
         "migration_log_ids_detail": "已从旧日志中删除序列号和 ID",
+        "migration_boreale": "Boréale 应用的共用文件夹",
+        "migration_boreale_detail": "config/playguard 已移至 config/boreale/playguard",
         "migrations_confirm": "运行",
         "migrations_done": "已重新运行迁移（{} 步）。移动的项目：{}。详细信息见会话日志。",
         "self_test": "主机自检",
@@ -1843,8 +1853,13 @@
             "waiting_for_confirmation": "等待确认",
             "busy": "PlayGuard 现在无法执行",
             "no_group": "本机未与其他主机关联",
-            "no_common_limit": "小组今天没有共享时间"
-        }
+            "no_common_limit": "小组今天没有共享时间",
+            "no_request": "没有使用此标识的待处理请求",
+            "requests_off": "主机上的时间请求已关闭"
+        },
+        "time_requests": "时间请求",
+        "time_requests_body": "孩子可以在自己的画面上请求更多时间。您在 Home Assistant 中的回复会立即生效，无需在主机上确认。\n\n如果使用未加密的公共服务器，仍需在主机上确认。",
+        "time_requests_confirm": "开启"
     },
     "modules": {
         "done": {
@@ -1860,7 +1875,7 @@
         },
         "rescue": {
             "title": "恢复模块",
-            "about": "如果 0 分钟的限制让一切都无法启动，而且忘记了 PIN，只要在 SD 卡的 config/playguard 中放一个名为 RESCUE 的空文件，这个模块就会在下次开机时解除主机的锁定。它不做别的事，并会立即停止。",
+            "about": "如果 0 分钟的限制让一切都无法启动，而且忘记了 PIN，只要在 SD 卡的 config/boreale/playguard 中放一个名为 RESCUE 的空文件，这个模块就会在下次开机时解除主机的锁定。它不做别的事，并会立即停止。",
             "remove_body": "要移除恢复模块吗？没有它，在限制为 0 分钟时忘记 PIN，就需要用电脑来解决。",
             "proof": "恢复证明",
             "proof_format": "格式 {}"
@@ -2158,7 +2173,21 @@
             "tomorrow": "明天见！",
             "bed_now": "该睡觉了",
             "good_night": "晚安！",
-            "again": "{} 可以再玩"
+            "again": "{} 可以再玩",
+            "ask": "请求更多时间",
+            "asked": "已请求 {}：等待回复",
+            "granted": "已批准 {}：玩得开心！",
+            "declined": "这次不行",
+            "expired": "你的请求没有收到回复",
+            "ask_off": "请家长先开启“时间请求”：连接 › Home Assistant › 收到的指令。",
+            "ask_newer": "请求由更新版本的 PlayGuard 管理：请更新 PlayGuard。",
+            "ask_offline": "暂时无法连接 Home Assistant。",
+            "ask_refused": "无法请求：Home Assistant 的指令已关闭。",
+            "ask_read_only": "PlayGuard 处于只读模式，无法请求。",
+            "ask_pending": "你的请求正在等待回复。",
+            "ask_cooldown": "过几分钟再请求吧。",
+            "ask_clock": "主机时钟尚未设置。",
+            "ask_update": "请先更新 Boréale 代理（连接）。"
         },
         "dialog": {
             "unlock_short": "修改期间使用已保存的PIN码暂时解除家长控制，随后立即恢复。"
@@ -2259,7 +2288,6 @@
         "write_err": "无法将休息设置保存到 SD 卡。"
     },
     "server": {
-        "backups": "加密备份",
         "signed_out": "请重新登录",
         "parts": {
             "activity": "游玩记录",
@@ -2414,12 +2442,6 @@
         "published": {
             "what": "家长控制始终会发布。关闭的项目会从 broker 清除，并从 Home Assistant 移除。"
         },
-        "server_backups": {
-            "what": "发送前先在此主机上加密：服务器无法读取。你同意后，PlayGuard 每天最多发送一份，且仅在内容有变化时发送。其中绝不包含 PIN 码、你的服务器及其访问权限。"
-        },
-        "server_messages": {
-            "what": "管理此服务器的人可以在这里给你留言，你也可以回复。"
-        },
         "restrictions": {
             "what": "决定孩子无需PIN可以打开和做什么：按年龄预设的级别，或逐项选择设置的“自定义”。分级机构和VR模式也在这里。",
             "limits": "这些设置与“系统设置 › 家长控制”中的相同。"
@@ -2479,6 +2501,11 @@
         },
         "linked_people": {
             "what": "PlayGuard 会提出在多台主机上同名的用户（忽略大小写和重音符号）。未经你确认不会做任何对应。其余用户请逐行手动对应。"
+        },
+        "time_requests": {
+            "what": "让孩子在儿童画面上请求更多时间，您不在主机旁时也能通过 Home Assistant 回复。",
+            "practice": "默认关闭：请在需要之前开启。开启前，孩子按下按钮只会看到该功能已关闭的说明。",
+            "limits": "一次只能有一个请求。30 分钟后或到午夜时失效。使用未加密的公共服务器时，回复需在主机上确认。指令被拒绝时无法使用。"
         }
     },
     "sections": {

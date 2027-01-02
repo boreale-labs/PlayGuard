@@ -15,7 +15,7 @@ compile in:
   (PLAYGUARD_SIM_ATLAS), for the table's games with a `cover`: another
   moment of the scene, the name above it.
 
-Every picture is a scene of its kind (tools/sim_art_scenes.py: an open sky
+Every picture is a scene of its kind (library/boreale-kit/tools/art_scenes.py: an open sky
 of islands, a kart track, a harbour village…) in the game's colours, as SVG
 rendered in Chromium, the same at every run. Nothing of a real game: no
 name, character, logo or picture. The headers are in the repository; run
@@ -34,8 +34,8 @@ import sys
 
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sim_art_scenes as scenes  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library", "boreale-kit", "tools"))
+import art_scenes as scenes  # noqa: E402
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 FONT = os.path.join(ROOT, "resources", "font", "sora_bold_latin.ttf")

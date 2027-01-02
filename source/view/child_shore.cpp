@@ -268,7 +268,7 @@ void ChildShore::set_chip(const Chip& chip, const std::string& text, bool near)
     chip.icon->setThemeColor("color", ink);
 }
 
-void ChildShore::show(const child_words::Says& says, const PtState& pt)
+void ChildShore::show(const child_words::Says& says, const PtState& pt, const std::string& request)
 {
     using Ring = pt_logic::RingState;
     using Stop = pt_logic::NextStop;
@@ -309,5 +309,6 @@ void ChildShore::show(const child_words::Says& says, const PtState& pt)
                               : !says.bed.empty() && !over   ? "playguard/cadran/child/bed"_i18n + " " + says.bed : "",
                    says.bed_soon && again.empty());
     const bool stops = !over && !night && (says.ending || says.ring.kind == Ring::IDLE);
-    ui::set_text(this->then, !stops ? "" : pt.valid && pt.alarm_only ? "playguard/cadran/child/warns"_i18n : "playguard/cadran/child/stops"_i18n);
+    // The child's request, when there is one, takes the line's place.
+    ui::set_text(this->then, !request.empty() ? request : !stops ? "" : pt.valid && pt.alarm_only ? "playguard/cadran/child/warns"_i18n : "playguard/cadran/child/stops"_i18n);
 }

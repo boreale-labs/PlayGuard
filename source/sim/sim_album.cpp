@@ -185,7 +185,7 @@ void seed_icons(const std::string& sd_root)
     // Once (lake.png there: left as it is). Two pictures
     // (one JPEG, one PNG, neither square), and two files the sheet leaves out
     // and says so (a kind it does not read, a document).
-    const std::string dir = sd_root + "/config/playguard/icons";
+    const std::string dir = sd_root + "/config/boreale/playguard/icons";
     if (paths::file_exists(dir + "/lake.png") || !paths::ensure_dir(dir)) return;
     static const unsigned char dawn_top[3] = { 0x2B, 0x3A, 0x6B }, dawn_bottom[3] = { 0xF2, 0x9B, 0x5C }, sun[3] = { 0xFF, 0xE8, 0xA0 };
     static const unsigned char lake_top[3] = { 0x0E, 0x5A, 0x73 }, lake_bottom[3] = { 0x7F, 0xD6, 0xC2 }, moon[3] = { 0xF4, 0xF7, 0xFA };

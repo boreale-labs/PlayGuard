@@ -132,6 +132,11 @@ static void test_extra()
     pt = counting();
     pt.enabled = false;
     CHECK(!pt_logic::can_add_extra_time(pt, 3, false));
+    pt.temporary_unlocked = true;                         // unlocked for now: the limit still stands
+    CHECK(pt_logic::can_add_extra_time(pt, 3, false));
+    CHECK(!pt_logic::can_add_extra_time(pt, 3, true));
+    pt.day_min[3] = PT_DAY_NOLIMIT;
+    CHECK(!pt_logic::can_add_extra_time(pt, 3, false));
     pt = counting();
     pt.fw_supported = false;
     CHECK(!pt_logic::can_add_extra_time(pt, 3, false));

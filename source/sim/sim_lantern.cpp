@@ -21,6 +21,7 @@
 #include "lantern_kit/platform.hpp"
 #include "sim/sim_lantern_messages.hpp"
 #include "sim/sim_lantern_telemetry.hpp"
+#include "sim/sim_range.hpp"
 #include "util/json_util.hpp"
 #include "util/paths.hpp"
 #include "util/sha256.hpp"
@@ -68,6 +69,21 @@ std::string asked_of_backups()
     if (!paths::read_file(paths::data_dir() + "/sim_lantern/asks", text)) return "";
     text.erase(text.find_last_not_of(" \r\n") + 1);
     return text == "optional" || text == "proposed" || text == "required" ? text : "";
+}
+// What it asks of the services it offers (SPEC.md § 5.12), as <data folder>/sim_lantern/services
+// says: "proposed" or "required" for the encrypted backups; nothing without the file.
+std::string asked_of_services()
+{
+    std::string text;
+    if (!paths::read_file(paths::data_dir() + "/sim_lantern/services", text)) return "";
+    text.erase(text.find_last_not_of(" \r\n") + 1);
+    return text == "proposed" || text == "required" ? text : "";
+}
+nlohmann::json services_asked()
+{
+    nlohmann::json s = { { "required", nlohmann::json::array() }, { "proposed", nlohmann::json::array() } };
+    s[asked_of_services()].push_back("app_backups");
+    return s;
 }
 // Its maintenance, while <data folder>/sim_lantern/maintenance is there: "planned" begins ten minutes
 // after the file was written, anything else as it was; an hour and a half long.
@@ -213,6 +229,12 @@ class Shelf final : public lantern::Transport
                 return answer(h, 403, nlohmann::json{ { "schema", 1 }, { "status", 403 }, { "code", "agreement_required" }, { "asks", asks(m) } }.dump(),
                               "application/problem+json");
         }
+        if (has("/v1/pairing") && r.method == lantern::Method::post && asked_of_services() == "required") {
+            nlohmann::json said;
+            if (!json_util::parse(body_of(r), &said) || !said.contains("agreed_services"))
+                return answer(h, 403, nlohmann::json{ { "schema", 1 }, { "status", 403 }, { "code", "agreement_required" },
+                                                      { "asks", { { "services", services_asked() } } } }.dump(), "application/problem+json");
+        }
         if (has("/v1/pairing")) return r.method == lantern::Method::post ? pair(r, h) : poll(h, m);
         if (!signed_in) return refuse(h, 401, "unauthorized");
         if (frozen && !(talks && has("/v1/messages"))) return refuse(h, 403, "account_frozen");
@@ -329,6 +351,7 @@ class Shelf final : public lantern::Transport
             doc["limits"].update(messages::limits());
         }
         if (requires_some(m)) doc["asks"] = asks(m);
+        if (!asked_of_services().empty()) doc["asks"]["services"] = services_asked();
         if (signed_in && with_sharing(m)) {
             doc["features"]["telemetry"] = 1;
             doc["telemetry"] = telemetry::offer();
@@ -421,17 +444,10 @@ class Shelf final : public lantern::Transport
             if (k.id != id || !paths::read_file(k.file, bytes)) continue;
             const std::string range = header_of(r, "Range");   // a restore in part (SPEC.md § 9.5)
             if (range.empty()) return answer(h, 200, bytes, "application/octet-stream");
-            unsigned long long first = 0, last = 0;
-            if (std::sscanf(range.c_str(), "bytes=%llu-%llu", &first, &last) != 2 || first > last || first >= bytes.size())
-                return refuse(h, 416, "range_not_satisfiable");
-            last = std::min<unsigned long long>(last, bytes.size() - 1);
+            const auto slice = sim_range::of(range, bytes.size());
+            if (!slice) return refuse(h, 416, "range_not_satisfiable");
             (void)paths::atomic_write(dir() + "/ranged", range);   // tools/desktop_smoke.py looks for it
-            const std::string piece = bytes.substr((size_t)first, (size_t)(last - first + 1));
-            const std::string of = "bytes " + std::to_string(first) + "-" + std::to_string(last) + "/" + std::to_string(bytes.size());
-            if (!h.on_status(206) || !h.on_header("Content-Type", "application/octet-stream") ||
-                !h.on_header("Content-Length", std::to_string(piece.size())) || !h.on_header("Content-Range", of))
-                return {};
-            (void)h.on_body(std::as_bytes(std::span(piece)));
+            sim_range::send(h, bytes, *slice);
             return {};
         }
         return refuse(h, 404, "not_found");

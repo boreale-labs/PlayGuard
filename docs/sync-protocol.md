@@ -46,6 +46,7 @@ tree goes under another prefix.
 | `boreale/<id>/playguard/activity/<YYYY-MM-DD>` | yes | console → | A finished day's totals, published at the first cycle after local midnight. The console keeps the last 14 and clears older ones (empty retained publish). |
 | `boreale/<id>/playguard/names` | yes | console (app) → | Game and account names (games only), published by PlayGuard when it runs. |
 | `boreale/<id>/playguard/week` | yes | console (app) → | The 7-day table per game, for the homebrews together and per account, published by PlayGuard when it runs. |
+| `boreale/<id>/playguard/time_request` | yes | console → | A child's request for more time and where it stands: `schema` 1, `id`, `ts`, `expires_ts`, `minutes`, `status`, `granted_min` ([*Time requests*](#time-requests)). |
 | `boreale/<id>/playguard/<entity>/set` | yes (by the publisher) | → console | An order. Cleared by the console once handled. |
 | `boreale/<id>/playguard/event` | **no** | console → | One event per order handled: `command_applied`, `command_rejected`, `command_waiting` (an order waiting for PlayGuard or the parent); and what the console does on its own (the agent): `play_started`, `play_stopped`, `time_warning`, `play_blocked` |
 | `boreale/<id>/playguard/report` | yes | console → | The last diagnostic report, plain text, at most 128 KiB. Only when `publish_report` is on. |
@@ -244,6 +245,11 @@ again when that set or a version changes:
 ```json
 {"schema": 1, "platform": "switch", "modules": {"playguard": {"schema": 1, "version": "1.4.0"}, "pulka": {"version": "1.2.0"}}}
 ```
+
+A retained order for a homebrew that is closed waits for it: it is handed once
+when its session opens, if it says when it was sent (`ts`) and is within the
+delay of the console's own one-shot orders (rules:
+`library/boreale-link/docs/relay.md`).
 
 ## `notices`
 
@@ -639,6 +645,28 @@ file cannot be saved, the order is refused and nothing is written.
 There is **no** order that deletes parental controls, unlinks the companion
 app, or reads, sets or changes the PIN.
 
+### Time requests
+
+From the child screen, a child asks for more time. **Prerequisite:** the
+parent first turns *Time requests* on behind the PIN (*Connections › Home
+Assistant › Orders received*; `time_requests=1` in `sync.conf`, off by
+default). Without it nothing is published and an answer is refused
+(`requests_off`). The console publishes the request, retained, on
+`boreale/<id>/playguard/time_request`, and sends the event `time_requested`
+once (its `payload` is `<id>:<minutes>`, the order that grants what was asked).
+
+The answer is the order `time_request_answer`: `<id>:<minutes>` (5 to 180)
+grants, `<id>:0` declines. A grant is extra time applied **without a
+confirmation on the console**, under *ask* too, once, and only for the request
+that is waiting; the other checks stay (`policy_off`, `timer_writes_disabled`,
+`read_only`, `no_limit_today`, `console_locked`). With a broker on the
+Internet without TLS it is still confirmed on the console. `no_request`: none
+waits with this id; `expired`: that one expired. One request at a time; it
+expires unanswered after 30 minutes, at the change of day and when the setting
+is turned off, and 5 minutes pass after a refusal or an expiry before another.
+The whole contract is in [boreale-link's
+reference](https://github.com/boreale-labs/boreale-link/blob/main/docs/reference.md#time-requests).
+
 Rejection reasons (`event.reason`): `unknown_entity`, `invalid`,
 `out_of_range`, `policy_off` (policy is *off*), `timer_writes_disabled`,
 `read_only`, `not_confirmed` (declined on the console under *ask*, or the PIN
@@ -650,7 +678,7 @@ hold as the console reports it), `bedtime_off`,
 (the pauses or the weekly limit, while PlayGuard's `rules.json` is absent or
 unreadable; with PlayGuard open, the same order starts the file),
 `alarm_needed` (the console only warns when the time is up: its alarm is all
-that says so), `pctl_error` (with `rc`),
+that says so), `requests_off`, `no_request` (time requests), `pctl_error` (with `rc`),
 `busy`, `expired` (a retained one-shot order that waited too long; the app
 never sees it, the agent reports it).
 
@@ -663,9 +691,13 @@ never sees it, the agent reports it).
 ```
 
 `event_type`: `command_applied`, `command_rejected`, `command_waiting` (the
-agent keeps an order for PlayGuard to confirm under *ask*). `rc` is
-`"0x…"` when the console answered, else `null`. Not retained: a consumer that
-was away misses them on purpose; the state carries `link.last_result`.
+agent keeps an order for PlayGuard to confirm under *ask*),
+`time_requested` ([*Time requests*](#time-requests)). `rc` is
+`"0x…"` when the console answered, else `null`. `payload` is the order's text
+only when the console reads that order (a number out of range included), and
+`null` otherwise: whatever was sent under an order it does not know is not told
+back. Not retained: a consumer that was away misses them on purpose; the state
+carries `link.last_result`.
 
 What the console does on its own, found by comparing each state snapshot with
 the last one (`library/boreale-link/modules/playguard/sync/sync_watch.c`), is published the same way, right
@@ -781,27 +813,28 @@ release's `CHANGELOG.md`) and the QR code that opens it in the Marketplace.
 | `config/boreale/link.conf` | PlayGuard (*Connections › Home Assistant*), or another Boréale homebrew's screen; hand-editable | The broker's settings every Boréale homebrew of the console shares (boreale-link's `bl_link_conf`): `schema=1`, `enabled`, `host`, `port`, `tls`, `ca_file`, `mqtt_version`, `username`, `password`, `allow_anonymous`, `console_id`, `console_name`, `topic_prefix`, `discovery_prefix`, as in `sync.conf` (below). With the password sealed for the console, `password_box` holds it and the file is `schema=2` (boreale-link's [*The sealed password*](https://github.com/boreale-labs/boreale-link/blob/main/docs/reference.md#the-sealed-password)). The one read for those keys; a broker key left in `sync.conf` is not read. Unknown keys kept, a newer `schema` never written over. |
 | `config/boreale/apps/playguard.conf` | PlayGuard, at each start when something changed | PlayGuard in the registry of the Boréale homebrews installed (boreale-link's `bl_app`), for the others to know it is there: `schema=1`, `name`, `version` (the app's full build: `1.4.0+<commit>` for a release, `1.5.0-dev.<pull request>+<commit>` for any other; the agent publishes it as `versions.app`), `nro` (from the SD card's root, kept when PlayGuard was started from elsewhere), `icon` (empty: the `.nro`'s own), `repo` (`boreale-labs/PlayGuard`). Unknown keys kept, a newer `schema` never written over. |
 | `config/boreale/notices/playguard.json` | PlayGuard, when its bell changes | PlayGuard's bell as the other Boréale homebrews read it (boreale-link's `bl_notices`): `schema=1`, `module`, `nro`, and each entry shown (`id`, `level` `todo` or `info`, `title` and `detail` in the console's language with `lang`, `updated`, `expires`, `route`: the tab where it is dealt with, one of Preferences › *Start on*'s). A click on one in another homebrew starts PlayGuard with `--open=<tab>`, which opens that tab (an unknown one: the usual start tab). Written only when an entry changed; unknown members kept, a newer `schema` never written over. |
-| `config/playguard/sync.conf` | PlayGuard (*Connections › Home Assistant*); hand-editable | The link's settings, `key=value`, one per line (below). Shared by every system on the SD card. PlayGuard's own keys only: the broker's are in `link.conf`. |
-| `config/playguard/sync/ca.pem` | the user | Optional CA certificate for a private broker. |
-| `config/playguard/sync/profiles.txt` | PlayGuard, when the link starts and when the profiles change | `60,90,120,120,120,180,180=School week`: minutes Sunday first (65535 no limit), then the name. Shared, as the profiles are. |
-| `config/playguard/nand/<system>/sync/nro_state.txt` | PlayGuard, after every settings save (`config.json`, this system's `state.json`) once `sync.conf` exists, when read-only mode changes and when the serial number it publishes does | The extra-time record, the console lock and its saved limits, `relock_pending`, `extra_auto_restore`, the firmware choice (`fw_gate_*`), `pin_lock`, `read_only` and `firmware` (the one PlayGuard last ran on): what the agent must know to act on PlayGuard's behalf; and `serial`, the serial number PlayGuard read, only with `publish_serial`. The agent changes nothing when `read_only=1`, when the key is missing, or when the console's firmware is no longer `firmware` (a system update PlayGuard has not seen). A line break in a value is written as a space. |
-| `config/playguard/nand/<system>/group.json` | PlayGuard (*Connections › Linked consoles*), behind the PIN; the agent, to bring it in line with the other consoles' cards | The consoles linked to this one (`schema` 1): the group's `id`, `rev`, `offline_cap_min` (15 when absent), `reserved_min`, `sync`, and `members`, the other consoles, each `asked`, `linked` or `left`. Two writers: PlayGuard reads it again before each write, then asks the agent to reload; the agent writes only if the file is still the one it read. Removed with its last member. A newer `schema` reads as no group and is never written over; unknown keys are kept. |
-| `config/playguard/nand/<system>/sync/group_view.json` | the agent, when it changes | What the agent sees of the other consoles of the broker (`schema` 1): each with its `name`, `model`, `status` (`seen`, `request`, `waiting`, `linked`, `left`), `online` for a linked one, and the group it would have this console join. PlayGuard's screen reads it again every 1.5 s while it shows. |
-| `config/playguard/nand/<system>/sync/common.json` | the agent, every minute and within 5 s of a linked console's news | The shared time today (`schema` 1): `status` (`off`, `waiting`, `ok`, `degraded`, `isolated`), `quota_min` (the day's limit), `extra_min` (the group's extra time of the day), `limit_min` and `applied` (what this console's limit is, or is to be once PlayGuard is left), `own_min`, `others_min`, `left_min`, `conflict`, and each linked console (`online`, `how` it counts: `live`, `away`, `stale`, `unknown`, `used_min`, `buffer_min`, `counted_min`). Read by the same screen and by *Play timer*. |
-| `config/playguard/nand/<system>/people.json` | PlayGuard (*Connections › Linked consoles › Who plays*), behind the PIN; the agent, to take a linked console's newer one and to drop an unlinked one | Who plays (`schema` 1): `group`, `rev`, `by` (the console that saved it) and `people`, each `{id, name, accounts: [{console, uid}]}`; `uid` is 32 lowercase hex digits (`names.json` writes them in capitals). A person with one account is kept on its own. 32 people, 64 accounts, 7 KiB at most. Removed with the group. |
-| `config/playguard/nand/<system>/group_history.json` | PlayGuard (*Connections › Linked consoles › Play time of the other consoles*), behind the PIN; the agent only reads it | How much of each linked console's history is kept here (`schema` 1): `consoles`, each `{id, mode, from, days}`; `mode` `from` (with `from`, a date; `days` when PlayGuard set a length), `all` or `none`. No entry: the days that come through the broker. A console no longer linked is left out; a newer `schema` reads as no choice and is never written over; unknown keys are kept. |
-| `config/playguard/nand/<system>/sync/peers/<console>/` | the agent | What the linked console played, apart from this console's own readings: `<YYYY>.json` (`activity-daily`, `source` `console:<id>`), `names.json`, `today.json` and `index.json` (the days held, the place taken, the request in progress). PlayGuard reads it for *Activity*; erased on unlinking. |
-| `config/playguard/nand/<system>/sync/names.txt` | PlayGuard, after a read of the play log | `0100000000010000=Super Mario Odyssey`: the agent's "now playing". |
-| `config/playguard/nand/<system>/titles.txt` | PlayGuard, after each read of the play log and when it makes a forwarder | The titles that are not games (*Games and homebrews*), each with its name: `050537E2542E2000=homebrew:sphaira` (`homebrew`, `playguard` for PlayGuard's own forwarder, `system`, `game` for one the ID would misplace). Never deleted: a forwarder deleted since keeps its name. |
-| `config/playguard/nand/<system>/sync/titles.txt` | PlayGuard, with the record | The same without the names (`050537E2542E2000=homebrew`): what the agent reads before it publishes play time, `now_playing`, an event or an icon. A kind it does not know (a newer PlayGuard's) is read as `homebrew`: never published by its ID. |
-| `config/playguard/nand/<system>/sync/icons.txt` | PlayGuard, after it published or cleared game icons | `target=<8 hex>` (a hash of the broker's host, port and `<prefix>/<id>`), then `0100000000010000=40123`: each icon on the broker and its size in bytes (0: the game has none to publish). Read when PlayGuard starts. |
-| `config/playguard/nand/<system>/sync/agent_icons.txt` | the agent, after it published the icon of the game played | The same form, for what the agent sent itself. PlayGuard takes it (renamed, read, removed) after each read of the play log and adds its games to `icons.txt`; the agent reads both before publishing an icon. |
+| `config/boreale/playguard/sync.conf` | PlayGuard (*Connections › Home Assistant*); hand-editable | The link's settings, `key=value`, one per line (below). Shared by every system on the SD card. PlayGuard's own keys only: the broker's are in `link.conf`. |
+| `config/boreale/playguard/sync/ca.pem` | the user | Optional CA certificate for a private broker. |
+| `config/boreale/playguard/sync/profiles.txt` | PlayGuard, when the link starts and when the profiles change | `60,90,120,120,120,180,180=School week`: minutes Sunday first (65535 no limit), then the name. Shared, as the profiles are. |
+| `config/boreale/playguard/nand/<system>/sync/nro_state.txt` | PlayGuard, after every settings save (`config.json`, this system's `state.json`) once `sync.conf` exists, when read-only mode changes and when the serial number it publishes does | The extra-time record, the console lock and its saved limits, `relock_pending`, `extra_auto_restore`, the firmware choice (`fw_gate_*`), `pin_lock`, `read_only` and `firmware` (the one PlayGuard last ran on): what the agent must know to act on PlayGuard's behalf; and `serial`, the serial number PlayGuard read, only with `publish_serial`. The agent changes nothing when `read_only=1`, when the key is missing, or when the console's firmware is no longer `firmware` (a system update PlayGuard has not seen). A line break in a value is written as a space. |
+| `config/boreale/playguard/nand/<system>/group.json` | PlayGuard (*Connections › Linked consoles*), behind the PIN; the agent, to bring it in line with the other consoles' cards | The consoles linked to this one (`schema` 1): the group's `id`, `rev`, `offline_cap_min` (15 when absent), `reserved_min`, `sync`, and `members`, the other consoles, each `asked`, `linked` or `left`. Two writers: PlayGuard reads it again before each write, then asks the agent to reload; the agent writes only if the file is still the one it read. Removed with its last member. A newer `schema` reads as no group and is never written over; unknown keys are kept. |
+| `config/boreale/playguard/nand/<system>/sync/group_view.json` | the agent, when it changes | What the agent sees of the other consoles of the broker (`schema` 1): each with its `name`, `model`, `status` (`seen`, `request`, `waiting`, `linked`, `left`), `online` for a linked one, and the group it would have this console join. PlayGuard's screen reads it again every 1.5 s while it shows. |
+| `config/boreale/playguard/nand/<system>/sync/common.json` | the agent, every minute and within 5 s of a linked console's news | The shared time today (`schema` 1): `status` (`off`, `waiting`, `ok`, `degraded`, `isolated`), `quota_min` (the day's limit), `extra_min` (the group's extra time of the day), `limit_min` and `applied` (what this console's limit is, or is to be once PlayGuard is left), `own_min`, `others_min`, `left_min`, `conflict`, and each linked console (`online`, `how` it counts: `live`, `away`, `stale`, `unknown`, `used_min`, `buffer_min`, `counted_min`). Read by the same screen and by *Play timer*. |
+| `config/boreale/playguard/nand/<system>/people.json` | PlayGuard (*Connections › Linked consoles › Who plays*), behind the PIN; the agent, to take a linked console's newer one and to drop an unlinked one | Who plays (`schema` 1): `group`, `rev`, `by` (the console that saved it) and `people`, each `{id, name, accounts: [{console, uid}]}`; `uid` is 32 lowercase hex digits (`names.json` writes them in capitals). A person with one account is kept on its own. 32 people, 64 accounts, 7 KiB at most. Removed with the group. |
+| `config/boreale/playguard/nand/<system>/group_history.json` | PlayGuard (*Connections › Linked consoles › Play time of the other consoles*), behind the PIN; the agent only reads it | How much of each linked console's history is kept here (`schema` 1): `consoles`, each `{id, mode, from, days}`; `mode` `from` (with `from`, a date; `days` when PlayGuard set a length), `all` or `none`. No entry: the days that come through the broker. A console no longer linked is left out; a newer `schema` reads as no choice and is never written over; unknown keys are kept. |
+| `config/boreale/playguard/nand/<system>/sync/peers/<console>/` | the agent | What the linked console played, apart from this console's own readings: `<YYYY>.json` (`activity-daily`, `source` `console:<id>`), `names.json`, `today.json` and `index.json` (the days held, the place taken, the request in progress). PlayGuard reads it for *Activity*; erased on unlinking. |
+| `config/boreale/playguard/nand/<system>/sync/names.txt` | PlayGuard, after a read of the play log | `0100000000010000=Super Mario Odyssey`: the agent's "now playing". |
+| `config/boreale/playguard/nand/<system>/sync/time_request.txt` | whoever runs the link (the agent, or PlayGuard without it) | The child's request for more time (`schema` 1): one at a time, it outlives the app and a restart. A newer `schema` is left alone and no request is made. |
+| `config/boreale/playguard/nand/<system>/titles.txt` | PlayGuard, after each read of the play log and when it makes a forwarder | The titles that are not games (*Games and homebrews*), each with its name: `050537E2542E2000=homebrew:sphaira` (`homebrew`, `playguard` for PlayGuard's own forwarder, `system`, `game` for one the ID would misplace). Never deleted: a forwarder deleted since keeps its name. |
+| `config/boreale/playguard/nand/<system>/sync/titles.txt` | PlayGuard, with the record | The same without the names (`050537E2542E2000=homebrew`): what the agent reads before it publishes play time, `now_playing`, an event or an icon. A kind it does not know (a newer PlayGuard's) is read as `homebrew`: never published by its ID. |
+| `config/boreale/playguard/nand/<system>/sync/icons.txt` | PlayGuard, after it published or cleared game icons | `target=<8 hex>` (a hash of the broker's host, port and `<prefix>/<id>`), then `0100000000010000=40123`: each icon on the broker and its size in bytes (0: the game has none to publish). Read when PlayGuard starts. |
+| `config/boreale/playguard/nand/<system>/sync/agent_icons.txt` | the agent, after it published the icon of the game played | The same form, for what the agent sent itself. PlayGuard takes it (renamed, read, removed) after each read of the play log and adds its games to `icons.txt`; the agent reads both before publishing an icon. |
 | `config/boreale/cache/icons/<APP_ID>.jpg` | PlayGuard and the other Boréale homebrews, each icon they read from the console (boreale-link's `bl_cache`, with `names.txt` and `cache.conf` beside it) | The icon cache the homebrews share, and every system on the SD card (16 MiB, 1024 icons at most, emptied when the console language changes or it is full); the agent reads it, never writes it. PlayGuard drops the icon and name of a forwarder it installs again or deletes (`bl_cache_forget`), so the next reader asks the console again. |
-| `config/playguard/nand/<system>/sync/agent_state.txt` | the agent | The same records, for what the agent changed itself. `nro_save` is the `save` of the `nro_state.txt` it follows. When both numbers are the same, the agent changed the records after PlayGuard's last save and they are the last ones; otherwise PlayGuard's are. The console's clock has no say; files without the numbers (older versions) are compared by their times. The agent decides at boot, PlayGuard when it starts, before its first save, then when it opens a session. |
-| `config/playguard/nand/<system>/sync/integration.json` | the link that got it (PlayGuard's or the agent's) | The HA integration's document (`integration`, above), as it came; removed when the integration clears it. PlayGuard reads it at start, and every 30 s while the agent holds the link. |
-| `config/playguard/nand/<system>/sync/agent_events.log` | the agent | One line per order the agent carried out itself, tab-separated: time (POSIX), entity, payload, applied (0/1), reason, change kind (`SyncChange`), number of values, source (`remote`, `remote_extra`…), values before (comma-separated), values after, the console lock afterwards (-1 unchanged, 0, 1). PlayGuard imports them into `history.json`, with the agent's time, when it opens a session, and removes the file. A line with more fields than PlayGuard knows is read for the ones it knows; one it cannot read is kept in `agent_events.log.rejected` (for a later version), and the file is not removed until it is. |
-| `config/playguard/nand/<system>/sync/agent_watchdog.log` | the agent | One line each time its loop has not turned for a minute, and when it turns again: the local date and time, how long, and where it stopped (and whether its socket was shut down to free it). Started again past 16 KiB. PlayGuard's report shows the last 6 lines. |
-| `config/playguard/logs/reports/report_<date>_<time>.txt` | the agent | A report asked for by `export_report` while PlayGuard is closed (clocks and parental controls, as PlayGuard's report has them). Named as PlayGuard's reports, so *Help and about › Help & diagnostics* lists, sends and prunes it with them. |
+| `config/boreale/playguard/nand/<system>/sync/agent_state.txt` | the agent | The same records, for what the agent changed itself. `nro_save` is the `save` of the `nro_state.txt` it follows. When both numbers are the same, the agent changed the records after PlayGuard's last save and they are the last ones; otherwise PlayGuard's are. The console's clock has no say; files without the numbers (older versions) are compared by their times. The agent decides at boot, PlayGuard when it starts, before its first save, then when it opens a session. |
+| `config/boreale/playguard/nand/<system>/sync/integration.json` | the link that got it (PlayGuard's or the agent's) | The HA integration's document (`integration`, above), as it came; removed when the integration clears it. PlayGuard reads it at start, and every 30 s while the agent holds the link. |
+| `config/boreale/playguard/nand/<system>/sync/agent_events.log` | the agent | One line per order the agent carried out itself, tab-separated: time (POSIX), entity, payload, applied (0/1), reason, change kind (`SyncChange`), number of values, source (`remote`, `remote_extra`…), values before (comma-separated), values after, the console lock afterwards (-1 unchanged, 0, 1). PlayGuard imports them into `history.json`, with the agent's time, when it opens a session, and removes the file. A line with more fields than PlayGuard knows is read for the ones it knows; one it cannot read is kept in `agent_events.log.rejected` (for a later version), and the file is not removed until it is. |
+| `config/boreale/playguard/nand/<system>/sync/agent_watchdog.log` | the agent | One line each time its loop has not turned for a minute, and when it turns again: the local date and time, how long, and where it stopped (and whether its socket was shut down to free it). Started again past 16 KiB. PlayGuard's report shows the last 6 lines. |
+| `config/boreale/playguard/logs/reports/report_<date>_<time>.txt` | the agent | A report asked for by `export_report` while PlayGuard is closed (clocks and parental controls, as PlayGuard's report has them). Named as PlayGuard's reports, so *Help and about › Help & diagnostics* lists, sends and prunes it with them. |
 | `atmosphere/contents/<tid>/{exefs.nsp, flags/boot2.flag, toolbox.json, version.txt}` | *Connections › Components*, or the user | The installed module (`4200000000505247` recovery, `4200000000504741` agent). |
 
 `<system>` is `sysmmc`, `emummc` or `unknown`, as for the rest of PlayGuard's
@@ -820,6 +853,7 @@ password.
 `console_name`, `topic_prefix` (`boreale`), `discovery_prefix`
 (`homeassistant`). `sync.conf`'s: `schema=3`, `policy` (`ask` / `auto` /
 `off`; the agent alone only applies `auto`), `remote_timer_writes`,
+`time_requests` (0: off, on by the parent behind the PIN; [*Time requests*](#time-requests)),
 `publish_report`, `publish_activity`, `publish_games`, `publish_icons`, `publish_console`,
 `publish_network`, `publish_hardware`, `publish_serial` (0: the serial number
 stays off the broker, on by default; it needs `publish_hardware` too) (see *What is
@@ -919,6 +953,9 @@ records and imports `agent_events.log`, as when its session opens.
 | 13 | `ReloadConfig` | | | Read `sync.conf` and `nro_state.txt` again (also done when their date changes). |
 | 14 | `GetLog` | | buffer: text | The agent's last 200 lines, oldest first. |
 | 16 | `PushGames` | buffer: JSON | | Publish `games`. |
+| 22 | `AskTime` | `AgentAskTime`: the minutes, whether today has a limit | | The child's request for more time. |
+| 23 | `GiveTime` | `u16` minutes | | Time given on the console: grants the waiting request. |
+| 24 | `GetTimeRequest` | | `AgentTimeRequest` | Where the request stands, and why none can be made. An agent from before answers `AGENT_RC_UNKNOWN_CMD`. |
 
 Everything but `Hello`, `GetStatus` and `GetLog` needs the session. The
 command dispatch is host-tested (`tests/agent/`); the HIPC framing runs only

@@ -47,18 +47,6 @@ bool pin_given()
     return false;
 }
 
-// What the Components screen may change.
-bool allowed()
-{
-    // No Atmosphère under a Switch 2: nothing to install a module into.
-    if (app::switch2()) {
-        aurore::Logger::info("components: change refused, a Switch 2");
-        ui::notify("playguard/common/switch2_blocked"_i18n);
-        return false;
-    }
-    return pin_given();
-}
-
 // Whether the new agent answers: pg:agent registered and PlayGuard's Hello accepted.
 sysmodule_flow::Answer answers(std::string& why)
 {
@@ -125,7 +113,7 @@ component_flow::Entry rescue_entry()
     e.carried = []() { return modules::bundled(bundled_modules::dir(), modules::get(modules::Id::Rescue)); };
     e.restart_pending = [](std::string* active) { return rescue::restart_pending(active); };
     e.active_build = [] { return rescue::active_build(); };
-    e.allowed = allowed;
+    e.allowed = pin_given;
     e.record = [title = module.title](const char* what) {
         rescue::changed(what);
         record(title, what);
@@ -137,13 +125,13 @@ component_flow::Entry rescue_entry()
 void install()
 {
     install_agent_hooks();
-    // The sysmodule, unlike the plugin, is nothing a Switch 2 can take.
     component_flow::Entry agent = component_flow::agent_entry();
-    agent.allowed = allowed;
-    // The probe of this console's model only: the other one's runs nowhere here.
-    component_flow::Entry probe = component_flow::probe_entry();
-    probe.variants.clear();
-    component_flow::set({ agent, rescue_entry(), probe });
+    agent.allowed = pin_given;
+    // The kit keeps what is for this console: on a Switch 2 the probe's build
+    // for it, neither the agent's sysmodule (a kaiHEN plugin there) nor the
+    // recovery module.
+    component_flow::set({ agent, rescue_entry(), component_flow::probe_entry() });
+    aurore::Logger::debug("components: {} shown on this console", component_flow::entries().size());
     component_flow::set_more(agent_checks::more);
 }
 

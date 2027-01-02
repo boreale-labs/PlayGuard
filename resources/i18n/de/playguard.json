@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Deine Daten konnten nicht verschoben werden",
+        "stopped_body": "Eine Datei, die PlayGuard braucht, ließ sich nicht nach config/boreale/playguard verschieben, daher wird nichts geschrieben. Prüfe die SD-Karte (Platz, Fehler) und starte PlayGuard erneut.",
+        "rescue_moved": "Rettungsmodul aktualisiert: Der Ordner von PlayGuard ist jetzt config/boreale/playguard. Drucke die Rettungsseite neu aus."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Altersbeschränkungen direkt auf der Konsole"
@@ -423,6 +428,7 @@
         "last": "Zuletzt gespielt",
         "note": "Aus dem Aktivitätsprotokoll der Konsole gelesen, für alle Nutzer. Die Zeiten sind ungefähr, wenn die Konsolenuhr geändert wurde. PlayGuard über einem Spiel geöffnet zählt als dieses Spiel für den beim Start gewählten Nutzer: Öffnen Sie es mit dem Nutzer eines Elternteils.",
         "show_all": "Alle Spiele anzeigen",
+        "show_all_short": "Alle zeigen",
         "section_summary": "Übersicht",
         "summary": {
             "per_day": "Durchschnitt pro Tag",
@@ -958,6 +964,7 @@
         "verify_code": "Code der Konsole: {}",
         "groups": {
             "fix": "Hier reparierbar ({})",
+            "fix_switch2": "Hier nicht reparierbar ({})",
             "verify": "Zu prüfen ({})",
             "reinstall": "Neu installieren ({})",
             "system": "Firmware oder SD-Karte ({})"
@@ -1236,6 +1243,7 @@
         "remake": "Neu erstellen",
         "remake_confirm": "Diese geschützten Forwarder neu erstellen? {}: Ihre Regeln (die Zeiten, die Pause) kommen in den Forwarder selbst, wo die SD-Karte sie nicht ändern kann, und die Datei des Tors wird vor dem Start geprüft.",
         "remade_n": "Neu erstellt: {}",
+        "making": "Forwarder {} wird erstellt…",
         "batch_title": "Forwarder {} von {}",
         "batch_made": "Erstellt: {}",
         "batch_failed": "Nicht erstellt: {}",
@@ -1293,7 +1301,7 @@
         "need_menu": "einen mit der Geheimzahl geschützten Forwarder von sphaira oder hbmenu (Andere Homebrew-App, dann Mit der Geheimzahl schützen)",
         "open_doors": "Diese Forwarder würden Homebrew weiterhin ohne Geheimzahl starten: {}. Schützen oder löschen Sie sie.",
         "ulaunch": "uLaunch ist installiert: Es startet Homebrew auf eigenem Weg, den diese Sperre nicht erreicht.",
-        "escape": "Rückgängig machen am Computer: {} auf der SD-Karte löschen (PlayGuard hebt die ursprüngliche Datei in config/playguard auf), dann die Konsole neu starten.",
+        "escape": "Rückgängig machen am Computer: {} auf der SD-Karte löschen (PlayGuard hebt die ursprüngliche Datei in config/boreale/playguard auf), dann die Konsole neu starten.",
         "lock": "Sperren",
         "lock_err": "Das Homebrew-Menü konnte nicht gesperrt werden",
         "unlock_err": "Das Homebrew-Menü konnte nicht entsperrt werden",
@@ -1377,7 +1385,7 @@
         "rescue_pc_title": "Am Computer",
         "rescue_pc": "{} auf der SD-Karte löschen, dann die Konsole neu starten.",
         "rescue_mod_title": "Mit dem Wiederherstellungs-Sysmodul",
-        "rescue_mod": "Eine leere Datei namens {} in config/playguard auf der SD-Karte ablegen, dann neu starten.",
+        "rescue_mod": "Eine leere Datei namens {} in config/boreale/playguard auf der SD-Karte ablegen, dann neu starten.",
         "rescue_mod_none": "Optional: installiert, kann es die Sperre auch beim Start aufheben.",
         "rescue_qr": "Die Hilfe, auf einem Handy",
         "guard_title": "Zuerst entsperren",
@@ -1532,6 +1540,8 @@
         "migration_icons_detail": "PlayGuards eigener Symbolordner entfernt",
         "migration_log_ids": "Kennungen in den Protokollen",
         "migration_log_ids_detail": "Seriennummer und Kennungen aus älteren Protokollen entfernt",
+        "migration_boreale": "Ein Ordner für die Boréale-Apps",
+        "migration_boreale_detail": "config/playguard nach config/boreale/playguard verschoben",
         "migrations_confirm": "Ausführen",
         "migrations_done": "Migrationen erneut ausgeführt ({} Schritte). Verschobene Einträge: {}. Die Einzelheiten stehen im Sitzungsprotokoll.",
         "self_test": "Selbsttest der Konsole",
@@ -1843,8 +1853,13 @@
             "waiting_for_confirmation": "wartet auf eine Bestätigung",
             "busy": "PlayGuard konnte es gerade nicht tun",
             "no_group": "Diese Konsole ist mit keiner anderen verknüpft",
-            "no_common_limit": "Die Gruppe teilt heute keine Zeit"
-        }
+            "no_common_limit": "Die Gruppe teilt heute keine Zeit",
+            "no_request": "keine Anfrage mit dieser Kennung offen",
+            "requests_off": "Zeitanfragen sind auf der Konsole ausgeschaltet"
+        },
+        "time_requests": "Zeitanfragen",
+        "time_requests_body": "Ihr Kind kann dann auf seinem Bildschirm um mehr Zeit bitten. Ihre Antwort aus Home Assistant wird sofort angewendet, ohne Bestätigung auf der Konsole.\n\nBei einem öffentlichen Server ohne Verschlüsselung wird hier trotzdem nachgefragt.",
+        "time_requests_confirm": "Einschalten"
     },
     "modules": {
         "done": {
@@ -1860,7 +1875,7 @@
         },
         "rescue": {
             "title": "Wiederherstellungsmodul",
-            "about": "Wenn ein Limit von 0 Minuten verhindert, dass irgendetwas startet, und die Geheimzahl vergessen ist, lässt eine leere Datei namens RESCUE in config/playguard auf der SD-Karte dieses Modul die Sperre der Konsole beim nächsten Systemstart aufheben. Es tut nichts anderes und beendet sich sofort.",
+            "about": "Wenn ein Limit von 0 Minuten verhindert, dass irgendetwas startet, und die Geheimzahl vergessen ist, lässt eine leere Datei namens RESCUE in config/boreale/playguard auf der SD-Karte dieses Modul die Sperre der Konsole beim nächsten Systemstart aufheben. Es tut nichts anderes und beendet sich sofort.",
             "remove_body": "Das Wiederherstellungsmodul entfernen? Ohne es lässt sich eine vergessene Geheimzahl bei einem Limit von 0 Minuten nur mit einem Computer beheben.",
             "proof": "Wiederherstellungsnachweis",
             "proof_format": "Format {}"
@@ -2158,7 +2173,21 @@
             "tomorrow": "Bis morgen!",
             "bed_now": "Zeit fürs Bett",
             "good_night": "Gute Nacht!",
-            "again": "Spiele wieder ab {}"
+            "again": "Spiele wieder ab {}",
+            "ask": "Um mehr Zeit bitten",
+            "asked": "{} angefragt: warte auf Antwort",
+            "granted": "{} bewilligt: viel Spaß!",
+            "declined": "Diesmal nicht",
+            "expired": "Keine Antwort auf deine Anfrage",
+            "ask_off": "Ein Elternteil muss zuerst „Zeitanfragen“ einschalten: Verbindungen › Home Assistant › Empfangene Befehle.",
+            "ask_newer": "Eine neuere Version von PlayGuard verwaltet die Anfragen: PlayGuard aktualisieren.",
+            "ask_offline": "Home Assistant ist gerade nicht erreichbar.",
+            "ask_refused": "Keine Anfrage möglich: Befehle aus Home Assistant sind ausgeschaltet.",
+            "ask_read_only": "PlayGuard ist schreibgeschützt: keine Anfrage möglich.",
+            "ask_pending": "Deine Anfrage wartet schon auf eine Antwort.",
+            "ask_cooldown": "Warte ein paar Minuten, bevor du wieder fragst.",
+            "ask_clock": "Die Uhr der Konsole ist nicht gestellt.",
+            "ask_update": "Der Boréale-Agent muss zuerst aktualisiert werden (Verbindungen)."
         },
         "dialog": {
             "unlock_short": "Die Altersbeschränkungen werden für die Änderung mit der gespeicherten Geheimzahl aufgehoben und danach wieder aktiviert."
@@ -2259,7 +2288,6 @@
         "write_err": "Die Pausen konnten nicht auf der SD-Karte gespeichert werden."
     },
     "server": {
-        "backups": "Verschlüsselte Sicherungen",
         "signed_out": "Neu anmelden",
         "parts": {
             "activity": "Spielverlauf",
@@ -2414,12 +2442,6 @@
         "published": {
             "what": "Die Altersbeschränkungen werden immer veröffentlicht. Was ausgeschaltet ist, wird vom Broker gelöscht und aus Home Assistant entfernt."
         },
-        "server_backups": {
-            "what": "Wird auf dieser Konsole verschlüsselt, bevor sie gesendet wird: Der Server kann sie nicht lesen. Nach Ihrer Zustimmung sendet PlayGuard höchstens eine pro Tag, wenn sich etwas geändert hat. Nie enthalten: die PIN, Ihre Server und deren Zugänge."
-        },
-        "server_messages": {
-            "what": "Wer diesen Server betreibt, kann Ihnen hier schreiben, und Sie können antworten."
-        },
         "restrictions": {
             "what": "Was das Kind ohne Geheimzahl öffnen und tun darf: eine fertige Stufe nach Alter oder „Nutzerdefiniert“, deren Einstellungen Sie einzeln wählen. Auch das Alterseinstufungssystem und der VR-Modus stehen dort.",
             "limits": "Dies sind dieselben Einstellungen wie unter Systemeinstellungen › Altersbeschränkungen."
@@ -2479,6 +2501,11 @@
         },
         "linked_people": {
             "what": "PlayGuard schlägt die Konten vor, die auf mehreren Konsolen gleich heißen, ohne Rücksicht auf Akzente und Großschreibung. Ohne deine Bestätigung wird nichts zugeordnet. Die übrigen ordnest du von Hand zu, Zeile für Zeile."
+        },
+        "time_requests": {
+            "what": "Ihr Kind kann auf dem Kinderbildschirm um mehr Zeit bitten, und Sie antworten aus Home Assistant, wenn Sie nicht bei der Konsole sind.",
+            "practice": "Standardmäßig aus: Schalten Sie es ein, bevor Sie es brauchen. Bis dahin erklärt die Taste des Kindes nur, dass es aus ist.",
+            "limits": "Eine Anfrage zur Zeit. Sie verfällt nach 30 Minuten oder um Mitternacht. Bei einem öffentlichen Server ohne Verschlüsselung wird Ihre Antwort auf der Konsole bestätigt. Abgelehnt, solange Befehle abgelehnt werden."
         }
     },
     "sections": {

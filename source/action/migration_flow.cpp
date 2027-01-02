@@ -1,6 +1,8 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/migration_flow.hpp"
 
+#include "action/folders_flow.hpp"
+
 #include <aurore.hpp>
 #include <memory>
 #include <string>
@@ -37,6 +39,7 @@ enum : int
     NandDirs = 3,   // what every system shared, to the first one's nand/<key> (data_move::to_nand)
     SharedIcons = 4, // cache/icons/ gone: the icons are the Boréale homebrews' shared cache (config/boreale/cache/)
     CleanLogs = 5,   // the serial number and other ids out of the logs 1.4.0 and earlier wrote (log_privacy::clean_logs)
+    Boreale   = 6,   // config/playguard to config/boreale/playguard: the icon paths kept, the recovery module
 };
 
 // The lines of util/migrations.hpp, in the log, after `prefix`.
@@ -99,6 +102,11 @@ const std::vector<Known>& known()
             // Nothing to put back: an earlier build reads the cleaned files as they are.
             []() -> size_t { return 0; } },
           "playguard/dev/migration_log_ids", "playguard/dev/migration_log_ids_detail" },
+        // The folder itself is moved before anything (action/folders_flow);
+        // this records that it was, so that going back to a build that reads
+        // config/playguard warns first (no undo).
+        { { Boreale, "Boreale folders", []() { return folders_flow::finish(); } },
+          "playguard/dev/migration_boreale", "playguard/dev/migration_boreale_detail" },
     };
     return all;
 }
@@ -175,7 +183,7 @@ void choose(std::vector<bool> chosen, int focus)
 
 void at_start()
 {
-    migrations::set_latest(CleanLogs);
+    migrations::set_latest(Boreale);
     migrations::run(paths::migrations_file(),
                     steps({}, std::make_shared<size_t>(0), DataDir, LogsDirs), app::version(),
                     log_to("start-up"));
@@ -191,7 +199,9 @@ void for_system()
 void clean_logs()
 {
     ui::write_later("log identifiers", []() {
-        migrations::run(paths::migrations_file(), steps({}, std::make_shared<size_t>(0), CleanLogs, CleanLogs),
+        // Not the folders' step when they could not be moved this run.
+        migrations::run(paths::migrations_file(),
+                        steps({}, std::make_shared<size_t>(0), CleanLogs, folders_flow::waiting() ? CleanLogs : Boreale),
                         app::version(), log_to("start-up"));
     });
 }
@@ -226,6 +236,11 @@ bool undoable(int from, int to)
     for (const Known& k : known())
         if (k.step.level > to && k.step.level <= from && !k.step.undo) return false;
     return true;
+}
+
+bool moved_since(int level)
+{
+    return level >= 0 && level < Boreale && !folders_flow::waiting();
 }
 
 void verify_all()

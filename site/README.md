@@ -250,7 +250,7 @@ pages; no framework, nothing to install but that. What the apps' sites share
   (its `site` artifact). The release's `all` run
   (its `release` input; by hand too, to take a published release's again) takes
   them from the simulator attached to the release, then starts *Actions ›
-  boreale-shot* (`.github/workflows/boreale-shot.yml`, `tools/boreale_shot.py`):
+  boreale-shot* (`.github/workflows/boreale-shot.yml`, `library/boreale-kit/tools/boreale_shot.py`):
   its English dashboard, 960×540, offered as a pull request on
   boreale-labs/boreale for PlayGuard's card on boreale.dev, which someone looks
   at and merges; by hand it is a dry run unless told otherwise. A change to the screenshots'

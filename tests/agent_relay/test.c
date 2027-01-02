@@ -205,7 +205,9 @@ static void test_orders(void)
     hello(&a, "playshelf", BL_RELAY_PROTOCOL, &rep);
     hello(&b, "other", BL_RELAY_PROTOCOL, &rep);
 
-    CHECK(agent_relay_deliver(&R, "playshelf/download/set", "go", 2, true));
+    CHECK(agent_relay_deliver(&R, "playshelf/download/set", "go", 2, false));
+    // A retained one that does not say when it was sent did not wait: not handed.
+    CHECK(!agent_relay_deliver(&R, "playshelf/stale/set", "go", 2, true));
     CHECK(agent_relay_deliver(&R, "other/x/set", "y", 1, false));
     CHECK(!agent_relay_deliver(&R, "nobody/x/set", "y", 1, false));       // no session
     CHECK(!agent_relay_deliver(&R, "playguard/limit/set", "y", 1, false)); // not relayed
@@ -214,7 +216,7 @@ static void test_orders(void)
     uint8_t buf[1 + BL_RELAY_SUB_MAX + BL_RELAY_ORDER_MAX];
     size_t len;
     CHECK(pop(&a, buf, sizeof(buf), &len) == 0 && len == 1 + strlen("download/set") + 1 + 2);
-    CHECK(buf[0] == 1 && !strcmp((char *)buf + 1, "download/set") && !memcmp(buf + 1 + 13, "go", 2));
+    CHECK(buf[0] == 0 && !strcmp((char *)buf + 1, "download/set") && !memcmp(buf + 1 + 13, "go", 2));
     CHECK(pop(&a, buf, sizeof(buf), &len) == 0 && len == 0);        // none left for playshelf
     CHECK(pop(&b, buf, sizeof(buf), &len) == 0 && len > 0 && buf[0] == 0 && !strcmp((char *)buf + 1, "x/set"));
     CHECK(pop(&a, buf, 10, &len) == AGENT_RC_BAD_INPUT);            // buffer too small for any order

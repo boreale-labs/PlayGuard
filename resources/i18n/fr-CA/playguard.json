@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Vos données n'ont pas pu être déplacées",
+        "stopped_body": "Un fichier dont PlayGuard a besoin n'a pas pu être déplacé vers config/boreale/playguard : rien n'est écrit. Vérifiez la carte SD (espace, erreurs), puis redémarrez PlayGuard.",
+        "rescue_moved": "Module de secours mis à jour : le dossier de PlayGuard est maintenant config/boreale/playguard. Imprimez de nouveau la page de secours."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Le contrôle parental, directement sur la console"
@@ -423,6 +428,7 @@
         "last": "Dernière partie",
         "note": "Lu dans le journal d'activité de la console, pour tous les comptes. Les durées sont approximatives si l'horloge de la console a été modifiée. PlayGuard ouvert par-dessus un jeu compte comme ce jeu pour le compte choisi au lancement : ouvrez-le avec le compte d'un parent.",
         "show_all": "Afficher tous les jeux",
+        "show_all_short": "Tout voir",
         "section_summary": "Résumé",
         "summary": {
             "per_day": "Moyenne par jour",
@@ -958,6 +964,7 @@
         "verify_code": "Code de la console : {}",
         "groups": {
             "fix": "Réparables ici ({})",
+            "fix_switch2": "Non réparables ici ({})",
             "verify": "À vérifier ({})",
             "reinstall": "À réinstaller ({})",
             "system": "Firmware ou carte SD ({})"
@@ -1236,6 +1243,7 @@
         "remake": "Refaire",
         "remake_confirm": "Refaire ces forwarders protégés? {} : leurs règles (les heures, la pause) passent dans le forwarder lui-même, où la carte SD ne peut pas les changer, et le fichier de la porte est vérifié avant qu'elle ne démarre.",
         "remade_n": "Refaits : {}",
+        "making": "Création du forwarder {}…",
         "batch_title": "Forwarder {} sur {}",
         "batch_made": "Faits : {}",
         "batch_failed": "Non faits : {}",
@@ -1293,7 +1301,7 @@
         "need_menu": "un forwarder de sphaira ou de hbmenu protégé par le NIP (Un autre homebrew, puis Protéger par le NIP)",
         "open_doors": "Ces forwarders lanceraient encore des homebrews sans le NIP : {}. Protégez-les ou supprimez-les.",
         "ulaunch": "uLaunch est installé : il lance les homebrews à sa façon, que ce verrou n'atteint pas.",
-        "escape": "Pour l'annuler depuis un ordinateur : supprimez {} sur la carte SD (PlayGuard garde le fichier d'origine dans config/playguard), puis redémarrez la console.",
+        "escape": "Pour l'annuler depuis un ordinateur : supprimez {} sur la carte SD (PlayGuard garde le fichier d'origine dans config/boreale/playguard), puis redémarrez la console.",
         "lock": "Verrouiller",
         "lock_err": "Le menu homebrew n'a pas pu être verrouillé",
         "unlock_err": "Le menu homebrew n'a pas pu être déverrouillé",
@@ -1377,7 +1385,7 @@
         "rescue_pc_title": "Depuis un ordinateur",
         "rescue_pc": "Supprimez {} sur la carte SD, puis redémarrez la console.",
         "rescue_mod_title": "Avec le sysmodule de récupération",
-        "rescue_mod": "Déposez un fichier vide nommé {} dans config/playguard sur la carte SD, puis redémarrez.",
+        "rescue_mod": "Déposez un fichier vide nommé {} dans config/boreale/playguard sur la carte SD, puis redémarrez.",
         "rescue_mod_none": "Facultatif : installé, il peut aussi lever le verrou au démarrage.",
         "rescue_qr": "L'aide, sur un téléphone",
         "guard_title": "Déverrouillez d'abord",
@@ -1532,6 +1540,8 @@
         "migration_icons_detail": "Dossier d'icônes propre à PlayGuard supprimé",
         "migration_log_ids": "Identifiants dans les journaux",
         "migration_log_ids_detail": "Numéro de série et identifiants retirés des anciens journaux",
+        "migration_boreale": "Un dossier commun aux applis Boréale",
+        "migration_boreale_detail": "config/playguard déplacé vers config/boreale/playguard",
         "migrations_confirm": "Rejouer",
         "migrations_done": "Migrations rejouées ({} étapes). Éléments déplacés : {}. Le détail est dans le journal de session.",
         "self_test": "Auto-test de la console",
@@ -1843,8 +1853,13 @@
             "waiting_for_confirmation": "en attente d'une confirmation",
             "busy": "PlayGuard n'a pas pu le faire maintenant",
             "no_group": "Cette console n’est liée à aucune autre",
-            "no_common_limit": "Le groupe ne partage aucun temps aujourd’hui"
-        }
+            "no_common_limit": "Le groupe ne partage aucun temps aujourd’hui",
+            "no_request": "aucune demande en attente avec cet identifiant",
+            "requests_off": "les demandes de temps sont désactivées sur la console"
+        },
+        "time_requests": "Demandes de temps",
+        "time_requests_body": "Votre enfant pourra demander du temps depuis son écran. Votre réponse depuis Home Assistant est appliquée aussitôt, sans confirmation sur la console.\n\nAvec un serveur public sans chiffrement, une confirmation reste demandée ici.",
+        "time_requests_confirm": "Activer"
     },
     "modules": {
         "done": {
@@ -1860,7 +1875,7 @@
         },
         "rescue": {
             "title": "Module de secours",
-            "about": "Si une limite de 0 minute empêche tout de démarrer et que le code PIN est oublié, un fichier vide nommé RESCUE dans config/playguard sur la carte SD fait déverrouiller la console par ce module au démarrage suivant. Il ne fait rien d'autre, et s'arrête aussitôt.",
+            "about": "Si une limite de 0 minute empêche tout de démarrer et que le code PIN est oublié, un fichier vide nommé RESCUE dans config/boreale/playguard sur la carte SD fait déverrouiller la console par ce module au démarrage suivant. Il ne fait rien d'autre, et s'arrête aussitôt.",
             "remove_body": "Supprimer le module de secours ? Sans lui, un code PIN oublié avec une limite de 0 minute demande un ordinateur.",
             "proof": "Preuve de secours",
             "proof_format": "Format {}"
@@ -2158,7 +2173,21 @@
             "tomorrow": "À demain !",
             "bed_now": "C'est l'heure du coucher",
             "good_night": "Bonne nuit !",
-            "again": "Jeux à nouveau à {}"
+            "again": "Jeux à nouveau à {}",
+            "ask": "Demander plus de temps",
+            "asked": "{} demandé : en attente d’une réponse",
+            "granted": "{} accordé : amuse-toi bien !",
+            "declined": "Pas cette fois",
+            "expired": "Pas de réponse à ta demande",
+            "ask_off": "Un parent doit d’abord activer « Demandes de temps » : Connexions › Home Assistant › Ordres reçus.",
+            "ask_newer": "Une version plus récente de PlayGuard garde les demandes : mets PlayGuard à jour.",
+            "ask_offline": "Home Assistant est injoignable pour le moment.",
+            "ask_refused": "Demande impossible : les ordres de Home Assistant sont désactivés.",
+            "ask_read_only": "PlayGuard est en lecture seule : aucune demande possible.",
+            "ask_pending": "Ta demande attend déjà une réponse.",
+            "ask_cooldown": "Attends quelques minutes avant de redemander.",
+            "ask_clock": "L’horloge de la console n’est pas réglée.",
+            "ask_update": "L’agent Boréale doit d’abord être mis à jour (Connexions)."
         },
         "dialog": {
             "unlock_short": "Le contrôle parental est déverrouillé avec le code PIN enregistré le temps de la modification, puis reverrouillé."
@@ -2259,7 +2288,6 @@
         "write_err": "Les pauses n’ont pas pu être enregistrées sur la carte SD."
     },
     "server": {
-        "backups": "Sauvegardes chiffrées",
         "signed_out": "À reconnecter",
         "parts": {
             "activity": "historique de jeu",
@@ -2414,12 +2442,6 @@
         "published": {
             "what": "Le contrôle parental est toujours publié. Ce qui est désactivé est effacé du broker et retiré de Home Assistant."
         },
-        "server_backups": {
-            "what": "Chiffrée sur cette console avant de partir : le serveur ne peut pas la lire. Une fois votre accord donné, PlayGuard en envoie une par jour au plus, quand quelque chose a changé. Jamais dedans : le NIP, vos serveurs et leurs accès."
-        },
-        "server_messages": {
-            "what": "Ceux qui gèrent ce serveur peuvent vous écrire ici, et vous pouvez leur répondre."
-        },
         "restrictions": {
             "what": "Ce que l'enfant peut ouvrir et faire sans le NIP : un niveau tout prêt selon l'âge, ou Personnalisé, dont vous choisissez chaque réglage. L'organisme de classification et le mode VR y sont aussi.",
             "limits": "Ce sont les mêmes réglages que Paramètres de la console › Contrôle parental."
@@ -2479,6 +2501,11 @@
         },
         "linked_people": {
             "what": "PlayGuard propose les comptes qui portent le même nom sur plusieurs consoles, sans tenir compte des accents ni des majuscules. Rien n’est associé sans votre confirmation. Les autres s’associent à la main, une ligne à la fois."
+        },
+        "time_requests": {
+            "what": "Permet à votre enfant de demander plus de temps depuis l’écran enfant, et à vous de répondre depuis Home Assistant quand vous n’êtes pas près de la console.",
+            "practice": "Éteint par défaut : activez-le avant d’en avoir besoin. D’ici là, le bouton de l’enfant explique seulement que c’est désactivé.",
+            "limits": "Une demande à la fois. Elle expire au bout de 30 minutes ou à minuit. Avec un serveur public sans chiffrement, votre réponse est confirmée sur la console. Refusé si les ordres sont refusés."
         }
     },
     "sections": {

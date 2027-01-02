@@ -560,7 +560,7 @@ void GameCheckActivity::show()
         }
         if (!this->grid)
             for (size_t i = shown.size(); i < cells.size(); i++) ui::set_visible(cells[i], false);
-        const std::string title = aurore::getStr(std::string("playguard/games/groups/") + category_key(category), (int)shown.size());
+        const std::string title = game_check_parts::group_heading(category, shown.size());
         group.title->setTitle(cadran::upper(title));
         // A section's own cells go with it: Aurore would still give the
         // focus to a visible cell inside a box that is gone.

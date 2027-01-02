@@ -31,6 +31,10 @@ struct Order
     bool        confirm = false;      // the broker is public and without TLS: "auto" is "ask"
 };
 
+// The payload as the journal says it: an answer to a time request without the
+// request's id, its minutes alone.
+std::string logged_payload(const std::string& entity, const std::string& payload);
+
 // What the order asks, as a sentence ("Set Monday's limit to 2 h").
 std::string describe(const SyncIntent& in);
 

@@ -188,7 +188,7 @@ jobs:
           # scripts could read and write what main's pages keep in the
           # browser (its simulator's cache, the kept simulated console in
           # IndexedDB, the theme and language). The simulator's service
-          # worker keeps a cache per folder (web/sw.js), so the copies do not
+          # worker keeps a cache per folder (the kit's web/sw.js), so the copies do not
           # mix by accident; a separate origin for previews would need
           # another host than this repository's Pages site.
           for pr in $(gh api "repos/$REPO/pulls?state=open&per_page=100" --paginate \
@@ -399,3 +399,16 @@ jobs:
             gh api -X POST "repos/$REPO/issues/$pr/comments" -f body="$body" > /dev/null
           fi
           echo "[pr-$pr]($sim)" >> "$GITHUB_STEP_SUMMARY"
+
+  # The pages that changed, told to Bing and the engines that share IndexNow
+  # (library/boreale-site's tools/indexnow.py; the build serves its key).
+  indexnow:
+    needs: deploy
+    if: >-
+      !cancelled() && needs.deploy.result == 'success' &&
+      github.event.workflow_run.event != 'pull_request'
+    permissions:
+      contents: read
+    uses: boreale-labs/boreale-site/.github/workflows/indexnow.yml@c59f100da4942ca2b1748bd0e44c6a898990db7c # main after #91
+    with:
+      url: https://guard.boreale.dev/

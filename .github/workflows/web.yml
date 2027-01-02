@@ -230,15 +230,21 @@ jobs:
           # emsdk's own folder and the cache above stayed empty.
           source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
           export EM_CACHE="$HOME/.emscripten_cache"
+          ccache --zero-stats > /dev/null
+          start=$(date +%s)
           make web JOBS="$(nproc)" CMAKE_ARGS="-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache"
-          ccache --show-stats || true
+          ccache --show-stats
+          # Only what this build used goes back to the cache: kept whole, each
+          # of main's entries passed 1 GB and four of them filled half of the
+          # repository's 10 GB.
+          ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
           test -f build-web/simulator/cjk.otf || { echo "::error::no CJK font in the web build"; exit 1; }
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.BUILD_SIMULATOR == '1' && github.ref == 'refs/heads/main'
         with:
           path: ~/.cache/ccache
           key: ccache-web-${{ env.EMSDK_VERSION }}-${{ github.sha }}
-      # The simulator in headless Chromium (tools/web_smoke.py): it must reach
+      # The simulator in headless Chromium (the kit's web_smoke.py): it must reach
       # its first screen in each kind of start, move the time on and take a
       # live setting without a restart, add the CJK font, keep its state with
       # keep=1. Its screens go with the site, for the pull request's comment
@@ -254,7 +260,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/playwright"
           "$RUNNER_TEMP/playwright/bin/pip" install -q "playwright==$PLAYWRIGHT_VERSION"
           "$RUNNER_TEMP/playwright/bin/python" -m playwright install chromium
-          "$RUNNER_TEMP/playwright/bin/python" -u tools/web_smoke.py build-web/simulator build-web/shots
+          "$RUNNER_TEMP/playwright/bin/python" -u library/boreale-kit/tools/web_smoke.py build-web/simulator build-web/shots
       # Main's simulator and its smoke test's screens, when this build does
       # not make its own.
       - name: Main's simulator
@@ -454,7 +460,7 @@ jobs:
               echo "| \`$(basename "$f")\` | $(( $(stat -c %s "$f") / 1024 )) KiB | $(( $(gzip -9c "$f" | wc -c) / 1024 )) KiB |"
             done
             echo
-            echo "Starts in headless Chromium (s, page load to first screen, tools/web_smoke.py):"
+            echo "Starts in headless Chromium (s, page load to first screen, library/boreale-kit/tools/web_smoke.py):"
             echo
             echo '```'
             cat build-web/shots/timings.json
@@ -487,13 +493,14 @@ jobs:
     permissions:
       contents: read
       pages: read   # asked by the reusable workflow
-    uses: boreale-labs/boreale-site/.github/workflows/site.yml@a710555944fdbaa21a516a100ddf7066043cf790 # main after #83
+    uses: boreale-labs/boreale-site/.github/workflows/site.yml@c59f100da4942ca2b1748bd0e44c6a898990db7c # main after #91
     with:
       library_only: true
       download_artifact: site
       download_path: out
       directory: out
       browsers: '["chromium", "firefox", "webkit"]'
+      shards: 4   # one machine took 7 to 9 minutes, after the build
       layout_timeout_minutes: 15
       skip: '["simulator"]'
       skip_page: '["404.html", "*/404.html", "[!f]*/docs/dev/*", "[!f]*/docs/v[0-9]*", "fr-*/docs/dev/*", "fr-*/docs/v[0-9]*"]'

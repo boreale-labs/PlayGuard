@@ -21,7 +21,7 @@ uint32_t    pctl_init_result();   // 0 if the probe succeeded
 
 // is_release(), pr() and self_path() (kit_app.hpp) are defined here.
 // The version to show a person: a release's own, and for a development build
-// the release it leads to (PLAYGUARD_NEXT_VERSION, tools/next_version.py), as
+// the release it leads to (PLAYGUARD_NEXT_VERSION, the kit's next_version.py), as
 // version() is the last release's (the NACP and the update check use that).
 std::string display_version();
 // The number of the release pull request this build comes from (release-please's

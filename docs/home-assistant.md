@@ -232,6 +232,14 @@ parental controls, unlinking the phone app, and reading, setting or changing
 the PIN. Read-only mode (a firmware PlayGuard does not know yet) refuses every
 order.
 
+**Time requests** (off by default) lets your child ask for more time from
+PlayGuard's child screen. Turn it on first, behind the parental PIN
+(*Connections › Home Assistant › Orders received*): it is a prerequisite, and
+until then the child's button only says so. The request then shows in Home
+Assistant, where you grant or decline it. Your answer is applied **with no
+question on the console**, even with *Ask on the console*; with a broker on
+the Internet without TLS, it is still confirmed there.
+
 ## Examples
 
 A button on a dashboard that gives 30 minutes more:
@@ -337,7 +345,7 @@ Entity ids depend on the console's name; check them on the device's page.
   off unless you need it.
 - The broker's settings, password included, are in
   `sd:/config/boreale/link.conf` (shared with the other Boréale homebrews),
-  PlayGuard's own in `sd:/config/playguard/sync.conf`, in plain text, but for
+  PlayGuard's own in `sd:/config/boreale/playguard/sync.conf`, in plain text, but for
   the broker's password: it is **sealed for the console** once every Boréale
   app and the agent on it can open it, so that a copy of the SD card holds no
   password. A password you type in the file by hand is sealed at PlayGuard's
@@ -349,7 +357,7 @@ Entity ids depend on the console's name; check them on the device's page.
 - **TLS**: entering port 8883 turns *Secure connection (TLS)* on. The console checks the
   broker's certificate against its own certificate store; for a private
   certificate authority, put its PEM file on the SD card and set
-  `ca_file=/config/playguard/sync/ca.pem` in `link.conf`. TLS has not been
+  `ca_file=/config/boreale/playguard/sync/ca.pem` in `link.conf`. TLS has not been
   tried on a console yet.
 - **Without TLS**, the broker's password goes unencrypted at each connection,
   and whoever reads it can send orders. PlayGuard asks before saving such a

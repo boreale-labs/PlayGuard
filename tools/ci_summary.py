@@ -16,6 +16,10 @@ Markdown on stdout: each job appends one section to $GITHUB_STEP_SUMMARY.
              the changed sources the desktop build compiles, on stdout
   tidy       the findings of that run, by check, from run-clang-tidy's output
 
+Read on a phone first, as boreale-site's tools/layout_summary.py: the verdict
+in the title, then what failed as short lists, no table wider than three
+columns, the run's figures last.
+
 A "baseline" is a small JSON file kept in the Actions cache by the builds of
 main (the .nro size, the coverage): --baseline reads the last one for the
 "vs main" deltas, --write-baseline writes this build's. A size or coverage
@@ -89,6 +93,15 @@ def table(headers, rows, align=None):
 
 def details(summary, body, open_=False):
     return (f"<details{' open' if open_ else ''}><summary>{summary}</summary>\n\n{body}\n\n</details>")
+
+
+def bullets(items):
+    return "\n".join(f"- {i}" for i in items)
+
+
+def figures(*facts):
+    """The run's figures, small, at the end of a section."""
+    return "<sub>" + " · ".join(f for f in facts if f) + "</sub>"
 
 
 def link(text, url):
@@ -169,14 +182,11 @@ def cmd_header(a):
         out += [f"**{a.title.strip()}**" + (f" ({about})" if about else ""), ""]
     runner = code(a.runner)
     if a.image:
-        runner += " · " + code(a.image[:len("devkitpro/devkita64@sha256:") + 12] + "…" if "@sha256:" in a.image else a.image)
-    out.append(table(["Build", "Commit", "Branch", "Trigger", "Runners"],
-                     [[code(a.label), commit_link(a.repo_url, a.sha), branch, code(a.event), runner]]))
-    out.append("")
-    out.append("Every artifact of this run is named `playguard-" + a.label + "-<component>`: "
-               "`-nro` (the app, what *Install another build* downloads), `-rescue` (the recovery sysmodule), "
-               "`-agent` (the remote link's sysmodule), "
-               "`-linker-map`, `-screenshots-<shard>`" + (", `-sdcard` (the store zip)" if a.tag else "") + ".")
+        runner += " · " + code(a.image[:a.image.index("@sha256:") + len("@sha256:") + 12] + "…" if "@sha256:" in a.image else a.image)
+    out.append(bullets([f"{branch} · {commit_link(a.repo_url, a.sha)} · {code(a.event)}",
+                        f"Artifacts: `playguard-{a.label}-<component>` (`-nro` is what *Install another build* downloads"
+                        + (", `-sdcard` the store zip" if a.tag else "") + ")"]))
+    out += ["", figures(runner)]
     return "\n".join(out)
 
 
@@ -193,40 +203,30 @@ def suites_of(makefile):
 
 def cmd_host_tests(a):
     suites = suites_of(a.makefile)
-    rows, passed, failed, not_run = [], 0, 0, 0
+    passed, failed = [], []
     for name, test in suites:
         log = read_text(os.path.join(a.dir, name + ".log"))
         ok = os.path.exists(os.path.join(a.dir, name + ".ok"))
-        folder = os.path.dirname(test) + "/"
         if ok:
-            passed += 1
             last = (log or "").strip().splitlines()
-            rows.append([OK, code(name), code(folder), last[-1] if last else "passed"])
-        elif log is None:
+            passed.append(f"{code(name)}: {code(last[-1]) if last else 'passed'}")
+            continue
+        if log is None:
             # No log: the suite did not compile, or was not reached.
-            built = os.path.exists(os.path.join(a.dir, name))
-            if built:
-                failed += 1
-                rows.append([FAIL, code(name), code(folder), "no output"])
-            else:
-                not_run += 1
-                rows.append([SKIP, code(name), code(folder), "did not build (see the log)"])
+            why = ["no output" if os.path.exists(os.path.join(a.dir, name)) else "did not build (see the log)"]
         else:
-            failed += 1
             lines = [l for l in log.splitlines() if "check failed" in l or "check(s) failed" in l or "Sanitizer" in l]
-            rows.append([FAIL, code(name), code(folder), "<br>".join(code(l) for l in lines[:6]) or "exited with an error"])
+            why = [code(l) for l in lines[:6]] or ["exited with an error"]
+        failed.append(f"**{code(name)}** ({code(os.path.dirname(test) + '/')})\n" + "\n".join(f"  - {w}" for w in why))
     total = len(suites)
-    if failed or not_run:
-        verdict = f"{FAIL} {failed + not_run} of {total} suites failed"
-    else:
-        verdict = f"{OK} {total} suites passed"
-    heading = f"## 🧪 Host tests — {verdict}"
-    if a.compiler:
-        heading += f" · {a.compiler}"
-    if a.flags:
-        heading += f" · {a.flags}"
-    body = table(["", "Suite", "Tests", "Result"], rows)
-    return heading + "\n\n" + details(f"{total} suites, build/host-tests/&lt;suite&gt;.log", body, open_=bool(failed or not_run))
+    verdict = f"{FAIL} {len(failed)} of {total} suites failed" if failed else f"{OK} {total} suites passed"
+    out = [f"## 🧪 Host tests{f' ({a.compiler})' if a.compiler else ''}: {verdict}", ""]
+    if failed:
+        out += [bullets(failed), ""]
+    if passed:
+        out += [details(f"{len(passed)} passed", bullets(passed)), ""]
+    out.append(figures(a.flags, "logs in build/host-tests/&lt;suite&gt;.log"))
+    return "\n".join(out)
 
 
 # ---------------------------------------------------------------------- fuzz
@@ -239,30 +239,31 @@ def fuzzers_of(makefile):
 
 def cmd_fuzz(a):
     targets = fuzzers_of(a.makefile)
-    rows, failed = [], 0
+    passed, failed = [], []
     for name, target in targets:
         log = read_text(os.path.join(a.dir, name + ".log"))
         found = sorted(f for f in os.listdir(a.dir) if f.startswith(name + "-")) if os.path.isdir(a.dir) else []
         stats = dict(re.findall(r"^stat::(\w+):\s*(\d+)", log or "", re.M))
-        runs = f"{int(stats['number_of_executed_units']):,}" if "number_of_executed_units" in stats else ""
+        runs = f"{int(stats['number_of_executed_units']):,} runs" if "number_of_executed_units" in stats else ""
         if log is None:
-            failed += 1
-            rows.append([SKIP, code(name), code(target), "", "did not build or run (see the job log)"])
+            why = ["did not build or run (see the job log)"]
         elif found or not re.search(r"^Done \d+ runs", log, re.M):
-            failed += 1
-            why = [l for l in log.splitlines() if "ERROR:" in l or "runtime error" in l or "SUMMARY:" in l
-                   or "fuzz property failed" in l]
-            rows.append([FAIL, code(name), code(target), runs,
-                         "<br>".join(code(l[:200]) for l in why[:4] + [f"input: {f}" for f in found[:1]])
-                         or "stopped with an error"])
+            lines = [l for l in log.splitlines() if "ERROR:" in l or "runtime error" in l or "SUMMARY:" in l
+                     or "fuzz property failed" in l]
+            why = [code(l[:200]) for l in lines[:4] + [f"input: {f}" for f in found[:1]]] or ["stopped with an error"]
         else:
-            rows.append([OK, code(name), code(target), runs, f"{stats.get('new_units_added', '0')} new inputs"])
-    verdict = f"{FAIL} {failed} of {len(targets)} targets failed" if failed else f"{OK} {len(targets)} targets ran clean"
-    heading = f"## 🎲 Fuzzing — {verdict}"
-    if a.seconds:
-        heading += f" · {a.seconds} s each"
-    body = table(["", "Target", "Source", "Runs", "Result"], rows)
-    return heading + "\n\n" + details(f"{len(targets)} targets, build/fuzz/&lt;target&gt;.log", body, open_=bool(failed))
+            passed.append(f"{code(name)}: {runs or 'ran'}, {stats.get('new_units_added', '0')} new inputs")
+            continue
+        failed.append(f"**{code(name)}** ({code(target)})\n" + "\n".join(f"  - {w}" for w in why))
+    total = len(targets)
+    verdict = f"{FAIL} {len(failed)} of {total} targets failed" if failed else f"{OK} {total} targets ran clean"
+    out = [f"## 🎲 Fuzzing: {verdict}", ""]
+    if failed:
+        out += [bullets(failed), ""]
+    if passed:
+        out += [details(f"{len(passed)} clean", bullets(passed)), ""]
+    out.append(figures(f"{a.seconds} s each" if a.seconds else "", "logs in build/fuzz/&lt;target&gt;.log"))
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------ coverage
@@ -273,38 +274,40 @@ def cmd_coverage(a):
         return f"## 📊 Coverage — {WARN} no gcovr summary at {code(a.json)}"
     base = read_json(a.baseline) if a.baseline else None
     kinds = [("line", "Lines"), ("branch", "Branches"), ("function", "Functions")]
-    tiles, heads = [], []
+    facts = []
     for key, label in kinds:
         pct = cov.get(f"{key}_percent")
         if pct is None:
             continue
-        covered, total = cov.get(f"{key}_covered", 0), cov.get(f"{key}_total", 0)
-        text = f"{bar(pct)} **{pct:.1f} %** ({covered} / {total})"
+        text = f"{label} {bar(pct)} **{pct:.1f} %** ({cov.get(f'{key}_covered', 0)} / {cov.get(f'{key}_total', 0)})"
         if base and base.get(f"{key}_percent") is not None:
-            text += f"<br>{fmt_delta_points(pct - base[f'{key}_percent'])} vs main {code(base.get('sha', '')[:7])}"
-        tiles.append(text)
-        heads.append(label)
-    heading = f"## 📊 Coverage — " + " · ".join(f"{label.lower()} {cov[f'{k}_percent']:.1f} %" for k, label in kinds
-                                                  if cov.get(f"{k}_percent") is not None)
-    if a.scope:
-        heading += f" · {a.scope}"
-    out = [heading, "", table(heads, [tiles], "c" * len(heads)), ""]
-    if base and base.get("line_percent") is not None:
-        drop = base["line_percent"] - cov["line_percent"]
+            text += f" · {fmt_delta_points(pct - base[f'{key}_percent'])}"
+        facts.append(text)
+    line = cov.get("line_percent")
+    heading = f"## 📊 Coverage: {line:.1f} % of lines" if line is not None else "## 📊 Coverage"
+    out = [heading, ""]
+    if base and base.get("line_percent") is not None and line is not None:
+        drop = base["line_percent"] - line
         if drop > a.max_drop:
-            warn("Coverage", f"line coverage fell {drop:.1f} pt vs main ({base.get('sha', '')[:7]}): "
-                             f"{cov['line_percent']:.1f} % now, {base['line_percent']:.1f} % before")
+            message = (f"line coverage fell {drop:.1f} pt vs main ({base.get('sha', '')[:7]}): "
+                       f"{line:.1f} % now, {base['line_percent']:.1f} % before")
+            warn("Coverage", message)
+            out += [f"{WARN} {message[0].upper()}{message[1:]}", ""]
     elif a.baseline:
-        out.append(f"_No baseline from main yet: the next push to main writes one._\n")
+        out += ["_No baseline from main yet: main's next complete run writes one._", ""]
+    out += [bullets(facts), ""]
     files = sorted(cov.get("files", []), key=lambda f: (f.get("line_percent", 0), f.get("filename", "")))
     rows = []
     for f in files:
-        rows.append([code(f.get("filename", "")), bar(f.get("line_percent", 0), 10), f"{f.get('line_percent', 0):.1f} %",
-                     f"{f.get('line_covered', 0)} / {f.get('line_total', 0)}",
+        rows.append([code(f.get("filename", "")),
+                     f"{f.get('line_percent', 0):.1f} % ({f.get('line_covered', 0)} / {f.get('line_total', 0)})",
                      f"{f.get('branch_percent', 0):.1f} %" if f.get("branch_total") else "—"])
     if rows:
         out.append(details(f"Per file, least covered first ({len(rows)} files)",
-                           table(["File", "", "Lines", "Covered", "Branches"], rows, "llrrr")))
+                           table(["File", "Lines", "Branches"], rows, "lrr")))
+        out.append("")
+    where = f"vs main {code(base.get('sha', '')[:7])}" if base and base.get("sha") else ""
+    out.append(figures(a.scope, where))
     if a.write_baseline:
         write_json(a.write_baseline, {"sha": a.sha, **{k: cov.get(k) for k in cov if k.endswith("_percent")}})
     return "\n".join(out)
@@ -324,68 +327,62 @@ def cmd_smoke(a):
     smoke = {r[0]: r for r in read_tsv(a.results)}
     visual_ran = bool(a.visual) and os.path.exists(a.visual)
     visual = {r[0]: r for r in read_tsv(a.visual)} if visual_ran else {}
-    rows, failing, screens, compared, changed_all, seconds = [], [], 0, 0, [], 0.0
-    changed_logs = []
+    rows, failures, announced, failing, changed_logs = [], [], [], set(), []
+    screens, compared, seconds, changed = 0, 0, 0.0, 0
     for sc in a.scenarios:
         s = smoke.get(sc)
         v = visual.get(sc)
-        folder = "smoke" if sc == "smoke" else f"smoke-{sc}"
+        names = [x for x in (v[3] if v and len(v) > 3 else "").split(",") if x]
+        named = ", ".join(code(x) for x in names)
         if s is None:
-            smoke_cell, time_cell, n = f"{SKIP} not run", "—", 0
+            result, time_cell = f"{SKIP} not run", "—"
         else:
-            ok = s[1] == "ok"
-            n = int(s[3]) if len(s) > 3 and s[3].isdigit() else 0
-            smoke_cell = f"{OK} passed" if ok else f"{FAIL} failed"
-            time_cell = fmt_seconds(float(s[2])) if len(s) > 2 else "—"
-            seconds += float(s[2]) if len(s) > 2 else 0
-            screens += n
-            if not ok:
-                failing.append(sc)
+            spent = float(s[2]) if len(s) > 2 else 0
+            result, time_cell = (OK if s[1] == "ok" else FAIL), fmt_seconds(spent)
+            seconds += spent
+            screens += int(s[3]) if len(s) > 3 and s[3].isdigit() else 0
+            if s[1] != "ok":
+                failing.add(sc)
+                failures.append(f"**{code(sc)}**: the smoke test failed")
+        if v and v[1] != "none":
+            compared += int(v[2]) if v[2].isdigit() else 0
         if v is None:
-            visual_cell = "—" if s is None or s[1] != "ok" or not visual_ran else f"{SKIP} not run"
+            if visual_ran and s and s[1] == "ok":
+                result += " · screens not compared"
         elif v[1] == "none":
-            visual_cell = f"{SKIP} no references"
-        elif v[1] == "ok":
-            compared += int(v[2]) if v[2].isdigit() else 0
-            visual_cell = f"{OK} {v[2]} unchanged"
-        elif v[1] == "announced":
-            names = [x for x in (v[3] if len(v) > 3 else "").split(",") if x]
-            compared += int(v[2]) if v[2].isdigit() else 0
-            visual_cell = f"{OK} {v[2]} compared, {len(names)} announced or new: " + ", ".join(code(x) for x in names)
-        elif v[1] == "kept":
-            names = [x for x in (v[3] if len(v) > 3 else "").split(",") if x]
-            compared += int(v[2]) if v[2].isdigit() else 0
-            visual_cell = (f"{OK} {v[2]} kept as the references" +
-                           (f", {len(names)} changed: " + ", ".join(code(x) for x in names) if names else ", none changed"))
-        else:
-            names = [x for x in (v[3] if len(v) > 3 else "").split(",") if x]
-            compared += int(v[2]) if v[2].isdigit() else 0
-            changed_all += names
-            failing.append(sc)
-            visual_cell = f"{FAIL} {len(names)} changed: " + ", ".join(code(x) for x in names)
+            result += " · no references"
+        elif v[1] in ("announced", "kept"):
+            if names:
+                what = "announced or new" if v[1] == "announced" else "changed, kept as the references"
+                announced.append(f"{code(sc)}, {what}: {named}")
+        elif v[1] != "ok":
+            failing.add(sc)
+            changed += len(names)
+            result = FAIL
+            failures.append(f"**{code(sc)}**: {len(names)} screen(s) changed: {named}")
             if len(v) > 4 and read_text(v[4]):
                 changed_logs.append((sc, read_text(v[4])))
-        rows.append([code(sc), smoke_cell, n or "—", visual_cell, time_cell])
+        rows.append([code(sc), result, time_cell])
     n_sc = len(a.scenarios)
-    if failing:
-        verdict = f"{FAIL} {len(set(failing))} of {n_sc} scenario{'s' if n_sc > 1 else ''} failed"
-    else:
-        verdict = f"{OK} {n_sc} scenario{'s' if n_sc > 1 else ''} passed"
-    heading = (f"## 📸 desktop-smoke ({a.shard}) — {verdict} · {screens} screens · "
-               f"{compared} compared" + (f", {len(changed_all)} changed" if changed_all else ", unchanged") +
-               f" · {fmt_seconds(seconds)}")
-    out = [heading, "", table(["Scenario", "Smoke test", "Screens", "Visual check", "Time"], rows, "llrll"), ""]
-    where = link(code(a.artifact), a.artifact_url) if a.artifact else "the screenshots artifact"
-    out.append(f"📦 Screenshots: {where} · one `contact-sheet.png` per scenario · "
-               "the smoke test's `app.log` next to them")
-    if changed_all:
-        out.append("")
-        out.append(f"{WARN} A screen changed against main's fails the job. Its side-by-side image (main | now | changes "
-                   "in red) is in `<scenario>/visual_diff/` of the artifact. If the change is meant, announce it on the "
-                   "pull request's `Screens:` line (`tests/visual/README.md`): `Screens: smoke/01_dashboard, cadran/*`, or `any`.")
+    plural = "s" if n_sc > 1 else ""
+    verdict = (f"{FAIL} {len(failing)} of {n_sc} scenario{plural} failed" if failing
+               else f"{OK} {n_sc} scenario{plural} passed")
+    out = [f"## 📸 desktop-smoke ({a.shard}): {verdict}", ""]
+    if failures:
+        out += [bullets(failures), ""]
+    if changed:
+        out += [f"{WARN} A screen changed against main's fails the job. Its side-by-side image (main | now | changes "
+                "in red) is in `<scenario>/visual_diff/` of the artifact. If the change is meant, announce it on the "
+                "pull request's `Screens:` line (`tests/visual/README.md`): `Screens: smoke/01_dashboard, cadran/*`, or `any`.",
+                ""]
         for sc, text in changed_logs:
-            out.append("")
-            out.append(details(f"Visual check ({sc})", "```\n" + text.strip() + "\n```", open_=True))
+            out += [details(f"Visual check ({sc})", "```\n" + text.strip() + "\n```", open_=True), ""]
+    if announced:
+        out += [bullets(announced), ""]
+    out += [details("Each scenario", table(["Scenario", "Result", "Time"], rows, "llr")), ""]
+    where = f"screenshots: {link(code(a.artifact), a.artifact_url)}" if a.artifact and a.artifact_url else ""
+    out.append(figures(f"{screens} screens", f"{compared} compared" + (f", {changed} changed" if changed else ""),
+                       fmt_seconds(seconds), where))
     return "\n".join(out)
 
 
@@ -446,29 +443,24 @@ def map_table(path, nro=None, top=12):
     flash = {o: sum(c[s] for s in MAP_FLASH) for o, c in sizes.items()}
     order = sorted(sizes, key=lambda o: -flash[o])
     total = sum(flash.values())
-    biggest = max(flash.values()) if flash else 1
     rows = []
     others = collections.Counter()
     for i, o in enumerate(order):
         c = sizes[o]
         if i < top and flash[o] > 0:
-            rows.append([o, fmt_size(flash[o]), fmt_size(c[".text"]), fmt_size(c[".rodata"]),
-                         fmt_size(c[".data"] + c[".data.rel.ro"]), fmt_size(c[".bss"] + c[".tbss"]),
-                         bar(100.0 * flash[o] / biggest, 14)])
+            rows.append([o, fmt_size(flash[o]), fmt_size(c[".bss"] + c[".tbss"])])
         else:
             others.update(c)
     if others:
-        o_flash = sum(others[s] for s in MAP_FLASH)
-        rows.append([f"{len(order) - min(top, len(order))} others", fmt_size(o_flash), fmt_size(others[".text"]),
-                     fmt_size(others[".rodata"]), fmt_size(others[".data"] + others[".data.rel.ro"]),
-                     fmt_size(others[".bss"] + others[".tbss"]), bar(100.0 * o_flash / biggest, 14)])
-    out = [table(["Library", "Size", "text", "rodata", "data", "bss (RAM)", ""], rows, "lrrrrrl")]
+        rows.append([f"{len(order) - min(top, len(order))} others", fmt_size(sum(others[s] for s in MAP_FLASH)),
+                     fmt_size(others[".bss"] + others[".tbss"])])
+    out = [table(["Library", "In the .nro", "In RAM (bss)"], rows, "lrr")]
     note = f"Code and data {fmt_size(total)}"
     if nro and file_size(nro):
         note += f" · assets (icon, NACP, RomFS: layouts, strings, images) ≈ {fmt_size(file_size(nro) - total)}"
     note += f" · {len(order)} libraries in `{os.path.basename(path)}`"
     out.append("")
-    out.append(note)
+    out.append(figures(note))
     return "\n".join(out)
 
 
@@ -519,41 +511,31 @@ def cmd_build(a):
     libnx = toolchain.get("libnx", "?")
     rate = ccache_rate(a.ccache) if a.ccache else None
 
-    out = [f"## 🎮 Switch build — PlayGuard {a.version} · {a.ref} · {code(a.sha[:7])}", ""]
-    strip = [f"{OK} `-Werror` clean", f"{OK} reproducible zips (two builds, same bytes)",
-             f"{OK} libnx {libnx} ≥ {a.libnx_min}", f"{OK} LNY2 marker (hbmenu)"]
-    if rate is not None:
-        strip.append(f"⚡ ccache {rate:.0f} % hits")
-    out += [" · ".join(strip), ""]
-
-    # The sizes, the .nro against main's last build.
-    heads = ["playguard.nro", "playguard.zip", "playguard-rescue.zip", "rescue .nsp", "boreale-link.zip", "agent .nsp"]
-    tile = [f"**{fmt_size(sizes['playguard.nro'])}**" if nro else "—"]
-    tile += [fmt_size(sizes[name]) if sizes[name] else "—"
-             for name in ("playguard.zip", "playguard-rescue.zip", "playguard-rescue.nsp", "boreale-link.zip",
-                          "boreale-link.nsp")]
+    delta, beside = None, ""
     if base and base.get("size") and nro:
-        heads.append(f"vs main {code(base.get('sha', '')[:7])}")
         delta = nro - base["size"]
-        tile.append(fmt_delta_bytes(delta))
-        if delta > a.max_growth:
-            warn(".nro size", f"playguard.nro grew by {fmt_size(delta)} vs main ({base.get('sha', '')[:7]}): "
-                              f"{fmt_size(nro)} now, {fmt_size(base['size'])} before")
-    elif a.baseline:
-        heads.append("vs main")
-        tile.append("no baseline yet")
-    out += [table(heads, [tile], "c" * len(heads)), ""]
+        beside = f" ({fmt_delta_bytes(delta)} vs main {code(base.get('sha', '')[:7])})"
+    size = f" · {fmt_size(nro)}" if nro else ""
+    out = [f"## 🎮 Switch build: {OK} PlayGuard {a.version}{size}", ""]
+    if delta is not None and delta > a.max_growth:
+        message = (f"playguard.nro grew by {fmt_size(delta)} vs main ({base.get('sha', '')[:7]}): "
+                   f"{fmt_size(nro)} now, {fmt_size(base['size'])} before")
+        warn(".nro size", message)
+        out += [f"{WARN} {message}", ""]
 
     # Downloads: --artifact name|url|contents, one per artifact uploaded.
     if a.artifact:
-        rows = []
+        items = []
         for spec in a.artifact:
             name, url, contents = (spec.split("|", 2) + ["", ""])[:3]
-            rows.append([link(code(name), url), contents])
-        out += ["### 📦 Downloads", "", table(["Artifact", "Contents"], rows), ""]
+            items.append(f"{link(code(name), url)}: {contents}")
+        out += ["### 📦 Downloads", "", bullets(items), ""]
 
+    built = [f"{code('playguard.nro')} {fmt_size(nro) + beside if nro else '—'}"]
+    built += [f"{code(name)} {fmt_size(n)}" for name, n in sizes.items() if name != "playguard.nro" and n]
+    out += [details("📏 Sizes", bullets(built)), ""]
     if a.map and os.path.exists(a.map):
-        out += ["### 📏 What makes the .nro big", "", map_table(a.map, a.nro, a.top), ""]
+        out += [details("📏 What makes the .nro big", map_table(a.map, a.nro, a.top)), ""]
 
     # Toolchain: dkp-pacman's packages, the compiler, the image, the submodules.
     rows = [[code(k), code(v)] for k, v in toolchain.items()]
@@ -586,6 +568,9 @@ def cmd_build(a):
     if listing:
         out.append(details("Zip contents (SD-card layout)", table(["Zip", "Entry", "Size"], listing, "llr")))
         out.append("")
+    out.append(figures(f"{code(a.ref)} {code(a.sha[:7])}", "`-Werror` clean", "two builds, same bytes",
+                       f"libnx {libnx} ≥ {a.libnx_min}", "LNY2 marker (hbmenu)",
+                       f"ccache {rate:.0f} % hits" if rate is not None else ""))
     if a.write_baseline and nro:
         write_json(a.write_baseline, {"sha": a.sha, "size": nro})
     return "\n".join(out)
@@ -594,19 +579,22 @@ def cmd_build(a):
 # ------------------------------------------------------------------- release
 
 def cmd_release(a):
-    rows = []
+    rows, missing = [], []
     for name in a.files:
         path = os.path.join(a.dir, name)
         size = file_size(path)
         if size is None:
-            rows.append([code(name), f"{FAIL} missing", ""])
+            missing.append(code(name))
             continue
         rows.append([link(code(name), f"{a.repo_url}/releases/download/{a.tag}/{name}"), fmt_size(size),
                      code(sha256_of(path))])
-    out = [f"## 🚀 Release {a.tag} — assets attached to {link(a.tag, f'{a.repo_url}/releases/tag/{a.tag}')}", "",
-           table(["Asset", "Size", "SHA-256"], rows, "lrl"), "",
-           "Each asset carries a build provenance attestation. To check a download came from this repository's CI, unchanged:",
-           "", "```", f"gh attestation verify playguard.nro -R {a.repo_url.split('github.com/')[-1]}", "```", ""]
+    verdict = f"{FAIL} {len(missing)} asset(s) missing" if missing else f"{OK} {len(rows)} assets attached"
+    out = [f"## 🚀 Release {link(a.tag, f'{a.repo_url}/releases/tag/{a.tag}')}: {verdict}", ""]
+    if missing:
+        out += [bullets(missing), ""]
+    out += [details("Assets and their SHA-256", table(["Asset", "Size", "SHA-256"], rows, "lrl")), "",
+            "Each asset carries a build provenance attestation. To check a download came from this repository's CI, unchanged:",
+            "", "```", f"gh attestation verify playguard.nro -R {a.repo_url.split('github.com/')[-1]}", "```", ""]
     info = read_text(os.path.join(a.dir, "build-info.txt"))
     if info:
         out.append(details("build-info.txt", "```\n" + info.strip() + "\n```"))

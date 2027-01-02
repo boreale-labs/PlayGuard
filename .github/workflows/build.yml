@@ -80,7 +80,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      pull-requests: read   # tools/next_version.py reads the open release pull request
+      pull-requests: read   # the kit's next_version.py reads the open release pull request
     outputs:
       next_version: ${{ steps.next.outputs.next_version }}
       label: ${{ steps.label.outputs.label }}
@@ -95,9 +95,11 @@ jobs:
           sparse-checkout: |
             CMakeLists.txt
             tools/ci_summary.py
-            tools/next_version.py
+            .gitmodules
             .github/workflows/build.yml
           sparse-checkout-cone-mode: false
+      - name: The kit (its next_version.py)
+        run: git submodule update --init --depth 1 library/boreale-kit
       - name: Build label
         id: label
         env:
@@ -123,7 +125,7 @@ jobs:
         if: ${{ !inputs.tag }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: echo "next_version=$(python3 tools/next_version.py)" | tee -a "$GITHUB_OUTPUT"
+        run: echo "next_version=$(python3 library/boreale-kit/tools/next_version.py)" | tee -a "$GITHUB_OUTPUT"
       - name: Run summary
         env:
           TITLE: ${{ github.event.pull_request.title || github.event.head_commit.message || inputs.tag }}
@@ -137,7 +139,7 @@ jobs:
             --version "${{ steps.label.outputs.version }}" --sha "${{ steps.label.outputs.sha }}" \
             --branch "$BRANCH" --base "$BASE" --pr "$PR" --tag "$TAG" --title "${TITLE%%$'\n'*}" \
             --event "${{ github.event_name }}" --repo-url "$REPO_URL" --runner ubuntu-26.04 \
-            --image "$(sed -n 's/^ *image: \(devkitpro\/devkita64@sha256:[0-9a-f]*\)$/\1/p' .github/workflows/build.yml)" \
+            --image "$(sed -n 's/^ *image: \(ghcr\.io\/boreale-labs\/aurore-devkita64-r30@sha256:[0-9a-f]*\)$/\1/p' .github/workflows/build.yml)" \
             >> "$GITHUB_STEP_SUMMARY"
 
   # What a pull request changes, for the jobs it needs. Each output is true
@@ -191,9 +193,9 @@ jobs:
         states: gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept
         hbmenu: hbmenu outside moved full_backup
         homebrew: homebrew library rescue cadranunlocked horizonunlocked game_covers
-        developer: devbuild forwarders game_names atlas_covers server_backup
-        system: switch2 switch2hen switch2agent update errors sysnotes rollback activity_import week_budget packkeep server_messages
-        link: sync sync-311 agent agent-update agent-rollback modules linked linked_apps cleartext +mosquitto +mosquitto-clients
+        developer: devbuild forwarders game_names atlas_covers server_backup server_services
+        system: switch2 switch2hen switch2agent switch2probe update errors sysnotes rollback activity_import week_budget packkeep server_messages
+        link: sync sync-311 agent timerequest timerequest-link agent-update agent-rollback modules linked linked_apps cleartext +mosquitto +mosquitto-clients
       # Every Cadran tab, a few common dialogs and the child screen in the 15
       # languages, normal and larger text: no text cut short
       # (tools/cut_text_check.py, tests/cut_text/). A language takes about
@@ -355,29 +357,35 @@ jobs:
         run: python3 tools/ci_summary.py host-tests build/host-tests --compiler "gcc $(gcc -dumpfullversion)" --flags "ASan + UBSan + _GLIBCXX_ASSERTIONS" >> "$GITHUB_STEP_SUMMARY"
       - name: Resources (i18n keys, translations, XML layouts), the web simulator's settings and page logic, compat.json generator, Python tools
         run: |
-          status=0
+          status=0 count=0 failed=0
+          passed_md="$RUNNER_TEMP/passed.md" failed_md="$RUNNER_TEMP/failed.md"
+          : > "$passed_md"; : > "$failed_md"
           # check <label> <command...>: runs it; its last line goes to the summary.
           check() {
             label=$1; shift
-            if out=$("$@" 2>&1); then mark=✅; else mark=❌; status=1; fi
+            count=$((count + 1))
+            if out=$("$@" 2>&1); then file=$passed_md; else file=$failed_md; status=1; failed=$((failed + 1)); fi
             printf '%s\n' "$out"
             last=$(printf '%s\n' "$out" | tail -n 1)
-            echo "$mark **$label**${last:+ — $last}" >> "$GITHUB_STEP_SUMMARY"
+            echo "- **$label**${last:+: $last}" >> "$file"
           }
           check "Resources (i18n keys, translations, XML layouts)" python3 tools/check_resources.py .
           check "Remote link documents (Home Assistant discovery, state)" python3 tools/check_sync_json.py build/host-tests/sync
           check "Sources (include layers, the desktop's and the host tests' core files)" python3 tools/check_sources.py --allow-unreleased-pins .
           check "Smoke shards (every scenario in one)" python3 tools/check_smoke_shards.py .
           check "Web simulator's settings (every PLAYGUARD_SIM_* variable)" python3 library/boreale-kit/tools/check_web_params.py .
-          check "Web simulator's page logic (web/sim_logic.js)" node --test tests/web_page/*.test.js
+          check "Web simulator's page logic (web/app.js, the kit's sim_logic.js)" node --test tests/web_page/*.test.js
           check "compat.json generator" python3 tools/gen_compat.py . build/compat.json
-          check "boreale.dev's capture of a release (its pull request)" python3 tools/test_boreale_shot.py
           check "Recovery sysmodule's manifest" python3 tools/test_rescue_manifest.py
           check "Recovery sysmodule's version" python3 tools/test_rescue_version.py
-          check "Agent carried in the .nro" python3 tools/test_carry_agent.py
           check "Website's console reports" python3 tools/test_console_reports.py
           check "Validated firmwares (the file, what is proposed)" python3 tools/test_validated_firmware.py
           check "Python tools compile" python3 -m py_compile tools/*.py
+          {
+            if [ "$status" = 0 ]; then echo "## ✅ Checks: $count passed"
+            else echo "## ❌ Checks: $failed of $count failed"; echo; cat "$failed_md"; fi
+            echo; echo "<details><summary>What passed</summary>"; echo; cat "$passed_md"; echo; echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
           exit $status
       # A translation of the user guide whose English page changed since it
       # was stamped (tools/doc_delta.py) gets a warning on the pull request,
@@ -401,15 +409,23 @@ jobs:
           echo "$mark **Translations of the user guide** — $(grep -E 'translation\(s\) to update' <<< "$out" | tr -d :)" >> "$GITHUB_STEP_SUMMARY"
 
   # The same host tests built by clang (other warnings, other sanitizer
-  # runtime), then once more by gcc with --coverage for a line coverage
-  # summary on the run page, with the last build of main as a baseline (the
-  # coverage is a report, not a gate), then the fuzz targets (clang's
-  # libFuzzer, tests/fuzz/).
+  # runtime) followed by the fuzz targets (clang's libFuzzer, tests/fuzz/),
+  # and, on a second machine beside it, once more by gcc with --coverage for a
+  # line coverage summary on the run page, with the last build of main as a
+  # baseline (the coverage is a report, not a gate). One after the other they
+  # were 21 minutes, the last thing a complete run waited for.
+  # Each part's ccache and the baseline are written by main's complete runs
+  # (the nightly one, one by hand): a push to main leaves this job out, so a
+  # save limited to pushes wrote nothing.
   host-tests-clang-coverage:
     needs: [ changes ]
     if: needs.changes.outputs.host == 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-26.04
-    timeout-minutes: 30   # a changed header misses main's ccache: two cold builds and the fuzzers passed 20
+    timeout-minutes: 30   # a changed header misses main's ccache: a cold build and the fuzzers pass 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [ clang, coverage ]
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_BASEDIR: ${{ github.workspace }}
@@ -428,27 +444,30 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang libclang-rt-dev gcovr zlib1g-dev ccache
-      # main's objects (clang's and the coverage build's, one cache: ccache
-      # tells the compilers and flags apart), read by every run, written by main's.
+      # main's objects of this part, read by every run, written by main's.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ccache
-          key: ccache-host-clang-${{ github.sha }}
-          restore-keys: ccache-host-clang-
+          key: ccache-host-${{ matrix.part }}-${{ github.sha }}
+          restore-keys: ccache-host-${{ matrix.part }}-
       - name: Unit tests (clang)
+        if: matrix.part == 'clang'
         run: |
-          start=$(date +%s)
+          echo "CCACHE_START=$(date +%s)" >> "$GITHUB_ENV"
           make test CC=clang CXX=clang++ CCACHE=ccache
-          echo "CCACHE_START=$start" >> "$GITHUB_ENV"
       - name: Test summary (clang)
-        if: always()
+        if: always() && matrix.part == 'clang'
         run: python3 tools/ci_summary.py host-tests build/host-tests --compiler "clang $(clang -dumpversion)" --flags "ASan + UBSan + _GLIBCXX_ASSERTIONS" >> "$GITHUB_STEP_SUMMARY"
       - name: Unit tests (gcc, coverage)
+        if: matrix.part == 'coverage'
         # Without the sanitizers: their instrumentation skews the counts.
-        run: make test SAN= COV=--coverage CC=gcc CXX=g++ CCACHE=ccache
+        run: |
+          echo "CCACHE_START=$(date +%s)" >> "$GITHUB_ENV"
+          make test SAN= COV=--coverage CC=gcc CXX=g++ CCACHE=ccache
       # The coverage of main's last build (a small JSON in the Actions cache,
       # written by the pushes to main below) for the "vs main" column.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: matrix.part == 'coverage'
         with:
           path: baseline-coverage
           key: baseline-coverage-main-${{ github.sha }}
@@ -458,11 +477,12 @@ jobs:
           ccache --show-stats
           ccache --evict-older-than "$(( $(date +%s) - CCACHE_START + 60 ))s"
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && inputs.tag == ''
+        if: github.ref == 'refs/heads/main' && inputs.tag == ''
         with:
           path: .ccache
-          key: ccache-host-clang-${{ github.sha }}
+          key: ccache-host-${{ matrix.part }}-${{ github.sha }}
       - name: Coverage summary
+        if: matrix.part == 'coverage'
         env:
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
@@ -472,7 +492,7 @@ jobs:
             --baseline baseline-coverage/coverage.json --write-baseline baseline-coverage/coverage.json --sha "$SHA" \
             >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && inputs.tag == ''
+        if: matrix.part == 'coverage' && github.ref == 'refs/heads/main' && inputs.tag == ''
         with:
           path: baseline-coverage
           key: baseline-coverage-main-${{ github.sha }}
@@ -482,13 +502,13 @@ jobs:
       # the coverage is out. The input it stopped on is in the artifact below
       # (replay: build/fuzz/<target> <file>).
       - name: Fuzzing (libFuzzer, 30 s per target)
-        if: always()
+        if: always() && matrix.part == 'clang'
         run: make fuzz FUZZ_SECONDS=30
       - name: Fuzzing summary
-        if: always()
+        if: always() && matrix.part == 'clang'
         run: python3 tools/ci_summary.py fuzz build/fuzz --seconds 30 >> "$GITHUB_STEP_SUMMARY"
       - name: Inputs the fuzzers stopped on
-        if: failure()
+        if: failure() && matrix.part == 'clang'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fuzz-findings-${{ github.run_id }}
@@ -509,7 +529,9 @@ jobs:
     needs: [ changes ]
     if: needs.changes.outputs.desktop == 'true'
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    # Cold (an Aurore bump or a new toolchain rebuilds everything) it passes 20
+    # minutes, and a build cut short saves no cache for the next one.
+    timeout-minutes: 40
     env:
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
@@ -679,6 +701,13 @@ jobs:
           SCENARIOS: ${{ matrix.scenarios }}
           LANGUAGES: ${{ matrix.languages }}
         run: |
+          # apt installed without waiting for the disk (--force-unsafe-io): what
+          # it left to write would otherwise go out under the first scenarios,
+          # whose own fsync waits for it, and count as a UI freeze.
+          grep -E '^(Dirty|Writeback):' /proc/meminfo
+          before=$(date +%s%3N)
+          sync
+          echo "sync: $(( $(date +%s%3N) - before )) ms"
           failed=""
           for sc in $SCENARIOS; do
             if [ "$sc" = smoke ]; then out=smoke; arg=""; else out="smoke-$sc"; arg="$sc"; fi
@@ -691,7 +720,7 @@ jobs:
             run_sc() { xvfb-run -a -s "-screen 0 1280x720x24" python3 $cmd 2>&1 | tee "$RUNNER_TEMP/smoke-$sc.log"; return "${PIPESTATUS[0]}"; }
             if run_sc; then result=ok
             elif [ "$(grep -c '^SMOKE FAILED:' "$RUNNER_TEMP/smoke-$sc.log")" = 1 ] && grep -q '^SMOKE FAILED: [0-9]* UI freeze' "$RUNNER_TEMP/smoke-$sc.log" \
-              && { echo "::warning title=Smoke retry::$sc failed on UI freezes only: running it once more"; rm -rf "$out"; run_sc; }; then result=ok
+              && { echo "::warning title=Smoke retry::$sc failed on UI freezes only: running it once more"; cat /proc/pressure/io /proc/pressure/cpu; rm -rf "$out"; run_sc; }; then result=ok
             else result=fail; failed="$failed $sc"; fi
             screens=$(ls "$out"/*.png 2>/dev/null | grep -vc contact-sheet || true)
             printf '%s\t%s\t%s\t%s\n' "$sc" "$result" "$((SECONDS - start))" "$screens" >> smoke-results.tsv
@@ -801,6 +830,8 @@ jobs:
             smoke*/*.txt
             smoke*/mosquitto.log
             smoke*/visual_diff/*.png
+            smoke*/*/app.log
+            smoke*/*/run/cut_text.txt
           retention-days: 14
       - name: Shard summary
         if: always()
@@ -920,29 +951,27 @@ jobs:
     steps:
       - name: Every job passed or was skipped
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "$RESULTS"
-          for r in $RESULTS; do
-            case "$r" in success|skipped) ;; *) echo "::error::a job ended $r"; exit 1 ;; esac
-          done
+          jq -r 'to_entries[] | "\(.key) \(.value.result)"' <<< "$NEEDS" | tee results.txt
+          bad=$(awk '$2 != "success" && $2 != "skipped" { print "- `" $1 "`: " $2 }' results.txt)
+          skipped=$(awk '$2 == "skipped" { printf "%s`%s`", sep, $1; sep = ", " }' results.txt)
+          {
+            if [ -z "$bad" ]; then echo "## ✅ CI: every job passed"; else echo "## ❌ CI: not mergeable"; echo; echo "$bad"; fi
+            [ -z "$skipped" ] || { echo; echo "<sub>Left out, not needed here: $skipped</sub>"; }
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$bad" ]; then echo "::error::a job did not pass"; exit 1; fi
 
-  # The real .nro, built in the official devkitPro image, and compat.json
+  # The real .nro, built in Aurore's GCC 16 image (devkitPro's devkita64 with
+  # devkitA64 r31 over it, Aurore's platforms/switch/scripts), and compat.json
   # (what the app's update check reads from the latest release).
   # The image is pinned by digest so a release can be rebuilt with the same
   # toolchain. The `image:` line below is the only place the digest is
   # written: "Build identity", ./run.sh and toolchain-watch.yml read it from
-  # this file. To move to a newer devkitPro, replace it (from
-  # `docker buildx imagetools inspect devkitpro/devkita64:latest`; the monthly
-  # toolchain-watch.yml opens an issue when the image moved); the job then
-  # checks that its libnx is still recent enough.
-  # The image is pulled before any step runs, and Docker Hub's anonymous limit
-  # (per runner IP, shared with every other job on it) can refuse it. With the
-  # DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets (a read-only access token)
-  # the pull is made logged in; where secrets are missing (a fork's pull request,
-  # Dependabot) it pulls anonymously as before. The workflow rejects an empty
-  # username or password, so without both secrets credentials is an empty
-  # mapping, and the runner skips the login when it has no username.
+  # this file. To move to a newer devkitPro, move Aurore's recipe first, then
+  # this line (the monthly toolchain-watch.yml opens an issue when devkitPro's
+  # image moved); the job then checks that its libnx is still recent enough.
+  # The image is public on ghcr.io: pulled without logging in.
   # The image has no bash: the steps are POSIX sh.
   switch:
     needs: [ meta, changes ]
@@ -957,8 +986,7 @@ jobs:
     # short a minute before its end.
     timeout-minutes: ${{ inputs.tag && 60 || ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && 45 || 60) }}
     container:
-      image: devkitpro/devkita64@sha256:1fc388c3a0d34bd2045a6dadcb1020e069d5f876a187fd705de14b4440c00282
-      credentials: ${{ (secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '') && fromJSON(format('{{"username":{0},"password":{1}}}', toJSON(secrets.DOCKERHUB_USERNAME), toJSON(secrets.DOCKERHUB_TOKEN))) || fromJSON('{}') }}
+      image: ghcr.io/boreale-labs/aurore-devkita64-r30@sha256:000fb6e7b702d1360c5062b7dc64249aa9582328686b584554bd044445333a23
     env:
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
@@ -1007,7 +1035,7 @@ jobs:
           # A release (a vX.Y.Z tag, from release-please.yml): the header's
           # version badge shows it as stable; every other build as a development one.
           PLAYGUARD_RELEASE: ${{ inputs.tag && '1' || '0' }}
-          # The release it leads to (tools/next_version.py), shown as its version.
+          # The release it leads to (the kit's next_version.py), shown as its version.
           PLAYGUARD_NEXT_VERSION: ${{ needs.meta.outputs.next_version }}
           # The reproducibility check (below) on main, a release, a schedule
           # or a run by hand; not on a pull request nor in the merge queue,
@@ -1098,7 +1126,7 @@ jobs:
           # .nro files after --romfs with their RomFS in their assets (the PIN
           # gate's font, and something after its code for the forwarders' loader).
           # The agent's ELF only when it was compiled here: on a tag of
-          # boreale-link, its release's file is carried (tools/carry_agent.py).
+          # boreale-link, its release's file is carried (library/boreale-kit/tools/carry_agent.py).
           agent_elf=library/boreale-link/agent/out/boreale-link.elf
           [ -f "$agent_elf" ] || agent_elf=
           python3 library/boreale-kit/tools/check_nro.py sysmodule/rescue/out/playguard-rescue.elf $agent_elf --romfs playguard.nro gate/out/gate.nro
@@ -1114,7 +1142,7 @@ jobs:
           git config --global --add safe.directory '*'
           {
             echo "commit: $(git rev-parse HEAD)"
-            echo "image: $(sed -n 's/^ *image: \(devkitpro\/devkita64@sha256:[0-9a-f]*\)$/\1/p' .github/workflows/build.yml)"
+            echo "image: $(sed -n 's/^ *image: \(ghcr\.io\/boreale-labs\/aurore-devkita64-r30@sha256:[0-9a-f]*\)$/\1/p' .github/workflows/build.yml)"
             git submodule status
             cat toolchain.txt
           } > build-info.txt
@@ -1235,16 +1263,17 @@ jobs:
           path: baseline-nro
           key: baseline-nro-main-${{ github.sha }}
 
-  # The same app for the Switch 2 (ounce-devkit's libounce), to see that it
-  # still compiles: never run on a console, so nothing here is required (not in
-  # ci-ok) and nothing is released. The image is Aurore's switch2/scripts one.
+  # The same app for the Switch 2 (ounce-devkit's libounce): playguard-switch2.nro
+  # and playguard-switch2.zip. Not required to merge (not in ci-ok), but a
+  # release needs it: its files are attached beside the Switch's, or the release
+  # stays a draft. The image is Aurore's switch2/scripts one.
   switch2:
     needs: [ meta, changes ]
     if: needs.changes.outputs.switch == 'true'
-    name: switch 2 (compile only)
+    name: switch 2
     runs-on: ubuntu-26.04
     timeout-minutes: 90
-    continue-on-error: true
+    continue-on-error: ${{ !inputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -1255,31 +1284,89 @@ jobs:
         run: git -C library/aurore submodule update --init --recursive --depth 1 library/lib/extern/nanovg
       - name: Toolchain image
         env:
-          IMAGE: ghcr.io/boreale-labs/ounce-devkit-drako3d@sha256:404169899eca214e8f85c8fabecf7868295ebe81677334760a4e3eb237dae619 # recipe 00b8ef60b3e5
+          IMAGE: ghcr.io/boreale-labs/ounce-devkit-drako3d@sha256:dfd9fdecf72b7464dcf763332ddd9d66a7deddfb0164846ac15fec4b052f6c79 # recipe 7d604b1ad68e (Aurore#396)
         run: |
           docker pull --quiet "$IMAGE"
           docker tag "$IMAGE" playguard-switch2
+      # main's objects, as for the Switch build (a cold one is 25 to 40
+      # minutes). Not for a release. The key names this job, not the image:
+      # ccache tells compilers apart by itself.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.tag }}
+        with:
+          path: .ccache-switch2
+          key: ccache-switch2-${{ github.sha }}
+          restore-keys: ccache-switch2-
       - name: Toolchain versions
         run: docker run --rm playguard-switch2 sh -c 'dkp-pacman -Q libounce ouncevk libkaihen devkitA64; uam2 --version'
       - name: Build playguard-switch2.nro
         env:
           PLAYGUARD_COMMIT: ${{ needs.meta.outputs.sha }}
+          # What the app says of itself, as for the Switch build above.
+          PLAYGUARD_PR: ${{ github.event.pull_request.number }}
+          PLAYGUARD_RELEASE_PR: ${{ startsWith(github.head_ref, 'release-please--') && '1' || '0' }}
+          PLAYGUARD_RELEASE: ${{ inputs.tag && '1' || '0' }}
+          PLAYGUARD_NEXT_VERSION: ${{ needs.meta.outputs.next_version }}
+          CCACHE_DIR: /src/.ccache-switch2
+          CCACHE_BASEDIR: /src
+          CCACHE_COMPRESS: "1"
+          CCACHE_MAXSIZE: 3G   # above one build's objects, as for the Switch build
+          CCACHE_DISABLE: ${{ inputs.tag && '1' || '' }}
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
         run: |
-          docker run --rm -v "$PWD:/src" -w /src -e PLAYGUARD_COMMIT playguard-switch2 sh -c '
+          [ -n "$CCACHE_DISABLE" ] || unset CCACHE_DISABLE
+          docker run --rm -v "$PWD:/src" -w /src -e PLAYGUARD_COMMIT -e PLAYGUARD_PR -e PLAYGUARD_RELEASE_PR \
+            -e PLAYGUARD_RELEASE -e PLAYGUARD_NEXT_VERSION -e CCACHE_DIR -e CCACHE_BASEDIR \
+            -e CCACHE_COMPRESS -e CCACHE_MAXSIZE -e CCACHE_DISABLE \
+            -e CMAKE_C_COMPILER_LAUNCHER -e CMAKE_CXX_COMPILER_LAUNCHER playguard-switch2 sh -ec '
+            command -v ccache > /dev/null || { apt-get update -qq && apt-get install -y -qq --no-install-recommends ccache; }
             git config --global --add safe.directory "*" 2> /dev/null
             # The portlibs of the Switch build that run on libounce unchanged (C library and libnx only)
             for p in switch-curl switch-zlib switch-mbedtls switch-zstd; do
               dkp-pacman -Q "$p" > /dev/null 2>&1 && continue
               for try in 1 2 3; do dkp-pacman -Sy --noconfirm "$p" && break; sleep $((try * 20)); done
             done
-            make switch2 JOBS="$(nproc)" CMAKE_ARGS=-DPLAYGUARD_WERROR=ON'
+            ccache --zero-stats > /dev/null
+            start=$(date +%s)
+            make switch2 JOBS="$(nproc)" CMAKE_ARGS=-DPLAYGUARD_WERROR=ON
+            ccache --show-stats
+            # Only what this build used goes back to the cache.
+            ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"'
           # The container wrote as root
           sudo chown -R "$(id -u):$(id -g)" build-switch2 playguard-switch2.nro
+          [ ! -d .ccache-switch2 ] || sudo chown -R "$(id -u):$(id -g)" .ccache-switch2
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.tag && github.ref == 'refs/heads/main' }}
+        with:
+          path: .ccache-switch2
+          key: ccache-switch2-${{ github.sha }}
       - name: The .nro
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playguard-${{ needs.meta.outputs.label }}-switch2-nro
           path: playguard-switch2.nro
+          if-no-files-found: error
+      - name: playguard-switch2.zip
+        env:
+          IMAGE: playguard-switch2
+        run: |
+          make pack-switch2
+          unzip -l playguard-switch2.zip
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "image: $(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE")"
+            git submodule status
+            docker run --rm "$IMAGE" sh -c 'dkp-pacman -Q libounce ouncevk libkaihen devkitA64'
+          } > build-info-switch2.txt
+          cat build-info-switch2.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.tag != ''
+        with:
+          name: playguard-${{ needs.meta.outputs.label }}-switch2-release
+          path: |
+            playguard-switch2.zip
+            build-info-switch2.txt
           if-no-files-found: error
 
   # Only when called by release-please.yml: check the NACP version matches the
@@ -1292,7 +1379,7 @@ jobs:
     if: inputs.tag
     runs-on: ubuntu-26.04
     timeout-minutes: 10
-    needs: [ meta, host-tests, host-tests-clang-coverage, switch, desktop-smoke ]
+    needs: [ meta, host-tests, host-tests-clang-coverage, switch, switch2, desktop-smoke ]
     permissions:
       contents: write
       # Build provenance (below): a signed statement, kept by GitHub, that these files
@@ -1335,6 +1422,20 @@ jobs:
         with:
           name: playguard-${{ env.LABEL }}-sdcard
           path: dist
+      # The Switch 2's files, beside the Switch's and summed with them.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playguard-${{ env.LABEL }}-switch2-nro
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playguard-${{ env.LABEL }}-switch2-release
+          path: dist
+      - name: Their checksums
+        working-directory: dist
+        run: |
+          sha256sum playguard-switch2.nro playguard-switch2.zip build-info-switch2.txt >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
       # The reference screens of this build (every shard's, library/boreale-kit/tools/visual_refs.py),
       # attached as playguard-screens.zip: what the release page compares
       # with the previous release's, and what a checkout fetches.
@@ -1354,6 +1455,9 @@ jobs:
           subject-path: |
             dist/playguard.nro
             dist/playguard.zip
+            dist/playguard-switch2.nro
+            dist/playguard-switch2.zip
+            dist/build-info-switch2.txt
             dist/playguard-rescue.zip
             dist/playguard-rescue.nsp
             dist/playguard-rescue.json
@@ -1371,6 +1475,7 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           gh release upload "$TAG" --clobber dist/playguard.nro dist/playguard.zip dist/playguard-rescue.zip \
+            dist/playguard-switch2.nro dist/playguard-switch2.zip dist/build-info-switch2.txt \
             dist/playguard-rescue.nsp dist/playguard-rescue.json \
             dist/boreale-link.zip dist/compat.json dist/compat-1.json dist/build-info.txt dist/SHA256SUMS.txt \
             dist/playguard-screens.zip

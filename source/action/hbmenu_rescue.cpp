@@ -156,7 +156,7 @@ void detail::rescue_sheet(bool locked)
         CadranIcon* icon = kit::icon("file", 16, "cadran/text3");
         icon->setMarginRight(10);
         foot->addView(icon);
-        foot->addView(kit::label(aurore::getStr("playguard/hbmenu/rescue_print", "config/playguard/" + std::string(RESCUE_PAGE_NAME)),
+        foot->addView(kit::label(aurore::getStr("playguard/hbmenu/rescue_print", "config/boreale/playguard/" + std::string(RESCUE_PAGE_NAME)),
                                  15, "cadran/text3"));
         body->addView(foot);
     }

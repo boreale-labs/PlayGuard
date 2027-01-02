@@ -1,4 +1,4 @@
-<!-- translated from docs/themes.md, sha256 3026d40980e0 -->
+<!-- translated from docs/themes.md, sha256 04afb31f8219 -->
 # Thèmes et palettes
 
 PlayGuard dessine chaque écran selon deux choix des *Préférences* :
@@ -51,7 +51,7 @@ de veille. Les saisons sont celles de l'hémisphère nord ; le
    Un thème avec des images est plutôt un dossier : son fichier s'appelle
    `theme.theme`, ses images sont à côté ([Images](#images)).
 2. Copiez le fichier, ou le dossier entier, sur la carte SD, dans
-   `config/playguard/themes/` (créez le dossier s'il n'existe pas). Dans le
+   `config/boreale/playguard/themes/` (créez le dossier s'il n'existe pas). Dans le
    simulateur sur ordinateur, le dossier est `playguard_data/themes/`, à côté
    des données que PlayGuard y garde.
 3. *Préférences › Apparence › Palette* l'affiche sous son `name`, après les palettes
@@ -61,7 +61,7 @@ de veille. Les saisons sont celles de l'hémisphère nord ; le
 Un fichier avec une erreur qui empêche de le lire (un fichier inclus ou une
 image manquants, un fichier qui n'est pas un thème) n'apparaît pas dans la liste ;
 une ligne illisible est ignorée, le reste du fichier utilisé. Les deux sont
-notés dans le journal de session (`config/playguard/logs/sessions/`), avec le
+notés dans le journal de session (`config/boreale/playguard/logs/sessions/`), avec le
 fichier et la ligne. Si le fichier choisi disparaît de la carte, les couleurs
 de PlayGuard reviennent.
 
@@ -195,7 +195,7 @@ dans `[light]` ou `[dark]`, pour celui-là seulement. Sans ces clés, rien ne
 change.
 
 ```
-config/playguard/themes/
+config/boreale/playguard/themes/
 ├── mint.theme          # un simple fichier
 └── dusk/               # un dossier de thème
     ├── theme.theme
@@ -273,15 +273,15 @@ derrière le clair, un logo pour chacun, sa propre image de chargement, une
 icône des réglages teintée, des étoiles suspendues en haut de l'écran la nuit,
 des étincelles qui flottent derrière les écrans, et une vignette pour la liste
 des palettes. Pour l'installer, copiez le dossier `dusk` entier dans
-`config/playguard/themes/` (sur ordinateur, `playguard_data/themes/`), de
-sorte que le fichier soit `config/playguard/themes/dusk/theme.theme`, puis
+`config/boreale/playguard/themes/` (sur ordinateur, `playguard_data/themes/`), de
+sorte que le fichier soit `config/boreale/playguard/themes/dusk/theme.theme`, puis
 choisissez *Dusk* dans *Préférences › Apparence › Palette*. Ses images sont dessinées par
 [`tools/make_example_theme.py`](../../tools/make_example_theme.py), et pèsent
 environ 100 Ko en tout.
 
 ```ini
 # A theme folder: this file is theme.theme, its pictures are next to it.
-# Copy the whole dusk/ folder into config/playguard/themes/ (docs/themes.md).
+# Copy the whole dusk/ folder into config/boreale/playguard/themes/ (docs/themes.md).
 # The pictures are drawn by tools/make_example_theme.py.
 name = Dusk
 author = PlayGuard
@@ -339,7 +339,7 @@ decor.top_fit = tile
 ## Ce qui garde ses couleurs
 
 - **La porte du code PIN** d'un forwarder protégé par le code PIN
-  (`config/playguard/gate.nro`) est un petit programme à part, sans la
+  (`config/boreale/playguard/gate.nro`) est un petit programme à part, sans la
   bibliothèque de PlayGuard : elle garde les couleurs de PlayGuard, en thème
   clair ou sombre.
 - **Le logo de PlayGuard** (la marque de l'en-tête, l'icône de l'écran de

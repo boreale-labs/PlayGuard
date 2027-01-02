@@ -1,0 +1,10 @@
+{
+    "name": "PlayGuard",
+    "url": "https://github.com/boreale-labs/PlayGuard",
+    "assets": [
+        {
+            "name": "playguard-switch2.nro",
+            "path": "/switch/boreale/playguard.nro"
+        }
+    ]
+}

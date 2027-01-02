@@ -1,4 +1,4 @@
-// What the web simulator's page (web/simulator.js) calls while PlayGuard
+// What the web simulator's page (the kit's web/simulator.js) calls while PlayGuard
 // runs, on the page's thread, between two frames (web/README.md).
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include <emscripten.h>
@@ -47,7 +47,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE int playguard_web_cjk_font(const char* path)
     return 1;
 }
 
-// The smoke test (tools/web_smoke.py) before a screenshot: 1 while Aurore
+// The smoke test (the kit's web_smoke.py) before a screenshot: 1 while Aurore
 // holds the input, a screen still opening or closing (the footer's hints
 // greyed until it lets go). On a busy runner, SwiftShader's frames can make
 // that last longer than the test's pause.
@@ -57,7 +57,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE int playguard_web_busy()
 }
 
 // What the simulated console does now, for the page's line under the screen
-// (SimLogic.consoleLine, web/sim_logic.js): the game running, the time spent
+// (SimLogic.consoleLine, the kit's web/sim_logic.js): the game running, the time spent
 // today and left (below 0 past the limit, while the console only warns),
 // whether it restricts, whether it lives on (PLAYGUARD_SIM_KEEP), its
 // clock and the one the footer shows (POSIX seconds, for the smoke test).

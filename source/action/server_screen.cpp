@@ -20,9 +20,7 @@
 #include "kit_text.hpp"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
-#include "view/server_card.hpp"
 
-using namespace aurore::literals;
 using lantern_kit::Server;
 using server_list::State;
 using settings_lines::Line;
@@ -111,33 +109,7 @@ Lines offers(const Server& server)
         return now && !now->uid.empty() && maintenance_flow::closed(*now);
     };
 
-    Line messages = settings_lines::opens("pg_messages", "bell", "kit/messages/title"_i18n, message_links::detail, []() {
-        klog::info("server", "Lantern server: messages asked");
-        message_links::open([]() {});
-    });
-    messages.applies = [id]() {
-        if (!usable(id)) return false;
-        message_links::look([]() {});
-        return message_links::shown();
-    };
-    messages.help = "playguard/help/server_messages";
-
-    Line backups = settings_lines::opens("pg_backups", "lock", "playguard/server/backups"_i18n, []() {
-        const int64_t last = server_backup_flow::last();
-        return last > 0 ? server_card::ago(last) : "playguard/backup/tile_none"_i18n;
-    }, []() {
-        klog::info("server", "Lantern server: encrypted backups asked");
-        server_backup_flow::open([]() {});
-    });
-    backups.applies = [id]() {
-        if (!usable(id)) return false;
-        lantern_server_flow::look([]() {});
-        return server_backup_flow::shown();
-    };
-    backups.todo = []() { return notices::count_of({ "server_backup" }) > 0; };
-    backups.help = "playguard/help/server_backups";
-
-    return { again, messages, backups };
+    return { again };
 }
 }   // namespace
 
@@ -145,6 +117,11 @@ void install()
 {
     servers_flow::App app;
     app.offers    = offers;
+    // The backups and the messages are services of each server's page (SPEC.md § 5.12).
+    // PlayGuard reads the messages of the server in use only: that page's line opens
+    // the conversation, another's the settings.
+    app.services.backups  = [](const Server&) { return server_backup_flow::app(); };
+    app.services.messages = true;
     app.note      = [](const Server& server) {
         if (!usable(server.id)) return std::string();
         // Asked from the list already: a page then opens with its lines.

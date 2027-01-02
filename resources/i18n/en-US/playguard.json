@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Your data could not be moved",
+        "stopped_body": "A file PlayGuard needs could not be moved to config/boreale/playguard, so nothing is written. Check the SD card (space, errors), then start PlayGuard again.",
+        "rescue_moved": "Recovery module updated: PlayGuard's folder is now config/boreale/playguard. Print the recovery page again."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Parental controls, right on the console"
@@ -423,6 +428,7 @@
         "last": "Last played",
         "note": "Read from the console's activity log, for every account. Times are approximate if the console clock was changed. PlayGuard opened over a game counts as that game for the account picked at launch: open it with a parent's account.",
         "show_all": "Show every game",
+        "show_all_short": "Show all",
         "section_summary": "Summary",
         "summary": {
             "per_day": "Average per day",
@@ -958,6 +964,7 @@
         "verify_code": "Code from the console: {}",
         "groups": {
             "fix": "Fix here ({})",
+            "fix_switch2": "Cannot be fixed here ({})",
             "verify": "To check ({})",
             "reinstall": "Reinstall ({})",
             "system": "Firmware or SD card ({})"
@@ -1236,6 +1243,7 @@
         "remake": "Make again",
         "remake_confirm": "Make these protected forwarders again? {}: their rules (the hours, the pause) go into the forwarder itself, where the SD card cannot change them, and the gate's file is checked before it starts.",
         "remade_n": "Made again: {}",
+        "making": "Creating the forwarder {}…",
         "batch_title": "Forwarder {} of {}",
         "batch_made": "Made: {}",
         "batch_failed": "Not made: {}",
@@ -1293,7 +1301,7 @@
         "need_menu": "a forwarder of sphaira or hbmenu protected with the PIN (Another homebrew, then Protect with the PIN)",
         "open_doors": "These forwarders would still start homebrew without the PIN: {}. Protect them or delete them.",
         "ulaunch": "uLaunch is installed: it starts homebrew its own way, which this lock does not reach.",
-        "escape": "To undo it from a computer: delete {} on the SD card (PlayGuard keeps the file as it was in config/playguard), then restart the console.",
+        "escape": "To undo it from a computer: delete {} on the SD card (PlayGuard keeps the file as it was in config/boreale/playguard), then restart the console.",
         "lock": "Lock",
         "lock_err": "The homebrew menu could not be locked",
         "unlock_err": "The homebrew menu could not be unlocked",
@@ -1377,7 +1385,7 @@
         "rescue_pc_title": "From a computer",
         "rescue_pc": "Delete {} on the SD card, then restart the console.",
         "rescue_mod_title": "With the recovery sysmodule",
-        "rescue_mod": "Put an empty file named {} in config/playguard on the SD card, then restart.",
+        "rescue_mod": "Put an empty file named {} in config/boreale/playguard on the SD card, then restart.",
         "rescue_mod_none": "Optional: installed, it can also lift the lock at start-up.",
         "rescue_qr": "The help, on a phone",
         "guard_title": "Unlock first",
@@ -1532,6 +1540,8 @@
         "migration_icons_detail": "PlayGuard's own icon folder removed",
         "migration_log_ids": "Identifiers in the logs",
         "migration_log_ids_detail": "Serial number and ids removed from earlier logs",
+        "migration_boreale": "One folder for Boréale apps",
+        "migration_boreale_detail": "config/playguard moved to config/boreale/playguard",
         "migrations_confirm": "Run",
         "migrations_done": "Migrations run again ({} steps). Entries moved: {}. The details are in the session log.",
         "self_test": "Console self-test",
@@ -1843,8 +1853,13 @@
             "waiting_for_confirmation": "waiting for a confirmation",
             "busy": "PlayGuard could not do it now",
             "no_group": "This console is not linked to another",
-            "no_common_limit": "The group shares no time today"
-        }
+            "no_common_limit": "The group shares no time today",
+            "no_request": "no request is waiting with this id",
+            "requests_off": "time requests are off on the console"
+        },
+        "time_requests": "Time requests",
+        "time_requests_body": "Your child can then ask for more time from their screen. Your answer from Home Assistant is applied at once, without a confirmation on the console.\n\nOn a public server without encryption, a confirmation is still asked here.",
+        "time_requests_confirm": "Turn on"
     },
     "modules": {
         "done": {
@@ -1860,7 +1875,7 @@
         },
         "rescue": {
             "title": "Recovery module",
-            "about": "If a 0-minute limit keeps everything from starting and the PIN is forgotten, an empty file named RESCUE in config/playguard on the SD card makes this module unlock the console at the next boot. It does nothing else, and stops at once.",
+            "about": "If a 0-minute limit keeps everything from starting and the PIN is forgotten, an empty file named RESCUE in config/boreale/playguard on the SD card makes this module unlock the console at the next boot. It does nothing else, and stops at once.",
             "remove_body": "Remove the recovery module? Without it, a forgotten PIN with a 0-minute limit needs a computer to fix.",
             "proof": "Recovery proof",
             "proof_format": "Format {}"
@@ -2158,7 +2173,21 @@
             "tomorrow": "See you tomorrow!",
             "bed_now": "Time for bed",
             "good_night": "Good night!",
-            "again": "Games again at {}"
+            "again": "Games again at {}",
+            "ask": "Ask for more time",
+            "asked": "{} asked for: waiting for an answer",
+            "granted": "{} granted: enjoy!",
+            "declined": "Not this time",
+            "expired": "No answer to your request",
+            "ask_off": "A parent has to turn on “Time requests” first: Connections › Home Assistant › Orders received.",
+            "ask_newer": "A newer version of PlayGuard keeps the requests: update PlayGuard.",
+            "ask_offline": "Home Assistant can’t be reached right now.",
+            "ask_refused": "Requests are not possible: orders from Home Assistant are turned off.",
+            "ask_read_only": "PlayGuard is read-only: no request can be made.",
+            "ask_pending": "Your request is already waiting for an answer.",
+            "ask_cooldown": "Wait a few minutes before asking again.",
+            "ask_clock": "The console’s clock is not set.",
+            "ask_update": "The Boréale agent needs an update first (Connections)."
         },
         "dialog": {
             "unlock_short": "Parental controls are unlocked with the stored PIN for the change, then locked again."
@@ -2259,7 +2288,6 @@
         "write_err": "The pauses could not be saved to the SD card."
     },
     "server": {
-        "backups": "Encrypted backups",
         "signed_out": "Sign in again",
         "parts": {
             "activity": "play history",
@@ -2414,12 +2442,6 @@
         "published": {
             "what": "The parental controls are always published. What is turned off is cleared from the broker and removed from Home Assistant."
         },
-        "server_backups": {
-            "what": "Encrypted on this console before it leaves: the server cannot read it. Once you agree, PlayGuard sends one a day at most, when something changed. Never in it: the PIN, your servers and their accesses."
-        },
-        "server_messages": {
-            "what": "The people who run this server can write to you here, and you can answer."
-        },
         "restrictions": {
             "what": "What the child may open and do without the PIN: a ready-made level by age, or Custom, whose settings you choose one by one. The rating organisation and VR mode are there too.",
             "limits": "These are the same settings as System Settings › Parental Controls."
@@ -2479,6 +2501,11 @@
         },
         "linked_people": {
             "what": "PlayGuard proposes the accounts that carry the same name on several consoles, accents and capitals aside. Nothing is matched until you confirm it. The others are matched by hand, one line at a time."
+        },
+        "time_requests": {
+            "what": "Lets your child ask for more time from the child screen, and lets you answer from Home Assistant when you are not by the console.",
+            "practice": "Off by default: turn it on before you need it. Until then the child’s button only explains that it is off.",
+            "limits": "One request at a time. It lapses after 30 minutes or at midnight. On a public server without encryption, your answer is confirmed on the console. Refused while orders are refused."
         }
     },
     "sections": {

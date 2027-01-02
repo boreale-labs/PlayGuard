@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "データを移動できませんでした",
+        "stopped_body": "PlayGuardに必要なファイルをconfig/boreale/playguardに移動できなかったため、何も書き込みません。SDカード（空き容量、エラー）を確認して、PlayGuardをもう一度起動してください。",
+        "rescue_moved": "復旧モジュールを更新しました。PlayGuardのフォルダーはconfig/boreale/playguardになりました。復旧ページをもう一度印刷してください。"
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "本体だけで使える、みまもり設定"
@@ -423,6 +428,7 @@
         "last": "最後に遊んだ日",
         "note": "本体のプレイ記録から、すべてのユーザー分を読み込んでいます。本体の時計を変更した場合、時間はおおよそになります。ゲームの上で開いたPlayGuardは、起動時に選んだユーザーのそのゲームのプレイとして記録されます。保護者のユーザーで開いてください。",
         "show_all": "すべてのゲームを表示",
+        "show_all_short": "すべて表示",
         "section_summary": "概要",
         "summary": {
             "per_day": "1日の平均",
@@ -958,6 +964,7 @@
         "verify_code": "本体のエラーコード：{}",
         "groups": {
             "fix": "ここで修復 ({})",
+            "fix_switch2": "ここでは修復できません（{}）",
             "verify": "要チェック ({})",
             "reinstall": "再インストール ({})",
             "system": "ファームウェア/SDカード ({})"
@@ -1236,6 +1243,7 @@
         "remake": "作り直す",
         "remake_confirm": "保護されたこれらのフォワーダーを作り直しますか？{}：ルール（時間、一時停止）はフォワーダー自体に入り、SDカードからは変更できません。また、起動前にゲートのファイルが確認されます。",
         "remade_n": "作り直しました：{}",
+        "making": "フォワーダー {} を作成中…",
         "batch_title": "フォワーダー {}/{}",
         "batch_made": "作成済み：{}",
         "batch_failed": "作成できず：{}",
@@ -1293,7 +1301,7 @@
         "need_menu": "暗証番号で保護したsphairaまたはhbmenuのフォワーダー（ほかのHomebrew → 暗証番号で保護）",
         "open_doors": "次のフォワーダーは暗証番号なしでHomebrewを起動できてしまいます：{}。保護するか削除してください。",
         "ulaunch": "uLaunchがインストールされています。uLaunchは独自の方法でHomebrewを起動するため、このロックは及びません。",
-        "escape": "パソコンから元に戻すには：SDカードの{}を削除し（元のファイルはPlayGuardがconfig/playguardに保存しています）、本体を再起動してください。",
+        "escape": "パソコンから元に戻すには：SDカードの{}を削除し（元のファイルはPlayGuardがconfig/boreale/playguardに保存しています）、本体を再起動してください。",
         "lock": "ロック",
         "lock_err": "Homebrewメニューをロックできませんでした",
         "unlock_err": "Homebrewメニューのロックを解除できませんでした",
@@ -1377,7 +1385,7 @@
         "rescue_pc_title": "パソコンから",
         "rescue_pc": "SDカードの{}を削除し、本体を再起動します。",
         "rescue_mod_title": "リカバリー sysmodule で",
-        "rescue_mod": "SDカードのconfig/playguardに{}という空のファイルを置き、再起動します。",
+        "rescue_mod": "SDカードのconfig/boreale/playguardに{}という空のファイルを置き、再起動します。",
         "rescue_mod_none": "任意：インストールすると、起動時にロックを解除することもできます。",
         "rescue_qr": "ヘルプ（スマートフォンで）",
         "guard_title": "先にロックを解除",
@@ -1532,6 +1540,8 @@
         "migration_icons_detail": "PlayGuard 独自のアイコンフォルダーを削除",
         "migration_log_ids": "ログ内の識別情報",
         "migration_log_ids_detail": "以前のログからシリアル番号と ID を削除",
+        "migration_boreale": "Boréaleアプリ共通のフォルダー",
+        "migration_boreale_detail": "config/playguardをconfig/boreale/playguardに移動",
         "migrations_confirm": "実行",
         "migrations_done": "移行をもう一度実行しました（{} ステップ）。移動した項目：{}。詳細はセッションログにあります。",
         "self_test": "本体のセルフテスト",
@@ -1843,8 +1853,13 @@
             "waiting_for_confirmation": "確認待ち",
             "busy": "PlayGuard が今は実行できなかった",
             "no_group": "この本体はほかの本体とリンクしていません",
-            "no_common_limit": "今日はグループで共有する時間がありません"
-        }
+            "no_common_limit": "今日はグループで共有する時間がありません",
+            "no_request": "このIDで待っているリクエストはありません",
+            "requests_off": "本体で時間のリクエストがオフになっています"
+        },
+        "time_requests": "時間のリクエスト",
+        "time_requests_body": "お子さまが自分の画面から時間の追加をお願いできるようになります。Home Assistant からの返事は、本体で確認せずにすぐ適用されます。\n\n暗号化のない公開サーバーでは、本体での確認が必要です。",
+        "time_requests_confirm": "オンにする"
     },
     "modules": {
         "done": {
@@ -1860,7 +1875,7 @@
         },
         "rescue": {
             "title": "リカバリーモジュール",
-            "about": "上限 0 分で何も起動できず、暗証番号も忘れた場合、SD カードの config/playguard に RESCUE という名前の空のファイルを置くと、次の起動時にこのモジュールが本体のロックを解除します。それ以外は何もせず、すぐに終了します。",
+            "about": "上限 0 分で何も起動できず、暗証番号も忘れた場合、SD カードの config/boreale/playguard に RESCUE という名前の空のファイルを置くと、次の起動時にこのモジュールが本体のロックを解除します。それ以外は何もせず、すぐに終了します。",
             "remove_body": "リカバリーモジュールを削除しますか？削除すると、上限 0 分で暗証番号を忘れたとき、直すのにパソコンが必要になります。",
             "proof": "復旧の証明",
             "proof_format": "形式 {}"
@@ -2158,7 +2173,21 @@
             "tomorrow": "またあした！",
             "bed_now": "ねる時間だよ",
             "good_night": "おやすみ！",
-            "again": "{}からまた遊べるよ"
+            "again": "{}からまた遊べるよ",
+            "ask": "時間をお願いする",
+            "asked": "{}をお願い中：返事を待っています",
+            "granted": "{}が追加されました。楽しんでね！",
+            "declined": "今回はだめでした",
+            "expired": "お願いに返事がありませんでした",
+            "ask_off": "先に保護者が「時間のリクエスト」をオンにしてください：接続 › Home Assistant › 受け取った指示。",
+            "ask_newer": "新しいバージョンの PlayGuard がリクエストを管理しています。PlayGuard を更新してください。",
+            "ask_offline": "今は Home Assistant に接続できません。",
+            "ask_refused": "お願いできません：Home Assistant からの指示がオフになっています。",
+            "ask_read_only": "PlayGuard は読み取り専用のため、お願いできません。",
+            "ask_pending": "お願いはもう返事を待っています。",
+            "ask_cooldown": "数分待ってからもう一度お願いしてね。",
+            "ask_clock": "本体の時計が設定されていません。",
+            "ask_update": "先に Boréale エージェントの更新が必要です（接続）。"
         },
         "dialog": {
             "unlock_short": "変更のあいだ、保存済みの暗証番号でみまもり設定を一時解除し、すぐに元に戻します。"
@@ -2259,7 +2288,6 @@
         "write_err": "休憩をSDカードに保存できませんでした。"
     },
     "server": {
-        "backups": "暗号化バックアップ",
         "signed_out": "もう一度サインイン",
         "parts": {
             "activity": "プレイ記録",
@@ -2414,12 +2442,6 @@
         "published": {
             "what": "みまもり設定は常に送信されます。オフにした情報はブローカーから消去され、Home Assistant から削除されます。"
         },
-        "server_backups": {
-            "what": "送る前にこの本体で暗号化するので、サーバーは中身を読めません。同意すると、変更があったときに1日1回まで送ります。PINコード、サーバーとそのアクセス権は決して含まれません。"
-        },
-        "server_messages": {
-            "what": "このサーバーを運営している人からのメッセージをここで読み、返信できます。"
-        },
         "restrictions": {
             "what": "お子様が暗証番号なしで開けるもの、できることを決めます。年齢別の用意されたレベルか、設定を一つずつ選ぶ「カスタム」です。レーティング機関とVRモードもここにあります。",
             "limits": "「設定 › みまもり設定」と同じ設定です。"
@@ -2479,6 +2501,11 @@
         },
         "linked_people": {
             "what": "PlayGuard は、複数の本体で同じ名前のユーザーを提案します（大文字・小文字やアクセント記号は区別しません）。確認するまで何も対応づけません。そのほかは1行ずつ手動で対応づけます。"
+        },
+        "time_requests": {
+            "what": "お子さまは子ども画面から時間の追加をお願いでき、本体のそばにいないときは Home Assistant から返事ができます。",
+            "practice": "初期状態はオフです。必要になる前にオンにしてください。それまでは、子どもがボタンを押してもオフであることが表示されるだけです。",
+            "limits": "リクエストは一度に1件です。30分後または日付が変わると無効になります。暗号化のない公開サーバーでは、返事は本体で確認されます。指示を拒否する設定では使えません。"
         }
     },
     "sections": {

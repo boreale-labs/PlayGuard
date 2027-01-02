@@ -44,6 +44,7 @@ UPWARD = re.compile(r'^\s*#\s*include\s+"((?:activity|tab)/[^"]+)"', re.M)
 # in); nothing else of source/action includes a screen.
 ACTION_SCREENS = {
     "source/action/clock_check.cpp": {"tab/clock_tab.hpp"},                     # opens the network clock's screen
+    "source/action/folders_flow.cpp": {"activity/init_error_activity.hpp"},     # the screen of a move that stopped
     "source/action/fw_gate.cpp": {"activity/firmware_gate_activity.hpp"},       # the firmware screen
     "source/action/game_cover.cpp": {"activity/icon_sheet.hpp"},                # the sheet of pictures
     "source/action/game_notice.cpp": {"activity/game_check_activity.hpp"},      # the installed games check
@@ -86,6 +87,7 @@ for rel, allowed in sorted(ACTION_SCREENS.items()):
 # The console's own that are PlayGuard's, here or in its module (the kit's are checked by its own CI): the simulator stands in for them on the desktop
 # (source/sim/), or the desktop has no use for them.
 CONSOLE_ONLY = {
+    "play_totals.c": "the play times kept between the console's reads (playstats.c); tested in boreale-link",
     "album.c": "sim_album.cpp",
     "console_author.c": "sim_author.c",
     "console_info.c": "sim_console.c",

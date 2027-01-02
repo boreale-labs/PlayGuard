@@ -1,4 +1,9 @@
 {
+    "folders": {
+        "stopped_title": "Je gegevens konden niet worden verplaatst",
+        "stopped_body": "Een bestand dat PlayGuard nodig heeft, kon niet naar config/boreale/playguard worden verplaatst, dus er wordt niets weggeschreven. Controleer de SD-kaart (ruimte, fouten) en start PlayGuard opnieuw.",
+        "rescue_moved": "Herstelmodule bijgewerkt: de map van PlayGuard is nu config/boreale/playguard. Druk de herstelpagina opnieuw af."
+    },
     "title": "PlayGuard",
     "loading": {
         "tagline": "Ouderlijk toezicht, rechtstreeks op de console"
@@ -423,6 +428,7 @@
         "last": "Laatst gespeeld",
         "note": "Gelezen uit het activiteitenlogboek van de console, voor alle gebruikers. De tijden zijn bij benadering als de klok van de console is gewijzigd. PlayGuard geopend over een spel telt als dat spel voor de gebruiker die bij het starten is gekozen: open het met de gebruiker van een ouder.",
         "show_all": "Alle games tonen",
+        "show_all_short": "Toon alles",
         "section_summary": "Samenvatting",
         "summary": {
             "per_day": "Gemiddeld per dag",
@@ -958,6 +964,7 @@
         "verify_code": "Code van de console: {}",
         "groups": {
             "fix": "Hier te repareren ({})",
+            "fix_switch2": "Hier niet te herstellen ({})",
             "verify": "Te controleren ({})",
             "reinstall": "Opnieuw installeren ({})",
             "system": "Firmware of SD-kaart ({})"
@@ -1236,6 +1243,7 @@
         "remake": "Opnieuw maken",
         "remake_confirm": "Deze beveiligde forwarders opnieuw maken? {}: hun regels (de uren, de pauze) gaan in de forwarder zelf, waar de SD-kaart ze niet kan wijzigen, en het bestand van de poort wordt vóór de start gecontroleerd.",
         "remade_n": "Opnieuw gemaakt: {}",
+        "making": "Forwarder {} wordt gemaakt…",
         "batch_title": "Forwarder {} van {}",
         "batch_made": "Gemaakt: {}",
         "batch_failed": "Niet gemaakt: {}",
@@ -1293,7 +1301,7 @@
         "need_menu": "een forwarder van sphaira of hbmenu beveiligd met de pincode (Andere homebrew, dan Beveiligen met de pincode)",
         "open_doors": "Deze forwarders zouden homebrew nog steeds zonder pincode starten: {}. Beveilig of verwijder ze.",
         "ulaunch": "uLaunch is geïnstalleerd: het start homebrew op zijn eigen manier, waar deze vergrendeling niet bij komt.",
-        "escape": "Ongedaan maken vanaf een computer: verwijder {} op de SD-kaart (PlayGuard bewaart het oorspronkelijke bestand in config/playguard) en start de console opnieuw op.",
+        "escape": "Ongedaan maken vanaf een computer: verwijder {} op de SD-kaart (PlayGuard bewaart het oorspronkelijke bestand in config/boreale/playguard) en start de console opnieuw op.",
         "lock": "Vergrendelen",
         "lock_err": "Het homebrewmenu kon niet worden vergrendeld",
         "unlock_err": "Het homebrewmenu kon niet worden ontgrendeld",
@@ -1377,7 +1385,7 @@
         "rescue_pc_title": "Vanaf een computer",
         "rescue_pc": "Verwijder {} op de SD-kaart en start de console opnieuw op.",
         "rescue_mod_title": "Met de herstel-sysmodule",
-        "rescue_mod": "Zet een leeg bestand met de naam {} in config/playguard op de SD-kaart en start opnieuw op.",
+        "rescue_mod": "Zet een leeg bestand met de naam {} in config/boreale/playguard op de SD-kaart en start opnieuw op.",
         "rescue_mod_none": "Optioneel: geïnstalleerd kan het de vergrendeling ook bij het opstarten opheffen.",
         "rescue_qr": "De hulp, op een telefoon",
         "guard_title": "Eerst ontgrendelen",
@@ -1532,6 +1540,8 @@
         "migration_icons_detail": "Eigen pictogrammenmap van PlayGuard verwijderd",
         "migration_log_ids": "Kenmerken in de logboeken",
         "migration_log_ids_detail": "Serienummer en kenmerken uit eerdere logboeken verwijderd",
+        "migration_boreale": "Eén map voor de Boréale-apps",
+        "migration_boreale_detail": "config/playguard verplaatst naar config/boreale/playguard",
         "migrations_confirm": "Uitvoeren",
         "migrations_done": "Migraties opnieuw uitgevoerd ({} stappen). Verplaatste items: {}. De details staan in het sessielog.",
         "self_test": "Zelftest van de console",
@@ -1843,8 +1853,13 @@
             "waiting_for_confirmation": "wacht op een bevestiging",
             "busy": "PlayGuard kon het nu niet doen",
             "no_group": "Deze console is niet aan een andere gekoppeld",
-            "no_common_limit": "De groep deelt vandaag geen tijd"
-        }
+            "no_common_limit": "De groep deelt vandaag geen tijd",
+            "no_request": "er wacht geen verzoek met deze id",
+            "requests_off": "tijdverzoeken staan uit op de console"
+        },
+        "time_requests": "Tijdverzoeken",
+        "time_requests_body": "Je kind kan dan vanaf het eigen scherm om meer tijd vragen. Jouw antwoord vanuit Home Assistant wordt meteen toegepast, zonder bevestiging op de console.\n\nBij een openbare server zonder versleuteling wordt hier toch om bevestiging gevraagd.",
+        "time_requests_confirm": "Inschakelen"
     },
     "modules": {
         "done": {
@@ -1860,7 +1875,7 @@
         },
         "rescue": {
             "title": "Herstelmodule",
-            "about": "Als een limiet van 0 minuten alles tegenhoudt en de pincode vergeten is, laat een leeg bestand met de naam RESCUE in config/playguard op de SD-kaart deze module de console ontgrendelen bij de volgende keer opstarten. Verder doet hij niets, en hij stopt meteen.",
+            "about": "Als een limiet van 0 minuten alles tegenhoudt en de pincode vergeten is, laat een leeg bestand met de naam RESCUE in config/boreale/playguard op de SD-kaart deze module de console ontgrendelen bij de volgende keer opstarten. Verder doet hij niets, en hij stopt meteen.",
             "remove_body": "De herstelmodule verwijderen? Zonder deze module is bij een vergeten pincode met een limiet van 0 minuten een computer nodig.",
             "proof": "Herstelbewijs",
             "proof_format": "Formaat {}"
@@ -2158,7 +2173,21 @@
             "tomorrow": "Tot morgen!",
             "bed_now": "Bedtijd",
             "good_night": "Welterusten!",
-            "again": "Weer spelen om {}"
+            "again": "Weer spelen om {}",
+            "ask": "Om meer tijd vragen",
+            "asked": "{} gevraagd: wachten op antwoord",
+            "granted": "{} toegekend: veel plezier!",
+            "declined": "Deze keer niet",
+            "expired": "Geen antwoord op je verzoek",
+            "ask_off": "Een ouder moet eerst ‘Tijdverzoeken’ aanzetten: Verbindingen › Home Assistant › Ontvangen opdrachten.",
+            "ask_newer": "Een nieuwere versie van PlayGuard beheert de verzoeken: werk PlayGuard bij.",
+            "ask_offline": "Home Assistant is nu niet bereikbaar.",
+            "ask_refused": "Vragen kan niet: opdrachten van Home Assistant staan uit.",
+            "ask_read_only": "PlayGuard is alleen-lezen: er kan niets gevraagd worden.",
+            "ask_pending": "Je verzoek wacht al op antwoord.",
+            "ask_cooldown": "Wacht een paar minuten voor je weer vraagt.",
+            "ask_clock": "De klok van de console is niet ingesteld.",
+            "ask_update": "De Boréale-agent moet eerst worden bijgewerkt (Verbindingen)."
         },
         "dialog": {
             "unlock_short": "Ouderlijk toezicht wordt voor de wijziging ontgrendeld met de opgeslagen pincode en daarna weer vergrendeld."
@@ -2259,7 +2288,6 @@
         "write_err": "De pauzes konden niet op de SD-kaart worden opgeslagen."
     },
     "server": {
-        "backups": "Versleutelde back-ups",
         "signed_out": "Meld je opnieuw aan",
         "parts": {
             "activity": "speelgeschiedenis",
@@ -2414,12 +2442,6 @@
         "published": {
             "what": "Het ouderlijk toezicht wordt altijd gepubliceerd. Wat is uitgeschakeld, wordt van de broker gewist en uit Home Assistant verwijderd."
         },
-        "server_backups": {
-            "what": "Versleuteld op deze console voordat hij vertrekt: de server kan hem niet lezen. Als je akkoord gaat, verstuurt PlayGuard er hooguit één per dag, als er iets veranderd is. Nooit erin: de pincode, je servers en hun toegang."
-        },
-        "server_messages": {
-            "what": "Wie deze server beheert, kan je hier schrijven, en je kunt antwoorden."
-        },
         "restrictions": {
             "what": "Wat het kind zonder de pincode mag openen en doen: een kant-en-klaar niveau op leeftijd, of Aangepast, waarvan je elke instelling zelf kiest. Ook de classificatie-instantie en de VR-modus staan er.",
             "limits": "Dit zijn dezelfde instellingen als in Systeeminstellingen › Ouderlijk toezicht."
@@ -2479,6 +2501,11 @@
         },
         "linked_people": {
             "what": "PlayGuard stelt de accounts voor die op meerdere consoles dezelfde naam hebben, zonder op accenten en hoofdletters te letten. Niets wordt gekoppeld zonder je bevestiging. De andere koppel je met de hand, regel voor regel."
+        },
+        "time_requests": {
+            "what": "Laat je kind vanaf het kinderscherm om meer tijd vragen, en jou vanuit Home Assistant antwoorden als je niet bij de console bent.",
+            "practice": "Standaard uit: zet het aan voordat je het nodig hebt. Tot dan legt de knop van je kind alleen uit dat het uit staat.",
+            "limits": "Eén verzoek tegelijk. Het vervalt na 30 minuten of om middernacht. Bij een openbare server zonder versleuteling bevestig je je antwoord op de console. Geweigerd zolang opdrachten geweigerd worden."
         }
     },
     "sections": {

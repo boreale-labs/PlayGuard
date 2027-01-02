@@ -52,6 +52,12 @@ bool app::switch2() { return s_switch2; }
 bool console_lock::active() { return s_config.console_lock; }
 pin_lock::Tightening::Tightening() {}
 pin_lock::Tightening::~Tightening() {}
+// The child's time request (action/sync_flow): what was given on the console.
+static std::vector<uint16_t> s_time_given;
+namespace sync_flow
+{
+void time_given(uint16_t minutes) { s_time_given.push_back(minutes); }
+}
 std::shared_ptr<const PlayStats> play_data::latest(const Key&) { return nullptr; }
 static std::vector<std::string> s_history;   // the kinds of what was recorded
 void history_flow::record_event(const char* kind, const std::string&, const std::string&, const std::string&) { s_history.emplace_back(kind); }
@@ -232,8 +238,10 @@ static void test_limit_given_ends_the_extra_time()
 {
     // Tonight 15 minutes more; then every day at 75: tomorrow too.
     Home home("limits_given");
+    s_time_given.clear();
     pt_flow::add_extra_minutes(s_console, 15, nullptr);
     CHECK(s_console.day_min[1] == 75 && s_config.extra_weekday == 1);
+    CHECK(s_time_given == std::vector<uint16_t>{ 15 });   // a child's waiting request is answered
     CHECK(week_budget_flow::write_days(all(75).data(), week_budget_logic::EVERY_DAY, "uniform") == 0);
     Home::day("2026-12-22", 2);
     pt_flow::offer_extra_time_restore(nullptr);

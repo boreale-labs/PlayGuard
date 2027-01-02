@@ -9,7 +9,8 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 
-const L = require('../../web/sim_logic.js');
+const L = require('../../library/boreale-kit/web/sim_logic.js')(require('../../web/app.js'));
+Object.assign(L, require('../../web/app.js').logic);
 
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../web/params.json'), 'utf8'));
 const known = new Map(manifest.params.map((p) => [p.name, p]));

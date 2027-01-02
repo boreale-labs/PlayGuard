@@ -37,7 +37,7 @@ extern "C" {
 
 // From the SD card root.
 #define HBL_LOCK_CONFIG_PATH "atmosphere/config/override_config.ini"
-// In the data directory (sd:/config/playguard/):
+// In the data directory (sd:/config/boreale/playguard/):
 //   the state, while it is locked: the Atmosphère version it was locked on;
 #define HBL_LOCK_STATE_NAME  "hbmenu_lock.txt"
 //   the file as it was before the first lock, kept for a computer-side restore;

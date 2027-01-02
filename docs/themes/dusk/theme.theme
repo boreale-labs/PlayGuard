@@ -1,5 +1,5 @@
 # A theme folder: this file is theme.theme, its pictures are next to it.
-# Copy the whole dusk/ folder into config/playguard/themes/ (docs/themes.md).
+# Copy the whole dusk/ folder into config/boreale/playguard/themes/ (docs/themes.md).
 # The pictures are drawn by tools/make_example_theme.py.
 name = Dusk
 author = PlayGuard

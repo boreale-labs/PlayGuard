@@ -14,6 +14,7 @@
 #include "action/session_pause.hpp"
 #include "action/time_up_screen.hpp"
 #include "action/session_pause_logic.hpp"
+#include "sync/sync_engine.h"
 #include "ui/play_ui.hpp"
 #include "util/klog.hpp"
 #include "util/group_store.hpp"
@@ -157,11 +158,11 @@ bool parent_today(void*, uint16_t console, uint16_t* limit)
 void log_result(const Order& o, const SyncOutcome& out)
 {
     if (out.applied)
-        aurore::Logger::info("sync: {}={} -> applied{}", o.entity, o.payload, out.changed ? "" : " (nothing changed)");
+        aurore::Logger::info("sync: {}={} -> applied{}", o.entity, logged_payload(o.entity, o.payload), out.changed ? "" : " (nothing changed)");
     else if (out.reason == SyncReason_NotConfirmed && !out.rc)
-        aurore::Logger::info("sync: {}={} -> declined at the console", o.entity, o.payload);
+        aurore::Logger::info("sync: {}={} -> declined at the console", o.entity, logged_payload(o.entity, o.payload));
     else
-        aurore::Logger::warning("sync: {}={} -> refused: {} (rc 0x{:08X})", o.entity, o.payload, sync_reason_name(out.reason),
+        aurore::Logger::warning("sync: {}={} -> refused: {} (rc 0x{:08X})", o.entity, logged_payload(o.entity, o.payload), sync_reason_name(out.reason),
                                 (unsigned)out.rc);
     aurore::Logger::debug("sync: {} result: change {}, {} value(s), source '{}', relock {}", o.entity, (int)out.change, out.n,
                           out.source ? out.source : "", out.relock_failed ? "failed" : "fine");
@@ -169,7 +170,7 @@ void log_result(const Order& o, const SyncOutcome& out)
 
 SyncOutcome execute(const Order& o, bool remote_timer_writes)
 {
-    aurore::Logger::debug("sync: running order {}={} (kind {}, timer writes {})", o.entity, o.payload, (int)o.intent.kind,
+    aurore::Logger::debug("sync: running order {}={} (kind {}, timer writes {})", o.entity, logged_payload(o.entity, o.payload), (int)o.intent.kind,
                           remote_timer_writes ? "allowed" : "off");
     // Protection › Pause parental controls while I'm in PlayGuard: the
     // console's unlock is then PlayGuard's own, ended as the parent leaves.
@@ -240,7 +241,7 @@ void confirm_group(const Order& o, std::function<void(const SyncOutcome&)> done)
         sync_outcome_init(&out);
         out.applied = accepted;
         if (!accepted) out.reason = SyncReason_NotConfirmed;
-        aurore::Logger::info("sync: {}={} for the group -> {}", o.entity, o.payload, accepted ? "accepted" : "declined");
+        aurore::Logger::info("sync: {}={} for the group -> {}", o.entity, logged_payload(o.entity, o.payload), accepted ? "accepted" : "declined");
         done(out);
     };
     ui::confirm(aurore::getStr("playguard/sync/group_ask_body", describe(o.intent)), "playguard/sync/ask_confirm"_i18n,
@@ -259,6 +260,13 @@ bool asks(SyncIntentKind k)
     return k != SyncIntent_LockNow;
 }
 }   // namespace
+
+std::string logged_payload(const std::string& entity, const std::string& payload)
+{
+    if (!sync_engine_order_approved(entity.c_str())) return payload;
+    const size_t colon = payload.rfind(':');
+    return colon == std::string::npos ? std::string("?") : payload.substr(colon + 1) + " min";
+}
 
 std::string describe(const SyncIntent& in)
 {
@@ -313,7 +321,7 @@ std::string describe(const SyncIntent& in)
 
 void run(const Order& o, SyncPolicy policy, bool remote_timer_writes, std::function<void(const SyncOutcome&)> done)
 {
-    aurore::Logger::debug("sync: order {}={} received, policy {}", o.entity, o.payload,
+    aurore::Logger::debug("sync: order {}={} received, policy {}", o.entity, logged_payload(o.entity, o.payload),
                           policy == SyncPolicy_Auto ? "automatic" : "ask first");
     if (o.from_agent && sync_intent_is_group(o.intent.kind)) {
         klog::debug("group", "order for the group from the agent, confirmed here and carried out by it");
@@ -382,7 +390,7 @@ void import(const sync_files::AgentEvent& ev, const std::string& when)
         aurore::Logger::verbose("sync: agent event {} not applied, skipped", ev.entity);
         return;
     }
-    aurore::Logger::debug("sync: agent event {}={} imported (change {}, source '{}')", ev.entity, ev.payload, ev.change,
+    aurore::Logger::debug("sync: agent event {}={} imported (change {}, source '{}')", ev.entity, logged_payload(ev.entity, ev.payload), ev.change,
                           ev.source);
     Order o;
     o.entity = ev.entity;

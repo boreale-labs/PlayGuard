@@ -1,6 +1,7 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/server_backup_flow.hpp"
 
+#include <algorithm>
 #include <aurore.hpp>
 #include <memory>
 #include <optional>
@@ -9,9 +10,7 @@
 
 #include "action/app_backup_flow.hpp"
 #include "action/full_backup_flow.hpp"
-#include "action/lantern_server_flow.hpp"
 #include "action/notices.hpp"
-#include "action/pin_lock.hpp"
 #include "action/servers_flow.hpp"
 #include "kit_text.hpp"
 #include "lantern_kit/backup_choice.hpp"
@@ -67,7 +66,10 @@ app_backup_flow::App app_of(std::function<void()> refresh)
 
 void install()
 {
-    lantern_kit::set_up({ .scopes = { "messages" } });   // the kit adds those of its other screens
+    lantern_kit::set_up({ .scopes   = { "messages" },   // the kit adds those of its other screens
+                          .services = { services::Service::BACKUPS },
+                          // The one family PlayGuard has: the kit calls those itself, and follows the switch.
+                          .extras   = { services::Extra::COMPANIONS } });
 #ifndef __SWITCH__
     sim_lantern::install();
 #endif
@@ -75,8 +77,11 @@ void install()
 
 void start()
 {
-    const std::optional<lantern_kit::Server> server = lantern_server_flow::current();
-    if (!server || lantern_kit::load_choice().server.empty()) {
+    // The one agreed to, in use or not: its page's Services turns them on.
+    const std::string uid     = lantern_kit::load_choice().server;
+    const auto        servers = lantern_kit::load_servers();
+    const auto        server  = std::ranges::find(servers, uid, &lantern_kit::Server::uid);
+    if (uid.empty() || server == servers.end()) {
         klog::verbose("backup", "of the day: no server agreed to");
         return;
     }
@@ -86,38 +91,15 @@ void start()
         return;
     }
     app_backup_flow::start_daily(*server, app_of(nullptr),
-                                 { notices::open_label(kit_text::str("servers/title")), []() {
-                                     if (const auto used = lantern_server_flow::current()) servers_flow::open_server(used->id);
-                                 } },
+                                 { notices::open_label(kit_text::str("servers/title")),
+                                   [id = server->id]() { servers_flow::open_server(id); } },
                                  []() { ui::refresh_shown_tab(); });
 }
 
-bool shown()
+app_backup_flow::App app()
 {
-    const auto server = lantern_server_flow::current();
-    if (!server || server->uid.empty()) return false;
-    const lantern_server_flow::Seen& seen = lantern_server_flow::seen();
-    if (seen.answer == lantern_server_flow::Answer::READ) return app_backup::shown(seen.offer);
-    return lantern_kit::load_choice().server == server->uid;
-}
-
-int64_t last()
-{
-    const auto server = lantern_server_flow::current();
-    const lantern_kit::BackupChoice choice = lantern_kit::load_choice();
-    return server && choice.server == server->uid ? choice.sent : 0;
-}
-
-void open(std::function<void()> refresh)
-{
-    const auto server = lantern_server_flow::current();
-    if (!server) return;
-    if (!pin_lock::confirm()) {
-        klog::info("backup", "encrypted backups refused: no PIN");
-        return ui::refuse(pin_lock::refusal_text());
-    }
     notices::clear(app_backup_flow::NOTICE);   // its screen says how they stand
-    app_backup_flow::open(*server, app_of(std::move(refresh)));
+    return app_of([]() { ui::refresh_shown_tab(); });
 }
 
 }   // namespace server_backup_flow

@@ -1,4 +1,4 @@
-<!-- translated from docs/getting-started.md, sha256 646818059674 -->
+<!-- translated from docs/getting-started.md, sha256 6203a8f9b0c7 -->
 # Prise en main
 
 De la carte SD à une console réglée pour votre enfant, en une dizaine de minutes, puis les tâches du quotidien. Retour au [README](../../README.md).

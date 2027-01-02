@@ -4,13 +4,13 @@
 # - rescue: sysmodule/rescue/out/playguard-rescue.nsp, with its own version
 #   (sysmodule/rescue/version.json, source=playguard-rescue) and the format of
 #   the proof it writes (protocol=, RESCUE_PROOF_FORMAT);
-# - agent: the shared one as `make agent` prepared it (tools/carry_agent.py), with
+# - agent: the shared one as `make agent` prepared it (the kit's carry_agent.py), with
 #   the version.txt that says which boreale-link it is.
 # A module not made (the desktop build, a checkout without devkitPro) is left
 # out: the screen then says so.
 # SKIP_SYSMODULES (a Switch 2 build) leaves both out, whatever was built before,
 # and takes the agent's kaiHEN plugin instead (`make switch2`:
-# tools/carry_agent.py --switch2), as sysmodules/agent-switch2/.
+# carry_agent.py --switch2), as sysmodules/agent-switch2/.
 #   cmake -DSOURCE_DIR=… -DDEST=… -DAPP_VERSION=… -DAPP_COMMIT=… -P bundle_sysmodules.cmake
 if (SKIP_SYSMODULES)
     message(STATUS "romfs: no sysmodule in this build")

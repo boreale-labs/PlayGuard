@@ -141,7 +141,7 @@ async function still(page) {
   return last;
 }
 
-// The console's button of a key (Aurore's ControllerButton, web/simulator.js),
+// The console's button of a key (Aurore's ControllerButton, the kit's web/simulator.js),
 // down and up between two frames: exactly one press for PlayGuard. A key held
 // by Playwright lasts as long as a slow frame, which repeats it past 0.25 s.
 const BUTTONS = { ArrowUp: 3, ArrowRight: 4, ArrowDown: 5, ArrowLeft: 6, Enter: 13 };
@@ -171,8 +171,8 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
     if (version) query.set('version', `${version}:`);
     await page.goto(`${base}?${query}`);
     await page.waitForFunction(() => document.getElementById('overlay')?.hidden, null, { timeout: 120000 });
-    // The first screen, as the page says it (web/simulator.js: "start-up:
-    // first screen ready" in PlayGuard's log), as tools/web_smoke.py waits
+    // The first screen, as the page says it (simulator.js: "start-up:
+    // first screen ready" in PlayGuard's log), as the kit's web_smoke.py waits
     // for it: Cadran's dark theme is the loading screen's navy, so no pixel
     // tells them apart. Then a moment for its icons.
     await page.waitForFunction(() => ['ready', 'error'].includes(document.body?.dataset.playguard),
