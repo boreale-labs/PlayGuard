@@ -87,6 +87,7 @@ for rel, allowed in sorted(ACTION_SCREENS.items()):
 # The console's own that are PlayGuard's, here or in its module (the kit's are checked by its own CI): the simulator stands in for them on the desktop
 # (source/sim/), or the desktop has no use for them.
 CONSOLE_ONLY = {
+    "play_totals.c": "the play times kept between the console's reads (playstats.c); tested in boreale-link",
     "album.c": "sim_album.cpp",
     "console_author.c": "sim_author.c",
     "console_info.c": "sim_console.c",

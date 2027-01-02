@@ -839,6 +839,9 @@ int main(int argc, char* argv[])
 
     // Game icons kept between runs, shared with the other Boréale homebrews.
     playstats_set_cache_root(paths::sd_root().c_str());
+    // And each game's play time: the console is asked only about those
+    // played since (every account together; one account's is always asked).
+    playstats_share_totals(paths::sd_root().c_str());
     // Aurore joins its task thread before mainLoop() returns: a play-data
     // or icon read running there stops now, not after every game is read.
     aurore::Application::getExitEvent()->subscribe([]() {
