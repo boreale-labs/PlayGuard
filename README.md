@@ -22,7 +22,7 @@ PlayGuard writes the settings of the system's `pctl` service. The console enforc
 
 ## Requirements
 
-- A Nintendo Switch running **Atmosphère**. The Switch 2 is not supported.
+- A Nintendo Switch running **Atmosphère**. A Switch 2 under kaiHEN is supported experimentally, with its own file, `playguard-switch2.zip` ([what works there](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme#nintendo-switch-2)).
 - Firmware 21.0.0 or newer for every feature; older ones get everything but the play timer. ![newest firmware the latest release supports](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Fboreale-labs%2FPlayGuard%2Freleases%2Flatest%2Fdownload%2Fcompat.json&query=%24.fw_tested_max&label=latest%20release%3A%20up%20to%20firmware&color=blue)
 - On a firmware newer than that, PlayGuard opens read-only until a release supports it ([compatibility](https://guard.boreale.dev/docs/compatibility/?utm_source=github&utm_medium=readme)).
 

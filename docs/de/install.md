@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # Installation
 
 Wie Sie PlayGuard installieren, aktualisieren und entfernen, und was es auf die SD-Karte schreibt. Nach der Installation: [Einstieg](getting-started.md). Zurück zum [README](../../README.md).
@@ -9,6 +9,7 @@ Wählen Sie eine Möglichkeit:
 
 - **Homebrew App Store** / **App Store von sphaira** (derselbe Katalog) — Suchen Sie nach *PlayGuard* und installieren Sie es. Neue Versionen werden automatisch übernommen, nach einer Prüfung: oft ein paar Tage nach GitHub. PlayGuard weiß, dass es von dort installiert wurde, und empfiehlt, über den Store zu aktualisieren.
 - **Manuell** — Laden Sie `playguard.zip` aus der [neuesten Version](https://github.com/boreale-labs/PlayGuard/releases/latest) herunter und entpacken Sie es ins **Hauptverzeichnis** der SD-Karte. Die App landet in `sd:/switch/boreale/playguard.nro`, ihre Dateien in `sd:/config/boreale/playguard/`.
+- **Switch 2** (experimentell, kaiHEN) — Lade stattdessen `playguard-switch2.zip` herunter und entpacke es ins Stammverzeichnis der SD-Karte. Nicht im Homebrew App Store. [Was dort funktioniert](compatibility.md#nintendo-switch-2).
 - **sphaira › GitHub** — Das Zip der Version enthält den Eintrag bereits (`/config/sphaira/github/playguard.json`): Nach einer ersten Installation aktualisieren Sie in sphaira über *GitHub*. Auf andere Weise installiert (der Homebrew App Store lässt den Eintrag weg), schreibt PlayGuard ihn beim Start, wenn sphaira auf der SD-Karte ist, sodass sphaira jede Version anbietet, sobald sie auf GitHub ist; *Hilfe und Info › Eintrag im GitHub-Menü von sphaira* (standardmäßig an) schaltet das aus und entfernt ihn.
 
 Das optionale **Wiederherstellungs-Sysmodul** wird in PlayGuard installiert (*Verbindungen › Komponenten*) oder von Hand aus seinem eigenen Download (`playguard-rescue.zip`): Entpacken Sie es ebenfalls ins Hauptverzeichnis der SD-Karte und starten Sie dann die Konsole neu. Es landet in `atmosphere/contents/4200000000505247/` und wirkt nur, wenn eine Datei `RESCUE` es verlangt — siehe [Ausgesperrt?](troubleshooting.md#ausgesperrt).

@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # Installation
 
 Comment installer, mettre à jour et supprimer PlayGuard, et ce qu'il écrit sur la carte SD. Une fois installé : [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -9,6 +9,7 @@ Au choix :
 
 - **Homebrew App Store** / **App Store de sphaira** (même catalogue) — Cherchez *PlayGuard* et installez-le. Les nouvelles versions sont reprises automatiquement, après une vérification : souvent quelques jours après GitHub. PlayGuard sait qu'il a été installé par là et recommande de se mettre à jour par le store.
 - **Manuellement** — Téléchargez `playguard.zip` dans la [dernière version](https://github.com/boreale-labs/PlayGuard/releases/latest) et extrayez-le à la **racine** de la carte SD. L'application arrive dans `sd:/switch/boreale/playguard.nro`, ses fichiers dans `sd:/config/boreale/playguard/`.
+- **Switch 2** (expérimental, kaiHEN) — Téléchargez plutôt `playguard-switch2.zip` et décompressez-le à la racine de la carte SD. Il n'est pas dans le Homebrew App Store. [Ce qui y marche](compatibility.md#nintendo-switch-2).
 - **sphaira › GitHub** — Le zip de la version contient déjà l'entrée (`/config/sphaira/github/playguard.json`) : après une première installation, mettez à jour depuis *GitHub* dans sphaira. Installé autrement (le Homebrew App Store laisse l'entrée de côté), PlayGuard l'écrit au lancement quand sphaira est sur la carte SD : sphaira propose alors chaque version dès qu'elle est sur GitHub. *Aide et à propos › Entrée dans le menu GitHub de sphaira* (activé par défaut) le désactive et la retire.
 
 Le **sysmodule de récupération** optionnel s'installe depuis PlayGuard (*Connexions › Composants*), ou à la main depuis son propre téléchargement (`playguard-rescue.zip`) : extrayez-le lui aussi à la racine de la carte SD, puis redémarrez la console. Il arrive dans `atmosphere/contents/4200000000505247/` et n'agit que quand un fichier `RESCUE` le demande — voir [Console bloquée ?](troubleshooting.md#console-bloquée-).

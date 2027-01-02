@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # Instalação
 
 Como instalar, atualizar e remover o PlayGuard, e o que ele escreve no cartão SD. Depois de instalado: [como começar](getting-started.md). Voltar ao [README](../../README.md).
@@ -9,6 +9,7 @@ Como instalar, atualizar e remover o PlayGuard, e o que ele escreve no cartão S
 
 - **Homebrew App Store** / **App Store do sphaira** (o mesmo catálogo) — Procure *PlayGuard* e instale-o. As novas versões são obtidas automaticamente, depois de uma revisão: muitas vezes alguns dias depois do GitHub. O PlayGuard sabe que foi instalado a partir dali e recomenda atualizar através da loja.
 - **Manualmente** — Transfira o `playguard.zip` da [versão mais recente](https://github.com/boreale-labs/PlayGuard/releases/latest) e extraia-o para a **raiz** do cartão SD. A aplicação fica em `sd:/switch/boreale/playguard.nro` e os seus ficheiros em `sd:/config/boreale/playguard/`.
+- **Switch 2** (experimental, kaiHEN) — Descarregue antes `playguard-switch2.zip` e extraia-o para a raiz do cartão SD. Não está na Homebrew App Store. [O que funciona](compatibility.md#nintendo-switch-2).
 - **sphaira › GitHub** — O zip da versão já contém a entrada (`/config/sphaira/github/playguard.json`): depois de uma primeira instalação, atualize a partir de *GitHub* no sphaira. Instalado de outra forma (a Homebrew App Store não inclui a entrada), o PlayGuard escreve-a ao arrancar quando o sphaira está no cartão SD, para que o sphaira proponha cada versão assim que está no GitHub; *Ajuda e sobre › Entrada no menu GitHub do sphaira* (ativa por predefinição) desativa isso e remove-a.
 
 O **sysmodule de recuperação** opcional instala-se a partir do PlayGuard (*Ligações › Componentes*), ou manualmente a partir da sua própria transferência (`playguard-rescue.zip`): extraia-o também para a raiz do cartão SD e depois reinicie a consola. Fica em `atmosphere/contents/4200000000505247/` e só atua quando um ficheiro `RESCUE` o pede — veja [Consola bloqueada?](troubleshooting.md#consola-bloqueada).

@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # インストール
 
 PlayGuard のインストール、アップデート、削除の方法と、PlayGuard が SD カードに書き込むファイルについて説明します。インストールしたら、[はじめに](getting-started.md)へ。トップページは [README](../../README.md)。
@@ -9,6 +9,7 @@ PlayGuard のインストール、アップデート、削除の方法と、Play
 
 - **Homebrew App Store** / **sphaira の App Store**（同じカタログ） — *PlayGuard* を検索してインストールしてください。新しいリリースは審査のあとに自動で取り込まれます（多くは GitHub の数日後です）。PlayGuard はそこからインストールされたことを認識し、ストアでのアップデートをおすすめします。
 - **手動** — [最新リリース](https://github.com/boreale-labs/PlayGuard/releases/latest)から `playguard.zip` をダウンロードし、SD カードの**ルート**に展開します。アプリは `sd:/switch/boreale/playguard.nro` に、アプリのファイルは `sd:/config/boreale/playguard/` に入ります。
+- **Switch 2**（実験的、kaiHEN） — 代わりに `playguard-switch2.zip` をダウンロードし、SD カードのルートに展開します。Homebrew App Store にはありません。[動作する機能](compatibility.md#nintendo-switch-2)。
 - **sphaira › GitHub** — リリースの zip にはエントリー（`/config/sphaira/github/playguard.json`）が入っています。一度インストールしたあとは、sphaira の *GitHub* からアップデートできます。ほかの方法でインストールした場合（Homebrew App Store はこのエントリーを含めません）は、SD カードに sphaira があれば PlayGuard が起動時にエントリーを書き込むので、sphaira は GitHub に公開されしだい各リリースを提案します。*ヘルプと情報 › sphairaのGitHubメニューに登録*（初期設定はオン）をオフにすると、エントリーを削除します。
 
 オプションの**リカバリー sysmodule** は、PlayGuard からインストールするか（*接続 › コンポーネント*）、専用のダウンロード（`playguard-rescue.zip`）から手動でインストールします。手動の場合は、これも SD カードのルートに展開し、本体を再起動してください。`atmosphere/contents/4200000000505247/` に入り、`RESCUE` ファイルで求められたときにだけ動きます。[ロックされて入れない？](troubleshooting.md#ロックされて入れない)を参照してください。
