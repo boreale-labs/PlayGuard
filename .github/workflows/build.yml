@@ -1263,16 +1263,17 @@ jobs:
           path: baseline-nro
           key: baseline-nro-main-${{ github.sha }}
 
-  # The same app for the Switch 2 (ounce-devkit's libounce), to see that it
-  # still compiles: never run on a console, so nothing here is required (not in
-  # ci-ok) and nothing is released. The image is Aurore's switch2/scripts one.
+  # The same app for the Switch 2 (ounce-devkit's libounce): playguard-switch2.nro
+  # and playguard-switch2.zip. Not required to merge (not in ci-ok), but a
+  # release needs it: its files are attached beside the Switch's, or the release
+  # stays a draft. The image is Aurore's switch2/scripts one.
   switch2:
     needs: [ meta, changes ]
     if: needs.changes.outputs.switch == 'true'
-    name: switch 2 (compile only)
+    name: switch 2
     runs-on: ubuntu-26.04
     timeout-minutes: 90
-    continue-on-error: true
+    continue-on-error: ${{ !inputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -1301,6 +1302,11 @@ jobs:
       - name: Build playguard-switch2.nro
         env:
           PLAYGUARD_COMMIT: ${{ needs.meta.outputs.sha }}
+          # What the app says of itself, as for the Switch build above.
+          PLAYGUARD_PR: ${{ github.event.pull_request.number }}
+          PLAYGUARD_RELEASE_PR: ${{ startsWith(github.head_ref, 'release-please--') && '1' || '0' }}
+          PLAYGUARD_RELEASE: ${{ inputs.tag && '1' || '0' }}
+          PLAYGUARD_NEXT_VERSION: ${{ needs.meta.outputs.next_version }}
           CCACHE_DIR: /src/.ccache-switch2
           CCACHE_BASEDIR: /src
           CCACHE_COMPRESS: "1"
@@ -1310,7 +1316,8 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
         run: |
           [ -n "$CCACHE_DISABLE" ] || unset CCACHE_DISABLE
-          docker run --rm -v "$PWD:/src" -w /src -e PLAYGUARD_COMMIT -e CCACHE_DIR -e CCACHE_BASEDIR \
+          docker run --rm -v "$PWD:/src" -w /src -e PLAYGUARD_COMMIT -e PLAYGUARD_PR -e PLAYGUARD_RELEASE_PR \
+            -e PLAYGUARD_RELEASE -e PLAYGUARD_NEXT_VERSION -e CCACHE_DIR -e CCACHE_BASEDIR \
             -e CCACHE_COMPRESS -e CCACHE_MAXSIZE -e CCACHE_DISABLE \
             -e CMAKE_C_COMPILER_LAUNCHER -e CMAKE_CXX_COMPILER_LAUNCHER playguard-switch2 sh -ec '
             command -v ccache > /dev/null || { apt-get update -qq && apt-get install -y -qq --no-install-recommends ccache; }
@@ -1340,6 +1347,27 @@ jobs:
           name: playguard-${{ needs.meta.outputs.label }}-switch2-nro
           path: playguard-switch2.nro
           if-no-files-found: error
+      - name: playguard-switch2.zip
+        env:
+          IMAGE: playguard-switch2
+        run: |
+          make pack-switch2
+          unzip -l playguard-switch2.zip
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "image: $(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE")"
+            git submodule status
+            docker run --rm "$IMAGE" sh -c 'dkp-pacman -Q libounce ouncevk libkaihen devkitA64'
+          } > build-info-switch2.txt
+          cat build-info-switch2.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.tag != ''
+        with:
+          name: playguard-${{ needs.meta.outputs.label }}-switch2-release
+          path: |
+            playguard-switch2.zip
+            build-info-switch2.txt
+          if-no-files-found: error
 
   # Only when called by release-please.yml: check the NACP version matches the
   # tag, then attach the assets to the release. The raw .nro is what sphaira's
@@ -1351,7 +1379,7 @@ jobs:
     if: inputs.tag
     runs-on: ubuntu-26.04
     timeout-minutes: 10
-    needs: [ meta, host-tests, host-tests-clang-coverage, switch, desktop-smoke ]
+    needs: [ meta, host-tests, host-tests-clang-coverage, switch, switch2, desktop-smoke ]
     permissions:
       contents: write
       # Build provenance (below): a signed statement, kept by GitHub, that these files
@@ -1394,6 +1422,20 @@ jobs:
         with:
           name: playguard-${{ env.LABEL }}-sdcard
           path: dist
+      # The Switch 2's files, beside the Switch's and summed with them.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playguard-${{ env.LABEL }}-switch2-nro
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playguard-${{ env.LABEL }}-switch2-release
+          path: dist
+      - name: Their checksums
+        working-directory: dist
+        run: |
+          sha256sum playguard-switch2.nro playguard-switch2.zip build-info-switch2.txt >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
       # The reference screens of this build (every shard's, library/boreale-kit/tools/visual_refs.py),
       # attached as playguard-screens.zip: what the release page compares
       # with the previous release's, and what a checkout fetches.
@@ -1413,6 +1455,9 @@ jobs:
           subject-path: |
             dist/playguard.nro
             dist/playguard.zip
+            dist/playguard-switch2.nro
+            dist/playguard-switch2.zip
+            dist/build-info-switch2.txt
             dist/playguard-rescue.zip
             dist/playguard-rescue.nsp
             dist/playguard-rescue.json
@@ -1430,6 +1475,7 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           gh release upload "$TAG" --clobber dist/playguard.nro dist/playguard.zip dist/playguard-rescue.zip \
+            dist/playguard-switch2.nro dist/playguard-switch2.zip dist/build-info-switch2.txt \
             dist/playguard-rescue.nsp dist/playguard-rescue.json \
             dist/boreale-link.zip dist/compat.json dist/compat-1.json dist/build-info.txt dist/SHA256SUMS.txt \
             dist/playguard-screens.zip
