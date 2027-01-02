@@ -28,6 +28,7 @@
 #include "ui/haptics.hpp"
 #include "ui/play_ui.hpp"
 #include "ui/wait_ui.hpp"
+#include "util/account_totals.hpp"
 #include "util/activity_archive.hpp"
 #include "util/app_paths.hpp"
 #include "util/config.hpp"
@@ -109,8 +110,25 @@ Now read_now()
     return n;
 }
 
+// Games asked between two writes of the times per account: a backup stopped
+// half-way (the app closing) leaves that much less to ask the next time.
+constexpr size_t KEEP_EVERY = 20;
+
+// What the times per account were read for: the console's accounts. "" when
+// they, or a name, could not be read.
+std::string accounts_of(const Now& n)
+{
+    std::string out;
+    for (const full_backup::Account& a : n.console.accounts) {
+        if (a.nickname.empty()) return "";
+        out += a.uid + "=" + a.nickname + "\n";
+    }
+    return out;
+}
+
 // The console's all-time figures, per game and account. On the queue the
 // play data is read on (aurore::async): one reader of the console at a time.
+// An account's share is asked only of a game played since the last backup.
 void read_totals(Now& n)
 {
     auto stats = std::make_unique<PlayStats>();
@@ -121,21 +139,38 @@ void read_totals(Now& n)
         return;
     }
     auto name = [](const GameStat& g) { return std::string(g.name, strnlen(g.name, sizeof g.name)); };
+    account_totals::Store kept(paths::nand_cache_dir() + "/account_totals.json", accounts_of(n));
+    const auto keep = [&kept]() {
+        std::string error;
+        if (!kept.save(&error)) klog::warn("backup", "full backup: the times per account are not kept: {}", error);
+    };
+    size_t asked = 0, reused = 0;
     bool whole = true;
-    for (u32 i = 0; i < stats->count && i < PLAYSTATS_MAX; i++) {
+    for (u32 i = 0; i < stats->count && i < PLAYSTATS_MAX && !playstats_cancelled(); i++) {
         const GameStat& g = stats->games[i];
         if (!g.totals_ok) continue;
         const std::string id = activity_archive::row_id(g.app_id);
         n.console.totals.push_back({ id, name(g), "", g.total_s, g.launches, g.first_played, g.last_played });
-        AccountPlay each[PLAYSTATS_MAX_ACCOUNTS];
-        Result rc = 0;
-        const size_t count = playstats_by_account(g.app_id, each, PLAYSTATS_MAX_ACCOUNTS, &rc);
-        if (R_FAILED(rc)) whole = false;
-        for (size_t a = 0; a < count; a++) n.console.totals.push_back({ id, name(g), each[a].nickname, each[a].total_s, each[a].launches, 0, 0 });
+        const account_totals::Stamp stamp { g.total_s, g.launches, g.last_played };
+        auto shares = kept.get(id, stamp);
+        if (shares) {
+            reused++;
+        } else {
+            AccountPlay each[PLAYSTATS_MAX_ACCOUNTS];
+            Result rc = 0;
+            const size_t count = playstats_by_account(g.app_id, each, PLAYSTATS_MAX_ACCOUNTS, &rc);
+            shares.emplace();
+            for (size_t a = 0; a < count; a++) shares->push_back({ each[a].nickname, each[a].total_s, each[a].launches });
+            if (R_FAILED(rc)) whole = false;
+            else kept.put(id, stamp, *shares);
+            if (++asked % KEEP_EVERY == 0) keep();
+        }
+        for (const account_totals::Share& s : *shares) n.console.totals.push_back({ id, name(g), s.nickname, s.seconds, s.launches, 0, 0 });
     }
+    keep();
     n.console.totals_ok = !playstats_cancelled();
     if (!whole) klog::warn("backup", "full backup: some games' time per account is not read");
-    klog::debug("backup", "full backup: {} total(s) read", n.console.totals.size());
+    klog::info("backup", "full backup: {} total(s) read, per account: {} game(s) asked, {} unchanged", n.console.totals.size(), asked, reused);
 }
 
 // Off the UI thread. Its path, "" and why.
