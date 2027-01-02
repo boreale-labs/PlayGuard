@@ -701,6 +701,13 @@ jobs:
           SCENARIOS: ${{ matrix.scenarios }}
           LANGUAGES: ${{ matrix.languages }}
         run: |
+          # apt installed without waiting for the disk (--force-unsafe-io): what
+          # it left to write would otherwise go out under the first scenarios,
+          # whose own fsync waits for it, and count as a UI freeze.
+          grep -E '^(Dirty|Writeback):' /proc/meminfo
+          before=$(date +%s%3N)
+          sync
+          echo "sync: $(( $(date +%s%3N) - before )) ms"
           failed=""
           for sc in $SCENARIOS; do
             if [ "$sc" = smoke ]; then out=smoke; arg=""; else out="smoke-$sc"; arg="$sc"; fi
@@ -713,7 +720,7 @@ jobs:
             run_sc() { xvfb-run -a -s "-screen 0 1280x720x24" python3 $cmd 2>&1 | tee "$RUNNER_TEMP/smoke-$sc.log"; return "${PIPESTATUS[0]}"; }
             if run_sc; then result=ok
             elif [ "$(grep -c '^SMOKE FAILED:' "$RUNNER_TEMP/smoke-$sc.log")" = 1 ] && grep -q '^SMOKE FAILED: [0-9]* UI freeze' "$RUNNER_TEMP/smoke-$sc.log" \
-              && { echo "::warning title=Smoke retry::$sc failed on UI freezes only: running it once more"; rm -rf "$out"; run_sc; }; then result=ok
+              && { echo "::warning title=Smoke retry::$sc failed on UI freezes only: running it once more"; cat /proc/pressure/io /proc/pressure/cpu; rm -rf "$out"; run_sc; }; then result=ok
             else result=fail; failed="$failed $sc"; fi
             screens=$(ls "$out"/*.png 2>/dev/null | grep -vc contact-sheet || true)
             printf '%s\t%s\t%s\t%s\n' "$sc" "$result" "$((SECONDS - start))" "$screens" >> smoke-results.tsv
