@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # Installazione
 
 Come installare, aggiornare e rimuovere PlayGuard, e cosa scrive sulla scheda SD. Una volta installato: [Per iniziare](getting-started.md). Torna al [README](../../README.md).
@@ -9,6 +9,7 @@ A scelta:
 
 - **Homebrew App Store** / **App Store di sphaira** (stesso catalogo) — Cerca *PlayGuard* e installalo. Le nuove versioni vengono riprese automaticamente, dopo una verifica: spesso qualche giorno dopo GitHub. PlayGuard sa di essere stato installato da lì e consiglia di aggiornarlo tramite lo store.
 - **Manualmente** — Scarica `playguard.zip` dall'[ultima versione](https://github.com/boreale-labs/PlayGuard/releases/latest) ed estrailo nella **radice** della scheda SD. L'app finisce in `sd:/switch/boreale/playguard.nro`, i suoi file in `sd:/config/boreale/playguard/`.
+- **Switch 2** (sperimentale, kaiHEN) — Scarica invece `playguard-switch2.zip` ed estrailo nella radice della scheda SD. Non è nell'Homebrew App Store. [Cosa funziona](compatibility.md#nintendo-switch-2).
 - **sphaira › GitHub** — Lo zip della versione contiene già la voce (`/config/sphaira/github/playguard.json`): dopo una prima installazione, aggiorna da *GitHub* in sphaira. Installato in un altro modo (l'Homebrew App Store non include la voce), PlayGuard la scrive all'avvio quando sphaira è sulla scheda SD, così sphaira propone ogni versione appena è su GitHub; *Aiuto e info › Voce nel menu GitHub di sphaira* (attiva per impostazione predefinita) la disattiva e la rimuove.
 
 Il **sysmodule di ripristino** facoltativo si installa da PlayGuard (*Connessioni › Componenti*), o a mano dal suo download (`playguard-rescue.zip`): estrai anche lui nella radice della scheda SD, poi riavvia la console. Finisce in `atmosphere/contents/4200000000505247/` e agisce solo quando un file `RESCUE` glielo chiede — vedi [Console bloccata?](troubleshooting.md#console-bloccata).

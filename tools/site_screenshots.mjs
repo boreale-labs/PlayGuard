@@ -23,16 +23,12 @@ const LANGUAGES = ['en-US', 'fr', 'fr-CA', 'de', 'es', 'es-419', 'it', 'nl', 'pt
 // A key pressed until it changes nothing more: Play timer opens with the focus
 // on its first line to do, further down than its top.
 const TOP = 'ArrowUp to the top';
-// No key: the time a toast stays on the screen. On a slow machine it can be
-// gone already.
-const TOAST_GONE = 'the toast gone';
 // The screens the documentation shows (build_site.py's LOCALIZED_SHOTS), as the
 // README's (tools/readme_screenshots.py, the same keys): each on a start of
 // its own, on its tab, the focus moved into the page (the open sidebar covers
 // the page's left side), then the keys to it. Never one tab after the other
 // down the sidebar: a press too many there and every screen that follows is
-// its neighbour (1.4.0's screens). params: the simulator's (web/params.json);
-// agent: the Boréale agent on its SD card (tools/readme_screenshots.py's agent()).
+// its neighbour (1.4.0's screens). params: the simulator's (web/params.json).
 const RUNS = [
   { tab: '', screens: [['dashboard', 'ArrowRight']] },
   // Its week, then Monday edited and raised by 15 minutes (the documentation's
@@ -48,17 +44,6 @@ const RUNS = [
   { tab: 'protection', screens: [['protection', 'ArrowRight'], ['restrictions', 'ArrowUp', 'Enter']] },
   { tab: 'console', screens: [['console', 'ArrowRight']] },
   { tab: 'preferences', screens: [['preferences', 'ArrowRight']] },
-  // The tour's "new" scene (branding/tour.html), not in the documentation: the Weekly
-  // limit set to 10 h, Eye-care pauses every 45 min (a timer that only warns,
-  // the agent installed), Activity's Whole history. The first one
-  // ends with a toast over it. Without one of them the tours leave the scene
-  // out: not a reason to lose the hours of the others.
-  { tour: true, tab: 'play_timer', screens: [['week_budget', 'ArrowRight', TOP, ...Array(2).fill('ArrowDown'), 'Enter', 'Enter',
-    ...Array(4).fill('ArrowDown'), 'Enter', 'ArrowRight', 'Enter', TOAST_GONE]] },
-  { tour: true, tab: 'play_timer', params: { alarm_only: '1' }, agent: true, screens: [['breaks', 'ArrowRight', TOP,
-    ...Array(5).fill('ArrowDown'), 'Enter', 'Enter', 'ArrowDown', 'ArrowDown', 'Enter']] },
-  { tour: true, tab: 'activity', screens: [['activity_history', ...Array(6).fill('ArrowRight'), 'ArrowLeft', 'ArrowLeft', 'Enter',
-    TOP, ...Array(5).fill('ArrowDown'), 'Enter']] },
 ];
 const THEMES = (process.env.SITE_SCREENSHOT_THEMES || 'dark').split(',').filter(Boolean);
 const file = (name, theme) => `${name}${theme === 'dark' ? '-dark' : ''}.webp`;
@@ -153,7 +138,7 @@ const press = (page, key) => page.evaluate((button) => {
 // One start of PlayGuard in `lang` and its screens. A browser of its own:
 // SwiftShader's WebGL can crash one (its GPU process), which then opens no
 // page; it takes nothing else along.
-async function run(lang, theme, { tab, params = {}, agent, screens }) {
+async function run(lang, theme, { tab, params = {}, screens }) {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
     // WebGL 2 without a GPU; and no proxy for a page served from this machine.
@@ -181,15 +166,6 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
       throw new Error(`${lang}/${theme}: PlayGuard did not start`);
     }
     await sleep(1000);
-    if (agent) {
-      await page.evaluate(() => {
-        const { FS } = window.Module;
-        const contents = '/playguard_data/sd/atmosphere/contents/4200000000504741';
-        FS.mkdirTree(`${contents}/flags`);
-        FS.writeFile(`${contents}/exefs.nsp`, `PFS0${'made-up agent'.repeat(64)}`);
-        FS.writeFile(`${contents}/version.txt`, 'version=9.9.9\n');
-      });
-    }
     await page.focus('#canvas');
     for (const [name, ...keys] of screens) {
       // PlayGuard drops a press while a screen opens: each one waits for a
@@ -206,10 +182,6 @@ async function run(lang, theme, { tab, params = {}, agent, screens }) {
             same = differ(now, last) ? 0 : same + 1;
             last = now;
           }
-          continue;
-        }
-        if (key === TOAST_GONE) {
-          await wait(page, 8000, 10);
           continue;
         }
         const before = await still(page);
@@ -241,11 +213,7 @@ async function runAgain(lang, theme, screens) {
       await run(lang, theme, screens);
       return screens.screens.length;
     } catch (e) {
-      if (attempt === 3 && !screens.tour) throw e;
-      if (attempt === 3) {
-        console.warn(`::warning::${lang}: no ${screens.screens[0][0]} for the tour: ${String(e.message).split('\n')[0]}`);
-        return 0;
-      }
+      if (attempt === 3) throw e;
       console.warn(`${lang}/${theme}/${screens.screens[0][0]}: ${String(e.message).split('\n')[0]} (try ${attempt + 1})`);
     }
   }

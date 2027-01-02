@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # Instalación
 
 Cómo instalar, actualizar y desinstalar PlayGuard, y qué escribe en la tarjeta SD. Una vez instalado: [guía de inicio](getting-started.md). Volver al [README](../../README.md).
@@ -9,6 +9,7 @@ Elige una opción:
 
 - **Homebrew App Store** / **App Store de sphaira** (el mismo catálogo) — Busca *PlayGuard* e instálalo. Las nuevas versiones se detectan automáticamente, tras una revisión: a menudo unos días después que en GitHub. PlayGuard sabe que se instaló desde ahí y recomienda actualizarlo desde la tienda.
 - **Manual** — Descarga `playguard.zip` de la [última versión](https://github.com/boreale-labs/PlayGuard/releases/latest) y extráelo en la **raíz** de la tarjeta SD. La aplicación queda en `sd:/switch/boreale/playguard.nro` y sus archivos en `sd:/config/boreale/playguard/`.
+- **Switch 2** (experimental, kaiHEN) — Descarga en su lugar `playguard-switch2.zip` y extráelo en la raíz de la tarjeta SD. No está en la Homebrew App Store. [Qué funciona allí](compatibility.md#nintendo-switch-2).
 - **sphaira › GitHub** — El zip de la versión ya contiene la entrada (`/config/sphaira/github/playguard.json`): tras una primera instalación, actualiza desde *GitHub* en sphaira. Si se instaló de otra forma (la Homebrew App Store no incluye la entrada), PlayGuard la escribe al iniciarse cuando sphaira está en la tarjeta SD, así que sphaira ofrece cada versión en cuanto está en GitHub; *Ayuda e info › Entrada en el menú GitHub de sphaira* (activada de forma predeterminada) lo desactiva y la elimina.
 
 El **sysmodule de recuperación** opcional se instala desde PlayGuard (*Conexiones › Componentes*), o a mano desde su propia descarga (`playguard-rescue.zip`): extráelo también en la raíz de la tarjeta SD y reinicia la consola. Queda en `atmosphere/contents/4200000000505247/` y solo actúa cuando un archivo `RESCUE` se lo pide; consulta [¿Consola bloqueada?](troubleshooting.md#consola-bloqueada).

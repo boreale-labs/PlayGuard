@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # Установка
 
 Как установить, обновить и удалить PlayGuard и что он записывает на SD-карту. После установки: [начало работы](getting-started.md). Назад к [README](../../README.md).
@@ -9,6 +9,7 @@
 
 - **Homebrew App Store** / **App Store в sphaira** (тот же каталог) — Найдите *PlayGuard* и установите его. Новые версии подхватываются автоматически, после проверки: часто через несколько дней после GitHub. PlayGuard знает, что был установлен оттуда, и рекомендует обновляться через магазин.
 - **Вручную** — Скачайте `playguard.zip` из [последнего выпуска](https://github.com/boreale-labs/PlayGuard/releases/latest) и распакуйте его в **корень** SD-карты. Приложение окажется в `sd:/switch/boreale/playguard.nro`, его файлы — в `sd:/config/boreale/playguard/`.
+- **Switch 2** (экспериментально, kaiHEN) — Вместо этого скачайте `playguard-switch2.zip` и распакуйте в корень SD-карты. В Homebrew App Store его нет. [Что там работает](compatibility.md#nintendo-switch-2).
 - **sphaira › GitHub** — Zip-архив выпуска уже содержит запись (`/config/sphaira/github/playguard.json`): после первой установки обновляйте через *GitHub* в sphaira. Если PlayGuard установлен другим способом (Homebrew App Store эту запись не включает), PlayGuard записывает её при запуске, когда на SD-карте есть sphaira, чтобы sphaira предлагала каждый выпуск, как только он появляется на GitHub; *Справка › Запись в меню GitHub в sphaira* (по умолчанию включено) выключает это и удаляет запись.
 
 Необязательный **модуль восстановления** (sysmodule) устанавливается из PlayGuard (*Подключения › Компоненты*) или вручную из отдельного архива (`playguard-rescue.zip`): его тоже распакуйте в корень SD-карты, затем перезапустите консоль. Он окажется в `atmosphere/contents/4200000000505247/` и срабатывает, только когда его просит об этом файл `RESCUE`, — см. [Нет доступа?](troubleshooting.md#нет-доступа).

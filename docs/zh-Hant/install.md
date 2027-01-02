@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # 安裝
 
 如何安裝、更新和移除 PlayGuard，以及它會在 SD 卡上寫入哪些檔案。安裝之後：[開始使用](getting-started.md)。返回 [README](../../README.md)。
@@ -9,6 +9,7 @@
 
 - **Homebrew App Store** / **sphaira 的 App Store**（同一個目錄）——搜尋 *PlayGuard* 並安裝即可。新版本會在審核後自動提供：通常比 GitHub 晚幾天。PlayGuard 知道自己是從那裡安裝的，會建議透過商店更新。
 - **手動**——從[最新版本](https://github.com/boreale-labs/PlayGuard/releases/latest)下載 `playguard.zip`，解壓縮到 SD 卡的**根目錄**。應用程式會放在 `sd:/switch/boreale/playguard.nro`，它的檔案則在 `sd:/config/boreale/playguard/`。
+- **Switch 2**（實驗性，kaiHEN） — 請改為下載 `playguard-switch2.zip`，解壓縮到 SD 卡根目錄。Homebrew App Store 中沒有。[可用功能](compatibility.md#nintendo-switch-2)。
 - **sphaira › GitHub**——版本的 zip 檔已包含對應的項目（`/config/sphaira/github/playguard.json`）：第一次安裝之後，在 sphaira 中從 *GitHub* 更新即可。以其他方式安裝時（Homebrew App Store 不含這個項目），只要 SD 卡上有 sphaira，PlayGuard 就會在啟動時寫入它，這樣每個版本一上到 GitHub，sphaira 就會提供；*說明與關於 › 在 sphaira 的 GitHub 選單中顯示*（預設開啟）可以關閉它並移除該項目。
 
 選用的**復原 sysmodule** 可以從 PlayGuard 安裝（*連線 › 元件*），也可以從它另外的下載檔（`playguard-rescue.zip`）手動安裝：同樣解壓縮到 SD 卡的根目錄，然後重新啟動主機。它會放在 `atmosphere/contents/4200000000505247/`，只有在 `RESCUE` 檔案要求時才會動作——請見[被鎖在外面？](troubleshooting.md#被鎖在外面)。

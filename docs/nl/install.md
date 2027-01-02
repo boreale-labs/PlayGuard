@@ -1,4 +1,4 @@
-<!-- translated from docs/install.md, sha256 581b13dbabc9 -->
+<!-- translated from docs/install.md, sha256 1b8e0e81129b -->
 # Installatie
 
 Hoe je PlayGuard installeert, bijwerkt en verwijdert, en wat het op de SD-kaart schrijft. Eenmaal geïnstalleerd: [aan de slag](getting-started.md). Terug naar de [README](../../README.md).
@@ -9,6 +9,7 @@ Kies er één:
 
 - **Homebrew App Store** / **App Store van sphaira** (dezelfde catalogus) — Zoek naar *PlayGuard* en installeer het. Nieuwe versies worden automatisch opgepikt, na een controle: vaak een paar dagen na GitHub. PlayGuard weet dat het daarvandaan is geïnstalleerd en raadt aan om via de store bij te werken.
 - **Handmatig** — Download `playguard.zip` van de [nieuwste release](https://github.com/boreale-labs/PlayGuard/releases/latest) en pak het uit in de **hoofdmap** van de SD-kaart. De app komt in `sd:/switch/boreale/playguard.nro`, zijn bestanden in `sd:/config/boreale/playguard/`.
+- **Switch 2** (experimenteel, kaiHEN) — Download in plaats daarvan `playguard-switch2.zip` en pak het uit in de hoofdmap van de SD-kaart. Niet in de Homebrew App Store. [Wat daar werkt](compatibility.md#nintendo-switch-2).
 - **sphaira › GitHub** — De zip van de release bevat de vermelding al (`/config/sphaira/github/playguard.json`): werk na een eerste installatie bij via *GitHub* in sphaira. Op een andere manier geïnstalleerd (de Homebrew App Store laat de vermelding weg), schrijft PlayGuard haar bij het opstarten als sphaira op de SD-kaart staat, zodat sphaira elke release aanbiedt zodra die op GitHub staat; *Hulp en info › Vermelding in het GitHub-menu van sphaira* (standaard aan) zet dat uit en verwijdert haar.
 
 De optionele **herstel-sysmodule** wordt geïnstalleerd vanuit PlayGuard (*Verbindingen › Onderdelen*), of met de hand vanuit zijn eigen download (`playguard-rescue.zip`): pak die ook uit in de hoofdmap van de SD-kaart en start de console daarna opnieuw op. Hij komt in `atmosphere/contents/4200000000505247/` en doet alleen iets als een `RESCUE`-bestand daarom vraagt — zie [Buitengesloten?](troubleshooting.md#buitengesloten).
