@@ -188,6 +188,7 @@ else ()
                               ${PLAYGUARD_MODULE}/core/console_info_pure.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/gamecheck_rules.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/forwarder_pack.c
+                              ${CMAKE_CURRENT_SOURCE_DIR}/source/core/sw2_icon_pack.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/gate.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/hbl_lock.c
                               ${CMAKE_CURRENT_SOURCE_DIR}/source/core/owned_log.c

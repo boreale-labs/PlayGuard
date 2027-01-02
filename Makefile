@@ -233,6 +233,8 @@ hbl_lock_SRC   := source/core/hbl_lock.c tests/hbl_lock/test.c
 hbl_lock_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
 forwarder_pack_SRC   := source/core/forwarder_pack.c tests/forwarder_pack/test.c
 forwarder_pack_FLAGS := -std=c11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
+sw2_icon_pack_SRC   := source/core/sw2_icon_pack.c source/core/forwarder_pack.c tests/sw2_icon_pack/test.c
+sw2_icon_pack_FLAGS := -std=c11 -Isource/core
 playlog_SRC   := $(PG)/util/playlog.c tests/playlog/test.c
 playlog_FLAGS := -std=c11 -I$(PG)/util -I$(KIT)/util -I$(KIT)
 owned_log_SRC   := $(PG)/util/playlog.c source/core/owned_log.c tests/owned_log/test.c
