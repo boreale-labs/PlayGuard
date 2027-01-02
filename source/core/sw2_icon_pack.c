@@ -24,6 +24,7 @@
 #define ROMFS_FILE_DATA       0x200
 #define ROMFS_EMPTY           0xFFFFFFFFu
 #define META_TYPE_APPLICATION 0x80
+#define META_PLATFORM_SWITCH2 1
 
 // NCA header offsets (switchbrew NCA).
 #define NCA_MAGIC        0x200
@@ -176,6 +177,8 @@ static void sw2_patch_nacp(uint8_t *nacp, const char *name, const char *author, 
     for (int i = 0; i < 4; i++) put_u64(nacp + 0x3148 + 8 * i, 0);   // their maximums
     nacp[0x3210] = 0;      // play_log_query_capability
     nacp[0x3213] = 0;      // required_network_service_license_on_launch
+    nacp[0x3214] = 3;      // application_error_code_prefix: a Switch 2 only game
+    nacp[0x3217] = 1;      // apparent_platform: a Switch 2 program
 }
 
 // ----------------------------------------------------------------- NCA
@@ -405,6 +408,7 @@ bool sw2_icon_build(const Sw2IconInput *in, FwdBuf *out, uint64_t *out_id)
         uint8_t cnmt[0x20 + 0x10 + 2 * 0x38 + 0x20] = { 0 };
         put_u64(cnmt, id);
         cnmt[0x0C] = META_TYPE_APPLICATION;
+        cnmt[0x0D] = META_PLATFORM_SWITCH2;
         put_u16(cnmt + 0x0E, 0x10);   // extended header size
         put_u16(cnmt + 0x10, 2);      // contents
         put_u64(cnmt + 0x20, id | 0x800);   // patch ID

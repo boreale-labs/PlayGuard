@@ -45,6 +45,13 @@ static size_t npdm(uint8_t *p, uint64_t own, uint64_t lo, uint64_t hi)
     return 0x500;
 }
 
+static const uint8_t *find(const uint8_t *data, size_t size, const void *what, size_t n)
+{
+    for (size_t i = 0; i + n <= size; i++)
+        if (!memcmp(data + i, what, n)) return data + i;
+    return NULL;
+}
+
 int main(void)
 {
     uint8_t meta[0x500];
@@ -78,6 +85,21 @@ int main(void)
         CHECK(nca[0x206] == 1);
         CHECK(rd(nca + 0x208, 8) == rd(nsp.data + 0x10 + i * 0x18 + 8, 8));
         CHECK(rd(nca + 0x210, 8) == id);
+        const size_t nca_size = rd(nca + 0x208, 8);
+        if (i == 1) {   // the control data: a NACP that says "Switch 2"
+            const uint8_t *nacp = find(nca + 0xC00, nca_size - 0xC00, "Trial", 6);
+            REQUIRE(nacp != NULL);
+            CHECK(nacp[0x3214] == 3);
+            CHECK(nacp[0x3217] == 1);
+        }
+        if (i == 2) {   // the content meta: an application of the Switch 2
+            uint8_t head[8];
+            le(head, id, 8);
+            const uint8_t *cnmt = find(nca + 0xC00, nca_size - 0xC00, head, 8);
+            REQUIRE(cnmt != NULL);
+            CHECK(cnmt[0x0C] == 0x80);
+            CHECK(cnmt[0x0D] == 1);
+        }
     }
     fwd_buf_free(&nsp);
     Sw2IconInput none = in;
