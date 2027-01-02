@@ -236,9 +236,9 @@ forwarder_pack_FLAGS := -std=c11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KI
 playlog_SRC   := $(PG)/util/playlog.c tests/playlog/test.c
 playlog_FLAGS := -std=c11 -I$(PG)/util -I$(KIT)/util -I$(KIT)
 owned_log_SRC   := $(PG)/util/playlog.c source/core/owned_log.c tests/owned_log/test.c
-owned_log_FLAGS := -std=gnu11 -Isource -Isource/core -I$(PG) -I$(PG)/core -I$(KIT)/core -I$(KIT)
+owned_log_FLAGS := -std=gnu11 -Isource -Isource/core -I$(PG) -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
 playstats_SRC   := $(PG)/core/playstats_logic.c $(KIT)/core/nacp.c tests/playstats/test.c
-playstats_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/playstats -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
+playstats_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/playstats -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
 playstats_LIBS  := -lz
 
 # C++: the UI-free helpers and flow logic (source/util, source/action), by
@@ -492,7 +492,7 @@ sim_backend_CSRC   := $(KIT)/sim/sim_sysinfo.c $(KIT)/sim/sim_local_time.c $(add
 # at once, and gcov's plain counters then come out wrong (negative ones, that
 # gcovr refuses).
 sim_backend_FLAGS  := $(TEST_CXXFLAGS) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb
-sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb
+sim_backend_CFLAGS := -std=gnu11 -Isource -I$(PG) -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -fprofile-update=atomic -isystem $(STB) -isystem extern/stb -Ilibrary/boreale-link/source
 sim_backend_LIBS   := -pthread -lm
 # A whole text read as a number (header only).
 folders_takeover_SRC  := $(filter-out %.c,$(SECRET_BOX)) $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp source/util/app_paths.cpp $(KIT)/util/app_rename.cpp source/util/forwarders.cpp source/util/folders_takeover.cpp $(KIT)/util/app_nro.cpp $(KIT)/util/update.cpp $(KIT)/util/date.cpp tests/folders_takeover/test.cpp
@@ -594,7 +594,7 @@ FUZZ_SECONDS ?= 30
 FUZZ_CC      ?= clang
 FUZZ_CXX     ?= clang++
 FUZZ_SAN     := -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1
-FUZZ_CFLAGS  := -Wall -Wextra -Wshadow -Werror -D_GLIBCXX_ASSERTIONS $(FUZZ_SAN) -Itests/fuzz -Isource -I$(PG) -I$(PG)/core -I$(KIT) -isystem library/aurore/library/include
+FUZZ_CFLAGS  := -Wall -Wextra -Wshadow -Werror -D_GLIBCXX_ASSERTIONS $(FUZZ_SAN) -Itests/fuzz -Isource -I$(PG) -I$(PG)/core -I$(KIT) -Ilibrary/boreale-link/source -isystem library/aurore/library/include
 zip_read_FUZZ      := $(KIT)/util/zip_read.cpp tests/fuzz/zip_read/fuzz.cpp
 zip_read_FUZZ_LIBS := -lz
 changelog_FUZZ     := $(KIT)/util/date.cpp $(KIT)/util/changelog.cpp $(KIT)/util/update.cpp tests/fuzz/changelog/fuzz.cpp

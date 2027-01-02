@@ -223,6 +223,8 @@ In larger text, Today still fits on one screen: the line above the headline says
 
 Time per game **today**, in the **last 7 days** and **in all**, from the console's own activity log — for every account or **one user account** (the accounts as chips at the top, when the console has several). PlayGuard starts on the account shown last, or on the one set under *Account shown first* (every account, or one; at the bottom of the tab, with *All games*).
 
+The console takes about half a second to give one game's total. PlayGuard keeps those totals on the SD card (`config/boreale/cache/playtime.txt`, shared with the other Boréale homebrews) and asks again only for the games played since, so the first read of a large library is the long one. This is for every account together: one account's times are always asked of the console.
+
 ### At the top
 
 - The accounts as chips, the period and *Export*.

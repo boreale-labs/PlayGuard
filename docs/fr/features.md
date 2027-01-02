@@ -224,6 +224,8 @@ En texte plus grand, *Aujourd'hui* tient toujours sur un écran : la ligne au-de
 
 Temps passé sur chaque jeu **aujourd'hui**, sur les **7 derniers jours** et **depuis toujours**, lu dans le journal d'activité de la console — pour tous les comptes ou **un seul compte utilisateur** (les comptes en puces en haut, quand la console en a plusieurs). PlayGuard s'ouvre sur le dernier compte affiché, ou sur celui choisi dans *Compte affiché en premier* (tous les comptes, ou un seul ; en bas de l'onglet, avec *Tous les jeux*).
 
+La console met environ une demi-seconde à donner le total d'un jeu. PlayGuard garde ces totaux sur la carte SD (`config/boreale/cache/playtime.txt`, partagé avec les autres homebrews Boréale) et ne redemande que les jeux lancés depuis : seule la première lecture d'une grande bibliothèque est longue. Cela vaut pour tous les comptes réunis ; les temps d'un seul compte sont toujours demandés à la console.
+
 ### En haut
 
 - Les comptes en puces, la période et *Exporter*.
