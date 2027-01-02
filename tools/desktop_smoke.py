@@ -5913,6 +5913,19 @@ if SERVER_TERMS:
         shot("12_back")
         if any(e.get("away") for e in json.load(open(lantern_file(data_dir, "sharing.json"), encoding="utf-8"))["servers"].values()):
             fail("agreed again, and the server is still not called")
+        # The setting: what the server requires is on, greyed, and A says what turning it off does.
+        go_to("Sharing with the server", most=8)
+        key("Return")
+        time.sleep(4)
+        shot("13_setting_required_greyed")
+        key("Return")          # the system, required: not switched by itself
+        time.sleep(2)
+        shot("14_setting_required_warned")
+        key("Escape")          # left as it was
+        time.sleep(2)
+        shot("15_setting_kept")
+        key("Escape")
+        time.sleep(2)
         os.killpg(proc.pid, signal.SIGTERM)
         check_exit()
 
