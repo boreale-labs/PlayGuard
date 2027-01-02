@@ -1243,6 +1243,7 @@
         "remake": "Make again",
         "remake_confirm": "Make these protected forwarders again? {}: their rules (the hours, the pause) go into the forwarder itself, where the SD card cannot change them, and the gate's file is checked before it starts.",
         "remade_n": "Made again: {}",
+        "making": "Creating the forwarder {}…",
         "batch_title": "Forwarder {} of {}",
         "batch_made": "Made: {}",
         "batch_failed": "Not made: {}",

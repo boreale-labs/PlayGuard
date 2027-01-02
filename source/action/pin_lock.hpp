@@ -38,6 +38,18 @@ void install();
 // (pt_flow: extra time put back the next day, the alarm turned back on when
 // nothing else says that the time is up), made at once on the UI thread,
 // where every change check runs: no question, no dialog, no wait in between.
+// While alive, the change check of this thread passes: for work on a thread of
+// its own whose change core_change_allowed() already allowed on the UI thread,
+// so that the PIN screen is never opened from there.
+class Cleared
+{
+  public:
+    Cleared();
+    ~Cleared();
+    Cleared(const Cleared&) = delete;
+    Cleared& operator=(const Cleared&) = delete;
+};
+
 class Tightening
 {
   public:

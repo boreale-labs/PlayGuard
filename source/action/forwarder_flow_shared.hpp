@@ -69,13 +69,22 @@ struct Icon
 };
 Icon icon_of(const forwarders::Made& m, const std::vector<uint8_t>& own);
 
-// Builds and installs `m` from its .nro; says how it went (`done_text`, the
-// change history's `kind`, nullptr for none), only when it fails with `quiet`. Protected with
-// the PIN, it goes through the gate as it is now (gate_nro).
-// `nsp_to` (a file of the SD card, "/…"): it is written there as an NSP in
-// place of being installed, and nothing is remembered or recorded.
-bool install(const forwarders::Made& m, bool self, const char* kind = "add_forwarder", const std::string& done_text = "",
-             bool quiet = false, const std::string& nsp_to = "");
+// How install() makes one.
+struct How
+{
+    const char* kind = "add_forwarder";   // the change history's, nullptr for none
+    std::string done_text{};              // "": "<name> added"
+    bool        quiet = false;            // said only when it fails
+    // A file of the SD card ("/…"): written there as an NSP in place of being
+    // installed, and nothing is remembered or recorded.
+    std::string nsp_to{};
+    bool        wait = true;   // a dialog with a spinner meanwhile (false: the caller shows its own)
+};
+// Builds and installs `m` from its .nro on a thread of its own, the screen
+// drawing meanwhile; says how it went, then `done` (UI thread, may be empty).
+// Protected with the PIN, it goes through the gate as it is now (gate_nro).
+// UI thread only: the PIN, when one is to be asked, is asked before it starts.
+void install(const forwarders::Made& m, bool self, How how, std::function<void(bool)> done);
 // One forwarder of a batch: what install() is given for it.
 struct Job
 {
@@ -83,7 +92,7 @@ struct Job
     bool             self = false;
     const char*      kind = nullptr;   // the change history's, nullptr for none
 };
-// Each of `jobs` made quietly, one a frame, so the screen keeps drawing:
+// Each of `jobs` made quietly, one after the other:
 // more than one in a dialog (the one under way, its place in the batch, the
 // bar, how many were made and not; Cancel, B too, stops after the one under
 // way). The PIN, when one is to be asked, once before the first. UI thread
