@@ -1,5 +1,5 @@
 {
- "meta_description": "Родительский контроль Nintendo Switch прямо на консоли: дневной лимит игрового времени, PIN-код, ограничения, игровая активность и сетевые часы. Без мобильного приложения, без аккаунта Nintendo, без интернета.",
+ "meta_description": "Родительский контроль для модифицированной Nintendo Switch (Atmosphère) на самой консоли: дневной лимит игры и PIN. Без телефона, аккаунта Nintendo и интернета.",
  "nav_features": "Возможности",
  "nav_install": "Установка",
  "nav_docs": "Документация",
@@ -173,6 +173,7 @@
  "docs_guide": "Руководство",
  "docs_reference": "Справка",
  "doc_getting-started": "Начало работы",
+ "doc_nintendo-app": "Переход с приложения Nintendo",
  "doc_features": "Возможности",
  "doc_install": "Установка",
  "doc_compatibility": "Совместимость",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "Ни телефона, ни аккаунта",
  "fact_console_text": "Всё настраивается на самой консоли.",
+ "nintendo_app_link": "Раньше пользовались приложением Nintendo?",
  "fact_quiet": "Ничего не остаётся в фоне",
  "fact_quiet_text": "PlayGuard настраивает родительский контроль самой консоли. Он действует и после закрытия PlayGuard.",
  "fact_nintendo": "PlayGuard не обращается к Nintendo",

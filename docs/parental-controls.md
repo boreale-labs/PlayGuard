@@ -1,5 +1,7 @@
 # How the Switch parental controls work
 
+PlayGuard is parental control for a modded Nintendo Switch (Atmosphère), with no phone and no Nintendo account: a daily play-time limit and a PIN, set on the console. This page is the technical reference behind it.
+
 What PlayGuard knows about the console's parental-control service (`pctl`),
 the play timer and the clocks around it: what the public references say, and
 what was found on hardware while building PlayGuard. It is meant to grow:
