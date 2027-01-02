@@ -13,6 +13,7 @@
 
 #include <aurore/cadran/ui/guarded.hpp>
 
+#include "action/first_read.hpp"
 #include "action/overview.hpp"
 #include "action/sidebar_logic.hpp"
 #include "util/config.hpp"
@@ -86,6 +87,7 @@ class MainActivity : public aurore::Activity
     std::shared_ptr<overview::Reading> reading;
     aurore::RepeatingTimer             home_timer;
     int                                play_listener = 0;
+    first_read::Watches                first_reads;
     bool          has_home() const { return this->tiles || this->shore; }
     aurore::View* make_home();
     void          start_home();

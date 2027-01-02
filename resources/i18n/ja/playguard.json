@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "インストール済みのゲームを読み込んでいます",
+        "note": "初回のみです。そのまま操作を続けても、読み込みは進みます。",
+        "play": "プレイ時間を読み込んでいます"
+    },
     "folders": {
         "stopped_title": "データを移動できませんでした",
         "stopped_body": "PlayGuardに必要なファイルをconfig/boreale/playguardに移動できなかったため、何も書き込みません。SDカード（空き容量、エラー）を確認して、PlayGuardをもう一度起動してください。",

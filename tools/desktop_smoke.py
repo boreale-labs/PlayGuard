@@ -361,6 +361,7 @@ SWITCH2HEN = SCENARIO == "switch2hen"
 SWITCH2AGENT = SCENARIO == "switch2agent"
 SWITCH2PROBE = SCENARIO == "switch2probe"
 FIRSTLOOK = SCENARIO == "firstlook"
+FIRSTREAD = SCENARIO == "firstread"
 UPGRADE140 = SCENARIO == "upgrade140"
 BEDTIME = SCENARIO == "bedtime"
 BREAKS = SCENARIO == "breaks"
@@ -487,6 +488,15 @@ env.setdefault("TZ", "UTC")
 env.setdefault("PLAYGUARD_SIM_STILL_FOCUS", "1")
 # And no seasonal decor, whatever the date of the run.
 env.setdefault("PLAYGUARD_SIM_NO_FESTIVE", "1")
+if FIRSTREAD:
+    # No read kept from an earlier run, and a console as slow to name its games
+    # as on a first read: the screen, then the card once it is left.
+    for name in ("activity_all.bin", "games.bin"):
+        path = os.path.join(nand_dir, "cache", name)
+        if os.path.exists(path):
+            os.remove(path)
+    env["PLAYGUARD_SIM_READ_MS"] = "3000"
+    env["PLAYGUARD_SIM_CHECK_MS"] = "5000"
 env["PLAYGUARD_SIM_FOCUS_LOG"] = "1"     # each line focused, by its words (go_to())
 # Aurore writes there, on every loop, its number and whether the screen has
 # settled (AURORE_SETTLE_FILE, a build with AURORE_DEV_TOOLS): pause() waits
@@ -4876,6 +4886,23 @@ if BREAKS:
     if rules().get("nominal") != r["nominal"]:
         fail("the week the parent set changed")
     shot("06_off_again")
+    finish()
+if FIRSTREAD:
+    if not logged("a long operation shown on a whole screen", wait=30):
+        fail("not logged: a long operation shown on a whole screen")
+    time.sleep(9)              # a few games named, the ring under way
+    shot("01_first_read")
+    key("Return")              # A: goes on without waiting
+    if not logged("the screen left: asked", wait=10):
+        fail("not logged: the screen left: asked")
+    if not logged("a long operation shown on a card", wait=10):
+        fail("not logged: a long operation shown on a card")
+    shot("02_first_read_card")
+    # Then the installed games' check, still under way: its card in turn.
+    if not logged("shown on a card: Reading your installed games", wait=40):
+        fail("the installed games' check was not shown")
+    time.sleep(2)
+    shot("03_games_check_card")
     finish()
 if QUIT_CHECK:
     # Closed while the console checks a game's data, minutes for a big game:

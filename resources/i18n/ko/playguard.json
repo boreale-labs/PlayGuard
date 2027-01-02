@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "설치된 게임을 읽는 중",
+        "note": "처음 한 번만 합니다. 계속 사용해도 읽기는 이어집니다.",
+        "play": "플레이 시간을 읽는 중"
+    },
     "folders": {
         "stopped_title": "데이터를 옮길 수 없습니다",
         "stopped_body": "PlayGuard에 필요한 파일을 config/boreale/playguard로 옮길 수 없어 아무것도 쓰지 않습니다. SD 카드(여유 공간, 오류)를 확인한 뒤 PlayGuard를 다시 시작하세요.",

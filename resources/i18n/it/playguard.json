@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "Lettura dei giochi installati",
+        "note": "Solo la prima volta. Puoi continuare, la lettura va avanti da sola.",
+        "play": "Lettura del tuo tempo di gioco"
+    },
     "folders": {
         "stopped_title": "Impossibile spostare i tuoi dati",
         "stopped_body": "Non è stato possibile spostare in config/boreale/playguard un file necessario a PlayGuard, quindi non viene scritto nulla. Controlla la scheda SD (spazio, errori) e riavvia PlayGuard.",

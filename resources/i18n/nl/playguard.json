@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "Je geïnstalleerde games worden gelezen",
+        "note": "Alleen de eerste keer. Je kunt verdergaan, het lezen loopt vanzelf door.",
+        "play": "Je speeltijd wordt gelezen"
+    },
     "folders": {
         "stopped_title": "Je gegevens konden niet worden verplaatst",
         "stopped_body": "Een bestand dat PlayGuard nodig heeft, kon niet naar config/boreale/playguard worden verplaatst, dus er wordt niets weggeschreven. Controleer de SD-kaart (ruimte, fouten) en start PlayGuard opnieuw.",

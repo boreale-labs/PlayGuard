@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "Lendo os jogos instalados",
+        "note": "Só na primeira vez. Você pode continuar, a leitura segue sozinha.",
+        "play": "Lendo seu tempo de jogo"
+    },
     "folders": {
         "stopped_title": "Não foi possível mover seus dados",
         "stopped_body": "Não foi possível mover para config/boreale/playguard um arquivo de que o PlayGuard precisa, então nada é gravado. Verifique o cartão SD (espaço, erros) e abra o PlayGuard de novo.",

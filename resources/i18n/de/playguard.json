@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "Installierte Spiele werden gelesen",
+        "note": "Nur beim ersten Mal. Du kannst weitermachen, das läuft von selbst weiter.",
+        "play": "Deine Spielzeit wird gelesen"
+    },
     "folders": {
         "stopped_title": "Deine Daten konnten nicht verschoben werden",
         "stopped_body": "Eine Datei, die PlayGuard braucht, ließ sich nicht nach config/boreale/playguard verschieben, daher wird nichts geschrieben. Prüfe die SD-Karte (Platz, Fehler) und starte PlayGuard erneut.",

@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "core/calendar.h"
 #include "../core/owned_log.h"
@@ -207,6 +208,18 @@ static bool sim_stat(const SimGame *s, bool first, bool idle_weeks, const PlayAc
     if (!g->week_s && !g->prev_week_s && days_ago >= 7 && days_ago < 30) g->month_s = (u32)share(90 * 60, account);
     for (int k = 0; k < 7; k++) g->day_s[k] = (u32)share(g->day_s[k], account);
     return !account || g->week_s || g->total_s;
+}
+
+// PLAYGUARD_SIM_READ_MS: each game's name takes that long, as a first read on
+// a console asks ns for its control data.
+void playstats_fetch_watched(PlayStats *out, const PlayAccount *account, PlayReadStep step, void *ctx)
+{
+    playstats_fetch_for(out, account);
+    const long ms = sim_env_int("PLAYGUARD_SIM_READ_MS", 0, 0, 60000);
+    for (u32 i = 0; step && i < out->count && !playstats_cancelled(); i++) {
+        usleep((useconds_t)ms * 1000);
+        step(ctx, i + 1, out->count, &out->games[i]);
+    }
 }
 
 void playstats_fetch_for(PlayStats *out, const PlayAccount *account)

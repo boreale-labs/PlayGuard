@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "Lecture de vos jeux installés",
+        "note": "Seulement la première fois. Vous pouvez continuer, la lecture se poursuit.",
+        "play": "Lecture de votre temps de jeu"
+    },
     "folders": {
         "stopped_title": "Vos données n'ont pas pu être déplacées",
         "stopped_body": "Un fichier dont PlayGuard a besoin n'a pas pu être déplacé vers config/boreale/playguard : rien n'est écrit. Vérifiez la carte SD (espace, erreurs), puis redémarrez PlayGuard.",

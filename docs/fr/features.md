@@ -226,6 +226,8 @@ Temps passé sur chaque jeu **aujourd'hui**, sur les **7 derniers jours** et **d
 
 La console met environ une demi-seconde à donner le total d'un jeu. PlayGuard garde ces totaux sur la carte SD (`config/boreale/cache/playtime.txt`, partagé avec les autres homebrews Boréale) et ne redemande que les jeux lancés depuis : seule la première lecture d'une grande bibliothèque est longue. Cela vaut pour tous les comptes réunis ; les temps d'un seul compte sont toujours demandés à la console.
 
+Quand elle est longue, PlayGuard montre où elle en est : les jaquettes au fil de la lecture, le nombre de jeux lus et le temps restant. Elle ne prend tout l'écran que s'il n'y a encore rien à montrer (la première fois, ou cache perdu), et **Ⓐ** continue dans l'application pendant que la lecture se poursuit dans une carte en coin. La première vérification des jeux installés est montrée de la même façon.
+
 ### En haut
 
 - Les comptes en puces, la période et *Exporter*.

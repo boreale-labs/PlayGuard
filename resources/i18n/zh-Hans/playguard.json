@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "正在读取已安装的游戏",
+        "note": "仅首次需要。您可以继续操作，读取会自行进行。",
+        "play": "正在读取游玩时间"
+    },
     "folders": {
         "stopped_title": "无法移动你的数据",
         "stopped_body": "PlayGuard 需要的某个文件无法移动到 config/boreale/playguard，因此不会写入任何内容。请检查 SD 卡（空间、错误），然后重新启动 PlayGuard。",

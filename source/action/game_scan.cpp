@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/game_scan.hpp"
+#include "action/first_read.hpp"
 
 #include <atomic>
 #include <aurore.hpp>
@@ -99,6 +100,20 @@ bool keep_going(void*, const GameFacts*, u32)
 {
     return !ui::quitting() && !s_stop.load();
 }
+
+// The start-up check, said on screen when it is a first read.
+struct Reading
+{
+    bool   watched;
+    size_t total;
+};
+
+bool on_game(void* ctx, const GameFacts* game, u32 done)
+{
+    const auto* reading = static_cast<const Reading*>(ctx);
+    if (reading->watched) first_read::step(first_read::Read::GAMES, done, reading->total, game->app_id, game->name);
+    return keep_going(nullptr, game, done);
+}
 }   // namespace
 
 std::string cache_file()
@@ -161,10 +176,14 @@ void at_start(u32 hos, std::function<void(const game_cache::Cache&)> done)
         if (!check.empty()) {
             // Stopped at the next game when the app quits or a screen waits.
             std::vector<GameFacts> facts(check.size());
+            // Nothing kept from an earlier check: the first one, or lost.
+            Reading reading{ cache->games.empty(), check.size() };
+            if (reading.watched) first_read::begin(first_read::Read::GAMES, 0);
             // The names and keys of games whose entry has not changed are not
             // read again, even in a full check.
             const std::vector<GameFacts> prior = game_cache::prior_for(*cache, check, hos);
-            const u32 checked = gamecheck_check_reusing(check.data(), (u32)check.size(), prior.data(), facts.data(), keep_going, nullptr);
+            const u32 checked = gamecheck_check_reusing(check.data(), (u32)check.size(), prior.data(), facts.data(), on_game, &reading);
+            if (reading.watched) first_read::end(first_read::Read::GAMES);
             for (u32 i = 0; i < checked; i++) game_cache::put(cache.get(), facts[i]);
             complete = checked == check.size();
             if (!complete) aurore::Logger::info("games: check stopped after {} of {} (a screen waits or the app quits)", checked, check.size());

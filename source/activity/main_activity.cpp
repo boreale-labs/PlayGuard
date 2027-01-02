@@ -319,6 +319,7 @@ void MainActivity::onContentAvailable()
         // The frame after the design boards.
         cadran::style_frame(dynamic_cast<aurore::AppletFrame*>(this->getContentView()), this->getView("main_tabs"));
     }
+    this->first_reads = first_read::watch(this);
 
     // B on the sidebar quits (the tabs themselves send B back to the sidebar),
     // but only when pressed twice within 2 s: one stray B never closes the app.

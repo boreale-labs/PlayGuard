@@ -1,4 +1,9 @@
 {
+    "first_read": {
+        "games": "Reading your installed games",
+        "note": "Only the first time. You can go on, it carries on by itself.",
+        "play": "Reading your play time"
+    },
     "folders": {
         "stopped_title": "Your data could not be moved",
         "stopped_body": "A file PlayGuard needs could not be moved to config/boreale/playguard, so nothing is written. Check the SD card (space, errors), then start PlayGuard again.",

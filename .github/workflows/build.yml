@@ -190,7 +190,7 @@ jobs:
         default: smoke forged activity_history server_sharing server_terms server_maintenance
         games: games quit_check bedtime breaks help homebrew_owner game_sessions
         cadran: cadran lock startchild startchildunlocked loading startgate
-        states: gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept
+        states: firstread gate cadranlarge alarm cadranstates hiddentabs mosaic horizon firstlook upgrade140 agentlatest latestkept
         hbmenu: hbmenu outside moved full_backup
         homebrew: homebrew library rescue cadranunlocked horizonunlocked game_covers
         developer: devbuild forwarders game_names atlas_covers server_backup server_services

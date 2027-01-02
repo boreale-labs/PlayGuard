@@ -225,6 +225,8 @@ Time per game **today**, in the **last 7 days** and **in all**, from the console
 
 The console takes about half a second to give one game's total. PlayGuard keeps those totals on the SD card (`config/boreale/cache/playtime.txt`, shared with the other Boréale homebrews) and asks again only for the games played since, so the first read of a large library is the long one. This is for every account together: one account's times are always asked of the console.
 
+While it is long, PlayGuard shows where it is: the games' covers as they are reached, how many are read and how long is left. It takes the whole screen only when nothing is in hand yet (the first time, or after the cache is lost), and **Ⓐ** goes on to the app while the read carries on in a corner card. The first check of the installed games is shown the same way.
+
 ### At the top
 
 - The accounts as chips, the period and *Export*.

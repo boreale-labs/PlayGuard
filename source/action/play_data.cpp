@@ -17,6 +17,7 @@
 #include "util/homebrew_view.hpp"
 #include "util/paths.hpp"
 #include "util/play_cache.hpp"
+#include "action/first_read.hpp"
 #include "action/game_rename.hpp"
 #include "action/homebrews.hpp"
 #include "action/play_journal_flow.hpp"
@@ -59,6 +60,7 @@ struct Entry
 };
 std::map<Key, Entry> s_entries;
 std::map<int, std::function<void()>> s_listeners;
+bool s_first_asked = false;   // every account's first read of the run (first_read)
 int s_next_id = 1;
 
 // What each cache file holds, as a hash of its encoding without the time of
@@ -112,6 +114,11 @@ Entry& entry(const Key& key)
     e.stats   = data;
     e.read_at = std::chrono::steady_clock::time_point::min();
     return e;
+}
+
+void on_name(void*, u32 done, u32 total, const GameStat* g)
+{
+    first_read::step(first_read::Read::PLAY, done, total, g->app_id, g->name);
 }
 
 void save(const Key& key, const PlayStats& stats)
@@ -309,11 +316,17 @@ void fetch(const PlayAccount* account)
         owners = homebrews::owners_text(dated ? date::format(today) : "");
         given  = homebrews::given();
     }
-    aurore::async([key, one, who, known, owned, owners, given]() {
+    const bool watched = !one && !s_first_asked;
+    if (watched) {
+        s_first_asked = true;
+        first_read::begin(first_read::Read::PLAY, known ? known->count : 0);
+    }
+    aurore::async([key, one, who, known, owned, owners, given, watched]() {
         auto data = std::make_shared<PlayStats>();
         playstats_remember(known.get());
         const auto started = std::chrono::steady_clock::now();
-        playstats_fetch_for(data.get(), one ? &who : nullptr);
+        playstats_fetch_watched(data.get(), one ? &who : nullptr, watched ? on_name : nullptr, nullptr);
+        if (watched) first_read::end(first_read::Read::PLAY);
         klog::debug("play", "play log read in {} ms: rc {:#010x}, {} games", (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - started).count(), (unsigned)data->rc, (size_t)data->count);
         std::shared_ptr<const account_time::Days> days;
         if (!one && R_SUCCEEDED(data->rc)) days = std::make_shared<const account_time::Days>(account_time::read(owners));
