@@ -3456,7 +3456,7 @@ if FORWARDERS:
     key("period")
     key("9")
     key("Return")
-    time.sleep(3)
+    time.sleep(4)              # made again on its own thread, then the toast gone
     if version_of_made("Star Atlas") != ["9.9"]:
         fail("Star Atlas's own version was not remembered: " + repr(version_of_made("Star Atlas")))
     key("Return")
