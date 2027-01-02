@@ -1027,6 +1027,12 @@
         "verify_count_err": "No se pudieron comprobar: {}",
         "remove_corrupt": "Quitar los {} dañados",
         "verified_intact": "Datos comprobados el {}: sin daños.",
+        "from": {
+          "installed": "Instalado con {}",
+          "shortcut": "Acceso directo a homebrew añadido con {}",
+          "remove": "Para quitarlo, abre {} y quítalo del menú HOME.",
+          "line": "Instalado con {}: {}"
+        },
         "select_many": "Varios juegos a la vez (Y en un juego)",
         "remove_corrupt_one": "Quitar el juego dañado"
     },

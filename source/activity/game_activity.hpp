@@ -80,6 +80,7 @@ class GameActivity : public aurore::Activity
     AURORE_BIND(aurore::Label,      last,     "ga_last");
     AURORE_BIND(aurore::Label,      first,    "ga_first");
     AURORE_BIND(aurore::Label,      rating,   "ga_rating");
+    AURORE_BIND(aurore::Label,      installer, "ga_installer");
     AURORE_BIND(PlayDaysView,       days,     "ga_days");
     AURORE_BIND(CadranDigits,       today,    "ga_today");
     AURORE_BIND(CadranDigits,       week,     "ga_week");

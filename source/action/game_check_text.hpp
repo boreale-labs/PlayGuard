@@ -42,6 +42,10 @@ std::string issue_text_key(GameIssue issue, const char* part);
 // is not) rather than as a failure.
 bool warn_only(GameIssue issue);
 
+// Whether the notification may say the game cannot start: a problem found,
+// never a state that could not be read (GC_UNKNOWN).
+bool cannot_start(GameIssue issue);
+
 // The system version the game or its update asks for, the higher of the two
 // (MAKEHOSVERSION, 0 when unknown).
 u32 required_hos(const GameFacts& g);
@@ -68,6 +72,8 @@ struct Words
     std::function<std::string(int)> checked_min, checked_h;      // "Checked 12 min ago.", "… 3 h ago."
     std::function<std::string(const std::string&)>    card_one;   // one game waiting for its card
     std::function<std::string(int)>                   card_many;  // several, their names under it
+    std::function<std::string(const std::string& tool, const std::string& names)> from_line;   // "Installed with <tool>: <names>"
+    std::function<std::string(const std::string& tool)> from_remove;                           // how such a game is removed
 };
 
 // The game in a list to keep: "Name (own name)" when it was given another,
@@ -102,6 +108,12 @@ std::string age_text(int64_t checked_at, int64_t now, const Words& w);
 // The card games whose card the console does not see, nothing else wrong
 // with them: insert it to play. Empty when there is none.
 std::string card_note(const std::vector<GameFacts>& games, u32 hos, const Words& w);
+// The titles another tool put on the HOME menu with nothing wrong (not in the
+// list): a line per tool with their names, and how one is removed. Empty when
+// there is none.
+std::string installer_note(const std::vector<GameFacts>& games, u32 hos, const Words& w);
+// How many of `games` PlayGuard may remove: not those another tool installed.
+size_t removable(const std::vector<GameFacts>& games);
 // The line above the list once checked: what was `found` (`none`: nothing),
 // then `age` after a space when nothing was found, " · " otherwise; then
 // each of `notes` on a line of its own. The empty ones are left out.

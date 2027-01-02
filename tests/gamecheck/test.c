@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 
 #include "gamecheck.h"
 #include "core/write_guard.h"
@@ -1218,6 +1219,98 @@ static void test_failed_calls_are_not_absences(void)
     all_closed();
 }
 
+// SeedSwap's sheet for `id` under the test's SD root; NULL `text`: none.
+static void seedswap_sheet(u64 id, const char *text)
+{
+    mkdir("build/host-tests/gamecheck-sd", 0755);
+    mkdir("build/host-tests/gamecheck-sd/switch", 0755);
+    mkdir("build/host-tests/gamecheck-sd/switch/seedswap", 0755);
+    mkdir("build/host-tests/gamecheck-sd/switch/seedswap/home", 0755);
+    char path[256];
+    snprintf(path, sizeof(path), "build/host-tests/gamecheck-sd/switch/seedswap/home/%016llx.ini", (unsigned long long)id);
+    if (!text) {
+        remove(path);
+        return;
+    }
+    FILE *f = fopen(path, "w");
+    CHECK(f);
+    fputs(text, f);
+    fclose(f);
+}
+
+// KaiHEN Game Installer's sheet of `id` with its homebrew mark; NULL: both gone.
+static void kgi_shortcut(u64 id, const char *text)
+{
+    static const char *const DIRS[] = { "", "/switch", "/switch/kgi", "/switch/kgi/home", "/kaihen", "/kaihen/kgi", "/kaihen/kgi/home" };
+    char path[256];
+    for (size_t i = 0; i < sizeof(DIRS) / sizeof(*DIRS); i++) {
+        snprintf(path, sizeof(path), "build/host-tests/gamecheck-sd%s", DIRS[i]);
+        mkdir(path, 0755);
+    }
+    for (int mark = 0; mark < 2; mark++) {
+        if (mark) snprintf(path, sizeof(path), "build/host-tests/gamecheck-sd/kaihen/kgi/home/%016llX.txt", (unsigned long long)id);
+        else snprintf(path, sizeof(path), "build/host-tests/gamecheck-sd/switch/kgi/home/%016llx.ini", (unsigned long long)id);
+        if (!text) {
+            remove(path);
+            continue;
+        }
+        FILE *f = fopen(path, "w");
+        CHECK(f);
+        fputs(mark ? "" : text, f);
+        fclose(f);
+    }
+}
+
+// A game SeedSwap installed, its program key unreadable: nothing is wrong with
+// it, and nothing of it is removed or checked.
+static void test_seedswap(void)
+{
+    const u64 id = 0x0100000000010000ULL;
+    reset();
+    FakeGame *g = add_game(id, "Fine");
+    add_meta(g, NcmContentMetaType_Application, NcmStorageId_SdCard, 0);
+    C.rights_rc = 0x9A0;
+    // The sheet: this game, installed to the end, at version 0.
+    seedswap_sheet(id, "app=0100000000010000\ncomplete=1\nwhere=sd\nname=Fine\nkey=00000100000000010000000080000000\n");
+    scan();
+    const GameFacts *f = facts(id);
+    CHECK(f->installer == GC_BY_SEEDSWAP && !f->shortcut && f->rights_unread && !f->check_failed);
+    CHECK(f->failed_call == GC_CALL_RIGHTS_ID && f->failed_rc == 0x9A0);
+    CHECK(issue_of(id) == GC_OK);
+    // Another problem is still reported, with no removal and no check.
+    GameFacts broken = *f;
+    broken.files_missing = true;
+    CHECK(gamecheck_classify(&broken, CURRENT) == GC_FILES_MISSING);
+    CHECK((gamecheck_actions(&broken, GC_FILES_MISSING) & (GA_REMOVE | GA_VERIFY | GA_REMOVE_UPDATE | GA_REMOVE_ADDON)) == 0);
+    CHECK(gamecheck_recommended(&broken, GC_FILES_MISSING, CURRENT) == 0);
+    // PlayGuard's own earlier verdict of "corrupt" does not count.
+    broken.files_missing = false;
+    broken.verified = GC_VERIFIED_CORRUPT;
+    CHECK(gamecheck_classify(&broken, CURRENT) == GC_OK);
+    // KaiHEN Game Installer's sheet of a homebrew shortcut, and a Home Tiles tile.
+    seedswap_sheet(id, NULL);
+    kgi_shortcut(id, "app=0100000000010000\ncomplete=1\nkey=00000100000000010000000080000000\n");
+    scan();
+    CHECK(facts(id)->installer == GC_BY_KGI && facts(id)->shortcut && issue_of(id) == GC_OK);
+    kgi_shortcut(id, NULL);
+    reset();
+    add_meta(add_game(0x0400F00000000000ULL, "Tile"), NcmContentMetaType_Application, NcmStorageId_SdCard, 0);
+    scan();
+    CHECK(facts(0x0400F00000000000ULL)->installer == GC_BY_HOME_TILES && facts(0x0400F00000000000ULL)->shortcut);
+    reset();
+    g = add_game(id, "Fine");
+    add_meta(g, NcmContentMetaType_Application, NcmStorageId_SdCard, 0);
+    C.rights_rc = 0x9A0;
+    // A sheet of an install cut short, or none: unknown, as any other game.
+    seedswap_sheet(id, "app=0100000000010000\ncomplete=0\nkey=00000100000000010000000080000000\n");
+    scan();
+    CHECK(!facts(id)->installer && issue_of(id) == GC_UNKNOWN);
+    seedswap_sheet(id, NULL);
+    scan();
+    CHECK(!facts(id)->installer && issue_of(id) == GC_UNKNOWN);
+    all_closed();
+}
+
 static void test_without_services(void)
 {
     // No ncm: only what ns says, nothing reported missing for want of it.
@@ -1677,6 +1770,7 @@ static void test_verify(void)
 
 int main(void)
 {
+    test_seedswap();
     test_tables();
     test_card();
     test_rules();

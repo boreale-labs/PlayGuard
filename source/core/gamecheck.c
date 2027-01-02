@@ -6,12 +6,16 @@
 #include <string.h>
 
 #include "core/nacp.h"
+#include "core/seedswap.h"
 #include "core_log.h"
 #include "core/write_guard.h"
 
 #include <time.h>
 
 #define LOGM "games"
+#ifndef GAMECHECK_SD_ROOT
+#define GAMECHECK_SD_ROOT "sdmc:"   // the SD card, where SeedSwap keeps its sheets (host tests: a folder)
+#endif
 #define LLU(v) ((unsigned long long)(v))
 
 #define RECORD_CHUNK  64
@@ -138,6 +142,16 @@ typedef struct {
     bool reuse_meta;          // the contents and their system versions are the prior's (see read_contents)
 } Scan;
 
+// A console call that failed while `g` was checked: logged with its code,
+// the first kept for the game's details.
+static void note_failure(GameFacts *g, u8 call, Result rc)
+{
+    CORE_LOG_W(LOGM, "check %016llx: %s failed (rc 0x%x)", LLU(g->app_id), gamecheck_call_name(call), (unsigned)rc);
+    if (g->failed_call) return;
+    g->failed_call = call;
+    g->failed_rc = rc;
+}
+
 // One content (the game or its update) on its storage: known there, its
 // files present, the system version and key generation it asks for, its
 // ticket.
@@ -157,7 +171,9 @@ static void check_meta(GameFacts *g, const NsApplicationContentMetaStatus *m, Sc
     bool has = false;
     // A call that fails says nothing of the content: unknown, not missing
     // (a game would be offered for removal for a busy storage).
-    if (R_FAILED(ncmContentMetaDatabaseHas(&s->db, &has, &key))) {
+    Result rc = ncmContentMetaDatabaseHas(&s->db, &has, &key);
+    if (R_FAILED(rc)) {
+        note_failure(g, GC_CALL_META_HAS, rc);
         g->check_failed = true;
         return;
     }
@@ -181,14 +197,18 @@ static void check_meta(GameFacts *g, const NsApplicationContentMetaStatus *m, Sc
     NcmContentInfo infos[CONTENT_CHUNK];
     for (s32 start = 0;;) {
         s32 got = 0;
-        if (R_FAILED(ncmContentMetaDatabaseListContentInfo(&s->db, &got, infos, CONTENT_CHUNK, &key, start))) {
+        rc = ncmContentMetaDatabaseListContentInfo(&s->db, &got, infos, CONTENT_CHUNK, &key, start);
+        if (R_FAILED(rc)) {
+            note_failure(g, GC_CALL_META_LIST, rc);
             g->check_failed = true;
             break;
         }
         if (got <= 0) break;
         for (s32 i = 0; i < got; i++) {
             bool present = false;
-            if (R_FAILED(ncmContentStorageHas(&s->cs, &present, &infos[i].content_id))) {
+            rc = ncmContentStorageHas(&s->cs, &present, &infos[i].content_id);
+            if (R_FAILED(rc)) {
+                note_failure(g, GC_CALL_CONTENT_HAS, rc);
                 g->check_failed = true;
                 continue;
             }
@@ -208,9 +228,13 @@ static void check_meta(GameFacts *g, const NsApplicationContentMetaStatus *m, Sc
             if (known) {
                 memcpy(&rights.rights_id, known->rights_id, sizeof(known->rights_id));
                 rights.key_generation = known->key_generation;
-            } else if (R_FAILED(ncmContentStorageGetRightsIdFromContentId(&s->cs, &rights, &infos[i].content_id, FsContentAttributes_All))) {
-                g->check_failed = true;
-                continue;
+            } else {
+                rc = ncmContentStorageGetRightsIdFromContentId(&s->cs, &rights, &infos[i].content_id, FsContentAttributes_All);
+                if (R_FAILED(rc)) {
+                    note_failure(g, GC_CALL_RIGHTS_ID, rc);
+                    g->rights_unread = true;
+                    continue;
+                }
             }
             if (g->rights_count < GAMECHECK_MAX_RIGHTS) {
                 GameRights *kept = &g->rights[g->rights_count++];
@@ -267,9 +291,10 @@ static void read_contents(GameFacts *g, Scan *sc)
     for (s32 index = 0;;) {
         s32 got = 0;
         const u64 t_list = now_ns();
-        const bool listed = R_SUCCEEDED(nsListApplicationContentMetaStatus(g->app_id, index, metas, META_CHUNK, &got));
+        const Result rc = nsListApplicationContentMetaStatus(g->app_id, index, metas, META_CHUNK, &got);
         s_timing.contents_list_ns += now_ns() - t_list;
-        if (!listed) {
+        if (R_FAILED(rc)) {
+            note_failure(g, GC_CALL_LIST_CONTENTS, rc);
             g->check_failed = true;
             break;
         }
@@ -295,6 +320,27 @@ static void read_contents_kept(GameFacts *g, const GameFacts *p, Scan *sc)
         note_content(g, &m, sc, &all_card);
     }
     g->card_only = g->meta_count > 0 && all_card;
+}
+
+// Which tool put the title on the HOME menu, if one did: the sheet SeedSwap or
+// KaiHEN Game Installer wrote of it (its name when the console gives none), or
+// one of Home Tiles' own IDs.
+static void check_installer(GameFacts *g)
+{
+    CoreSeedswapSheet sheet;
+    if (core_home_tiles_id(g->app_id)) {
+        g->installer = GC_BY_HOME_TILES;
+        g->shortcut = true;
+    } else if (g->has_base && core_seedswap_sheet(GAMECHECK_SD_ROOT, g->app_id, &sheet) &&
+               core_seedswap_installed(&sheet, g->has_base, g->base_version, g->needs_ticket)) {
+        g->installer = sheet.by == CORE_HOME_BY_KGI ? GC_BY_KGI : GC_BY_SEEDSWAP;
+        g->shortcut = sheet.homebrew;
+        if (!g->name[0]) nacp_copy_utf8(g->name, sizeof(g->name), sheet.name);
+    } else {
+        return;
+    }
+    CORE_LOG_D(LOGM, "check %016llx: put on the HOME menu by %s%s%s", LLU(g->app_id), gamecheck_installer_name(g->installer),
+               g->shortcut ? " (homebrew shortcut)" : "", g->rights_unread ? ", its program key unread as expected" : "");
 }
 
 // A game's name and icon: ns' cache first, what the HOME menu itself draws
@@ -337,13 +383,15 @@ static void check_game(GameFacts *g, NsApplicationControlData *cd, Scan *sc)
         sc->reuse_meta = true;
         read_contents_kept(g, p, sc);
         sc->reuse_meta = false;
-        if (g->meta_missing || g->storage_unavailable || g->check_failed) {
+        if (g->meta_missing || g->storage_unavailable || g->check_failed || g->rights_unread) {
             *g = saved;
             read_contents(g, sc);
         }
     } else {
         read_contents(g, sc);
     }
+    check_installer(g);
+    gamecheck_settle(g);
     t2 = now_ns();
     s_timing.contents_ns += t2 - t;
     t = t2;

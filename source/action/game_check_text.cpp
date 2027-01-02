@@ -53,6 +53,11 @@ bool warn_only(GameIssue issue)
            issue == GC_LAUNCH_VERSION;
 }
 
+bool cannot_start(GameIssue issue)
+{
+    return issue != GC_OK && issue != GC_UNKNOWN;
+}
+
 u32 required_hos(const GameFacts& g)
 {
     return g.patch_required_hos > g.base_required_hos ? g.patch_required_hos : g.base_required_hos;
@@ -60,8 +65,12 @@ u32 required_hos(const GameFacts& g)
 
 std::string fix_key(const GameFacts& g, GameIssue issue, u32 current_hos)
 {
+    // Another tool's: removed and installed again from there, never from here.
+    if (g.installer && (issue == GC_ARCHIVED || issue == GC_NO_BASE || issue == GC_FILES_MISSING || issue == GC_CORRUPT ||
+                       issue == GC_NEEDS_VERIFY || issue == GC_TICKET_MISSING || issue == GC_LAUNCH_REFUSED || issue == GC_NO_CONTROL))
+        return "playguard/games/from/remove";
     // Only the update too new: playing without it is the other way out.
-    if (issue == GC_FIRMWARE_TOO_OLD && g.patch_required_hos > current_hos && g.base_required_hos <= current_hos)
+    if (issue == GC_FIRMWARE_TOO_OLD && !g.installer && g.patch_required_hos > current_hos && g.base_required_hos <= current_hos)
         return "playguard/games/issues/firmware/fix_update";
     if (issue == GC_KEY_TOO_NEW) return "playguard/games/issues/firmware/fix";
     if (gamecheck_card_game(&g)) {
@@ -153,6 +162,30 @@ std::string card_note(const std::vector<GameFacts>& games, u32 hos, const Words&
     if (waiting.empty()) return "";
     if (waiting.size() == 1) return w.card_one(w.name(waiting[0]));
     return w.card_many((int)waiting.size()) + name_lines(waiting, w);
+}
+
+std::string installer_note(const std::vector<GameFacts>& games, u32 hos, const Words& w)
+{
+    std::string text;
+    for (u8 by = GC_BY_NONE + 1; by < GC_BY_COUNT; by++) {
+        std::string names;
+        size_t n = 0;
+        for (const GameFacts& g : games) {
+            if (g.installer != by || gamecheck_classify(&g, hos) != GC_OK) continue;
+            if (n < NAMES_SHOWN) names += (n ? ", " : "") + w.name(g);
+            n++;
+        }
+        if (!n) continue;
+        if (n > NAMES_SHOWN) names += ", …";
+        const std::string tool = gamecheck_installer_name(by);
+        text += (text.empty() ? "" : "\n") + w.from_line(tool, names) + "\n" + w.from_remove(tool);
+    }
+    return text;
+}
+
+size_t removable(const std::vector<GameFacts>& games)
+{
+    return (size_t)std::count_if(games.begin(), games.end(), [](const GameFacts& g) { return !g.installer; });
 }
 
 std::string result_line(const std::string& found, bool none, const std::string& age,

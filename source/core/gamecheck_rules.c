@@ -36,6 +36,26 @@ u8 gamecheck_max_key_generation(u32 hos)
     return max;
 }
 
+const char *gamecheck_installer_name(u8 installer)
+{
+    static const char *const NAMES[GC_BY_COUNT] = { "", "SeedSwap", "KaiHEN Game Installer", "Home Tiles" };
+    return installer < GC_BY_COUNT ? NAMES[installer] : "";
+}
+
+const char *gamecheck_call_name(u8 call)
+{
+    static const char *const NAMES[GC_CALL_COUNT] = {
+        "", "nsListApplicationContentMetaStatus", "ncmContentMetaDatabaseHas", "ncmContentMetaDatabaseListContentInfo",
+        "ncmContentStorageHas", "ncmContentStorageGetRightsIdFromContentId",
+    };
+    return call < GC_CALL_COUNT ? NAMES[call] : "";
+}
+
+void gamecheck_settle(GameFacts *g)
+{
+    if (g->rights_unread && !g->installer) g->check_failed = true;
+}
+
 u32 gamecheck_installed_version(const GameFacts *g)
 {
     u32 v = g->has_base ? g->base_version : 0;
@@ -85,7 +105,8 @@ GameIssue gamecheck_classify(const GameFacts *g, u32 current_hos)
     if (g->storage_unavailable) return GC_STORAGE_UNAVAILABLE;
     if (!g->has_base && !absent) return GC_NO_BASE;
     if (g->meta_missing || g->files_missing) return GC_FILES_MISSING;
-    if (g->verified == GC_VERIFIED_CORRUPT) return GC_CORRUPT;
+    // PlayGuard's check would read the file the installer rewrote: not a verdict.
+    if (g->verified == GC_VERIFIED_CORRUPT && !g->installer) return GC_CORRUPT;
     // Checked intact since: the console's flag alone says no more.
     if (!absent && g->view_ok && (g->view_flags & GC_VIEW_NEEDS_VERIFY) && g->verified != GC_VERIFIED_INTACT) return GC_NEEDS_VERIFY;
     const u8 max_key = gamecheck_max_key_generation(current_hos);
@@ -110,7 +131,7 @@ u32 gamecheck_actions(const GameFacts *g, GameIssue issue)
     if (issue == GC_OK || issue == GC_STORAGE_UNAVAILABLE || issue >= GC_ISSUE_COUNT) return 0;
     // Nothing is known of it: a check again, never a removal.
     const bool card = gamecheck_card_game(g), absent = gamecheck_card_absent(g);
-    if (issue == GC_UNKNOWN) return g->has_base && !absent ? GA_VERIFY : 0;
+    if (issue == GC_UNKNOWN) return g->has_base && !absent && !g->installer ? GA_VERIFY : 0;
     // A card game is not installed again: removing it only loses what the
     // console keeps of it, its update at most.
     u32 actions = card ? 0 : GA_REMOVE;
@@ -124,6 +145,9 @@ u32 gamecheck_actions(const GameFacts *g, GameIssue issue)
     }
     if (!absent && launch_version_stale(g)) actions |= GA_RESET_LAUNCH;
     if (g->has_base && !absent && issue != GC_ARCHIVED && issue != GC_NO_BASE) actions |= GA_VERIFY;
+    // Removed here, the installer's sheet and files would stay behind, and a
+    // check of the data would likely call its copy corrupt: both are left to it.
+    if (g->installer) actions &= GA_RESET_LAUNCH;
     return actions;
 }
 

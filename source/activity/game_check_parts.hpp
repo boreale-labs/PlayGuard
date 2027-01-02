@@ -33,6 +33,8 @@ using game_verify_flow::Verified;
 // Covers a row, as in All games: as many as the screen's width takes.
 constexpr int COLUMNS = (int)((1280 - 2 * 60) / GameTile::WIDTH);
 
+// "Installed with <tool>", or the homebrew shortcut's line (g.installer set).
+std::string installer_text(const GameFacts& g);
 std::string game_name(const GameFacts& g);
 // A section's heading with its count. "Fix here" is not said where games
 // cannot be changed (a Switch 2).

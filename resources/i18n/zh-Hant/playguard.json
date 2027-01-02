@@ -1027,6 +1027,12 @@
         "verify_count_err": "無法檢查:{}",
         "remove_corrupt": "刪除 {} 個已損壞的",
         "verified_intact": "資料已於 {} 檢查:完好。",
+        "from": {
+          "installed": "透過 {} 安裝",
+          "shortcut": "透過 {} 新增的自製軟體捷徑",
+          "remove": "若要移除，請開啟 {}，將其從 HOME 選單中移除。",
+          "line": "透過 {} 安裝：{}"
+        },
         "select_many": "同時處理多個遊戲(在遊戲上按 Y)",
         "remove_corrupt_one": "刪除已損壞的遊戲"
     },

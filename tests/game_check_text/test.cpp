@@ -50,6 +50,8 @@ game_check_text::Words words()
     w.checked_h = [](int n) { return std::to_string(n) + " h ago."; };
     w.card_one = [](const std::string& name) { return "insert " + name; };
     w.card_many = [](int n) { return std::to_string(n) + " cards"; };
+    w.from_line = [](const std::string& tool, const std::string& names) { return tool + ": " + names; };
+    w.from_remove = [](const std::string& tool) { return "remove in " + tool; };
     return w;
 }
 }   // namespace
@@ -98,7 +100,31 @@ static void test_cards()
     CHECK(fix_key(card(2, "Seven"), GC_LAUNCH_REFUSED, hos) == "playguard/games/issues/card/fix");
 }
 
+static void test_seedswap()
+{
+    using namespace game_check_text;
+    const Words w = words();
+    const u32 hos = MAKEHOSVERSION(20, 0, 0);
+    GameFacts a = fine(4, "Four"), b = fine(5, "Five");
+    a.installer = GC_BY_SEEDSWAP;
+    b.installer = GC_BY_KGI;
+    CHECK(installer_note({ fine(1, "Fine") }, hos, w).empty());
+    CHECK(installer_note({ a, fine(1, "Fine"), b }, hos, w) == "SeedSwap: Four\nremove in SeedSwap\nKaiHEN Game Installer: Five\nremove in KaiHEN Game Installer");
+    CHECK(removable({ a, fine(1, "Fine"), b }) == 1);
+    // A problem of it points to SeedSwap, never to a removal here.
+    CHECK(fix_key(a, GC_FILES_MISSING, hos) == "playguard/games/from/remove");
+    CHECK(fix_key(a, GC_NO_CONTROL, hos) == "playguard/games/from/remove");
+    CHECK(fix_key(a, GC_UNKNOWN, hos) == "playguard/games/issues/unknown/fix");
+}
+
 static void test_warnings()
+{
+    using game_check_text::cannot_start;
+    CHECK(!cannot_start(GC_OK) && !cannot_start(GC_UNKNOWN));
+    CHECK(cannot_start(GC_FILES_MISSING) && cannot_start(GC_NO_CONTROL));
+}
+
+static void test_warning_colours()
 {
     using namespace game_check_text;
     // The game is there, something around it is not: a warning.
@@ -243,6 +269,8 @@ static void test_list()
 
 int main()
 {
+    test_warning_colours();
+    test_seedswap();
     test_keys();
     test_cards();
     test_warnings();

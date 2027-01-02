@@ -1027,6 +1027,12 @@
         "verify_count_err": "无法检查:{}",
         "remove_corrupt": "删除 {} 个已损坏的",
         "verified_intact": "数据已于 {} 检查:完好。",
+        "from": {
+          "installed": "通过 {} 安装",
+          "shortcut": "通过 {} 添加的自制软件快捷方式",
+          "remove": "要移除它，请打开 {}，将其从 HOME 菜单中移除。",
+          "line": "通过 {} 安装：{}"
+        },
         "select_many": "同时处理多个游戏(在游戏上按 Y)",
         "remove_corrupt_one": "删除已损坏的游戏"
     },

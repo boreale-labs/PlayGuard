@@ -565,10 +565,11 @@ void GameCheckActivity::show()
         // A section's own cells go with it: Aurore would still give the
         // focus to a visible cell inside a box that is gone.
         if (category == GC_CAT_REINSTALL) {
-            group.remove_all->setText(aurore::getStr("playguard/games/remove_all", (int)shown.size()));
+            const size_t removable = game_check_text::removable(group.games);
+            group.remove_all->setText(aurore::getStr("playguard/games/remove_all", (int)removable));
             ui::set_visible(group.save, !shown.empty());
             ui::set_visible(group.send, !shown.empty());
-            ui::set_visible(group.remove_all, !shown.empty() && !app::read_only() &&
+            ui::set_visible(group.remove_all, removable && !app::read_only() &&
                                                   settings_facts::on_this_model(settings_rules::Setting::ChangeGames));
         }
         if (category == GC_CAT_VERIFY) {
@@ -635,7 +636,8 @@ void GameCheckActivity::show()
         if (this->cache.checked_at > 0) time_local_now(&now, nullptr);
         const std::string age = game_check_text::age_text(this->cache.checked_at, (int64_t)now, w);
         const std::string truncated = this->cache.truncated ? aurore::getStr("playguard/games/truncated", (int)count) : "";
-        const std::vector<std::string> notes = { truncated, game_check_text::card_note(this->cache.games, hos, w) };
+        const std::vector<std::string> notes = { truncated, game_check_text::card_note(this->cache.games, hos, w),
+                                                 game_check_text::installer_note(this->cache.games, hos, w) };
         if (clear) {
             this->all_clear.title->setText(found);
             this->all_clear.text->setText(game_check_text::result_line(age, true, "", notes));

@@ -1027,6 +1027,12 @@
         "verify_count_err": "확인 불가: {}",
         "remove_corrupt": "손상된 {}개 삭제",
         "verified_intact": "데이터 확인됨({}): 정상.",
+        "from": {
+          "installed": "{}(으)로 설치됨",
+          "shortcut": "{}(으)로 추가한 홈브루 바로가기",
+          "remove": "제거하려면 {}을(를) 열고 HOME 메뉴에서 제거하세요.",
+          "line": "{}(으)로 설치됨: {}"
+        },
         "select_many": "여러 게임 한꺼번에 (게임에서 Y)",
         "remove_corrupt_one": "손상된 게임 삭제"
     },

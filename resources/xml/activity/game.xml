@@ -35,6 +35,7 @@
                     <aurore:Label id="ga_last" text="" fontSize="16" marginTop="3" textColor="@theme/cadran/text2" visibility="gone"/>
                     <aurore:Label id="ga_first" text="" fontSize="16" marginTop="3" textColor="@theme/cadran/text2" visibility="gone"/>
                     <aurore:Label id="ga_rating" text="" fontSize="16" marginTop="3" textColor="@theme/cadran/text2" visibility="gone"/>
+                    <aurore:Label id="ga_installer" text="" fontSize="16" marginTop="3" textColor="@theme/cadran/text2" visibility="gone"/>
                 </aurore:Box>
             </aurore:Box>
             <aurore:Box axis="row" alignItems="stretch" marginBottom="14">

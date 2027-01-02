@@ -1027,6 +1027,12 @@
         "verify_count_err": "Nicht prüfbar: {}",
         "remove_corrupt": "Die {} beschädigten entfernen",
         "verified_intact": "Daten geprüft am {}: intakt.",
+        "from": {
+          "installed": "Mit {} installiert",
+          "shortcut": "Homebrew-Verknüpfung, mit {} hinzugefügt",
+          "remove": "Zum Entfernen öffne {} und entferne es dort aus dem HOME-Menü.",
+          "line": "Mit {} installiert: {}"
+        },
         "select_many": "Mehrere Spiele auf einmal (Y auf einem Spiel)",
         "remove_corrupt_one": "Beschädigtes Spiel entfernen"
     },

@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "activity/game_activity.hpp"
+#include "activity/game_check_parts.hpp"
 
 #include <algorithm>
 #include <cstring>
@@ -187,7 +188,11 @@ void GameActivity::show_played()
     }
     std::string rated;
     bool blocked = false;
-    if (const GameFacts* facts = rating_flow::facts_of(g.app_id)) {
+    const GameFacts* facts = rating_flow::facts_of(g.app_id);
+    const bool from_tool = facts && facts->installer;
+    if (from_tool) installer->setText(game_check_parts::installer_text(*facts));
+    ui::set_visible(installer.getView(), from_tool);
+    if (facts) {
         PctlStatus st = {};
         pctl_status_fetch(&st);
         rated = rating_flow::game_rating(st, *facts);

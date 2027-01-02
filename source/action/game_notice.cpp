@@ -4,6 +4,7 @@
 #include <aurore.hpp>
 #include <string>
 
+#include "action/game_check_text.hpp"
 #include "action/game_scan.hpp"
 #include "action/notices.hpp"
 #include "action/play_data.hpp"
@@ -35,12 +36,16 @@ void at_start()
 
 void note(const std::vector<GameFacts>& games, u32 hos)
 {
-    s_checked = (int)games.size();
     std::vector<std::string> names;
+    bool unknown = false;
     for (const GameFacts& g : games) {
-        if (gamecheck_classify(&g, hos) == GC_OK) continue;
+        const GameIssue issue = gamecheck_classify(&g, hos);
+        unknown |= issue == GC_UNKNOWN;
+        if (!game_check_text::cannot_start(issue)) continue;
         names.push_back(play_data::installed_name(g));
     }
+    // A game whose state is unknown: not "all OK" either.
+    s_checked = unknown ? -1 : (int)games.size();
     if (names.empty()) {
         notices::clear("games");
         return;

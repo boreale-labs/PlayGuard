@@ -52,7 +52,9 @@ std::string cause_text(const GameFacts& g, GameIssue issue, u32 current_hos)
 
 std::string fix_text(const GameFacts& g, GameIssue issue, u32 current_hos)
 {
-    return aurore::getStr(game_check_text::fix_key(g, issue, current_hos));
+    const std::string key = game_check_text::fix_key(g, issue, current_hos);
+    if (g.installer && key == "playguard/games/from/remove") return aurore::getStr(key, std::string(gamecheck_installer_name(g.installer)));
+    return aurore::getStr(key);
 }
 
 // What the console reports, for a hardware test (developer mode): not worded.
@@ -64,6 +66,12 @@ std::string developer_text(const GameFacts& g)
                        g.needs_ticket ? (g.ticket_missing ? "missing" : "present") : "none", (int)g.meta_count);
 }
 }   // namespace
+
+std::string installer_text(const GameFacts& g)
+{
+    return aurore::getStr(g.shortcut ? "playguard/games/from/shortcut" : "playguard/games/from/installed",
+                          std::string(gamecheck_installer_name(g.installer)));
+}
 
 std::string game_name(const GameFacts& g)
 {
@@ -91,6 +99,8 @@ game_check_text::Words words()
     w.checked_h = [](int n) { return aurore::getStr("playguard/games/checked_h", n); };
     w.card_one = [](const std::string& name) { return aurore::getStr("playguard/games/card_absent_one", name); };
     w.card_many = [](int n) { return aurore::getStr("playguard/games/card_absent", n); };
+    w.from_line = [](const std::string& tool, const std::string& names) { return aurore::getStr("playguard/games/from/line", tool, names); };
+    w.from_remove = [](const std::string& tool) { return aurore::getStr("playguard/games/from/remove", tool); };
     return w;
 }
 
@@ -159,6 +169,11 @@ aurore::Box* details_view(const GameFacts& g, GameIssue issue, u32 current_hos, 
     auto* problem = kit::label(short_text(g, issue), 17, warn_only(issue) ? "cadran/amber" : "cadran/coral");
     problem->setMarginTop(4);
     titles->addView(problem);
+    if (g.installer) {
+        auto* from = kit::label(installer_text(g), 15.5f, "cadran/text3");
+        from->setMarginTop(3);
+        titles->addView(from);
+    }
     head->addView(titles);
     box->addView(head);
 
@@ -182,6 +197,8 @@ aurore::Box* details_view(const GameFacts& g, GameIssue issue, u32 current_hos, 
     std::string footer = aurore::getStr("playguard/games/id", title_id::text(g.app_id));
     if (g.display_version[0]) footer += " · " + aurore::getStr("playguard/games/version", std::string(g.display_version));
     if (g.verified == GC_VERIFIED_INTACT) footer += "\n" + aurore::getStr("playguard/games/verified_intact", ui::time_text(g.verified_at));
+    // The console call that failed and its code, as a report needs them.
+    if (g.failed_call) footer += std::string("\n") + gamecheck_call_name(g.failed_call) + " · " + ui::rc_text(g.failed_rc, false);
     if (app::dev_mode()) footer += "\n" + developer_text(g);
     aurore::Label* foot = kit::label(footer, 15.5f, "cadran/text3");
     foot->setMarginTop(14);

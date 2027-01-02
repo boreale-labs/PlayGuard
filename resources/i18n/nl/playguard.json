@@ -1027,6 +1027,12 @@
         "verify_count_err": "Niet te controleren: {}",
         "remove_corrupt": "De {} beschadigde verwijderen",
         "verified_intact": "Gegevens gecontroleerd op {}: intact.",
+        "from": {
+          "installed": "Geïnstalleerd met {}",
+          "shortcut": "Homebrew-snelkoppeling toegevoegd met {}",
+          "remove": "Open {} en verwijder het daar uit het HOME-menu.",
+          "line": "Geïnstalleerd met {}: {}"
+        },
         "select_many": "Meerdere spellen tegelijk (Y op een spel)",
         "remove_corrupt_one": "Beschadigd spel verwijderen"
     },

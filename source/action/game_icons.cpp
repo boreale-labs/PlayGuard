@@ -1,5 +1,6 @@
 // Copyright (C) 2026 JigSawFr.  GPLv3-or-later (see LICENSE).
 #include "action/game_icons.hpp"
+#include "core/seedswap.h"
 
 #include <aurore.hpp>
 #include <algorithm>
@@ -68,6 +69,16 @@ int upload(const Pixels& p)
     return nvgCreateImageRGBA(aurore::Application::getNVGContext(), p.width, p.height, 0, p.rgba.data());
 }
 
+// The picture SeedSwap kept of a game it installed (core/seedswap.h), empty
+// when it keeps none.
+Bytes seedswap_icon(u64 app_id)
+{
+    CoreSeedswapSheet sheet;
+    std::string data;
+    if (!core_seedswap_sheet("sdmc:", app_id, &sheet) || !sheet.icon_path[0] || !paths::read_file(sheet.icon_path, data)) return {};
+    return Bytes(data.begin(), data.end());
+}
+
 void read_queued()
 {
     if (s.busy || s.queued.empty()) return;
@@ -106,6 +117,13 @@ void read_queued()
             PlayIcon& icon = (*wanted)[places[k]];
             icon.jpeg = asked[k].jpeg;
             icon.size = asked[k].size;
+            if (!icon.jpeg && !playstats_cancelled()) {   // none from the console: the one SeedSwap kept
+                const Bytes kept = seedswap_icon(icon.app_id & ~OWN);
+                if (!kept.empty() && (icon.jpeg = (unsigned char*)std::malloc(kept.size()))) {
+                    std::copy(kept.begin(), kept.end(), icon.jpeg);
+                    icon.size = kept.size();
+                }
+            }
             if (icon.jpeg && icon.size && !playstats_cancelled()) (*decoded)[places[k]] = decode(icon.jpeg, icon.size);
         }
         if (playstats_cancelled()) {   // quitting: nobody to show them
@@ -240,7 +258,7 @@ std::vector<unsigned char> own_bytes(u64 app_id)
     std::vector<unsigned char> bytes;
     if (icon.jpeg) bytes.assign(icon.jpeg, icon.jpeg + icon.size);
     std::free(icon.jpeg);
-    return bytes;
+    return bytes.empty() ? seedswap_icon(app_id) : bytes;
 }
 
 void load(const std::vector<u64>& ids, std::function<void()> done)

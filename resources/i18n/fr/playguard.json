@@ -1027,6 +1027,12 @@
         "verify_count_err": "Non vérifiés : {}",
         "remove_corrupt": "Supprimer les {} corrompus",
         "verified_intact": "Données vérifiées le {} : intactes.",
+        "from": {
+          "installed": "Installé avec {}",
+          "shortcut": "Raccourci de homebrew posé avec {}",
+          "remove": "Pour le retirer, ouvrez {} et retirez-le du menu HOME.",
+          "line": "Installé avec {} : {}"
+        },
         "select_many": "Plusieurs jeux à la fois (Y sur un jeu)",
         "remove_corrupt_one": "Supprimer le jeu corrompu"
     },

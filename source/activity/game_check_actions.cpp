@@ -126,7 +126,7 @@ void GameCheckActivity::run(const GameFacts& g, u32 action, const GameContent& c
 
 void GameCheckActivity::remove(const GameFacts& g, bool asked)
 {
-    if (switch2_writes::refuse()) return;
+    if (g.installer || switch2_writes::refuse()) return;   // another tool's: removed from there
     const std::string label = history_label(g), name = game_name(g);
     const auto read_again = ui::guarded(this->alive, [this, id = g.app_id]() { this->refresh(false, id); });
     auto now = [read_again, id = g.app_id, label, name]() {
@@ -208,6 +208,7 @@ static aurore::Label* line(const std::string& text, float size, const char* colo
 
 void GameCheckActivity::remove_games(std::vector<GameFacts> games, bool asked)
 {
+    std::erase_if(games, [](const GameFacts& g) { return g.installer; });   // removed from their own tool
     if (games.empty() || this->removing || switch2_writes::refuse()) return;
     const std::string body = aurore::getStr("playguard/games/remove_all_body", (int)games.size()) + "\n" +
                              game_check_text::name_lines(games, words());
@@ -533,7 +534,7 @@ void GameCheckActivity::selection_menu()
 
 void GameCheckActivity::remove_content(const GameFacts& g, const GameContent& c)
 {
-    if (switch2_writes::refuse()) return;
+    if (g.installer || switch2_writes::refuse()) return;
     const bool update = c.type == GC_META_PATCH;
     const std::string label = history_label(g), name = game_name(g);
     const std::string body = name + "\n" + action_label(g, update ? GA_REMOVE_UPDATE : GA_REMOVE_ADDON, &c) + "\n\n" +
@@ -628,6 +629,7 @@ void GameCheckActivity::report_verified(GameCheckActivity* self, const std::weak
 
 void GameCheckActivity::verify(std::vector<GameFacts> games)
 {
+    std::erase_if(games, [](const GameFacts& g) { return g.installer; });   // its copy is not checked here
     if (games.empty()) return;
     if (this->verifying) {
         ui::notify("playguard/games/verify_busy"_i18n);

@@ -1027,6 +1027,12 @@
         "verify_count_err": "チェックできず:{}",
         "remove_corrupt": "破損した{}本を削除",
         "verified_intact": "データチェック済み({}):問題なし。",
+        "from": {
+          "installed": "{}でインストール",
+          "shortcut": "{}で追加した自作ソフトのショートカット",
+          "remove": "削除するには、{}を開いてHOMEメニューから削除してください。",
+          "line": "{}でインストール：{}"
+        },
         "select_many": "複数のゲームをまとめて(ゲームでY)",
         "remove_corrupt_one": "破損したゲームを削除"
     },

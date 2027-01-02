@@ -1027,6 +1027,12 @@
         "verify_count_err": "Could not be checked: {}",
         "remove_corrupt": "Remove the {} corrupt",
         "verified_intact": "Data checked {}: intact.",
+        "from": {
+          "installed": "Installed with {}",
+          "shortcut": "Homebrew shortcut added with {}",
+          "remove": "To remove it, open {} and remove it from the HOME menu.",
+          "line": "Installed with {}: {}"
+        },
         "select_many": "Several games at once (Y on a game)",
         "remove_corrupt_one": "Remove the corrupt game"
     },

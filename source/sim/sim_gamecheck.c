@@ -163,6 +163,19 @@ static SimGames *sim_games(void)
         } else {
             sim_broken(&fixes, g, s->issue);
         }
+        // PLAYGUARD_SIM_SEEDSWAP: two of them put on HOME by another tool, one by
+        // SeedSwap whose program key cannot be read (nothing wrong with it), one
+        // by KaiHEN Game Installer missing files.
+        if (sim_env_flag("PLAYGUARD_SIM_SEEDSWAP") && (s->issue == GC_UNKNOWN || s->issue == GC_FILES_MISSING)) {
+            g->installer = s->issue == GC_UNKNOWN ? GC_BY_SEEDSWAP : GC_BY_KGI;
+            if (s->issue == GC_UNKNOWN) {
+                g->check_failed = false;
+                g->rights_unread = true;
+                g->failed_call = GC_CALL_RIGHTS_ID;
+                g->failed_rc = (Result)0x805;
+            }
+            gamecheck_settle(g);
+        }
     }
     return out;
 }

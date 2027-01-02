@@ -197,6 +197,7 @@ else ()
                               ${BOREALE_KIT}/core/capabilities.c
                               ${BOREALE_KIT}/core/sealed_box.c
                               ${BOREALE_KIT}/core/outbox.c
+                              ${BOREALE_KIT}/core/seedswap.c
                               # The simulated agent runs the agent's own command dispatch.
                               ${CMAKE_CURRENT_SOURCE_DIR}/library/boreale-link/agent/source/agent_core.c)
 endif ()

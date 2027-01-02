@@ -211,8 +211,8 @@ time_SRC   := $(PG)/core/time_ops.c $(KIT)/core/local_time.c $(KIT)/core/calenda
 time_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/time_ops -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
 sysinfo_SRC   := $(KIT)/core/sysinfo.c $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c tests/sysinfo/test.c
 sysinfo_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/sysinfo -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
-gamecheck_SRC   := source/core/gamecheck.c source/core/gamecheck_rules.c $(KIT)/core/nacp.c $(KIT)/core/nacp_read.c $(KIT)/core/write_guard.c tests/gamecheck/test.c
-gamecheck_FLAGS := -std=gnu11 -DNX_HOST_TEST -Itests/gamecheck -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT)
+gamecheck_SRC   := source/core/gamecheck.c source/core/gamecheck_rules.c $(KIT)/core/nacp.c $(KIT)/core/nacp_read.c $(KIT)/core/write_guard.c $(KIT)/core/seedswap.c library/boreale-link/source/bl_trace.c tests/gamecheck/test.c
+gamecheck_FLAGS := -std=gnu11 -DNX_HOST_TEST -DGAMECHECK_SD_ROOT='"build/host-tests/gamecheck-sd"' -Itests/gamecheck -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
 gamecheck_LIBS  := -lz
 console_info_SRC   := $(PG)/core/console_info_pure.c tests/console_info/test.c
 console_info_FLAGS := -std=gnu11 -Isource/core -I$(PG)/core -I$(KIT)/core -I$(KIT) -Ilibrary/boreale-link/source
@@ -487,7 +487,7 @@ pt_log_SRC   := $(KIT)/util/paths.cpp source/util/app_paths.cpp source/util/pt_l
 # parts of the service layer they share with the console.
 sim_backend_SRC    := source/sim/sim_hmac.cpp $(KIT)/sim/sim_env.cpp $(KIT)/sim/sim_platform.cpp source/sim/sim_forwarder.cpp source/sim/sim_album.cpp source/util/forwarder_icon.cpp source/util/forwarders.cpp $(KIT)/util/paths.cpp $(KIT)/util/sha256.cpp source/util/nro.cpp tests/sim_backend/test.cpp
 sim_backend_CSRC   := $(KIT)/sim/sim_sysinfo.c $(KIT)/sim/sim_local_time.c $(addprefix source/sim/,sim_state.c sim_games.c sim_pctl.c sim_time.c sim_playstats.c sim_gamecheck.c) \
-                      $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c source/core/forwarder_pack.c $(PG)/core/rescue.c $(KIT)/core/calendar.c $(KIT)/core/write_guard.c $(PG)/util/playlog.c \
+                      $(PG)/core/pure.c $(KIT)/core/sys_platform.c $(PG)/core/fw_compat.c source/core/forwarder_pack.c source/core/gamecheck_rules.c $(PG)/core/rescue.c $(KIT)/core/calendar.c $(KIT)/core/write_guard.c $(PG)/util/playlog.c \
                       tests/forwarders/stb.c extern/stb/stb_image_write.c
 # Atomic coverage counters: the suite runs the same code from several threads
 # at once, and gcov's plain counters then come out wrong (negative ones, that

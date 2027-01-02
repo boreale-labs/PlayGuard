@@ -86,6 +86,12 @@ typedef struct {
     bool meta_missing;               // a listed content the storage does not know
     bool files_missing;              // a file of the game or its update missing from its storage
     bool check_failed;               // a console call failed (not "absent"): what it asked is unknown, nothing is removed for it
+    bool rights_unread;              // a program file's key could not be read (gamecheck_settle)
+    u8   failed_call;                // GC_CALL_*: the first console call that failed, 0 when none
+    Result failed_rc;                // … and its code
+    u8   installer;                  // GC_BY_*: the tool that put it on the HOME menu (core/seedswap.h);
+                                     // nothing of such a title is checked or removed here
+    bool shortcut;                   // … a shortcut to a homebrew, not a game
     u32  base_required_hos;          // MAKEHOSVERSION the game asks for, 0 when unknown
     u32  patch_required_hos;         // the same for its update
     u8   key_generation;             // the highest of the game's and its update's files, 0 when unknown
@@ -109,6 +115,34 @@ typedef struct {
     u64  verified_at;                // when, POSIX (user clock)
     Result verified_code;            // the code the console gave for the corrupt data, 0 when none
 } GameFacts;
+
+// The tools that put titles on the HOME menu (GameFacts::installer).
+enum {
+    GC_BY_NONE = 0,
+    GC_BY_SEEDSWAP,
+    GC_BY_KGI,          // KaiHEN Game Installer
+    GC_BY_HOME_TILES,
+    GC_BY_COUNT
+};
+// The tool's own name, never translated; "" for none.
+const char *gamecheck_installer_name(u8 installer);
+
+// The console calls a check can fail on (GameFacts::failed_call).
+enum {
+    GC_CALL_NONE = 0,
+    GC_CALL_LIST_CONTENTS,   // nsListApplicationContentMetaStatus
+    GC_CALL_META_HAS,        // ncmContentMetaDatabaseHas
+    GC_CALL_META_LIST,       // ncmContentMetaDatabaseListContentInfo
+    GC_CALL_CONTENT_HAS,     // ncmContentStorageHas
+    GC_CALL_RIGHTS_ID,       // ncmContentStorageGetRightsIdFromContentId
+    GC_CALL_COUNT
+};
+// The call's name as the log and the details write it; "" for none.
+const char *gamecheck_call_name(u8 call);
+// After a game is read and recognised or not: a key that could not be read
+// leaves it unknown, except for a game SeedSwap or KaiHEN Game Installer
+// installed, the one file they rewrite.
+void gamecheck_settle(GameFacts *g);
 
 #define GC_VERIFIED_NONE    0
 #define GC_VERIFIED_INTACT  1   // read to its end: nothing corrupt

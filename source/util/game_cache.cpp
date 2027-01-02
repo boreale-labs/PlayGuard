@@ -14,7 +14,7 @@ namespace game_cache
 namespace
 {
 constexpr char MAGIC[4] = { 'P', 'G', 'G', 'C' };
-constexpr uint32_t VERSION = 4;   // 2: what the integrity check found; 3: name language and program keys; 4: a failed check
+constexpr uint32_t VERSION = 5;   // 2: what the integrity check found; 3: name language and program keys; 4: a failed check; 5: who put it on HOME
 constexpr uint32_t MAX_GAMES = GAMECHECK_MAX;
 
 struct Header
@@ -102,8 +102,9 @@ Status decode_status(const std::string& bytes, Cache* out)
         if (g.rights_count > GAMECHECK_MAX_RIGHTS) g.rights_count = GAMECHECK_MAX_RIGHTS;
         // An outcome this version does not know is "not checked".
         if (g.verified > GC_VERIFIED_CORRUPT) g.verified = GC_VERIFIED_NONE;
+        if (g.installer >= GC_BY_COUNT) g.installer = GC_BY_NONE;
         for (bool* b : { &g.control_ok, &g.has_base, &g.has_patch, &g.card_only, &g.storage_unavailable,
-                         &g.meta_missing, &g.files_missing, &g.check_failed, &g.needs_ticket, &g.ticket_missing, &g.view_ok,
+                         &g.meta_missing, &g.files_missing, &g.check_failed, &g.rights_unread, &g.shortcut, &g.needs_ticket, &g.ticket_missing, &g.view_ok,
                          &g.launch_checked })
             fix_bool(*b);
     }
