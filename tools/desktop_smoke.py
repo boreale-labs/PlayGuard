@@ -5399,7 +5399,7 @@ if SERVER_BACKUP:
     shot("12c_back_to_it")
     wait_until("the backup sent", lambda: len(kept()) == 1)
     time.sleep(2)
-    shot("13_sent")
+    shot("13_sent")            # the outcome stays on the screen until Back
     if len(kept()) != 1:
         fail(f"not one backup on the server: {kept()}")
     with open(os.path.join(shelf_dir, kept()[0]), "rb") as f:
@@ -5411,6 +5411,11 @@ if SERVER_BACKUP:
     agreed = json.load(open(os.path.join(data_dir, "backups.json"), encoding="utf-8"))
     if not agreed.get("server") or not agreed.get("sent") or not agreed.get("print"):
         fail(f"the backup sent was not noted: {agreed}")
+    key("Return")              # Back: the server's page, then the backups again
+    time.sleep(1)
+    key("Return")
+    time.sleep(2)
+    shot("13b_backups")
     key("Down", 3)
     key("Left")                # the backup
     key("Return")
