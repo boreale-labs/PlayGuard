@@ -213,6 +213,7 @@ DashboardTab::DashboardTab()
         words->setSingleLine(true);
         words->setMarginRight(16);
         chips->addView(words);
+        this->extra_words = words;
     }
     for (int minutes : config::get().extra_amounts) {
         aurore::Box* amount = kit::chip("+" + ui::fmt_limit((uint16_t)minutes));
@@ -318,6 +319,9 @@ void DashboardTab::refresh()
     // The actions while they can do something.
     const bool can_extra = pt_logic::can_add_extra_time(timer, today, false);
     ui::set_visible(chips.getView(), can_extra);
+    relock->setMarginRight(can_extra ? 24 : 0);   // alone, the row's whole width
+    // The larger text has no room for the words beside "Turn back on": the amounts say enough.
+    ui::set_visible(this->extra_words, !unlocked || aurore::Application::getTextScale() <= 1.0f);
     ui::set_visible(stop.getView(), pt_logic::can_stop_today(timer, today, false));
     // Read-only: the actions that write stay in sight, greyed (A says why
     // and where it is turned off), as on the other tabs.

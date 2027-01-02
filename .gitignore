@@ -73,6 +73,7 @@ HB_APPSTORE_SUBMISSION.md
 /build-desktop
 /build-*
 /.ccache
+/.ccache-switch2
 /playguard_data
 /smoke
 /smoke-gate

@@ -1,5 +1,5 @@
 {
- "meta_description": "Il filtro famiglia di Nintendo Switch direttamente sulla console: limite di tempo di gioco giornaliero, PIN, limitazioni, attività e orologio di rete. Senza app, senza account Nintendo, senza Internet.",
+ "meta_description": "Filtro famiglia per una Nintendo Switch modificata (Atmosphère), sulla console: limite di gioco giornaliero e PIN. Senza telefono, account Nintendo o internet.",
  "nav_features": "Funzioni",
  "nav_install": "Installazione",
  "nav_docs": "Documentazione",
@@ -173,6 +173,7 @@
  "docs_guide": "Guida",
  "docs_reference": "Riferimento",
  "doc_getting-started": "Per iniziare",
+ "doc_nintendo-app": "Se vieni dall'app di Nintendo",
  "doc_features": "Funzioni",
  "doc_install": "Installazione",
  "doc_compatibility": "Compatibilità",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "Né telefono, né account",
  "fact_console_text": "Si imposta tutto con il controller, sulla console.",
+ "nintendo_app_link": "Vieni dall'app di Nintendo?",
  "fact_quiet": "Niente resta aperto",
  "fact_quiet_text": "PlayGuard imposta il filtro famiglia della console stessa, che continua a funzionare anche a PlayGuard chiuso.",
  "fact_nintendo": "PlayGuard non contatta mai Nintendo",

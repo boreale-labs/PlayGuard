@@ -428,6 +428,7 @@
         "last": "Jogado pela última vez",
         "note": "Lido do registro de atividade do console, para todos os usuários. Os tempos são aproximados se o relógio do console foi alterado. O PlayGuard aberto sobre um jogo conta como esse jogo para o usuário escolhido ao iniciar: abra-o com o usuário de um responsável.",
         "show_all": "Mostrar todos os jogos",
+        "show_all_short": "Ver todos",
         "section_summary": "Resumo",
         "summary": {
             "per_day": "Média por dia",
@@ -963,6 +964,7 @@
         "verify_code": "Código do console: {}",
         "groups": {
             "fix": "Reparáveis aqui ({})",
+            "fix_switch2": "Sem conserto aqui ({})",
             "verify": "Para verificar ({})",
             "reinstall": "Reinstalar ({})",
             "system": "Firmware ou cartão SD ({})"

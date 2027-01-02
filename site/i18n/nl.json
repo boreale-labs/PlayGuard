@@ -1,5 +1,5 @@
 {
- "meta_description": "Ouderlijk toezicht voor de Nintendo Switch op de console zelf: dagelijkse speeltijdlimiet, pincode, beperkingen, speelactiviteit en netwerkklok. Geen app, geen Nintendo-account, geen internet.",
+ "meta_description": "Ouderlijk toezicht voor een gemodde Nintendo Switch (Atmosphère), op de console: dagelijkse speeltijdlimiet en pincode. Geen telefoon, account of internet.",
  "nav_features": "Functies",
  "nav_install": "Installatie",
  "nav_docs": "Documentatie",
@@ -173,6 +173,7 @@
  "docs_guide": "Handleiding",
  "docs_reference": "Naslag",
  "doc_getting-started": "Aan de slag",
+ "doc_nintendo-app": "Overstappen van de Nintendo-app",
  "doc_features": "Functies",
  "doc_install": "Installatie",
  "doc_compatibility": "Compatibiliteit",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "Geen telefoon, geen account",
  "fact_console_text": "Alles stel je in met de controller, op de console.",
+ "nintendo_app_link": "Kom je van de Nintendo-app?",
  "fact_quiet": "Er blijft niets draaien",
  "fact_quiet_text": "PlayGuard stelt het ouderlijk toezicht van de console zelf in. Dat blijft werken als PlayGuard dicht is.",
  "fact_nintendo": "PlayGuard neemt nooit contact op met Nintendo",

@@ -9,8 +9,10 @@
 #include "action/backup_flow.hpp"
 #include "action/history_flow.hpp"
 #include "action/pairing_state.hpp"
+#include "action/pin_lock.hpp"
 #include "action/settings_facts.hpp"
 #include "action/session_pause.hpp"
+#include "sync/sync_exec.h"
 #include "ui/play_ui.hpp"
 #include "util/pctl_ops_c.hpp"
 
@@ -98,6 +100,11 @@ void relock(const std::string& source, std::function<void()> after)
     session_pause::stop();   // by hand: not paused again until the PIN is entered again
     Result rc = pctl_relock();
     record("relock", rc, source);
+    // A limit written while unlocked can leave the timer off (PlayGuard#867).
+    if (R_SUCCEEDED(rc)) {
+        pin_lock::Tightening no_pin;
+        sync_exec_resume_timer();
+    }
     ui::notify_result(rc, "playguard/toast/relocked"_i18n, "playguard/toast/relock_err"_i18n);
     if (after) after();
 }

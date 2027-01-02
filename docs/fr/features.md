@@ -1,4 +1,4 @@
-<!-- translated from docs/features.md, sha256 12c9af16d9f4 -->
+<!-- translated from docs/features.md, sha256 f518afffe442 -->
 # Fonctions
 
 Ce que fait chaque onglet, comment PlayGuard écrit sans risque, et ce que la console compte comme temps de jeu. Nouveau sur PlayGuard ? Commencez par la [prise en main](getting-started.md). Retour au [README](../../README.md).
@@ -144,7 +144,7 @@ Dessous, ce qui arrêtera le jeu en premier :
 - **Fini pour aujourd'hui**, **Écran enfant**.
 - **Limite du jour…** : la limite du jour choisie sur place, écrite après une confirmation.
 - **Le profil en vigueur**, par son nom, dès qu'un profil est enregistré (*Profils…* quand aucun ne correspond) : Ⓐ les liste, celui en vigueur coché, pour en appliquer un autre après une confirmation (les jours qui changent), ou *Gérer les profils…*.
-- Contrôle parental déverrouillé, **Réactiver** passe en premier, sur toute la largeur, et *Temps en plus* s'efface.
+- Contrôle parental déverrouillé, **Réactiver** passe en premier et *Temps en plus* reste à côté : donnez d'abord du temps, puis réactivez, et la partie continue. Donner du temps ne reverrouille pas la console. Sans limite aujourd'hui, **Réactiver** prend toute la largeur.
 - Sans limite sur aucun jour, **Définir les limites de la semaine** ouvre la semaine de *Temps de jeu*.
 
 ### Les cartes et les pastilles

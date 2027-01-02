@@ -1,5 +1,5 @@
 {
- "meta_description": "Jugendschutz für die Nintendo Switch direkt auf der Konsole: tägliches Spielzeitlimit, Geheimzahl, Einschränkungen, Spielaktivität und Netzwerkuhr. Ohne App, ohne Nintendo-Account, ohne Internet.",
+ "meta_description": "Jugendschutz für eine gemoddete Nintendo Switch (Atmosphère), auf der Konsole: tägliches Spielzeitlimit und PIN. Ohne Handy, Nintendo-Konto oder Internet.",
  "nav_features": "Funktionen",
  "nav_install": "Installation",
  "nav_docs": "Dokumentation",
@@ -173,6 +173,7 @@
  "docs_guide": "Anleitung",
  "docs_reference": "Referenz",
  "doc_getting-started": "Einstieg",
+ "doc_nintendo-app": "Umstieg von der Nintendo-App",
  "doc_features": "Funktionen",
  "doc_install": "Installation",
  "doc_compatibility": "Kompatibilität",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "Kein Handy, kein Account",
  "fact_console_text": "Eingestellt wird alles auf der Konsole.",
+ "nintendo_app_link": "Sie kommen von der Nintendo-App?",
  "fact_quiet": "Nichts läuft weiter",
  "fact_quiet_text": "PlayGuard stellt den Jugendschutz der Konsole selbst ein. Er gilt weiter, wenn PlayGuard geschlossen ist.",
  "fact_nintendo": "PlayGuard kontaktiert Nintendo nie",

@@ -34,6 +34,9 @@ using game_verify_flow::Verified;
 constexpr int COLUMNS = (int)((1280 - 2 * 60) / GameTile::WIDTH);
 
 std::string game_name(const GameFacts& g);
+// A section's heading with its count. "Fix here" is not said where games
+// cannot be changed (a Switch 2).
+std::string group_heading(GameCategory category, size_t count);
 // The cell's value: what the HOME menu shows, in a few words.
 std::string short_text(const GameFacts& g, GameIssue issue);
 // The screen's words, for what game_check_text puts together.

@@ -1,4 +1,4 @@
-<!-- translated from docs/troubleshooting.md, sha256 171ab6f9563a -->
+<!-- translated from docs/troubleshooting.md, sha256 8dd4724c5a10 -->
 # 故障排除
 
 重新进入被锁定的主机、常见问题、报告问题，以及开发者模式。返回 [README](../../README.md)。

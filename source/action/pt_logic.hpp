@@ -63,7 +63,8 @@ RingState ring_state(const PtState& pt, int weekday, bool unlocked);
 // the console only warns at the limit (alarm_only).
 int suspend_warning_min(const PtState& pt, int weekday, const uint16_t new_days[7]);
 
-// "Extra time today…" can be offered: writable, a limit applies today and it
+// "Extra time today…" can be offered: writable, a limit applies today (on
+// hold while unlocked for now: time is given, then the console locked) and it
 // is below 24 h.
 bool can_add_extra_time(const PtState& pt, int weekday, bool read_only);
 

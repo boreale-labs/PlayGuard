@@ -1,4 +1,4 @@
-<!-- translated from docs/compatibility.md, sha256 677ad8507052 -->
+<!-- translated from docs/compatibility.md, sha256 877901137463 -->
 # Compatibilité
 
 Firmwares, Atmosphère et lanceurs pris en charge, emuMMC et sysMMC, et la comparaison avec un sysmodule de remplacement. Retour au [README](../../README.md).

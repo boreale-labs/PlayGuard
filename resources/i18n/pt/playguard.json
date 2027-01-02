@@ -428,6 +428,7 @@
         "last": "Última vez",
         "note": "Lido do registo de atividade da consola, para todos os utilizadores. Os tempos são aproximados se o relógio da consola foi alterado. O PlayGuard aberto sobre um jogo conta como esse jogo para o utilizador escolhido ao iniciar: abra-o com o utilizador de um adulto.",
         "show_all": "Mostrar todos os jogos",
+        "show_all_short": "Ver todos",
         "section_summary": "Resumo",
         "summary": {
             "per_day": "Média por dia",
@@ -963,6 +964,7 @@
         "verify_code": "Código da consola: {}",
         "groups": {
             "fix": "Reparáveis aqui ({})",
+            "fix_switch2": "Não reparáveis aqui ({})",
             "verify": "Por verificar ({})",
             "reinstall": "Reinstalar ({})",
             "system": "Firmware ou cartão SD ({})"

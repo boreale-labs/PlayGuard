@@ -1,5 +1,5 @@
 {
- "meta_description": "Nintendo Switch 자녀 보호 기능을 본체에서 바로. 하루 플레이 시간 제한, PIN, 제한, 플레이 기록, 네트워크 시계. 스마트폰 앱도, 닌텐도 어카운트도, 인터넷도 필요 없습니다.",
+ "meta_description": "개조한 Nintendo Switch(Atmosphère)용 자녀 보호 기능. 본체에서 하루 플레이 시간과 PIN을 설정합니다. 휴대전화, 닌텐도 계정, 인터넷이 필요 없습니다.",
  "nav_features": "기능",
  "nav_install": "설치",
  "nav_docs": "문서",
@@ -173,6 +173,7 @@
  "docs_guide": "가이드",
  "docs_reference": "참고",
  "doc_getting-started": "시작하기",
+ "doc_nintendo-app": "Nintendo 앱에서 넘어오기",
  "doc_features": "기능",
  "doc_install": "설치",
  "doc_compatibility": "호환성",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "스마트폰도 어카운트도 없이",
  "fact_console_text": "모든 설정은 본체에서 컨트롤러로 합니다.",
+ "nintendo_app_link": "Nintendo 앱을 쓰셨나요?",
  "fact_quiet": "계속 실행되지 않습니다",
  "fact_quiet_text": "PlayGuard는 본체의 자녀 보호 기능 자체를 설정합니다. PlayGuard를 닫아도 계속 작동합니다.",
  "fact_nintendo": "PlayGuard는 Nintendo에 접속하지 않습니다",

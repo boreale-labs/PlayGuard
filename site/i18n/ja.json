@@ -1,5 +1,5 @@
 {
- "meta_description": "Nintendo Switch の見守り設定を本体だけで。1日のプレイ時間制限、暗証番号、制限、プレイ記録、ネットワーク時計。スマートフォンアプリも、ニンテンドーアカウントも、インターネットも不要です。",
+ "meta_description": "改造したNintendo Switch（Atmosphère）向けの保護者による制限。本体で1日のプレイ時間と暗証番号を設定。スマホもニンテンドーアカウントもネットも不要です。",
  "nav_features": "機能",
  "nav_install": "インストール",
  "nav_docs": "ドキュメント",
@@ -173,6 +173,7 @@
  "docs_guide": "ガイド",
  "docs_reference": "リファレンス",
  "doc_getting-started": "はじめに",
+ "doc_nintendo-app": "任天堂のアプリから乗り換える",
  "doc_features": "機能",
  "doc_install": "インストール",
  "doc_compatibility": "対応状況",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "スマホもアカウントも不要",
  "fact_console_text": "すべて本体の画面で、コントローラーを使って設定できます。",
+ "nintendo_app_link": "任天堂のアプリから乗り換える方へ",
  "fact_quiet": "常駐しません",
  "fact_quiet_text": "PlayGuard は本体の見守り機能そのものを設定します。PlayGuard を閉じても働き続けます。",
  "fact_nintendo": "PlayGuard は Nintendo に接続しません",

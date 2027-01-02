@@ -428,6 +428,7 @@
         "last": "Last played",
         "note": "Read from the console's activity log, for every account. Times are approximate if the console clock was changed. PlayGuard opened over a game counts as that game for the account picked at launch: open it with a parent's account.",
         "show_all": "Show every game",
+        "show_all_short": "Show all",
         "section_summary": "Summary",
         "summary": {
             "per_day": "Average per day",
@@ -963,6 +964,7 @@
         "verify_code": "Code from the console: {}",
         "groups": {
             "fix": "Fix here ({})",
+            "fix_switch2": "Cannot be fixed here ({})",
             "verify": "To check ({})",
             "reinstall": "Reinstall ({})",
             "system": "Firmware or SD card ({})"

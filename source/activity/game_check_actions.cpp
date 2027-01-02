@@ -515,8 +515,7 @@ void GameCheckActivity::selection_menu()
         for (const GameFacts& g : group.games) all &= this->selected.count(g.app_id) != 0;
         if (group.games.empty() || all) continue;
         choices.push_back({ aurore::getStr("playguard/games/selection/select_group",
-                                         aurore::getStr(std::string("playguard/games/groups/") + category_key(category),
-                                                      (int)group.games.size())),
+                                         game_check_parts::group_heading(category, group.games.size())),
                             [this, category]() {
                                 for (const GameFacts& g : this->groups[category].games) this->selected.insert(g.app_id);
                                 this->show();

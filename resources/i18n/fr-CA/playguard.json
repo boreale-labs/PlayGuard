@@ -428,6 +428,7 @@
         "last": "Dernière partie",
         "note": "Lu dans le journal d'activité de la console, pour tous les comptes. Les durées sont approximatives si l'horloge de la console a été modifiée. PlayGuard ouvert par-dessus un jeu compte comme ce jeu pour le compte choisi au lancement : ouvrez-le avec le compte d'un parent.",
         "show_all": "Afficher tous les jeux",
+        "show_all_short": "Tout voir",
         "section_summary": "Résumé",
         "summary": {
             "per_day": "Moyenne par jour",
@@ -963,6 +964,7 @@
         "verify_code": "Code de la console : {}",
         "groups": {
             "fix": "Réparables ici ({})",
+            "fix_switch2": "Non réparables ici ({})",
             "verify": "À vérifier ({})",
             "reinstall": "À réinstaller ({})",
             "system": "Firmware ou carte SD ({})"

@@ -1,5 +1,5 @@
 {
- "meta_description": "Nintendo Switch parental controls on the console itself: daily play-time limits, PIN, restrictions, play activity and network clock. No phone app, no Nintendo account, no internet.",
+ "meta_description": "Parental controls for a modded Nintendo Switch (Atmosphère), on the console: daily play-time limit and PIN. No phone, no Nintendo account, no internet.",
  "nav_features": "Features",
  "nav_install": "Install",
  "nav_docs": "Documentation",
@@ -173,6 +173,7 @@
  "docs_guide": "User guide",
  "docs_reference": "Reference",
  "doc_getting-started": "Getting started",
+ "doc_nintendo-app": "Coming from Nintendo's app",
  "doc_features": "Features",
  "doc_install": "Install",
  "doc_compatibility": "Compatibility",
@@ -235,6 +236,7 @@
  "scene_left": "{{app:cadran/today/left}}",
  "fact_console": "No phone, no account",
  "fact_console_text": "Everything is set with the controller, on the console.",
+ "nintendo_app_link": "Coming from Nintendo's app?",
  "fact_quiet": "Nothing left running",
  "fact_quiet_text": "PlayGuard sets the console's own parental controls. They keep working once it is closed.",
  "fact_nintendo": "PlayGuard never contacts Nintendo",
